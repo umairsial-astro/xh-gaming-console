@@ -32,7 +32,7 @@ export function attachMarsOptical(view,rec,{software=false,quality='balanced'}={
   view.world.material=mat;old.map?.dispose();old.dispose();
   // Globe initially sphere with approximate visual map orientation; replace geometry with source measured DEM below.
   const body=planetResource('mars');
-  const globeGeometry=makeContinuityGlobe(null,{software,radius:100,wide:rec.wide});
+  const globeGeometry=makeContinuityGlobe(null,{software,radius:100,wide:rec.wide,anchor:rec.anchor});
   const prev=view.world.geometry;view.world.geometry=globeGeometry;prev.dispose();refreshGaleLocal(view,rec);view.world.name='Mars · NASA/JPL Viking optical map';rec.marsSourceStatus='Viking optical';
   // Lazy only this regional map; same source/UV relief and no extra surface shell.
   const regionalURL=new URL('../assets/mars-orbit/Gale-orbit-atlas-'+(quality==='low'?'low':'high')+'.webp',import.meta.url);
@@ -42,7 +42,7 @@ export function attachMarsOptical(view,rec,{software=false,quality='balanced'}={
    view.world.name='Mars · MDIM21 optical with Gale regional detail';rec.marsSourceStatus='Viking optical + Gale regional detail';
   },undefined,()=>{});
   fetch(new URL('../assets/planets/Mars-height.png',import.meta.url)).then(r=>{if(!r.ok)throw Error('DEM unavailable');return r.arrayBuffer();}).then(decodeHeightPNG).then(grid=>{
-   if(rec.disposed)return;rec.molaGrid=grid;const g=makeContinuityGlobe(grid,{software,radius:100,wide:rec.wide});if(mat.userData.secondaryTerrainMap)applyRegionalCoordinates(g);const oldg=view.world.geometry;view.world.geometry=g;oldg.dispose();refreshGaleLocal(view,rec);view.world.name='Mars · actual MOLA relief / Viking optics';rec.marsSourceStatus=mat.userData.secondaryTerrainMap?'Viking regional + MOLA relief':'Viking optical + MOLA relief';
+   if(rec.disposed)return;rec.molaGrid=grid;const g=makeContinuityGlobe(grid,{software,radius:100,wide:rec.wide,anchor:rec.anchor});if(mat.userData.secondaryTerrainMap)applyRegionalCoordinates(g);const oldg=view.world.geometry;view.world.geometry=g;oldg.dispose();refreshGaleLocal(view,rec);view.world.name='Mars · actual MOLA relief / Viking optics';rec.marsSourceStatus=mat.userData.secondaryTerrainMap?'Viking regional + MOLA relief':'Viking optical + MOLA relief';
   }).catch(()=>{});
  },undefined,()=>{rec.marsSourceStatus='optical map unavailable; retrying';rec.marsSourceRequested=false;rec.marsRetryAt=Date.now()+4000;});
 }

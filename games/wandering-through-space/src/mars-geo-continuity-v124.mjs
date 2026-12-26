@@ -1,3 +1,4 @@
+import {expandedGaleHeight,REGION_PLAYABLE} from './gale-wide-height-v126.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {sampleElevation} from './astra-planets-v104.mjs';
 import {GALE_SITE,measuredGaleHeight,galeCoordinates} from './gale-measured-terrain-v118.mjs';
@@ -16,18 +17,19 @@ export function manualPlanetFrame(m,q){const a=m.spaceTravel.anchor,x=a.x+q.posi
 function localXY(lat,lon){return [(lon-SITE.lon)*RAD*REF_R,(SITE.lat-lat)*RAD*REF_R];}
 export function orbitalElevation(grid,lat,lon,wide=null){
  const [x,z]=localXY(lat,lon),r=Math.max(Math.abs(x),Math.abs(z)),mola=grid?sampleElevation(grid,lat,lon):SITE.datum;
- let h=mola;
+ let h=mola;const extended=expandedGaleHeight(x,z);if(extended!==null){const sourceHeight=r<=REGION_PLAYABLE.extentM?terrainHeight(x,z):extended;h+=(SITE.datum+sourceHeight-h)*smooth((15500-r)/2100);}
  if(wide){const w=wide.heightAt(x,z);if(w!==null){const [L,T,R,B]=wide.meta.heightBoundsRelativeM,k=smooth(Math.min(x-L,R-x,z-T,B-z)/900);h+=(w+SITE.datum-h)*k;}}
  const v=measuredGaleHeight(x,z);if(v!==null){const y=r<=608?terrainHeight(x,z):v,edge=smooth((750-r)/FADE);h+=(SITE.datum+y-h)*edge;}
  return h;
 }
 // Exact old UV geometry convention. Dense near Gale and intermediate wide region;
 // no global vertex displacement invented, only measured elevation or smooth seams.
-export function makeContinuityGlobe(grid,{software=false,radius=100,wide=null}={}){
+export function makeContinuityGlobe(grid,{software=false,radius=100,wide=null,anchor=null}={}){
  const div=software?72:144,lons=[],lats=[];
  for(let i=0;i<=div;i++)lons.push(-180+i*360/div);for(let i=0;i<=div/2;i++)lats.push(90-i*360/div);
  for(const range of [[768,software?48:24],[6144,software?768:384],[36000,software?6000:3000]])for(let m=-range[0];m<=range[0];m+=range[1]){lons.push(SITE.lon+m/REF_R/RAD);lats.push(SITE.lat-m/REF_R/RAD);}
  for(const x of [LOCAL_ORTHO.left,LOCAL_ORTHO.right,CTX_ORTHO.left,CTX_ORTHO.right])lons.push(SITE.lon+x/REF_R/RAD);for(const z of [LOCAL_ORTHO.top,LOCAL_ORTHO.bottom,CTX_ORTHO.top,CTX_ORTHO.bottom])lats.push(SITE.lat-z/REF_R/RAD);
+ if(anchor&&Number.isFinite(anchor.x+anchor.z))for(const range of [[768,software?48:24],[6144,software?768:384]])for(let m=-range[0];m<=range[0];m+=range[1]){lons.push(SITE.lon+(anchor.x+m)/REF_R/RAD);lats.push(SITE.lat-(anchor.z+m)/REF_R/RAD);}
  const unique=(a,descending=false)=>[...new Set(a.map(n=>+n.toFixed(10)))].sort((a,b)=>descending?b-a:a-b);
  const X=unique(lons),Y=unique(lats,true),p=[],uv=[],ind=[],vec=new T.Vector3();
  for(const lat of Y)for(const lon of X){const h=Math.abs(lat)===90?0:orbitalElevation(grid,lat,lon,wide),r=radius*(1+h/PLANET_R),a=lat*RAD,b=lon*RAD;eastUpSouth(vec.set(r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b)));p.push(vec.x,vec.y,vec.z);uv.push((lon+180)/360,(lat+90)/180);}

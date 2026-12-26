@@ -1,5 +1,5 @@
 import {PILOT_AISLE,planPilotApproach,pathLength,pilotPathPose,deckWalk,normalizeDoors} from './ship-deck-v124.mjs';
-import {geologyBlocked} from './astra-geology-layout-v117.mjs';
+import {geologyBlocked} from './astra-geology-layout-v127.mjs';
 import {habExternalBlocked} from './astra-habitat-v110.mjs';
 // Fictional civilian game flight: assisted hover and cinematic inertia only.
 // No real propulsion design, navigation guidance or operational claims.
