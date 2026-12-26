@@ -1,4 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
+import {createGiantObservationResources,frameSaturnPlate} from './giant-observation-art-v140.mjs';
+import {giantObservationProfile} from './giant-observation-profile-v140.mjs';
 import {createPlanetResources} from './astra-planets-v104.mjs';
 import {isPlanetExpedition,expeditionVisualProgress,environmentProfile} from './planet-expedition-state-v125.mjs';
 import {DISPLAY_METRES,buildKnownRegion,frameKnownRegion} from './known-region-art-v121.mjs';
@@ -24,11 +26,13 @@ function browserTexture(url,signal){return new Promise((resolve,reject)=>{
  });}
 export function createExpeditionPlanetResources({software=false,quality='balanced',textureLoader=browserTexture,fetchImpl=globalThis.fetch}={}){
  const mapBase=new URL('../assets/mars-globe/',import.meta.url);
- return createPlanetResources({fetchImpl,textureLoader:(url,signal)=>{
+ const planet=createPlanetResources({fetchImpl,textureLoader:(url,signal)=>{
   const high=software&&quality!=='low',tier=high||url.endsWith('-high.webp')?'high':'low';
   if(url.includes('/Mars-'))return textureLoader(new URL('Mars-MDIM21-'+tier+'.webp',mapBase).href,signal);
   return textureLoader(high?url.replace(/-low\.webp$/,'-high.webp'):url,signal);
  }});
+ const giants=createGiantObservationResources({textureLoader});
+ return {get active(){return planet.active??giants.active;},clear(){planet.clear();giants.clear();},load(id,opts){if(giantObservationProfile(id)){planet.clear();return giants.load(id,opts);}giants.clear();return planet.load(id,opts);}};
 }
 export function makePlanetExpeditionView({quality='balanced',software=false,resources=null,detailFactory=makeSiteDetail}={}){
  // High source optical/DEM-color texture improves CPU presentation without
@@ -50,7 +54,7 @@ export function makePlanetExpeditionView({quality='balanced',software=false,reso
    clearBody();bodyId=id;const token=generation;
    pending=resources.load(id,{systemId:'solar-system',quality:qualityLOD,radius:environmentProfile(id).radiusM/DISPLAY_METRES}).then(result=>{
     if(disposed||token!==generation)return null;if(!result)throw Error('Destination resource missing');
-    loaded=result;if(id==='mars'){result.mesh.userData.visualData='NASA Mars Trek Viking MDIM2.1 processed optical color; not live imagery';result.mesh.userData.opticalSource='https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m';}view.displayRadius=result.body.radiusM/DISPLAY_METRES;holder.add(result.mesh);view.region=buildKnownRegion(result,{software});if(view.region)holder.add(view.region.mesh);
+    loaded=result;if(id==='mars'){result.mesh.userData.visualData='NASA Mars Trek Viking MDIM2.1 processed optical color; not live imagery';result.mesh.userData.opticalSource='https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m';}view.displayRadius=result.displayRadius??result.body.radiusM/DISPLAY_METRES;holder.add(result.mesh);view.region=result.giant?null:buildKnownRegion(result,{software});if(view.region)holder.add(view.region.mesh);
     if(id==='mars'){
      // A purely illustrative optically thin silhouette, no sourced atmospheric texture.
      atmosphere=new T.Mesh(new T.SphereGeometry(view.displayRadius+.055,software?72:120,software?36:60),new T.MeshBasicMaterial({color:0xc48d63,transparent:true,side:T.BackSide,depthWrite:false,opacity:.12}));
@@ -81,9 +85,10 @@ export function framePlanetExpeditionView(view,m,camera){
  // Illustrative globe viewer, not orbital or geographical navigation. Radius
  // metadata remains SI; display scale/viewpoint are fixed for readability.
  view.holder.visible=view.ready&&exposure>.02;view.holder.scale.setScalar(Math.max(.08,exposure));
+ if(s.bodyId==='saturn'&&view.ready)return frameSaturnPlate(view,m,camera,exposure);
  const fit=Math.max(1,1/Math.max(.25,camera.aspect||1));
  const dist=(phase==='observing'?view.displayRadius*3:view.displayRadius*(3+(1-exposure)*1.83))*fit;
- camera.up.set(0,1,0);camera.position.set(dist*Math.sin(angle)*Math.cos(lat),dist*Math.sin(lat)+2,dist*Math.cos(angle)*Math.cos(lat));camera.lookAt(0,0,0);
+ camera.up.set(0,1,0);camera.position.set(dist*Math.sin(angle)*Math.cos(lat),dist*Math.sin(lat)+(s.bodyId==='jupiter'?0:2),dist*Math.cos(angle)*Math.cos(lat));camera.lookAt(0,0,0);
  camera.near=.1;camera.far=240;camera.fov=54;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);view.scene.updateMatrixWorld(true);
  return true;
 }

@@ -13,18 +13,18 @@ const pos=(v)=>Number.isFinite(v)&&v>hatchThreshold;
 export function moonSortieAudioOptions(m,dt,{ready=true,paused=false,distanceM=0,sprint=false}={}){
  if(!moonSortieActive(m)||!ready||paused)return {paused:true};
  const s=m.planetExpedition.moonSortie,p=s.player,a=s.ship,eva=s.phase==='eva';
- const d=eva&&p.grounded?Math.max(0,finite(distanceM)):0;
+ const deck=s.phase==='parked'&&s.cabin?.mode==='walk';const d=(eva&&p.grounded||deck)?Math.max(0,finite(distanceM)):0;
  const stairs=eva&&p.grounded&&a.altitudeM<=.001&&a.access>=.99&&stairLane({...a,yaw:a.heading},p.x,p.z,.05);
- return {moon:true,paused:false,grounded:eva&&p.grounded,moonHullContact:stairs,moonTravelM:d,speed:eva?d/Math.max(.001,finite(dt)):Math.hypot(a.vx,a.vz,a.vy),sprint:eva&&sprint,
-   oxygen:clamp(finite(p.oxygen)/MOON_SORTIE.oxygenSeconds)*100,terrain:stairs?'compacted':'fine',inside:!eva,flying:s.phase==='flight',
+ return {moon:true,cabinWalk:deck,paused:false,grounded:eva&&p.grounded||deck,moonHullContact:stairs||deck,moonTravelM:d,speed:eva||deck?d/Math.max(.001,finite(dt)):Math.hypot(a.vx,a.vz,a.vy),sprint:eva&&sprint,
+   oxygen:clamp(finite(p.oxygen)/MOON_SORTIE.oxygenSeconds)*100,terrain:deck?'metal':stairs?'compacted':'fine',inside:!eva,flying:s.phase==='flight',
    weather:{pressurePa:0,densityKgM3:0,dust:0,gustMps:0}};
 }
 export function moonSortieAudioState(m,opts={}){
  const s=m.planetExpedition.moonSortie,p=s.player,a=s.ship,eva=s.phase==='eva',alive=finite(p.health)>0;
  // The game's onboard phases are treated as a sealed fictional crew compartment only
  // while access is fully stowed. No actual lunar cabin pressure/airlock model is implied.
- const cabin=!eva&&!a.accessTarget&&finite(a.access)<=.01;
- const ground=eva&&p.grounded===true&&alive;
+ const cabin=!eva&&!a.accessTarget&&finite(a.access)<=.01&&(!s.cabin||finite(s.cabin.airSeconds)>0);
+ const deck=s.phase==='parked'&&s.cabin?.mode==='walk';const ground=(eva&&p.grounded===true||deck)&&alive;
  const suited=!cabin, breathAllowed=suited&&alive&&finite(p.oxygen)>0;
  const context={medium:'vacuum',listener:cabin?'cabin':'suit',cabinPressurized:cabin,externalMic:false,
    groundContact:ground,hullContact:!eva||!!opts.moonHullContact,gasPath:false};
@@ -93,10 +93,10 @@ export function desiredAudio(m,opts,settings={}){
  if(q.context.gasPath)loops.set('airlock-pump',.55);
  const c=m?.surface?.interior,res=c&&m.surface?.cabins?.[c.kind];
  if(!q.moon&&q.context.cabinPressurized&&res?.powerPercent>0&&m?.surface?.machinery?.actions?.[c.kind+'/life_support/fan']>.5)loops.set('equipment-coolant-pump',.42);
- return {q,loops,terrain,stepAsset:q.walking?'footsteps-'+terrain+'-regolith':null};
+ return {q,loops,terrain,stepAsset:q.walking&&!opts.cabinWalk?'footsteps-'+terrain+'-regolith':null};
 }
 const flags=m=>{
- if(moonSortieActive(m)){const v=m.planetExpedition.moonSortie;return {scope:'moon-sortie',hatch:!!v.ship.accessTarget,doors:'',seat:false,mode:v.phase,actions:0,machineLog:-1};}
+ if(moonSortieActive(m)){const v=m.planetExpedition.moonSortie;return {scope:'moon-sortie',hatch:!!v.ship.accessTarget,doors:v.cabin?JSON.stringify(v.cabin.doors):'',seat:v.phase==='parked'&&!v.cabin,mode:v.phase,actions:0,machineLog:-1};}
  const s=m?.surface||{},c=m?.carrierVisit;
  const doors=Object.entries(s.habHatches||{}).sort().map(([k,v])=>k+':'+Boolean(v)).join('|');
  const hatch=c?!!c.hatchTarget:!!s.access?.targetOpen;

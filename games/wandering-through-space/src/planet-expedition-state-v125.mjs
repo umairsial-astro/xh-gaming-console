@@ -1,13 +1,16 @@
+import {restoreMoonCabinFields} from './moon-cabin-state-v142.mjs';
 import {normalizeMoonSortie} from './moon-sortie-state-v139.mjs';
 // Game-only civilian expedition from Astra's bridge.
 // Mars is the established origin. Destinations are real bodies, but route, elapsed display time and arrival
 // viewpoint are fictional. No trajectories, launch or navigation simulation.
 import {isCarrierVisit,canWalkCarrier} from './carrier-state-v124-dock.mjs';
 import {astraZone} from './astra-original-carrier-v116.mjs';
+import {GIANT_PROFILES,giantObservationProfile} from './giant-observation-profile-v140.mjs';
 import {planetResource} from './astra-planets-v104.mjs';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),finite=(x,d)=>Number.isFinite(x)?x:d,wrap=x=>((x+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
 export const EXPEDITION_TIMING=Object.freeze({outboundRealSeconds:16,returnRealSeconds:14,clockRate:30});
 const BODY_PROFILES=Object.freeze({
+ ...GIANT_PROFILES,
  mars:Object.freeze({id:'mars',name:'Mars',radiusM:3389500,gravityMps2:3.73,solarDayHours:24.6597,
   atmosphere:'Thin CO₂-rich atmosphere',referencePressurePa:636,referencePressureRangePa:Object.freeze([400,870]),referenceTemperatureK:214,atmosphericCO2Percent:95.1,referenceDensityKgM3:.016,
   surfaceRangeIllustrationK:Object.freeze([184,242]),rangeContext:'Viking 1 site diurnal reference, not global extremes',windExamplesMps:Object.freeze({summer:[2,7],fall:[5,10],dustStorm:[17,30]}),
@@ -29,7 +32,7 @@ export function expeditionAtBridge(m){
 const phases=['outbound','observing','returning'];
 export function isPlanetExpedition(m){const s=m?.planetExpedition;return !!s&&s.version===1&&phases.includes(s.phase)&&EXPEDITION_DESTINATIONS.includes(s.bodyId)&&isCarrierVisit(m);}
 export function canBeginPlanetExpedition(m,id){
- if(!environmentProfile(id)||!planetResource(id,'solar-system'))return {ok:false,message:'This destination has no verified expedition assets.'};
+ if(!environmentProfile(id)||(!planetResource(id,'solar-system')&&!giantObservationProfile(id)))return {ok:false,message:'This destination has no verified expedition assets.'};
  if(isPlanetExpedition(m))return {ok:false,message:'Return to Astra’s bridge before choosing another destination.'};
  if(!expeditionAtBridge(m))return {ok:false,message:'Walk to Astra’s control room to choose a destination.'};
  if(!(m.player.healthPercent>0))return {ok:false,message:'Crew needs recovery.'};
@@ -52,7 +55,8 @@ export function restorePlanetExpedition(m){
  m.planetExpedition={version:1,bodyId:old.bodyId,systemId:'solar-system',phase:old.phase,legSeconds:clamp(finite(old.legSeconds,0),0,duration),legDuration:duration,
   visualFrom:clamp(finite(old.visualFrom,old.phase==='returning'?1:0),0,1),elapsedGameSeconds:Math.max(0,finite(old.elapsedGameSeconds,0)),
   lookYaw:wrap(finite(old.lookYaw,0)),lookPitch:clamp(finite(old.lookPitch,0),-1.1,1.1),survey:{progress:clamp(finite(old.survey?.progress,0),0,1),target:old.survey?.target===true},detail:{progress:clamp(finite(old.detail?.progress,0),0,1),target:old.detail?.target===true},abort:old.abort===true,anchor:{x:a.x,z:a.z}};
- const moon=old.bodyId==='moon'&&old.phase==='observing'?normalizeMoonSortie(old.moonSortie):null;if(moon)m.planetExpedition.moonSortie=moon;return m.planetExpedition;
+ if(giantObservationProfile(old.bodyId)){m.planetExpedition.survey={progress:0,target:false};m.planetExpedition.detail={progress:0,target:false};}
+ const moon=old.bodyId==='moon'&&old.phase==='observing'?normalizeMoonSortie(old.moonSortie):null;if(moon)m.planetExpedition.moonSortie=restoreMoonCabinFields(moon,old.moonSortie);return m.planetExpedition;
 }
 export function expeditionVisualProgress(m){
  if(!isPlanetExpedition(m))return 0;const s=m.planetExpedition,t=clamp(s.legSeconds/s.legDuration,0,1);
@@ -75,6 +79,7 @@ export function stepPlanetExpedition(m,dt,{paused=false,destinationReady=false,d
  // Expedition clock is separate: original crash-sol/ship/crew values frozen.
  s.elapsedGameSeconds+=dt*EXPEDITION_TIMING.clockRate;
  if(s.phase==='observing'){
+  if(giantObservationProfile(s.bodyId))return {active:true,event:null};
   s.survey??={progress:0,target:false};s.detail??={progress:0,target:false};
   if(s.detail.target||s.detail.progress>0){if(!s.detail.target||detailReady)s.detail.progress=clamp(s.detail.progress+dt*(s.detail.target?1:-1)/3,0,1);}
   else s.survey.progress=clamp(s.survey.progress+dt*(s.survey.target?1:-1)/4,0,1);
@@ -91,10 +96,10 @@ export function expeditionTelemetry(m){
  if(!isPlanetExpedition(m))return null;
  const s=m.planetExpedition,p=environmentProfile(s.bodyId),observing=s.phase==='observing';
  return {destination:p.name,destinationId:s.bodyId,phase:s.phase,progress:clamp(s.legSeconds/s.legDuration,0,1),
-  title:observing?p.name.toUpperCase()+' · GLOBE OBSERVATION':s.phase==='outbound'?(s.bodyId==='mars'?'MARS ORBITAL OBSERVATION':'MOON · CARRIER TRANSIT'):'RETURNING TO ASTRA / MARS',
-  survey:s.survey||{progress:0,target:false},detail:s.detail||{progress:0,target:false},routeLabel:s.bodyId==='mars'?'Mars orbital observation · illustrative camera route':'Moon expedition from Mars · fictional compressed journey, not a trajectory',clockRate:EXPEDITION_TIMING.clockRate,elapsedGameSeconds:s.elapsedGameSeconds,
+  title:observing?p.name.toUpperCase()+(p.giant?' · ATMOSPHERIC OBSERVATION':' · GLOBE OBSERVATION'):s.phase==='outbound'?(s.bodyId==='mars'?'MARS ORBITAL OBSERVATION':p.name.toUpperCase()+' · CARRIER TRANSIT'):'RETURNING TO ASTRA / MARS',
+  survey:s.survey||{progress:0,target:false},detail:s.detail||{progress:0,target:false},routeLabel:p.giant?p.name+' observation · fictional compressed journey, not a trajectory':s.bodyId==='mars'?'Mars orbital observation · illustrative camera route':'Moon expedition from Mars · fictional compressed journey, not a trajectory',clockRate:EXPEDITION_TIMING.clockRate,elapsedGameSeconds:s.elapsedGameSeconds,
   originalWorldId:m.worldId,originName:'Mars / Gale region',anchor:{...s.anchor},profile:observing?p:null,
-  note:observing?'Verified reference topography, display scale illustrative; no landing or surface physics in this milestone.':'Original Mars crash-site clock, resources and return anchor preserved.',
+  note:observing&&p.giant?p.terrainSource:observing?'Verified reference topography, display scale illustrative; no landing or surface physics in this milestone.':'Original Mars crash-site clock, resources and return anchor preserved.',
   returnLabel:s.phase==='returning'?'Returning…':s.phase==='outbound'?'Abort & return to Astra':'Return to Astra'};
 }
 
@@ -104,12 +109,14 @@ export const SURVEY_REGIONS=Object.freeze({
 });
 export function toggleRegionalSurvey(m){
  if(!isPlanetExpedition(m)||m.planetExpedition.phase!=='observing')return {ok:false,message:'Reach the destination globe first.'};
+ if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No landable terrain or site survey exists for this gas giant.'};
  const s=m.planetExpedition;s.survey??={progress:0,target:false};s.detail??={progress:0,target:false};if(s.detail.target||s.detail.progress>0)return {ok:false,message:'Return to regional survey before leaving it.'};s.survey.target=!s.survey.target;
  return {ok:true,message:s.survey.target?'Zooming to measured regional relief (coarse DEM; no landing).':'Returning to globe observation.'};
 }
 
 export function toggleSiteDetail(m){
  if(!isPlanetExpedition(m)||m.planetExpedition.phase!=='observing')return {ok:false,message:'Reach the chosen globe first.'};
+ if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No landable terrain or site survey exists for this gas giant.'};
  const s=m.planetExpedition;s.detail??={progress:0,target:false};if(!s.detail.target&&s.detail.progress<=0&&(!s.survey?.target||s.survey.progress<.999))return {ok:false,message:'Open regional survey first.'};
  s.detail.target=!s.detail.target;return {ok:true,message:s.detail.target?'Preparing measured local source crop; not a landing.':'Returning to broader regional relief.'};
 }
