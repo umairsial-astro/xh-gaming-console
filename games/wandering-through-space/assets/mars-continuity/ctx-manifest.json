@@ -1,0 +1,192 @@
+{
+  "title": "MRO CTX Gale Crater Mosaic \u00b7 NASA Trek WMTS level 11",
+  "credit": "NASA/JPL-Caltech/MSSS MRO CTX; NASA Solar System Treks",
+  "source": "https://trek.nasa.gov/mars/",
+  "capabilities": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/WMTSCapabilities.xml",
+  "boundsWestSouthEastNorth": [
+    137.197265625,
+    -4.833984375,
+    137.63671875,
+    -4.39453125
+  ],
+  "zoom": 11,
+  "pixelSpacing-deg": 0.00034332275390625,
+  "sourceTiles": [
+    {
+      "row": 1074,
+      "column": 3609,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1074/3609.png",
+      "sha256": "358af1dea41987c679be3b78f57d30cadedccc3fadd0a463f1e5e47f767a30f0",
+      "bytes": 56559
+    },
+    {
+      "row": 1074,
+      "column": 3610,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1074/3610.png",
+      "sha256": "497bf89bf041543b1114aaf927405493b1d6ffd9219c817d1308a147f53121ce",
+      "bytes": 55787
+    },
+    {
+      "row": 1074,
+      "column": 3611,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1074/3611.png",
+      "sha256": "85082419f0b9b56075ed8892d0f4ab3e2475974a84b67cf4a9d94fae988eb163",
+      "bytes": 55863
+    },
+    {
+      "row": 1074,
+      "column": 3612,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1074/3612.png",
+      "sha256": "a2ee966fe3f131a0f80ee17b1a2498d1513aec555945f8a316a9741ed9f91565",
+      "bytes": 55892
+    },
+    {
+      "row": 1074,
+      "column": 3613,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1074/3613.png",
+      "sha256": "c3f56ca07b97aa626039ff8a769c10d8a508b15f45d46ae2bfa82e86d1d91593",
+      "bytes": 53816
+    },
+    {
+      "row": 1075,
+      "column": 3609,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1075/3609.png",
+      "sha256": "c313635688de7ca99566133b8bbb6897162b94d8fbc0dcaf4f27c9c1a4fffd3a",
+      "bytes": 58485
+    },
+    {
+      "row": 1075,
+      "column": 3610,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1075/3610.png",
+      "sha256": "40d22b5257ad6381ec52b524afd5b99308097834109183d89be289ad5d69d888",
+      "bytes": 53021
+    },
+    {
+      "row": 1075,
+      "column": 3611,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1075/3611.png",
+      "sha256": "fbf81e2147712e275216ac60396c68cb7d9c90444be8965d108fbe2203a3d353",
+      "bytes": 51127
+    },
+    {
+      "row": 1075,
+      "column": 3612,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1075/3612.png",
+      "sha256": "f0ab463641d9028c1937165faacb23013c50a925a5f380965487d2cf39863bf3",
+      "bytes": 50597
+    },
+    {
+      "row": 1075,
+      "column": 3613,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1075/3613.png",
+      "sha256": "5bac92251cd557b2088ada1c45d82ef964f8e2a1cd0c49df735e46d0e493cf87",
+      "bytes": 54342
+    },
+    {
+      "row": 1076,
+      "column": 3609,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1076/3609.png",
+      "sha256": "0a7328a4ef8029509f68700c888f1d540ef5583f70cc1297b754f8082a75fe66",
+      "bytes": 57992
+    },
+    {
+      "row": 1076,
+      "column": 3610,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1076/3610.png",
+      "sha256": "9fb33da14673b392afcbd44604e852bd37b7ff76a144c5369900a8d9b78d145b",
+      "bytes": 50364
+    },
+    {
+      "row": 1076,
+      "column": 3611,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1076/3611.png",
+      "sha256": "9f16f1e3587bfb144da85a8307cad02c212d946bfb1c8491aa006d93c5a38ceb",
+      "bytes": 49917
+    },
+    {
+      "row": 1076,
+      "column": 3612,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1076/3612.png",
+      "sha256": "1b83d3a0d77dad521683c654a104172cf3a878e14810f08c7a0415c65ffa0cd8",
+      "bytes": 50552
+    },
+    {
+      "row": 1076,
+      "column": 3613,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1076/3613.png",
+      "sha256": "a3c346ce89869bbdb229ec9c587d153abad59b4dd7818a224682326c5383c833",
+      "bytes": 54275
+    },
+    {
+      "row": 1077,
+      "column": 3609,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1077/3609.png",
+      "sha256": "dd79f4f1685610636e7b1489d88f058a4ebebfb36cc4907296ad4b270f6602a5",
+      "bytes": 54167
+    },
+    {
+      "row": 1077,
+      "column": 3610,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1077/3610.png",
+      "sha256": "f6dc4247e9908595cd117ad0e83ccc63e12403833fa896ab6644f7acf571461f",
+      "bytes": 54853
+    },
+    {
+      "row": 1077,
+      "column": 3611,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1077/3611.png",
+      "sha256": "0b99ece17d129b706dc9588c51a63ab6a8219044be143aa5a5763e9135ce518b",
+      "bytes": 55314
+    },
+    {
+      "row": 1077,
+      "column": 3612,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1077/3612.png",
+      "sha256": "ab289134069a9693dac3678c626006bef0f15c9e1b51866640f6357657dd6ab3",
+      "bytes": 52716
+    },
+    {
+      "row": 1077,
+      "column": 3613,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1077/3613.png",
+      "sha256": "b5ff8ef4876cdfd23bd6c0e51d1a83780031012623e0c141fb3dbaa5857885ac",
+      "bytes": 50723
+    },
+    {
+      "row": 1078,
+      "column": 3609,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1078/3609.png",
+      "sha256": "16736682f8a7088d29b966198a484dcbbef0d6aaaf96f4d952d69eb69a3a4861",
+      "bytes": 54599
+    },
+    {
+      "row": 1078,
+      "column": 3610,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1078/3610.png",
+      "sha256": "1023b7e5e5e8db8ecf82192c4bd7c7fdfd830f9c382f59da7310dfef6d76ee06",
+      "bytes": 59167
+    },
+    {
+      "row": 1078,
+      "column": 3611,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1078/3611.png",
+      "sha256": "9a45335df79002f838dc47a94c15f49bd296ec5167845db3bde3e26a2bbd2e42",
+      "bytes": 55514
+    },
+    {
+      "row": 1078,
+      "column": 3612,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1078/3612.png",
+      "sha256": "8241bba9d84ab47fb6ba64161545a6e24f8dcea46179571c4b261f6da80128b4",
+      "bytes": 60128
+    },
+    {
+      "row": 1078,
+      "column": 3613,
+      "url": "https://trek.nasa.gov/tiles/Mars/EQ/Gale_CTX_BlockAdj_dd/1.0.0/default/default028mm/11/1078/3613.png",
+      "sha256": "f6e12c110576e9e58b19b58cdf689b66392ab67151d0dcd259166ea3053c0855",
+      "bytes": 60543
+    }
+  ],
+  "processing": "actual grayscale CTX optical mosaic with disclosed game tint and alpha edge feather; no new measured detail; texture only, not terrain elevation"
+}

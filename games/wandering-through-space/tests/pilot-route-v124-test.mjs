@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';import * as T from '../vendor/three/three.module.min.js';
+import {PILOT_AISLE,deckWalk,planPilotApproach,pathLength} from '../src/ship-deck-v124.mjs';
+import {ensureSurface,stepSurface} from '../src/surface-physics-machinery-mars-v124.mjs';
+import {enterCabin,canWalk} from '../src/interior-state-mars-v124.mjs';
+import {makeMission} from '../src/state-mars-v119.mjs';
+import {requestPilot,cancelPilot} from '../src/flight-machinery-mars-v124.mjs';
+import {loadUserAstronaut} from '../src/antropik-motion-v113.mjs';import {makeInterior} from '../src/interior-art-v113.mjs';import {installPilotControls,posePilotActor,updatePilotControls,PILOT_SEAT} from '../src/pilot-controls-v124.mjs';
+let m=makeMission();ensureSurface(m);enterCabin(m,'ship');let c=m.surface.interior;c.x=0;c.z=-2.44;m.surface.shipDoors['pilot-door']=true;m.surface.shipDoorProgress['pilot-door']=1;assert(canWalk('ship',c.x,c.z,.28,m.surface.shipDoors));assert(requestPilot(m));let f=m.surface.flight,route=f.seatRoute;assert(route.some(p=>p[0]===PILOT_AISLE.aisleX));assert.deepEqual(route.at(-1),[PILOT_AISLE.seatX,PILOT_AISLE.frontZ]);let checked=0,maxSide=0,minZ=0;
+const player=await loadUserAstronaut({software:true}),cabin=makeInterior('ship',true);cabin.add(player);const controls=installPilotControls(cabin);assert(controls);assert.equal(controls.seat.position.x,PILOT_AISLE.seatX);assert(controls.sticks[0].stow===1);
+for(let i=0;i<500&&!f.piloting;i++){stepSurface(m,{},1/60);if(f.preparing&&f.seatProgress<=.4200001){assert(canWalk('ship',c.x,c.z,.28,m.surface.shipDoors),JSON.stringify([c.x,c.z,f.seatProgress]));checked++;maxSide=Math.min(maxSide,c.x);minZ=Math.min(minZ,c.z);}if(f.preparing&&f.seatProgress>.42){let b=(f.seatProgress-.42)/.58;posePilotActor(player,cabin,{}, {blend:b,dt:1/60,active:false});assert(player.position.x===PILOT_AISLE.seatX);assert(player.position.z>=PILOT_AISLE.frontZ-.001&&player.position.z<=PILOT_AISLE.rootZ+.001);}}
+assert(f.piloting);assert(maxSide<=-.57);assert(minZ<=-3.71);for(let i=0;i<80;i++)posePilotActor(player,cabin,{forward:.2,right:.5},{blend:1,dt:1/60,active:true});console.log('route',route,'length',pathLength(route),'valid checked',checked,'seat',player.position.toArray(),'contacts',player.userData.pilotContacts);assert(player.userData.pilotContacts.every(p=>p.errorM<.045));assert(controls.sticks[0].stow<.01);
+console.log('PASS source pilot approach route collision + actual front sit clip + preserved grips');

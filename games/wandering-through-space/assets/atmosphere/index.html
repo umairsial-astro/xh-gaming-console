@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ASTRA · Atmosphere asset preview</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./">X HORIZON <span>/ ASTRA</span></a><span class="tag">ATMOSPHERE ASSETS · 01</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">PLANETARY ENVIRONMENTS</p><h1>Atmosphere preview</h1><p class="lede">Explore original sky layers, cloud densities and lighting data for ten worlds.</p></div><div class="facts" aria-live="polite"><span><strong id="world-count">—</strong> worlds</span><span><strong id="asset-count">—</strong> textures</span><span><strong id="pack-size">—</strong> total assets</span></div></section>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section class="workspace" aria-label="World preview">
+      <div class="viewer">
+        <div class="viewer-top"><span id="world-title">Loading world presets…</span><span id="view-label">360° UPPER HEMISPHERE</span></div>
+        <div class="sky-frame"><canvas id="sky" width="1200" height="500" aria-label="Selected sky panorama with optional synthetic stars"></canvas><span class="horizon-label">HORIZON</span><div id="loading" class="loading">Loading sky</div></div>
+        <div class="viewer-foot"><span id="sky-status" role="status">Loading manifest</span><a id="sky-download" href="#">Open sky texture ↗</a></div>
+        <p class="small">Flat panorama view. Cloud and particle density layers are shown separately below. The solar slider blends authored sky states; it does not calculate measured radiance.</p>
+      </div>
+      <aside class="controls">
+        <label for="world">World</label><select id="world" disabled></select>
+        <div class="two"><div><label for="observer">Observer context</label><select id="observer"><option value="low">Low / cloud region</option><option value="high">High / above haze</option></select></div><div><label for="quality">Texture quality</label><select id="quality"><option value="mobile">Mobile · 1K</option><option value="desktop">Desktop · 2K</option></select></div></div>
+        <label for="sun">Solar elevation <output id="sun-label">30°</output></label><input id="sun" type="range" min="-30" max="70" value="30" step="1">
+        <label for="yaw">Panorama rotation <output id="yaw-label">0°</output></label><input id="yaw" type="range" min="-180" max="180" value="0" step="1">
+        <label class="check"><input id="stars" type="checkbox" checked> Exposure-dependent synthetic stars</label>
+        <p id="world-note" class="note"></p>
+        <dl class="rules"><div><dt>Weather</dt><dd id="weather">—</dd></div><div><dt>Cloud layers</dt><dd id="cloud-count">—</dd></div><div><dt>Viewpoint</dt><dd id="viewpoint">—</dd></div></dl>
+      </aside>
+    </section>
+    <section class="support"><div><h2>Cloud layers</h2><div id="layers" class="layer-list"></div></div><div><h2>Day / night ramp</h2><div class="ramp-box"><img id="ramp" alt="Four-row artistic lighting lookup table" width="256" height="4"><p class="small">Rows: ambient tint/gain · direct light · haze · surface star gate.<br>Solar elevation spans −90° to +90°. Read as linear data.</p></div><h2 class="second-title">Scientific basis</h2><p class="small">Atmospheric phenomena are referenced. Colors, formations, relative heights, opacity, motion and star placement are authored approximations.</p><div class="links"><a href="SCIENTIFIC_BASIS.md">Science notes ↗</a><a href="SOURCES.json">Reference registry ↗</a><a href="README.md">Integration guide ↗</a></div></div></section>
+    <section class="catalog"><div class="section-head"><div><p class="eyebrow">BROWSER-READY FILES</p><h2>Asset library</h2></div><label for="kind">Show <select id="kind"><option value="all">All textures</option><option value="sky-panorama">Sky panoramas</option><option value="star-panorama">Star panoramas</option><option value="cloud-density">Cloud densities</option><option value="particle">Particles / VFX</option><option value="lut">Lighting / scattering data</option></select></label></div><div id="gallery" class="gallery"></div><nav class="pagination" aria-label="Asset pages"><button id="prev" type="button">← Previous</button><span id="page-status" role="status"></span><button id="next" type="button">Next →</button></nav></section>
+    <section class="verification"><div><h2>Check this browser</h2><p class="small">Decode every shipped texture and check its dimensions. This downloads the full visual pack on demand. It checks loading, not scientific accuracy or frame rate.</p></div><button id="check" type="button" disabled>Run texture checks</button><pre id="check-results" aria-live="polite"></pre></section>
+  </main>
+  <footer><span>Original assets created for X HORIZON · 2026</span><span>NASA / research citations are references. No mission imagery is included.</span></footer>
+  <script>if(location.protocol==='file:'){document.getElementById('error').hidden=false;document.getElementById('error').textContent='Serve this folder over HTTP: run python3 -m http.server 8000 from the repository root, then open /games/wandering-through-space/assets/atmosphere/.';document.getElementById('loading').hidden=true;}</script>
+  <script type="module" src="preview.mjs"></script>
+</body>
+</html>

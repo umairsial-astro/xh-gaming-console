@@ -1,0 +1,17 @@
+{
+  "source": "The Mars Society MDRS supplied CC BY 4.0 scan",
+  "map": "Chunk1_Color_Mat_baseColor.jpg",
+  "cropXYWH": [
+    280,
+    16,
+    64,
+    64
+  ],
+  "geometryFilteredSamples": 3924,
+  "medianRGB": [
+    133.0,
+    129.0,
+    124.0
+  ],
+  "adaptation": "visually inspected scan wall patch with original weathered tonality; mirrored continuous texture, reconstructed non-photographic shell"
+}

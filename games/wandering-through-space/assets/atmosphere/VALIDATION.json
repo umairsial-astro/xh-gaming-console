@@ -1,0 +1,684 @@
+{
+  "passed": true,
+  "checks": 1101,
+  "errors": [],
+  "asset_count": 97,
+  "world_count": 10,
+  "total_texture_bytes": 1651990,
+  "panorama_seams": [
+    {
+      "path": "panoramas/airless-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-low-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-low-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-high-day-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-high-twilight-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/airless-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/earth-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/mars-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/venus-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/titan-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/jupiter-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/saturn-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/uranus-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-low-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-low-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-high-day-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/neptune-high-twilight-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/synthetic-stars-mobile.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    },
+    {
+      "path": "panoramas/synthetic-stars-desktop.webp",
+      "horizontal_max_error_u8": 0,
+      "pole_rows_uniform": true
+    }
+  ],
+  "active_world_budgets": [
+    {
+      "world": "mercury",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 21058,
+      "rgba8_bytes_no_mips": 4200448,
+      "rgba8_bytes_with_mips_approx": 5600597
+    },
+    {
+      "world": "mercury",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 21058,
+      "rgba8_bytes_no_mips": 4200448,
+      "rgba8_bytes_with_mips_approx": 5600597
+    },
+    {
+      "world": "mercury",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 24030,
+      "rgba8_bytes_no_mips": 16783360,
+      "rgba8_bytes_with_mips_approx": 22377813
+    },
+    {
+      "world": "mercury",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 24030,
+      "rgba8_bytes_no_mips": 16783360,
+      "rgba8_bytes_with_mips_approx": 22377813
+    },
+    {
+      "world": "venus",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 55459,
+      "rgba8_bytes_no_mips": 5249024,
+      "rgba8_bytes_with_mips_approx": 6998698
+    },
+    {
+      "world": "venus",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 23909,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "venus",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 137605,
+      "rgba8_bytes_no_mips": 20977664,
+      "rgba8_bytes_with_mips_approx": 27970218
+    },
+    {
+      "world": "venus",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 30583,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "earth",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 77857,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "earth",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 25789,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "earth",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 358963,
+      "rgba8_bytes_no_mips": 33560576,
+      "rgba8_bytes_with_mips_approx": 44747434
+    },
+    {
+      "world": "earth",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 35399,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "moon",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 21058,
+      "rgba8_bytes_no_mips": 4200448,
+      "rgba8_bytes_with_mips_approx": 5600597
+    },
+    {
+      "world": "moon",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 21058,
+      "rgba8_bytes_no_mips": 4200448,
+      "rgba8_bytes_with_mips_approx": 5600597
+    },
+    {
+      "world": "moon",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 24030,
+      "rgba8_bytes_no_mips": 16783360,
+      "rgba8_bytes_with_mips_approx": 22377813
+    },
+    {
+      "world": "moon",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 24030,
+      "rgba8_bytes_no_mips": 16783360,
+      "rgba8_bytes_with_mips_approx": 22377813
+    },
+    {
+      "world": "mars",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 62987,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "mars",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 26925,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "mars",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 159419,
+      "rgba8_bytes_no_mips": 29366272,
+      "rgba8_bytes_with_mips_approx": 39155029
+    },
+    {
+      "world": "mars",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 38149,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "jupiter",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 81071,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "jupiter",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 25703,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "jupiter",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 364451,
+      "rgba8_bytes_no_mips": 33560576,
+      "rgba8_bytes_with_mips_approx": 44747434
+    },
+    {
+      "world": "jupiter",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 35155,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "saturn",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 80864,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "saturn",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 25690,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "saturn",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 363274,
+      "rgba8_bytes_no_mips": 33560576,
+      "rgba8_bytes_with_mips_approx": 44747434
+    },
+    {
+      "world": "saturn",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 35232,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "uranus",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 81460,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "uranus",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 25648,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "uranus",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 364882,
+      "rgba8_bytes_no_mips": 33560576,
+      "rgba8_bytes_with_mips_approx": 44747434
+    },
+    {
+      "world": "uranus",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 35052,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "neptune",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 81355,
+      "rgba8_bytes_no_mips": 7346176,
+      "rgba8_bytes_with_mips_approx": 9794901
+    },
+    {
+      "world": "neptune",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 25757,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "neptune",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 364719,
+      "rgba8_bytes_no_mips": 33560576,
+      "rgba8_bytes_with_mips_approx": 44747434
+    },
+    {
+      "world": "neptune",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 35043,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    },
+    {
+      "world": "titan",
+      "observer": "low",
+      "tier": "mobile",
+      "download_bytes": 58687,
+      "rgba8_bytes_no_mips": 5249024,
+      "rgba8_bytes_with_mips_approx": 6998698
+    },
+    {
+      "world": "titan",
+      "observer": "high",
+      "tier": "mobile",
+      "download_bytes": 23869,
+      "rgba8_bytes_no_mips": 6297600,
+      "rgba8_bytes_with_mips_approx": 8396800
+    },
+    {
+      "world": "titan",
+      "observer": "low",
+      "tier": "desktop",
+      "download_bytes": 140621,
+      "rgba8_bytes_no_mips": 20977664,
+      "rgba8_bytes_with_mips_approx": 27970218
+    },
+    {
+      "world": "titan",
+      "observer": "high",
+      "tier": "desktop",
+      "download_bytes": 30663,
+      "rgba8_bytes_no_mips": 25171968,
+      "rgba8_bytes_with_mips_approx": 33562624
+    }
+  ],
+  "scope": "Decoded file/provenance/data validation and budget arithmetic. Does not claim GPU/browser rendering or calibrated planetary radiometry.",
+  "runtime_domain_checks_passed": 40,
+  "preview_javascript_syntax": "pass",
+  "browser_visual_test": "not completed: inline preview navigation blocked by browser URL policy",
+  "preview_features": [
+    "world/context/quality selection",
+    "solar and yaw controls",
+    "exposure-controlled synthetic stars",
+    "cloud layer cards",
+    "paginated lazy texture gallery",
+    "on-demand browser texture decoding check"
+  ]
+}

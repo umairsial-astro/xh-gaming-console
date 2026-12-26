@@ -1,0 +1,15 @@
+{
+  "source": "USGS MSL Gale Orthophoto 25cm v3 product, existing exact local and context crops",
+  "credits": "Timothy Parker / Fred J. Calef III; NASA/JPL-Caltech / USGS Astrogeology Science Center / University of Arizona. USGS product use constraints none; credit authors.",
+  "sourceManifests": [
+    "../mars-gale-context/manifest.json",
+    "../mars-gale-local/manifest.json"
+  ],
+  "boundsRelativeM": [
+    -772.0,
+    -768.0,
+    764.0,
+    768.0
+  ],
+  "process": "768px visual interpolation (not new observations), measured 2m inner and 12m context, edge opacity feather and warm game tint (source grayscale)."
+}

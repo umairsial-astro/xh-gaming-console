@@ -1,0 +1,753 @@
+{
+  "schema_version": "1.0",
+  "worlds": [
+    {
+      "id": "mercury",
+      "label": "Mercury",
+      "family": "airless",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": false,
+      "horizon_scattering_enabled": false,
+      "weather_wind_enabled": false,
+      "surface_stars_occluded": false,
+      "cloud_layers": [],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": true,
+        "storm_wisps": false,
+        "ice_grains": false
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/mercury-day-night.png",
+      "science_source_ids": [
+        "mercury_exosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. Exosphere is too tenuous for ordinary sky scattering or weather; dust must follow ballistic contact motion with no wind.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "venus",
+      "label": "Venus",
+      "family": "venus",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": true,
+      "cloud_layers": [
+        {
+          "map": "venus-opaque-deck",
+          "type": "sulfuric-acid-clouds",
+          "relative_height": 0.5,
+          "opacity": 1,
+          "scroll": [
+            0.001,
+            0.0002
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": false
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/venus-low-day-mobile.webp",
+            "desktop": "panoramas/venus-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/venus-low-twilight-mobile.webp",
+            "desktop": "panoramas/venus-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/venus-high-day-mobile.webp",
+            "desktop": "panoramas/venus-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/venus-high-twilight-mobile.webp",
+            "desktop": "panoramas/venus-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/venus-day-night.png",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. Low viewpoint has opaque haze/clouds; no visible stars or crisp solar disc. High viewpoint explicitly means above the obscuring haze/deck.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": false,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "earth",
+      "label": "Earth",
+      "family": "earth",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "earth-low-cumulus",
+          "type": "water-droplet",
+          "relative_height": 0.25,
+          "opacity": 0.62,
+          "scroll": [
+            0.002,
+            0.0006
+          ]
+        },
+        {
+          "map": "earth-high-cirrus",
+          "type": "ice",
+          "relative_height": 0.8,
+          "opacity": 0.23,
+          "scroll": [
+            0.0007,
+            0.0002
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": true,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/earth-low-day-mobile.webp",
+            "desktop": "panoramas/earth-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/earth-low-twilight-mobile.webp",
+            "desktop": "panoramas/earth-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/earth-high-day-mobile.webp",
+            "desktop": "panoramas/earth-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/earth-high-twilight-mobile.webp",
+            "desktop": "panoramas/earth-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/earth-day-night.png",
+      "science_source_ids": [
+        "earth_scattering"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "moon",
+      "label": "Moon",
+      "family": "airless",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": false,
+      "horizon_scattering_enabled": false,
+      "weather_wind_enabled": false,
+      "surface_stars_occluded": false,
+      "cloud_layers": [],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": true,
+        "storm_wisps": false,
+        "ice_grains": false
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/airless-mobile.webp",
+            "desktop": "panoramas/airless-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/moon-day-night.png",
+      "science_source_ids": [
+        "moon_exosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. Exosphere is too tenuous for ordinary sky scattering or weather; dust must follow ballistic contact motion with no wind.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "mars",
+      "label": "Mars",
+      "family": "mars",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "mars-thin-ice",
+          "type": "water-or-CO2-ice-illustration",
+          "relative_height": 0.85,
+          "opacity": 0.22,
+          "scroll": [
+            0.0005,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": true,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/mars-low-day-mobile.webp",
+            "desktop": "panoramas/mars-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/mars-low-twilight-mobile.webp",
+            "desktop": "panoramas/mars-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/mars-high-day-mobile.webp",
+            "desktop": "panoramas/mars-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/mars-high-twilight-mobile.webp",
+            "desktop": "panoramas/mars-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/mars-day-night.png",
+      "science_source_ids": [
+        "mars_sunset"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "jupiter",
+      "label": "Jupiter",
+      "family": "jupiter",
+      "viewpoint": "cloud-top-atmosphere-only",
+      "walkable_ground": false,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "giant-banded-cloud",
+          "type": "conceptual-atmospheric-clouds",
+          "relative_height": 0.45,
+          "opacity": 0.57,
+          "scroll": [
+            0.0014,
+            0.0001
+          ]
+        },
+        {
+          "map": "earth-high-cirrus",
+          "type": "generic-upper-ice-cloud-shape",
+          "relative_height": 0.82,
+          "opacity": 0.18,
+          "scroll": [
+            -0.0004,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/jupiter-low-day-mobile.webp",
+            "desktop": "panoramas/jupiter-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/jupiter-low-twilight-mobile.webp",
+            "desktop": "panoramas/jupiter-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/jupiter-high-day-mobile.webp",
+            "desktop": "panoramas/jupiter-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/jupiter-high-twilight-mobile.webp",
+            "desktop": "panoramas/jupiter-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/jupiter-day-night.png",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. No land, landing or regolith surface. The low view is within a conceptual cloud-top region; high is above it.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "saturn",
+      "label": "Saturn",
+      "family": "saturn",
+      "viewpoint": "cloud-top-atmosphere-only",
+      "walkable_ground": false,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "giant-banded-cloud",
+          "type": "conceptual-atmospheric-clouds",
+          "relative_height": 0.45,
+          "opacity": 0.57,
+          "scroll": [
+            0.0014,
+            0.0001
+          ]
+        },
+        {
+          "map": "earth-high-cirrus",
+          "type": "generic-upper-ice-cloud-shape",
+          "relative_height": 0.82,
+          "opacity": 0.18,
+          "scroll": [
+            -0.0004,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/saturn-low-day-mobile.webp",
+            "desktop": "panoramas/saturn-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/saturn-low-twilight-mobile.webp",
+            "desktop": "panoramas/saturn-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/saturn-high-day-mobile.webp",
+            "desktop": "panoramas/saturn-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/saturn-high-twilight-mobile.webp",
+            "desktop": "panoramas/saturn-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/saturn-day-night.png",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. No land, landing or regolith surface. The low view is within a conceptual cloud-top region; high is above it. Rings are omitted because observer geometry was not specified.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "uranus",
+      "label": "Uranus",
+      "family": "uranus",
+      "viewpoint": "cloud-top-atmosphere-only",
+      "walkable_ground": false,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "giant-banded-cloud",
+          "type": "conceptual-atmospheric-clouds",
+          "relative_height": 0.45,
+          "opacity": 0.57,
+          "scroll": [
+            0.0014,
+            0.0001
+          ]
+        },
+        {
+          "map": "earth-high-cirrus",
+          "type": "generic-upper-ice-cloud-shape",
+          "relative_height": 0.82,
+          "opacity": 0.18,
+          "scroll": [
+            -0.0004,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/uranus-low-day-mobile.webp",
+            "desktop": "panoramas/uranus-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/uranus-low-twilight-mobile.webp",
+            "desktop": "panoramas/uranus-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/uranus-high-day-mobile.webp",
+            "desktop": "panoramas/uranus-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/uranus-high-twilight-mobile.webp",
+            "desktop": "panoramas/uranus-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/uranus-day-night.png",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. No land, landing or regolith surface. The low view is within a conceptual cloud-top region; high is above it.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "neptune",
+      "label": "Neptune",
+      "family": "neptune",
+      "viewpoint": "cloud-top-atmosphere-only",
+      "walkable_ground": false,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": false,
+      "cloud_layers": [
+        {
+          "map": "giant-banded-cloud",
+          "type": "conceptual-atmospheric-clouds",
+          "relative_height": 0.45,
+          "opacity": 0.57,
+          "scroll": [
+            0.0014,
+            0.0001
+          ]
+        },
+        {
+          "map": "earth-high-cirrus",
+          "type": "generic-upper-ice-cloud-shape",
+          "relative_height": 0.82,
+          "opacity": 0.18,
+          "scroll": [
+            -0.0004,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": false,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": true
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/neptune-low-day-mobile.webp",
+            "desktop": "panoramas/neptune-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/neptune-low-twilight-mobile.webp",
+            "desktop": "panoramas/neptune-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/neptune-high-day-mobile.webp",
+            "desktop": "panoramas/neptune-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/neptune-high-twilight-mobile.webp",
+            "desktop": "panoramas/neptune-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/neptune-day-night.png",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. No land, landing or regolith surface. The low view is within a conceptual cloud-top region; high is above it. Storms are fictional and undated; no permanent/current Great Dark Spot is implied. Palette is muted and uncalibrated.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": true,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    },
+    {
+      "id": "titan",
+      "label": "Titan",
+      "family": "titan",
+      "viewpoint": "surface-or-above-haze-concept",
+      "walkable_ground": true,
+      "ordinary_atmosphere": true,
+      "horizon_scattering_enabled": true,
+      "weather_wind_enabled": true,
+      "surface_stars_occluded": true,
+      "cloud_layers": [
+        {
+          "map": "titan-methane-cloud",
+          "type": "methane-clouds",
+          "relative_height": 0.7,
+          "opacity": 0.32,
+          "scroll": [
+            0.0004,
+            0.0001
+          ]
+        }
+      ],
+      "particles": {
+        "atmospheric_dust": true,
+        "ballistic_contact_dust": false,
+        "storm_wisps": true,
+        "ice_grains": false
+      },
+      "panoramas": {
+        "low": {
+          "day": {
+            "mobile": "panoramas/titan-low-day-mobile.webp",
+            "desktop": "panoramas/titan-low-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/titan-low-twilight-mobile.webp",
+            "desktop": "panoramas/titan-low-twilight-desktop.webp"
+          }
+        },
+        "high": {
+          "day": {
+            "mobile": "panoramas/titan-high-day-mobile.webp",
+            "desktop": "panoramas/titan-high-day-desktop.webp"
+          },
+          "twilight": {
+            "mobile": "panoramas/titan-high-twilight-mobile.webp",
+            "desktop": "panoramas/titan-high-twilight-desktop.webp"
+          }
+        }
+      },
+      "lighting_ramp": "luts/titan-day-night.png",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "RGB palette",
+        "cloud formation/coverage/relative height/speed",
+        "optical thickness",
+        "solar glow width",
+        "exposure",
+        "observer altitude transitions"
+      ],
+      "limitations": "No measured radiance, real-time weather, true-color calibration or absolute altitude. Relative height is an artistic layer ordering only. Low viewpoint has opaque haze/clouds; no visible stars or crisp solar disc. High viewpoint explicitly means above the obscuring haze/deck.",
+      "star_rules": {
+        "catalog": "synthetic",
+        "exposure_required": true,
+        "low_observer_allowed": false,
+        "high_observer_allowed": true,
+        "daylight_default_gain": 0
+      }
+    }
+  ]
+}
