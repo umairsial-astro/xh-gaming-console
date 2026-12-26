@@ -1,0 +1,70 @@
+/* Only the content areas scroll; titles, real close buttons and map tabs stay
+ * outside those scroll containers, not overlaid on map/inventory content. */
+#surface-map,#surface-inventory{--dialog-top:max(12px,env(safe-area-inset-top));--dialog-bottom:max(12px,env(safe-area-inset-bottom));--dialog-left:max(12px,env(safe-area-inset-left));--dialog-right:max(12px,env(safe-area-inset-right));padding:var(--dialog-top) var(--dialog-right) var(--dialog-bottom) var(--dialog-left);overflow:hidden;overscroll-behavior:contain;place-items:center;background:#000c}
+#surface-map .map-dialog[data-astro-layout],#surface-inventory>.world-dialog{display:flex;flex-direction:column;min-width:0;min-height:0;width:min(760px,100%);height:min(830px,calc(100dvh - var(--dialog-top) - var(--dialog-bottom)));max-height:100%;padding:0;overflow:hidden;overscroll-behavior:contain;background:linear-gradient(150deg,#27292b,#111213 44%,#0a0b0c);color:#eceeed;border:1px solid #727579;border-radius:8px}
+#surface-map .map-dialog[data-astro-open]{width:min(1150px,100%)}
+#surface-map [data-astro-top],#surface-inventory .world-dialog>header{flex:0 0 auto;min-width:0;background:#17191b;padding:12px 16px 10px;border-bottom:1px solid #ffffff24;box-shadow:none}
+#surface-map [data-astro-top]>header,#surface-inventory .world-dialog>header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:static;top:auto;margin:0;padding:0 0 9px;border:0}
+#surface-inventory .world-dialog>header{padding:12px 16px;border-bottom:1px solid #ffffff24}
+#surface-map [data-astro-top]>header>div,#surface-inventory .world-dialog>header>div{min-width:0}
+#surface-map #map-title,#surface-inventory .world-dialog h2{font-size:clamp(19px,2.5vw,25px);line-height:1.1;margin:4px 0 0;overflow-wrap:anywhere}
+#surface-map #map-subtitle,#surface-inventory .world-dialog>header small{font-size:10px;color:#bdc3c7;letter-spacing:.07em;line-height:1.25;overflow-wrap:anywhere}
+#map-close,#inventory-close{height:44px;min-height:44px;width:44px;min-width:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:6px;border:1px solid #81868a;background:#26282b;color:#f8f9fa;font-size:25px;font-weight:650;line-height:1;touch-action:manipulation}
+#map-close:hover,#inventory-close:hover{background:#44484b}
+#surface-map [data-astro-tabs]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;min-width:0;background:transparent;padding:0}
+#surface-map [data-astro-tabs]:has(>[data-map-scope="region"][hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+#surface-map [data-astro-tabs] button{min-width:0;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;padding:5px 8px;font-size:12px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center;border:1px solid #85898d;background:#27292c;color:#eff0f1;border-radius:5px;touch-action:manipulation}
+#surface-map [data-astro-tabs] button[aria-pressed="true"]{background:#e7e9ea;color:#101112;border-color:#fff;font-weight:750}
+#surface-map [data-astro-tabs] button:focus-visible,#map-close:focus-visible,#inventory-close:focus-visible,#settings-back:focus-visible,#guide-back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#surface-map [data-astro-direct] #map-scale{display:none!important}
+#surface-map [data-astro-local],#surface-map [data-astro-content],#inventory-items{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:13px 16px 18px;scroll-padding-top:10px;scroll-padding-bottom:16px}
+#surface-map [data-astro-local][hidden],#surface-map [data-astro-content][hidden]{display:none!important}
+#surface-map [data-astro-context]{min-width:0;margin:0 0 10px;padding:10px 12px;background:#1c1e20;border:1px solid #565b60;border-radius:5px;color:#e2e4e5;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#surface-map [data-astro-context] button{min-height:44px}
+#surface-map [data-astro-mount]{min-width:0;width:100%}
+#surface-map #large-map{display:block;margin:0 auto 12px;width:min(100%,660px);height:auto;max-width:100%;aspect-ratio:auto}
+#surface-map .waypoint-form input,#surface-map .waypoint-form button,#surface-map #clear-waypoint{min-height:44px}
+#inventory-items{padding-top:5px}
+#inventory-items .inventory-row{min-width:0}
+#inventory-items .inventory-row>*{min-width:0;overflow-wrap:anywhere}
+#inventory-items .equipment-actions button,#inventory-items .machine-controls button{min-height:44px!important}
+#inventory-items .equipment-actions{flex-wrap:wrap}
+body:is([data-screen="settings"],[data-screen="guide"]){overflow:hidden;overscroll-behavior:none}
+body:is([data-screen="settings"],[data-screen="guide"]) #app{height:100dvh;min-height:0;overflow:hidden}
+body:is([data-screen="settings"],[data-screen="guide"]) .stage{min-height:0;align-items:stretch;justify-content:center;overflow:hidden}
+body:is([data-screen="settings"],[data-screen="guide"]) .top,body:is([data-screen="settings"],[data-screen="guide"]) .bottom{flex:0 0 auto}
+#settings,#guide{display:flex;flex-direction:column;min-height:0;min-width:0;height:100%;max-height:100%;overflow:hidden;margin:auto;padding:0}
+#settings[hidden],#guide[hidden]{display:none!important}
+#settings .settings-panel-header,#guide .archive-header{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;min-width:0;background:#17191b;border-bottom:1px solid #ffffff24;padding:12px 17px;margin:0;border-radius:6px 6px 0 0}
+#settings .settings-panel-header>div,#guide .archive-header>div{min-width:0}
+#settings .settings-panel-header h2,#guide .archive-header h2{font-size:clamp(20px,3vw,31px);margin:3px 0 0;line-height:1.1}
+#settings .settings-panel-header .eyebrow,#guide .archive-header .eyebrow{font-size:10px;margin:0}
+#settings-back,#guide-back{min-height:44px;min-width:92px;flex:0 0 auto;padding:8px 13px;white-space:nowrap}
+#settings .settings-scroll,#guide .guide-scroll{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:14px 17px 20px;scroll-padding-block:12px}
+#settings .settings-scroll :is(select,input,button,a),#guide .guide-scroll :is(select,input,button,a){scroll-margin-block:12px}
+#guide .guide-scroll .archive-body{min-width:0}
+@media(max-width:600px){
+ #surface-map [data-astro-top],#surface-inventory .world-dialog>header{padding:8px 10px}
+ #surface-map [data-astro-tabs]{gap:4px}
+ #surface-map [data-astro-tabs] button{font-size:10px;padding:4px 3px}
+ #surface-map [data-astro-local],#surface-map [data-astro-content],#inventory-items{padding:9px 10px 14px}
+ #settings .settings-panel-header,#guide .archive-header{padding:9px 11px}
+ #settings .settings-scroll,#guide .guide-scroll{padding:10px 11px 16px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape="true"] #surface-map,html[data-mobile-landscape="true"] #surface-inventory{--dialog-top:max(8px,env(safe-area-inset-top));--dialog-bottom:max(8px,env(safe-area-inset-bottom));--dialog-left:max(10px,env(safe-area-inset-left));--dialog-right:max(10px,env(safe-area-inset-right))}
+ html[data-mobile-landscape="true"] #surface-map .map-dialog[data-astro-layout],html[data-mobile-landscape="true"] #surface-inventory>.world-dialog{height:calc(100dvh - var(--dialog-top) - var(--dialog-bottom));max-height:100%;padding:0;width:min(760px,100%)}
+ html[data-mobile-landscape="true"] #surface-map .map-dialog[data-astro-open]{width:min(1150px,100%)}
+ html[data-mobile-landscape="true"] #surface-map [data-astro-top],html[data-mobile-landscape="true"] #surface-inventory .world-dialog>header{padding:6px 10px}
+ html[data-mobile-landscape="true"] #surface-map [data-astro-top]>header{padding:0 0 5px;margin:0}
+ html[data-mobile-landscape="true"] #surface-map [data-astro-top]>header,html[data-mobile-landscape="true"] #surface-inventory .world-dialog>header{position:static;top:auto}
+ html[data-mobile-landscape="true"] #surface-map #map-title,html[data-mobile-landscape="true"] #surface-inventory .world-dialog h2{font-size:18px}
+ html[data-mobile-landscape="true"] #surface-map [data-astro-tabs] button{min-height:44px;font-size:11px}
+ html[data-mobile-landscape="true"] #surface-map [data-astro-local],html[data-mobile-landscape="true"] #surface-map [data-astro-content],html[data-mobile-landscape="true"] #inventory-items{padding:8px 10px 14px}
+ html[data-mobile-landscape="true"] #surface-map #large-map{width:auto;height:auto;max-height:clamp(116px,calc(100dvh - 142px),245px);max-width:100%;aspect-ratio:auto}
+ html[data-mobile-landscape="true"] #settings,html[data-mobile-landscape="true"] #guide{padding:0;margin:auto}
+ html[data-mobile-landscape="true"] #settings .settings-panel-header,html[data-mobile-landscape="true"] #guide .archive-header{padding:5px 10px}
+ html[data-mobile-landscape="true"] #settings .settings-scroll,html[data-mobile-landscape="true"] #guide .guide-scroll{padding:8px 10px 14px}
+}
+
+@media(max-width:440px){#surface-map [data-astro-tabs]{grid-template-columns:repeat(3,minmax(0,1fr))}#surface-map [data-astro-tabs]:has(>[data-map-scope="region"][hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}#surface-map [data-astro-tabs] button{min-height:44px;font-size:11px;overflow-wrap:anywhere}}

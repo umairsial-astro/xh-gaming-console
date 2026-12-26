@@ -17,7 +17,7 @@ import {manualPlanetFrame,makeContinuityGlobe} from '../src/mars-geo-continuity-
 import {setWaypoint,mapSpec,projectRadar,unprojectRadar,Radar} from '../src/radar-mars-v119.mjs';
 import {geologyCacheStats} from '../src/astra-geology-layout-v127.mjs';
 const file=await readFile(new URL('../assets/mars-regional-32ppd/mola32-height.bin',import.meta.url));for(let i=0;i<704;i+=13)for(let j=0;j<704;j+=11)assert.equal(continentalNativeSample(i,j),file.readInt16LE((i*704+j)*2));
-assert.equal(ENV.extentM,500080);assert.equal(2*ENV.extentM/ENV.terrainSegments,2.375);let maxError=0;
+assert.equal(ENV.extentM,3999880);assert.equal(2*ENV.extentM/ENV.terrainSegments,2.375);let maxError=0;
 for(let x=-11400;x<=11400;x+=380)for(let z=-11400;z<=11400;z+=380){maxError=Math.max(maxError,Math.abs(terrainHeight(x,z)-oldTerrain(x,z)));}assert(maxError<1e-7);
 for(let x=-500080;x<=500080;x+=50008)for(let z=-500080;z<=500080;z+=50008){assert(Number.isFinite(terrainHeight(x,z)));const p=galeCoordinates(x,z),q=galeLocalOffset(p.latitudeDeg,p.longitudeDeg);assert(Math.hypot(q[0]-x,q[1]-z)<.01);assert(continentalElevationAt(p.latitudeDeg,p.longitudeDeg)!==null);}
 assert(Math.abs(expandedGaleHeight(11400.01,0)-expandedGaleHeight(11399.99,0))<.1);

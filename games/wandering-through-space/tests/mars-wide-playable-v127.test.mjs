@@ -9,10 +9,10 @@ import {wideElevationAt,expandedGaleHeight,playableCoverageAt,REGION_PLAYABLE} f
 import {buildLandscape,regionTile} from '../src/surface-art-mars-rigid-v122.mjs';
 import {makeMission,saveSlot,loadSlot} from '../src/state-mars-v119.mjs';
 import {setWaypoint,mapSpec,projectRadar,unprojectRadar,Radar} from '../src/radar-mars-v119.mjs';
-assert.equal(ENV.extentM,500080);assert.equal(2*ENV.extentM/ENV.terrainSegments,2.375);let error=0;
+assert.equal(ENV.extentM,3999880);assert.equal(2*ENV.extentM/ENV.terrainSegments,2.375);let error=0;
 for(let x=-608;x<=608;x+=19)for(let z=-608;z<=608;z+=19){const a=terrainHeight(x,z),b=oldTerrain(x,z);error=Math.max(error,Math.abs(a-b));assert(Math.abs(a-b)<1e-8);}
 for(let x=-11400;x<=11400;x+=760)for(let z=-11400;z<=11400;z+=760)assert(Number.isFinite(terrainHeight(x,z)));
-assert.equal(playableCoverageAt(7000,0).nominalSpacingM,463.08357440082983);assert(playableCoverageAt(11401,0).playable&&!playableCoverageAt(500081,0).playable);
+assert.equal(playableCoverageAt(7000,0).nominalSpacingM,463.08357440082983);assert(playableCoverageAt(11401,0).playable&&playableCoverageAt(500081,0).playable&&!playableCoverageAt(3999881,0).playable);
 assert(Math.abs(expandedGaleHeight(608.01,0)-expandedGaleHeight(607.99,0))<.1);
 const m=ensureSurface(makeMission());Object.assign(m.surface.rover,{x:600,z:0,yawRad:-Math.PI/2,driving:true,speedMps:0,chargePercent:100,cabinReserveSeconds:21600});m.player.positionM=[600,terrainHeight(600,0),0];
 for(let i=0;i<1800;i++)stepSurface(m,{forward:1},1/60);

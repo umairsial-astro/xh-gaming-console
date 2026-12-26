@@ -1,0 +1,2 @@
+# Surveyor galley
+Original fictional game prop models authored in Blender 4.3.2 for X HORIZON / Wandering Through Space, December 2026. All mesh geometry and material colors generated locally; no external meshes, textures, logos or sound. Source editable Blender file, generation script and original GLB included. Runtime uses gameplay-only existing water and meal state; not a real potable-water engineering design, nor a claim of flight-qualified machinery.

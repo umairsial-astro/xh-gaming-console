@@ -1,0 +1,12 @@
+import DATA from '../assets/mars-global-4ppd/mola4-grid-v132.mjs';
+// 8,000km map remains a bounded, single Gale-centred geodesic chart, not a
+// full-sphere traversal. Preserve identical 2.375m terrain lattice alignment.
+const MACRO=152,TILE=38;
+const extentM=Math.floor(4000000/MACRO)*MACRO;
+export const BROAD_MARS=Object.freeze({extentM,tileM:TILE,segments:extentM*2/2.375,coarseNativeM:14818.67,source:'NASA MGS MOLA MEGDR 4ppd global raster; interpolated terrain'});
+const [W,H]=DATA.grid,raw=Uint8Array.from(atob(DATA.data),c=>c.charCodeAt(0)),heights=new Int16Array(W*H);let p=0;
+for(let j=0;j<H;j++){let last=0;for(let i=0;i<W;i++){let u=0,b,shift=0;do{if(p>=raw.length||shift>21)throw Error('Invalid global source bytes');b=raw[p++];u|=(b&127)<<shift;shift+=7;}while(b&128);last+=(u>>>1)^-(u&1);if(last< -32768||last>32767)throw Error('Invalid elevation');heights[j*W+i]=last;}}
+if(p!==raw.length)throw Error('Extra global source bytes');
+const wrap=(x,n)=>((x%n)+n)%n;
+export function globalNativeSample(row,col){return row>=0&&row<H&&col>=0&&col<W?heights[row*W+col]:null;}
+export function globalMolaElevation(lat,lon){if(!Number.isFinite(lat+lon)||Math.abs(lat)>90)return null;const x=wrap(lon+180,360)*4-.5,y=Math.max(0,Math.min(H-1,(90-lat)*4-.5)),i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=wrap(i,W),b=wrap(i+1,W),k=Math.min(H-1,j+1);return (heights[j*W+a]*(1-u)+heights[j*W+b]*u)*(1-v)+(heights[k*W+a]*(1-u)+heights[k*W+b]*u)*v;}

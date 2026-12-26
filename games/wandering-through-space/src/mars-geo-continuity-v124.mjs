@@ -1,3 +1,4 @@
+import {CONTINENTAL} from './mars-global-source-v129.mjs';
 import {expandedGaleHeight,REGION_PLAYABLE} from './gale-wide-height-v126.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {sampleElevation} from './astra-planets-v104.mjs';
@@ -36,7 +37,7 @@ export function makeContinuityGlobe(grid,{software=false,radius=100,wide=null,an
  for(let i=0;i<=div;i++)lons.push(-180+i*360/div);for(let i=0;i<=div/2;i++)lats.push(90-i*360/div);
  for(const range of [[768,software?48:24],[6144,software?768:384],[36000,software?6000:3000]])for(let m=-range[0];m<=range[0];m+=range[1]){lons.push(SITE.lon+m/REF_R/RAD);lats.push(SITE.lat-m/REF_R/RAD);}
  for(const x of [LOCAL_ORTHO.left,LOCAL_ORTHO.right,CTX_ORTHO.left,CTX_ORTHO.right])lons.push(SITE.lon+x/REF_R/RAD);for(const z of [LOCAL_ORTHO.top,LOCAL_ORTHO.bottom,CTX_ORTHO.top,CTX_ORTHO.bottom])lats.push(SITE.lat-z/REF_R/RAD);
- for(let d=-REGION_PLAYABLE.extentM;d<=REGION_PLAYABLE.extentM;d+=software?100000:50000){lons.push(galeCoordinates(d,0).longitudeDeg);lats.push(galeCoordinates(0,d).latitudeDeg);}
+ for(let d=-CONTINENTAL.extentM;d<=CONTINENTAL.extentM;d+=software?100000:50000){lons.push(galeCoordinates(d,0).longitudeDeg);lats.push(galeCoordinates(0,d).latitudeDeg);}
  if(anchor&&Number.isFinite(anchor.x+anchor.z))for(const range of [[768,software?48:24],[6144,software?768:384]])for(let m=-range[0];m<=range[0];m+=range[1]){lons.push(galeCoordinates(anchor.x+m,anchor.z).longitudeDeg);lats.push(galeCoordinates(anchor.x,anchor.z+m).latitudeDeg);}
  const unique=(a,descending=false)=>[...new Set(a.map(n=>+n.toFixed(10)))].sort((a,b)=>descending?b-a:a-b);
  const X=unique(lons),Y=unique(lats,true),p=[],uv=[],ind=[],vec=new T.Vector3();

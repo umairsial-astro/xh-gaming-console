@@ -1,7 +1,8 @@
+import {BROAD_MARS,globalMolaElevation} from './mars-global-mola4-v132.mjs';
 import {CONTINENTAL,continentalElevationAt} from './mars-global-source-v129.mjs';
 import DATA from '../assets/mars-wide-playable/mola-grid-v126.mjs';
 import {GALE_SITE,measuredGaleHeight,galeCoordinates} from './gale-measured-terrain-v118.mjs';
-export const REGION_PLAYABLE=Object.freeze({extentM:CONTINENTAL.extentM,tileM:38,segments:CONTINENTAL.segments,localSurveyM:152,legacyExtentM:608,priorRegionExtentM:11400,source:'NASA MOLA 32ppd continental / 128ppd Gale / USGS local DEM',nominalBroadSpacingM:CONTINENTAL.nominalSpacingM});
+export const REGION_PLAYABLE=Object.freeze({extentM:BROAD_MARS.extentM,tileM:38,segments:BROAD_MARS.segments,localSurveyM:152,legacyExtentM:608,priorRegionExtentM:11400,source:'NASA MOLA4 global-derived broad chart / MOLA32 continental / MOLA128 Gale / USGS local DEM',nominalBroadSpacingM:BROAD_MARS.coarseNativeM,nominalContinentalSpacingM:CONTINENTAL.nominalSpacingM});
 const [W,H]=DATA.grid,[west,south,east,north]=DATA.bounds;
 const bytes=Uint8Array.from(atob(DATA.height),x=>x.charCodeAt(0)),buf=new DataView(bytes.buffer),heights=new Float32Array(W*H);
 for(let i=0;i<heights.length;i++){heights[i]=buf.getFloat32(i*4,true);if(!Number.isFinite(heights[i]))throw Error('Invalid MOLA wide source');}
@@ -28,8 +29,13 @@ function originalGaleHeight(x,z){
 export function expandedGaleHeight(x,z){
  if(!Number.isFinite(x+z))return null;const d=Math.max(Math.abs(x),Math.abs(z)),old=originalGaleHeight(x,z);
  if(d<=11400&&old!==null)return old;
- const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);if(b===null)return old;
- const continental=b-GALE_SITE.datumElevationM;
+ const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);const low=globalMolaElevation(geo.latitudeDeg,geo.longitudeDeg);if(low===null)return old;
+ const global=low-GALE_SITE.datumElevationM;
+ if(b===null)return global;
+ // The native 32ppd window covers 22 degrees. Retain the entire old 1000km
+ // chapter; smoothly fade only outside it and inside actual source bounds.
+ const [W,S,E,N]=[126.375,-15.59375,148.375,6.40625],edge=Math.min(geo.longitudeDeg-W,E-geo.longitudeDeg,geo.latitudeDeg-S,N-geo.latitudeDeg),blend=d<=CONTINENTAL.extentM?1:smooth(edge/.9);
+ const continental=global+(b-GALE_SITE.datumElevationM-global)*blend;
  if(old!==null&&d<15400)return old+(continental-old)*smooth((d-11400)/4000);
  return continental;
 }
@@ -39,5 +45,7 @@ export function playableCoverageAt(x,z){
  if(d<=128)return {playable:true,source:'USGS local Gale 2m/12m detail',nominalSpacingM:2};
  if(d<=608)return {playable:true,source:'USGS Gale context',nominalSpacingM:12};
  if(d<=11400)return {playable:true,source:'NASA MOLA 128ppd coarse Gale region',nominalSpacingM:DATA.spacingM};
- return {playable:true,source:d<15400?'MOLA 128/32ppd source seam':'NASA MOLA continental 32ppd (coarse interpolated game ground)',nominalSpacingM:CONTINENTAL.nominalSpacingM};
+ const geo=galeCoordinates(x,z);if(d<=CONTINENTAL.extentM)return {playable:true,source:d<15400?'MOLA 128/32ppd source seam':'NASA MOLA continental 32ppd (coarse interpolated game ground)',nominalSpacingM:CONTINENTAL.nominalSpacingM};
+ if(continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg)!==null)return {playable:true,source:'MOLA32 / global MOLA4 coarse source seam',nominalSpacingM:BROAD_MARS.coarseNativeM};
+ return {playable:true,source:'NASA MOLA global 4ppd (14.8km native; coarse interpolated game ground)',nominalSpacingM:BROAD_MARS.coarseNativeM};
 }

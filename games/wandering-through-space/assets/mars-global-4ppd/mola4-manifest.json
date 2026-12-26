@@ -1,0 +1,27 @@
+{
+  "grid": [
+    1440,
+    720
+  ],
+  "source": "NASA MGS MOLA MEGDR 4 pixels per degree global elevation",
+  "sourceUrl": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg004/megt90n000cb.img",
+  "sourceSHA256": "25f16fb7aaf857898dcf98bc4f841341a24f8b9f7e98453ca083bc45d897ca2c",
+  "intermediatePNG_SHA256": "9015404d7c7eaa65592e3899d9ff2b43c6c78261d31672f43151ceb5be214ec2",
+  "derivativeSignedLE_SHA256": "dc13be36a6e08181b9db3abdfa5eaea962772c2da3bff0e8563f00bf14babd24",
+  "encodingSHA256": "447af7cf4dad9548e07b0612957d0d1a8c17f710692f9d0ccae993bd08f450cf",
+  "rangeM": [
+    -8068,
+    21134
+  ],
+  "nominalSpacingM": 14818.67,
+  "bounds": [
+    -180,
+    -90,
+    180,
+    90
+  ],
+  "coverage": "global source raster; playable chart bounded and coarse; no whole sphere navigation claim",
+  "author": "NASA/MOLA Science Team, NASA PDS Geosciences Node; derivative from user-provided verified Astra source pack",
+  "encoding": "exact signed int16 metre samples, row reset signed delta zigzag unsigned varint; no resampling",
+  "bytes": 1345051
+}
