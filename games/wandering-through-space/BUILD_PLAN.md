@@ -22,8 +22,9 @@ GitHub Pages free published site size limit 1 GB and soft bandwidth 100 GB/month
 Namespace xh.wandering-through-space.v1. Three user-chosen local slots, explicit overwrite confirmation, JSON version + timestamp. No real account data, calls to external server, analytics or database; local storage may be partitioned by embedded browser. Preserve old saves across builds via tested migrations, document if incompatible. Catalog is unchanged until complete.
 ## Sources (initial, no third-party assets copied yet)
 - NASA Planetary Fact Sheet: https://nssdc.gsfc.nasa.gov/planetary/factsheet/ ; notes https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html
+- NASA Spacewalk Spacesuit Basics: https://www.nasa.gov/centers-and-facilities/johnson/spacewalk-spacesuit-basics/ ; pressure garment and PLSS overview.
 - NASA Black Holes: https://science.nasa.gov/universe/black-holes/ ; event horizon boundary.
-- ESA Gaia mission: https://www.esa.int/Science_Exploration/Space_Science/Gaia ; retrieve exact catalog releases, epoch, and quality flags before publishing data.
+- ESA Gaia mission: https://www.esa.int/articles/about-us/directorates/science/frequently-asked-questions-about-gaia ; retrieve exact catalog releases, epoch, and quality flags before publishing data.
 - GitHub Pages limits: https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits .
 - For assets record exact source, creator, terms, derivations, and usage; NASA insignia/logos restricted, no assumption all NASA-linked media are public domain. Use original menu canvas/CSS art.
 ## Build log
