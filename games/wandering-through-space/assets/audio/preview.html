@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA — Original sound effects</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#08090b;color:#e7e9ed}*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:40px 26px 60px}.eyebrow{font-size:11px;letter-spacing:.22em;color:#9097a1}h1{font-size:clamp(32px,5vw,58px);line-height:1.05;letter-spacing:-.055em;font-weight:500;margin:18px 0}p{line-height:1.65;color:#aeb5bf;max-width:860px}.intro{display:flex;align-items:end;justify-content:space-between;gap:24px}.small{font-size:12px}.controls{position:sticky;top:0;z-index:2;background:#101217f5;border:1px solid #30343d;border-radius:14px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:16px;margin:28px 0 16px;backdrop-filter:blur(12px)}button,select{font:inherit;font-size:13px;border:1px solid #454b56;border-radius:8px;padding:11px 14px;background:#20242c;color:#f3f5f8}button{cursor:pointer}button.primary{background:#f4f5f7;color:#111;border-color:#f4f5f7}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}button:disabled{opacity:.35;cursor:not-allowed}label{font-size:12px;color:#aeb5bf}input{accent-color:#c9ced8;width:110px;vertical-align:middle}#status{min-height:24px;font-size:13px;color:#ccd1d9}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:20px}.card{border:1px solid #282d36;border-radius:14px;background:linear-gradient(145deg,#181b21,#0e1014);padding:22px;min-height:270px;display:flex;flex-direction:column}.cat{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:#939ba7}.card h2{font-size:20px;font-weight:500;line-height:1.25;margin:13px 0 8px}.meta{font-size:12px;color:#aeb5bf;line-height:1.65}.route{font-size:12px;color:#d6dbe3;margin:16px 0}.gate{font-size:11px;border-top:1px solid #303640;padding-top:13px;margin-top:auto;color:#929aa7}.gate.open{color:#eff3fa}.actions{display:flex;gap:8px;margin-top:16px}.actions button{padding:9px 12px;font-size:12px}.note{border-left:2px solid #555f70;padding-left:18px;margin-top:28px}a{color:#e7eaf1;text-underline-offset:3px}footer{margin-top:38px;border-top:1px solid #282d36;padding-top:20px;color:#818b99;font-size:12px}@media(max-width:600px){main{padding:25px 16px}.intro{display:block}.controls{position:static;align-items:stretch}.controls select{max-width:100%;width:100%}.controls label{flex:1}#grid{grid-template-columns:1fr}.card{min-height:250px}}
+</style>
+</head>
+<body><main>
+<div class="intro"><div><div class="eyebrow">X HORIZON / ASTRA / AUDIO 01</div><h1>Space has boundaries.<br>So does its sound.</h1></div><div class="small" id="stats">Loading asset manifest…</div></div>
+<p>Original non-musical effects for the suit, the cabin and the world outside. Choose a listening context to hear only sources with a valid transmission path. A detached observer in vacuum hears silence.</p>
+<div class="controls">
+<button id="enable" class="primary">Enable audio</button><button id="stop">Stop all</button>
+<label>Listening context <select id="context">
+<option value="vacuum">Exterior / vacuum — silent</option>
+<option value="suit">Suit / vacuum / ground contact</option>
+<option value="cabin">Pressurized cabin / hull contact</option>
+<option value="airlock">Pressurized airlock / active gas path</option>
+<option value="atmosphere">Exterior / atmosphere</option>
+<option value="mic">Suit / atmosphere / external microphone</option>
+</select></label>
+<label>Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.65" aria-label="Master audio volume"></label>
+</div>
+<div id="status" role="status" aria-live="polite">Choose a context, then enable audio.</div>
+<section id="grid" aria-label="Sound effects"></section>
+<p class="note small">Auditory review remains open: these files passed decoding, clipping and loop-boundary checks, but this generation environment could not play sound back to the reviewer. Listen to source identity, unwanted tonal content and at least three repeats before approving the sounds for production. Every file is original generated sound design; none is a NASA recording or a calibrated acoustic reconstruction.</p>
+<footer><a href="README.md">Integration guide</a> · <a href="manifest.json">Asset metadata</a> · <a href="CREDITS.md">Credits and science</a> · <a href="validation.json">Technical verification</a><br><br>Audio starts only after your interaction. This review page does not change the game's live mix.</footer>
+</main>
+<script type="module">
+import { AstraAudioPack, canPlay } from './audio-pack.mjs';
+const pack=new AstraAudioPack(), active=new Map(), starts=new Map(), buttons=[];
+const contexts={
+vacuum:{medium:'vacuum',listener:'external'},
+suit:{medium:'vacuum',listener:'suit',groundContact:true},
+cabin:{medium:'vacuum',listener:'cabin',cabinPressurized:true,hullContact:true},
+airlock:{medium:'vacuum',listener:'cabin',cabinPressurized:true,hullContact:true,gasPath:true},
+atmosphere:{medium:'atmosphere',listener:'external'},
+mic:{medium:'atmosphere',listener:'suit',externalMic:true,groundContact:true},
+};
+const routeNames={suit_internal:'Inside the suit',suit_ground_contact:'Boot → suit contact',cabin_air:'Pressurized cabin air',hull_contact:'Direct hull contact',pressurized_gas_path:'Airlock gas path',atmospheric_air:'Atmospheric air / microphone'};
+const status=document.querySelector('#status'), enable=document.querySelector('#enable');
+let unlocked=false;
+function update(){
+ pack.setContext(contexts[document.querySelector('#context').value]);
+ for(const item of buttons){const okay=canPlay(item.asset,pack.context);item.gate.textContent=okay?'Transmission path available':'Muted — no matching transmission path';item.gate.classList.toggle('open',okay);item.play.disabled=!okay||!unlocked;item.once.disabled=!okay||!unlocked;}
+}
+document.querySelector('#context').addEventListener('change',()=>{pack.stopAll();active.clear();update();status.textContent='Listening context updated. Existing sounds stopped.';});
+enable.addEventListener('click',async()=>{try{await pack.unlock();pack.setVolume(Number(document.querySelector('#volume').value));unlocked=true;enable.textContent='Audio enabled';update();status.textContent='Audio enabled. Start a loop or play one cycle.';}catch(e){status.textContent=e.message;}});
+document.querySelector('#stop').addEventListener('click',()=>{pack.stopAll();active.clear();status.textContent='All audio stopped, including pending starts.';});
+document.querySelector('#volume').addEventListener('input',e=>pack.setVolume(Number(e.target.value)));
+try{
+ await pack.init();const m=pack.manifest;
+ document.querySelector('#stats').textContent=`${m.assets.length} original effects · ${(m.total_download_bytes/1024/1024).toFixed(2)} MiB compressed`;
+ for(const asset of m.assets){
+  const card=document.createElement('article');card.className='card';
+  const cat=document.createElement('div');cat.className='cat';cat.textContent=asset.category;card.append(cat);
+  const h=document.createElement('h2');h.textContent=asset.name;card.append(h);
+  const info=document.createElement('div');info.className='meta';info.textContent=`${asset.duration_seconds.toFixed(2)} s · ${asset.channels===1?'Mono':'Stereo'} · ${(asset.download_bytes/1024).toFixed(0)} KiB`;
+  card.append(info);
+  const detail=document.createElement('div');detail.className='meta';detail.textContent=asset.loop.kind==='continuous'?'Continuous texture / crossfaded loop':asset.loop.kind==='event_cycle'?'Complete event / quiet repeat interval':'Walking sequence / quiet-edge repeat';card.append(detail);
+  const route=document.createElement('div');route.className='route';route.textContent=asset.routes.map(r=>routeNames[r]).join(' or ');card.append(route);
+  const gate=document.createElement('div');gate.className='gate';card.append(gate);
+  const actions=document.createElement('div');actions.className='actions';
+  const play=document.createElement('button');play.textContent='Loop';const once=document.createElement('button');once.textContent='One cycle';const stop=document.createElement('button');stop.textContent='Stop';
+  async function start(loop){const sequence=(starts.get(asset.id)||0)+1;starts.set(asset.id,sequence);try{active.get(asset.id)?.stop();const voice=await pack.play(asset.id,{loop});if(sequence!==starts.get(asset.id)){voice?.stop(0);return;}if(voice){active.set(asset.id,voice);status.textContent=`Playing ${asset.name}${loop?' in a loop':''}.`;}else status.textContent='Playback was cancelled or blocked by the transmission context.';}catch(e){status.textContent=e.message;}}
+  play.addEventListener('click',()=>start(true));once.addEventListener('click',()=>start(false));stop.addEventListener('click',()=>{starts.set(asset.id,(starts.get(asset.id)||0)+1);active.get(asset.id)?.stop();active.delete(asset.id);});
+  actions.append(play,once,stop);card.append(actions);document.querySelector('#grid').append(card);buttons.push({asset,play,once,gate});
+ }
+ update();
+}catch(e){status.textContent=e.message;}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pack.stopAll();active.clear();}});
+window.addEventListener('pagehide',()=>{pack.dispose();});
+</script>
+</body></html>

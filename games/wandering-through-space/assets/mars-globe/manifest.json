@@ -1,0 +1,22 @@
+{
+  "title": "Mars image texture",
+  "author": "NASA/Jet Propulsion Laboratory & Caltech; Viking imagery processed at USGS",
+  "sourcePage": "https://science.nasa.gov/3d-resources/mars/",
+  "sourceURL": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/mars/Mars.jpg",
+  "sourceSHA256": "12ec6bf02ebd42a246edc778cb2ce8c595b4d9f0892badf0bfff8abb2303c780",
+  "sourceDimensions": [
+    1440,
+    720
+  ],
+  "visual": "Processed Viking optical map for 3D texture, not live or unprocessed true color; NASA JPL/Caltech publicly provided source. Source page does not specify exact georeferencing, recognizable Olympus Mons and Valles Marineris agree with approximate -180..180 east longitude/equirectangular orientation. Use only visual globe, not navigation-grade registration.",
+  "files": {
+    "Mars-optical-low.webp": {
+      "bytes": 19454,
+      "sha256": "3f153287a722c408b91d826aa00249cb36abb64219137f76e1a463f1c662c22f"
+    },
+    "Mars-optical-high.webp": {
+      "bytes": 221820,
+      "sha256": "f42428170a89de9b5950c605077bb99641076f82f555d900fe33f62336effe6c"
+    }
+  }
+}

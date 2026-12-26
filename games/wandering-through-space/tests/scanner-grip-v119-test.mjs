@@ -1,0 +1,11 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {loadUserAstronaut,poseUserAstronaut} from '../src/antropik-motion-v113.mjs';
+import {loadEquipment,poseEquipmentGrip} from '../src/astra-equipment-material-v117.mjs';
+import {gripSourceScanner} from '../src/astronaut-scanner-grip-v119.mjs';
+import assert from 'node:assert/strict';
+const a=await loadUserAstronaut({software:true}),r=a.userData.userRig,s=await loadEquipment('scanner',{T,software:true});
+const V=i=>new T.Vector3().setFromMatrixPosition(r.correction.clone().multiply(r.global[i]));
+const tris=[];for(const o of s.children){o.updateMatrix();const p=o.geometry.attributes.position,ix=o.geometry.index;for(let i=0;i<(ix?.count||p.count);i+=3){const tri=new T.Triangle(...[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,ix?ix.getX(i+k):i+k).applyMatrix4(o.matrix)));if(Math.min(tri.a.y,tri.b.y,tri.c.y)<.12&&Math.max(tri.a.y,tri.b.y,tri.c.y)>.005)tris.push(tri);}}
+function contacts(){const inv=s.matrix.clone().invert(),out=new T.Vector3;let distances=[],digits={};for(const part of r.parts){const pos=part.mesh.geometry.attributes.position;for(let i=0;i<part.count;i++){const id=Array.from({length:4},(_,k)=>part.weights[i*4+k]>.35?part.joints[i*4+k]:0).find(x=>x>=28&&x<=46);if(!id)continue;const p=new T.Vector3().fromBufferAttribute(pos,i).applyMatrix4(inv);if(p.y<.005||p.y>.115)continue;let d=Infinity;for(const tri of tris){tri.closestPointToPoint(p,out);d=Math.min(d,out.distanceToSquared(p));}d=Math.sqrt(d);distances.push(d);if(d<.008)digits[id]=(digits[id]||0)+1;}}
+return {contact8mm:distances.filter(x=>x<.008).length,contact3mm:distances.filter(x=>x<.003).length,minMM:Math.min(...distances)*1000,distinctJoints:Object.keys(digits).length};}
+for(const gait of [{stance:'stand',gesture:'reach',speed:0},{stance:'stand',gesture:'none',speed:1.4},{stance:'crouch',gesture:'none',speed:.5}]){for(let i=0;i<100;i++)poseUserAstronaut(a,{...gait,dt:.033,strideDistance:i*.03});poseEquipmentGrip(T,s,a,'handA');const old=contacts(),length=V(29).distanceTo(V(30));assert(gripSourceScanner(s,a));const now=contacts();assert(now.contact8mm>old.contact8mm*1.5);assert(now.distinctJoints>=10);assert(Math.abs(length-V(29).distanceTo(V(30)))<1e-8);console.log(gait.stance,gait.gesture,old,now,'len conserved');}

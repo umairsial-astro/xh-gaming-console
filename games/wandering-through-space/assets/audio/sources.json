@@ -1,0 +1,39 @@
+{
+  "reviewed_on": "2026-12-26",
+  "sources": [
+    {
+      "id": "vacuum_acoustics",
+      "title": "Cosmicopia: Sound in Space; Tuning Fork in Space",
+      "publisher": "NASA Goddard",
+      "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_ev.html",
+      "supports": [
+        "Sound needs a material medium and cannot travel through vacuum.",
+        "Air inside a space capsule permits ordinary sound.",
+        "A vibrating object can carry mechanical vibrations internally even in vacuum."
+      ],
+      "limits": "Suit/body/cabin/contact-transmitted cues are plausible sound design interpretations, not field recordings. A separated external listener in vacuum must hear no footsteps, rover motor, hatch, wind or explosion through empty space."
+    },
+    {
+      "id": "mars_acoustics",
+      "title": "What Sounds Captured by NASA's Perseverance Rover Reveal About Mars",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/solar-system/what-sounds-captured-by-nasas-perseverance-rover-reveal-about-mars/",
+      "supports": [
+        "Perseverance measurements show a quiet, thin-atmosphere sound environment.",
+        "Sound travels more slowly than on Earth and attenuation is strong."
+      ],
+      "limits": "A muffled generated Mars wind or rover cue is a fictional interpretation; it must not be described as a NASA recording or calibrated reconstruction."
+    },
+    {
+      "id": "mars_acoustic_measurements",
+      "title": "In situ recording of Mars soundscape",
+      "publisher": "Nature; Maurice et al. (2022)",
+      "url": "https://www.nature.com/articles/s41586-022-04679-0",
+      "doi": "10.1038/s41586-022-04679-0",
+      "supports": [
+        "Microphone measurements constrain Mars atmospheric acoustics, including frequency-dependent propagation and strong high-frequency attenuation."
+      ],
+      "limits": "Do not claim that a fixed low-pass filter or volume gain accurately reproduces these pressure-, temperature-, frequency- and distance-dependent measurements."
+    }
+  ]
+}

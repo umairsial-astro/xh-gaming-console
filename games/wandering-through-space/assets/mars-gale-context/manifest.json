@@ -1,0 +1,154 @@
+{
+  "id": "mars-gale-reference-context",
+  "name": "Gale Crater representative context tile (not exact rover landing point)",
+  "centerLatLon": [
+    -4.6,
+    137.4
+  ],
+  "centerProjected": [
+    8144344.0,
+    -272664.0
+  ],
+  "datumElevationM": -4497.83203125,
+  "actualElevationRangeM": [
+    -4508.65966796875,
+    -4489.43115234375
+  ],
+  "grid": [
+    128,
+    128
+  ],
+  "sampleM": 12,
+  "extentM": 1536,
+  "heightEncoding": "Float32 little endian metres relative to datumElevationM, row top/north, +east columns,+south rows",
+  "heightBoundsRelativeM": [
+    -771.5072139762342,
+    -767.9248105619918,
+    764.4927860237658,
+    768.0751894380082
+  ],
+  "orthoBoundsRelativeM": [
+    -772.0,
+    -768.0,
+    764.0,
+    768.0
+  ],
+  "sourceDEM": {
+    "id": "mars-context",
+    "kind": "dem",
+    "source": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_DEM_Mosaic_1m_v3.tif",
+    "sourceSize": [
+      32980,
+      57440
+    ],
+    "sourcePixel": [
+      1.0,
+      -1.0
+    ],
+    "sourceProjection": "PROJCS[\"Mars_Equirectangular_clon0\",GEOGCS[\"GCS_Mars_2000_Sphere\",DATUM[\"D_Mars_2000_Sphere\",SPHEROID[\"Mars_2000_Sphere_IAU_IAG\",3396190,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "sourceWindow": [
+      15579,
+      27115,
+      1536,
+      1536
+    ],
+    "projectedBounds": [
+      8143572.492786024,
+      -271896.075189438,
+      8145108.492786024,
+      -273432.075189438
+    ],
+    "geoCorners": [
+      [
+        137.38699365920934,
+        -4.5870512469933935
+      ],
+      [
+        137.4129069082714,
+        -4.612964496055459
+      ]
+    ],
+    "centerLonLat": [
+      137.3999419701421,
+      -4.600006603033128
+    ],
+    "tileGrid": [
+      128,
+      128
+    ],
+    "pixelSizeM": 12,
+    "validFraction": 1.0,
+    "nativeNoData": -3.4028226550889045e+38,
+    "sourceBandType": "Float32",
+    "minimum": -4508.65966796875,
+    "maximum": -4489.43115234375,
+    "resampling": "nearest, no interpolation beyond native product"
+  },
+  "sourceOptical": {
+    "id": "mars-context",
+    "kind": "opt",
+    "source": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/MSL_Gale_Orthophoto_Mosaic_25cm_v3.tif",
+    "sourceSize": [
+      180000,
+      280000
+    ],
+    "sourcePixel": [
+      0.25,
+      -0.25
+    ],
+    "sourceProjection": "PROJCS[\"Mars_Equirectangular_clon0\",GEOGCS[\"GCS_Mars_2000_Sphere\",DATUM[\"D_Mars_2000_Sphere\",SPHEROID[\"Mars_2000_Sphere_IAU_IAG\",3396190,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "sourceWindow": [
+      69296,
+      122928,
+      6144,
+      6144
+    ],
+    "projectedBounds": [
+      8143572.0,
+      -271896.0,
+      8145108.0,
+      -273432.0
+    ],
+    "geoCorners": [
+      [
+        137.38698534561104,
+        -4.587049978502096
+      ],
+      [
+        137.41289859467312,
+        -4.61296322756416
+      ]
+    ],
+    "centerLonLat": [
+      137.3999419701421,
+      -4.600006603033128
+    ],
+    "tileGrid": [
+      128,
+      128
+    ],
+    "pixelSizeM": 12,
+    "validFraction": 1.0,
+    "nativeNoData": 0.0,
+    "sourceBandType": "Byte",
+    "minimum": 29.0,
+    "maximum": 217.0,
+    "resampling": "nearest, no interpolation beyond native product"
+  },
+  "credit": "Timothy Parker / Fred J. Calef III; NASA/JPL-Caltech / USGS Astrogeology Science Center / University of Arizona. USGS product use constraints none; credit authors.",
+  "sourcePages": [
+    "https://astrogeology.usgs.gov/search/map/mars_msl_gale_merged_dem_1m",
+    "https://astrogeology.usgs.gov/search/map/mars_msl_gale_merged_orthophoto_mosaic_25cm"
+  ],
+  "limitations": "Same NASA/USGS mixed instrument mosaics as inner tile. Nearest sampled 12m for context from posted 1m DEM and 0.25m orthomosaic; not continuous fine-detail map. Grayscale optical and baked lighting; any color tint is artistic. Common datum and projected origin with inner tile; separate bounds preserve source grid differences. Coverage only 1536m local window; outside use separately labeled fallback.",
+  "files": {
+    "height.bin": {
+      "bytes": 65536,
+      "sha256": "066955608effa08b2d1850f7486ad8fec9e0b45d70548b95f93dd02a6a22a4b3"
+    },
+    "ortho.webp": {
+      "bytes": 7030,
+      "sha256": "7ed8288703f864fb0404efe297d722d1d80d3f2ec338d6724d267407319f393e"
+    }
+  }
+}

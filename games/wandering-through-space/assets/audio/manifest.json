@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "pack": "ASTRA Original Space-Game Effects",
+  "created_on": "2026-12-26",
+  "format": "Ogg Vorbis, 48 kHz; mono positional sources and stereo cabin/wind beds",
+  "music": false,
+  "assets_are_original": true,
+  "license_note": "No third-party audio is incorporated. No new public license or rights waiver is assigned by this pack; repository ownership and applicable generation terms continue to apply.",
+  "auditory_review": "Pending: the tool environment could not expose audio input to the reviewing model. All files were decoded and measured; use preview.html for listening approval.",
+  "source_credits": "CREDITS.md",
+  "scientific_references": "sources.json",
+  "total_download_bytes": 1266102,
+  "total_decoded_float32_bytes": 30523492,
+  "assets": [
+    {
+      "id": "suit-breath-calm",
+      "name": "Suit breathing \u2014 calm",
+      "category": "suit",
+      "file": "loops/suit-breath-calm.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 11.65,
+      "decoded_frames": 559200,
+      "download_bytes": 94992,
+      "decoded_float32_bytes": 2236800,
+      "sha256": "e2edf50dcb3b9defcc22219663669a851dcb02e972187d276947a6907c483fe8",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 11.65,
+        "crossfade_seconds": 0.35,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "suit_internal"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original dry isolated non-musical sound effect for a space simulation. Listening perspective inside a sealed astronaut helmet: slow calm inhale and exhale through a breathing regulator, soft close breath friction and very faint internal valve flutter. Steady natural repeated breathing cycles, no words, no voice speech, no melody, no music, no exterior space ambience. Consistent continuous level suitable for an unobtrusive seamless game loop, matched beginning and end.",
+      "processing": {
+        "crossfade_seconds": 0.35,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 11.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -8.879,
+        "rms_dbfs": -29.523,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -78.268,
+        "internal_step_p99_dbfs": -48.302,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -29.033,
+        "tail_20ms_rms_dbfs": -21.742
+      }
+    },
+    {
+      "id": "suit-breath-exertion",
+      "name": "Suit breathing \u2014 exertion",
+      "category": "suit",
+      "file": "loops/suit-breath-exertion.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 9.7,
+      "decoded_frames": 465600,
+      "download_bytes": 82752,
+      "decoded_float32_bytes": 1862400,
+      "sha256": "f144e87115bff365736871b9820d2857b7278cff04cb7a12556fb03a8af9d6d0",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 9.7,
+        "crossfade_seconds": 0.3,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "suit_internal"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original dry isolated non-musical sound effect. Listening from inside a sealed astronaut helmet, slightly faster effortful breathing through a suit regulator after walking, controlled and not panicked. Soft close muffled inhalation and exhalation with faint valve movement. No speech, no singing, no music, no external ambience. Repeatable continuous breathing cycles, even level, loop-friendly matched start and end.",
+      "processing": {
+        "crossfade_seconds": 0.3,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 9.7,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.637,
+        "rms_dbfs": -33.137,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -90.309,
+        "internal_step_p99_dbfs": -36.886,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -51.065,
+        "tail_20ms_rms_dbfs": -54.237
+      }
+    },
+    {
+      "id": "footsteps-fine-regolith",
+      "name": "Footsteps \u2014 fine powder regolith",
+      "category": "footsteps",
+      "file": "loops/footsteps-fine-regolith.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 7.02,
+      "decoded_frames": 336960,
+      "download_bytes": 65560,
+      "decoded_float32_bytes": 1347840,
+      "sha256": "42572f7aa346c6b2b5ee232e04ce548a8e83d2094f004824e5e691c941769578",
+      "loop": {
+        "enabled": true,
+        "kind": "footstep_cycle",
+        "start_seconds": 0,
+        "end_seconds": 7.02,
+        "source_start_seconds": 0.638938,
+        "source_end_seconds": 7.658938,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "suit_ground_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical game Foley: slow astronaut walking on fine powdery lunar regolith, heard ONLY through boot and suit structural vibration at the wearer's ears. Muted low footfall thumps and soft dry friction with no bright airborne crunch, no exterior echo, no wind. Separated natural left and right steps at an even slow cadence through the entire clip. No speech, music, melody or background sounds; loop-friendly consistent rhythm.",
+      "processing": {
+        "source_start_seconds": 0.638938,
+        "source_end_seconds": 7.658938,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "metrics": {
+        "duration_seconds": 7.02,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.0,
+        "rms_dbfs": -36.59,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -80.767,
+        "internal_step_p99_dbfs": -54.322,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -76.191,
+        "tail_20ms_rms_dbfs": -63.012
+      }
+    },
+    {
+      "id": "footsteps-coarse-regolith",
+      "name": "Footsteps \u2014 coarse basalt regolith",
+      "category": "footsteps",
+      "file": "loops/footsteps-coarse-regolith.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 7.6775,
+      "decoded_frames": 368520,
+      "download_bytes": 70285,
+      "decoded_float32_bytes": 1474080,
+      "sha256": "71c87df48c9d29726deb28b5982663a7617af697230fe8b800f075ef6228c1e0",
+      "loop": {
+        "enabled": true,
+        "kind": "footstep_cycle",
+        "start_seconds": 0,
+        "end_seconds": 7.6775,
+        "source_start_seconds": 0.032833,
+        "source_end_seconds": 7.710333,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "suit_ground_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original dry non-musical game Foley: an astronaut's boots take slow alternating steps over loose gritty basalt pebbles and coarse lunar regolith. Heard through boot soles and sealed suit structure at the wearer's ears: muffled dull bumps with short rough scrapes and granular crunch conveyed by contact, never an open-air recording. Even natural walking cadence throughout, no wind, no reverberation, no speech, no music. Consistent start/end for a walking loop.",
+      "processing": {
+        "source_start_seconds": 0.032833,
+        "source_end_seconds": 7.710333,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "metrics": {
+        "duration_seconds": 7.6775,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.165,
+        "rms_dbfs": -42.976,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -90.309,
+        "internal_step_p99_dbfs": -50.664,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -81.699,
+        "tail_20ms_rms_dbfs": -72.037
+      }
+    },
+    {
+      "id": "footsteps-compacted-regolith",
+      "name": "Footsteps \u2014 compacted regolith",
+      "category": "footsteps",
+      "file": "loops/footsteps-compacted-regolith.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 7.729021,
+      "decoded_frames": 370993,
+      "download_bytes": 74923,
+      "decoded_float32_bytes": 1483972,
+      "sha256": "c5f3d781c4e2e43162fec7536abf05b19ab7b021a9ab106ae83686fbf55b6697",
+      "loop": {
+        "enabled": true,
+        "kind": "footstep_cycle",
+        "start_seconds": 0,
+        "end_seconds": 7.729021,
+        "source_start_seconds": 0.025042,
+        "source_end_seconds": 7.754062,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "suit_ground_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original dry non-musical game Foley: slow alternating astronaut bootfalls on hard compacted regolith with scattered small grains. Wearer's suit-transmitted contact perspective, hollow low dull footfalls and tiny gritty slips, a firmer drier sound than powdery sand. No exterior sound field, no wind, no voices, no music, no melody. Repeated even natural cadence, consistent beginning and end for a walking loop.",
+      "processing": {
+        "source_start_seconds": 0.025042,
+        "source_end_seconds": 7.754062,
+        "edge_fade_seconds": 0.02,
+        "method": "repeat cycle bounded by lowest-energy 25 ms windows near each source edge; cadence requires auditory review"
+      },
+      "metrics": {
+        "duration_seconds": 7.729021,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.891,
+        "rms_dbfs": -34.634,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -47.263,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -70.981,
+        "tail_20ms_rms_dbfs": -65.946
+      }
+    },
+    {
+      "id": "hatch-unlatch",
+      "name": "Hatch \u2014 unlatch",
+      "category": "hatch",
+      "file": "loops/hatch-unlatch.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 4.65,
+      "decoded_frames": 223200,
+      "download_bytes": 13249,
+      "decoded_float32_bytes": 892800,
+      "sha256": "3907ee809781afd8eaf77b93ae9ba362f94e19effc6a7a23dd9def6343340d3e",
+      "loop": {
+        "enabled": true,
+        "kind": "event_cycle",
+        "start_seconds": 0,
+        "end_seconds": 4.65,
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical mechanical Foley sound effect. Close interior spacecraft hatch mechanism: a short lever pull, two heavy dry latch clacks, tiny metal spring click, brief soft hinge movement, then natural quiet decay. Single operation in a small damped pressurized cabin, no huge cinematic boom, no music, no melodic tone, no speech. Silence at beginning and end so the complete event can be retriggered cleanly.",
+      "processing": {
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "metrics": {
+        "duration_seconds": 4.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -8.821,
+        "rms_dbfs": -43.637,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -45.907,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -240.0,
+        "tail_20ms_rms_dbfs": -240.0
+      }
+    },
+    {
+      "id": "hatch-seal",
+      "name": "Hatch \u2014 close and seal",
+      "category": "hatch",
+      "file": "loops/hatch-seal.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 5.65,
+      "decoded_frames": 271200,
+      "download_bytes": 37708,
+      "decoded_float32_bytes": 1084800,
+      "sha256": "752054f66f7c2eb42c9cf9e6304ccb770786ad6c4b5cd298ca81c7104829148b",
+      "loop": {
+        "enabled": true,
+        "kind": "event_cycle",
+        "start_seconds": 0,
+        "end_seconds": 5.65,
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical spacecraft interior Foley, one pressure hatch closes: damped heavy door movement, firm low metal thud, several locking bolts sliding into place and a final dry click, then a quiet natural tail. Small cabin, restrained realistic scale. No explosive impact, no music, no speech, no melodic tones. Begin and finish quiet for clean repeated triggering.",
+      "processing": {
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "metrics": {
+        "duration_seconds": 5.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -8.833,
+        "rms_dbfs": -34.249,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -44.245,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -240.0,
+        "tail_20ms_rms_dbfs": -240.0
+      }
+    },
+    {
+      "id": "airlock-pump",
+      "name": "Airlock \u2014 pump and gas flow",
+      "category": "airlock",
+      "file": "loops/airlock-pump.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 11.5,
+      "decoded_frames": 552000,
+      "download_bytes": 116062,
+      "decoded_float32_bytes": 2208000,
+      "sha256": "42e7f51723fa7497d4b28d6c30567eec6ba34da609fd62136cc7df6c8e07e4aa",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 11.5,
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "pressurized_gas_path"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original isolated non-musical mechanical sound effect for the INSIDE of a pressurized airlock: a steady small pressure pump cycles and a close valve releases soft air hiss, with fine turbulent broadband texture. Quiet mechanical motor vibration, no alarm or tune. Continuous even loop with matched start/end, no start-up or shutdown gesture. This is an artistic gas-path sound heard only while gas still surrounds the listener. No space exterior ambience, music or speech.",
+      "processing": {
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 11.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.149,
+        "rms_dbfs": -30.252,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -68.03,
+        "internal_step_p99_dbfs": -19.746,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -47.531,
+        "tail_20ms_rms_dbfs": -49.348
+      }
+    },
+    {
+      "id": "cabin-ventilation",
+      "name": "Cabin \u2014 ventilation",
+      "category": "cabin",
+      "file": "loops/cabin-ventilation.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_seconds": 11.5,
+      "decoded_frames": 552000,
+      "download_bytes": 166320,
+      "decoded_float32_bytes": 4416000,
+      "sha256": "72ec7c8f42e79d5ab726c5b0ef9c9dd629e7f1d45300673c2e9f64f6e7bdeb4c",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 11.5,
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical space habitat cabin ambience loop: quiet broad-band ventilation airflow through a grille, soft low fan vibration, mild changing flutter and faint interior room coloration. Consistent level over the whole loop, close comfortable pressurized cabin perspective. No identifiable note, melody, music, voices, alarms, wind outside, or cinematic drone. Seamless steady-state texture.",
+      "processing": {
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 11.5,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak_dbfs": -16.79,
+        "rms_dbfs": -30.071,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -52.139,
+        "internal_step_p99_dbfs": -49.721,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -31.234,
+        "tail_20ms_rms_dbfs": -34.951
+      }
+    },
+    {
+      "id": "rover-cabin-drive",
+      "name": "Rover \u2014 cabin drive vibration",
+      "category": "rover",
+      "file": "loops/rover-cabin-drive.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 11.5,
+      "decoded_frames": 552000,
+      "download_bytes": 65031,
+      "decoded_float32_bytes": 2208000,
+      "sha256": "80cc844f11f38438baca895d19e8e5fddd84e3ec450b792c25c549c47e4c2ce0",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 11.5,
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical electric planetary rover drive sound loop, heard from inside a small rover cabin: uneven low electric motor and gearbox vibration, soft wheel transmission rumble, faint mechanical bearing friction, constant gentle travelling load. Dry restrained machine sound, not a musical drone, no distinct melody, no synth, no speech, no radio, no tire squeals, no exterior wind. Matched steady beginning and end, ready for a continuous cabin or contact-transmitted loop.",
+      "processing": {
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 11.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -17.143,
+        "rms_dbfs": -28.031,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -56.158,
+        "internal_step_p99_dbfs": -59.183,
+        "seam_within_internal_p99": false,
+        "head_20ms_rms_dbfs": -36.919,
+        "tail_20ms_rms_dbfs": -27.124
+      }
+    },
+    {
+      "id": "mars-wind",
+      "name": "Mars \u2014 artistic atmospheric wind",
+      "category": "weather",
+      "file": "loops/mars-wind.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 2,
+      "duration_seconds": 13.4,
+      "decoded_frames": 643200,
+      "download_bytes": 203602,
+      "decoded_float32_bytes": 5145600,
+      "sha256": "b08c496736a62ee47e52d1792af15f23eb5178cb8a4bd1cfd2a7aa29b9358800",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 13.4,
+        "crossfade_seconds": 0.6,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "atmospheric_air"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics",
+        "mars_acoustics",
+        "mars_acoustic_measurements"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical atmospheric wind sound effect inspired by a sparse dry Martian landscape: faint thin gusting broadband air movement, restrained low-pressure character, slight natural fluctuation, no thunder, no Earth storm roar, no ghost voices, no cinematic drone, no music or melody. Exterior microphone perspective ONLY on a world with atmosphere; continuous steady texture with matched start and end for a loop. Artistic impression, no purported real recording.",
+      "processing": {
+        "crossfade_seconds": 0.6,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 13.4,
+        "sample_rate": 48000,
+        "channels": 2,
+        "peak_dbfs": -11.882,
+        "rms_dbfs": -30.034,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -63.461,
+        "internal_step_p99_dbfs": -46.065,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -32.18,
+        "tail_20ms_rms_dbfs": -37.032
+      }
+    },
+    {
+      "id": "dust-hull-contact",
+      "name": "Dust \u2014 grains striking hull",
+      "category": "dust",
+      "file": "loops/dust-hull-contact.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 9.65,
+      "decoded_frames": 463200,
+      "download_bytes": 92907,
+      "decoded_float32_bytes": 1852800,
+      "sha256": "fe75f4217d234be43d8d0c2f2a7ae3ee6a7ea23932cc849a9323d5a17ad1c59b",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 9.65,
+        "crossfade_seconds": 0.35,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical space-game Foley loop: tiny irregular dry dust and sand grains striking a rover hull, heard close through damped panel contact vibrations on the inside. Soft random ticks, muted light patter and short rubbing texture, irregular and never rhythmic music. No external whoosh or air, no bangs, no speech, no melody, no musical drone. Consistent sparse activity and matched start/end for an unobtrusive loop.",
+      "processing": {
+        "crossfade_seconds": 0.35,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 9.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -8.953,
+        "rms_dbfs": -38.569,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -90.309,
+        "internal_step_p99_dbfs": -52.356,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -71.928,
+        "tail_20ms_rms_dbfs": -73.915
+      }
+    },
+    {
+      "id": "equipment-coolant-pump",
+      "name": "Equipment \u2014 coolant pump",
+      "category": "equipment",
+      "file": "loops/equipment-coolant-pump.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 9.5,
+      "decoded_frames": 456000,
+      "download_bytes": 83147,
+      "decoded_float32_bytes": 1824000,
+      "sha256": "696482087c1c2255cf132b8dbdb9a69bc61b2125abaa0afcf3f57423c519465e",
+      "loop": {
+        "enabled": true,
+        "kind": "continuous",
+        "start_seconds": 0,
+        "end_seconds": 9.5,
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical quiet machinery sound loop inside a small spacecraft cabin: a tiny recirculating coolant pump with soft irregular mechanical chatter and low fluid circulation, dry restrained engineering equipment. Even steady working load and no startup or ending gesture. No tonal drone, no melody, no music, no speech, no outer-space whoosh. Loop-friendly consistent sound and level at both ends.",
+      "processing": {
+        "crossfade_seconds": 0.5,
+        "codec_edge_microfade_seconds": 0.015,
+        "method": "equal-power tail-to-head crossfade with 15 ms codec-edge smoothing"
+      },
+      "metrics": {
+        "duration_seconds": 9.5,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -15.126,
+        "rms_dbfs": -29.012,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -50.846,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -47.231,
+        "tail_20ms_rms_dbfs": -44.053
+      }
+    },
+    {
+      "id": "equipment-relay",
+      "name": "Equipment \u2014 relay actuation",
+      "category": "equipment",
+      "file": "loops/equipment-relay.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 3.65,
+      "decoded_frames": 175200,
+      "download_bytes": 25484,
+      "decoded_float32_bytes": 700800,
+      "sha256": "ae8f9f5551493fcc77ab04916525e12d6c88f9e73f2e6855ad3c82044e6b94fb",
+      "loop": {
+        "enabled": true,
+        "kind": "event_cycle",
+        "start_seconds": 0,
+        "end_seconds": 3.65,
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original dry non-musical Foley sound effect: one spacecraft equipment relay bank switches, three small irregular electrical-mechanical clicks and a subtle metallic spring tick, then quiet natural decay. Small pressurized cabin listening perspective, very close, no reverb tail. No electronic musical beep, no tune, no music, no voice. Quiet beginning and end for repeatable triggering.",
+      "processing": {
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "metrics": {
+        "duration_seconds": 3.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -9.017,
+        "rms_dbfs": -40.939,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -29.729,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -240.0,
+        "tail_20ms_rms_dbfs": -240.0
+      }
+    },
+    {
+      "id": "cabin-seat-creak",
+      "name": "Cabin \u2014 seat and harness movement",
+      "category": "cabin",
+      "file": "loops/cabin-seat-creak.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 5.65,
+      "decoded_frames": 271200,
+      "download_bytes": 46311,
+      "decoded_float32_bytes": 1084800,
+      "sha256": "baceb6023d673cf6304c77d249ab9667565900e4191631186c5c91417c615657",
+      "loop": {
+        "enabled": true,
+        "kind": "event_cycle",
+        "start_seconds": 0,
+        "end_seconds": 5.65,
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical spacecraft cabin Foley: one restrained seat-and-harness adjustment, soft fabric rub, a buckle tick and a muted chair suspension creak, natural quiet decay. Intimate pressurized cabin perspective, no speech, no music, no melody, no background ventilation. Complete isolated event with quiet start and finish for repeating a full motion.",
+      "processing": {
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "metrics": {
+        "duration_seconds": 5.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -8.949,
+        "rms_dbfs": -37.45,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -48.653,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -240.0,
+        "tail_20ms_rms_dbfs": -240.0
+      }
+    },
+    {
+      "id": "control-toggle",
+      "name": "Equipment \u2014 mechanical control toggle",
+      "category": "equipment",
+      "file": "loops/control-toggle.ogg",
+      "mime_type": "audio/ogg; codecs=vorbis",
+      "codec": "Vorbis",
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_seconds": 3.65,
+      "decoded_frames": 175200,
+      "download_bytes": 27769,
+      "decoded_float32_bytes": 700800,
+      "sha256": "8cead80a8fe1ff5a7d0aa2097c0bebde732d19ce313c46b3be2ee7f316f0819f",
+      "loop": {
+        "enabled": true,
+        "kind": "event_cycle",
+        "start_seconds": 0,
+        "end_seconds": 3.65,
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "recommended_gain": 0.7,
+      "routes": [
+        "cabin_air",
+        "hull_contact"
+      ],
+      "science_source_ids": [
+        "vacuum_acoustics"
+      ],
+      "origin": "Original Sound-generated non-musical sound effect, commissioned in this task",
+      "measured_inputs": [],
+      "artistic_parameters": [
+        "Source performance, timbre, spectral balance and subjective perspective",
+        "25 Hz high-pass, conservative level normalization, authored loop edit"
+      ],
+      "representation_limitations": "Not a mission recording, physical acoustic simulation or calibrated helmet transfer function. Semantic and perceptual loop review remains pending.",
+      "generation_description": "Original non-musical close mechanical control panel Foley: a single protective switch cover lifts, then a firm toggle click and cover gently settles, tiny short dry material resonance, followed by silence. Quiet small cabin recording character, no synthesizer beep, no pitched alert, no music, no words. Full isolated repeatable event with quiet head and tail.",
+      "processing": {
+        "quiet_head_seconds": 0.2,
+        "quiet_tail_seconds": 0.45,
+        "edge_fade_seconds": 0.04,
+        "method": "complete event cycle with added silence; not continuous ambience"
+      },
+      "metrics": {
+        "duration_seconds": 3.65,
+        "sample_rate": 48000,
+        "channels": 1,
+        "peak_dbfs": -10.168,
+        "rms_dbfs": -48.085,
+        "clipped_samples": 0,
+        "seam_step_dbfs": -240.0,
+        "internal_step_p99_dbfs": -47.386,
+        "seam_within_internal_p99": true,
+        "head_20ms_rms_dbfs": -240.0,
+        "tail_20ms_rms_dbfs": -240.0
+      }
+    }
+  ]
+}
