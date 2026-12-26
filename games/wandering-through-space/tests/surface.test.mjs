@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeMission,saveSlot,loadSlot} from '../src/state.mjs';
 import {ENV,SITES,rawTerrain,terrainHeight,ensureSurface,stepSurface,rotateLook,interact,currentTarget,distance} from '../src/surface-physics.mjs';
-import {clipCameraPolygon} from '../src/render-stage-v05.mjs';
+import {clipCameraPolygon} from '../src/render-stage-v051.mjs';
 const start=()=>ensureSurface(makeMission());
 const tick=(m,input,seconds)=>{for(let i=0;i<Math.round(seconds*60);i++)stepSurface(m,input,1/60);};
 const nearly=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<e,`${a} != ${b}`);

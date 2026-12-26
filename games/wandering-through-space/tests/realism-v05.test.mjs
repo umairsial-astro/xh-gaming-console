@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../vendor/three/three.module.min.js';
 import {ENV,terrainHeight} from '../src/surface-physics.mjs';
-import {createTerrainTile,buildLandscape} from '../src/surface-art-v05.mjs';
+import {createTerrainTile,buildLandscape} from '../src/surface-art-v051.mjs';
 import {solarAt,formatSolarHour,analyticShadow,skyColors} from '../src/environment-v05.mjs';
-import {makeDetailedSurveyor,makeHandMeter,roundedBox,displayState} from '../src/crew-art-v05.mjs';
+import {makeDetailedSurveyor,makeHandMeter,roundedBox,displayState} from '../src/crew-art-v051.mjs';
 test('solar time and solar direction track local artificial day through dawn, noon and midnight',()=>{
  assert.equal(formatSolarHour(0),'10:30');const noon=solarAt(ENV.solarDaySeconds*1.5/24),night=solarAt(ENV.solarDaySeconds*13.5/24);
  assert.ok(noon.direction.y>.9&&noon.day>.99);assert.ok(night.direction.y<-.85&&night.day===0);assert.ok(Math.abs(noon.direction.length()-1)<1e-9);assert.equal(formatSolarHour(ENV.solarDaySeconds),'10:30');assert.notEqual(skyColors(0).zenith.getHex(),skyColors(1).zenith.getHex());
@@ -18,7 +18,7 @@ test('terrain tiles sample identical collision height and shared seam normals at
  for(let i=0;i<pos.count;i++){if(Math.abs(pos.getX(i))>1e-6)continue;let j=-1;for(let k=0;k<np.count;k++)if(Math.abs(np.getX(k))<1e-6&&Math.abs(np.getZ(k)-pos.getZ(i))<1e-6){j=k;break;}assert.ok(j>=0);assert.ok(Math.abs(a.attributes.normal.getY(i)-b.attributes.normal.getY(j))<1e-6);}
 });
 test('refinement updates near the player, stays bounded, and keeps procedural fallback without DOM',()=>{
- const s=new T.Scene(),a=buildLandscape(s,'balanced',true);assert.equal(a.ground.children.length,64);let before=s.userData.refinedTiles;assert.ok(before>0&&before<=16);a.updateLOD(57,-42);assert.ok(s.userData.refinedTiles>0&&s.userData.refinedTiles<=16);assert.equal(a.ground.children.length,64);
+ const s=new T.Scene(),a=buildLandscape(s,'high',true);assert.equal(a.ground.children.length,64);let before=s.userData.refinedTiles;assert.ok(before>0&&before<=16);a.updateLOD(57,-42);assert.ok(s.userData.refinedTiles>0&&s.userData.refinedTiles<=16);assert.equal(a.ground.children.length,64);
 });
 test('fictional civilian spacecraft loft remains approximately 11m long and is detailed and finite',()=>{
  const g=makeDetailedSurveyor(true),bounds=new T.Box3().setFromObject(g),size=bounds.getSize(new T.Vector3());assert.ok(size.x>10&&size.x<12.3);assert.ok(size.y>3.5&&size.y<5);let count=0;g.traverse(o=>{if(o.isMesh){count++;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});assert.ok(count>100);assert.ok(g.getObjectByName('Weathered pressure-cabin exterior'));

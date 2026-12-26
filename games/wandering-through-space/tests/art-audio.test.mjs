@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../vendor/three/three.module.min.js';
-import {materialPixels,ridgeHeight,fitHand,noise} from '../src/surface-art-v05.mjs';
-import {makeCrew,poseCrew} from '../src/crew-art-v05.mjs';
-import {triangleTextureTransform} from '../src/render-stage-v05.mjs';
+import {materialPixels,ridgeHeight,fitHand,noise} from '../src/surface-art-v051.mjs';
+import {makeCrew,poseCrew} from '../src/crew-art-v051.mjs';
+import {triangleTextureTransform} from '../src/render-stage-v051.mjs';
 import {SurfaceAudio,noiseBuffer} from '../src/surface-audio.mjs';
 test('original tile deterministic, repeatable across seam and valid normal map',()=>{
  const a=materialPixels(32),b=materialPixels(32);assert.deepEqual(a.color,b.color);assert.equal(a.normal.length,32*32*4);assert.ok(new Set(a.color).size>40);assert.ok(a.normal.every(v=>v>=0&&v<=255));assert.ok(Math.abs(noise(1.3,2.5,4)-noise(5.3,2.5,4))<1e-12);
