@@ -1,3 +1,4 @@
+import {cutOldBridgeDesk} from './astra-bridge-cut-v143.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {relocateGarageCap} from './astra-garage-cap-v131.mjs';
 import layout from '../assets/carrier/astra-layout-v105.mjs';
@@ -53,18 +54,18 @@ export async function ensureAstraSection(root,id){
  const pending=(async()=>{
   const {default:d}=await files[s.lod][id]();const group=new T.Group();group.name='Astra '+id;
   const di=doorIndex(id);if(di>=0)group.position.set(...layout.doors[di].closed);
-  const mats=await Promise.all(d.parts.map(p=>{if(d.materials){const md=d.materials[p.material];let m=s.originalMaterialCache.get(p.material);if(!m){m=new T.MeshStandardMaterial({color:new T.Color(...md.color),roughness:md.roughness,metalness:md.metalness,emissive:new T.Color(...md.color),emissiveIntensity:md.emission,side:T.DoubleSide});m.name=p.material;refineAstraMaterial(m,p.material,s.software);if(s.originalMap&&scratchMaterials.has(p.material))s.originalMap.then(t=>{if(t){m.map=t;m.needsUpdate=true}});s.originalMaterialCache.set(p.material,m)}return m;}return material(s,p.material)}));
+  let removedDesk=0;const mats=await Promise.all(d.parts.map(p=>{if(d.materials){const md=d.materials[p.material];let m=s.originalMaterialCache.get(p.material);if(!m){m=new T.MeshStandardMaterial({color:new T.Color(...md.color),roughness:md.roughness,metalness:md.metalness,emissive:new T.Color(...md.color),emissiveIntensity:md.emission,side:T.DoubleSide});m.name=p.material;refineAstraMaterial(m,p.material,s.software);if(s.originalMap&&scratchMaterials.has(p.material))s.originalMap.then(t=>{if(t){m.map=t;m.needsUpdate=true}});s.originalMaterialCache.set(p.material,m)}return m;}return material(s,p.material)}));
   for(let i=0;i<d.parts.length;i++){
    const p=d.parts[i],geo=new T.BufferGeometry();
    const positions=Float32Array.from(decode(p.p,Int16Array),x=>x*p.scale);relocateGarageCap(d,p,positions,s.lod);
    geo.setAttribute('position',new T.BufferAttribute(positions,3));
    geo.setAttribute('normal',new T.BufferAttribute(Float32Array.from(decode(p.n,Int16Array),x=>x/32767),3));
    if(p.uv){const uv=Float32Array.from(decode(p.uv,Uint16Array),(x,j)=>p.uvMin[j%2]+p.uvRange[j%2]*x/65535);geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setAttribute('uv1',new T.BufferAttribute(uv.slice(),2));}else if(d.materials){const pp=geo.attributes.position,nn=geo.attributes.normal,uv=new Float32Array(pp.count*2);for(let j=0;j<pp.count;j++){const x=pp.getX(j)+p.pivot[0],y=pp.getY(j)+p.pivot[1],z=pp.getZ(j)+p.pivot[2],a=Math.abs(nn.getX(j)),b=Math.abs(nn.getY(j)),c=Math.abs(nn.getZ(j));if(a>b&&a>c){uv[j*2]=z*.45;uv[j*2+1]=y*.45;}else if(b>c){uv[j*2]=x*.45;uv[j*2+1]=z*.45;}else{uv[j*2]=x*.45;uv[j*2+1]=y*.45;}}geo.setAttribute('uv',new T.BufferAttribute(uv,2));}
-   geo.setIndex(new T.BufferAttribute(decode(p.i,Uint16Array),1));geo.computeBoundingBox();geo.computeBoundingSphere();
+   const cut=cutOldBridgeDesk(id,p,positions,decode(p.i,Uint16Array));removedDesk+=cut.removed;geo.setIndex(new T.BufferAttribute(cut.indices,1));geo.computeBoundingBox();geo.computeBoundingSphere();
    const mesh=new T.Mesh(geo,mats[i]);mesh.position.set(...p.pivot);mesh.name=id+' / '+p.material;mesh.castShadow=!mesh.material.transparent;mesh.receiveShadow=!mesh.material.transparent;group.add(mesh);
   }
   if(s.disposed){group.traverse(o=>o.geometry?.dispose());return null;}
-  root.add(group);s.loaded.set(id,group);s.triangles+=d.triangles;
+  if(id==='control'&&removedDesk!==276)throw Error('Original bridge desk cut did not match source');root.add(group);s.loaded.set(id,group);s.triangles+=d.triangles-removedDesk;if(id==='control')s.legacyBridgeDeskRemoved=removedDesk;
   if(di>=0)setAstraDoor(root,id,s.doorProgress[id]);return group;
  })();s.pending.set(id,pending);try{return await pending}finally{s.pending.delete(id)}
 }

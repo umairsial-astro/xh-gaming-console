@@ -1,3 +1,4 @@
+import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 /** Save/settings and story domain model. SI quantities and simulation state are kept separate from rendering. */
 export const VERSION=1;
 export const PREFIX='xh.wandering-through-space.v1';
@@ -33,7 +34,7 @@ export function normalizeMission(data){
  if(!['prologue','crash-site','surface','hab','ship','space'].includes(data.phase))return null;
  const p=data.player;if(!p||!Array.isArray(p.positionM)||p.positionM.length!==3||!p.positionM.every(Number.isFinite))return null;
  return {...data,phase:data.phase,chapter:Math.round(clamp(finite(data.chapter,0),0,STORY.length-1)),
- solIndex:Math.max(1,Math.floor(finite(data.solIndex,1))),elapsedSimulationSeconds:Math.max(0,finite(data.elapsedSimulationSeconds,0)),
+ solIndex:1+Math.floor(Math.max(0,finite(data.elapsedSimulationSeconds,0))/SOLAR_DAY_SECONDS.mars),elapsedSimulationSeconds:Math.max(0,finite(data.elapsedSimulationSeconds,0)),
  player:{...p,positionM:[...p.positionM],yawRad:finite(p.yawRad,0),pitchRad:finite(p.pitchRad,0),bodyYawRad:finite(p.bodyYawRad,finite(p.yawRad,0)),stance:['stand','crouch','prone'].includes(p.stance)?p.stance:'stand',healthPercent:percent(p.healthPercent),suitPercent:percent(p.suitPercent),helmetPercent:percent(p.helmetPercent),oxygenPercent:percent(p.oxygenPercent)},
  inventory:Array.isArray(data.inventory)?data.inventory:[],markers:Array.isArray(data.markers)?data.markers:[]};
 }

@@ -1,0 +1,3 @@
+// Original, locally authored procedural metal-deck contact foley. No external samples.
+export const METAL_DECK_CENTERS=Object.freeze([.30,1.10,1.90,2.70,3.50,4.30]);
+export const FOLEY_ASSETS=Object.freeze([{id:'metal-deck-contact',file:'foley/metal-deck-contact-v143.ogg',routes:['cabin_air','hull_contact'],loop:{enabled:false,kind:'event_bank'},durationSeconds:4.85,sha256:'5c5f0d3c6b7022c01a11d234071c592acc256db6f3417d9834f07c4ebb2251a1'}]);

@@ -1,3 +1,4 @@
+import {activeMola16Coverage} from './mars-mola16-v144.mjs';
 // Source coverage/provenance only; never alters terrain, player position, settings,
 // or actual map resolution. Coordinates are game-source reference directions.
 import {galeLocalOffset,galeSourceAt} from './gale-measured-terrain-v118.mjs';
@@ -17,12 +18,13 @@ export const MARS_SOURCE_TIER=Object.freeze({
  galeCTX:Object.freeze({id:'Gale_CTX_BlockAdj_dd',bounds:[137.197265625,-4.833984375,137.63671875,-4.39453125],copy:[1280,1280],spacingM:M_PER_DEG*.439453125/1280})
 });
 const tier=(id,label,spacingM,detail='')=>({id,label,spacingM,detail});
-export function elevationTierAtGeo(g){if(!validGeo(g))return null;const [x,z]=galeLocalOffset(g.latitudeDeg,g.longitudeDeg),d=Math.max(Math.abs(x),Math.abs(z)),local=galeSourceAt(x,z),a=MARS_SOURCE_TIER;
+export function elevationTierAtGeo(g){if(!validGeo(g))return null;const high=activeMola16Coverage(g.latitudeDeg,g.longitudeDeg),[x,z]=galeLocalOffset(g.latitudeDeg,g.longitudeDeg),d=Math.max(Math.abs(x),Math.abs(z)),local=galeSourceAt(x,z),a=MARS_SOURCE_TIER;
  if(local&&d<=608){if(local.innerWeight>=.999)return tier('gale-local','USGS Gale local DEM',2,'2m game sample; original source posted 1m; horizontal registration not metre-accurate.');if(local.innerWeight>0)return tier('gale-inner-seam','USGS Gale local/context blend',12,'2m and 12m sampled DEM transition.');return tier('gale-context','USGS Gale context DEM',12,'12m game sample from source DEM.');}
  if(local&&d<744)return tier('gale-context-seam','USGS context / MOLA128 blend',a.regionalDEM.spacingM,'12m context transitions to 463m source.');
  if(d<=11400)return tier('mola128','NASA Gale regional MOLA128',a.regionalDEM.spacingM);
  if(d<15400)return tier('mola128-32-seam','NASA MOLA128/MOLA32 source blend',a.continentalDEM.spacingM,'463m to 1.85km source transition.');
- if(continentalElevationAt(g.latitudeDeg,g.longitudeDeg)!==null){const [w,s,e,n]=a.continentalDEM.bounds,edge=Math.min(g.longitudeDeg-w,e-g.longitudeDeg,g.latitudeDeg-s,n-g.latitudeDeg);if(d<=CONTINENTAL.extentM||edge>=.9)return tier('mola32','NASA continental Gale MOLA32',a.continentalDEM.spacingM);return tier('mola32-4-seam','NASA MOLA32/MOLA4 edge blend',a.globalDEM.spacingM,'1.85km to 14.8km source transition.');}
+ if(continentalElevationAt(g.latitudeDeg,g.longitudeDeg)!==null){const [w,s,e,n]=a.continentalDEM.bounds,edge=Math.min(g.longitudeDeg-w,e-g.longitudeDeg,g.latitudeDeg-s,n-g.latitudeDeg);if(d<=CONTINENTAL.extentM||edge>=.9)return tier('mola32','NASA continental Gale MOLA32',a.continentalDEM.spacingM);return high.weight>0?tier('mola32-16-seam','NASA MOLA32/MOLA16 source transition',high.weight>=.999?3705:a.globalDEM.spacingM,'1.85km to 3.705km source; global MOLA4 also blended at loaded-region boundary.'):tier('mola32-4-seam','NASA MOLA32/MOLA4 edge blend',a.globalDEM.spacingM,'1.85km to 14.8km source transition.');}
+ if(high.weight>=.999)return tier('mola16','NASA global MOLA16 · loaded region',3705,'Exact source bins, interpolated game relief; not new measured local detail.');if(high.weight>0)return tier('mola16-4-seam','NASA MOLA16/MOLA4 loaded-region blend',a.globalDEM.spacingM,'3.705km to 14.8km transition.');
  return tier('mola4','NASA global MOLA4',a.globalDEM.spacingM,'Coarse global gridded elevation, interpolated into game ground.');
 }
 export function globalMapPixelM(width=2048){return validWidth(width)?360*M_PER_DEG/width:null;}

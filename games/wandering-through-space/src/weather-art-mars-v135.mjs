@@ -18,7 +18,7 @@ export function marsOptics(wx,sky){
 export function applyWeather(scene,wx){
  if(!scene?.fog||!wx)return;
  const rig=scene.userData.solarRig,sky=scene.userData.sky,o=marsOptics(wx,sky);
- scene.fog.density=wx.fogDensity;scene.fog.color.copy(o.horizon);
+ scene.fog.density=wx.fogDensity;scene.fog.color.copy(o.horizon);const stars=scene.userData.surfaceNightStars;if(stars){const visibility=Math.max(0,1-(wx.dust||0)/.55)*Math.max(0,1-wx.day/.06);stars.material.opacity=visibility;stars.visible=visibility>.015;}
  if(sky){sky.zenith.copy(o.zenith);sky.horizon.copy(o.horizon);sky.ground.copy(o.ground);sky.marsOptics=o;}
  const shader=scene.userData.skyMesh?.material;if(shader?.uniforms){shader.uniforms.zenith.value.copy(o.zenith);shader.uniforms.horizon.value.copy(o.horizon);shader.uniforms.ground.value.copy(o.ground);}
  if(rig&&sky){rig.key.intensity=3.15*o.day*(1-.54*o.dust);rig.hemi.intensity=.13+1.07*o.day*(1-.23*o.dust);rig.hemi.color.set(0xc1d2de).lerp(o.horizon,.30+.32*o.dust);}

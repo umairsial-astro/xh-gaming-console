@@ -1,3 +1,4 @@
+import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {ASTRA_LAYOUT,canWalkAstra} from './astra-original-carrier-v116.mjs';
 import {isLocalSpace,LOCAL_SPACE} from './local-space-state-v105.mjs';
 import {PILOT_AISLE,SHIP_DECK,deckWalk,shipRoomAt} from './ship-deck-v124.mjs';
@@ -90,7 +91,7 @@ function tickDoor(s,dt){for(const id of Object.keys(s.doors))s.doorProgress[id]=
  if(s.hatchTarget){s.hatch=clamp(s.hatch+dt/.55);if(s.hatch>.99)s.stairs=clamp(s.stairs+dt/1.05);}else{s.stairs=clamp(s.stairs-dt/1.05);if(s.stairs<.01)s.hatch=clamp(s.hatch-dt/.55);}}
 export function stepCarrierVisit(m,input,dt){
  if(!isCarrierVisit(m)||!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0)return null;
- const s=st(m);tickDoor(s,dt);s.t+=dt;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/LOCAL_SPACE.solarDaySeconds);
+ const s=st(m);tickDoor(s,dt);s.t+=dt;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
  // Carrier supplies are separate fictional staging atmosphere; do not secretly drain the
  // Surveyor's saved return reserve while the crew is visiting the carrier.
  if(s.mode==='approach'&&s.t>=CARRIER_TRAVEL.shipDockSeconds){s.mode='ship-cabin';s.seated=true;s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;s.t=0;s.yaw=0;s.pitch=0;m.player.stance='stand';return 'astra-docked';}

@@ -1,3 +1,4 @@
+import {activeMola16Elevation,mola16SourceRevision} from './mars-mola16-v144.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GALE_SITE,galeCoordinates,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
 import {GLOBAL_FLIGHT,radialFromGeo,geoFromRadial,basisFor,normalizeGeodesic,chartBasis} from './mars-geodesic-flight-v133.mjs';
@@ -20,11 +21,11 @@ export function poseInFrame(frame,p){const radial=V(p.radial).normalize(),xy=rad
 export function rebaseGround(frame,pose,targetFrame=null){const p=canonicalPose(frame,pose),next=targetFrame||makeGroundFrame({version:1,radial:p.radial,east:p.east});return {frame:next,canonical:p,pose:poseInFrame(next,p)};}
 // Convert from canonical world direction into old Gale source chart only for
 // preserved native windows. Actual MOLA4 fallback is global, no fake relief.
-export function remoteSourceHeight(frame,x,z,oldGaleHeight){const g=groundCoordinates(frame,x,z),old=galeLocalOffset(g.latitudeDeg,g.longitudeDeg);if(Math.max(Math.abs(old[0]),Math.abs(old[1]))<=GLOBAL_FLIGHT.chartExtentM&&oldGaleHeight){const v=oldGaleHeight(...old);if(Number.isFinite(v))return v;}return globalMolaElevation(g.latitudeDeg,g.longitudeDeg)-GALE_SITE.datumElevationM;}
-let active=null,revision=0;
+export function remoteSourceHeight(frame,x,z,oldGaleHeight){const g=groundCoordinates(frame,x,z),old=galeLocalOffset(g.latitudeDeg,g.longitudeDeg);if(Math.max(Math.abs(old[0]),Math.abs(old[1]))<=GLOBAL_FLIGHT.chartExtentM&&oldGaleHeight){const v=oldGaleHeight(...old);if(Number.isFinite(v))return v;}return activeMola16Elevation(g.latitudeDeg,g.longitudeDeg,globalMolaElevation(g.latitudeDeg,g.longitudeDeg))-GALE_SITE.datumElevationM;}
+let active=null,revision=0,lastSourceRevision=mola16SourceRevision();
 export function activateGroundFrame(frame){const next=normalizeGroundFrame(frame),key=next?JSON.stringify(next):'home',old=active?JSON.stringify(active):'home';if(key!==old){active=next;revision++;}return active;}
 export const activeGroundFrame=()=>active;
-export const groundFrameRevision=()=>revision;
+export function groundFrameRevision(){const source=mola16SourceRevision();if(source!==lastSourceRevision){lastSourceRevision=source;revision++;}return revision;}
 export const activeGroundCoordinates=(x,z)=>groundCoordinates(active,x,z);
 export const activeGroundOffset=(lat,lon)=>groundOffset(active,lat,lon);
 export function homeLocationInActive(x,z){if(!active)return {x,z,visible:true};const radial=groundRadial(null,x,z),xy=radialToGround(active,radial);if(!xy)return {x:1e10,z:1e10,visible:false};return {x:xy[0],z:xy[1],visible:Math.hypot(...xy)<5000};}

@@ -1,15 +1,15 @@
+import {marsLocalSolar,SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
+import {activeGroundCoordinates} from './mars-ground-frame-v134.mjs';
 // NASA Mars reference profile plus explicitly simulated game weather/damage.
 // No live meteorology, hardware engineering, navigation or operational model.
-export const ATMOSPHERE=Object.freeze({worldId:'mars',legacyWorldId:'unknown-world-01',solarDaySeconds:88775,gravityMps2:3.73,radiusM:3389500,referenceTemperatureK:214,referencePressurePa:636,siteReferenceElevationM:-4501,latitudeDeg:-4.6,longitudeDeg:137.4,gasConstantJkgK:191.18,co2Percent:95.1,playClockRate:30});
+export const ATMOSPHERE=Object.freeze({worldId:'mars',legacyWorldId:'unknown-world-01',solarDaySeconds:SOLAR_DAY_SECONDS.mars,gravityMps2:3.73,radiusM:3389500,referenceTemperatureK:214,referencePressurePa:636,siteReferenceElevationM:-4501,latitudeDeg:-4.6,longitudeDeg:137.4,gasConstantJkgK:191.18,co2Percent:95.1,playClockRate:30});
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const finite=(v,d=0)=>Number.isFinite(v)?v:d;
 const smooth=(a,b,x)=>{const q=clamp((x-a)/(b-a));return q*q*(3-2*q);};
 const wave=(t,x,z,period)=>Math.sin(t/period+x*.009+z*.006);
-export function conditionsAt(seconds=0,position=[0,0,0],altitudeM=0){
+export function conditionsAt(seconds=0,position=[0,0,0],altitudeM=0,solarGeo=null){
  const t=Math.max(0,finite(seconds)),x=finite(Array.isArray(position)?position[0]:position?.x),z=finite(Array.isArray(position)?position[2]:position?.z);
- const sol=t/ATMOSPHERE.solarDaySeconds,hour=(10.5+24*sol)%24;
- const lat=ATMOSPHERE.latitudeDeg*Math.PI/180,dec=7*Math.PI/180,H=(hour-12)*Math.PI/12;
- const solarElevation=Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H),day=smooth(-.09,.2,solarElevation);
+ const sol=t/ATMOSPHERE.solarDaySeconds,geo=solarGeo||activeGroundCoordinates(x,z),clock=marsLocalSolar(t,geo.latitudeDeg,geo.longitudeDeg),hour=clock.hour,day=clock.day;
  const regional=wave(t,x,z,25000),local=wave(t,x,z,1100);
  const dust=clamp(.11+.18*Math.sin(sol*2*Math.PI*1.34-.7)+.61*Math.max(0,Math.sin(sol*2*Math.PI*.44-.9))**4+.045*regional+.022*local,0,.94);
  const temperatureK=clamp(ATMOSPHERE.referenceTemperatureK-23+45*day-9*dust+1.4*regional-.0014*Math.max(0,finite(altitudeM)),145,255);
@@ -24,7 +24,7 @@ export function conditionsAt(seconds=0,position=[0,0,0],altitudeM=0){
  const r=bearing*Math.PI/180,windVectorMps=[-gustMps*Math.sin(r),0,gustMps*Math.cos(r)];
  const fogDensity=(.00028+.0068*dust*dust+.0006*(1-day))*Math.sqrt(pressurePa/ATMOSPHERE.referencePressurePa);
  const dynamicPressurePa=.5*densityKgM3*gustMps*gustMps;
- return {temperatureK,pressurePa,densityKgM3,scaleHeightM,windMps,gustMps,bearing,windVectorMps,dynamicPressurePa,dust,fogDensity,visibilityM:Math.round(Math.sqrt(-Math.log(.02))/fogDensity),weather:dust>.58?'Dust storm':dust>.25?'Blowing dust':'Clear / thin haze',day,localSolarHour:hour,solarDaySeconds:ATMOSPHERE.solarDaySeconds,gravityMps2:ATMOSPHERE.gravityMps2,radiusM:ATMOSPHERE.radiusM,altitudeM:Math.max(0,finite(altitudeM)),model:'Mars NASA reference / simulated local game weather, not live observations',site:'Gale Crater representative region',referencePressurePa:ATMOSPHERE.referencePressurePa,co2Percent:ATMOSPHERE.co2Percent,referenceSource:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html'};
+ return {temperatureK,pressurePa,densityKgM3,scaleHeightM,windMps,gustMps,bearing,windVectorMps,dynamicPressurePa,dust,fogDensity,visibilityM:Math.round(Math.sqrt(-Math.log(.02))/fogDensity),weather:dust>.58?'Dust storm':dust>.25?'Blowing dust':'Clear / thin haze',day,localSolarHour:hour,daylightSeconds:clock.daylightSeconds,nightSeconds:clock.nightSeconds,solarLongitudeDeg:clock.lsDeg,solarDaySeconds:ATMOSPHERE.solarDaySeconds,gravityMps2:ATMOSPHERE.gravityMps2,radiusM:ATMOSPHERE.radiusM,altitudeM:Math.max(0,finite(altitudeM)),model:'Mars NASA reference / simulated local game weather, not live observations',site:'Gale Crater representative region',referencePressurePa:ATMOSPHERE.referencePressurePa,co2Percent:ATMOSPHERE.co2Percent,referenceSource:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html'};
 }
 export function initEnvironmentalState(m){
  const s=m.surface??(m.surface={}),old=s.environment||{};

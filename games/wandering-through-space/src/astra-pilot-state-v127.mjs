@@ -1,3 +1,4 @@
+import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 // Fictional browser-game carrier controls only. No real propulsion, trajectory or spacecraft operation model.
 export const ASTRA=Object.freeze({initial:[0,120300,2000],approachOffsetM:70,extentM:7800,minAltitudeM:120200,maxAltitudeM:179800,cruiseGameMps:200,boostGameMps:800,precisionGameMps:18,verticalGameMps:140,exitSpeedGameMps:12});
 const finite=(x,d=0)=>Number.isFinite(x)?x:d,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=x=>((x+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
@@ -16,4 +17,4 @@ export function stepAstraPilot(m,input={},dt){if(!isAstraPilot(m)||!(dt>0&&dt<=.
  // Fictional game-region guard. Carrier cannot descend into the local Surveyor terrain-only scene.
  const currentAnchor=anchor(m),ox=q.anchorXZ[0]-currentAnchor[0],oz=q.anchorXZ[1]-currentAnchor[1];q.positionM[0]=clamp(q.positionM[0],-ASTRA.extentM-ox,ASTRA.extentM-ox);q.positionM[1]=clamp(q.positionM[1],ASTRA.minAltitudeM,ASTRA.maxAltitudeM);q.positionM[2]=clamp(q.positionM[2],-ASTRA.extentM-oz,ASTRA.extentM-oz);for(let i=0;i<3;i++)q.velocityGameMps[i]=(q.positionM[i]-old[i])/dt;q.energyPercent=Math.max(0,q.energyPercent-dt*(.008+(thrust?.035:0)+(boost?.06:0)+Math.abs(vertical)*.025));
  // Docked Surveyor stays attached in the same game frame; original surface return anchor unchanged.
- if(m.manualSpace){m.manualSpace.positionM=astraApproach(m);m.manualSpace.velocityGameMps=[0,0,0];m.spaceTravel.altitudeM=m.manualSpace.positionM[1];}m.elapsedSimulationSeconds+=dt*30;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/88775);return true;}
+ if(m.manualSpace){m.manualSpace.positionM=astraApproach(m);m.manualSpace.velocityGameMps=[0,0,0];m.spaceTravel.altitudeM=m.manualSpace.positionM[1];}m.elapsedSimulationSeconds+=dt*30;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);return true;}

@@ -1,3 +1,4 @@
+import {syncAstraBridgeConsole} from './astra-bridge-console-v143.mjs';
 import {setDockAccessClearance,releaseDockAccessClearance} from './dock-access-clearance-v141.mjs';
 import {syncNativeMachineRoom} from './native-machine-room-v138.mjs';
 import {requestSurveyorGalley,updateSurveyorGalley} from './surveyor-galley-v132.mjs';
@@ -87,6 +88,7 @@ export function frameCarrierView(view,w,t,input){
   a.stairs.visible=s.stairs>.002;
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
+ if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
  if(view.hover)poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});
  if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
  // Same original source cabinetry while docked; carrier's preexisting

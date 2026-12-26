@@ -96,10 +96,10 @@ export function expeditionTelemetry(m){
  if(!isPlanetExpedition(m))return null;
  const s=m.planetExpedition,p=environmentProfile(s.bodyId),observing=s.phase==='observing';
  return {destination:p.name,destinationId:s.bodyId,phase:s.phase,progress:clamp(s.legSeconds/s.legDuration,0,1),
-  title:observing?p.name.toUpperCase()+(p.giant?' · ATMOSPHERIC OBSERVATION':' · GLOBE OBSERVATION'):s.phase==='outbound'?(s.bodyId==='mars'?'MARS ORBITAL OBSERVATION':p.name.toUpperCase()+' · CARRIER TRANSIT'):'RETURNING TO ASTRA / MARS',
-  survey:s.survey||{progress:0,target:false},detail:s.detail||{progress:0,target:false},routeLabel:p.giant?p.name+' observation · fictional compressed journey, not a trajectory':s.bodyId==='mars'?'Mars orbital observation · illustrative camera route':'Moon expedition from Mars · fictional compressed journey, not a trajectory',clockRate:EXPEDITION_TIMING.clockRate,elapsedGameSeconds:s.elapsedGameSeconds,
+  title:observing?p.name.toUpperCase()+(p.visualKind==='radar-disk'?' · RADAR REFERENCE':p.visualKind==='observed-disk'?' · DISK OBSERVATION':p.visualKind==='mapped-atmosphere'?' · ATMOSPHERIC OBSERVATION':' · GLOBE OBSERVATION'):s.phase==='outbound'?(s.bodyId==='mars'?'MARS ORBITAL OBSERVATION':p.name.toUpperCase()+' · CARRIER TRANSIT'):'RETURNING TO ASTRA / MARS',
+  survey:s.survey||{progress:0,target:false},detail:s.detail||{progress:0,target:false},routeLabel:p.observationOnly?p.name+' observation · fictional compressed journey, not a trajectory':s.bodyId==='mars'?'Mars orbital observation · illustrative camera route':'Moon expedition from Mars · fictional compressed journey, not a trajectory',clockRate:EXPEDITION_TIMING.clockRate,elapsedGameSeconds:s.elapsedGameSeconds,
   originalWorldId:m.worldId,originName:'Mars / Gale region',anchor:{...s.anchor},profile:observing?p:null,
-  note:observing&&p.giant?p.terrainSource:observing?'Verified reference topography, display scale illustrative; no landing or surface physics in this milestone.':'Original Mars crash-site clock, resources and return anchor preserved.',
+  note:observing&&p.observationOnly?p.terrainSource:observing?'Verified reference topography, display scale illustrative; no landing or surface physics in this milestone.':'Original Mars crash-site clock, resources and return anchor preserved.',
   returnLabel:s.phase==='returning'?'Returning…':s.phase==='outbound'?'Abort & return to Astra':'Return to Astra'};
 }
 
@@ -109,14 +109,14 @@ export const SURVEY_REGIONS=Object.freeze({
 });
 export function toggleRegionalSurvey(m){
  if(!isPlanetExpedition(m)||m.planetExpedition.phase!=='observing')return {ok:false,message:'Reach the destination globe first.'};
- if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No landable terrain or site survey exists for this gas giant.'};
+ if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No playable landing or site survey is implemented for this observation-only destination.'};
  const s=m.planetExpedition;s.survey??={progress:0,target:false};s.detail??={progress:0,target:false};if(s.detail.target||s.detail.progress>0)return {ok:false,message:'Return to regional survey before leaving it.'};s.survey.target=!s.survey.target;
  return {ok:true,message:s.survey.target?'Zooming to measured regional relief (coarse DEM; no landing).':'Returning to globe observation.'};
 }
 
 export function toggleSiteDetail(m){
  if(!isPlanetExpedition(m)||m.planetExpedition.phase!=='observing')return {ok:false,message:'Reach the chosen globe first.'};
- if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No landable terrain or site survey exists for this gas giant.'};
+ if(giantObservationProfile(m.planetExpedition.bodyId))return {ok:false,message:'No playable landing or site survey is implemented for this observation-only destination.'};
  const s=m.planetExpedition;s.detail??={progress:0,target:false};if(!s.detail.target&&s.detail.progress<=0&&(!s.survey?.target||s.survey.progress<.999))return {ok:false,message:'Open regional survey first.'};
  s.detail.target=!s.detail.target;return {ok:true,message:s.detail.target?'Preparing measured local source crop; not a landing.':'Returning to broader regional relief.'};
 }

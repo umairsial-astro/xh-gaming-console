@@ -1,3 +1,4 @@
+import {syncAstraBridgeConsole,BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME} from './astra-bridge-console-v143.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeLocalOrbitView,attachTravelOrbitModel} from './local-space-travel-art-v110.mjs';
 import {frameManualSpace} from './manual-space-art-v124.mjs';
@@ -10,6 +11,7 @@ export function createAstraPilotVisual(world){const v=world._carrierView;if(!v?.
 export function frameAstraPilotVisual(rec,world,t=0){const m=world.m,q=m.astraFlight,p=astraPosition(m),space=rec.space,cam=world.camera,exterior=world.settings.camera==='third-person';
  // Reuse actual Mars optical globe and local scene frame; a presentation-only mission proxy shifts the camera-relative origin to Astra. No game state mutation.
  const proxy={...m,manualSpace:{...m.manualSpace,positionM:p,velocityGameMps:q.velocityGameMps,heading:q.yaw,pitch:q.pitch,bank:q.bank,cameraYaw:q.cameraYaw,cameraElevation:q.cameraElevation},spaceTravel:{...m.spaceTravel,lookYaw:q.lookYaw,lookPitch:q.lookPitch},carrierVisit:null};space.scene.add(cam);frameManualSpace(space,proxy,cam,{...world.settings,camera:'third-person'},world.software,world.landscape?.ground);space.shipAnchor.visible=false;if(space.manualPreview?.shell)space.manualPreview.shell.visible=false;
+ const source=world._carrierView?.deck;if(source){syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';}
  const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);for(const {id,o}of rec.groups)o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';root.updateMatrixWorld(true);
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:73;
  if(exterior){const az=q.cameraYaw,el=q.cameraElevation;cam.position.set(.105*Math.sin(az)*Math.cos(el),.105*Math.sin(el)+.004,.105*Math.cos(az)*Math.cos(el));cam.lookAt(0,.001,0);}else{

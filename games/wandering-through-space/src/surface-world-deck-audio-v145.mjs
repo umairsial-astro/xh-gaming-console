@@ -1,0 +1,25 @@
+import {SurfaceWorld as Base} from './surface-world-moon-cabin-v142.mjs';
+import {moonSortieActive} from './moon-sortie-state-v139.mjs';
+import {carrierDeckPosition,primaryDeckPosition} from './surface-audio-astra-v145.mjs';
+const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primaryDeckPosition(m);
+// One audio context. Count actual collision-resolved deck moves only, not
+// camera movement, seat transitions, crossing a hatch or a render-only pose.
+export class SurfaceWorld extends Base{
+ frame(t){
+  if(moonSortieActive(this.m))return super.frame(t);
+  const update=this.audio.update;this._deckAudioFrame={distanceM:0};
+  this.audio.update=(dt,opts={})=>{const d=this._deckAudioFrame.distanceM;
+   if(opts.paused||!deckPosition(this.m))return update.call(this.audio,dt,opts);
+   return update.call(this.audio,dt,{...opts,deckTravelM:d,speed:d/Math.max(.001,Number(dt)||0),terrain:'metal'});
+  };
+  try{return super.frame(t);}finally{this.audio.update=update;this._deckAudioFrame=null;}
+ }
+ stepSimulation(input,dt){
+  const rec=this._deckAudioFrame,before=rec&&!moonSortieActive(this.m)?deckPosition(this.m):null;
+  const result=super.stepSimulation(input,dt);
+  const after=before?deckPosition(this.m):null;
+  if(rec&&before&&after&&before.mode===after.mode&&before.anchor===after.anchor){const d=Math.hypot(after.x-before.x,after.z-before.z);
+   if(d<=Math.max(.025,15*dt))rec.distanceM+=d;}
+  return result;
+ }
+}

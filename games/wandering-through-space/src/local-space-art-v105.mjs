@@ -32,7 +32,7 @@ function makeWorld(software,quality){
  const mat=new T.MeshStandardMaterial({map,roughness:1,metalness:0});
  const mesh=new T.Mesh(geo,mat);mesh.name='Fictional unidentified world — illustrative globe';return mesh;
 }
-function makeStars(software){
+export function makeStars(software,{upperOnly=false}={}){
  const p=[],c=[],u=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),color=new T.Color();let seed=92;
  const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  for(let i=0;i<(software?380:680);i++){
@@ -40,7 +40,7 @@ function makeStars(software){
   u.set(l*Math.cos(az),h,l*Math.sin(az));a.crossVectors(u,new T.Vector3(0,1,0)).normalize();if(a.lengthSq()<.1)a.set(1,0,0);b.crossVectors(u,a).normalize();
   const r=(.36+Math.pow(random(),5)*.65)*(software?1.4:1),v=u.clone().multiplyScalar(dist),q1=v.clone().addScaledVector(a,r).addScaledVector(b,-r),q2=v.clone().addScaledVector(a,-r).addScaledVector(b,-r),q3=v.clone().addScaledVector(b,r*1.5);
   const bright=.48+Math.pow(random(),3)*.52;color.setRGB(bright,bright*.97,bright*(.91+random()*.09));
-  for(const q of [q1,q2,q3]){p.push(q.x,q.y,q.z);c.push(color.r,color.g,color.b);}
+  if(upperOnly&&h<.02)continue;for(const q of [q1,q2,q3]){p.push(q.x,q.y,q.z);c.push(color.r,color.g,color.b);}
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));
  const s=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,depthWrite:false}));s.name='Fictional field stars';s.renderOrder=-10;return s;

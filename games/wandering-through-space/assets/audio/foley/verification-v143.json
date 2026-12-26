@@ -1,0 +1,19 @@
+{
+  "file": "metal-deck-contact-v143.ogg",
+  "sha256": "5c5f0d3c6b7022c01a11d234071c592acc256db6f3417d9834f07c4ebb2251a1",
+  "bytes": 21109,
+  "durationSeconds": 4.85,
+  "sampleRate": 48000,
+  "peakDbfs": -8.317249298095703,
+  "clipped": 0,
+  "eventCentersSeconds": [
+    0.3,
+    1.1,
+    1.9,
+    2.7,
+    3.5,
+    4.3
+  ],
+  "clipDurationSeconds": 0.4,
+  "clipStartBeforeCenterSeconds": 0.06
+}

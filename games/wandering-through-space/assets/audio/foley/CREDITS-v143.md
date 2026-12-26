@@ -1,0 +1,5 @@
+# Original ASTRA deck-contact foley
+
+Created locally for X HORIZON on 26 December 2026 with a deterministic Python/NumPy/SciPy and FFmpeg workflow. No paid generator, external source recording, stock sample, musical performance, lyrics or copyrighted melody. Sound plugin was unavailable in this session; this is procedural non-musical contact foley, not a reconstruction of actual spacecraft deck acoustic data.
+
+Six damped heel/toe transient variations in a 4.85 s mono Ogg Vorbis bank, each played individually on actual deck travel. Inharmonic short metal resonance, boot-tread friction and low thump. Never exposed as an ambient loop or heard by a detached vacuum observer. Reproducible script, measured verification and SHA-256 are included. Original Astra audio pack and its manifest/checksums remain unchanged. Numerical decode verified; actual listening/hardware quality remains to be reviewed.

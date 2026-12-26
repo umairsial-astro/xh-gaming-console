@@ -1,21 +1,17 @@
+import {marsSolarAt} from './mars-solar-context-v147.mjs';
+import {formatLocalTime} from './planet-solar-time-v147.mjs';
+import {makeStars} from './local-space-art-v105.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {ATMOSPHERE as ENV} from './atmosphere-survival-mars-v119.mjs';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const smooth=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t);};
 export const LOCAL_SOLAR_HOUR_AT_LANDING=10.5;
-export function solarAt(elapsedSeconds=0){
- const seconds=Number.isFinite(elapsedSeconds)?Math.max(0,elapsedSeconds):0;
- const hour=((LOCAL_SOLAR_HOUR_AT_LANDING+24*seconds/ENV.solarDaySeconds)%24+24)%24;
- const lat=ENV.latitudeDeg*Math.PI/180,decl=7*Math.PI/180,H=(hour-12)*Math.PI/12;
- const east=-Math.cos(decl)*Math.sin(H),up=Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H),north=Math.cos(lat)*Math.sin(decl)-Math.sin(lat)*Math.cos(decl)*Math.cos(H);
- const day=smooth(-.09,.20,up);
- return {hour,direction:new T.Vector3(east,up,-north).normalize(),day,altitudeRad:Math.asin(clamp(up,-1,1))};
-}
+export function solarAt(elapsedSeconds=0,context=null){return marsSolarAt(elapsedSeconds,context);}
 export function skyColors(day){
  const zenith=new T.Color(0x071017).lerp(new T.Color(0x2c3f50),day),horizon=new T.Color(0x10141c).lerp(new T.Color(0xb2a395),day),ground=new T.Color(0x0c0d12).lerp(new T.Color(0x8b7463),day);
  return {zenith,horizon,ground};
 }
-export function formatSolarHour(elapsed){const min=Math.floor(solarAt(elapsed).hour*60);return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0');}
+export function formatSolarHour(elapsed,context=null){return formatLocalTime(solarAt(elapsed,context).hour);}
 export function analyticShadow(occluders,x,z,sun,day=1){
  if(!occluders?.length||sun.y<=.04||day<=.01)return 1;
  const h=Math.max(.28,sun.y);let factor=1;
@@ -48,12 +44,14 @@ export function initializeEnvironment(scene,stage){
  scene.userData.surfaceArt=true;scene.userData.solarRig={key,hemi,last:-Infinity};
  updateEnvironment(scene,0);
 }
-export function updateEnvironment(scene,elapsed,camera=null){
+export function updateEnvironment(scene,elapsed,camera=null,context=null){
  const rig=scene.userData.solarRig;if(!rig)return;
- if(camera&&scene.userData.skyMesh)scene.userData.skyMesh.position.copy(camera.position);
- if(Math.abs(elapsed-rig.last)<12)return;
- rig.last=elapsed;const sun=solarAt(elapsed),c=skyColors(sun.day);scene.userData.sunDirection=sun.direction;scene.userData.sky={...c,day:sun.day,direction:sun.direction,hour:sun.hour};
+ if(camera&&scene.userData.skyMesh)scene.userData.skyMesh.position.copy(camera.position);if(camera&&scene.userData.surfaceNightStars)scene.userData.surfaceNightStars.position.copy(camera.position);
+ if(context)scene.userData.solarContext=context;const geo=scene.userData.solarContext,key=geo?[Math.round(geo.latitudeDeg*10000),Math.round(geo.longitudeDeg*10000)].join(':'):'default';
+ if(Math.abs(elapsed-rig.last)<12&&rig.solarKey===key)return;
+ rig.last=elapsed;rig.solarKey=key;const sun=solarAt(elapsed,geo),c=skyColors(sun.day);scene.userData.sunDirection=sun.direction;scene.userData.sky={...c,day:sun.day,direction:sun.direction,hour:sun.hour};scene.userData.localSolar=sun;
  rig.key.position.copy(sun.direction).multiplyScalar(38).add(rig.key.target.position);rig.key.intensity=3.15*sun.day;rig.hemi.intensity=.13+1.07*sun.day;rig.key.color.set(0xead4ae).lerp(new T.Color(0xfff1dc),smooth(.05,.65,sun.direction.y));rig.key.castShadow=!!scene.userData.skyMesh&&sun.direction.y>.10;
  scene.fog.color.copy(c.horizon);scene.fog.density=.0055+.003*(1-sun.day);
+ if(sun.day<.06&&!scene.userData.surfaceNightStars){const stars=makeStars(true,{upperOnly:true});stars.name='Authored night star field (not an astrometric sky)';stars.material.transparent=true;stars.material.depthWrite=false;stars.scale.setScalar(Math.max(1,(camera?.far||6000)*.9/480));stars.frustumCulled=false;scene.add(stars);scene.userData.surfaceNightStars=stars;}const stars=scene.userData.surfaceNightStars;if(stars){if(camera){stars.position.copy(camera.position);stars.scale.setScalar(Math.max(1,(camera.far||6000)*.9/480));}stars.visible=sun.day<.06;stars.material.opacity=Math.max(0,1-sun.day/.06);}
  const shader=scene.userData.skyMesh?.material;if(shader){shader.uniforms.zenith.value.copy(c.zenith);shader.uniforms.horizon.value.copy(c.horizon);shader.uniforms.ground.value.copy(c.ground);shader.uniforms.sunDir.value.copy(sun.direction);shader.uniforms.day.value=sun.day;}
 }

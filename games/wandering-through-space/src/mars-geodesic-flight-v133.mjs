@@ -1,3 +1,4 @@
+import {activeMola16Elevation} from './mars-mola16-v144.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GALE_SITE,galeCoordinates,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
 import {globalMolaElevation,BROAD_MARS} from './mars-global-mola4-v132.mjs';
@@ -18,7 +19,7 @@ export function normalizeGeodesic(s){if(!validGeodesic(s))return null;const t=ba
 export function geodesicCoordinates(s){return geoFromRadial(basisFor(s).radial);}
 export function geodesicChartXY(s){const g=geodesicCoordinates(s);return galeLocalOffset(g.latitudeDeg,g.longitudeDeg);}
 export function insideMappedChart(x,z,margin=12){return Number.isFinite(x+z)&&Math.max(Math.abs(x),Math.abs(z))<=GLOBAL_FLIGHT.chartExtentM-margin;}
-export function geodesicClearance(s,anchorGround,altitude){const g=geodesicCoordinates(s);const sourceM=globalMolaElevation(g.latitudeDeg,g.longitudeDeg)-GALE_SITE.datumElevationM;return {terrainM:sourceM,clearanceM:anchorGround+altitude-sourceM,coordinates:g};}
+export function geodesicClearance(s,anchorGround,altitude){const g=geodesicCoordinates(s);const sourceM=activeMola16Elevation(g.latitudeDeg,g.longitudeDeg,globalMolaElevation(g.latitudeDeg,g.longitudeDeg))-GALE_SITE.datumElevationM;return {terrainM:sourceM,clearanceM:anchorGround+altitude-sourceM,coordinates:g};}
 // Parallel transport the local axes with the manually commanded great-circle
 // displacement. No longitude wrapping, pole axis reset, or position teleport.
 export function stepGeodesic(s,dx,dz){const t=basisFor(s),distance=Math.hypot(dx,dz);if(!Number.isFinite(distance)||distance===0)return state(t.radial,t.east);const tangent=t.east.clone().multiplyScalar(dx/distance).addScaledVector(t.south,dz/distance),axis=new T.Vector3().crossVectors(t.radial,tangent).normalize(),q=new T.Quaternion().setFromAxisAngle(axis,distance/GLOBAL_FLIGHT.referenceRadiusM);return state(t.radial.applyQuaternion(q).normalize(),t.east.applyQuaternion(q).normalize());}

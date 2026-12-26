@@ -1,3 +1,4 @@
+import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {resolveAstraSweep} from './astra-freelight-collision-v143.mjs';
 import {activeGroundFrame,activateGroundFrame,groundTangent,normalizeGroundFrame} from './mars-ground-frame-v134.mjs';
 import {destinationGround,prepareGroundHandoff,clearGroundHandoff,globalHandoffPose,finishCanonicalGround} from './mars-ground-handoff-v137.mjs';
@@ -14,7 +15,7 @@ export function surveyorChapterBounds(m,extent=ENV.extentM){const a=m?.spaceTrav
 export function manualMappedLocation(m,p=m?.manualSpace?.positionM){
  const a=m?.spaceTravel?.anchor;if(!a||!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite))return null;
  const x=a.x+p[0],z=a.z+p[2];if(m.manualSpace?.geodesic){const g=destinationGround(m,terrainHeight);if(!g)return null;const legacy=geodesicClearance(m.manualSpace.geodesic,Number.isFinite(a.sourceGroundM)?a.sourceGroundM:terrainHeight(a.x,a.z),p[1]);return {x:g.ready?g.xy[0]:x,z:g.ready?g.xy[1]:z,terrainM:g.ground,anchorGroundM:Number.isFinite(a.sourceGroundM)?a.sourceGroundM:terrainHeight(a.x,a.z),clearanceM:g.agl,coordinates:legacy.coordinates,globalFlight:true,groundPlayable:g.ready,remoteGroundReady:g.ready};}if(Math.abs(x)>ENV.extentM-8||Math.abs(z)>ENV.extentM-8)return null;
- const h=terrainHeight(x,z),anchorGround=terrainHeight(a.x,a.z);if(!Number.isFinite(h+anchorGround))return null;
+ const h=terrainHeight(x,z),anchorGround=Number.isFinite(a.sourceGroundM)?a.sourceGroundM:terrainHeight(a.x,a.z);if(!Number.isFinite(h+anchorGround))return null;
  return {x,z,terrainM:h,anchorGroundM:anchorGround,clearanceM:anchorGround+p[1]-h};
 }
 export function isManualSpace(m){return isLocalSpace(m)&&m.manualSpace?.version===1;}
@@ -38,7 +39,7 @@ export function orbitManualCamera(m,deltaYaw,deltaElevation){if(!isManualSpace(m
 export function toggleManualPrecision(m){if(!isManualSpace(m)||m.manualSpace.emergency)return false;m.manualSpace.precision=!m.manualSpace.precision;return m.manualSpace.precision;}
 export function requestManualEmergencyReturn(m,why='manual'){if(!isManualSpace(m))return{ok:false,message:'Not in the high-atmosphere view.'};const result=requestLocalReturn(m,why);if(result.ok){clearGroundHandoff(m);m.manualSpace.emergency=true;}return result;}
 function finishManual(m,options){const a=m.spaceTravel.anchor,f=m.surface.flight,p=m.player,q=m.manualSpace;
- const x=a.x+q.positionM[0],z=a.z+q.positionM[2],oldGround=options.terrainHeight(a.x,a.z),ground=options.terrainHeight(x,z);
+ const x=a.x+q.positionM[0],z=a.z+q.positionM[2],oldGround=Number.isFinite(a.sourceGroundM)?a.sourceGroundM:options.terrainHeight(a.x,a.z),ground=options.terrainHeight(x,z);
  if(!Number.isFinite(ground+oldGround)||Math.abs(x)>(options.extentM??Infinity)||Math.abs(z)>(options.extentM??Infinity))return false;
  const altitude=clamp(oldGround+q.positionM[1]-ground,0,options.ceilingM??170),vx=q.velocityGameMps[0],vy=q.velocityGameMps[1],vz=q.velocityGameMps[2];
  Object.assign(f,{x,z,altitudeM:altitude,heading:q.heading,piloting:true,landing:false,preparing:false,vx,vz,speedMps:Math.hypot(vx,vz),climbMps:vy,yawRate:-q.yawRate,bank:clamp(q.bank/.16,-.28,.28),pitch:q.pitch,cameraDistanceM:q.cameraDistanceM,plume:f.plume||0});
@@ -76,7 +77,7 @@ export function stepManualSpace(m,input={},dt,options={}){if(!isManualSpace(m)||
  // determines the hidden local scene LOD handoff. Keep the integrated position.
  if(!nextLocation)p[1]=Math.max(p[1],MANUAL.sceneHandoffM);
  if(collision){q.velocityGameMps=[0,0,0];}else if(!globalStep){for(let i=0;i<3;i++)q.velocityGameMps[i]=(p[i]-old[i])/dt;}else q.velocityGameMps[1]=(p[1]-old[1])/dt;q.throttle=boost?1.5:cruise||Math.abs(vertical);s.altitudeM=p[1];s.phase=p[1]>=MANUAL.boundaryM?'orbit':'ascent';s.elapsedRealSeconds+=dt;s.legRealSeconds=clamp(p[1]/MANUAL.boundaryM,0,1)*s.legDurationSeconds;
- const gameDt=dt*LOCAL_SPACE.clockRate,airUsed=c.powerPercent>0?Math.min(gameDt,c.airSeconds):0;c.airSeconds=Math.max(0,c.airSeconds-airUsed);c.powerPercent=clamp(c.powerPercent-gameDt/(4*3600*1.25)*100,0,100);f.energyPercent=clamp(f.energyPercent-dt*(.018+.045*q.throttle),0,100);if(airUsed<gameDt)m.player.oxygenPercent=clamp(m.player.oxygenPercent-(gameDt-airUsed)/LOCAL_SPACE.oxygenReserveSeconds*100,0,100);if(m.player.oxygenPercent<=0)m.player.healthPercent=clamp(m.player.healthPercent-gameDt*100/180,0,100);m.elapsedSimulationSeconds+=gameDt;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/LOCAL_SPACE.solarDaySeconds);
+ const gameDt=dt*LOCAL_SPACE.clockRate,airUsed=c.powerPercent>0?Math.min(gameDt,c.airSeconds):0;c.airSeconds=Math.max(0,c.airSeconds-airUsed);c.powerPercent=clamp(c.powerPercent-gameDt/(4*3600*1.25)*100,0,100);f.energyPercent=clamp(f.energyPercent-dt*(.018+.045*q.throttle),0,100);if(airUsed<gameDt)m.player.oxygenPercent=clamp(m.player.oxygenPercent-(gameDt-airUsed)/LOCAL_SPACE.oxygenReserveSeconds*100,0,100);if(m.player.oxygenPercent<=0)m.player.healthPercent=clamp(m.player.healthPercent-gameDt*100/180,0,100);m.elapsedSimulationSeconds+=gameDt;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
  if(q.geodesic&&nextLocation?.remoteGroundReady&&nextLocation.clearanceM<=MANUAL.sceneHandoffM+.001&&vertical<0){if(finishCanonicalGround(m,terrainHeight,MANUAL.sceneHandoffM))return 'surface-returned';}
  if(!q.geodesic&&nextLocation&&nextLocation.clearanceM<=MANUAL.sceneHandoffM+.001&&(vertical<0||(priorLocation?.clearanceM??Infinity)>MANUAL.sceneHandoffM)){if(finishManual(m,options))return 'surface-returned';}
  if(transition)return transition;return !oldOrbit&&s.phase==='orbit'?'orbit-entered':oldOrbit&&s.phase==='ascent'?'atmosphere-entered':warning?'reserve-warning':null;

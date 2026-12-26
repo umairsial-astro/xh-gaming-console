@@ -10,7 +10,7 @@ import {makeMission} from '../src/state-v096.mjs';
 import {geologyVertexContact} from '../src/software-raster-detail-v118.mjs';
 import {restoreLocalSpace} from '../src/local-space-state-v105.mjs';
 test('Gale measured source covers full 1.216km; no extrapolation, inner/context blend matches source metadata',()=>{
- assert.equal(ENV.id,'mars');assert.equal(ENV.gravityMps2,3.73);assert.equal(ENV.solarDaySeconds,88775);
+ assert.equal(ENV.id,'mars');assert.equal(ENV.gravityMps2,3.73);assert.equal(ENV.solarDaySeconds,88775.244);
  for(let x=-608;x<=608;x+=38)for(let z=-608;z<=608;z+=38){const v=measuredGaleHeight(x,z),s=galeSourceAt(x,z);assert(Number.isFinite(v));assert.equal(s.absoluteM,v+GALE_SITE.datumElevationM);assert(s.absoluteM>=-4508.66&&s.absoluteM<=-4489.43);assert(galeCoverage(x,z)===1);assert(Number.isFinite(galeOrthoSample(x,z)));assert(galeMacroBrightness(x,z)>.7&&galeMacroBrightness(x,z)<1.3);}
  assert.equal(measuredGaleHeight(900,0),null);assert.equal(galeOrthoSample(900,0),null);assert.equal(galeSourceAt(0,0).innerWeight,1);assert(galeSourceAt(124,0).innerWeight<1);assert.equal(galeSourceAt(150,0).innerWeight,0);assert(Math.abs(measuredGaleHeight(127.5,50)-measuredGaleHeight(127.51,50))<.01);
  assert.deepEqual(galeCoordinates(0,0),{latitudeDeg:-4.6,longitudeDeg:137.4});assert(galeCoordinates(100,100).latitudeDeg<-4.6&&galeCoordinates(100,100).longitudeDeg>137.4);assert.equal(MARDI_TILE_METRES,.448);

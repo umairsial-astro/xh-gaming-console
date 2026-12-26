@@ -24,10 +24,13 @@ async function renderStory(){if(!mission||current!=='story')return;const stamp=+
  try{const {Cinematic}=await import('./cinematic-v131.mjs');if(stamp!==visualToken||current!=='story')return;if(!cinema){cinema=new Cinematic($('cinematic-host'),$('cinematic-plate'),settings.quality,()=>{if(current==='story')nextStory();},(progress,subtitle,loc)=>{if(current!=='story')return;$('chapter-label').textContent=loc;$('film-fill').style.width=((mission.chapter+progress)/STORY.length*100)+'%';if(subtitle!==null)$('chapter-subtitle').textContent=subtitle;},settings.reducedMotion||preferReduce.matches,settings,audio);$('cinema-mode').hidden=cinema.stage.mode==='webgl2';$('cinema-mode').textContent='Compatibility rendering';}await cinema.show(shot,mission.storyTimeMs||0);}catch(e){if(stamp!==visualToken||current!=='story')return;$('chapter-subtitle').textContent='Cinematic renderer unavailable. Skip intro to the crash site.';$('cinema-mode').hidden=false;$('cinema-mode').textContent='Rendering unavailable';}}
 async function crashCheckpoint({resumeInMemory=false}={}){
  if(!mission)return;if(mission.phase==='prologue')mission.phase='crash-site';mission.chapter=STORY.length-1;mission.storyTimeMs=0;resumeTo='crash';$('world-host').dataset.sourceModels='preparing';show('crash');$('world-error').hidden=true;
- const stamp=++visualToken;
- try{const {SurfaceWorld}=await import('./surface-world-moon-cabin-v142.mjs');if(stamp!==visualToken||current!=='crash')return;
- world?.destroy();world=new SurfaceWorld($('crash'),mission,settings,{onPause:pause,onNotice:toast,resumeInMemory});
- }catch(e){console.error('Surface initialization failed',e);if(current==='crash')$('world-error').hidden=false;}
+ const stamp=++visualToken,loadingMission=mission,stillCurrent=()=>stamp===visualToken&&current==='crash'&&mission===loadingMission;const errorPanel=$('world-error'),errorMessage=errorPanel?.querySelector('p');if(errorMessage)errorMessage.textContent='Return to the mission menu and retry. Your mission state is preserved.';let sourceLifecycle=null;
+ try{const {SurfaceWorld}=await import('./surface-world-deck-audio-v145.mjs');if(!stillCurrent())return;
+ sourceLifecycle=await import('./mars-mola16-mission-v144.mjs');if(!stillCurrent())return;world?.destroy();world=null;
+ const prepared=await sourceLifecycle.prepareMola16Mission(loadingMission,{stillCurrent});if(!stillCurrent()){sourceLifecycle.releaseMola16Mission(loadingMission);return;}if(!prepared.ok){if(errorMessage)errorMessage.textContent=prepared.reason+'. Return to the mission menu and retry. Your save has not been changed.';errorPanel.hidden=false;toast(prepared.reason);return;}
+ const PreparedSurfaceWorld=sourceLifecycle.withMola16SurfaceWorld(SurfaceWorld);
+ world=new PreparedSurfaceWorld($('crash'),loadingMission,settings,{onPause:pause,onNotice:toast,resumeInMemory});
+ }catch(e){if(!world)sourceLifecycle?.releaseMola16Mission(loadingMission);console.error('Surface initialization failed',e);if(stillCurrent())errorPanel.hidden=false;}
 }
 function nextStory(){if(!mission)return;if(mission.chapter<STORY.length-1){mission.chapter++;mission.storyTimeMs=0;renderStory();}else crashCheckpoint();}
 function prevStory(){if(!mission||mission.chapter===0)return;mission.chapter--;mission.storyTimeMs=0;renderStory();}

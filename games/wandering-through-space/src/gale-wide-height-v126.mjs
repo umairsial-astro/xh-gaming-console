@@ -1,3 +1,4 @@
+import {activeMola16Elevation} from './mars-mola16-v144.mjs';
 import {BROAD_MARS,globalMolaElevation} from './mars-global-mola4-v132.mjs';
 import {CONTINENTAL,continentalElevationAt} from './mars-global-source-v129.mjs';
 import DATA from '../assets/mars-wide-playable/mola-grid-v126.mjs';
@@ -29,7 +30,7 @@ function originalGaleHeight(x,z){
 export function expandedGaleHeight(x,z){
  if(!Number.isFinite(x+z))return null;const d=Math.max(Math.abs(x),Math.abs(z)),old=originalGaleHeight(x,z);
  if(d<=11400&&old!==null)return old;
- const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);const low=globalMolaElevation(geo.latitudeDeg,geo.longitudeDeg);if(low===null)return old;
+ const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);const low=activeMola16Elevation(geo.latitudeDeg,geo.longitudeDeg,globalMolaElevation(geo.latitudeDeg,geo.longitudeDeg));if(low===null)return old;
  const global=low-GALE_SITE.datumElevationM;
  if(b===null)return global;
  // The native 32ppd window covers 22 degrees. Retain the entire old 1000km
