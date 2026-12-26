@@ -59,8 +59,20 @@ function sourceRGBA(tex,u,v,out){const w=tex.width,h=tex.height,d=tex.data,x=u*w
 function opaqueDepthTiles(depth,W,H){const size=8,cols=Math.ceil(W/size),rows=Math.ceil(H/size),min=new Float32Array(cols*rows);min.fill(Infinity);for(let y=0;y<H;y++){const row=(y>>3)*cols;for(let x=0;x<W;x++){const i=row+(x>>3),v=depth[y*W+x];if(v<min[i])min[i]=v;}}return {cols,min};}
 function tilesCoverDepth(tiles,l,r,t,b,q){const {cols,min}=tiles;for(let y=t>>3;y<=b>>3;y++)for(let x=l>>3;x<=r>>3;x++)if(min[y*cols+x]<q)return false;return true;}
 export class DepthBuffer {
- constructor(W,H,pixels){this.W=W;this.H=H;this.pixels=pixels;this.depth=new Float32Array(W*H);this.receivers=new Uint8Array(W*H);this.rgb0=[0,0,0];this.rgb1=[0,0,0];this.rgba0=[0,0,0,0];this.rgba1=[0,0,0,0];this.nearFilterBudget=Math.min(9000,Math.ceil(W*H*.04));this.triangles=0;this.fragments=0;}
- reset(pixels){this.pixels=pixels;this.depth.fill(0);this.receivers.fill(0);this.nearFilterBudget=Math.min(9000,Math.ceil(this.W*this.H*.04));this.triangles=0;this.fragments=0;}
+ constructor(W,H,pixels){this.W=W;this.H=H;this.pixels=pixels;this.depth=new Float32Array(W*H);this.receivers=new Uint8Array(W*H);this.rgb0=[0,0,0];this.rgb1=[0,0,0];this.rgba0=[0,0,0,0];this.rgba1=[0,0,0,0];this.nearFilterBudget=Math.min(9000,Math.ceil(W*H*.04));this.triangles=0;this.fragments=0;this.depthCols=Math.ceil(W/8);this.depthRows=Math.ceil(H/8);this.depthTileMin=new Float32Array(this.depthCols*this.depthRows);this.depthTileDirty=new Uint8Array(this.depthTileMin.length);this.depthTileRejects=0;this.depthTilesEnabled=true;}
+ reset(pixels){this.pixels=pixels;this.depth.fill(0);this.receivers.fill(0);this.nearFilterBudget=Math.min(9000,Math.ceil(this.W*this.H*.04));this.triangles=0;this.fragments=0;this.depthTileMin.fill(0);this.depthTileDirty.fill(0);this.depthTileRejects=0;}
+ // Exact completed-depth summary. Tiles outside a triangle's rectangle can
+ // only make rejection more conservative. Recompute dirty tile minima lazily
+ // after depth writes; no room, model, texture or distance quality shortcut.
+ markDepthTiles(l,r,t,b){const n=this.depthCols,tags=this.depthTileDirty,L=l>>3,R=r>>3,T=t>>3,B=b>>3;if(L===R&&T===B){tags[T*n+L]=1;return;}for(let y=T;y<=B;y++)tags.fill(1,y*n+L,y*n+R+1);}
+ coveredByOpaqueDepth(l,r,t,b,q){
+  const {depth,W,H,depthCols:n,depthTileMin:min,depthTileDirty:dirty}=this;
+  // A single uncovered rectangle pixel disproves the tile rejection.
+  if(depth[t*W+l]<q||depth[t*W+r]<q||depth[b*W+l]<q||depth[b*W+r]<q)return false;
+  for(let ty=t>>3;ty<=b>>3;ty++)for(let tx=l>>3;tx<=r>>3;tx++){const j=ty*n+tx;if(min[j]>=q)continue; // stored minimum remains a valid lower bound as depth only increases
+   if(dirty[j]){let m=Infinity;const y1=Math.min(H,(ty+1)*8),x1=Math.min(W,(tx+1)*8);for(let y=ty*8;y<y1;y++){const row=y*W;for(let x=tx*8;x<x1;x++){if(depth[row+x]<m)m=depth[row+x];}}min[j]=m;dirty[j]=0;}if(min[j]<q)return false;}
+  this.depthTileRejects++;return true;
+ }
  triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null){
   if(typeof globeOptics==='number'&&clipMode===null){clipMode=globeOptics;globeOptics=null;}const clip=clipMode!==null?this.marsHandoffMask:null;
   const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
@@ -73,7 +85,7 @@ export class DepthBuffer {
   tex=chooseMip(tex,a,b,c);const tw=tex?.width,th=tex?.height,td=tex?.data,s=tex?.repeatS,t=tex?.repeatT,opaqueTex=tex?.opaque===true;
   const t2=second&&a.length>9?(second.marsAtlas?second:chooseMip(second,a,b,c,9)):null,td2=t2?.data,uu1=td2?b[9]-a[9]:0,uu2=td2?c[9]-a[9]:0,vv1=td2?b[10]-a[10]:0,vv2=td2?c[10]-a[10]:0,m1=td2?b[11]-a[11]:0,m2=td2?c[11]-a[11]:0;
   const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;
-  const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0;let fragments=0;
+  const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0,trackDepthTiles=this.depthTilesEnabled;let fragments=0,wroteDepth=false;
   for(let y=y0;y<=y1;y++){
    const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;
    let l=x0,rgt=x1;
@@ -115,10 +127,10 @@ export class DepthBuffer {
     }else{r*=255;g*=255;bv*=255;}
     if(clip&&clipMode===1&&pixelAlpha<.028)continue;const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
     if((writeOpaque&&!clip)||pixelAlpha===1){pixels[k]=r;pixels[k+1]=g;pixels[k+2]=bv;}else{const ia=1-pixelAlpha;pixels[k]=r*pixelAlpha+pixels[k]*ia;pixels[k+1]=g*pixelAlpha+pixels[k+1]*ia;pixels[k+2]=bv*pixelAlpha+pixels[k+2]*ia;}pixels[k+3]=255;
-    if((pixelAlpha>=.96||clipMode===1&&clip&&pixelAlpha>.028)&&depthWrite){z[idx]=depthQ;this.receivers[idx]=writeReceiver;}fragments++;
+    if((pixelAlpha>=.96||clipMode===1&&clip&&pixelAlpha>.028)&&depthWrite){z[idx]=depthQ;this.receivers[idx]=writeReceiver;wroteDepth=trackDepthTiles;}fragments++;
    }
   }
-  if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
+  if(wroteDepth)this.markDepthTiles(x0,x1,y0,y1);if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
  }
 
 }
@@ -204,7 +216,7 @@ export class SoftwareRaster {
   scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye)});});
-  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
+  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   buf.marsHandoffMask=cpuHandoffMask(camera,W,H,scene.userData.marsHandoffClip,this.handoffMaskStorage);if(buf.marsHandoffMask)this.handoffMaskStorage=buf.marsHandoffMask;
   for(const {o,d:distance2} of entries){
    const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
@@ -298,6 +310,10 @@ export class SoftwareRaster {
      // bounding box is already closer than its nearest vertex, no fragment
      // can pass. This rejects only provably invisible triangles.
      if((r-l+1)*(b-t+1)<=12){const q=Math.max(A[2],B[2],C[2]);let hidden=true;for(let y=t;y<=b&&hidden;y++)for(let x=l;x<=r;x++)if(buf.depth[y*W+x]<q){hidden=false;break;}if(hidden)continue;}
+     else if(buf.depthTilesEnabled){const q=Math.max(A[2],B[2],C[2]),qMin=Math.min(A[2],B[2],C[2]);
+      // Coverage accepts a ±1e-5 barycentric edge guard; bound reciprocal
+      // depth above that extrapolation and Float32 comparison roundoff.
+      const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
      shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<camera.near&&db<camera.near&&dc<camera.near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],camera.near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;

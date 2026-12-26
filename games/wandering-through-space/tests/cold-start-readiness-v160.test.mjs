@@ -1,0 +1,30 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createSurfaceModuleLoader,startupModuleURLs,astraStartupURL} from '../src/surface-module-readiness-v150.mjs';
+const base=new URL('https://fixture.invalid/game/src/surface-module-readiness-v150.mjs');
+const doc={querySelector:()=>({textContent:JSON.stringify({imports:{'./src/new-astra-mission-v151.mjs':'./src/new-astra-mission-v151.mjs?rev=0.10.52.2'}})})};
+const urls=startupModuleURLs(base,doc),astraURL=astraStartupURL(base,doc);
+const response=(status=200,type='text/javascript')=>({ok:status===200,status,headers:{get:()=>type},arrayBuffer:async()=>new ArrayBuffer(0)});
+const surface={SurfaceWorld:class{}},lifecycle={prepareMola16Mission(){}},init={initializeAstraStart(){}};
+function fixture(){const fetched=[],imported=[];let bad=null,wrongMime=false,nativeBad=false;
+ const load=createSurfaceModuleLoader({urls,astraURL,probe:true,fetchImpl:async u=>{fetched.push(u);return u.includes(bad||'never-match')?wrongMime?response(200,'text/plain'):response(503):response();},importImpl:async u=>{imported.push(u);if(u===astraURL.href&&nativeBad)throw TypeError('controlled transient native import failure');return u===astraURL.href?init:u===urls[0].href?surface:lifecycle;}});
+ return {load,fetched,imported,fail:(v,m=false)=>{bad=v;wrongMime=m;},native:v=>nativeBad=v};
+}
+test('fresh Astra initializer preflight prevents cached native failure on transient 503/invalid MIME; explicit retry succeeds',async()=>{
+ const f=fixture();assert(astraURL.href.endsWith('?rev=0.10.52.2'));f.fail('new-astra-mission');
+ await assert.rejects(f.load({prepareAstra:true}),{kind:'module-fetch'});assert.equal(f.imported.length,0);assert(f.fetched.includes(astraURL.href));
+ f.fail('new-astra-mission',true);await assert.rejects(f.load({prepareAstra:true}),{kind:'module-fetch'});assert.equal(f.imported.length,0);
+ f.fail(null);const ready=await f.load({prepareAstra:true});assert.equal(ready.SurfaceWorld,surface.SurfaceWorld);assert.equal(ready.initializeAstraStart,init.initializeAstraStart);assert.equal(f.imported.length,3);
+});
+test('warm saved mission avoids initializer fetch until New Game, and initializer native failure does not strand saved gameplay',async()=>{
+ const f=fixture(),saved=await f.load();assert.equal(saved.SurfaceWorld,surface.SurfaceWorld);assert(!f.fetched.includes(astraURL.href));assert.equal(f.imported.length,2);
+ f.native(true);await assert.rejects(f.load({prepareAstra:true}),{kind:'native-module'});assert.equal(f.imported.length,3);
+ const before=f.imported.length;await assert.rejects(f.load({prepareAstra:true}),{kind:'native-module'});assert.equal(f.imported.length,before);assert.equal(await f.load(),saved);
+ const fresh=fixture();assert.equal((await fresh.load({prepareAstra:true})).initializeAstraStart,init.initializeAstraStart);
+});
+test('rotation cancellation during actual native pending imports retains one import graph, stale caller never initializes',async()=>{
+ let resolve;const deferred=new Promise(r=>resolve=r),imports=[],fetches=[];
+ const load=createSurfaceModuleLoader({urls,astraURL,probe:true,fetchImpl:async u=>{fetches.push(u);return response();},importImpl:async u=>{imports.push(u);if(u===urls[0].href){await deferred;return surface;}return u===astraURL.href?init:lifecycle;}});
+ const controller=new AbortController(),first=load({signal:controller.signal,prepareAstra:true});const firstResult=assert.rejects(first,{kind:'cancelled'});
+ while(imports.length<2)await new Promise(r=>setTimeout(r,0));controller.abort();const second=load({prepareAstra:true});resolve();await firstResult;
+ assert.equal((await second).initializeAstraStart,init.initializeAstraStart);assert.equal(imports.filter(u=>u===urls[0].href).length,1);assert.equal(imports.filter(u=>u===urls.at(-1).href).length,1);assert.equal(imports.filter(u=>u===astraURL.href).length,1);
+});
