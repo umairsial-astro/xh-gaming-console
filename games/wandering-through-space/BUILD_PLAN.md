@@ -128,3 +128,9 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 - Source hull re-leveled and original hatch and stair skin re-cut. Re-check the opening, stair tread contact, four ground pads and independent cabin navigation in both LODs.
 - Artistic CPU/GPU exhaust and smoke anchored to the corrected underside. Fractional texture alpha is composited in the compatibility renderer.
 - Recheck rear view and flight bank live; source alignment is distinct from flight motion. Hovercar optional carrier integration awaits the real carrier hangar.
+
+### 0.10.2 Astra planetary resource foundation
+- Validate separately loaded NASA MOLA and LOLA elevation grids, geographic coordinate seams, and NASA lunar WAC imagery. Source licenses and derivatives are documented in assets/planets.
+- Options field guide displays interactive source globes, only chosen body loads. The real-data resource does not change the fictional crash world before a confirmed future transition.
+- Tight stair arrival from either side should guide player naturally, without teleportation; actual browser QA required.
+- HAB original scan is only scenery with connected fictional extension; validate actual world mapping before deployment. Carrier franchise hull rights unresolved, independently licensed corridor/cockpit/deck and original shell must stay separate. Optional hovercar needs dedicated separate garage to preserve Surveyor bay clearance.

@@ -1,0 +1,42 @@
+{
+  "mars.img": {
+    "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg004/megt90n000cb.img",
+    "sha256": "25f16fb7aaf857898dcf98bc4f841341a24f8b9f7e98453ca083bc45d897ca2c",
+    "dimensions": [
+      1440,
+      720
+    ]
+  },
+  "mars.lbl": {
+    "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg004/megt90n000cb.lbl",
+    "sha256": "5a3fe60256afa1c35fea5d551fe0ab0a9198fb2bcd2c2e161d078aa69627ebac",
+    "dimensions": [
+      1440,
+      720
+    ]
+  },
+  "ldem_4.tif": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_4.tif",
+    "sha256": "330afa2556a86fd05ac6ba2f912f246600fdade35de2a0d90593d50d07b01b65",
+    "dimensions": [
+      1440,
+      720
+    ]
+  },
+  "lroc_color_2k.jpg": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg",
+    "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170",
+    "dimensions": [
+      2048,
+      1024
+    ]
+  },
+  "esa.jpg": {
+    "url": "https://www.geo.fu-berlin.de/en/geol/fachrichtungen/planet/presse/2023_20th_anniversary/_content/galerie_li/image2.jpg",
+    "sha256": "20fbb68849903ef670193e26e289cecc0339f028093f2eeb8bf8eacd28cb5b35",
+    "dimensions": [
+      7111,
+      4000
+    ]
+  }
+}
