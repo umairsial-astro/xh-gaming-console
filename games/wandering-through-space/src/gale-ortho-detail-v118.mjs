@@ -1,6 +1,7 @@
+import {decodeSourceArray} from "./source-array-decode-v151.mjs";
 import TILES from '../assets/terrain/gale-ortho-luminance-v118.mjs';
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
-const decode=d=>({...d,array:Uint8Array.from(atob(d.luminance),c=>c.charCodeAt(0))}),local=decode(TILES.local),context=decode(TILES.context);
+const decode=d=>({...d,array:decodeSourceArray(d.luminance,Uint8Array)}),local=decode(TILES.local),context=decode(TILES.context);
 function inside(d,x,z){const [L,T,R,B]=d.bounds;return Number.isFinite(x+z)&&x>=L&&x<=R&&z>=T&&z<=B;}
 function sample(d,x,z){if(!inside(d,x,z))return null;const [L,T,R,B]=d.bounds,w=d.width,h=d.height,A=d.array,u=clamp((x-L)/(R-L)*w-.5,0,w-1),v=clamp((z-T)/(B-T)*h-.5,0,h-1),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,I=Math.min(w-1,i+1),J=Math.min(h-1,j+1);return (A[j*w+i]*(1-a)+A[j*w+I]*a)*(1-b)+(A[J*w+i]*(1-a)+A[J*w+I]*a)*b;}
 function weight(d,x,z){const [L,T,R,B]=d.bounds;return smooth(Math.min(x-L,R-x,z-T,B-z)/12);}

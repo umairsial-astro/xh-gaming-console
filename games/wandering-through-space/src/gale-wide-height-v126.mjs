@@ -1,3 +1,4 @@
+import {decodeSourceArray} from "./source-array-decode-v151.mjs";
 import {activeMola16Elevation} from './mars-mola16-v144.mjs';
 import {BROAD_MARS,globalMolaElevation} from './mars-global-mola4-v132.mjs';
 import {CONTINENTAL,continentalElevationAt} from './mars-global-source-v129.mjs';
@@ -5,8 +6,8 @@ import DATA from '../assets/mars-wide-playable/mola-grid-v126.mjs';
 import {GALE_SITE,measuredGaleHeight,galeCoordinates} from './gale-measured-terrain-v118.mjs';
 export const REGION_PLAYABLE=Object.freeze({extentM:BROAD_MARS.extentM,tileM:38,segments:BROAD_MARS.segments,localSurveyM:152,legacyExtentM:608,priorRegionExtentM:11400,source:'NASA MOLA4 global-derived broad chart / MOLA32 continental / MOLA128 Gale / USGS local DEM',nominalBroadSpacingM:BROAD_MARS.coarseNativeM,nominalContinentalSpacingM:CONTINENTAL.nominalSpacingM});
 const [W,H]=DATA.grid,[west,south,east,north]=DATA.bounds;
-const bytes=Uint8Array.from(atob(DATA.height),x=>x.charCodeAt(0)),buf=new DataView(bytes.buffer),heights=new Float32Array(W*H);
-for(let i=0;i<heights.length;i++){heights[i]=buf.getFloat32(i*4,true);if(!Number.isFinite(heights[i]))throw Error('Invalid MOLA wide source');}
+const heights=(()=>{const bytes=decodeSourceArray(DATA.height,Uint8Array),buf=new DataView(bytes.buffer),heights=new Float32Array(W*H);
+for(let i=0;i<heights.length;i++){heights[i]=buf.getFloat32(i*4,true);if(!Number.isFinite(heights[i]))throw Error('Invalid MOLA wide source');}return heights;})();
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 export function wideElevationAt(x,z){
  if(!Number.isFinite(x+z))return null;const p=galeCoordinates(x,z),lon=p.longitudeDeg,lat=p.latitudeDeg;

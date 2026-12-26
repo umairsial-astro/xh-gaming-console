@@ -1,12 +1,14 @@
+import {decodeSourceArray} from "./source-array-decode-v151.mjs";
 import DATA from '../assets/mars-global-4ppd/mola4-grid-v132.mjs';
 // 8,000km map remains a bounded, single Gale-centred geodesic chart, not a
 // full-sphere traversal. Preserve identical 2.375m terrain lattice alignment.
 const MACRO=152,TILE=38;
 const extentM=Math.floor(4000000/MACRO)*MACRO;
 export const BROAD_MARS=Object.freeze({extentM,tileM:TILE,segments:extentM*2/2.375,coarseNativeM:14818.67,source:'NASA MGS MOLA MEGDR 4ppd global raster; interpolated terrain'});
-const [W,H]=DATA.grid,raw=Uint8Array.from(atob(DATA.data),c=>c.charCodeAt(0)),heights=new Int16Array(W*H);let p=0;
+const [W,H]=DATA.grid;
+const heights=(()=>{const raw=decodeSourceArray(DATA.data,Uint8Array),heights=new Int16Array(W*H);let p=0;
 for(let j=0;j<H;j++){let last=0;for(let i=0;i<W;i++){let u=0,b,shift=0;do{if(p>=raw.length||shift>21)throw Error('Invalid global source bytes');b=raw[p++];u|=(b&127)<<shift;shift+=7;}while(b&128);last+=(u>>>1)^-(u&1);if(last< -32768||last>32767)throw Error('Invalid elevation');heights[j*W+i]=last;}}
-if(p!==raw.length)throw Error('Extra global source bytes');
+if(p!==raw.length)throw Error('Extra global source bytes');return heights;})();
 const wrap=(x,n)=>((x%n)+n)%n;
 // A pixel-centred source grid has no measurement exactly at either pole.
 // Interpolate only the half-posting cap to the measured adjacent row mean.

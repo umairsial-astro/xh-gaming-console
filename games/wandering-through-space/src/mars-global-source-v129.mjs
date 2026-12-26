@@ -1,3 +1,4 @@
+import {decodeSourceArray} from "./source-array-decode-v151.mjs";
 import DATA from '../assets/mars-regional-32ppd/mola32-grid-v129.mjs';
 export const CONTINENTAL=Object.freeze({extentM:500080,tileM:38,macroM:152,segments:421120,legacyExtentM:11400,nominalSpacingM:DATA.spacingM,source:'NASA MGS MOLA MEGDR 32ppd regional derivative',bodyRadiusM:3396190});
 export const SOURCE_REGIONS=Object.freeze([
@@ -6,9 +7,10 @@ export const SOURCE_REGIONS=Object.freeze([
  Object.freeze({id:'gale-regional-mola128',coverage:'regional Gale source window',nominalSpacingM:463.08,source:'NASA MGS MOLA MEGDR 128px/degree'}),
  Object.freeze({id:'gale-local-usgs',coverage:'original local playable terrain',nominalSpacingM:2,source:'USGS Gale MSL 2/12m source derivatives'})
 ]);
-const [W,H]=DATA.grid,[west,south,east,north]=DATA.bounds,raw=Uint8Array.from(atob(DATA.rowDeltaZigzagVarint),x=>x.charCodeAt(0)),heights=new Int16Array(W*H);
+const [W,H]=DATA.grid,[west,south,east,north]=DATA.bounds;
+const heights=(()=>{const raw=decodeSourceArray(DATA.rowDeltaZigzagVarint,Uint8Array),heights=new Int16Array(W*H);
 let ptr=0;for(let row=0;row<H;row++){let prev=0;for(let col=0;col<W;col++){let u=0,shift=0,b;do{if(ptr>=raw.length||shift>21)throw Error('Invalid MOLA32 source encoding');b=raw[ptr++];u|=(b&127)<<shift;shift+=7;}while(b&128);prev+=(u>>>1)^-(u&1);if(prev<-32768||prev>32767)throw Error('Invalid source elevation');heights[row*W+col]=prev;}}
-if(ptr!==raw.length)throw Error('MOLA32 source byte count mismatch');
+if(ptr!==raw.length)throw Error('MOLA32 source byte count mismatch');return heights;})();
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export function continentalElevationAt(lat,lon){
  if(!Number.isFinite(lat+lon)||lat<south||lat>north||lon<west||lon>east)return null;
