@@ -1,3 +1,4 @@
+import {habSolarState} from './hab-solar-state-v139.mjs';
 import {initMachinery,machineWalk,machineTarget} from './machine-state-v113.mjs';
 import {equipmentWalk,equipmentStation,equipmentState} from './equipment-state-v110.mjs';
 import {HAB_ENTRY,HAB_EXIT,HAB_RACKS,HAB_DOORS,initHabState,habCanWalk,habDoorStates,habTarget,requestHabHatch,stepHabHatches,habExteriorTarget,habExteriorExit,habOuterOpen,habLocal} from './astra-habitat-v110.mjs';
@@ -14,7 +15,7 @@ export const CABINS=Object.freeze({
 });
 const defaults=(kind)=>({airSeconds:CABINS[kind].air,powerPercent:100,waterL:kind==='hab'?12:2,meals:kind==='hab'?8:2,spares:kind==='ship'?2:0,oxygenSeconds:kind==='ship'?3*3600:0});
 export function initCabins(m){
- const s=m.surface;initHabState(s);equipmentState(m);initMachinery(m);
+ const s=m.surface;initHabState(s);equipmentState(m);initMachinery(m);habSolarState(m);
  s.shipDoors=normalizeDoors(s.shipDoors);s.shipDoorProgress=Object.fromEntries(SHIP_DECK.doors.map(d=>[d.id,clamp(finite(s.shipDoorProgress?.[d.id],s.shipDoors[d.id]?1:0),0,1)]));s.cabins??={};for(const k of ['hab','ship']){const d=defaults(k),v=s.cabins[k]||{};s.cabins[k]={airSeconds:clamp(finite(v.airSeconds,d.airSeconds),0,d.airSeconds),powerPercent:clamp(finite(v.powerPercent,100),0,100),waterL:clamp(finite(v.waterL,d.waterL),0,d.waterL),meals:clamp(Math.floor(finite(v.meals,d.meals)),0,d.meals),spares:clamp(Math.floor(finite(v.spares,d.spares)),0,d.spares),oxygenSeconds:clamp(finite(v.oxygenSeconds,d.oxygenSeconds),0,d.oxygenSeconds)};}
  const c=s.interior;
  if(!c||!CABINS[c.kind]||c.kind==='hab'&&!s.habDeployed||s.rover?.driving){s.interior=null;return null;}

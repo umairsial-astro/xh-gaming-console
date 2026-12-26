@@ -19,8 +19,8 @@ export class SurfaceWorld extends Base{
   bind('expedition-close',()=>this.closeExpeditionDialog());
   bind('expedition-start',()=>this.startPlanetExpedition($('expedition-destination')?.value));
   bind('expedition-retry',()=>this.retryExpedition());bind('expedition-survey',()=>{if(this.overlay)return;const result=toggleRegionalSurvey(this.m);this.onNotice(result.message);this.updateHUD();});bind('expedition-site',()=>{if(this.overlay)return;const result=toggleSiteDetail(this.m);this.onNotice(result.message);if(result.ok&&this.m.planetExpedition.detail?.target)this.prepareSiteDetail();this.updateHUD();});
-  const dialog=$('expedition-dialog');if(dialog)this.listen(dialog,'keydown',e=>{if(e.key!=='Tab')return;const all=[...dialog.querySelectorAll('button:not([disabled]),select,a[href]')].filter(x=>!x.hidden&&!x.closest?.('[hidden]'));if(!all.length)return;const first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
-  const select=$('expedition-destination');if(select)this.listen(select,'change',()=>{const start=$('expedition-start');if(start)start.disabled=!environmentProfile(select.value);});
+  const dialog=$('expedition-dialog');if(dialog)this.listen(dialog,'keydown',e=>{if(e.key!=='Tab')return;const all=[...dialog.querySelectorAll('button:not([disabled]),select,a[href],summary')].filter(x=>!x.hidden&&!x.closest?.('[hidden]'));if(!all.length)return;const first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
+  const select=$('expedition-destination');if(select)this.listen(select,'change',()=>{const start=$('expedition-start');if(start)start.disabled=!environmentProfile(select.value);write('expedition-selection-note',select.value==='mars'?'Mars · staged globe, regional relief and measured site observation. Existing Mars surface gameplay remains separate.':select.value==='moon'?'Moon · staged globe, regional relief and measured Apollo site observation. Optional 512 m Apollo 11 local sortie with manual flight and EVA. No whole-Moon surface gameplay.':'No destination selected. Choose a built observation route above.');});
  }
  openExpeditionDialog(){
   this.initExpedition();if(this.overlay)return;
@@ -45,7 +45,7 @@ export class SurfaceWorld extends Base{
    const extra=$('expedition-weather-source');if(extra){extra.hidden=profile.id==='mars';if(profile.weatherSource)extra.href=profile.weatherSource;}
    $('expedition-close')?.focus();
   }else{
-   const sel=$('expedition-destination');if(sel){sel.value='';sel.focus();}const btn=$('expedition-start');if(btn)btn.disabled=true;
+   const sel=$('expedition-destination');if(sel){sel.value='';sel.focus();}write('expedition-selection-note','No destination selected. Choose a built observation route above.');const btn=$('expedition-start');if(btn)btn.disabled=true;
   }
  }
  closeExpeditionDialog(){

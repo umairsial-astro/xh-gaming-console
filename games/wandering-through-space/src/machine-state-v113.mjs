@@ -1,3 +1,4 @@
+import {habSolarStatus,installHabSolar,toggleHabSolar} from './hab-solar-state-v139.mjs';
 import META from '../assets/machinery/machine-meta-v113.mjs';
 import {equipmentState} from './equipment-state-v110.mjs';
 import {repairEquipment} from './atmosphere-survival-v100.mjs';
@@ -44,6 +45,8 @@ export function machineAction(m,id,action,{weather={},habSite={x:13,z:-12}}={}){
   const key=c.kind+'/'+id+'/'+name;e.actions[key]=e.actions[key]>.5?0:1;return log(m,name+(e.actions[key]?' opening':' closing'));
  }
  if(action==='status')return log(m,MACHINE_NAMES[id]+' · power '+cab.powerPercent.toFixed(1)+'% · air '+(cab.airSeconds/3600).toFixed(2)+' game h');
+ if(id==='electrical'&&c.kind==='hab'&&action==='solar-install'){const r=installHabSolar(m);return r.ok?log(m,r.message):r;}
+ if(id==='electrical'&&c.kind==='hab'&&action==='solar-toggle'){const r=toggleHabSolar(m);return r.ok?log(m,r.message):r;}
  if(id==='electrical'&&action==='diagnose'){if(!pay(cab,.2))return fail('Insufficient cabin power');return log(m,'Electrical self-check complete · reserve '+cab.powerPercent.toFixed(1)+'% · fictional system');}
  if(id==='life_support'&&action==='refill'){const pool=c.kind==='hab'?s:cab,key=c.kind==='hab'?'oxygenReserveSeconds':'oxygenSeconds',amount=Math.min(pool[key],(100-p.oxygenPercent)*21600/100);if(amount<=.01)return fail('No refill needed or reserve empty');pool[key]-=amount;p.oxygenPercent=clamp(p.oxygenPercent+amount/21600*100,0,100);return log(m,'Suit oxygen replenished from finite reserve');}
  if(id==='life_support'&&action==='filter'){if(e.filters[c.kind]<1)return fail('Filter cartridges exhausted');if(!pay(cab,.3))return fail('Insufficient cabin power');e.filters[c.kind]--;return log(m,'Fictional filter service logged · '+e.filters[c.kind]+' cartridges left · air not created');}
@@ -56,13 +59,13 @@ export function machineAction(m,id,action,{weather={},habSite={x:13,z:-12}}={}){
  if(id==='analysis'&&action==='analyze'){const a=e.samples.find(v=>!v.analyzed);if(!a)return fail('Collect a field sample before analysis');if(!pay(cab,.5))return fail('Insufficient cabin power');a.analyzed=true;return log(m,a.id+' · archive '+a.elevationM.toFixed(2)+' m elevation · '+a.slope.toFixed(1)+'° modeled slope · '+Math.round(a.temperatureK)+' K · composition unmeasured');}
  return fail('Action unavailable');
 }
-export function machineButtons(id){const a={electrical:['diagnose'],life_support:['refill','filter'],medical:['treat'],maintenance:['repair'],charger:['charge','rover'],communications:['signal'],environment:['record'],analysis:['analyze']};return ['status',...(a[id]||[]),...Object.keys(META[id]?.moving||{}).map(n=>'move:'+n)];}
+export function machineButtons(id,kind,m){const a={electrical:['diagnose'],life_support:['refill','filter'],medical:['treat'],maintenance:['repair'],charger:['charge','rover'],communications:['signal'],environment:['record'],analysis:['analyze']};return ['status',...(a[id]||[]),...(id==='electrical'&&kind==='hab'&&m?[habSolarStatus(m).installed?'solar-toggle':'solar-install']:[]),...Object.keys(META[id]?.moving||{}).map(n=>'move:'+n)];}
 export function machineLines(m,kind,id,weather={}){
  const e=state(m),c=m.surface.cabins[kind],p=m.player;
  if(id==='environment')return ['LOCAL / MODEL',Number.isFinite(weather.temperatureK)?Math.round(weather.temperatureK)+' K':'— K',Number.isFinite(weather.pressurePa)?Math.round(weather.pressurePa)+' Pa':'— Pa'];
  if(id==='communications')return ['SIM / NO REPLY','ATTEMPTS '+e.attempts,'UNKNOWN ANCHOR'];
  if(id==='analysis')return ['SAMPLE ARCHIVE',e.samples.filter(x=>x.analyzed).length+'/'+e.sampleCount+' LOGGED','NO COMPOSITION'];
- if(id==='electrical')return ['CABIN POWER',c.powerPercent.toFixed(1)+'%','MODEL RESERVE'];
+ if(id==='electrical')return ['CABIN POWER',c.powerPercent.toFixed(1)+'%',kind==='hab'?'SOLAR '+habSolarStatus(m).mode:'MODEL RESERVE'];
  if(id==='life_support')return ['CABIN AIR',(c.airSeconds/3600).toFixed(2)+' h','SUIT O₂ '+Math.round(p.oxygenPercent)+'%'];
  if(id==='medical')return ['CREW HEALTH',Math.round(p.healthPercent)+'%','STOCK '+equipmentState(m).medStock[kind]];
  return [MACHINE_NAMES[id].toUpperCase(),'MODEL STATION','READY'];

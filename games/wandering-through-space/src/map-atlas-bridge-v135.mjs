@@ -1,6 +1,8 @@
 import {readAtlasReference,writeAtlasReference} from './astro-atlas-state-v109.mjs';
 const defaultContext=()=>({localLabel:'Local',description:'Public astronomy reference only. Celestial selections do not modify the game mission.'});
 const SCOPES=[['local','Local'],['region','Regional'],['continent','Continental'],['broad','Broad'],['global','Global Mars']];
+export function focusableComposed(panel){const result=[];const scan=root=>{for(const el of Array.from(root.querySelectorAll?.('*')||[])){if(el.matches?.('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),summary,[tabindex="0"]')&&!el.disabled&&isShown(el))result.push(el);if(el.shadowRoot&&isShown(el))scan(el.shadowRoot);}};scan(panel);return result;}
+export function deepestFocus(doc){let el=doc.activeElement;while(el?.shadowRoot?.activeElement)el=el.shadowRoot.activeElement;return el;}
 const isShown=el=>!el.hidden&&!el.closest?.('[hidden]')&&(!el.getClientRects||el.getClientRects().length>0);
 // Single real scroll area below stable title/navigation. Map modes are direct
 // explicit choices, not a repeated cycle. The original map scale button stays
@@ -32,7 +34,7 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
   if(refresh)refreshLocal();if(focus)openButton.focus({preventScroll:true});return true;
  }
  async function open(){
-  if(disposed||active)return false;active=true;const token=++generation;priorTitle=title.textContent;priorSubtitle=subtitle.textContent;savedLocalScroll=local.scrollTop||0;title.textContent='Celestial reference atlas';subtitle.textContent='SOLAR SYSTEM / NEARBY STARS / EQUATORIAL SKY';dialog.setAttribute('aria-label','Celestial reference atlas and local map');dialog.setAttribute('data-astro-open','');local.hidden=true;content.hidden=false;content.scrollTop=0;dialog.scrollTop=0;
+  if(disposed||active)return false;active=true;const token=++generation;priorTitle=title.textContent;priorSubtitle=subtitle.textContent;savedLocalScroll=local.scrollTop||0;title.textContent='Celestial reference atlas';subtitle.textContent='SOLAR SYSTEM / NEARBY STARS / EQUATORIAL SKY / COSMIC DISTANCES';dialog.setAttribute('aria-label','Celestial reference atlas and local map');dialog.setAttribute('data-astro-open','');local.hidden=true;content.hidden=false;content.scrollTop=0;dialog.scrollTop=0;
   const c=refreshContext();status.textContent=(c.description||defaultContext().description)+' · Loading atlas…';
   try{const mod=await importAtlas();if(disposed||!active||token!==generation)return false;
    instance=mod.mountAstronomyAtlas(mount,{initialState:readAtlasReference(mission),onState:value=>{if(!disposed&&active&&token===generation)writeAtlasReference(mission,value);}});presentContext();return true;
@@ -52,8 +54,8 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
  // Escape is intentionally untouched: the existing world handler closes/backtracks.
  const trap=e=>{
   if(e.key!=='Tab')return;const inv=doc.getElementById?.('surface-inventory'),panel=!overlay.hidden?dialog:inv&&!inv.hidden?inv.querySelector?.('.world-dialog'):null;if(!panel)return;
-  const focusables=Array.from(panel.querySelectorAll?.('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]')||[]).filter(el=>!el.disabled&&isShown(el));if(!focusables.length)return;
-  const i=focusables.indexOf(doc.activeElement);if(i<0||(!e.shiftKey&&i===focusables.length-1)||(e.shiftKey&&i===0)){e.preventDefault();focusables[e.shiftKey?focusables.length-1:0].focus({preventScroll:true});}
+  const focusables=focusableComposed(panel);if(!focusables.length)return;
+  const i=focusables.indexOf(deepestFocus(doc));if(i<0||(!e.shiftKey&&i===focusables.length-1)||(e.shiftKey&&i===0)){e.preventDefault();focusables[e.shiftKey?focusables.length-1:0].focus({preventScroll:true});}
  };
  doc.addEventListener?.('keydown',trap,true);
  refreshContext();

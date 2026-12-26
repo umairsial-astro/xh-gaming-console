@@ -1,0 +1,15 @@
+// Fictional game expansion. Values are gameplay percentages, not physical
+// power/irradiance specs. No new air, water or fuel is produced.
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),finite=(x,d)=>Number.isFinite(x)?x:d;
+export const HAB_SOLAR=Object.freeze({mount:[-25,3.23978,0],installationCost:2,animationSeconds:2.4,gameChargePerHour:2.5,maxPerSol:12});
+export function habSolarState(m){const s=m.surface,o=s.habSolar||{},installed=s.habDeployed&&o.installed===true;
+ return s.habSolar={version:1,installed,targetOpen:installed&&o.targetOpen===true,progress:installed?clamp(finite(o.progress,0)):0,sol:Math.max(1,Math.floor(finite(o.sol,m.solIndex||1))),addedThisSol:installed?clamp(finite(o.addedThisSol,0),0,HAB_SOLAR.maxPerSol):0,totalAdded:installed?Math.max(0,finite(o.totalAdded,0)):0,output:0};}
+function state(m){return m.surface.habSolar?.version===1?m.surface.habSolar:habSolarState(m);}
+const denied=message=>({ok:false,message});
+export function installHabSolar(m){const s=m.surface,h=state(m),c=s.interior,r=s.cabins?.hab;if(!s.habDeployed||c?.kind!=='hab'||!r)return denied('Use the habitat electrical station');if(h.installed)return denied('Roof array already installed');if(r.powerPercent<HAB_SOLAR.installationCost)return denied('Insufficient habitat power for game setup');r.powerPercent-=HAB_SOLAR.installationCost;h.installed=true;h.targetOpen=true;h.progress=0;return{ok:true,message:'Roof solar expansion installed · deploying · 2 game power points spent'};}
+export function toggleHabSolar(m){const h=state(m);if(m.surface.interior?.kind!=='hab'||!h.installed)return denied('Install the roof expansion from the habitat electrical station first');h.targetOpen=!h.targetOpen;if(!h.targetOpen)h.output=0;return {ok:true,message:h.targetOpen?'Roof solar array deploying':'Roof solar array folding into stowed position'};}
+export function stepHabSolar(m,{dt=0,elapsed=0,homeVisible=true,day=0,dust=0,sol=m.solIndex||1}={}){const s=m.surface,h=state(m),r=s.cabins?.hab;if(!s.habDeployed||!h.installed||!r||!homeVisible){h.output=0;return h;}if(h.sol!==sol){h.sol=sol;h.addedThisSol=0;}h.progress=clamp(h.progress+(h.targetOpen?1:-1)*clamp(finite(dt,0),0,5)/HAB_SOLAR.animationSeconds);
+ const daylight=clamp(finite(day,0)),storm=clamp(finite(dust,1)),normalized=h.progress>=.999&&h.targetOpen&&storm<.58?daylight*(1-storm):0;h.output=r.powerPercent<99.999&&h.addedThisSol<HAB_SOLAR.maxPerSol-.00001?clamp(normalized):0;
+ const dtGame=clamp(finite(elapsed,0),0,3600),gain=Math.min(100-r.powerPercent,HAB_SOLAR.maxPerSol-h.addedThisSol,HAB_SOLAR.gameChargePerHour/3600*dtGame*normalized);
+ if(gain>0){r.powerPercent=clamp(r.powerPercent+gain,0,100);h.addedThisSol+=gain;h.totalAdded+=gain;}if(r.powerPercent>=99.999||h.addedThisSol>=HAB_SOLAR.maxPerSol-.00001)h.output=0;return h;}
+export function habSolarStatus(m){const h=state(m);return {installed:h.installed,progress:h.progress,targetOpen:h.targetOpen,addedThisSol:h.addedThisSol,totalAdded:h.totalAdded,output:h.output,mode:!h.installed?'NOT INSTALLED':h.progress>.999&&h.targetOpen?'DEPLOYED':h.progress<.001&&!h.targetOpen?'STOWED':h.targetOpen?'DEPLOYING':'FOLDING'};}

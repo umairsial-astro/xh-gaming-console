@@ -9,7 +9,7 @@ import {habExternalBlocked} from './astra-habitat-v110.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {terrainTone} from './regional-geology-v091.mjs';
 import {REGION_PLAYABLE as REGION} from './gale-wide-height-v126.mjs';
-import {installHorizonRelief} from './mars-horizon-relief-v137.mjs';
+import {installHorizonRelief} from './mars-horizon-relief-v140.mjs';
 import {ENV,terrainHeight,rawTerrain,SITES} from './surface-physics-core-mars-v118.mjs';
 import {texturedMaterial,hash} from './surface-art-v07.mjs';
 export {fitHand,configureSurfaceLighting} from './surface-art-v07.mjs';
