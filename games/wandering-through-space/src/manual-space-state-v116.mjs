@@ -1,0 +1,34 @@
+// Fictional browser game traversal. SI-labelled scene coordinates, not an actual
+// atmospheric model, spacecraft operation, trajectory or propulsion simulation.
+import {LOCAL_SPACE,isLocalSpace,beginLocalAscent,requestLocalReturn} from './local-space-state-v105.mjs';
+export const MANUAL=Object.freeze({boundaryM:120000,sceneHandoffM:170,maxAltitudeM:180000,extentM:8000,carrier:[0,120300,2000],approach:[-70,120300,2000],nearDockM:22,maxDockGameMps:12,cruiseGameMps:150,verticalTransitGameMps:6000,verticalOrbitGameMps:150,returnGateM:90});
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n)?n:d,wrap=x=>((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+export function isManualSpace(m){return isLocalSpace(m)&&m.manualSpace?.version===1;}
+export function restoreManualSpace(m){if(!isLocalSpace(m)){delete m.manualSpace;return null;}const s=m.spaceTravel,q=m.manualSpace;
+ // Old orbital saves migrate to the same altitude, not to the carrier. The old anchor stays intact.
+ const p=Array.isArray(q?.positionM)&&q.positionM.length===3&&q.positionM.every(Number.isFinite)?q.positionM:[0,Math.max(s.altitudeM,MANUAL.sceneHandoffM),0];
+ const v=Array.isArray(q?.velocityGameMps)&&q.velocityGameMps.length===3&&q.velocityGameMps.every(Number.isFinite)?q.velocityGameMps:[0,0,0];
+ const state={version:1,positionM:[clamp(p[0],-MANUAL.extentM,MANUAL.extentM),clamp(p[1],MANUAL.sceneHandoffM,MANUAL.maxAltitudeM),clamp(p[2],-MANUAL.extentM,MANUAL.extentM)],velocityGameMps:[clamp(v[0],-150,150),clamp(v[1],-MANUAL.verticalTransitGameMps,MANUAL.verticalTransitGameMps),clamp(v[2],-150,150)],heading:wrap(finite(q?.heading,s.anchor.heading)),emergency:q?.emergency===true||s.phase==='descent',throttle:0};
+ m.manualSpace=state;if(!state.emergency){s.altitudeM=state.positionM[1];s.phase=s.altitudeM>=MANUAL.boundaryM?'orbit':'ascent';}return state;
+}
+export function beginManualSpace(m,options={}){if(m.surface.flight.altitudeM<MANUAL.sceneHandoffM-.001)return{ok:false,message:'Continue manual climb to the local map ceiling.'};const result=beginLocalAscent(m,options);if(!result.ok)return result;m.manualSpace={version:1,positionM:[0,m.spaceTravel.anchor.altitudeM,0],velocityGameMps:[0,0,0],heading:m.spaceTravel.anchor.heading,emergency:false,throttle:0};return{ok:true,message:'Regional terrain → high atmosphere. Hold W to climb; release to stop. Fictional game traversal.'};}
+export function manualStatus(m){if(!isManualSpace(m))return null;const q=m.manualSpace,p=q.positionM,ds=MANUAL.approach.map((x,i)=>x-p[i]);return{positionM:p.slice(),velocityGameMps:q.velocityGameMps.slice(),speedGameMps:Math.hypot(...q.velocityGameMps),carrierM:MANUAL.carrier.slice(),approachM:MANUAL.approach.slice(),relativeM:ds,carrierRelativeM:MANUAL.carrier.map((x,i)=>x-p[i]),distanceM:Math.hypot(...ds),heading:q.heading,altitudeM:p[1],aboveBoundary:p[1]>=MANUAL.boundaryM,emergency:q.emergency,returnDistanceM:Math.hypot(p[0],p[2])};}
+export function canManualDock(m){const q=manualStatus(m);return !!q&&!q.emergency&&q.aboveBoundary&&q.distanceM<=MANUAL.nearDockM&&q.speedGameMps<=MANUAL.maxDockGameMps;}
+export function placeAfterUndock(m){if(!isManualSpace(m))return;m.manualSpace.positionM=MANUAL.approach.slice();m.manualSpace.heading=-Math.PI/2;m.manualSpace.velocityGameMps=[0,0,0];}
+export function requestManualEmergencyReturn(m,why='manual'){if(!isManualSpace(m))return{ok:false,message:'Not in the high-atmosphere view.'};const result=requestLocalReturn(m,why);if(result.ok)m.manualSpace.emergency=true;return result;}
+function finishManual(m,options){const a=m.spaceTravel.anchor,f=m.surface.flight,p=m.player;const ground=options.terrainHeight(a.x,a.z);if(!Number.isFinite(ground))return false;Object.assign(f,{x:a.x,z:a.z,altitudeM:a.altitudeM,heading:a.heading,piloting:true,landing:false,preparing:false,vx:0,vz:0,speedMps:0,climbMps:0,yawRate:0,bank:0,pitch:0,plume:0});p.positionM=[a.x,ground+a.altitudeM,a.z];p.yawRad=a.playerYaw;p.pitchRad=a.playerPitch;p.bodyYawRad=a.playerYaw;delete m.spaceTravel;delete m.manualSpace;m.phase='surface';return true;}
+export function stepManualSpace(m,input={},dt,options={}){if(!isManualSpace(m)||!(dt>0&&dt<=.1)||m.manualSpace.emergency||m.player.healthPercent<=0)return null;
+ const q=m.manualSpace,s=m.spaceTravel,p=q.positionM,f=m.surface.flight,c=m.surface.cabins.ship;const altitude=p[1],oldOrbit=s.phase==='orbit',old=p.slice();
+ if(f.energyPercent<=LOCAL_SPACE.orbitReservePercent||c.airSeconds<520||c.powerPercent<7){requestManualEmergencyReturn(m,'reserve');return 'reserve-return';}
+ const vertical=clamp(finite(input.forward),-1,1),turn=clamp(finite(input.right),-1,1),cruise=input.jump?1:0;q.heading=wrap(q.heading-turn*dt*.76);
+ // High-atmosphere traversal deliberately accelerates vertical scene progression so it is playable. No physical craft model.
+ const inTransit=altitude<MANUAL.boundaryM-1000,edge=clamp((MANUAL.boundaryM-altitude)/1000,0,1),near=distance(p,MANUAL.approach),closeFactor=clamp(near/180,.12,1),verticalRate=MANUAL.verticalOrbitGameMps+(MANUAL.verticalTransitGameMps-MANUAL.verticalOrbitGameMps)*edge;
+ const vx=Math.sin(q.heading)*cruise*MANUAL.cruiseGameMps*closeFactor,vz=Math.cos(q.heading)*cruise*MANUAL.cruiseGameMps*closeFactor,vy=vertical*verticalRate*(inTransit?1:closeFactor);
+ const k=clamp(dt*5,0,1),target=[vx,vy,vz];for(let i=0;i<3;i++){q.velocityGameMps[i]+=(target[i]-q.velocityGameMps[i])*k;p[i]+=q.velocityGameMps[i]*dt;}
+ p[0]=clamp(p[0],-MANUAL.extentM,MANUAL.extentM);p[2]=clamp(p[2],-MANUAL.extentM,MANUAL.extentM);p[1]=clamp(p[1],MANUAL.sceneHandoffM,MANUAL.maxAltitudeM);
+ for(let i=0;i<3;i++)q.velocityGameMps[i]=(p[i]-old[i])/dt;q.throttle=cruise||Math.abs(vertical);s.altitudeM=p[1];s.phase=p[1]>=MANUAL.boundaryM?'orbit':'ascent';s.elapsedRealSeconds+=dt;s.legRealSeconds=clamp(p[1]/MANUAL.boundaryM,0,1)*s.legDurationSeconds;
+ const gameDt=dt*LOCAL_SPACE.clockRate,airUsed=c.powerPercent>0?Math.min(gameDt,c.airSeconds):0;c.airSeconds=Math.max(0,c.airSeconds-airUsed);c.powerPercent=clamp(c.powerPercent-gameDt/(4*3600*1.25)*100,0,100);f.energyPercent=clamp(f.energyPercent-dt*(.018+.045*q.throttle),0,100);if(airUsed<gameDt)m.player.oxygenPercent=clamp(m.player.oxygenPercent-(gameDt-airUsed)/LOCAL_SPACE.oxygenReserveSeconds*100,0,100);if(m.player.oxygenPercent<=0)m.player.healthPercent=clamp(m.player.healthPercent-gameDt*100/180,0,100);m.elapsedSimulationSeconds+=gameDt;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/LOCAL_SPACE.solarDaySeconds);
+ if(vertical<0&&p[1]<=MANUAL.sceneHandoffM+.001&&Math.hypot(p[0],p[2])<=MANUAL.returnGateM&&finishManual(m,options))return 'surface-returned';
+ return !oldOrbit&&s.phase==='orbit'?'orbit-entered':oldOrbit&&s.phase==='ascent'?'atmosphere-entered':null;
+}
