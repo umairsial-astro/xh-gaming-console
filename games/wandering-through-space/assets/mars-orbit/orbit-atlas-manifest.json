@@ -1,0 +1,26 @@
+{
+  "outerBounds": [
+    112.5,
+    -28.125,
+    157.5,
+    16.875
+  ],
+  "innerBounds": [
+    130.78125,
+    -9.84375,
+    142.03125,
+    1.40625
+  ],
+  "atlasUVBreakpoints": [
+    0,
+    0.125,
+    0.875,
+    1
+  ],
+  "sourceManifests": [
+    "manifest.json",
+    "close-manifest.json"
+  ],
+  "credit": "NASA Viking; NASA Ames; USGS Astrogeology",
+  "processing": "Piecewise georeferenced atlas, source level 5 outer region and level 7 center; 1.40625\u00b0 inner source crossfade, no synthetic detail, WebP. Outer fades to existing level 2 global."
+}

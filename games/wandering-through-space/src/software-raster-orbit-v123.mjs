@@ -1,0 +1,298 @@
+import {atlasUV} from './mars-orbit-detail-v123.mjs';
+import * as T from '../vendor/three/three.module.min.js';
+import {terrainHeight} from './surface-physics-core-mars-v118.mjs';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Quantized sRGB lookup with linear interpolation; full hardware pipeline unchanged.
+const SRGB_LUT=Float32Array.from({length:4097},(_,i)=>{const v=i/4096;return v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;});
+const srgb=v=>{let x=clamp(v,0,1)*4096,i=Math.min(4095,x|0);return SRGB_LUT[i]+(SRGB_LUT[i+1]-SRGB_LUT[i])*(x-i);};
+const wrap=(v,n,repeat)=>{if(!repeat)return v<0?0:v>=n?n-1:v;const m=v%n;return m<0?m+n:m;};
+// Interpolating projective attributes in reciprocal depth eliminates affine UV seams.
+// Vertex: [viewX, viewY, positiveDepth, uvX, uvY, litR,litG,litB,fog].
+export function clipDepth(vertices,limit,keepGreater){
+ let result=[],a=vertices.at(-1),inside=keepGreater?a[2]>=limit:a[2]<=limit;
+ for(const b of vertices){const next=keepGreater?b[2]>=limit:b[2]<=limit;
+  if(inside!==next){const t=(limit-a[2])/(b[2]-a[2]);const v=a.map((x,k)=>x+(b[k]-x)*t);v[2]=limit;result.push(v);}
+  if(next)result.push(b);a=b;inside=next;
+ }return result;
+}
+export function projectVertex(v,fx,fy,W,H){
+ const q=1/v[2],p=[W*.5+v[0]*fx*q,H*.5-v[1]*fy*q,q,v[3]*q,v[4]*q,v[5]*q,v[6]*q,v[7]*q,v[8]*q];if(v.length>9)p.push(v[9]*q,v[10]*q,v[11]*q);return p;
+}
+// Build a reusable box-filtered mip pyramid so distant photo texture grains
+// do not shimmer or show a generic salt-and-pepper pattern. Level selection is
+// conservative for perspective triangles; held instrument canvas stays full-res.
+export function mipLevels(data,width,height){
+ const result=[{data,width,height}];
+ while(width>8&&height>8&&result.length<7){
+  const w=Math.max(1,Math.floor(width/2)),h=Math.max(1,Math.floor(height/2)),small=new Uint8ClampedArray(w*h*4);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const i=(y*2*width+x*2)*4,j=(y*w+x)*4;
+   for(let k=0;k<4;k++)small[j+k]=(data[i+k]+data[i+4+k]+data[i+width*4+k]+data[i+width*4+4+k])*.25;
+  }
+  result.push({data:small,width:w,height:h});data=small;width=w;height=h;
+ }return result;
+}
+export function chooseMip(tex,a,b,c,k=3){
+ if(!tex?.levels||tex.levels.length<2)return tex;
+ const edge=(A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1];return Math.max(Math.abs(A[k]/A[2]-B[k]/B[2])*tex.width,Math.abs(A[k+1]/A[2]-B[k+1]/B[2])*tex.height)/Math.max(1,Math.sqrt(dx*dx+dy*dy));};
+ const e1=edge(a,b),e2=edge(b,c),e3=edge(c,a),m=Math.max(Math.min(e1,e2),Math.min(Math.max(e1,e2),e3)),level=clamp(Math.floor(Math.log2(Math.max(1,m)))-1,0,tex.levels.length-1);
+ return tex.levelViews?tex.levelViews[level]:{...tex.levels[level],repeatS:tex.repeatS,repeatT:tex.repeatT};
+}
+function filteredChannel(tex,u,v,ch){
+ const w=tex.width,h=tex.height,x=u*w-.5,y=(1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
+ const x0=wrap(ix,w,tex.repeatS),x1=wrap(ix+1,w,tex.repeatS),y0=wrap(iy,h,tex.repeatT),y1=wrap(iy+1,h,tex.repeatT),a=(y0*w+x0)*4+ch,b=(y0*w+x1)*4+ch,c=(y1*w+x0)*4+ch,e=(y1*w+x1)*4+ch;
+ return (d[a]+(d[b]-d[a])*fx)*(1-fy)+(d[c]+(d[e]-d[c])*fx)*fy;
+}
+export class DepthBuffer {
+ constructor(W,H,pixels){this.W=W;this.H=H;this.pixels=pixels;this.depth=new Float32Array(W*H);this.receivers=new Uint8Array(W*H);this.triangles=0;this.fragments=0;}
+ reset(pixels){this.pixels=pixels;this.depth.fill(0);this.receivers.fill(0);this.triangles=0;this.fragments=0;}
+ triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true){
+  const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+  if(Math.abs(det)<.00005||!Number.isFinite(det))return false;
+  const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),x1=Math.min(W-1,Math.floor(Math.max(ax,bx,cx)-.5));
+  const y0=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),y1=Math.min(H-1,Math.floor(Math.max(ay,by,cy)-.5));if(x1<x0||y1<y0)return false;
+  const inv=1/det,du=(cy-ay)*inv,dv=-(by-ay)*inv,eu=-(cx-ax)*inv,ev=(bx-ax)*inv;
+  const q0=a[2],q1=b[2]-q0,q2=c[2]-q0,pixels=this.pixels,z=this.depth;
+  const u1=b[3]-a[3],u2=c[3]-a[3],v1=b[4]-a[4],v2=c[4]-a[4],r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7],f1=b[8]-a[8],f2=c[8]-a[8];
+  tex=chooseMip(tex,a,b,c);const tw=tex?.width,th=tex?.height,td=tex?.data,s=tex?.repeatS,t=tex?.repeatT,opaqueTex=tex?.opaque===true;
+  const t2=second&&a.length>9?(second.marsAtlas?second:chooseMip(second,a,b,c,9)):null,td2=t2?.data,uu1=td2?b[9]-a[9]:0,uu2=td2?c[9]-a[9]:0,vv1=td2?b[10]-a[10]:0,vv2=td2?c[10]-a[10]:0,m1=td2?b[11]-a[11]:0,m2=td2?c[11]-a[11]:0;
+  const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;
+  const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0;let fragments=0;
+  for(let y=y0;y<=y1;y++){
+   const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;
+   let l=x0,rgt=x1;
+   // Conservative scanline span for large thin triangles; retain the exact
+   // original barycentric coverage/depth test, including one guard pixel.
+   if(useSpan){if(du>0)l=Math.max(l,x0+Math.ceil((-eps-u0)*idu)-1);else if(du<0)rgt=Math.min(rgt,x0+Math.floor((-eps-u0)*idu)+1);
+    if(dv>0)l=Math.max(l,x0+Math.ceil((-eps-v0)*idv)-1);else if(dv<0)rgt=Math.min(rgt,x0+Math.floor((-eps-v0)*idv)+1);
+    if(sd>0)rgt=Math.min(rgt,x0+Math.floor((1+eps-u0-v0)*ids)+1);else if(sd<0)l=Math.max(l,x0+Math.ceil((1+eps-u0-v0)*ids)-1);
+   }
+   if(l>rgt)continue;let u=u0+(l-x0)*du,v=v0+(l-x0)*dv,idx=y*W+l;
+   for(let x=l;x<=rgt;x++,idx++,u+=du,v+=dv){
+    if(u<-eps||v<-eps||u+v>1+eps)continue;const q=q0+q1*u+q2*v;if(q<=z[idx]||q<=0)continue;
+    const d=1/q,atten=clamp((a[8]+f1*u+f2*v)*d,0,1),clear=1-atten;
+    let pixelAlpha=alpha,r=(a[5]+r1*u+r2*v)*d,g=(a[6]+g1*u+g2*v)*d,bv=(a[7]+b1*u+b2*v)*d;
+    if(td){const U=(a[3]+u1*u+u2*v)*d,V=(a[4]+v1*u+v2*v)*d,xx=wrap(Math.floor(U*tw),tw,s),yy=wrap(Math.floor((1-V)*th),th,t),k=(yy*tw+xx)*4;
+     let cr=tex.orbitalBilinear?filteredChannel(tex,U,V,0):td[k],cg=tex.orbitalBilinear?filteredChannel(tex,U,V,1):td[k+1],cb=tex.orbitalBilinear?filteredChannel(tex,U,V,2):td[k+2];if(t2?.marsAtlas){const loc=atlasUV(U,V),a=loc.mix;if(a>.005){cr+=(filteredChannel(t2,loc.u,loc.v,0)-cr)*a;cg+=(filteredChannel(t2,loc.u,loc.v,1)-cg)*a;cb+=(filteredChannel(t2,loc.u,loc.v,2)-cb)*a;}}else if(td2){const weight=clamp((a[11]+m1*u+m2*v)*d,0,1);if(weight>.005){const U2=(a[9]+uu1*u+uu2*v)*d,V2=(a[10]+vv1*u+vv2*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;cr+=(td2[j]-cr)*weight;cg+=(td2[j+1]-cg)*weight;cb+=(td2[j+2]-cb)*weight;}}
+     r*=cr;g*=cg;bv*=cb;if(!opaqueTex){pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;}
+    }else{r*=255;g*=255;bv*=255;}
+    const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
+    if(writeOpaque||pixelAlpha===1){pixels[k]=r;pixels[k+1]=g;pixels[k+2]=bv;}else{const ia=1-pixelAlpha;pixels[k]=r*pixelAlpha+pixels[k]*ia;pixels[k+1]=g*pixelAlpha+pixels[k+1]*ia;pixels[k+2]=bv*pixelAlpha+pixels[k+2]*ia;}pixels[k+3]=255;
+    if(pixelAlpha>=.96&&depthWrite){z[idx]=q;this.receivers[idx]=writeReceiver;}fragments++;
+   }
+  }
+  if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
+ }
+
+}
+// Compact, view-dependent CPU material approximation. This is not a path tracer or a GPU PBR implementation.
+// Preserve authored linear colors, roughness, metalness and emissive; source textures remain unaltered.
+// Scalar operations only; same per-vertex cache and pixel budget as prior software renderer.
+export function cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,interior,glass,half,vcv,local=0,hasLocal=false){
+ const nx=normal.x,ny=normal.y,nz=normal.z,vx=view.x,vy=view.y,vz=view.z;
+ const nv=clamp(nx*vx+ny*vy+nz*vz,0,1),amb=interior?(hasLocal?.29:.43):.19+.24*day;
+ // Neutral overhead cabin illumination is independent of exterior solar angle.
+ const lx=interior?-.42:sun.x,ly=interior?.83:sun.y,lz=interior?.36:sun.z;
+ const lam=Math.max(0,nx*lx+ny*ly+nz*lz),fill=.08+.12*Math.max(0,ny);
+ const diffuse=(amb+fill+(interior?.44:.12+.54*day)*lam+local)*(1-.62*metal);
+ half.set(vx+lx,vy+ly,vz+lz).normalize();
+ const nh=Math.max(0,nx*half.x+ny*half.y+nz*half.z),gloss=1-rough;
+ const spec=Math.pow(nh,Math.min(110,2/(rough*rough)))*(.10+.65*metal)*(interior?1:.25+.75*day);
+ const ry=2*nv*ny-vy,rx=2*nv*nx-vx,edge=1-nv,fres=edge*edge*edge*edge*edge;
+ // Broad highlights of a neutral sky/ceiling. No fake environment texture or external reflection data.
+ const sky=clamp(.5+.5*ry,0,1),stripe=Math.max(0,1-Math.abs(rx*.65+ry*.45)*2.2);
+ const reflected=(interior?.24:.12+.24*day)*(.42+.58*sky)+.18*gloss*stripe;
+ const amount=(.05+.26*metal)*reflected*(.5+.5*gloss)+.05*fres;
+ const plastic=.035*(1-metal),metalSpec=.45*metal,edgeSpec=(glass?.24:.075)*fres;
+ const rr=base.r*vcv.r,gg=base.g*vcv.g,bb=base.b*vcv.b;
+ out[0]=rr*diffuse+spec*(plastic+rr*metalSpec)+amount*(.20+rr*metal)+edgeSpec;
+ out[1]=gg*diffuse+spec*(plastic+gg*metalSpec)+amount*(.20+gg*metal)+edgeSpec;
+ out[2]=bb*diffuse+spec*(plastic+bb*metalSpec)+amount*(.20+bb*metal)+edgeSpec;
+ return out;
+}
+// Optional existing source PBR texture sampling in the CPU vertex path. No fabricated normal maps.
+// Bounded to nearby indexed meshes; fall back to authored vertex normals when tangents/data are unavailable.
+export function sampleMaterialMap(tex,u,v,channel=0){
+ if(!tex?.data||!Number.isFinite(u)||!Number.isFinite(v))return null;
+ const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((1-v)*tex.height),tex.height,tex.repeatT);
+ return tex.data[(y*tex.width+x)*4+channel]/255;
+}
+export class SoftwareRaster {
+ constructor(){this.maps=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
+ texture(map){if(!map?.image)return null;let cached=this.maps.get(map);if(cached?.version===map.version)return cached;
+  try{const img=map.image;let data,w,h;if(img.data){w=img.width;h=img.height;data=img.data;}else{const c=document.createElement('canvas');const cap=map.userData?.marsAtlas?2048:1024;w=c.width=Math.min(cap,img.width);h=c.height=Math.min(cap,img.height);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);data=ctx.getImageData(0,0,w,h).data;}
+   let opaque=true;for(let i=3;i<data.length;i+=4)if(data[i]!==255){opaque=false;break;}cached={data,width:w,height:h,opaque,marsAtlas:!!map.userData?.marsAtlas,orbitalBilinear:!!map.userData?.orbitalBilinear,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,opaque,orbitalBilinear:cached.orbitalBilinear}));}this.maps.set(map,cached);return cached;
+  }catch{return null;}
+ }
+ activeTriangles(o,viewProjection){
+  const g=o.geometry,p=g.attributes.position,ind=g.index,count=Math.floor((ind?ind.count:p.count)/3);if(count<1400)return null;
+  let cache=this.meshBatches.get(g);
+  // Animated/skinned buffers increment position.version. Never reuse stale
+  // bounds; wait one unchanged frame before batching any mutated geometry.
+  if(!cache||cache.version!==p.version){const old=cache;cache={version:p.version,batches:null};this.meshBatches.set(g,cache);if(p.version!==0)return null;}
+  if(!cache.batches){
+   if(!g.boundingBox||p.version!==0)g.computeBoundingBox();
+   const b=g.boundingBox,dx=b.max.x-b.min.x,dy=b.max.y-b.min.y,dz=b.max.z-b.min.z,max=Math.max(dx,dy,dz);
+   if(!(max>.00001))return null;const cells=Math.min(24,Math.max(5,Math.ceil(Math.sqrt(count/130)))),size=max/cells,groups=new Map();
+   const at=i=>ind?ind.getX(i):i;
+   for(let i=0;i<count;i++){const a=at(i*3),b=at(i*3+1),c=at(i*3+2),ax=p.getX(a),ay=p.getY(a),az=p.getZ(a),bx=p.getX(b),by=p.getY(b),bz=p.getZ(b),cx=p.getX(c),cy=p.getY(c),cz=p.getZ(c);
+    const key=Math.floor(((ax+bx+cx)/3-g.boundingBox.min.x)/size)+':'+Math.floor(((ay+by+cy)/3-g.boundingBox.min.y)/size)+':'+Math.floor(((az+bz+cz)/3-g.boundingBox.min.z)/size);
+    let group=groups.get(key);if(!group){group={indices:[],box:new T.Box3()};groups.set(key,group);}
+    group.indices.push(i);const q=group.box;q.min.x=Math.min(q.min.x,ax,bx,cx);q.min.y=Math.min(q.min.y,ay,by,cy);q.min.z=Math.min(q.min.z,az,bz,cz);q.max.x=Math.max(q.max.x,ax,bx,cx);q.max.y=Math.max(q.max.y,ay,by,cy);q.max.z=Math.max(q.max.z,az,bz,cz);
+   }
+   cache.batches=[...groups.values()].map(q=>{q.box.expandByScalar(.00001);return {box:q.box,indices:Uint32Array.from(q.indices)};});cache.active=new Uint8Array(count);cache.frustum=new T.Frustum();cache.matrix=new T.Matrix4();
+  }
+  cache.matrix.multiplyMatrices(viewProjection,o.matrixWorld);const e=cache.matrix.elements;
+  if(cache.lastMatrix&&e.every((v,i)=>v===cache.lastMatrix[i]))return cache.lastActive;
+  cache.lastMatrix=e.slice();cache.frustum.setFromProjectionMatrix(cache.matrix);
+  // Completely enclosed source geometry requires no per-cell checks.
+  const bounds=g.boundingBox;let all=true;
+  for(const p of cache.frustum.planes){const n=p.normal,x=n.x>=0?bounds.min.x:bounds.max.x,y=n.y>=0?bounds.min.y:bounds.max.y,z=n.z>=0?bounds.min.z:bounds.max.z;if(n.x*x+n.y*y+n.z*z+p.constant<0){all=false;break;}}
+  if(all){cache.lastActive=null;return null;}
+  const active=cache.active;active.fill(0);let total=0;
+  for(const q of cache.batches)if(cache.frustum.intersectsBox(q.box)){for(const i of q.indices)active[i]=1;total+=q.indices.length;}
+  cache.lastActive=total===count?null:active;return cache.lastActive;
+ }
+ draw(scene,camera,image,W,H){
+  if(this.buffer?.W!==W||this.buffer?.H!==H)this.buffer=new DepthBuffer(W,H,image.data);else this.buffer.reset(image.data);
+  const revision=++this.frameRevision,buf=this.buffer,sun=scene.userData.sunDirection||new T.Vector3(-.6,1,.75).normalize(),day=scene.userData.sky?.day??1;
+  const eye=camera.getWorldPosition(new T.Vector3()),viewMat=camera.matrixWorldInverse,proj=camera.projectionMatrix,fx=proj.elements[0]*W*.5,fy=proj.elements[5]*H*.5;
+  const viewProjection=new T.Matrix4().multiplyMatrices(proj,viewMat),frustum=new T.Frustum().setFromProjectionMatrix(viewProjection),nm=new T.Matrix3(),pos=new T.Vector3(),normal=new T.Vector3(),view=new T.Vector3(),half=new T.Vector3(),world=new T.Vector3(),vcv=new T.Color(),tangent=new T.Vector3(),bitangent=new T.Vector3(),mappedNormal=new T.Vector3(),fogColor=scene.fog?.color||new T.Color(0x9c9187);
+  // A bounded terrain-vertex-only near-contact term. No additional pixel pass or raycasts.
+ const rockOccluders=(scene.userData.astraGeologyOccluders||[]).map(o=>({...o,d:Math.hypot(eye.x-o.x,eye.z-o.z)})).filter(o=>o.d<Math.max(7,o.height*2.5+3)&&Math.abs(eye.y-terrainHeight(o.x,o.z))<10).sort((a,b)=>a.d-b.d).slice(0,2);
+ const fog=[srgb(fogColor.r)*255,srgb(fogColor.g)*255,srgb(fogColor.b)*255],fogDensity=scene.fog?.density||0;let scanned=0;
+  // Render opaque near-to-far to reject hidden fragments early; translucent
+  // presentation slices are composited far-to-near after the opaque depth pass.
+  const entries=[],center=new T.Vector3(),cpuLamps=[];
+  scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
+   const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
+   entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye)});});
+  const interior=scene.userData.interiorActive===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?b.d-a.d:a.d-b.d):(a.trans?1:-1));
+  for(const {o,d:distance2} of entries){
+   const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
+   if(!material?.visible||material.isShaderMaterial)continue;
+   const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
+   const receive=material.userData.receiverTerrain,pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
+   let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
+   const rockContacts=receive&&rockOccluders.length?rockOccluders.filter(q=>{const bs=g.boundingSphere;if(!bs)return true;const m=o.matrixWorld.elements,cx=bs.center.x+m[12],cz=bs.center.z+m[14];return Math.hypot(q.x-cx,q.z-cz)<bs.radius+Math.max(q.rx,q.rz)*1.8+3;}):null;
+   const mapped=pbr&&uv&&p.count<=12000&&distance2<625;
+   const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
+   if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
+   const tang=nTex?g.attributes.tangent:null;
+   const plen=second?12:9,me=o.matrixWorld.elements,ve=viewMat.elements,terrainFast=receive&&material.side!==T.DoubleSide&&me[0]===1&&me[5]===1&&me[10]===1&&me[12]===0&&me[13]===0&&me[14]===0&&me[1]===0&&me[2]===0&&me[4]===0&&me[6]===0&&me[8]===0&&me[9]===0;
+   // Phase 1: transform positions for all indexed vertices without lighting.
+   // Scene objects are affine; the scalar path avoids temporary Vector3s.
+   function prepare(i){if(transformStamp[i]===revision)return;transformStamp[i]=revision;
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i),wx=me[0]*x+me[4]*y+me[8]*z+me[12],wy=me[1]*x+me[5]*y+me[9]*z+me[13],wz=me[2]*x+me[6]*y+me[10]*z+me[14],j=i*3;xyz[j]=wx;xyz[j+1]=wy;xyz[j+2]=wz;
+    const px=ve[0]*wx+ve[4]*wy+ve[8]*wz+ve[12],py=ve[1]*wx+ve[5]*wy+ve[9]*wz+ve[13],depth=-(ve[2]*wx+ve[6]*wy+ve[10]*wz+ve[14]);
+    let V=vertices[i];if(!V||V.length!==plen)V=vertices[i]=new Array(plen);V[0]=px;V[1]=py;V[2]=depth;
+    if(depth>=camera.near&&depth<=camera.far){let P=projectionStorage[i];if(!P||P.length!==plen)P=projectionStorage[i]=new Array(plen);const q=1/depth;
+     P[0]=W*.5+px*fx*q;P[1]=H*.5-py*fy*q;P[2]=q;projected[i]=P;
+    }else projected[i]=null;
+   }
+   function storeShade(i,u,v,r,gg,bb,f){
+    const V=vertices[i];V[3]=u;V[4]=v;V[5]=r;V[6]=gg;V[7]=bb;V[8]=f;
+    if(second){V[9]=uv2.getX(i);V[10]=uv2.getY(i);V[11]=mix.getX(i);}
+    const P=projected[i];if(P){const q=P[2];for(let j=3;j<plen;j++)P[j]=V[j]*q;}
+   }
+   // Phase 2: shade a vertex only when a surviving triangle references it.
+   // Exact material/texture/skin normals maintained; no visual quality reduction.
+   function shade(i){
+    if(shadeStamp[i]===revision)return;shadeStamp[i]=revision;
+    const j=i*3,depth=vertices[i][2];
+    if(terrainFast){
+     const x=xyz[j],y=xyz[j+1],z=xyz[j+2];let nx=n?n.getX(i):0,ny=n?n.getY(i):1,nz=n?n.getZ(i):0;const nl=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);nx*=nl;ny*=nl;nz*=nl;
+     const lambert=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert),contact=rockContacts?.length?geologyVertexContact(rockContacts,x,z,sun,day):1;
+     const cr=vc&&material.vertexColors?vc.getX(i):1,cg=vc&&material.vertexColors?vc.getY(i):1,cb=vc&&material.vertexColors?vc.getZ(i):1,em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
+     const r=srgb(base.r*cr*lum*contact+(em?.r||0)*emission),gg=srgb(base.g*cg*lum*contact+(em?.g||0)*emission),bb=srgb(base.b*cb*lum*contact+(em?.b||0)*emission),f=material.fog!==false?1-Math.exp(-((Math.max(depth,0)*fogDensity)**2)):0;
+     storeShade(i,uv?uv.getX(i):0,uv?uv.getY(i):0,r,gg,bb,f);return;
+    }
+    world.set(xyz[j],xyz[j+1],xyz[j+2]);
+    normal.set(0,1,0);if(n)normal.fromBufferAttribute(n,i).applyNormalMatrix(normMatrix);
+    view.subVectors(eye,world).normalize();
+    const u0=uv?uv.getX(i):0,v0=uv?uv.getY(i):0;
+    if(tang&&tang.itemSize>=4){const tx=tang.getX(i),ty=tang.getY(i),tz=tang.getZ(i),tw=tang.getW(i);if(Number.isFinite(tx+ty+tz+tw)){
+     tangent.set(tx,ty,tz).transformDirection(o.matrixWorld);bitangent.crossVectors(normal,tangent).multiplyScalar(tw).normalize();
+     const ni=(wrap(Math.floor((1-v0)*nTex.height),nTex.height,nTex.repeatT)*nTex.width+wrap(Math.floor(u0*nTex.width),nTex.width,nTex.repeatS))*4,mx=2*nTex.data[ni]/255-1,my=2*nTex.data[ni+1]/255-1,mz=2*nTex.data[ni+2]/255-1;
+     mappedNormal.copy(normal).multiplyScalar(mz).addScaledVector(tangent,mx*(material.normalScale?.x??1)).addScaledVector(bitangent,my*(material.normalScale?.y??1));if(mappedNormal.lengthSq()>.0001)normal.copy(mappedNormal.normalize());
+    }}
+    if(material.side===T.DoubleSide&&normal.dot(view)<0)normal.negate();
+    vcv.setRGB(1,1,1);if(vc&&material.vertexColors)vcv.setRGB(vc.getX(i),vc.getY(i),vc.getZ(i));
+    const em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
+    let local=0;if(pbr&&interior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz;if(dist<64){const attenuation=1-dist/64;local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04,dist)));}}}
+    if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,interior,glass,half,vcv,local,interior&&cpuLamps.length>0);
+    else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
+    const contact=rockContacts?.length?geologyVertexContact(rockContacts,world.x,world.z,sun,day):1;
+    const r=srgb(lit[0]*contact+(em?.r||0)*emission),gg=srgb(lit[1]*contact+(em?.g||0)*emission),bb=srgb(lit[2]*contact+(em?.b||0)*emission);
+    const f=material.fog!==false?1-Math.exp(-Math.pow(Math.max(depth,0)*fogDensity,2)):0;
+    let u=uv?uv.getX(i):0,v=uv?uv.getY(i):0;
+    storeShade(i,u,v,r,gg,bb,f);
+   }
+   const count=ind?ind.count:p.count,alpha=material.transparent?(material.opacity??1):1,active=this.activeTriangles(o,viewProjection);
+   for(let i=0;i+2<count;i+=3){if(active&&!active[i/3])continue;scanned++;let ai=ind?ind.getX(i):i,bi=ind?ind.getX(i+1):i+1,ci=ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
+    let A=projected[ai],B=projected[bi],C=projected[ci];
+    if(A&&B&&C){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;
+     const l=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0])-.5)),r=Math.min(W-1,Math.floor(Math.max(A[0],B[0],C[0])-.5)),t=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1])-.5)),b=Math.min(H-1,Math.floor(Math.max(A[1],B[1],C[1])-.5));if(l>r||t>b)continue;
+     // Reciprocal depth is affine across the triangle. If the entire tiny
+     // bounding box is already closer than its nearest vertex, no fragment
+     // can pass. This rejects only provably invisible triangles.
+     if((r-l+1)*(b-t+1)<=12){const q=Math.max(A[2],B[2],C[2]);let hidden=true;for(let y=t;y<=b&&hidden;y++)for(let x=l;x<=r;x++)if(buf.depth[y*W+x]<q){hidden=false;break;}if(hidden)continue;}
+     shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false);continue;}
+    const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<camera.near&&db<camera.near&&dc<camera.near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],camera.near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
+    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false);}
+   }
+  }
+  const shadowed=applyContactShadows(buf,camera,scene.userData.groundOccluders,sun,day);return {scanned,visible:buf.triangles,fragments:buf.fragments,shadowed};
+ }
+}
+
+export function geologyVertexContact(rocks,x,z,sun,day){
+ let atten=0;const dh=Math.max(.5,sun.y);
+ for(const o of rocks){const rx=o.rx*1.12+.35,rz=o.rz*1.12+.35,dx=x-o.x,dz=z-o.z;if(Math.abs(dx)>rx*1.9+3||Math.abs(dz)>rz*1.9+3)continue;
+  const f=Math.max(0,1-(dx/rx)**2-(dz/rz)**2),span=Math.min(2.6,o.height/dh*.42),a=Math.max(0,1-((dx+sun.x*span)/(rx*1.5))**2-((dz+sun.z*span)/(rz*1.5))**2);
+  atten=Math.max(atten,o.opacity*(.35*f*f+.15*a*a*(.25+.75*day)));}
+ return Math.max(.72,1-atten);
+}
+export function contactFactor(o,x,z,sun,day=1){
+ const h=Math.max(.28,sun.y),sx=o.x-sun.x*o.height/h,sz=o.z-sun.z*o.height/h;
+ const dx=(x-sx)/Math.max(.15,o.rx),dz=(z-sz)/Math.max(.15,o.rz),d=dx*dx+dz*dz;
+ const cx=(x-o.x)/Math.max(.12,o.rx*.72),cz=(z-o.z)/Math.max(.12,o.rz*.72),c=cx*cx+cz*cz;
+ const soft=Math.max(0,1-d/3.3),contact=Math.max(0,1-c/2.1);
+ return 1-day*Math.min(.75,o.opacity*(.61*soft*soft+.49*contact*contact));
+}
+export function applyContactShadows(buf,camera,occluders,sun,day){
+ if(!occluders?.length||sun.y<=.04||day<=.01)return 0;
+ const W=buf.W,H=buf.H,pix=buf.pixels,inv=camera.matrixWorld.elements,pr=camera.projectionMatrix.elements,fx=pr[0]*W*.5,fy=pr[5]*H*.5;
+ const view=new T.Vector3(),hp=Math.max(.28,sun.y);let hits=0;
+ // Cache reconstructed ground coordinates only for pixels tested by more than
+ // one object shadow. The Float64 values preserve the existing depth algebra.
+ const cacheWorld=occluders.length>1,n=W*H;
+ if(cacheWorld&&(!buf.shadowXZ||buf.shadowXZ.length!==n*2)){buf.shadowXZ=new Float64Array(n*2);buf.shadowTags=new Uint32Array(n);buf.shadowRevision=0;}
+ const stamp=cacheWorld?(++buf.shadowRevision>>>0):0;
+ if(cacheWorld&&stamp===0){buf.shadowTags.fill(0);buf.shadowRevision=1;}
+ const tag=cacheWorld?(buf.shadowRevision>>>0):0;
+ for(const o of occluders){
+  const sx=o.x-sun.x*o.height/hp,sz=o.z-sun.z*o.height/hp;
+  const xmin=Math.min(o.x,sx)-o.rx*1.9,xmax=Math.max(o.x,sx)+o.rx*1.9,zmin=Math.min(o.z,sz)-o.rz*1.9,zmax=Math.max(o.z,sz)+o.rz*1.9;
+  let l=W,r=0,t=H,b=0,valid=false,clipped=false;
+  for(const x of [xmin,(xmin+xmax)*.5,xmax])for(const z of [zmin,(zmin+zmax)*.5,zmax]){
+   view.set(x,terrainHeight(x,z)+.04,z).applyMatrix4(camera.matrixWorldInverse);
+   if(-view.z<camera.near){clipped=true;continue;}const q=1/(-view.z),px=W*.5+view.x*fx*q,py=H*.5-view.y*fy*q;l=Math.min(l,px);r=Math.max(r,px);t=Math.min(t,py);b=Math.max(b,py);valid=true;
+  }
+  if(!valid)continue;if(clipped){l=0;r=W;t=0;b=H;}
+  l=clamp(Math.floor(l)-5,0,W);r=clamp(Math.ceil(r)+5,0,W);t=clamp(Math.floor(t)-5,0,H);b=clamp(Math.ceil(b)+5,0,H);
+  const rx=Math.max(.15,o.rx),rz=Math.max(.15,o.rz),crx=Math.max(.12,o.rx*.72),crz=Math.max(.12,o.rz*.72),opacity=o.opacity;
+  for(let y=t;y<b;y++){for(let x=l;x<r;x++){
+   const i=y*W+x;if(!buf.receivers[i]||buf.depth[i]<=0)continue;
+   let wx,wz;
+   if(cacheWorld&&buf.shadowTags[i]===tag){wx=buf.shadowXZ[i*2];wz=buf.shadowXZ[i*2+1];}else{
+    const depth=1/buf.depth[i],vx=(x+.5-W*.5)*depth/fx,vy=(H*.5-y-.5)*depth/fy,vz=-depth;
+    wx=inv[0]*vx+inv[4]*vy+inv[8]*vz+inv[12];wz=inv[2]*vx+inv[6]*vy+inv[10]*vz+inv[14];
+    if(cacheWorld){buf.shadowTags[i]=tag;buf.shadowXZ[i*2]=wx;buf.shadowXZ[i*2+1]=wz;}
+   }
+   if(wx<xmin||wx>xmax||wz<zmin||wz>zmax)continue;
+   const dx=(wx-sx)/rx,dz=(wz-sz)/rz,d=dx*dx+dz*dz,cx=(wx-o.x)/crx,cz=(wz-o.z)/crz,c=cx*cx+cz*cz,soft=Math.max(0,1-d/3.3),contact=Math.max(0,1-c/2.1),f=1-day*Math.min(.75,opacity*(.61*soft*soft+.49*contact*contact));if(f>.999)continue;
+   const k=i*4;pix[k]*=f;pix[k+1]*=f*.985;pix[k+2]*=f*.97;hits++;
+  }}
+ }return hits;
+}
