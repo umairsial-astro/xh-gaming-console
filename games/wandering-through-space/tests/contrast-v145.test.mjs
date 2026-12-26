@@ -2,7 +2,7 @@ import {fetchLocal} from './node-gltf-shim.mjs';globalThis.fetch=fetchLocal;
 import * as T from '../vendor/three/three.module.min.js';
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 import {makeInterior} from '../src/interior-art-v124.mjs';import {installPilotControls} from '../src/pilot-controls-astra-v127.mjs';import {loadAstraCarrierDeck} from '../src/astra-original-carrier-v116.mjs';
-import {SoftwareRaster as Before} from '../src/software-raster-perf-v136.mjs';import {SoftwareRaster as After} from '../src/software-raster-mars-composite-v146.mjs';
+import {SoftwareRaster as Before} from '../src/software-raster-perf-v136.mjs';import {SoftwareRaster as After} from '../src/software-raster-source-occlusion-v149.mjs';
 import {cabinExposureContext,cabinExposureMesh,cabinExposureMaterial,withCabinExposure} from '../src/cabin-exposure-v144.mjs';
 const sharp=createRequire(import.meta.url)('sharp');globalThis.Image=class{};
 T.TextureLoader.prototype.load=function(url,ok,progress,fail){if(!url.startsWith('data:'))return fail?.(Error('offline'));sharp(Buffer.from(url.split(',')[1],'base64')).ensureAlpha().raw().toBuffer({resolveWithObject:true}).then(({data,info})=>{const t=new T.DataTexture(new Uint8Array(data),info.width,info.height,T.RGBAFormat);t.needsUpdate=true;ok(t);}).catch(fail)};

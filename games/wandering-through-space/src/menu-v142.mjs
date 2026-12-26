@@ -25,7 +25,7 @@ async function renderStory(){if(!mission||current!=='story')return;const stamp=+
 async function crashCheckpoint({resumeInMemory=false}={}){
  if(!mission)return;if(mission.phase==='prologue')mission.phase='crash-site';mission.chapter=STORY.length-1;mission.storyTimeMs=0;resumeTo='crash';$('world-host').dataset.sourceModels='preparing';show('crash');$('world-error').hidden=true;
  const stamp=++visualToken,loadingMission=mission,stillCurrent=()=>stamp===visualToken&&current==='crash'&&mission===loadingMission;const errorPanel=$('world-error'),errorMessage=errorPanel?.querySelector('p');if(errorMessage)errorMessage.textContent='Return to the mission menu and retry. Your mission state is preserved.';let sourceLifecycle=null;
- try{const {SurfaceWorld}=await import('./surface-world-deck-audio-v145.mjs');if(!stillCurrent())return;
+ try{const {SurfaceWorld}=await import('./surface-world-mobile-controls-v149.mjs');if(!stillCurrent())return;
  sourceLifecycle=await import('./mars-mola16-mission-v144.mjs');if(!stillCurrent())return;world?.destroy();world=null;
  const prepared=await sourceLifecycle.prepareMola16Mission(loadingMission,{stillCurrent});if(!stillCurrent()){sourceLifecycle.releaseMola16Mission(loadingMission);return;}if(!prepared.ok){if(errorMessage)errorMessage.textContent=prepared.reason+'. Return to the mission menu and retry. Your save has not been changed.';errorPanel.hidden=false;toast(prepared.reason);return;}
  const PreparedSurfaceWorld=sourceLifecycle.withMola16SurfaceWorld(SurfaceWorld);

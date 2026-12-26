@@ -1,3 +1,4 @@
+import {recenterCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {SurfaceWorld as Base} from './surface-world-moon-cabin-v142.mjs';
 import {moonSortieActive} from './moon-sortie-state-v139.mjs';
 import {carrierDeckPosition,primaryDeckPosition} from './surface-audio-astra-v145.mjs';
@@ -5,6 +6,7 @@ const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primary
 // One audio context. Count actual collision-resolved deck moves only, not
 // camera movement, seat transitions, crossing a hatch or a render-only pose.
 export class SurfaceWorld extends Base{
+ cameraFrame(t=0,input=this.input()){const result=super.cameraFrame(t,input);const scene=this.activeScene();if(scene?.userData?.catalogueSky)recenterCatalogueSky(scene,this.camera);return result;}
  frame(t){
   if(moonSortieActive(this.m))return super.frame(t);
   const update=this.audio.update;this._deckAudioFrame={distanceM:0};

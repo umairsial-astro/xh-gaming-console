@@ -1,5 +1,5 @@
 import {writeFileSync} from 'node:fs';
-import * as T from '../vendor/three/three.module.min.js';import assert from 'node:assert/strict';import {cpuHandoffMask,setHandoffMaterial,handoffRadiusM} from '../src/mars-handoff-clip-v146.mjs';import {SoftwareRaster} from '../src/software-raster-mars-composite-v146.mjs';
+import * as T from '../vendor/three/three.module.min.js';import assert from 'node:assert/strict';import {cpuHandoffMask,setHandoffMaterial,handoffRadiusM} from '../src/mars-handoff-clip-v146.mjs';import {SoftwareRaster} from '../src/software-raster-source-occlusion-v149.mjs';
 const w=320,h=180,cam=new T.PerspectiveCamera(69,w/h,.00005,18000);cam.position.set(0,.25,.03);cam.lookAt(0,-.3,0);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);const scene=new T.Scene(),clip={radius:.3,planeY:-.3};scene.userData.marsHandoffClip=clip;scene.background=new T.Color(0x000000);
 const mk=(y,color,mode)=>{const m=new T.MeshBasicMaterial({color,side:T.DoubleSide});setHandoffMaterial(m,mode,clip.radius,clip.planeY);const mesh=new T.Mesh(new T.PlaneGeometry(4,4,8,8),m);mesh.rotation.x=-Math.PI/2;mesh.position.y=y;scene.add(mesh);return mesh;};
 const globe=mk(-.25,0xff0000,0),local=mk(-.34,0x00ff00,1); // globe higher than local, prior depth overlap would hide local

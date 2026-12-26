@@ -1,3 +1,6 @@
+import {catalogueOrientation,updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
+import {marsSolarContext} from './mars-solar-context-v147.mjs';
+import {astraPosition} from './astra-pilot-state-v127.mjs';
 import {syncAstraBridgeConsole} from './astra-bridge-console-v143.mjs';
 import {setDockAccessClearance,releaseDockAccessClearance} from './dock-access-clearance-v141.mjs';
 import {syncNativeMachineRoom} from './native-machine-room-v138.mjs';
@@ -59,7 +62,7 @@ function cloneSurveyor(source){
 export async function makeCarrierView({source,software,quality}){
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
- const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
+ const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);const oldStars=bg.scene.getObjectByName('Fictional field stars');if(oldStars)oldStars.visible=false;bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
  const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
  let hover=null;try{hover=await loadLionsharpHovercar({software:software||quality==='low'});deck.add(hover);}catch{}
@@ -141,10 +144,14 @@ export function frameCarrierView(view,w,t,input){
   for(const l of view.lights)l.visible=true;
  }
  w.stage.host.dataset.astraCameraOcclusion=String(!!w._astraCameraClipped);w.stage.host.dataset.astraSeated=String(inside&&!!s.seated);w.stage.host.dataset.astraInnerAirlock=String(view.cabin?.userData.interior.airlock?.userData.openProgress||0);w.stage.host.dataset.astraVehicle=hover?'Lionsharp civilian hovercar':inside?'Surveyor':'Astra';w.stage.host.dataset.interior=inside?'astra-surveyor':s.mode==='carrier'?'astra-carrier':hover?'astra-hovercar':'astra-docking';w.stage.host.dataset.carrierMode=s.mode;w.stage.host.dataset.carrierTriangles=String(view.deck.userData.astra.triangles);w.stage.host.dataset.hovercar=String(!!view.hover);
+ // Same Mars inertial field as the manual Astra view, transformed into the stationary source deck frame. The deck camera may be parented to the Surveyor cabin.
+ const a=m.astraFlight,proxy={...m,manualSpace:m.manualSpace?{...m.manualSpace,positionM:astraPosition(m)}:null},q=catalogueOrientation('mars',m.elapsedSimulationSeconds,marsSolarContext(proxy));
+ const deckRotation=new T.Quaternion().setFromEuler(new T.Euler(a?.bank||0,a?.yaw||0,a?.pitch||0,'YXZ'));
+ const orient=deckRotation.invert().multiply(q);c.updateWorldMatrix(true,false);updateCatalogueSky(view.scene,c,{visibility:1,upperOnly:false,mobile:w.software||w.settings.quality==='low',orientation:orient});
  return true;
 }
 export function releaseCarrierView(view,camera,player){
- if(!view||view.disposed)return;view.disposed=true;camera?.removeFromParent();player?.removeFromParent();
+ if(!view||view.disposed)return;view.disposed=true;releaseCatalogueSky(view.scene);camera?.removeFromParent();player?.removeFromParent();
  // Detach the shared Surveyor clone before normal scene disposal.
  releaseDockAccessClearance(view.survey);view.survey.removeFromParent();view.survey.clear();view.scene.environment=null;view.reflections?.dispose();view.shadow.removeFromParent();view.shadow.geometry.dispose();view.shadow.material.map.dispose();view.shadow.material.dispose();
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}

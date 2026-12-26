@@ -23,7 +23,7 @@ export function createGiantObservationResources({textureLoader}={}){
 // Fixed-source observation plate only. Mouse drag pan/zoom never creates an unseen view.
 export function frameSaturnPlate(view,m,camera,exposure){
  const s=m.planetExpedition,body=giantObservationProfile(s.bodyId);if(!isFixedObservation(body))return false;const aspect=Math.max(.25,camera.aspect||1),halfH=GIANT_DISPLAY_RADIUS*body.observedBounds[1]/body.imageSize[0],halfW=GIANT_DISPLAY_RADIUS*body.observedBounds[0]/body.imageSize[0]; // Aspect and fit from source image dimensions / observed nonblack bounds.
- view.stars.visible=false;view.scene.background.set(0x000000);
+ if(view.stars)view.stars.visible=false;view.scene.background.set(0x000000);
  const zoom=clamp(1+s.lookPitch*.95,.78,2.1),distance=Math.max(halfW/aspect,halfH)/Math.tan(54*DEG/2)*1.38/zoom;
  const halfViewW=distance*Math.tan(54*DEG/2)*aspect,panLimit=zoom>1.02?Math.max(0,halfW-halfViewW*.66):0,pan=clamp(s.lookYaw/2,-1,1)*panLimit;
  const x=pan*exposure,z=distance*(1+(1-exposure)*1.6);camera.up.set(0,1,0);camera.position.set(x,0,z);camera.lookAt(x,0,0);camera.near=.1;camera.far=240;camera.fov=54;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);view.scene.updateMatrixWorld(true);return true;

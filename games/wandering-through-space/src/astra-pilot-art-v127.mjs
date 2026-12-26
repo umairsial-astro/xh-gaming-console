@@ -1,3 +1,4 @@
+import {recenterCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {syncAstraBridgeConsole,BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME} from './astra-bridge-console-v143.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeLocalOrbitView,attachTravelOrbitModel} from './local-space-travel-art-v110.mjs';
@@ -17,6 +18,6 @@ export function frameAstraPilotVisual(rec,world,t=0){const m=world.m,q=m.astraFl
  if(exterior){const az=q.cameraYaw,el=q.cameraElevation;cam.position.set(.105*Math.sin(az)*Math.cos(el),.105*Math.sin(el)+.004,.105*Math.cos(az)*Math.cos(el));cam.lookAt(0,.001,0);}else{
   // Actual bridge console position in existing walkable control compartment. View points forward along carrier +X, with independent look.
   const s=m.carrierVisit,eye=new T.Vector3(s.x,1.65,s.z),localDir=new T.Vector3(Math.cos(q.lookYaw)*Math.cos(q.lookPitch),Math.sin(q.lookPitch),Math.sin(q.lookYaw)*Math.cos(q.lookPitch));const pos=root.localToWorld(eye),dir=localDir.transformDirection(root.matrixWorld);cam.position.copy(pos);cam.lookAt(pos.clone().add(dir));}
- cam.updateProjectionMatrix();cam.updateMatrixWorld(true);world.player.visible=false;world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
+ cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=false;world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
 export function hideAstraPilotVisual(rec){if(rec?.root){rec.root.visible=false;rec.space.scene.userData.cabinExposureActive=false;}}
 export function releaseAstraPilotVisual(rec){if(!rec)return;rec.space.scene.userData.cabinExposureActive=false;rec.root.removeFromParent();rec.root.clear();} // shared source geometry/materials are not owned.

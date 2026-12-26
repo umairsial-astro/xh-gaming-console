@@ -1,0 +1,27 @@
+/* Mobile-only direct action rail. Actual action elements are relocated, never copied. */
+#mobile-command-rail{display:none}
+#mobile-command-rail[hidden],#mobile-command-rail [hidden],#world-hud .mobile-strafe[hidden]{display:none!important}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape=true] body[data-screen=crash] #mobile-command-rail:not([hidden]){
+  display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px;position:absolute;
+  top:var(--ml-top);left:calc(var(--ml-left) + min(200px,31vw) + 7px);right:calc(var(--ml-right) + 228px);max-height:min(114px,31vh);
+  overflow:auto;overscroll-behavior:contain;padding:2px;pointer-events:auto;scrollbar-width:thin;border-radius:7px;
+ }
+ html[data-mobile-landscape=true] #mobile-command-actions{display:contents}
+ html[data-mobile-landscape=true] #mobile-command-rail button{
+  flex:1 1 62px;max-width:116px;min-height:44px;min-width:56px;padding:5px 4px;border:1px solid #a7abad80;
+  background:linear-gradient(150deg,#282a2def,#101214ed);color:#f2f3f4;border-radius:6px;font:650 10px/1.13 system-ui,sans-serif;text-align:center;
+  white-space:normal;overflow-wrap:anywhere;touch-action:manipulation;box-shadow:0 2px 7px #0005;
+ }
+ html[data-mobile-landscape=true] #mobile-command-rail button:disabled{opacity:.65}
+ html[data-mobile-landscape=true] #mobile-command-rail button:focus-visible{outline:2px solid #ebc28a}
+ html[data-mobile-landscape=true] #world-hud .touch-controls[data-strafe=true] .touch-actions{display:grid;grid-template-columns:repeat(2,46px);gap:4px}
+ html[data-mobile-landscape=true] #world-hud .mobile-strafe:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:750 8px/1 system-ui,sans-serif}
+ html[data-mobile-landscape=true] #world-hud .mobile-strafe .hud-icon{width:19px;height:19px}
+ html[data-mobile-landscape=true] #world-hud .mobile-strafe::after{content:none!important}
+ html[data-mobile-landscape=true] #world-hud .world-top-left{touch-action:pan-y}
+}
+@media(orientation:landscape) and (max-height:330px) and (max-width:580px){
+ html[data-mobile-landscape=true] body[data-screen=crash] #mobile-command-rail:not([hidden]){left:calc(var(--ml-left) + 162px);right:calc(var(--ml-right) + 200px);max-height:98px}
+ html[data-mobile-landscape=true] #mobile-command-rail button{min-width:50px;flex-basis:50px;font-size:9px}
+}

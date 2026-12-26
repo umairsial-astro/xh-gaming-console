@@ -1,7 +1,7 @@
 import {withCabinExposure} from './cabin-exposure-v144.mjs';
 import {RenderStage as Base,clearScene} from './render-stage-v051.mjs';
 import {paintMarsSky as paintSky} from './mars-sky-raster-v135.mjs';
-import {SoftwareRaster} from './software-raster-mars-composite-v146.mjs';
+import {SoftwareRaster} from './software-raster-source-occlusion-v149.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
 // actual frame time, preserving full geometry/materials and the GPU path.

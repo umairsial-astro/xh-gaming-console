@@ -1,3 +1,4 @@
+import {inertialCatalogueOrientation,updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {planetLightPhase} from './planet-day-reference-v148.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {createGiantObservationResources,frameSaturnPlate} from './giant-observation-art-v140.mjs';
@@ -7,19 +8,6 @@ import {isPlanetExpedition,expeditionVisualProgress,environmentProfile} from './
 import {DISPLAY_METRES,buildKnownRegion,frameKnownRegion} from './known-region-art-v121.mjs';
 import {makeSiteDetail} from './planet-site-detail-v121.mjs';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
-function backdropStars(software){
- const p=[],c=[],v=new T.Vector3(),a=new T.Vector3(),b=new T.Vector3(),up=new T.Vector3(0,1,0);let n=314159;
- const rand=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
- for(let i=0;i<(software?350:600);i++){
-  const z=rand()*2-1,t=rand()*Math.PI*2,h=Math.sqrt(1-z*z);v.set(h*Math.cos(t),z,h*Math.sin(t));a.crossVectors(v,up).normalize();if(a.lengthSq()<.1)a.set(1,0,0);b.crossVectors(v,a).normalize();
-  const r=.35+rand()**4*.62,center=v.clone().multiplyScalar(145),brightness=.35+rand()**3*.56;
-  for(const q of [center.clone().addScaledVector(a,r).addScaledVector(b,-r),center.clone().addScaledVector(a,-r).addScaledVector(b,-r),center.clone().addScaledVector(b,r)]){
-   p.push(q.x,q.y,q.z);c.push(brightness*.92,brightness*.96,brightness);
-  }
- }
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(c,3));
- const stars=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,depthWrite:false}));stars.name='Decorative fictional starfield (not astronomy coordinates)';return stars;
-}
 function browserTexture(url,signal){return new Promise((resolve,reject)=>{
  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
  const abort=()=>reject(new DOMException('Aborted','AbortError'));signal.addEventListener('abort',abort,{once:true});
@@ -42,13 +30,13 @@ export function makePlanetExpeditionView({quality='balanced',software=false,reso
 
  const scene=new T.Scene(),black=new T.Color(0x010203),sunPos=new T.Vector3(-1,.45,1).normalize();
  scene.background=black;scene.userData.sky={zenith:black,horizon:black,ground:black,day:1,direction:sunPos.clone()};scene.userData.sunDirection=sunPos;
- const sun=new T.DirectionalLight(0xfff2e2,2.2);sun.position.copy(sunPos).multiplyScalar(70);const stars=backdropStars(software);scene.add(sun,new T.AmbientLight(0xabb9c6,.17),stars);
+ const sun=new T.DirectionalLight(0xfff2e2,2.2);sun.position.copy(sunPos).multiplyScalar(70);scene.add(sun,new T.AmbientLight(0xabb9c6,.17));
  const holder=new T.Group();holder.name='Current verified destination globe';scene.add(holder);
  const qualityLOD=software||quality==='low'?'low':'high';
  let bodyId=null,loaded=null,pending=null,generation=0,failed=null,disposed=false,atmosphere=null;
  function clearBody(){generation++;if(view.region){view.region.dispose();view.region=null;}resources.clear();holder.clear();if(atmosphere){atmosphere.geometry.dispose();atmosphere.material.dispose();atmosphere=null;}bodyId=null;loaded=null;pending=null;failed=null;}
  const detail=detailFactory({software});
- const view={scene,holder,software,qualityLOD,stars,sun,sunPos,region:null,displayRadius:12,detail,activeScene:scene,fade:0,get globe(){return loaded?.mesh||null;},get atmosphere(){return atmosphere;},get bodyId(){return bodyId;},get ready(){return !!loaded;},get error(){return failed;},get body(){return loaded?.body||null;},
+ const view={scene,holder,software,qualityLOD,get stars(){return scene.userData.catalogueSky?.asset?.mesh||null;},sun,sunPos,region:null,displayRadius:12,detail,activeScene:scene,fade:0,get globe(){return loaded?.mesh||null;},get atmosphere(){return atmosphere;},get bodyId(){return bodyId;},get ready(){return !!loaded;},get error(){return failed;},get body(){return loaded?.body||null;},
   prepare(id){
    if(disposed||!environmentProfile(id))return Promise.resolve(null);
    if(bodyId===id&&(pending||loaded))return pending||Promise.resolve(loaded);
@@ -65,7 +53,7 @@ export function makePlanetExpeditionView({quality='balanced',software=false,reso
    }).catch(e=>{if(!disposed&&token===generation)failed=e.message||'Destination asset load failed';return null;}).finally(()=>{if(token===generation)pending=null;});
    return pending;
   },
-  dispose(){if(disposed)return;disposed=true;detail.dispose();clearBody();scene.traverse(o=>{if(o.isMesh){o.geometry?.dispose();o.material?.dispose();}});scene.clear();}
+  dispose(){if(disposed)return;disposed=true;releaseCatalogueSky(scene);detail.dispose();clearBody();scene.traverse(o=>{if(o.isMesh){o.geometry?.dispose();o.material?.dispose();}});scene.clear();}
  };
  return view;
 }
@@ -73,24 +61,25 @@ export function framePlanetExpeditionView(view,m,camera){
  if(!view||!isPlanetExpedition(m)||!camera)return false;
  const s=m.planetExpedition,phase=s.phase,t=expeditionVisualProgress(m),p=smooth((t-.58)/.42),angle=s.lookYaw,lat=s.lookPitch,exposure=phase==='observing'?1:p;
  view.activeScene=view.scene;view.fade=0;
+ const sky=(visible)=>updateCatalogueSky(view.scene,camera,{visibility:visible,upperOnly:false,mobile:view.software||view.qualityLOD==='low',orientation:inertialCatalogueOrientation()});
  if(phase==='observing'&&s.detail?.progress>0&&view.detail.ready){
   const d=s.detail.progress;
   // Brief visual fade on source-scale handoff; preserve the actual geographic
   // crop, not a fake continuous spacecraft approach.
   view.fade=Math.max(0,1-Math.abs(d-.5)/.22);
-  if(d>=.5){view.activeScene=view.detail.scene;view.activeScene.add(camera);return view.detail.frame(camera,m,(d-.5)*2);}
+  if(d>=.5){sky(0);view.activeScene=view.detail.scene;view.activeScene.add(camera);return view.detail.frame(camera,m,(d-.5)*2);}
  }
  view.scene.add(camera);
- if(phase==='observing'&&frameKnownRegion(view,m,camera))return true;
+ if(phase==='observing'&&frameKnownRegion(view,m,camera)){sky(0);return true;}
  const phaseLight=planetLightPhase(s.bodyId,s.elapsedGameSeconds??0),lightDirection=phaseLight?new T.Vector3(...phaseLight.direction):view.sunPos;view.scene.userData.sunDirection=lightDirection;view.sun.position.copy(lightDirection).multiplyScalar(70);view.scene.userData.sky.direction.copy(lightDirection);if(view.region)view.region.mesh.visible=false;if(view.globe)view.globe.visible=true;if(view.atmosphere)view.atmosphere.visible=true;if(view.stars)view.stars.visible=true;const black=new T.Color(0x010203);view.scene.background=black;Object.assign(view.scene.userData.sky,{zenith:black,horizon:black,ground:black});
  // Illustrative globe viewer, not orbital or geographical navigation. Radius
  // metadata remains SI; display scale/viewpoint are fixed for readability.
  view.holder.visible=view.ready&&exposure>.02;view.holder.scale.setScalar(Math.max(.08,exposure));
- if(isFixedObservation(giantObservationProfile(s.bodyId))&&view.ready)return frameSaturnPlate(view,m,camera,exposure);
+ if(isFixedObservation(giantObservationProfile(s.bodyId))&&view.ready){sky(0);return frameSaturnPlate(view,m,camera,exposure);}
  const fit=Math.max(1,1/Math.max(.25,camera.aspect||1));
  const dist=(phase==='observing'?view.displayRadius*3:view.displayRadius*(3+(1-exposure)*1.83))*fit;
  camera.up.set(0,1,0);camera.position.set(dist*Math.sin(angle)*Math.cos(lat),dist*Math.sin(lat)+(giantObservationProfile(s.bodyId)?0:2),dist*Math.cos(angle)*Math.cos(lat));camera.lookAt(0,0,0);
- camera.near=.1;camera.far=240;camera.fov=54;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);view.scene.updateMatrixWorld(true);
+ camera.near=.1;camera.far=240;camera.fov=54;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);sky(isFixedObservation(giantObservationProfile(s.bodyId))?0:1);view.scene.updateMatrixWorld(true);
  return true;
 }
 export function releasePlanetExpeditionView(view,camera){view?.dispose();if(camera){camera.up.set(0,1,0);camera.near=.08;camera.far=190;camera.fov=69;camera.updateProjectionMatrix();}}
