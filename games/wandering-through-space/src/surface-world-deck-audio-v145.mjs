@@ -10,7 +10,12 @@ const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primary
 export class SurfaceWorld extends Base{
  use(){if(!this.overlay&&habRestAtBunk(this.m)){this.toggle('inventory');return;}return super.use();}
  machineRows(){const rows=super.machineRows();const rest=buildHabRestRow(this);if(rest)rows.unshift(rest);return rows;}
- updateHUD(){const result=super.updateHUD();applyMissionClockHUD(this.m);return result;}
+ // Many inherited HUD implementations redraw the same canvas for their own
+ // vehicle/expedition mode. Dynamic dispatch already chooses the final map
+ // renderer. Coalesce only duplicate writes inside a synchronous HUD update;
+ // direct pan/tap/waypoint/resize draws remain immediate.
+ map(canvas,large){if(this._hudMapBatch&&canvas){this._hudMapBatch.set(canvas,large);return;}return super.map(canvas,large);}
+ updateHUD(){const outer=this._hudMapBatch;if(outer){const result=super.updateHUD();applyMissionClockHUD(this.m);return result;}const pending=new Map();this._hudMapBatch=pending;try{const result=super.updateHUD();applyMissionClockHUD(this.m);return result;}finally{this._hudMapBatch=null;for(const [canvas,large]of pending)super.map(canvas,large);}}
  cameraFrame(t=0,input=this.input()){const result=super.cameraFrame(t,input);const scene=this.activeScene();if(scene?.userData?.catalogueSky)recenterCatalogueSky(scene,this.camera);return result;}
  frame(t){
   if(moonSortieActive(this.m))return super.frame(t);

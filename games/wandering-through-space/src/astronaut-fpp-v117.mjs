@@ -14,7 +14,11 @@ function get(root){
  const rig=root?.userData?.userRig;if(!rig)return null;
  const shell=rig.parts.find(p=>p.mesh.name==='helmet_astronaut_0')?.mesh,visor=rig.parts.find(p=>p.mesh.name==='_')?.mesh;
  if(!shell||!visor)return null;
- const liner=shell.material.clone();liner.name='Antropik source helmet / inner shell';liner.side=T.DoubleSide;liner.color.multiplyScalar(.40);liner.roughness=Math.max(.58,liner.roughness??.58);liner.metalness=Math.min(.28,liner.metalness??.2);
+ // Source author supplied the exterior paint/helmet, not a separate liner.
+ // Present its *same* indexed surface and source map as matte inner polymer
+ // only while seen from within. The source exterior materials are restored
+ // verbatim on third-person view; no added helmet or painted screen overlay.
+ const liner=shell.material.clone();liner.name='Antropik source helmet / game-only matte inner surface';liner.side=T.DoubleSide;liner.color.set(0x464c50);liner.roughness=.91;liner.metalness=0;liner.emissive?.set(0);liner.emissiveIntensity=0;
  const glazing=new T.MeshPhysicalMaterial({name:'Antropik actual curved visor / interior glass',color:0x9bb5c2,metalness:.05,roughness:.14,clearcoat:.75,clearcoatRoughness:.12,transparent:true,opacity:.072,depthWrite:false,side:T.DoubleSide});glazing.userData.cpuGlass=true;
  const s={shell,visor,originalShell:shell.material,originalVisor:visor.material,liner,glazing,active:false,bounds:rig.parts.map(p=>({mesh:p.mesh,sphere:p.mesh.geometry.boundingSphere?.clone()})),shellOriginal:shell.geometry.index.array.slice(),shellP:shell.position.clone(),shellQ:shell.quaternion.clone(),visorP:visor.position.clone(),visorQ:visor.quaternion.clone(),cut:false,camera:null};states.set(root,s);return s;
 }
@@ -29,10 +33,21 @@ function cutaway(s,eye,dir){
  for(let i=0;i<s.shellOriginal.length;i+=3){const a=s.shellOriginal[i],b=s.shellOriginal[i+1],c=s.shellOriginal[i+2],x=(pos.getX(a)+pos.getX(b)+pos.getX(c))/3-eye.x,y=(pos.getY(a)+pos.getY(b)+pos.getY(c))/3-eye.y,z=(pos.getZ(a)+pos.getZ(b)+pos.getZ(c))/3-eye.z,len=Math.hypot(x,y,z);const remove=len>.005&&len<.32&&(x*dir.x+y*dir.y+z*dir.z)/len>threshold;ix[i]=a;ix[i+1]=remove?a:b;ix[i+2]=remove?a:c;changed||=remove;}
  s.shell.geometry.index.needsUpdate=true;s.cut=changed;
 }
-function cameraNear(camera,active){
+function cameraNear(camera,active,root=null){
  if(!camera)return;
- if(active){if(camera.near!==NEAR){camera.userData.astraHelmetPriorNear=camera.near;camera.near=NEAR;camera.updateProjectionMatrix();}}
- else if(camera.userData.astraHelmetPriorNear!==undefined){if(camera.near===NEAR){camera.near=camera.userData.astraHelmetPriorNear;camera.updateProjectionMatrix();}delete camera.userData.astraHelmetPriorNear;}
+ const state=camera.userData;
+ if(active){
+  // Projection near is measured in camera-local units. In Astra the actor
+  // is metre-scaled beneath a .001 parent while the camera is in the orbital
+  // scene; Surveyor's camera and actor share a metre-scaled cabin. Preserve
+  // the exact .016 m physical view clearance in both without accidental clips.
+  const actorScale=root?.getWorldScale(new T.Vector3()),cameraScale=camera.getWorldScale(new T.Vector3()),ratio=actorScale&&cameraScale.x>1e-12?Math.abs(actorScale.x/cameraScale.x):1,near=Math.abs(ratio-1)<1e-12?NEAR:NEAR*ratio;
+  if(state.astraHelmetPriorNear===undefined||camera.near!==state.astraHelmetAppliedNear)state.astraHelmetPriorNear=camera.near;
+  state.astraHelmetAppliedNear=near;if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix();}
+ }else if(state.astraHelmetPriorNear!==undefined){
+  if(camera.near===state.astraHelmetAppliedNear){camera.near=state.astraHelmetPriorNear;camera.updateProjectionMatrix();}
+  delete state.astraHelmetPriorNear;delete state.astraHelmetAppliedNear;
+ }
 }
 export function applyAstronautFPP({root,camera,enabled=true,allowCutaway=false}={}){
  if(!root||!camera)return false;const s=enabled?get(root):states.get(root);
@@ -53,7 +68,7 @@ export function applyAstronautFPP({root,camera,enabled=true,allowCutaway=false}=
   mesh.updateMatrix();
  }
  if(allowCutaway&&headForward.dot(localForward)<.60)cutaway(s,eye,localForward);else restoreCut(s);
- const worldEye=root.localToWorld(eye.clone()),local=camera.parent?camera.parent.worldToLocal(worldEye):worldEye;camera.position.copy(local);cameraNear(camera,true);camera.updateMatrixWorld(true);
+ const worldEye=root.localToWorld(eye.clone()),local=camera.parent?camera.parent.worldToLocal(worldEye):worldEye;camera.position.copy(local);cameraNear(camera,true,root);camera.updateMatrixWorld(true);
  root.visible=true;root.userData.astraFPP={active:true,eyeLocal:eye.toArray(),visor:s.visor.name,helmet:s.shell.name,cutaway:s.cut,headAligned:true,source:'Antropik supplied original geometry'};return true;
 }
 export function releaseAstronautFPP(root,camera){if(!root)return;const s=states.get(root);if(s){applyAstronautFPP({root,camera,enabled:false});s.liner.dispose();s.glazing.dispose();states.delete(root);}if(root.userData.astraFPP)root.userData.astraFPP.active=false;}

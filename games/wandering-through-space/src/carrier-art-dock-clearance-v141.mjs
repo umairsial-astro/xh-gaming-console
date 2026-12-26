@@ -59,20 +59,36 @@ function cloneSurveyor(source){
  root.userData.setGear=v=>{if(gear){gear.visible=v>.015;gear.position.y=(1-v)*1.5;gear.scale.y=Math.max(.02,v);}};
  root.userData.isActual=source.userData.sourceTriangles>0&&!!gear;return root;
 }
+// Source-only optional garage asset. Failed imports no longer permanently
+// produce an invisible craft or a silent ghost; retain independent deck.
+export function requestCarrierHovercar(view,{force=false,clock=performance.now(),load=loadLionsharpHovercar}={}){
+ if(!view||view.disposed)return Promise.resolve(false);
+ if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);return Promise.resolve(true);}
+ if(view.hoverPending)return view.hoverPending;
+ if(!force&&clock<(view.hoverRetryAt||0))return Promise.resolve(false);
+ const attempt=view.hoverAttempts||0,software=attempt>=2&&attempt%2===0?!view.hoverSoftware:view.hoverSoftware;
+ view.hoverAttempts=attempt+1;view.hoverStatus=attempt?'retrying':'loading';
+ const p=load({software,retryToken:attempt?Math.round(clock)+'-'+attempt:null}).then(root=>{
+  if(view.disposed){clearScene(root);return false;}
+  if(!root?.userData?.hovercar?.triangles)throw Error('Native hovercar unavailable');
+  view.hover=root;root.visible=true;poseLionsharpHovercar(root,{x:-30.2,y:0,z:9.2,yaw:-Math.PI/2});view.deck.add(root);view.hoverStatus='ready';view.hoverError=null;return true;
+ }).catch(e=>{if(!view.disposed){view.hoverError=String(e?.message||e);view.hoverStatus='unavailable';view.hoverRetryAt=performance.now()+5000;}return false;}).finally(()=>{view.hoverPending=null;});
+ view.hoverPending=p;return p;
+}
 export async function makeCarrierView({source,software,quality}){
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
  const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);const oldStars=bg.scene.getObjectByName('Fictional field stars');if(oldStars)oldStars.visible=false;bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
  const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
- let hover=null;try{hover=await loadLionsharpHovercar({software:software||quality==='low'});deck.add(hover);}catch{}
+
  // Render accents on the existing architecture; CPU material emissive remains visible.
  const lights=[];
  if(!software){
   for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xd5e9fa,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
  }
  const ambient=new T.AmbientLight(0xdfe5e8,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
- const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);return {bg,scene:bg.scene,deck,survey,hover,cabin:null,lights,reflections,shadow,disposed:false};
+ const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);const view={bg,scene:bg.scene,deck,survey,hover:null,hoverSoftware:software||quality==='low',hoverAttempts:0,hoverStatus:'not loaded',hoverError:null,hoverPending:null,hoverRetryAt:0,cabin:null,lights,reflections,shadow,disposed:false};await requestCarrierHovercar(view);return view;
 }
 function makeCabin(view,software,shipPose){
  if(!view.cabin){view.cabin=makeInterior('ship',software);view.scene.add(view.cabin);}
@@ -92,7 +108,8 @@ export function frameCarrierView(view,w,t,input){
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
- if(view.hover)poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});
+ if(!view.hover&&(hover||s.mode==='carrier'&&s.x>=-36&&s.x<=-25&&s.z>4))requestCarrierHovercar(view);
+ if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});}
  if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
  // Same original source cabinetry while docked; carrier's preexisting
  // interaction state is unchanged, so these displays honestly remain read-only.
@@ -143,7 +160,7 @@ export function frameCarrierView(view,w,t,input){
   else{c.position.set(pose.x-12,12,17);c.lookAt(Math.max(pose.x+8,-41),3,0);}
   for(const l of view.lights)l.visible=true;
  }
- w.stage.host.dataset.astraCameraOcclusion=String(!!w._astraCameraClipped);w.stage.host.dataset.astraSeated=String(inside&&!!s.seated);w.stage.host.dataset.astraInnerAirlock=String(view.cabin?.userData.interior.airlock?.userData.openProgress||0);w.stage.host.dataset.astraVehicle=hover?'Lionsharp civilian hovercar':inside?'Surveyor':'Astra';w.stage.host.dataset.interior=inside?'astra-surveyor':s.mode==='carrier'?'astra-carrier':hover?'astra-hovercar':'astra-docking';w.stage.host.dataset.carrierMode=s.mode;w.stage.host.dataset.carrierTriangles=String(view.deck.userData.astra.triangles);w.stage.host.dataset.hovercar=String(!!view.hover);
+ w.stage.host.dataset.astraCameraOcclusion=String(!!w._astraCameraClipped);w.stage.host.dataset.astraSeated=String(inside&&!!s.seated);w.stage.host.dataset.astraInnerAirlock=String(view.cabin?.userData.interior.airlock?.userData.openProgress||0);w.stage.host.dataset.astraVehicle=hover?'Lionsharp civilian hovercar':inside?'Surveyor':'Astra';w.stage.host.dataset.interior=inside?'astra-surveyor':s.mode==='carrier'?'astra-carrier':hover?'astra-hovercar':'astra-docking';w.stage.host.dataset.carrierMode=s.mode;w.stage.host.dataset.carrierTriangles=String(view.deck.userData.astra.triangles);w.stage.host.dataset.hovercar=String(!!view.hover);w.stage.host.dataset.hovercarSource=view.hoverStatus||'not loaded';
  // Same Mars inertial field as the manual Astra view, transformed into the stationary source deck frame. The deck camera may be parented to the Surveyor cabin.
  const a=m.astraFlight,proxy={...m,manualSpace:m.manualSpace?{...m.manualSpace,positionM:astraPosition(m)}:null},q=catalogueOrientation('mars',m.elapsedSimulationSeconds,marsSolarContext(proxy));
  const deckRotation=new T.Quaternion().setFromEuler(new T.Euler(a?.bank||0,a?.yaw||0,a?.pitch||0,'YXZ'));

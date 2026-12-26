@@ -17,7 +17,7 @@ export class SurfaceWorld extends Base{
   const s=this.m.carrierVisit,target=carrierTarget(this.m),button=$('world-interact'),local=$('local-space-button');
   // Stale disabled state from pending dock request must not disable a
   // later legitimate crew interaction on mobile or with keyboard focus.
-  const observing=isPlanetExpedition(this.m),bridgeAction=!observing&&!!this._carrierView?.deck&&bridgePilotAt(this.m);if(button){button.disabled=!!this.overlay||observing||!((target&&target!=='wait-hatch')||this._carrierError||bridgeAction);if(!button.disabled)button.hidden=false;}
+  const hoverRetry=s.mode.startsWith('hover')&&!!this._carrierView&&!this._carrierView.hover,observing=isPlanetExpedition(this.m),bridgeAction=!observing&&!!this._carrierView?.deck&&bridgePilotAt(this.m);if(button){button.disabled=!!this.overlay||observing||!((target&&target!=='wait-hatch')||this._carrierError||bridgeAction||hoverRetry);if(!button.disabled)button.hidden=false;}
   if(s.mode==='ship-cabin'&&s.seated){
    $('world-controls').textContent='E / interact leave pilot seat · WASD enabled after standing · mouse/drag look · Esc pause';
    $('objective-distance').textContent='Use E / interact to stand, then walk through the connected Surveyor passage to the airlock.';

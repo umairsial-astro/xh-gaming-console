@@ -20,6 +20,11 @@ export function canWalkCarrier(s,x,z,opts={}){
  if(s.stairs>.99&&Math.abs(x-CARRIER_TRAVEL.stairX)<=.25&&z>=ACCESS.thresholdX-.03&&z<=ACCESS.bottomX+.12)return true;
  return canWalkAstra(stateCollision(s),x,z,{radius:opts.radius??.27,height:opts.height??1.76,footY:0});
 }
+// The native craft has one assigned berth, while flying/assisted transit
+// retain their own saved coordinates and charge. No ghost off-bay location
+// can coexist with a genuinely parked carrier visit.
+export function parkCarrierHovercar(s){Object.assign(s.hover,{x:CARRIER_TRAVEL.garageX,y:0,z:CARRIER_TRAVEL.garageZ,yaw:-Math.PI/2});return s.hover;}
+export function returnHovercarToGarage(m){const s=st(m);if(!isCarrierVisit(m)||!s.mode.startsWith('hover'))return false;parkCarrierHovercar(s);s.mode='carrier';s.t=0;s.x=-33.4;s.z=7.20;s.yaw=Math.atan2(s.x-CARRIER_TRAVEL.garageX,s.z-CARRIER_TRAVEL.garageZ);s.pitch=-.18;actor(m).yawRad=actor(m).bodyYawRad=s.yaw;actor(m).pitchRad=s.pitch;return true;}
 export function restoreCarrierVisit(m){
  if(!isCarrierVisit(m)){delete m.carrierVisit;return null;}
  const q=st(m),d=flags(q.doors,defaults()),sd=flags(q.shipDoors,shipDefaults());
@@ -30,6 +35,7 @@ export function restoreCarrierVisit(m){
  // players who already walked elsewhere or opened the pilot passage.
  if(q.seated===undefined&&s.mode==='ship-cabin'&&Math.abs(s.cabinX)<.06&&Math.abs(s.cabinZ+2.47)<.06&&!s.shipDoors['pilot-door']&&!s.hatchTarget){s.seated=true;s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;s.yaw=0;s.pitch=0;}
  if(s.mode==='ship-cabin'&&s.seated){s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;}
+ if(!s.mode.startsWith('hover'))parkCarrierHovercar(s);
  if(s.mode==='carrier'&&!canWalkCarrier(s,s.x,s.z)){s.x=CARRIER_TRAVEL.stairX;s.z=4.22;}
  if(s.mode==='ship-cabin'&&!s.seated&&!deckWalk(s.cabinX,s.cabinZ,.27,s.shipDoors)){s.cabinX=0;s.cabinZ=-2.43;}
  if(s.mode==='approach'||s.mode==='departing'||s.mode==='securing'){s.hatchTarget=false;if(s.mode!=='securing')s.hatch=s.stairs=0;}
@@ -107,7 +113,7 @@ export function stepCarrierVisit(m,input,dt){
  const h=s.hover;
  if(s.mode==='hover-launch'){const u=smooth(s.t/CARRIER_TRAVEL.hoverLaunchSeconds);h.x=CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u;h.y=.6*u;h.z=CARRIER_TRAVEL.garageZ;h.yaw=-Math.PI/2;if(s.t>=CARRIER_TRAVEL.hoverLaunchSeconds){s.mode='hover-flight';s.t=0;return 'hover-departed';}}
  if(s.mode==='hover-flight'){const f=clamp(finite(input.forward,0),-1,1),r=clamp(finite(input.right,0),-1,1);h.yaw=wrapYaw(h.yaw-r*dt*.7);h.x=clamp(h.x+Math.sin(h.yaw)*f*6*dt,-100,-43);h.z=clamp(h.z+Math.cos(h.yaw)*f*6*dt,-30,35);h.y=clamp(h.y+((input.jump?1:0)-(input.sprint?1:0))*dt*2,.6,20);h.charge=clamp(h.charge-dt*(.045+.04*Math.abs(f)),0,100);if(h.charge<2){s.mode='hover-return';s.t=0;h.from=[h.x,h.y,h.z,h.yaw];}}
- if(s.mode==='hover-return'){const t=clamp(s.t/CARRIER_TRAVEL.hoverReturnSeconds),u=smooth(t<.58?t/.58:(t-.58)/.42);if(t<.58){const a=h.from;h.x=a[0]+(CARRIER_TRAVEL.hoverGateX-a[0])*u;h.y=a[1]+(.6-a[1])*u;h.z=a[2]+(CARRIER_TRAVEL.garageZ-a[2])*u;h.yaw=wrapYaw(a[3]+wrapYaw(-Math.PI/2-a[3])*u);}else{h.x=CARRIER_TRAVEL.hoverGateX+(CARRIER_TRAVEL.garageX-CARRIER_TRAVEL.hoverGateX)*u;h.y=.6*(1-u);h.z=CARRIER_TRAVEL.garageZ;h.yaw=-Math.PI/2;}if(t>=1){s.mode='carrier';s.t=0;s.x=-30.2;s.z=7.20;s.yaw=-Math.PI/2;s.pitch=0;return 'hover-returned';}}
+ if(s.mode==='hover-return'){const t=clamp(s.t/CARRIER_TRAVEL.hoverReturnSeconds),u=smooth(t<.58?t/.58:(t-.58)/.42);if(t<.58){const a=h.from;h.x=a[0]+(CARRIER_TRAVEL.hoverGateX-a[0])*u;h.y=a[1]+(.6-a[1])*u;h.z=a[2]+(CARRIER_TRAVEL.garageZ-a[2])*u;h.yaw=wrapYaw(a[3]+wrapYaw(-Math.PI/2-a[3])*u);}else{h.x=CARRIER_TRAVEL.hoverGateX+(CARRIER_TRAVEL.garageX-CARRIER_TRAVEL.hoverGateX)*u;h.y=.6*(1-u);h.z=CARRIER_TRAVEL.garageZ;h.yaw=-Math.PI/2;}if(t>=1){returnHovercarToGarage(m);return 'hover-returned';}}
  return null;
 }
 export function carrierPosition(s){if(s.mode==='carrier')return [s.x,carrierFootY(s,s.x,s.z),s.z];if(s.mode==='ship-cabin')return[s.cabinX,0,s.cabinZ];return[s.hover.x,s.hover.y,s.hover.z];}

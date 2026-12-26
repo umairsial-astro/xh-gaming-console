@@ -60,8 +60,13 @@ async function material(software){
  Object.values(Mats).forEach(m=>m.needsUpdate=true);
  return {Mats,textured:statuses.slice(0,4).every(Boolean)};
 }
-export async function loadLionsharpHovercar({software=false}={}){
- const [{default:obj}, {Mats,textured}]=await Promise.all([software?import('../assets/models/lionsharp-hovercar-low-v102.mjs'):import('../assets/models/lionsharp-hovercar-high-v102.mjs'),material(software)]);
+export async function loadLionsharpHovercar({software=false,retryToken=null}={}){
+ // Failed native ES-module imports can remain cached in a browser session.
+ // Explicit retry reloads the same credited source LOD, never substitute art.
+ const native=software?new URL('../assets/models/lionsharp-hovercar-low-v102.mjs',import.meta.url):new URL('../assets/models/lionsharp-hovercar-high-v102.mjs',import.meta.url);
+ if(retryToken!==null)native.searchParams.set('source-retry',String(retryToken));
+ const [{default:obj}, {Mats,textured}]=await Promise.all([import(native.href),material(software)]);
+ if(!obj?.parts?.length||!Number.isFinite(obj.meta?.triangles))throw Error('Native hovercar geometry incomplete');
  const root=new T.Group();root.name='Lionsharp Studios | civilian hovercar | CC BY-SA 4.0';
  for(const d of obj.parts){
   const geo=new T.BufferGeometry();
