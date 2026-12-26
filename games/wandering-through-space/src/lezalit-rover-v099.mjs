@@ -52,11 +52,41 @@ export async function loadLezalitRover({software=false}={}){
    if(d.name.startsWith('wheel-')){mesh.userData.pivot=d.pivot.slice();mesh.userData.axleZ=d.pivot[2];mesh.userData.radiusM=d.radiusM;mesh.userData.measuredGroundContactM=d.measuredGroundContactM;mesh.userData.maxRadialM=d.maxRadialM;wheelMeshes.push(mesh);}
   }
  }
- const state={source:'lezalit-cc-by-4',wheelMeshes,triangles,material:base.textured&&legs.textured?'Lezalit original source albedo + PBR textures':'Lezalit source geometry',sourceHeight:ROVER_SOURCE.heightM,software,dimensions:ROVER_SOURCE};
+ const linkage=prepareSourceSuspension(root.children.find(o=>o.name==='legs'));
+ const state={source:'lezalit-cc-by-4',wheelMeshes,linkage,triangles,material:base.textured&&legs.textured?'Lezalit original source albedo + PBR textures':'Lezalit source geometry',sourceHeight:ROVER_SOURCE.heightM,software,dimensions:ROVER_SOURCE};
  root.userData.lezalit=state;root.userData.sev=state; // compatibility with existing HUD/diagnostics, not a NASA model
  return root;
 }
 const Y=new T.Vector3(0,1,0),X=new T.Vector3(1,0,0),clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+// Original source arm geometry retained, including exact UVs/indices. The
+// source is static and has no native rig. These bounded skin weights are
+// fictional game art: fixed chassis attachment and axle end travel follow
+// the same terrain wheel pose, without detached add-on hardware.
+const smooth=(a,b,v)=>{const u=clamp((v-a)/(b-a),0,1);return u*u*(3-2*u);};
+function linkWeight(x,y,z){
+ const ax=Math.abs(x),az=Math.abs(z);
+ // Measured plate pivot near Z=±1.25, Y=.82; axle near Z=±1.729,Y=.41.
+ const t=((az-1.25)*.479+(y-.82)*(-.407))/(.479*.479+.407*.407);
+ return smooth(.88,1.015,ax)*smooth(.06,.78,t);
+}
+function wheelIndex(x,z){return(z>0?0:2)+(x>0?1:0);}
+export function prepareSourceSuspension(mesh){
+ if(!mesh?.geometry?.attributes.position)return null;
+ const p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal,rest=p.array.slice(),normals=n.array.slice(),weights=new Float32Array(p.count),derivatives=new Float32Array(p.count*3),indices=new Uint8Array(p.count),counts=[0,0,0,0],eps=.0005;
+ for(let i=0;i<p.count;i++){const j=i*3,x=rest[j],y=rest[j+1],z=rest[j+2],w=linkWeight(x,y,z);weights[i]=w;indices[i]=wheelIndex(x,z);if(w>.00001)counts[indices[i]]++;
+  derivatives[j]=(linkWeight(x+eps,y,z)-linkWeight(x-eps,y,z))/(2*eps);derivatives[j+1]=(linkWeight(x,y+eps,z)-linkWeight(x,y-eps,z))/(2*eps);derivatives[j+2]=(linkWeight(x,y,z+eps)-linkWeight(x,y,z-eps))/(2*eps);
+ }
+ mesh.frustumCulled=false;mesh.name='legs';return {mesh,rest,normals,weights,derivatives,indices,counts,last:[NaN,NaN,NaN,NaN]};
+}
+export function poseSourceSuspension(linkage,travels){
+ if(!linkage||travels.every((v,i)=>Math.abs(v-linkage.last[i])<.00015))return false;
+ const {mesh,rest,normals,weights,derivatives,indices}=linkage,p=mesh.geometry.attributes.position,n=mesh.geometry.attributes.normal;
+ for(let i=0;i<p.count;i++){const j=i*3,d=travels[indices[i]]||0,w=weights[i];p.array[j]=rest[j];p.array[j+1]=rest[j+1]+w*d;p.array[j+2]=rest[j+2];
+  // Inverse transpose of the local visual-skin deformation Jacobian;
+  // authored source normals preserved at rest and fixed motor mounts.
+  const nx=normals[j],ny=normals[j+1]/Math.max(.25,1+d*derivatives[j+1]),nz=normals[j+2],x=nx-d*derivatives[j]*ny,z=nz-d*derivatives[j+2]*ny,L=Math.hypot(x,ny,z)||1;n.array[j]=x/L;n.array[j+1]=ny/L;n.array[j+2]=z/L;}
+ p.needsUpdate=true;n.needsUpdate=true;linkage.last=travels.slice();mesh.userData.sourceSuspensionTravelM=travels.slice();return true;
+}
 // Terrain-aligned chassis and true tire-centred wheel articulation. Ackermann-inspired
 // left/right visual front steering, with free-rolling rear tires. This is visual gameplay only.
 export function poseLezalitRover(root,s,terrainHeight){
@@ -72,6 +102,7 @@ export function poseLezalitRover(root,s,terrainHeight){
  root.quaternion.setFromUnitVectors(Y,normal).multiply(new T.Quaternion().setFromAxisAngle(Y,angle));
  const center=sites.reduce((a,b)=>a+b,0)/4;root.position.set(x,center,z);
  const vertical=new T.Vector3(0,1,0).applyQuaternion(root.quaternion).y,steer=clamp(s.steerRad||0,-.43,.43),travel=s.wheelTravelM||0;
+ const travels=[0,0,0,0];
  const R=Math.abs(steer)>1e-4?ROVER_SOURCE.wheelbaseM/Math.tan(Math.abs(steer)):Infinity;const delta=Number.isFinite(model.lastTravelM)?travel-model.lastTravelM:0;
  for(const wheel of model.wheelMeshes){
   const [lx,ly,lz]=wheel.userData.pivot,front=lz>0;
@@ -85,9 +116,9 @@ export function poseLezalitRover(root,s,terrainHeight){
   const rollingScale=Number.isFinite(R)?(front?Math.hypot(localR,ROVER_SOURCE.wheelbaseM)/Math.hypot(R,ROVER_SOURCE.wheelbaseM):localR/R):1;
   const roll=Number.isFinite(wheel.userData.rollRad)?wheel.userData.rollRad+delta*rollingScale/ROVER_SOURCE.wheelRadiusM:travel/ROVER_SOURCE.wheelRadiusM;
   wheel.quaternion.setFromAxisAngle(Y,steerYaw).multiply(new T.Quaternion().setFromAxisAngle(X,roll));
-  wheel.userData.steeringRad=steerYaw;wheel.userData.rollRad=roll;wheel.userData.suspensionM=wheel.position.y-ly;
+  wheel.userData.steeringRad=steerYaw;wheel.userData.rollRad=roll;wheel.userData.suspensionM=wheel.position.y-ly;travels[wheelIndex(lx,lz)]=wheel.userData.suspensionM;
  }
- model.lastTravelM=travel;return root;
+ poseSourceSuspension(model.linkage,travels);model.lastTravelM=travel;return root;
 }
 // Optional aliases so integration can replace only the import, while the caller is migrated.
 export const loadSEV=loadLezalitRover;

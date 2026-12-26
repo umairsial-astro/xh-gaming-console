@@ -1,5 +1,5 @@
 import {RenderStage as Base,clearScene,paintSky} from './render-stage-v051.mjs';
-import {SoftwareRaster} from './software-raster-continuity-v124.mjs';
+import {SoftwareRaster} from './software-raster-surface-v134.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
 // actual frame time, preserving full geometry/materials and the GPU path.

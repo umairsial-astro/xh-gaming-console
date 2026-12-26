@@ -1,3 +1,4 @@
+import {globalFlightFrame} from './mars-geodesic-flight-v133.mjs';
 import {CONTINENTAL} from './mars-global-source-v129.mjs';
 import {expandedGaleHeight,REGION_PLAYABLE} from './gale-wide-height-v126.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -15,7 +16,7 @@ export function sourceLocalPoint(x,z,yM=0){
  return eastUpSouth(new T.Vector3(r*Math.cos(lat)*Math.sin(lon),r*Math.sin(lat),r*Math.cos(lat)*Math.cos(lon)));
 }
 export function manualPlanetFrame(m,q){
- const a=m.spaceTravel.anchor,x=a.x+q.positionM[0],z=a.z+q.positionM[2],h=terrainHeight(a.x,a.z),point=sourceLocalPoint(x,z,h+q.positionM[1]);
+ const a=m.spaceTravel.anchor,x=a.x+q.positionM[0],z=a.z+q.positionM[2],h=terrainHeight(a.x,a.z);if(m.manualSpace?.geodesic)return {...globalFlightFrame(m.manualSpace.geodesic,h+q.positionM[1]),anchorGround:h,absoluteX:x,absoluteZ:z,globalFlight:true};const point=sourceLocalPoint(x,z,h+q.positionM[1]);
  const radial=sourceLocalPoint(x,z,0).normalize(),east=sourceLocalPoint(x+1,z,0).sub(sourceLocalPoint(x-1,z,0));east.addScaledVector(radial,-east.dot(radial)).normalize();
  const south=new T.Vector3().crossVectors(east,radial).normalize();
  const basis=new T.Matrix4().set(east.x,east.y,east.z,0,radial.x,radial.y,radial.z,0,south.x,south.y,south.z,0,0,0,0,1);
