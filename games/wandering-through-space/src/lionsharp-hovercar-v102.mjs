@@ -79,10 +79,25 @@ export async function loadLionsharpHovercar({software=false,retryToken=null}={})
  root.userData.hovercar={source:HOVERCAR_SOURCE,triangles:obj.meta.triangles,software,textured,materials:Mats,hasPlayableInterior:false};
  return root;
 }
+// Cosmetic source-aligned blue illumination only. The original native
+// thruster mesh remains intact; this is neither a motor model nor a flight mechanic.
+function installHoverBoostLight(root){
+ const mats=root.userData.hovercar?.materials,part=root.children.find(o=>o.isMesh&&o.material===mats?.thruster);if(!part)return null;
+ const box=part.geometry.boundingBox; if(!box||box.min.z>=0)return null;
+ const group=new T.Group();group.name='Original hovercar | fictional blue boost light';group.position.set((box.min.x+box.max.x)/2,(box.min.y+box.max.y)/2,box.min.z);
+ const W=64,H=32,data=new Uint8Array(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs(y/(H-1)*2-1),envelope=Math.max(0,1-v/(.22+.78*(1-u))),a=Math.pow(1-u,1.6)*envelope**2,i=(y*W+x)*4;data[i]=90+130*(1-u);data[i+1]=176+68*(1-u);data[i+2]=255;data[i+3]=Math.round(225*a);}
+ const map=new T.DataTexture(data,W,H,T.RGBAFormat);map.colorSpace=T.SRGBColorSpace;map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
+ const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute([-.42,0,0,.42,0,0,.42,0,-1,-.42,0,-1],3));geom.setAttribute('uv',new T.Float32BufferAttribute([0,0,0,1,1,1,1,0],2));geom.setIndex([0,1,2,0,2,3]);geom.computeVertexNormals();
+ const cards=[];for(const rot of [0,Math.PI/2]){const mat=new T.MeshBasicMaterial({map,color:0xffffff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});const mesh=new T.Mesh(geom,mat);mesh.rotation.z=rot;mesh.visible=false;mesh.name='Fictional blue boost light card';group.add(mesh);cards.push(mesh);}
+ root.add(group);return{group,cards,power:0};
+}
 // Pure artistic pose, no simulation or real engine modelling.
 // Coordinates are full world position (parked Y exactly deck height). Optional fictional visual banking/wobble.
-export function poseLionsharpHovercar(root,{x=0,y=0,z=0,yaw=0,pitch=0,roll=0,hoverM=0,time=0}={}){
+export function poseLionsharpHovercar(root,{x=0,y=0,z=0,yaw=0,pitch=0,roll=0,hoverM=0,time=0,boost=false}={}){
  root.position.set(x,y+Math.max(0,hoverM),z);root.rotation.set(pitch,yaw,roll,'YXZ');
- const mats=root.userData.hovercar?.materials;if(mats){mats.thruster.emissiveIntensity=hoverM>0?1.25+.35*Math.sin(time*3):.2;mats['white light'].emissiveIntensity=hoverM>0?1.25:.45;}
+ const mats=root.userData.hovercar?.materials;if(mats){mats.thruster.emissiveIntensity=boost?4.2:hoverM>0?1.25+.35*Math.sin(time*3):.2;mats.thruster.emissive.set(boost?0x168dff:0x0064a2);mats['white light'].emissiveIntensity=hoverM>0?1.25:.45;}
+ const state=root.userData.hovercar;if(state&&boost&&!state.boostLight)state.boostLight=installHoverBoostLight(root);
+ const effect=state?.boostLight;if(effect){effect.power=boost?1:0;effect.group.visible=!!boost;effect.group.scale.set(1,1,1.1+.12*Math.sin(time*11));for(const c of effect.cards){c.visible=!!boost;c.material.opacity=boost?.84:0;}}
  return root;
 }

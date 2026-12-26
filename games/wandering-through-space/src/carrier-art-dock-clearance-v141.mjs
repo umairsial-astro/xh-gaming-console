@@ -109,7 +109,7 @@ export function frameCarrierView(view,w,t,input){
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
  if(!view.hover&&(hover||s.mode==='carrier'&&s.x>=-36&&s.x<=-25&&s.z>4))requestCarrierHovercar(view);
- if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});}
+ if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001,boost:s.mode==='hover-flight'&&s.hover.boost===true&&!w.overlay&&!w.disposed});}
  if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
  // Same original source cabinetry while docked; carrier's preexisting
  // interaction state is unchanged, so these displays honestly remain read-only.

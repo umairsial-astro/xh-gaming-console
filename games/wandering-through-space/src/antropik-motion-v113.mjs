@@ -5,6 +5,11 @@ import {loadUserAstronaut as loadFallback,poseUserAstronaut as fallbackPose} fro
 // The game controller owns locomotion; clips are authored visual motion, not motion capture or physical biomechanics.
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
 const decode=decodeSourceArray;
+// Distance per complete two-step walk cycle, an authored game animation scale.
+// Lower analog movement keeps smaller steps; full stand-walk near 1.3 m/cycle.
+// Original source walk clip cadence at 1.2 s and contacts retained.
+export const standWalkStrideM=speed=>clamp(.84+.32*Math.max(0,Number(speed)||0),.90,1.34);
+const SOURCE_WALK_STRIDE_M=.846;
 const damp=(a,b,dt,k=10)=>a+(b-a)*(1-Math.exp(-dt*k));
 const qA=new T.Quaternion(),qB=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion(),vA=new T.Vector3(),vB=new T.Vector3();
 let libraryPromise=null;
@@ -58,8 +63,8 @@ function choose(st,root,g,dt){
  const d=st.d,desired=['stand','crouch','prone'].includes(g.stance)?g.stance:'stand',speed=Math.max(0,Number(g.speed)||0),move=speed>.10;
  // Source clips measured from their authored stance displacement: .846 m walk, 1.76 m run;
  // stair cycle 2 actual game treads .5067m. Controller remains authoritative.
- const stride=g.climbing?.5067:desired==='prone'?.62:desired==='crouch'?.51:g.sprint?1.76:.846;
- const travel=Math.max(0,Number(g.strideDistance)||0)||speed*dt;st.phase=(st.phase+(move&&!g.reduced?travel/stride:0))%1;
+ const stride=g.climbing?.5067:desired==='prone'?.62:desired==='crouch'?.51:g.sprint?1.76:standWalkStrideM(speed);st.strideM=stride;
+ const travel=Number.isFinite(g.strideDistance)?Math.max(0,g.strideDistance):speed*dt;st.phase=(st.phase+(move&&!g.reduced?travel/stride:0))%1;
  const yaw=root.rotation.y,turn=st.lastYaw===null?0:wrap(yaw-st.lastYaw);st.lastYaw=yaw;
  const y=Number(g.worldFootY??root.position.y);if(st.lastY!==null&&Math.abs(y-st.lastY)>.002)st.stairDirection=y>st.lastY?1:-1;st.lastY=y;if(g.stairsDirection===1||g.stairsDirection===-1)st.stairDirection=g.stairsDirection;
  const seat=clamp(Number(g.seatBlend)||0),grounded=g.grounded!==false;
@@ -150,6 +155,29 @@ function adjustAnkleTarget(rig,st,leg,delta){
  const current=gamePos(rig,ankle),footQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[ankle])));q.copy(oldFootQ).multiply(footQ.invert());rotateSubtree(rig,st,ankle,current,q);
  const d=current.clone().sub(A);applyGameTransform(rig,st,st.descendants[controller],new T.Matrix4().makeTranslation(d.x,d.y,d.z));st.legLengthError=Math.max(st.legLengthError||0,Math.abs(gamePos(rig,hip).distanceTo(gamePos(rig,knee))-L1),Math.abs(gamePos(rig,knee).distanceTo(gamePos(rig,ankle))-L2));return true;
 }
+// Expand the original forward/back walk excursion around that foot's source-rest
+// ankle using articulated leg reach, not character/mesh scaling. A small visual
+// pelvis adjustment only as needed keeps the original segment lengths and avoids
+// wrenching an extended leg. Source contacts and all other clips are unchanged.
+function extendWalkPose(st,rig,g){
+ if(st.current!=='walk'||g.climbing||st.stance!=='stand'||g.grounded===false||g.reduced)return false;
+ const blend=st.from&&st.fade<1?st.fade*st.fade*(3-2*st.fade):1;
+ const factor=1+(Math.max(1,st.strideM/SOURCE_WALK_STRIDE_M)-1)*blend;
+ const legs=[[5,7,8],[10,12,13]],targets=[];let lower=-Infinity;
+ for(const [hip,knee,ankle] of legs){
+  const H=gamePos(rig,hip),K=gamePos(rig,knee),A=gamePos(rig,ankle),rest=new T.Vector3().setFromMatrixPosition(rig.correction.clone().multiply(rig.restGlobal[ankle]));
+  const targetZ=rest.z+(A.z-rest.z)*factor,deltaZ=clamp(targetZ-A.z,-.25,.25);
+  const horizontal=Math.hypot(A.x-H.x,A.z+deltaZ-H.z),len=H.distanceTo(K)+K.distanceTo(A)-.008;
+  const vMax=Math.sqrt(Math.max(0,len*len-horizontal*horizontal));
+  lower=Math.max(lower,H.y-A.y-vMax);
+  targets.push({deltaZ});
+ }
+ lower=clamp(lower,-.045,.05);
+ if(Math.abs(lower)>.003)applyGameTransform(rig,st,Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,-lower,0));
+ let changed=Math.abs(lower)>.003;
+ for(let j=0;j<2;j++)changed=adjustAnkleTarget(rig,st,j,new T.Vector3(0,lower,targets[j].deltaZ))||changed;
+ if(changed)updateSkin(rig);return changed;
+}
 function supportFeet(st){
  const walk=st.current==='crouch_idle'&&st.crouchMove,clip=st.d.clips[walk?'walk':st.current],t=walk?st.phase*clip.duration:st.time;return [8,13].map(n=>(clip.contacts?.['ankle'+n]||[]).some(([a,b])=>t>=a-.002&&t<=b+.002));
 }
@@ -202,10 +230,10 @@ export function poseUserAstronaut(root,g={}){
  const rig=root?.userData.userRig;if(!rig)return;
  if(!rig.astraMotion){attachAstraMotion(root);fallbackPose(root,g);return;}
  const st=rig.astraMotion,dt=clamp(Number(g.dt)||.033,.001,.1);if(g.actionClip&&g.actionClip!==st.lastAction){requestAstraAction(root,g.actionClip);st.lastAction=g.actionClip;}else if(!g.actionClip)st.lastAction=null;
- st.legLengthError=0;choose(st,root,g,dt);applyPose(st,rig,g,dt);calculateGlobals(st,rig);const pre=st.airborne||st.stance==='prone'||st.current==='crawl'?skin(rig,st,false):sampleSoles(rig,st);if(contactCorrection(st,rig,g,pre,root,dt))updateSkin(rig);let sole=skin(rig,st,true);
- // Discrete authored stair treads can change under the final weighted sole
- // point after IK; refine only the rare residual near an actual tread edge.
- if(g.climbing&&typeof g.footGroundAt==='function'&&!st.airborne){let refine=false;for(let j=0;j<2;j++)if(st.contact[j]){const want=g.footGroundAt(sole[j].x,sole[j].z),dy=want-sole[j].y;if(Number.isFinite(dy)&&Math.abs(dy)>.022&&Math.abs(dy)<.26)refine=adjustAnkleTarget(rig,st,j,new T.Vector3(0,dy,0))||refine;}if(refine){updateSkin(rig);sole=skin(rig,st,true);}}
+ st.legLengthError=0;choose(st,root,g,dt);applyPose(st,rig,g,dt);calculateGlobals(st,rig);extendWalkPose(st,rig,g);const pre=st.airborne||st.stance==='prone'||st.current==='crawl'?skin(rig,st,false):sampleSoles(rig,st);if(contactCorrection(st,rig,g,pre,root,dt))updateSkin(rig);let sole=skin(rig,st,true);
+ // Actual terrain or discrete stair treads may change under the final weighted sole
+ // point after IK; refine only residual source-height mismatches, with leg reach unchanged.
+ if((g.climbing||st.current==='walk')&&typeof g.footGroundAt==='function'&&!st.airborne){let refine=false;for(let j=0;j<2;j++)if(st.contact[j]){const want=g.footGroundAt(sole[j].x,sole[j].z),dy=want-sole[j].y;if(Number.isFinite(dy)&&Math.abs(dy)>.022&&Math.abs(dy)<.26)refine=adjustAnkleTarget(rig,st,j,new T.Vector3(0,dy,0))||refine;}if(refine){updateSkin(rig);sole=skin(rig,st,true);}}
  rig.gait={active:g.speed>.10?1:0,phase:st.phase,legs:st.contact.map((v,i)=>({stance:v,phase:st.phase+i*.5})),stance:st.stance,headYaw:st.headYaw,posture:{crouch:st.stance==='crouch'?1:0,prone:st.stance==='prone'?1:0,seat:st.seat}};
- rig.motionDiagnostics={clip:st.current,time:st.time,sole,bounds:rig.bounds,support:st.contact,plantLocked:st.plantAnchors.map(Boolean),legLengthErrorM:st.legLengthError||0,groundReference:g.groundReference||'local game floor',source:'Astra actual action curves'};root.userData.motionClip=st.current;
+ rig.motionDiagnostics={clip:st.current,time:st.time,sole,bounds:rig.bounds,support:st.contact,plantLocked:st.plantAnchors.map(Boolean),legLengthErrorM:st.legLengthError||0,groundReference:g.groundReference||'local game floor',strideM:st.strideM,source:'Astra actual action curves; stand walk retimed/leg reach corrected in game'};root.userData.motionClip=st.current;
 }

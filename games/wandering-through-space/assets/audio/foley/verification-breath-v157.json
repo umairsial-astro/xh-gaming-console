@@ -1,0 +1,89 @@
+{
+  "generated": {
+    "seconds": 14.27,
+    "samples": 684960,
+    "peak_dBFS": -13.282255471583895,
+    "rms_dBFS": -27.249411557166102,
+    "crest_dB": 13.967156085582207,
+    "clipped_samples": 0,
+    "seam_step_dBFS": -122.32912626667851,
+    "max_10ms_rms_step_dBFS": -32.2184067636194,
+    "p99_10ms_rms_step_dBFS": -34.07990244890919,
+    "spectral_centroid_Hz": 962.4329966058574,
+    "sha256": "72daa296f6386ee00b7ded80090d0313b455febc33be094416fae42cdd553117",
+    "bytes": 74856
+  },
+  "segments": [
+    {
+      "type": "inhale",
+      "start_s": 0.0,
+      "duration_s": 1.21
+    },
+    {
+      "type": "exhale",
+      "start_s": 1.39,
+      "duration_s": 1.71
+    },
+    {
+      "type": "inhale",
+      "start_s": 3.53,
+      "duration_s": 1.27
+    },
+    {
+      "type": "exhale",
+      "start_s": 5.0,
+      "duration_s": 1.77
+    },
+    {
+      "type": "inhale",
+      "start_s": 7.17,
+      "duration_s": 1.16
+    },
+    {
+      "type": "exhale",
+      "start_s": 8.54,
+      "duration_s": 1.69
+    },
+    {
+      "type": "inhale",
+      "start_s": 10.66,
+      "duration_s": 1.24
+    },
+    {
+      "type": "exhale",
+      "start_s": 12.07,
+      "duration_s": 1.75
+    }
+  ],
+  "breaths_per_loop": 4,
+  "originals": {
+    "suit-breath-calm": {
+      "seconds": 11.65,
+      "samples": 559200,
+      "peak_dBFS": -8.879249250571648,
+      "rms_dBFS": -29.523494333291175,
+      "crest_dB": 20.64424508271952,
+      "clipped_samples": 0,
+      "seam_step_dBFS": -77.85341794062552,
+      "max_10ms_rms_step_dBFS": -21.526229767056158,
+      "p99_10ms_rms_step_dBFS": -25.52642593255338,
+      "spectral_centroid_Hz": 100.05132042390571,
+      "sha256": "e2edf50dcb3b9defcc22219663669a851dcb02e972187d276947a6907c483fe8",
+      "bytes": 94992
+    },
+    "suit-breath-exertion": {
+      "seconds": 9.7,
+      "samples": 465600,
+      "peak_dBFS": -9.637563923216252,
+      "rms_dBFS": -33.13718885141253,
+      "crest_dB": 23.49962492819628,
+      "clipped_samples": 0,
+      "seam_step_dBFS": -88.08834342767,
+      "max_10ms_rms_step_dBFS": -24.566886818121937,
+      "p99_10ms_rms_step_dBFS": -32.04176098819681,
+      "spectral_centroid_Hz": 652.4013798101684,
+      "sha256": "f144e87115bff365736871b9820d2857b7278cff04cb7a12556fb03a8af9d6d0",
+      "bytes": 82752
+    }
+  }
+}

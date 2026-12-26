@@ -3,7 +3,7 @@ import {applyMissionClockHUD} from './mission-clock-hud-v149.mjs';
 import {recenterCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {SurfaceWorld as Base} from './surface-world-moon-cabin-v142.mjs';
 import {moonSortieActive} from './moon-sortie-state-v139.mjs';
-import {carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion} from './surface-audio-astra-v156.mjs';
+import {carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion} from './surface-audio-astra-v157.mjs';
 const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primaryDeckPosition(m);
 // One audio context. Count actual collision-resolved deck moves only, not
 // camera movement, seat transitions, crossing a hatch or a render-only pose.

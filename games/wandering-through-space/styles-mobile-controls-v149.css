@@ -25,3 +25,6 @@
  html[data-mobile-landscape=true] body[data-screen=crash] #mobile-command-rail:not([hidden]){left:calc(var(--ml-left) + 162px);right:calc(var(--ml-right) + 200px);max-height:98px}
  html[data-mobile-landscape=true] #mobile-command-rail button{min-width:50px;flex-basis:50px;font-size:9px}
 }
+
+#world-hud .mobile-hover-boost[hidden]{display:none!important}
+@media (pointer:coarse){html[data-mobile-landscape=true] #world-hud .touch-controls[data-hover-boost=true] .touch-actions{display:grid;grid-template-columns:repeat(2,46px);gap:4px;}html[data-mobile-landscape=true] #world-hud .mobile-hover-boost:not([hidden]){display:flex;}}
