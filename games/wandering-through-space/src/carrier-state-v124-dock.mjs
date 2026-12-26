@@ -1,3 +1,4 @@
+import {carrierCrewRoom,carrierRestTarget,carrierRestLabel,carrierRestAction,carrierRestStatus,tickCarrierRest,cancelCarrierRest} from './carrier-rest-v155.mjs';
 import {restoreOuterDoors,tickOuterDoors,outerDoorTransitClear,outerDoorProgress} from './astra-outer-door-state-v158.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {ASTRA_LAYOUT,canWalkAstra} from './astra-original-carrier-v116.mjs';
@@ -72,6 +73,7 @@ export function carrierTarget(m){
   return null;
  }
  if(s.mode==='carrier'){
+  const rest=carrierRestTarget(m);if(rest)return rest;
   if(s.stairs>.99&&near(s.x,s.z,CARRIER_TRAVEL.stairX,1.61,.28))return 'enter-surveyor';
   if(near(s.x,s.z,CARRIER_TRAVEL.stairX,4.20,.88)&&s.stairs<.99)return s.hatchTarget?'wait-hatch':'open-surveyor';
   if(s.stairs>.99&&near(s.x,s.z,CARRIER_TRAVEL.stairX,4.20,.88))return null;
@@ -83,13 +85,13 @@ export function carrierTarget(m){
  return null;
 }
 export function carrierTargetLabel(m,id=carrierTarget(m)){
- const s=st(m);if(!id)return '';if(ASTRA_LAYOUT.doors.some(d=>d.id===id))return (s.doors[id]?'Close ':'Open ')+(id==='Garage_Hatch'?'garage hatch':'carrier bulkhead '+id.at(-1));
+ const s=st(m);if(!id)return '';if(id.startsWith('sleep-'))return carrierRestLabel(id);if(ASTRA_LAYOUT.doors.some(d=>d.id===id))return (s.doors[id]?'Close ':'Open ')+(id==='Garage_Hatch'?'garage hatch':'carrier bulkhead '+id.at(-1));
  const ship=SHIP_DECK.doors.find(d=>d.id===id);if(ship)return(s.shipDoors[id]?'Close ':'Open ')+ship.name;
  return {'leave-seat':'Leave pilot seat / open passage','undock':'Undock Surveyor','open-surveyor':'Deploy Surveyor access','wait-hatch':'Opening access…','leave-surveyor':'Cross hatch to stair landing','enter-surveyor':'Enter Surveyor cabin','board-hovercar':'Board civilian hovercar','return-hovercar':'Return hovercar to garage'}[id]||'';
 }
 export function carrierAction(m,id=carrierTarget(m)){
  if(!isCarrierVisit(m)||!id||id!==carrierTarget(m))return {ok:false,message:'Move within reach of an interaction.'};
- const s=st(m);if(id==='leave-seat'){
+ const s=st(m);if(id.startsWith('sleep-'))return carrierRestAction(m,id);if(id==='leave-seat'){
   s.seated=false;s.cabinX=0;s.cabinZ=-2.43;s.yaw=Math.PI;s.pitch=0;s.shipDoors['pilot-door']=true;
   m.player.stance='stand';return {ok:true,message:'Pilot seat cleared · passage opening. Walk straight through to Mission Control, then the marked airlock.'};
  }if(id==='undock'){s.hatchTarget=false;s.mode='securing';s.t=0;return {ok:true,message:'Securing Surveyor access before undocking.'};}
@@ -106,13 +108,13 @@ export function carrierAction(m,id=carrierTarget(m)){
 function tickDoor(s,dt){for(const id of Object.keys(s.doors))s.doorProgress[id]=clamp(s.doorProgress[id]+(s.doors[id]?1:-1)*dt/.8);for(const id of Object.keys(s.shipDoors))s.shipDoorProgress[id]=clamp(s.shipDoorProgress[id]+(s.shipDoors[id]?1:-1)*dt/.55);
  if(s.hatchTarget){s.hatch=clamp(s.hatch+dt/.55);if(s.hatch>.99)s.stairs=clamp(s.stairs+dt/1.05);}else{s.stairs=clamp(s.stairs-dt/1.05);if(s.stairs<.01)s.hatch=clamp(s.hatch-dt/.55);}}
 export function stepCarrierVisit(m,input,dt){
- if(!isCarrierVisit(m)||!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0)return null;
+ if(!isCarrierVisit(m)||!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0){cancelCarrierRest(m);return null;}
  const s=st(m);tickDoor(s,dt);tickOuterDoors(s,dt,{dockX:carrierShipPose(s).x,hoverX:s.hover.x});
  const candidate={...s,t:s.t+dt};let clear=true;
  if(s.mode==='approach'||s.mode==='departing')clear=outerDoorTransitClear(s,'dock',carrierShipPose(candidate).x);
  if(s.mode==='hover-launch'){const u=smooth(candidate.t/CARRIER_TRAVEL.hoverLaunchSeconds);clear=outerDoorTransitClear(s,'garage',CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u);}
  if(s.mode==='hover-return'){const t=clamp(candidate.t/hoverReturnSeconds(s.hover)),u=smooth(t<.58?t/.58:(t-.58)/.42);const x=t<.58?s.hover.from[0]+(CARRIER_TRAVEL.hoverGateX-s.hover.from[0])*u:CARRIER_TRAVEL.hoverGateX+(CARRIER_TRAVEL.garageX-CARRIER_TRAVEL.hoverGateX)*u;clear=outerDoorTransitClear(s,'garage',x);}
- if(clear)s.t+=dt;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
+ if(clear)s.t+=dt;const rest=tickCarrierRest(m,input,dt,SOLAR_DAY_SECONDS.mars);if(rest?.consumed)return rest.event;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
  // Carrier supplies are separate fictional staging atmosphere; do not secretly drain the
  // Surveyor's saved return reserve while the crew is visiting the carrier.
  if(s.mode==='approach'&&s.t>=CARRIER_TRAVEL.shipDockSeconds){s.mode='ship-cabin';s.seated=true;s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;s.t=0;s.yaw=0;s.pitch=0;m.player.stance='stand';return 'astra-docked';}
@@ -125,6 +127,7 @@ export function stepCarrierVisit(m,input,dt){
   if(s.mode==='carrier'){if(canWalkCarrier(s,s.x+dx,s.z))s.x+=dx;if(canWalkCarrier(s,s.x,s.z+dz))s.z+=dz;}
   else{const d=doorsOpen(s);if(deckWalk(s.cabinX+dx,s.cabinZ,.27,d))s.cabinX+=dx;if(deckWalk(s.cabinX,s.cabinZ+dz,.27,d))s.cabinZ+=dz;}
  }
+ if(rest?.event)return rest.event;
  const h=s.hover;h.boost=false;
  if(s.mode==='hover-launch'){const u=smooth(s.t/CARRIER_TRAVEL.hoverLaunchSeconds);h.x=CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u;h.y=.6*u;h.z=CARRIER_TRAVEL.garageZ;h.yaw=-Math.PI/2;if(s.t>=CARRIER_TRAVEL.hoverLaunchSeconds){s.mode='hover-flight';s.t=0;return 'hover-departed';}}
  if(s.mode==='hover-flight'){const f=clamp(finite(input.forward,0),-1,1),r=clamp(finite(input.right,0),-1,1),charged=h.charge>2+dt*HOVER_GAME.boostChargePerSecond,wantsBoost=!!input.hoverBoost&&charged&&Math.abs(f)>.001,rate=wantsBoost?HOVER_GAME.boostMps:HOVER_GAME.normalMps,oldX=h.x,oldZ=h.z;h.yaw=wrapYaw(h.yaw-r*dt*.7);h.x=clamp(h.x+Math.sin(h.yaw)*f*rate*dt,HOVER_GAME.minX,HOVER_GAME.maxX);h.z=clamp(h.z+Math.cos(h.yaw)*f*rate*dt,HOVER_GAME.minZ,HOVER_GAME.maxZ);h.y=clamp(h.y+((input.jump?1:0)-(input.sprint?1:0))*dt*2,.6,HOVER_GAME.maxY);h.boost=wantsBoost&&Math.hypot(h.x-oldX,h.z-oldZ)>HOVER_GAME.normalMps*Math.abs(f)*dt+1e-6;h.charge=clamp(h.charge-dt*(.045+.04*Math.abs(f)+(h.boost?HOVER_GAME.boostChargePerSecond:0)),0,100);storeHoverCharge(m,s);if(h.charge<2){s.mode='hover-return';s.t=0;h.boost=false;h.from=[h.x,h.y,h.z,h.yaw];}}
@@ -132,4 +135,4 @@ export function stepCarrierVisit(m,input,dt){
  return null;
 }
 export function carrierPosition(s){if(s.mode==='carrier')return [s.x,carrierFootY(s,s.x,s.z),s.z];if(s.mode==='ship-cabin')return[s.cabinX,0,s.cabinZ];return[s.hover.x,s.hover.y,s.hover.z];}
-export function carrierStatus(m){if(!isCarrierVisit(m))return null;const s=st(m);return {mode:s.mode,room:s.mode==='ship-cabin'?(s.seated?'Pilot seat / docked':shipRoomAt(s.cabinZ).name):s.mode==='carrier'?(s.z>6?'Hovercar garage':ASTRA_LAYOUT.zones.find(q=>s.x>=q.minX&&s.x<=q.maxX&&q.id!=='garage')?.id||'dock'):s.mode.startsWith('hover')?'Civilian hovercar':'Surveyor docking',target:carrierTarget(m),progress:s.mode==='approach'||s.mode==='departing'?clamp(s.t/CARRIER_TRAVEL.shipDockSeconds):s.mode==='securing'?1-s.stairs:1};}
+export function carrierStatus(m){if(!isCarrierVisit(m))return null;const s=st(m);return {mode:s.mode,room:s.mode==='ship-cabin'?(s.seated?'Pilot seat / docked':shipRoomAt(s.cabinZ).name):s.mode==='carrier'?(carrierCrewRoom(s.x,s.z)?.name|| (s.z>6?'Hovercar garage':ASTRA_LAYOUT.zones.find(q=>s.x>=q.minX&&s.x<=q.maxX&&q.id!=='garage')?.id||'dock')):s.mode.startsWith('hover')?'Civilian hovercar':'Surveyor docking',target:carrierTarget(m),rest:carrierRestStatus(m),progress:s.mode==='approach'||s.mode==='departing'?clamp(s.t/CARRIER_TRAVEL.shipDockSeconds):s.mode==='securing'?1-s.stairs:1};}

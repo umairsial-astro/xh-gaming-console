@@ -1,3 +1,4 @@
+import {vehicleBeamContribution} from './vehicle-night-lights-v159.mjs';
 import {cpuHandoffMask} from './mars-handoff-clip-v146.mjs';
 import {cabinExposureContext,cabinExposureMesh,cabinExposureMaterial,cabinExposureProfile,cabinReflectedGain,cabinPracticalLight,cabinPracticalGain} from './cabin-exposure-v144.mjs';
 import {atlasUV} from './mars-orbit-detail-v123.mjs';
@@ -199,7 +200,7 @@ export class SoftwareRaster {
  const fog=[srgb(fogColor.r)*255,srgb(fogColor.g)*255,srgb(fogColor.b)*255],fogDensity=scene.fog?.density||0;let scanned=0;
   // Render opaque near-to-far to reject hidden fragments early; translucent
   // presentation slices are composited far-to-near after the opaque depth pass.
-  const entries=[],center=new T.Vector3(),cpuLamps=[];
+  const entries=[],center=new T.Vector3(),cpuLamps=[],vehicleBeams=scene.userData.vehicleLightBeams||[];
   scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye)});});
@@ -223,13 +224,14 @@ export class SoftwareRaster {
    const positions=!p.isInterleavedBufferAttribute&&!p.normalized&&p.itemSize===3?p.array:null,indexArray=ind&&!ind.isInterleavedBufferAttribute&&!ind.normalized&&ind.itemSize===1?ind.array:null;
    const normals=n&&!n.isInterleavedBufferAttribute&&!n.normalized&&n.itemSize===3?n.array:null,uvs=uv&&!uv.isInterleavedBufferAttribute&&!uv.normalized&&uv.itemSize===2?uv.array:null;
    const rockContacts=receive&&rockOccluders.length?rockOccluders.filter(q=>{const bs=g.boundingSphere;if(!bs)return true;const m=o.matrixWorld.elements,cx=bs.center.x+m[12],cz=bs.center.z+m[14];return Math.hypot(q.x-cx,q.z-cz)<bs.radius+Math.max(q.rx,q.rz)*1.8+3;}):null;
+   const beamContacts=receive&&vehicleBeams.length?vehicleBeams.filter(b=>{const bs=g.boundingSphere;if(!bs)return true;center.copy(bs.center).applyMatrix4(o.matrixWorld);const radius=bs.radius*o.matrixWorld.getMaxScaleOnAxis();return Math.hypot(b.x-center.x,b.y-center.y,b.z-center.z)<=b.range+radius;}):null;
    const mapped=pbr&&uv&&p.count<=12000&&distance2<625;
    const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
    if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
    const tang=nTex?g.attributes.tangent:null;
    const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone,cabinPractical]:null;
-   const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
-   if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length)cache.shadeSignature=null;}
+   const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&!beamContacts?.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
+   if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length||beamContacts?.length)cache.shadeSignature=null;}
    const shadeRevision=cache.shadeRevision;
    const plen=second?12:9,me=o.matrixWorld.elements,ve=viewMat.elements,terrainFast=receive&&material.side!==T.DoubleSide&&me[0]===1&&me[5]===1&&me[10]===1&&me[1]===0&&me[2]===0&&me[4]===0&&me[6]===0&&me[8]===0&&me[9]===0;
    // Phase 1: transform positions for all indexed vertices without lighting.
@@ -254,7 +256,7 @@ export class SoftwareRaster {
     const j=i*3,depth=vertices[i][2];
     if(terrainFast){
      const x=xyz[j],y=xyz[j+1],z=xyz[j+2];let nx=normals?normals[j]:n?n.getX(i):0,ny=normals?normals[j+1]:n?n.getY(i):1,nz=normals?normals[j+2]:n?n.getZ(i):0;const nl=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);nx*=nl;ny*=nl;nz*=nl;
-     const lambert=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert),contact=rockContacts?.length?geologyVertexContact(rockContacts,x,z,sun,day):1;
+     const lambert=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert)+(beamContacts?.length?vehicleBeamContribution(beamContacts,x,y,z,nx,ny,nz):0),contact=rockContacts?.length?geologyVertexContact(rockContacts,x,z,sun,day):1;
      const cr=vc&&material.vertexColors?vc.getX(i):1,cg=vc&&material.vertexColors?vc.getY(i):1,cb=vc&&material.vertexColors?vc.getZ(i):1,em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
      const r=srgb(base.r*cr*lum*contact+(em?.r||0)*emission),gg=srgb(base.g*cg*lum*contact+(em?.g||0)*emission),bb=srgb(base.b*cb*lum*contact+(em?.b||0)*emission),f=material.fog!==false?1-Math.exp(-((Math.max(depth,0)*fogDensity)**2)):0;
      storeShade(i,uvs?uvs[i*2]:uv?uv.getX(i):0,uvs?uvs[i*2+1]:uv?uv.getY(i):0,r,gg,bb,f);return;
@@ -273,7 +275,7 @@ export class SoftwareRaster {
     const em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
     let local=0;if(pbr&&localInterior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz,radius=localInterior&&exposure.active?8*lamp.scale:8;if(dist<radius*radius){const attenuation=1-dist/(radius*radius);local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04*(localInterior&&exposure.active?lamp.scale**2:1),dist)));}}}
     if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,localInterior,glass,half,vcv,local,localInterior&&cpuLamps.length>0);
-    else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
+    else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert)+(beamContacts?.length?vehicleBeamContribution(beamContacts,world.x,world.y,world.z,normal.x,normal.y,normal.z):0);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
     const contact=rockContacts?.length?geologyVertexContact(rockContacts,world.x,world.z,sun,day):1;
     if(cabinTone){const gain=cabinReflectedGain(lit[0],lit[1],lit[2],cabinTone);lit[0]*=gain;lit[1]*=gain;lit[2]*=gain;}if(cabinPractical&&unlit){const gain=cabinPracticalGain(lit[0],lit[1],lit[2]);lit[0]*=gain;lit[1]*=gain;lit[2]*=gain;}
     const er=(em?.r||0)*emission,eg=(em?.g||0)*emission,eb=(em?.b||0)*emission,egain=cabinPractical&&!unlit?cabinPracticalGain(er,eg,eb):1;const r=srgb(lit[0]*contact+er*egain),gg=srgb(lit[1]*contact+eg*egain),bb=srgb(lit[2]*contact+eb*egain);
