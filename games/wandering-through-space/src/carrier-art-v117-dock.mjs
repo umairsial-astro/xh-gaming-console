@@ -1,0 +1,141 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {makeLocalOrbitView,releaseLocalOrbit} from './local-space-art-v105.mjs';
+import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor} from './astra-original-carrier-v116.mjs';
+import {loadLionsharpHovercar,poseLionsharpHovercar} from './lionsharp-hovercar-v102.mjs';
+import {setJazooneAccess} from './jazoone-access-v103.mjs';
+import {makeInterior,syncDoors} from './interior-carrier-v117-dock.mjs';
+import {clearScene} from './render-stage-v101.mjs';
+import {SHIP_DECK,deckWalk} from './ship-deck-v101.mjs';
+import {carrierShipPose,carrierFootY,canWalkCarrier,isCarrierVisit} from './carrier-state-v117-dock.mjs';
+import {STANCES,normalizeStance} from './stance-v096.mjs';
+const up=new T.Vector3(0,1,0),cameraRay=new T.Raycaster();
+function cameraObstacles(roots,excluded=[]){
+ const list=[];for(const root of roots.filter(Boolean))root.traverseVisible(o=>{if(excluded.some(q=>{for(let p=o;p;p=p.parent)if(p===q)return true;return false;}))return;if(o.isMesh&&o.geometry?.attributes.position&&o.material?.visible&&!o.material.transparent&&!o.material.userData?.astraGlass)list.push(o)});return list;
+}
+// Actual mesh ray, not the broad body collision rectangle. Glass remains in
+// scene; doors and source bulkheads are not hidden to make a camera work.
+export function shortenCarrierCamera(rootList,anchor,desired,safety=.31,skip=[]){
+ const v=desired.clone().sub(anchor),length=v.length();if(length<.02)return desired.clone();
+ v.multiplyScalar(1/length);for(const r of rootList)r?.updateWorldMatrix(true,true);
+ cameraRay.set(anchor,v);cameraRay.near=.06;cameraRay.far=length;
+ const hit=cameraRay.intersectObjects(cameraObstacles(rootList,skip),false).find(h=>!skip.includes(h.object));
+ return anchor.clone().addScaledVector(v,hit?Math.max(.04,hit.distance-safety):length);
+}
+function interiorReflections(){
+ // Original neutral light-panel environment, not external imagery. Only used
+ // for local interior materials; no decorative object or solid shield.
+ const W=64,H=32,rgba=new Uint8Array(W*H*4);
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const u=x/W,v=y/H;let t=.16+.25*Math.pow(Math.max(0,Math.cos((v-.25)*Math.PI)),4);
+  const panel=(v>.13&&v<.32&&(u%0.25)>.035&&(u%0.25)<.20)? .72:0;
+  let r=Math.min(255,Math.round((t+panel)*255)),i=(y*W+x)*4;rgba.set([r,Math.min(255,r+3),Math.min(255,r+7),255],i);
+ }
+ const tex=new T.DataTexture(rgba,W,H);tex.mapping=T.EquirectangularReflectionMapping;tex.colorSpace=T.SRGBColorSpace;tex.needsUpdate=true;return tex;
+}
+function footShadow(){
+ const n=64,p=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4,r=Math.hypot((x+.5-n/2)/(n/2),(y+.5-n/2)/(n/2));p[i+3]=Math.round(115*Math.pow(Math.max(0,1-r),1.7));}
+ const map=new T.DataTexture(p,n,n);map.needsUpdate=true;const o=new T.Mesh(new T.PlaneGeometry(1.15,.86),new T.MeshBasicMaterial({map,color:0x000000,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,side:T.DoubleSide}));o.name='Localized astronaut deck contact shadow';o.rotation.x=-Math.PI/2;return o;
+}
+// Actual source model shared geometry/materials with source (never disposed by carrier).
+// Map original articulation nodes to clone while avoiding cyclic source userData.
+function cloneSurveyor(source){
+ const map=new Map();
+ function copy(o){
+  if(/plume|smoke|dust|exhaust|flight effects|motes/i.test(o.name||''))return null;
+  const n=o.isMesh?new T.Mesh(o.geometry,o.material):new T.Group();map.set(o,n);n.name=o.name;n.position.copy(o.position);n.quaternion.copy(o.quaternion);n.scale.copy(o.scale);n.visible=o.visible;n.castShadow=o.castShadow;n.receiveShadow=o.receiveShadow;
+  for(const c of o.children){const v=copy(c);if(v)n.add(v);}return n;
+ }
+ const root=copy(source);root.position.set(0,0,0);root.rotation.set(0,0,0);root.scale.setScalar(1);root.visible=true;
+ source.traverse(o=>{const a=o.userData?.jazooneAccess,n=map.get(o);if(a&&n){n.userData.jazooneAccess={door:map.get(a.door),bay:map.get(a.bay),stairs:map.get(a.stairs),sections:a.sections.map(x=>map.get(x)),rails:a.rails.map(x=>({r:map.get(x.r),side:x.side})),hullMesh:map.get(a.hullMesh)};}});
+ root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);let gear;root.traverse(o=>{if(o.name==='Surface-anchored retractable fictional landing pads')gear=o;});
+ root.userData.setGear=v=>{if(gear){gear.visible=v>.015;gear.position.y=(1-v)*1.5;gear.scale.y=Math.max(.02,v);}};
+ root.userData.isActual=source.userData.sourceTriangles>0&&!!gear;return root;
+}
+export async function makeCarrierView({source,software,quality}){
+ await source.userData.materialsReady;
+ if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
+ const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
+ const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
+ survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
+ let hover=null;try{hover=await loadLionsharpHovercar({software:software||quality==='low'});deck.add(hover);}catch{}
+ // Render accents on the existing architecture; CPU material emissive remains visible.
+ const lights=[];
+ if(!software){
+  for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xd5e9fa,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
+ }
+ const ambient=new T.AmbientLight(0xdfe5e8,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
+ const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);return {bg,scene:bg.scene,deck,survey,hover,cabin:null,lights,reflections,shadow,disposed:false};
+}
+function makeCabin(view,software,shipPose){
+ if(!view.cabin){view.cabin=makeInterior('ship',software);view.scene.add(view.cabin);}
+ view.cabin.position.set(shipPose.x,1.94,0);view.cabin.rotation.set(0,shipPose.yaw+Math.PI,0);view.cabin.visible=true;return view.cabin;
+}
+const vec=(yaw,pitch)=>new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
+export function frameCarrierView(view,w,t,input){
+ const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
+ view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(0,pose.yaw,0);view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=true;
+ // In the independent cabin, keep actual exterior access pieces but not
+ // the source solid hull enclosing camera. External view keeps full source.
+ view.survey.traverse(o=>{const a=o.userData?.jazooneAccess;if(a){
+  a.hullMesh.visible=!inside;
+  a.door.visible=!inside||s.hatch>.02;
+  a.bay.visible=!inside||s.stairs>.02;
+  a.stairs.visible=s.stairs>.002;
+ }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
+ for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
+ if(view.hover)poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});
+ if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});}
+ else{view.scene.add(c,w.player);if(view.cabin)view.cabin.visible=false;}
+ c.up.copy(up);c.near=.045;c.far=700;c.fov=walk?69:60;c.updateProjectionMatrix();w.hand.visible=w.dash.visible=w.flightDash.visible=false;
+ view.scene.userData.interiorActive=walk;w._astraCameraClipped=false;
+ view.scene.environment=walk?view.reflections:null;view.scene.environmentIntensity=.60;
+ view.shadow.visible=false;
+ if(inside&&s.seated){
+  // Seated eye lies forward of actual chair/headrest, not behind its pad.
+  const eye=new T.Vector3(0,1.31,-3.24),direction=vec(s.yaw,s.pitch);
+  c.position.copy(eye);c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(eye,eye.clone().add(direction),up));w.player.visible=false;w.player.position.set(0,0,-3.08);w.eyeM=1.31;w.centreM=.85;
+  for(const l of view.lights)l.visible=Math.abs(l.position.x+26)<13;
+ }else if(walk){
+  const x=inside?s.cabinX:s.x,z=inside?s.cabinZ:s.z,y=inside?0:carrierFootY(s,x,z);const stance=STANCES[normalizeStance(p.stance)];w.eyeM=stance.eyeM;w.centreM=stance.centreM;
+  w.player.position.set(x,y,z);w.poseBodyYaw(s.yaw);w.poseView();const direction=vec(s.yaw,s.pitch);w.player.visible=!fpp;
+  let reach=fpp?0:3.1;
+  if(!fpp){for(let d=.20;d<=3.1;d+=.2){const xx=x-direction.x*d,zz=z-direction.z*d;if(inside?!deckWalk(xx,zz,.24,s.shipDoors):!canWalkCarrier(s,xx,zz)){reach=Math.max(0,d-.25);break;}}}
+  if(!fpp&&reach>=1.25){
+   const anchor=new T.Vector3(x,y+stance.centreM,z),wanted=new T.Vector3(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach),root=inside?view.cabin:view.deck;
+   if(inside){root.updateWorldMatrix(true,true);root.localToWorld(anchor);root.localToWorld(wanted);}
+   const clipped=shortenCarrierCamera([root],anchor,wanted,.31,[w.player,c]);
+   if(inside)root.worldToLocal(clipped);
+   const horizontal=Math.hypot(clipped.x-x,clipped.z-z);reach=Math.min(reach,horizontal);w._astraCameraClipped=horizontal<3.05;w._astraCameraPosition=clipped;
+  }else w._astraCameraPosition=null;
+  if(reach<1.25){w.player.visible=false;c.position.set(x,y+stance.eyeM,z);c.lookAt(c.position.clone().add(direction));}
+  else{if(w._astraCameraPosition)c.position.copy(w._astraCameraPosition);else c.position.set(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach);c.lookAt(x,y+stance.centreM,z);}
+  // local look on parented Surveyor cabin: calculate local quaternion rather than global lookAt.
+  if(inside){c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(c.position,reach<1.25?c.position.clone().add(direction):new T.Vector3(x,y+stance.centreM,z),up));}
+  if(w.player.visible){
+   (inside?view.cabin:view.scene).add(view.shadow);view.shadow.position.set(x,y+.009,z);view.shadow.rotation.set(-Math.PI/2,0,-s.yaw);view.shadow.visible=true;
+   const g=w.gaitInput(input,true);g.climbing=!inside&&y>.15;g.speed=w._carrierSpeed||0;g.strideDistance=w._carrierDistance||0;
+   // Existing rig pose helper provided by SurfaceWorld subclass.
+   w.poseCarrierCrew(g);}
+  for(const l of view.lights)l.visible=Math.abs(l.position.x-(inside?-26:x))<13;
+ }else{
+  w.player.visible=false;
+  if(hover){const h=s.hover,dir=new T.Vector3(Math.sin(h.yaw),0,Math.cos(h.yaw));const chase=h.yaw+s.yaw*.55;const anchor=new T.Vector3(h.x,h.y+.95,h.z),wanted=new T.Vector3(h.x-Math.sin(chase)*6.8,h.y+2.8+s.pitch*1.5,h.z-Math.cos(chase)*6.8);
+  // The garage is open at x=-35. Initial trailing camera would sit behind
+  // the sealed forward garage bulkhead; stage from the real open bay mouth.
+  if(s.mode!=='hover-flight'&&h.x>-38){let t=T.MathUtils.smoothstep(h.x,-38,-35);wanted.lerp(new T.Vector3(Math.min(-36.4,h.x-3),1.65,9.2),t);}const roots=[...view.deck.children.filter(g=>g!==view.hover&&g!==view.survey),view.survey];
+  c.position.copy(shortenCarrierCamera(roots,anchor,wanted,.37));if(c.position.distanceTo(anchor)<2.0){const side=new T.Vector3(h.x+Math.cos(chase)*4.3,h.y+2,h.z-Math.sin(chase)*4.3);const alt=shortenCarrierCamera(roots,anchor,side,.37);if(alt.distanceTo(anchor)>c.position.distanceTo(anchor))c.position.copy(alt);}c.lookAt(h.x+dir.x*.32,h.y+.95,h.z+dir.z*.32);}
+  else{c.position.set(pose.x-12,12,17);c.lookAt(Math.max(pose.x+8,-41),3,0);}
+  for(const l of view.lights)l.visible=true;
+ }
+ w.stage.host.dataset.astraCameraOcclusion=String(!!w._astraCameraClipped);w.stage.host.dataset.astraSeated=String(inside&&!!s.seated);w.stage.host.dataset.astraInnerAirlock=String(view.cabin?.userData.interior.airlock?.userData.openProgress||0);w.stage.host.dataset.astraVehicle=hover?'Lionsharp civilian hovercar':inside?'Surveyor':'Astra';w.stage.host.dataset.interior=inside?'astra-surveyor':s.mode==='carrier'?'astra-carrier':hover?'astra-hovercar':'astra-docking';w.stage.host.dataset.carrierMode=s.mode;w.stage.host.dataset.carrierTriangles=String(view.deck.userData.astra.triangles);w.stage.host.dataset.hovercar=String(!!view.hover);
+ return true;
+}
+export function releaseCarrierView(view,camera,player){
+ if(!view||view.disposed)return;view.disposed=true;camera?.removeFromParent();player?.removeFromParent();
+ // Detach the shared Surveyor clone before normal scene disposal.
+ view.survey.removeFromParent();view.survey.clear();view.scene.environment=null;view.reflections?.dispose();view.shadow.removeFromParent();view.shadow.geometry.dispose();view.shadow.material.map.dispose();view.shadow.material.dispose();
+ if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
+ view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
+ // normal deck geometry/materials are owned by this view
+ view.deck.removeFromParent();clearScene(view.deck);releaseLocalOrbit(view.bg,camera);
+}

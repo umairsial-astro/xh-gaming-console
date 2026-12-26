@@ -1,0 +1,13 @@
+{
+ "textureLicense": "CC0-1.0",
+ "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "scope": "The original procedural colour, height, tangent normal and roughness maps in textures/ and their GLB derivatives are dedicated to CC0 to the extent applicable. All geometry is original fictional game art. No third-party imagery was embedded or traced.",
+ "referenceOnly": [
+  ["NASA", "Apollo 17 Extravehicular Activity", "https://science.nasa.gov/resource/apollo-17-extravehicular-activity/", "Scale of broken lunar blocks"],
+  ["NASA", "Apollo 17 Boulder on the Moon", "https://science.nasa.gov/image-article/apod-1997-september-05-apollo-17-boulder-on-the-moon/", "Large fractured boulders"],
+  ["NASA Science", "Layer Outcrops and Dunes", "https://science.nasa.gov/photojournal/layer-outcrops-and-dunes/", "Bed geometry and contrasting dune slopes"],
+  ["NASA Science", "Mars Rover's Mastcam View of Possible Mud Cracks", "https://science.nasa.gov/photojournal/mars-rovers-mastcam-view-of-possible-mud-cracks/", "Polygonal surface fractures"],
+  ["USGS Pacific Coastal and Marine Science Center", "Mars surface waves", "https://www.usgs.gov/media/images/mars-surface-waves", "Square Top ripple morphology"],
+  ["USGS", "Geologic setting of the Apollo 14 samples", "https://www.usgs.gov/publications/geologic-setting-apollo-14-samples", "Ejecta context"]
+ ]
+}
