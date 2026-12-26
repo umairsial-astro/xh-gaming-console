@@ -1,0 +1,401 @@
+{
+  "idle": {
+    "seconds": 3,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ankle13": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "loopError": 4.220241074532065e-17
+  },
+  "walk": {
+    "seconds": 1.2,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          0.72
+        ]
+      ],
+      "ankle13": [
+        [
+          0.6,
+          1.2
+        ],
+        [
+          0.0,
+          0.12
+        ]
+      ]
+    },
+    "loopError": 1.6653345369377348e-16
+  },
+  "run": {
+    "seconds": 0.8,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          0.304
+        ]
+      ],
+      "ankle13": [
+        [
+          0.4,
+          0.704
+        ]
+      ]
+    },
+    "loopError": 1.1102230246251565e-16
+  },
+  "turn_left": {
+    "seconds": 1.4,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.7,
+          1.4
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          0.7
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "turn_right": {
+    "seconds": 1.4,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.7,
+          1.4
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          0.7
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "jump_land": {
+    "seconds": 1.8,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          0.45
+        ],
+        [
+          1.242,
+          1.8
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          0.45
+        ],
+        [
+          1.242,
+          1.8
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "crouch_down": {
+    "seconds": 1.2,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          1.2
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          1.2
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "crouch_idle": {
+    "seconds": 2,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0,
+          2
+        ]
+      ],
+      "ankle13": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "loopError": 0.0
+  },
+  "stand_up": {
+    "seconds": 1.2,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          1.2
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          1.2
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "to_prone": {
+    "seconds": 2,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0,
+          0.74
+        ]
+      ],
+      "ankle13": [
+        [
+          0,
+          0.74
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "prone_idle": {
+    "seconds": 2,
+    "loop": true,
+    "contacts": {
+      "ankle8": [],
+      "ankle13": []
+    },
+    "loopError": 5.551115123125783e-17
+  },
+  "crawl": {
+    "seconds": 1.8,
+    "loop": true,
+    "contacts": {
+      "ankle8": [],
+      "ankle13": []
+    },
+    "loopError": 2.220446049250313e-16
+  },
+  "rise_prone": {
+    "seconds": 2,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          1.26,
+          2
+        ]
+      ],
+      "ankle13": [
+        [
+          1.26,
+          2
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "stairs_up": {
+    "seconds": 1.6,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          0.96
+        ]
+      ],
+      "ankle13": [
+        [
+          0.8,
+          1.6
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    "loopError": 1.6653345369377348e-16
+  },
+  "stairs_down": {
+    "seconds": 1.6,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          0.96
+        ]
+      ],
+      "ankle13": [
+        [
+          0.8,
+          1.6
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    "loopError": 1.6653345369377348e-16
+  },
+  "seat_entry": {
+    "seconds": 1.7,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          1.7
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          1.7
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "seated": {
+    "seconds": 2,
+    "loop": true,
+    "contacts": {
+      "ankle8": [
+        [
+          0,
+          2
+        ]
+      ],
+      "ankle13": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    "loopError": 0.0
+  },
+  "seat_exit": {
+    "seconds": 1.7,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          1.7
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          1.7
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "pickup": {
+    "seconds": 2.6,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          2.6
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          2.6
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "tool_use": {
+    "seconds": 3,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0,
+          3
+        ]
+      ],
+      "ankle13": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    "loopError": null
+  },
+  "sample_collection": {
+    "seconds": 3.6,
+    "loop": false,
+    "contacts": {
+      "ankle8": [
+        [
+          0.0,
+          3.6
+        ]
+      ],
+      "ankle13": [
+        [
+          0.0,
+          3.6
+        ]
+      ]
+    },
+    "loopError": null
+  }
+}

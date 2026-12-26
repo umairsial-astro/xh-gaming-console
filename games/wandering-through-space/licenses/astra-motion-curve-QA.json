@@ -1,0 +1,149 @@
+{
+  "idle": {
+    "keys": 91,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.00045139776498003735,
+    "seconds": 3.0
+  },
+  "walk": {
+    "keys": 37,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005562020451602928,
+    "seconds": 1.2000000476837158
+  },
+  "run": {
+    "keys": 25,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0004900514370777122,
+    "seconds": 0.800000011920929
+  },
+  "turn_left": {
+    "keys": 43,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005176199457569614,
+    "seconds": 1.399999976158142
+  },
+  "turn_right": {
+    "keys": 43,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005176199457569614,
+    "seconds": 1.399999976158142
+  },
+  "jump_land": {
+    "keys": 55,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005444032070304853,
+    "seconds": 1.7999999523162842
+  },
+  "crouch_down": {
+    "keys": 37,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005080031295977992,
+    "seconds": 1.2000000476837158
+  },
+  "crouch_idle": {
+    "keys": 61,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.00047213172775735317,
+    "seconds": 2.0
+  },
+  "stand_up": {
+    "keys": 37,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005080031295977992,
+    "seconds": 1.2000000476837158
+  },
+  "to_prone": {
+    "keys": 61,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005423624013153298,
+    "seconds": 2.0
+  },
+  "prone_idle": {
+    "keys": 61,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.00045633086859870416,
+    "seconds": 2.0
+  },
+  "crawl": {
+    "keys": 55,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005097668327911085,
+    "seconds": 1.7999999523162842
+  },
+  "rise_prone": {
+    "keys": 61,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005423624013153298,
+    "seconds": 2.0
+  },
+  "stairs_up": {
+    "keys": 49,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005018959691651055,
+    "seconds": 1.600000023841858
+  },
+  "stairs_down": {
+    "keys": 49,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0004990843918414968,
+    "seconds": 1.600000023841858
+  },
+  "seat_entry": {
+    "keys": 52,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005571985705981617,
+    "seconds": 1.7000000476837158
+  },
+  "seated": {
+    "keys": 61,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.00039121819691546726,
+    "seconds": 2.0
+  },
+  "seat_exit": {
+    "keys": 52,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005571985705981617,
+    "seconds": 1.7000000476837158
+  },
+  "pickup": {
+    "keys": 79,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005095456317522628,
+    "seconds": 2.5999999046325684
+  },
+  "tool_use": {
+    "keys": 91,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005058898986468092,
+    "seconds": 3.0
+  },
+  "sample_collection": {
+    "keys": 109,
+    "joints": 71,
+    "rootTranslations": 4,
+    "maxRadiansQuantizationError": 0.0005281687153342633,
+    "seconds": 3.5999999046325684
+  }
+}

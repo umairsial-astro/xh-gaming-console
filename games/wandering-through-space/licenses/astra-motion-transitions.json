@@ -1,0 +1,102 @@
+{
+  "matchedPoseChains": [
+    [
+      "idle",
+      "crouch_down",
+      "crouch_idle",
+      "stand_up",
+      "idle"
+    ],
+    [
+      "idle",
+      "to_prone",
+      "prone_idle",
+      "rise_prone",
+      "idle"
+    ],
+    [
+      "idle",
+      "seat_entry",
+      "seated",
+      "seat_exit",
+      "idle"
+    ],
+    [
+      "idle",
+      "jump_land",
+      "idle"
+    ],
+    [
+      "idle",
+      "pickup",
+      "idle"
+    ],
+    [
+      "idle",
+      "sample_collection",
+      "idle"
+    ],
+    [
+      "idle",
+      "tool_use",
+      "idle"
+    ]
+  ],
+  "endpointMatrixErrors": {
+    "idle -> crouch_down": 1.6022475230262345e-17,
+    "crouch_down -> crouch_idle": 0.0,
+    "crouch_idle -> stand_up": 0.0,
+    "stand_up -> idle": 0.0,
+    "idle -> to_prone": 1.6022475230262345e-17,
+    "to_prone -> prone_idle": 0.0,
+    "prone_idle -> rise_prone": 3.47452914963714e-18,
+    "rise_prone -> idle": 0.0,
+    "idle -> seat_entry": 1.6022475230262345e-17,
+    "seat_entry -> seated": 0.0,
+    "seated -> seat_exit": 0.0,
+    "seat_exit -> idle": 0.0,
+    "idle -> jump_land": 1.6022475230262345e-17,
+    "jump_land -> idle": 0.0,
+    "idle -> pickup": 1.6022475230262345e-17,
+    "pickup -> idle": 0.0,
+    "idle -> sample_collection": 1.6022475230262345e-17,
+    "sample_collection -> idle": 0.0,
+    "idle -> tool_use": 1.6022475230262345e-17,
+    "tool_use -> idle": 0.0
+  },
+  "defaultFadeSeconds": 0.16,
+  "phaseSync": [
+    "walk",
+    "run",
+    "stairs_up",
+    "stairs_down"
+  ],
+  "proneFadeSeconds": 0.24,
+  "quarterTurnDegrees": {
+    "turn_left": 90,
+    "turn_right": -90
+  },
+  "cuesSeconds": {
+    "pickup": {
+      "grasp": 1.31,
+      "wristIndex": 27
+    },
+    "sample_collection": {
+      "begin": 1.25,
+      "collect": 1.82,
+      "lift": 2.32,
+      "wristIndex": 27
+    },
+    "tool_use": {
+      "engage": 0.72,
+      "release": 2.34
+    },
+    "seat_entry": {
+      "rest": 1.7
+    },
+    "jump_land": {
+      "takeoff": 0.45,
+      "touchdown": 1.242
+    }
+  }
+}

@@ -1,0 +1,18 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {walkingHeight} from './surface-physics-v108-core.mjs';
+import {isCarrierVisit,carrierFootY} from './carrier-state-v110.mjs';
+const q=new T.Vector3();
+// Optional visual-only contact targets from the exact game collision height.
+// This function changes no movement, collision, camera, survival, or save state.
+export function enrichAstraMotionInput(world,gait){
+ const root=world.player,m=world.m;
+ if(!root||!m)return gait;
+ const isCarrier=isCarrierVisit(m),carrier=isCarrier?m.carrierVisit:null,inside=!!m.surface?.interior||carrier?.mode==='ship-cabin';
+ const footGroundAt=(x,z)=>{
+  if(inside)return 0;q.set(x,0,z).applyQuaternion(root.quaternion).add(root.position);
+  if(carrier?.mode==='carrier')return carrierFootY(carrier,q.x,q.z)-root.position.y;
+  if(isCarrier||m.surface?.flight?.piloting||m.surface?.rover?.driving)return NaN;
+  return walkingHeight(m,q.x,q.z)-root.position.y;
+ };
+ return {...gait,worldFootY:root.position.y,footGroundAt};
+}
