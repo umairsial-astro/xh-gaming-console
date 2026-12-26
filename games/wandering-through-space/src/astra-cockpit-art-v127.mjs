@@ -21,10 +21,28 @@ export async function loadAstraCockpit({software=false,quality='medium',fetchImp
 }
 export function sampleCockpitClip(rec,name,progress=0){const clip=rec?.clips.get(name);if(!clip)return false;const time=clamp(progress)*clip.duration;for(const {node,property,interpolant}of clip.tracks){node[property].fromArray(interpolant.evaluate(time));node.updateMatrix();}return true;}
 export function cockpitAnchor(rec,name,target=new T.Vector3()){const o=rec?.anchors[name]||rec?.root.getObjectByName(name);return o?.getWorldPosition(target)??null;}
+// The source GLB UV atlas uses its own image-row convention. A fresh
+// CanvasTexture uses Three's standard lower-left UV convention. Project the
+// actual screen plane in cabin coordinates instead of guessing an atlas flip.
+export function screenPlaneUV(rec,o){
+ const geo=o.geometry.clone(),p=geo.attributes.position,n=geo.attributes.normal;if(!p||p.count<3||!n)return null;
+ const base=rec.roomyRoot||rec.root;base.updateWorldMatrix(true,true);o.updateWorldMatrix(true,false);
+ const local=base.matrixWorld.clone().invert().multiply(o.matrixWorld),nm=new T.Matrix3().getNormalMatrix(local),normal=new T.Vector3(),v=new T.Vector3();
+ for(let i=0;i<n.count;i++)normal.add(v.fromBufferAttribute(n,i).applyNormalMatrix(nm));
+ if(normal.lengthSq()<1e-8)return null;normal.normalize();
+ const up=new T.Vector3(0,1,0).addScaledVector(normal,-normal.y);if(up.lengthSq()<1e-8)return null;up.normalize();
+ const right=new T.Vector3().crossVectors(up,normal).normalize(),xs=[],ys=[];let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity;
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(local);const x=v.dot(right),y=v.dot(up);xs.push(x);ys.push(y);l=Math.min(l,x);r=Math.max(r,x);b=Math.min(b,y);t=Math.max(t,y);}
+ if(r-l<1e-5||t-b<1e-5)return null;const uv=new Float32Array(p.count*2);
+ for(let i=0;i<p.count;i++){uv[i*2]=(xs[i]-l)/(r-l);uv[i*2+1]=(ys[i]-b)/(t-b);}
+ geo.setAttribute('uv',new T.BufferAttribute(uv,2));return {geo,width:r-l,height:t-b,up,right,normal};
+}
 function screenMaterial(rec,o){
- const geo=o.geometry.clone(),uv=geo.attributes.uv;if(!uv)return null;let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity;for(let i=0;i<uv.count;i++){l=Math.min(l,uv.getX(i));r=Math.max(r,uv.getX(i));b=Math.min(b,uv.getY(i));t=Math.max(t,uv.getY(i));}if(r-l<1e-5||t-b<1e-5)return null;
- for(let i=0;i<uv.count;i++)uv.setXY(i,(uv.getX(i)-l)/(r-l),(uv.getY(i)-b)/(t-b));uv.needsUpdate=true;o.geometry=geo;
- const canvas=document.createElement('canvas');canvas.width=512;canvas.height=288;const ctx=canvas.getContext?.('2d');if(!ctx?.fillText)return null;const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;o.material=new T.MeshBasicMaterial({name:'Original Astra screen / actual game telemetry',map,color:0xffffff,side:T.DoubleSide});return {ctx,map,name:o.name};
+ const plane=screenPlaneUV(rec,o);if(!plane)return null;
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=288;const ctx=canvas.getContext?.('2d');if(!ctx?.fillText)return null;
+ const old=o.geometry;o.geometry=plane.geo;old.dispose();
+ const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.flipY=true;
+ o.material=new T.MeshBasicMaterial({name:'Original Astra screen / actual game telemetry',map,color:0xffffff,side:T.DoubleSide,toneMapped:false});return {ctx,map,name:o.name};
 }
 export function refreshAstraDisplays(rec,stat,m,t=performance.now()){
  if(!rec||typeof document==='undefined'||t-rec.lastDisplay<200)return;rec.lastDisplay=t;
