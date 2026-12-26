@@ -176,3 +176,5 @@ Also listens for the native active canvas WebGL context-lost event once, releasi
 
 0.10.52.3 staged only: deterministic controlled initializer HTTP503 and non-JavaScript response are now explicitly retryable before native import. Existing save bytes, physical source bridge, rotation cancellation and explicit manual save/recovery tested. The prior public startup interruption's exact cause is unknown.
 Interior-only conservative depth summary: 65 alternating paired source frames, exact image SHA256 and counts; median72.10 to53.20ms, mean75.25 to61.27ms, p90 103.88 to97.76ms. 469,330 proven hidden triangles skipped, 10/13 pose medians improved, some individual views slower/noisy. 500 mixed draw fixtures, 15 adversarial interior and five unchanged exterior frames passed. No quality reduction, gameplay change or actual device FPS guarantee.
+
+0.10.52.4 scope: suit breathing mix only; deterministic loop, mix, master volume and mute/pause/resume regression.

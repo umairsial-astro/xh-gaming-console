@@ -183,7 +183,7 @@ export function desiredAudio(m,opts,settings={}){
  const q=audioState(m,opts,settings),loops=new Map(),speed=finite(opts.speed),density=atmosphericGain(q),terrain=q.deckWalking?'metal':opts.terrain==='coarse'?'coarse':opts.terrain==='compacted'?'compacted':'fine';
  if(opts.paused)return {q,loops};
  const breathDemand=suitBreathDemand(q,opts);
- if(q.suited&&q.breathAllowed!==false)loops.set('suit-breath-calm',.53+.10*breathDemand);
+ if(q.suited&&q.breathAllowed!==false)loops.set('suit-breath-calm',.17+.03*breathDemand);
  if(q.context.cabinPressurized)loops.set('cabin-ventilation',.38);
  if(q.driving&&Math.abs(speed)>.12)loops.set('rover-cabin-drive',.54);
  if(q.dust)loops.set('dust-hull-contact',.43*density*clamp((q.dustAmount-.18)/.55));
@@ -243,7 +243,7 @@ export class SurfaceAudio{
   const target=finite(breathDemand),elapsed=clamp(finite(dt),0,.25);
   this.breathEffort+=(target-this.breathEffort)*(1-Math.exp(-elapsed/(target>this.breathEffort?.85:2.6)));
   this.breathRate=1+.58*this.breathEffort;
-  if(loops.has('suit-breath-calm'))loops.set('suit-breath-calm',.53+.10*this.breathEffort);
+  if(loops.has('suit-breath-calm'))loops.set('suit-breath-calm',.17+.03*this.breathEffort);
 
   const key=JSON.stringify(q.context);if(key!==this.contextKey){this.pack.setContext(q.context);this.contextKey=key;}
   this.applyVolume();
