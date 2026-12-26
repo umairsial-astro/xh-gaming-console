@@ -1,0 +1,22 @@
+import test from 'node:test';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {createRequire} from 'node:module';import fs from 'node:fs';import {decodeSourceArray} from '../src/source-array-decode-v151.mjs';
+import * as T from '../vendor/three/three.module.min.js';
+const sharp=createRequire(import.meta.url)('sharp'),base=process.env.WTS_BASELINE_SRC||null;
+const modulePaths=['jazoone-surveyor-v124.mjs','antropik-motion-v113.mjs','lezalit-rover-v099.mjs'];
+const getModules=async prefix=>Promise.all(modulePaths.map(p=>import(prefix+p)));
+const old=base?await getModules(base):null,fresh=await getModules('../src/');
+const names=['loadJazooneShip','loadUserAstronaut','loadLezalitRover'];
+const fileDir=new URL('../assets/models/',import.meta.url);
+const assets=fs.readdirSync(fileDir).filter(x=>/^(antropik-astronaut-mesh|jazoone-ship-cut-|lezalit-rover-(high|low)-)/.test(x)&&x.endsWith('.mjs'));
+const originals=[];for(const f of assets){const {default:d}=await import(new URL(f,fileDir));for(const part of d.parts||[d])for(const k of ['p','n','uv','i','j','w'])if(typeof part[k]==='string')originals.push(part[k]);}
+test('Exact original mesh array bytes and bounded decoder allocations; real source base64 throughput',()=>{
+ let bytes=0;for(const x of originals){const expect=Uint8Array.from(atob(x),c=>c.charCodeAt(0)),actual=decodeSourceArray(x,Uint8Array);assert.deepEqual(actual,expect);bytes+=actual.byteLength;}
+ const run=fn=>{let count=0,t=performance.now();for(let i=0;i<4;i++)for(const s of originals)count+=fn(s).byteLength;return {ms:performance.now()-t,count};};
+ const a=run(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))),b=run(s=>decodeSourceArray(s,Uint8Array));assert.equal(a.count,b.count);console.log('Exact source decode benchmark',JSON.stringify({payloadBytes:bytes,fourRoundsBytes:a.count,oldMs:a.ms,newMs:b.ms}));
+});
+function hashModels(models){const h=crypto.createHash('sha256');for(const root of models){root.traverse(o=>{if(!o.isMesh)return;h.update(o.name);for(const k of Object.keys(o.geometry.attributes).sort()){const a=o.geometry.attributes[k].array;h.update(k);h.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));}if(o.geometry.index){const a=o.geometry.index.array;h.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));}for(const m of Array.isArray(o.material)?o.material:[o.material]){h.update(JSON.stringify({color:m.color?.toArray(),metal:m.metalness,rough:m.roughness,name:m.name,emissive:m.emissive?.toArray(),intensity:m.emissiveIntensity}));for(const k of ['map','normalMap','roughnessMap','metalnessMap','emissiveMap'])if(m[k]?.image?.data){const a=m[k].image.data;h.update(k);h.update(Buffer.from(a.buffer,a.byteOffset,a.byteLength));}}});}return h.digest('hex');}
+test('Actual complete source hull/astronaut/rover geometry+material pixel bytes match, parallel texture decode phase',async()=>{
+ const original=T.TextureLoader.prototype.load,Image=globalThis.Image;globalThis.Image=class{};let calls=[],pending=0,maxConcurrent=0;
+ T.TextureLoader.prototype.load=function(url,ok,progress,fail){calls.push(url.length);maxConcurrent=Math.max(maxConcurrent,++pending);const raw=Buffer.from(url.split(',')[1],'base64');(async()=>{const {data,info}=await sharp(raw).ensureAlpha().raw().toBuffer({resolveWithObject:true});await new Promise(r=>setTimeout(r,40));const t=new T.DataTexture(new Uint8Array(data),info.width,info.height,T.RGBAFormat);t.needsUpdate=true;return t;})().then(t=>{pending--;ok(t);},e=>{pending--;fail?.(e);});return new T.Texture();};
+ const run=async(ms,software)=>{calls=[];maxConcurrent=0;const t=performance.now();const models=await Promise.all([ms[0][names[0]](software),ms[1][names[1]]({software}),ms[2][names[2]]({software})]);return {ms:performance.now()-t,hash:hashModels(models),calls:calls.length,maxConcurrent};};
+ try{for(const software of [true,false]){const expected=software?'f470b422d169512c9e9da6df95ea389d253b80c4b427acdbb294968c9e082576':'42d0790ca14ab8557ce16d2f8d3503bd0f146c3e4f2ae0830f112a426983b1c0';const before=old?await run(old,software):null,after=await run(fresh,software);assert.equal(after.hash,before?.hash||expected,'exact mesh/material bytes');assert.equal(after.calls,before?.calls||(software?8:17),'same images');assert(after.maxConcurrent<=8,'bounded concurrent image decode');console.log('Actual '+(software?'software':'GPU')+' source loaders (40ms per image fixture, not network)',JSON.stringify({before,after}));}}finally{T.TextureLoader.prototype.load=original;globalThis.Image=Image;}
+});

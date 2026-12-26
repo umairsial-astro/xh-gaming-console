@@ -1,8 +1,9 @@
+import {decodeSourceArray} from './source-array-decode-v151.mjs';
 import META from '../assets/equipment/equipment-meta-v110.mjs';
 import CREDITS from '../assets/equipment/equipment-credits-v110.mjs';
 import {bodySocket,place as socketPlace,socketMatrix} from '../assets/equipment/equipment-sockets-v110.mjs';
 export {META,CREDITS,bodySocket,socketPlace,socketMatrix};
-const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const decode=decodeSourceArray;
 export const EQUIPMENT_NAMES=Object.freeze({antenna:'Relay antenna',battery:'Power module',cradle:'Oxygen tank cradle',drill:'Core sample drill',med:'First aid kit',patches:'Repair patch pack',rack:'Modular storage rack',ration:'Meal ration',sample:'Sample canister',scanner:'Handheld environmental scanner',scoop:'Geology scoop',tank:'Portable oxygen tank',toolkit:'Service tool kit',water:'Water pouch'});
 const C=new Map();
 export async function loadEquipment(id,{T,quality='low',software=false}={}){

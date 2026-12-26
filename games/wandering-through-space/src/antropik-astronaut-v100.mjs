@@ -1,12 +1,13 @@
+import {decodeSourceArray,queueSourceImage} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 // Antropik, "astronaut" (source USDZ uploaded by the project owner).
 // CC Attribution 4.0: https://sketchfab.com/3d-models/astronaut-482bf87662fd4b378bcb3a2931d59ca3
 // 71 original skinning joints, exact source weights and textures, web conversion
 // and new original game gait. Source export contains one standing pose, not a walk clip.
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),B=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),B=decodeSourceArray;
 const matrix=v=>new T.Matrix4().fromArray(v);
 const sourceMeshes=[()=>import('../assets/models/antropik-astronaut-mesh0-v095.mjs'),()=>import('../assets/models/antropik-astronaut-mesh1-v095.mjs'),()=>import('../assets/models/antropik-astronaut-mesh2-v095.mjs'),()=>import('../assets/models/antropik-astronaut-mesh3-v095.mjs')];
-const tex=(url,color)=>new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;resolve(t);},undefined,reject));
+const tex=(url,color)=>queueSourceImage(()=>new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;resolve(t);},undefined,reject)));
 const axesWorld=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)],q=new T.Quaternion(),rot=new T.Matrix4();
 function globals(rig,angles,prone=0){
  const {restLocal,restGlobal,local,global,parents,axes}=rig;
@@ -41,9 +42,17 @@ function skin(rig,groundContact=false){
  rig.bounds={minY:minY+lift,maxY:maxY+lift};return rig.bounds;
 }
 export async function loadUserAstronaut({software=false}={}){
- const [{default:meta},...mods]=await Promise.all([import('../assets/models/antropik-astronaut-rig-v095.mjs'),...sourceMeshes.map(f=>f())]);
+ const meshReady=Promise.all([import('../assets/models/antropik-astronaut-rig-v095.mjs'),...sourceMeshes.map(f=>f())]);
  const mat=new T.MeshStandardMaterial({color:0xf2f0eb,roughness:.62,metalness:.18,side:software?T.FrontSide:T.DoubleSide});let texture='untextured source';
- if(typeof Image!=='undefined'){try{const a=(await import('../assets/models/antropik-astronaut-albedo-v095.mjs')).default;mat.map=await tex(a,true);mat.color.set(0xffffff);texture='Antropik source albedo';if(!software){const [n,r,m]=await Promise.all([import('../assets/models/antropik-astronaut-normal-v095.mjs'),import('../assets/models/antropik-astronaut-rough-v095.mjs'),import('../assets/models/antropik-astronaut-metal-v095.mjs')]);const [nm,rm,mm]=await Promise.all([tex(n.default,false),tex(r.default,false),tex(m.default,false)]);mat.normalMap=nm;mat.roughnessMap=rm;mat.metalnessMap=mm;mat.normalScale.set(.85,.85);mat.roughness=1;mat.metalness=1;}mat.needsUpdate=true;}catch{}}
+ const texturesReady=(async()=>{if(typeof Image==='undefined')return;
+  const jobs=[import('../assets/models/antropik-astronaut-albedo-v095.mjs').then(m=>tex(m.default,true))];
+  if(!software)jobs.push(import('../assets/models/antropik-astronaut-normal-v095.mjs').then(m=>tex(m.default,false)),import('../assets/models/antropik-astronaut-rough-v095.mjs').then(m=>tex(m.default,false)),import('../assets/models/antropik-astronaut-metal-v095.mjs').then(m=>tex(m.default,false)));
+  const maps=await Promise.allSettled(jobs);if(maps[0].status!=='fulfilled'){for(const x of maps.slice(1))if(x.status==='fulfilled')x.value.dispose();return;}
+  mat.map=maps[0].value;mat.color.set(0xffffff);texture='Antropik source albedo';
+  if(!software&&maps.slice(1).every(x=>x.status==='fulfilled')){[mat.normalMap,mat.roughnessMap,mat.metalnessMap]=maps.slice(1).map(x=>x.value);mat.normalScale.set(.85,.85);mat.roughness=mat.metalness=1;}else for(const x of maps.slice(1))if(x.status==='fulfilled')x.value.dispose();
+  mat.needsUpdate=true;
+ })();
+ const [[{default:meta},...mods]]=await Promise.all([meshReady,texturesReady]);
  const root=new T.Group();root.name='Antropik astronaut · credited source rig';const restLocal=meta.restLocal.map(matrix),restGlobal=[],axes=[],restInverseGlobal=[],inverseBind=meta.inverseBind.map(matrix),correction=matrix(meta.correction),parts=[];
  for(let i=0;i<restLocal.length;i++){const g=restLocal[i].clone();if(meta.parents[i]>=0)g.premultiply(restGlobal[meta.parents[i]]);restGlobal.push(g);restInverseGlobal.push(g.clone().invert());q.setFromRotationMatrix(new T.Matrix4().extractRotation(correction.clone().multiply(g))).invert();axes.push(axesWorld.map(axis=>axis.clone().applyQuaternion(q).normalize()));}
  for(const {default:d} of mods){const p=Float32Array.from(B(d.p,Int16Array),v=>v*d.scale),n=Float32Array.from(B(d.n,Int16Array),v=>v/32767),uv=Float32Array.from(B(d.uv,Uint16Array),v=>d.uvMin+v/65535*d.uvRange),i=B(d.i,Uint16Array),j=B(d.j,Uint8Array),raw=B(d.w,Uint16Array),weights=new Float32Array(raw.length);

@@ -9,7 +9,7 @@ import {loadUserAstronaut,poseAstraClip} from './antropik-motion-v113.mjs';
 import {applyAstronautFPP,releaseAstronautFPP} from './astronaut-fpp-v117.mjs';
 import {loadEquipment} from './astra-equipment-material-v117.mjs';
 import {gripSourceScanner} from './astronaut-scanner-grip-v119.mjs';
-import {buildLandscape} from './surface-art-mars-rigid-v122.mjs';
+import {buildLandscape} from './surface-art-mars-hysteresis-v150.mjs';
 import {initializeEnvironment,updateEnvironment} from './environment-mars-v119.mjs';
 import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v135.mjs';
 import {terrainHeight,SITES,ensureSurface} from './surface-physics-machinery-mars-v124.mjs';

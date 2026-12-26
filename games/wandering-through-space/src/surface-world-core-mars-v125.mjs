@@ -7,7 +7,7 @@ import {HAB_DOORS,habRoomAt,habExternalBlocked,habCameraBlocked,habCameraLineCle
 import {loadNativeAstraHabitat} from './astra-hab-native-material-v117.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {RenderStage,clearScene} from './render-stage-continuity-v124.mjs';
-import {buildLandscape,configureSurfaceLighting,fitHand} from './surface-art-mars-rigid-v122.mjs';
+import {buildLandscape,configureSurfaceLighting,fitHand} from './surface-art-mars-hysteresis-v150.mjs';
 import {poseCrew,displayState} from './crew-art-v051.mjs';
 import {updateEnvironment,formatSolarHour} from './environment-mars-v119.mjs';
 import {loadUserAstronaut,poseUserAstronaut,requestAstraAction} from './antropik-motion-v113.mjs';

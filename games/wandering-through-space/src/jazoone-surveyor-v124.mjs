@@ -1,3 +1,4 @@
+import {decodeSourceArray,queueSourceImage} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {placeSurveyor,retireSurveyor} from './surveyor-v062.mjs';
 import partitionData from '../assets/models/jazoone-ship-material-groups-v124.mjs';
@@ -5,8 +6,8 @@ import {roundedBox} from './crew-art-v051.mjs';
 import {clearScene} from './render-stage-v051.mjs';
 import {loadJazooneHullAccess,setJazooneAccess} from './jazoone-access-v103.mjs';
 export {placeSurveyor,retireSurveyor};
-const decode=(s,A)=>new A(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
-const tex=(url,colour)=>new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.colorSpace=colour?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=4;resolve(t);},undefined,reject));
+const decode=decodeSourceArray;
+const tex=(url,colour)=>queueSourceImage(()=>new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.colorSpace=colour?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=4;resolve(t);},undefined,reject)));
 export const SHIP_SCALE=1.15,SHIP_HULL_Y=.48;
 const metalTemplate=new T.MeshStandardMaterial({color:0x7a7c7b,roughness:.60,metalness:.35}),darkTemplate=new T.MeshStandardMaterial({color:0x303537,roughness:.74,metalness:.2}),brightTemplate=new T.MeshStandardMaterial({color:0xbfc4c2,roughness:.56,metalness:.38}),amberTemplate=new T.MeshStandardMaterial({color:0xdeb775,emissive:0x8b621d,emissiveIntensity:.30,roughness:.4});
 function box(r,x,y,z,w,h,d,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;r.add(o);return o;}
@@ -34,8 +35,14 @@ function crewAccess(root,hull=null){
 }
 export async function loadJazooneShip(software=false){
  const mat=new T.MeshStandardMaterial({color:0xd4d6d5,roughness:.67,metalness:.27,side:T.DoubleSide});let materialState='JazOone source geometry';
- if(typeof Image!=='undefined'){try{mat.map=await tex((await import('../assets/models/jazoone-ship-albedo-v103.mjs')).default,true);mat.color.set(0xffffff);materialState='JazOone source albedo';{const mods=await Promise.all([import('../assets/models/jazoone-ship-normal-v097.mjs'),import('../assets/models/jazoone-ship-rough-v097.mjs'),import('../assets/models/jazoone-ship-metal-v097.mjs'),import('../assets/models/jazoone-ship-emissive-v103.mjs')]);const maps=await Promise.all(mods.map((m,i)=>tex(m.default,i===3)));[mat.normalMap,mat.roughnessMap,mat.metalnessMap,mat.emissiveMap]=maps;mat.roughness=mat.metalness=1;mat.emissive.set(0xffffff);mat.emissiveIntensity=software?0:.4;mat.normalScale.set(.62,.62);}mat.needsUpdate=true;}catch{}}
- const root=await loadJazooneHullAccess({software,sourceMaterial:mat});root.name='Surveyor / actual source hull with folding access';const supports=crewAccess(root,root.userData.hullMesh);supports.name='Surface-anchored retractable fictional landing pads';root.userData.gear=supports;partitionJazooneMaterials(root,software);root.userData.materialState=materialState+' / source PBR metal, coating and dielectric partitions / integrated hinged source skin';root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);root.userData.setGear=v=>{supports.visible=v>.015;supports.scale.y=Math.max(.02,v);supports.position.y=(1-v)*1.5;};return root;
+ const loadTextures=(async()=>{if(typeof Image==='undefined')return;
+  const jobs=[import('../assets/models/jazoone-ship-albedo-v103.mjs').then(m=>tex(m.default,true)),import('../assets/models/jazoone-ship-normal-v097.mjs').then(m=>tex(m.default,false)),import('../assets/models/jazoone-ship-rough-v097.mjs').then(m=>tex(m.default,false)),import('../assets/models/jazoone-ship-metal-v097.mjs').then(m=>tex(m.default,false)),import('../assets/models/jazoone-ship-emissive-v103.mjs').then(m=>tex(m.default,true))];
+  const maps=await Promise.allSettled(jobs);if(maps[0].status!=='fulfilled'){for(const x of maps.slice(1))if(x.status==='fulfilled')x.value.dispose();return;}
+  mat.map=maps[0].value;mat.color.set(0xffffff);materialState='JazOone source albedo';
+  if(maps.slice(1).every(x=>x.status==='fulfilled')){[mat.normalMap,mat.roughnessMap,mat.metalnessMap,mat.emissiveMap]=maps.slice(1).map(x=>x.value);mat.roughness=mat.metalness=1;mat.emissive.set(0xffffff);mat.emissiveIntensity=software?0:.4;mat.normalScale.set(.62,.62);}else for(const x of maps.slice(1))if(x.status==='fulfilled')x.value.dispose();
+  mat.needsUpdate=true;
+ })();
+ const [root]=await Promise.all([loadJazooneHullAccess({software,sourceMaterial:mat}),loadTextures]);root.name='Surveyor / actual source hull with folding access';const supports=crewAccess(root,root.userData.hullMesh);supports.name='Surface-anchored retractable fictional landing pads';root.userData.gear=supports;partitionJazooneMaterials(root,software);root.userData.materialState=materialState+' / source PBR metal, coating and dielectric partitions / integrated hinged source skin';root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);root.userData.setGear=v=>{supports.visible=v>.015;supports.scale.y=Math.max(.02,v);supports.position.y=(1-v)*1.5;};return root;
 }
 export function makeSurveyor124(software=false){
  const root=new T.Group();root.name='Surveyor / current source loading';root.userData.materialState='Awaiting JazOone original source';root.userData.sourcePending=true;

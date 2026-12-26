@@ -1,3 +1,4 @@
+import {decodeSourceArray} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import d from '../assets/models/jazoone-access-art-v103.mjs';
 // Source exterior modified only where the actual starboard aperture and stair
@@ -11,7 +12,7 @@ export const SHIP_ACCESS=Object.freeze({
  clearLaneHalfWidthM:.51,thresholdY:1.94,thresholdX:1.50,thresholdZ:-1.45,
  bottomX:3.78,bottomY:.12
 });
-const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const decode=decodeSourceArray;
 function geometry(part,source=false){
  const p=Float32Array.from(decode(part.p,Int16Array),v=>v*part.scale),n=Float32Array.from(decode(part.n,Int16Array),v=>v/32767),i=decode(part.i,Uint16Array);
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(n,3));

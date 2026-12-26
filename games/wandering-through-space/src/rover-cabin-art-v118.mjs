@@ -1,3 +1,4 @@
+import {decodeSourceArray} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import glassData from '../assets/models/lezalit-rover-glass-indices-v118.mjs';
 import interiorCut from '../assets/models/lezalit-rover-interior-cut-v118.mjs';
@@ -7,7 +8,7 @@ import d from '../assets/models/original-rover-cabin-v118.mjs';
 // Model-space coordinates in metres: +Z forward, ground Y=0.
 export const FIT=Object.freeze({scale:[.80,.87,.95],offset:[0,-.20,-.08]});
 export const ROVER_CABIN=Object.freeze({camera:Object.freeze([-.24,1.89,.86]),cameraAim:Object.freeze([-.24,1.83,2.7]),sizeM:Object.freeze([1.15,1.44,3.62]),triangles:d.triangles,steerPivot:Object.freeze(d.steerPivot.slice()),floor:.72,driverRoot:[-.24,.62,1.19],rearExitZ:-1.52});
-const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+const decode=decodeSourceArray;
 export function makeRoverCabin(){
  const g=new T.Group();g.name='Original fictional crewed rover cockpit';const steering=new T.Group();steering.name='Articulated game steering control';steering.position.set(...d.steerPivot);g.add(steering);let display=null;
  const mats={};for(const [k,v] of Object.entries(d.materials))mats[k]=new T.MeshStandardMaterial({color:v.color,roughness:v.roughness,metalness:v.metalness,side:T.DoubleSide,emissive:v.emission?v.color:0,emissiveIntensity:v.emission});

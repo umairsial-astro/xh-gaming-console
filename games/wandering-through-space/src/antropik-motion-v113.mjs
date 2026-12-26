@@ -1,9 +1,10 @@
+import {decodeSourceArray} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {loadUserAstronaut as loadFallback,poseUserAstronaut as fallbackPose} from './antropik-astronaut-v100.mjs';
 // Actual 21 owner-supplied Astra action curves on the original Antropik skin.
 // The game controller owns locomotion; clips are authored visual motion, not motion capture or physical biomechanics.
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),wrap=x=>((x+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
-const decode=(s,C)=>new C(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
+const decode=decodeSourceArray;
 const damp=(a,b,dt,k=10)=>a+(b-a)*(1-Math.exp(-dt*k));
 const qA=new T.Quaternion(),qB=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion(),vA=new T.Vector3(),vB=new T.Vector3();
 let libraryPromise=null;
@@ -32,7 +33,7 @@ function makeState(d,rig){
 }
 export async function attachAstraMotion(root){const rig=root?.userData.userRig;if(!rig)return false;if(rig.astraMotion)return true;if(rig.astraMotionLoading)return rig.astraMotionLoading;
  rig.astraMotionLoading=library().then(d=>{if(!assertRig(rig,d))return false;rig.astraMotion=makeState(d,rig);return true;}).catch(()=>false);return rig.astraMotionLoading;}
-export async function loadUserAstronaut(opts={}){const root=await loadFallback(opts);await attachAstraMotion(root);return root;}
+export async function loadUserAstronaut(opts={}){const [root]=await Promise.all([loadFallback(opts),library().catch(()=>null)]);await attachAstraMotion(root);return root;}
 export function requestAstraAction(root,name){const st=root?.userData.userRig?.astraMotion;if(!st||!['pickup','tool_use','sample_collection'].includes(name))return false;st.pendingAction=name;st.actionWait=0;return true;}
 function sampleClip(d,name,time,out){
  const c=d.clips[name],f=clamp(time*c.fps,0,c.frames-1),a=Math.floor(f),b=Math.min(c.frames-1,a+1),t=f-a,qt=c.q;

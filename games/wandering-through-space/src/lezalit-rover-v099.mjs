@@ -1,3 +1,4 @@
+import {decodeSourceArray,queueSourceImage} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 // User-provided original: Mars Rover 2 by Lezalit, CC BY 4.0.
 // Source mesh/UVs preserved and reduced; four authentic wheel centers separated.
@@ -20,18 +21,19 @@ const TILES={
  base:{albedo:()=>import('../assets/models/lezalit-rover-base-albedo-v099.mjs'),normal:()=>import('../assets/models/lezalit-rover-base-normal-v099.mjs'),orm:()=>import('../assets/models/lezalit-rover-base-orm-v099.mjs'),emissive:()=>import('../assets/models/lezalit-rover-base-emissive-v099.mjs')},
  legs:{albedo:()=>import('../assets/models/lezalit-rover-legs-albedo-v099.mjs'),normal:()=>import('../assets/models/lezalit-rover-legs-normal-v099.mjs'),orm:()=>import('../assets/models/lezalit-rover-legs-orm-v099.mjs'),emissive:()=>import('../assets/models/lezalit-rover-legs-emissive-v099.mjs')}
 };
-function decode(s,Type){const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));return new Type(b.buffer);}
-const texture=async(fn,color)=>{const {default:url}=await fn();return new Promise((ok,fail)=>new T.TextureLoader().load(url,t=>{
+const decode=decodeSourceArray;
+const texture=async(fn,color)=>{const {default:url}=await fn();return queueSourceImage(()=>new Promise((ok,fail)=>new T.TextureLoader().load(url,t=>{
  t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;
  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;ok(t);
-},undefined,fail));};
+},undefined,fail)));};
 async function makeMaterial(key,software){
  const mat=new T.MeshStandardMaterial({color:key==='base'?0xd3b296:0xb0b2b0,roughness:.72,metalness:.22,side:T.DoubleSide});
  if(typeof Image==='undefined')return {mat,textured:false};
- let color=false;
- try{mat.map=await texture(TILES[key].albedo,true);mat.color.set(0xffffff);color=true;}catch{}
- if(color&&!software){
-  const settled=await Promise.allSettled([texture(TILES[key].normal,false),texture(TILES[key].orm,false),texture(TILES[key].emissive,true)]);
+ const requests=[texture(TILES[key].albedo,true)];if(!software)requests.push(texture(TILES[key].normal,false),texture(TILES[key].orm,false),texture(TILES[key].emissive,true));
+ const loaded=await Promise.allSettled(requests),color=loaded[0].status==='fulfilled';
+ if(color){mat.map=loaded[0].value;mat.color.set(0xffffff);}
+ if(!color)for(const x of loaded.slice(1))if(x.status==='fulfilled')x.value.dispose();
+ if(color&&!software){const settled=loaded.slice(1);
   if(settled[0].status==='fulfilled'){mat.normalMap=settled[0].value;mat.normalScale.set(.75,.75);}
   if(settled[1].status==='fulfilled'){const orm=settled[1].value;mat.aoMap=orm;mat.aoMapIntensity=.85;mat.roughnessMap=orm;mat.metalnessMap=orm;mat.roughness=mat.metalness=1;}
   if(settled[2].status==='fulfilled'){mat.emissiveMap=settled[2].value;mat.emissive.set(0xffffff);mat.emissiveIntensity=.32;}

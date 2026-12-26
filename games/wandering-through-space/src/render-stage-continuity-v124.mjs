@@ -5,6 +5,10 @@ import {SoftwareRaster} from './software-raster-source-occlusion-v149.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
 // actual frame time, preserving full geometry/materials and the GPU path.
+// Existing compatibility raster resolution bounds are unchanged. Prior 105ms
+// downshift threshold accepted ~9.5 rendered frames/sec. Early adaptation is
+// explicit in Options; source geometry, PBR maps and simulation are untouched.
+export function compatibilityBudget(width,quality,drawMs){const min=quality==='high'?600:quality==='low'?360:480,max=quality==='high'?1000:quality==='low'?560:760;if(drawMs>55)return Math.max(min,Math.round(width*.88));if(drawMs<27)return Math.min(max,width+24);return width;}
 export class RenderStage extends Base{
  resize(){
   super.resize();if(this.renderer||!this.ctx)return;
@@ -15,11 +19,14 @@ export class RenderStage extends Base{
   this.host.dataset.cpuResolution=w+'x'+h;
  }
  draw(scene,camera,now=performance.now()){
+  // No terrain view update or adaptive decision for a frame that the existing
+  // software throttle would not draw. Resize still runs in base so CSS/touch
+  // layout remains exact; camera orientation is sampled on the next real draw.
+  if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
   scene?.userData?.terrainViewUpdate?.(camera);
   const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{if(this.renderer)withCabinExposure(scene,camera,()=>super.draw(scene,camera,now));else super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
   this.lastAdapt??=now;if(now-this.lastAdapt<750)return;this.lastAdapt=now;
-  const min=this.quality==='high'?600:this.quality==='low'?360:480,max=this.quality==='high'?1000:this.quality==='low'?560:760;
-  if(this.drawMs>105)this.cpuWidth=Math.max(min,Math.round(this.cpuWidth*.83));else if(this.drawMs<45)this.cpuWidth=Math.min(max,this.cpuWidth+40);
+  this.cpuWidth=compatibilityBudget(this.cpuWidth,this.quality,this.drawMs);
  }
  cpuDraw(scene,camera){
   const ctx=this.ctx,W=this.canvas.width,H=this.canvas.height;
