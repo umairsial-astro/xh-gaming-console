@@ -1,0 +1,20 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {makeLocalOrbitView,attachTravelOrbitModel} from './local-space-travel-art-v110.mjs';
+import {frameManualSpace} from './manual-space-art-v124.mjs';
+import {astraPosition,astraStatus} from './astra-pilot-state-v127.mjs';
+const S=.001,up=new T.Vector3(0,1,0);
+function cloneShared(o){const n=o.isMesh?new T.Mesh(o.geometry,o.material):new T.Group();n.position.copy(o.position);n.quaternion.copy(o.quaternion);n.scale.copy(o.scale);n.name=o.name;n.visible=o.visible;for(const c of o.children)if(!/shadow/i.test(c.name))n.add(cloneShared(c));return n;}
+// Actual carrier mesh sections cloned from the already loaded, credited source. Existing game scene retained.
+export function createAstraPilotVisual(world){const v=world._carrierView;if(!v?.deck)return null;if(!world.spaceView){world.spaceView=makeLocalOrbitView({software:world.software,quality:world.settings.quality});attachTravelOrbitModel(world.spaceView,world.ship);}const space=world.spaceView;const root=new T.Group();root.name='Astra actual manually piloted source';root.scale.setScalar(S);const groups=[];for(const [id,source]of v.deck.userData.astra.loaded){if(id==='control'||id==='shell'||id==='garage'||id==='dock'||id==='Garage_Hatch'||id==='Hatch_3'){const o=cloneShared(source);root.add(o);groups.push({id,o});}}
+ if(v.survey){const o=cloneShared(v.survey);root.add(o);groups.push({id:'docked-surveyor',o});}if(v.hover){const o=cloneShared(v.hover);root.add(o);groups.push({id:'docked-hovercar',o});}space.scene.add(root);return{space,root,groups};}
+export function frameAstraPilotVisual(rec,world,t=0){const m=world.m,q=m.astraFlight,p=astraPosition(m),space=rec.space,cam=world.camera,exterior=world.settings.camera==='third-person';
+ // Reuse actual Mars optical globe and local scene frame; a presentation-only mission proxy shifts the camera-relative origin to Astra. No game state mutation.
+ const proxy={...m,manualSpace:{...m.manualSpace,positionM:p,velocityGameMps:q.velocityGameMps,heading:q.yaw,pitch:q.pitch,bank:q.bank,cameraYaw:q.cameraYaw,cameraElevation:q.cameraElevation},spaceTravel:{...m.spaceTravel,lookYaw:q.lookYaw,lookPitch:q.lookPitch},carrierVisit:null};space.scene.add(cam);frameManualSpace(space,proxy,cam,{...world.settings,camera:'third-person'},world.software,world.landscape?.ground);space.shipAnchor.visible=false;if(space.manualPreview?.shell)space.manualPreview.shell.visible=false;
+ const root=rec.root;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);for(const {id,o}of rec.groups)o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';root.updateMatrixWorld(true);
+ cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:73;
+ if(exterior){const az=q.cameraYaw,el=q.cameraElevation;cam.position.set(.105*Math.sin(az)*Math.cos(el),.105*Math.sin(el)+.004,.105*Math.cos(az)*Math.cos(el));cam.lookAt(0,.001,0);}else{
+  // Actual bridge console position in existing walkable control compartment. View points forward along carrier +X, with independent look.
+  const s=m.carrierVisit,eye=new T.Vector3(s.x,1.65,s.z),localDir=new T.Vector3(Math.cos(q.lookYaw)*Math.cos(q.lookPitch),Math.sin(q.lookPitch),Math.sin(q.lookYaw)*Math.cos(q.lookPitch));const pos=root.localToWorld(eye),dir=localDir.transformDirection(root.matrixWorld);cam.position.copy(pos);cam.lookAt(pos.clone().add(dir));}
+ cam.updateProjectionMatrix();cam.updateMatrixWorld(true);world.player.visible=false;world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
+export function hideAstraPilotVisual(rec){if(rec?.root)rec.root.visible=false;}
+export function releaseAstraPilotVisual(rec){if(!rec)return;rec.root.removeFromParent();rec.root.clear();} // shared source geometry/materials are not owned.

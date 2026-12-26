@@ -1,0 +1,8 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {shortenCarrierCamera} from './carrier-art-v124-dock.mjs';
+import {carrierShipPose} from './carrier-state-v124-dock.mjs';
+// Actual source geometry occlusion test. No shell, bay wall or structural model is hidden.
+export function chooseDockCamera(view,visit){if(!view?.deck||!visit)return null;const pose=carrierShipPose(visit),anchor=new T.Vector3(pose.x,2.3,0),x=pose.x,roots=[view.deck],skip=[view.survey,view.hover].filter(Boolean),candidates=[
+ [Math.min(-38,x-14),4.1,3.4],[Math.min(-38,x-14),4.1,-3.4],[x-17,3.6,1.9],[x-17,3.6,-1.9],[x-12,5.2,0],[x+6,3.6,4.8],[x+6,3.6,-4.8],[x-8,4,0],
+ ];let best=null;for(const p of candidates){const desired=new T.Vector3(...p),actual=shortenCarrierCamera(roots,anchor,desired,.4,skip),length=actual.distanceTo(anchor),wanted=desired.distanceTo(anchor),clear=actual.distanceTo(desired)<.05;if(length<3.5)continue;const score=(clear?100:0)+Math.min(length,24)-(p[0]>x?5:0);if(!best||score>best.score)best={position:actual,anchor,clear,score,length,wanted};}return best;}
+export function applyDockCamera(world){const s=world.m.carrierVisit,v=world._carrierView;if(!v||!s||!['approach','departing','securing'].includes(s.mode))return false;const result=chooseDockCamera(v,s);if(!result)return false;v.scene.add(world.camera);world.camera.position.copy(result.position);world.camera.up.set(0,1,0);world.camera.lookAt(result.anchor);world.camera.updateMatrixWorld(true);world.stage.host.dataset.dockCameraClear=String(result.clear);world.stage.host.dataset.dockCameraDistance=result.length.toFixed(2);return true;}
