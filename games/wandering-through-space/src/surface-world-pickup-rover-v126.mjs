@@ -1,0 +1,69 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {SurfaceWorld as Base} from './surface-world-rover-v125.mjs';
+import {SITES,currentTarget,interact,terrainHeight} from './surface-physics-machinery-mars-v124.mjs';
+import {PickupTransaction,IDLE_INPUT,seatGroundItem} from './pickup-transaction-v126.mjs';
+import {isLocalSpace} from './local-space-state-v105.mjs';
+import {applyAstronautFPP} from './astronaut-fpp-v117.mjs';
+import {loadEquipment,EQUIPMENT_NAMES} from './astra-equipment-material-v117.mjs';
+import {packEquipment,RACK_SITE,CRADLE_SITE} from './equipment-state-v110.mjs';
+import {CABINS} from './interior-state-mars-v124.mjs';
+import {clearScene} from './render-stage-v051.mjs';
+const $=id=>document.getElementById(id);
+const v3=()=>new T.Vector3;
+const cloneMission=m=>structuredClone(m);
+export class SurfaceWorld extends Base{
+ syncObjects(){const r=super.syncObjects();if(this.crate?.visible&&!this._pickup&&this.crate.parent===this.scene)seatGroundItem(this.crate,terrainHeight);return r;}
+ pickupBusy(){return !!(this._pickup||this._loadingPickup)}
+ canPickup(){const m=this.m,s=m.surface,p=m.player;return !!(p.healthPercent&&p.stance==='stand'&&(s.interior||s.grounded)&&!s.rover?.driving&&!s.flight?.piloting&&!s.flight?.preparing&&!isLocalSpace(m)&&!m.carrierVisit&&this.player?.userData.userRig?.astraMotion);}
+ startPickup(item,options){
+  if(!this.canPickup()||this._pickup||!this.player?.parent){this.onNotice('Stand safely and wait for the source astronaut rig before picking up.');return false;}
+  const actor=this.player;item.updateWorldMatrix(true,true);const local=actor.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3())),dx=local.x-actor.position.x,dz=local.z-actor.position.z;
+  if(Math.hypot(dx,dz)>options.maxDistance){this.onNotice('Move closer to the physical object before picking it up.');return false;}
+  const yaw=Math.atan2(dx,dz)-Math.PI;this.m.player.bodyYawRad=yaw;this.bodyYaw=yaw;actor.rotation.y=yaw+Math.PI;
+  this.release();this.gesture='none';this.gestureUntil=0;this._pickup=new PickupTransaction(actor,item,options);this._pickupStage='reach';this.updateHUD();this.onNotice('Reaching for '+options.label+' · Hold still');return true;
+ }
+ use(){if(this.pickupBusy()){this.onNotice('Pickup in progress · hold still');return;}if(!this.overlay&&!isLocalSpace(this.m)&&currentTarget(this.m)==='recover'){
+  if(!this.crate?.visible)return;
+  if(!this.canPickup()){this.onNotice('Stand safely and wait for the astronaut model before picking up.');return;}
+  return this.startPickup(this.crate,{label:'habitat kit',clip:'pickup',maxDistance:1.25,contactRadius:.028,groundHeight:terrainHeight,commit:()=>{if(this.m.surface.kitRecovered||currentTarget(this.m)!=='recover')return {ok:false,message:'Pickup cancelled; kit remains available'};const message=interact(this.m);return {ok:message==='Habitat kit recovered',message};}});
+ }return super.use();}
+ input(){return this.pickupBusy()?{...IDLE_INPUT}:super.input();}
+ stepSimulation(input,dt){const busy=this.pickupBusy(),result=super.stepSimulation(busy?IDLE_INPUT:input,dt);if(this._pickup){if(!this.m.player.healthPercent)this.cancelPickup('Pickup cancelled');else this._pickup.advance(dt);}return result;}
+ setStance(wanted){if(this.pickupBusy())return;return super.setStance(wanted);}
+ nextGesture(){if(this.pickupBusy())return;return super.nextGesture();}
+ spaceCommand(){if(this.pickupBusy())return;return super.spaceCommand();}
+ travelCommand(){if(this.pickupBusy())return;return super.travelCommand();}
+ toggle(wanted){if(this._loadingPickup&&wanted)this._loadingPickup=null;if(this._pickup&&wanted){this.cancelPickup('Pickup cancelled · object returned');}return super.toggle(wanted);}
+ cancelPickup(message){const p=this._pickup;this._pickup=null;this._loadingPickup=null;if(p){p.cancel();if(p.temporary)clearScene(p.item);this.finishPickupPose();this.release();this.syncObjects();this.updateHUD();if(message)this.onNotice(message);}}
+ finishPickupPose(){const st=this.player?.userData.userRig?.astraMotion;if(st){st.pendingAction=null;st.transition=null;st.current='idle';st.time=0;st.from=null;st.fade=1;}if(this.player)this.player.userData.motionClip='idle';}
+ cameraFrame(t=0,input=this.input()){
+  super.cameraFrame(t,input);const p=this._pickup;if(!p)return;
+  if(this.tpScanner)this.tpScanner.visible=false;if(this.nativeScanner)this.nativeScanner.visible=false;if(this.hand)this.hand.visible=false;
+  const result=p.pose();if(this.settings.camera==='first-person')applyAstronautFPP({root:this.player,camera:this.camera,enabled:true});
+  this.stage.host.dataset.pickupPhase=p.phase;this.stage.host.dataset.pickupContact=Number.isFinite(p.minDistance)?p.minDistance.toFixed(3):'pending';
+  if(p.phase==='carry'&&this._pickupStage!=='carry'){this._pickupStage='carry';this.onNotice('Object grasped · storing in backpack');this.updateHUD();}
+  if(result){if(result.ok)this.audio?.pickupContact?.();this._pickup=null;if(p.temporary)clearScene(p.item);this.finishPickupPose();this.release();this.syncObjects();this.updateHUD();this.onNotice(result.message||'Pickup complete');}
+ }
+ updateHUD(){const b=$('world-interact');if(this._pickupHudDisabled){b.disabled=false;this._pickupHudDisabled=false;}super.updateHUD();if(!this._pickup){this.stage.host.dataset.pickupPhase='idle';return;}b.hidden=false;b.disabled=true;this._pickupHudDisabled=true;$('interaction-text').textContent=this._pickup.phase==='carry'?'STORING IN BACKPACK…':'REACHING FOR OBJECT…';$('equipped-label').textContent=this._pickup.phase==='carry'?'OBJECT IN HAND':'REACHING';this.stage.host.dataset.pickupPhase=this._pickup.phase;}
+ equipmentRows(){const rows=super.equipmentRows();for(const [i,id] of ['tank','water','ration','patches','med'].entries()){const btn=[...rows[i].querySelectorAll('button')].find(b=>b.textContent==='Pack');if(!btn)continue;const b=btn.cloneNode(true);btn.replaceWith(b);b.addEventListener('click',()=>this.packPhysical(id));}return rows;}
+ async packPhysical(id){
+  if(this.pickupBusy())return;const target=currentTarget(this.m),m=this.m,c=m.surface.interior;if(!c||!this.canPickup()){this.onNotice('Stand safely near the supply station');return;}
+  // Dry-run the actual finite transfer on a detached copy, then commit ONLY at clip finish.
+  const preview=packEquipment(cloneMission(m),id,target);if(!preview.ok){this.onNotice(preview.message);return;}
+  const token={};this._loadingPickup=token;let item,temp=false;
+  try{const fixtures=this.hab?.userData.equipmentFixtures?.userData.items;
+   if(c.kind==='hab'){const key=id==='tank'?(fixtures?.tankR.visible?'tankR':'tankL'):id;item=fixtures?.[key];if(!item?.visible)item=null;}
+   if(!item){item=await loadEquipment(id,{T,quality:'low',software:this.software});temp=true;if(this.disposed||this._loadingPickup!==token){clearScene(item);return;}
+    const station=c.kind==='hab'?(id==='tank'?CRADLE_SITE:RACK_SITE):CABINS.ship.racks?.find(s=>s.id===target);if(!station){clearScene(item);throw Error('Physical source station unavailable');}
+    const dx=c.x-station.x,dz=c.z-station.z,n=Math.hypot(dx,dz)||1;
+    // Place missing individually-modelled supplies on the facing service surface of their original station.
+    item.position.set(station.x+dx/n*(station.w*.5+.08),id==='tank'?.15:1.0,station.z+dz/n*(station.d*.5+.08));this.player.parent.add(item);item.updateWorldMatrix(true,true);
+   }
+   if(this.disposed||this._loadingPickup!==token)return;
+   this._loadingPickup=null;item.updateWorldMatrix(true,true);const local=this.player.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3()));
+   const clip=local.y<.72?'pickup':'tool_use';
+   this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:1.20,contactRadius:.028,adaptive:true,temporary:temp,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
+  }catch(e){if(temp&&item){item.removeFromParent();clearScene(item);}this._loadingPickup=null;this.onNotice('Could not reach the physical supply. Try again closer to the station.');}
+ }
+ destroy(){this.cancelPickup();return super.destroy();}
+}
