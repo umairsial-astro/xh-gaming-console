@@ -213,6 +213,7 @@ export class SoftwareRaster {
    const go=material.userData.marsGlobeComposite,globeOptics=go?{regional:go.regionalOpacity>.001?this.texture(go.regional):null,local:go.localOpacity>.001?this.texture(go.local):null,regionalOpacity:go.regionalOpacity,localOpacity:go.localOpacity}:null;
    const receive=material.userData.receiverTerrain,pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
+   cache.lastUsed=revision;
    const transformKey=cache.transformKey,wm=o.matrixWorld.elements,cm=viewMat.elements;
    const sameTransform=!!transformKey&&transformKey.position===p&&transformKey.version===p.version&&transformKey.W===W&&transformKey.H===H&&transformKey.fx===fx&&transformKey.fy===fy&&transformKey.near===camera.near&&transformKey.far===camera.far&&transformKey.second===!!second&&wm.every((v,i)=>v===transformKey.wm[i])&&cm.every((v,i)=>v===transformKey.cm[i]);
    if(!sameTransform){
@@ -304,6 +305,10 @@ export class SoftwareRaster {
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;}
   }
+  // Source deck remains fully mounted; only stale CPU projection/shading
+  // scratch buffers are released. WeakMap does not otherwise drop caches
+  // for long-lived meshes that have gone out of view behind a room wall.
+  if(interior&&revision%30===0)scene.traverse(o=>{const cache=this.vertexBuffers.get(o);if(cache&&revision-cache.lastUsed>=90)this.vertexBuffers.delete(o);});
   const shadowed=applyContactShadows(buf,camera,scene.userData.groundOccluders,sun,day)+applySourceRockContact(buf,camera,rockOccluders,sun,day);return {scanned,visible:buf.triangles,fragments:buf.fragments,shadowed};
  }
 }

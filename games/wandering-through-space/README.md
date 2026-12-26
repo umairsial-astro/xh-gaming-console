@@ -159,3 +159,6 @@ Astra uses its original supplied carrier as the base with authored Blender metal
 
 ### 0.10.52 development: functioning crew rest and vehicle lighting
 The sleeping chamber now supports a deliberate two-step E interaction at the physical Berth 01 approach. It models a 30-minute simulated rest over eight real seconds; movement, pause and other overlays cancel it. No automatic save or supply refill. The map and guidance identify both actual rooms. Authored source-mounted vehicle lights illuminate nearby terrain in dark local planetary scenes. The vacuum display uses only small visual marker lenses, not external beams; the new audio warnings use actual game resource states and stay in the active cabin/suit. Casual clothing requires the separate source-compatible humanoid asset; no hiding the suit or claiming a clothing swap.
+
+### 0.10.52.1 compatibility hotfix
+The CPU renderer now frees stale projection-only scratch caches from long-lived interior source meshes after a bounded period out of view. Actual source models, textures, LOD, lighting, collision and gameplay are unchanged; caches rebuild when the player returns. This is a measured memory improvement, not a claim of eliminating every browser renderer crash.
