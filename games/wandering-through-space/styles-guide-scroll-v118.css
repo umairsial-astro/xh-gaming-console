@@ -1,0 +1,3 @@
+/* Preserve visual model and info while scrolling a growing native model list. */
+@media (min-width:900px){#guide .object-list{max-height:clamp(300px,54vh,540px);overflow:auto;align-content:start;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}#guide .object-view{min-width:0}}
+@media (max-width:899px){#guide .object-list{max-height:190px;overflow:auto;align-content:start;overscroll-behavior:contain}}
