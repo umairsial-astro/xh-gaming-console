@@ -3,7 +3,7 @@ import {applyMissionClockHUD} from './mission-clock-hud-v149.mjs';
 import {recenterCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {SurfaceWorld as Base} from './surface-world-moon-cabin-v142.mjs';
 import {moonSortieActive} from './moon-sortie-state-v139.mjs';
-import {carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion} from './surface-audio-astra-v157.mjs';
+import {carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion} from './surface-audio-astra-v158.mjs';
 const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primaryDeckPosition(m);
 // One audio context. Count actual collision-resolved deck moves only, not
 // camera movement, seat transitions, crossing a hatch or a render-only pose.
@@ -21,6 +21,8 @@ export class SurfaceWorld extends Base{
   if(moonSortieActive(this.m))return super.frame(t);
   const update=this.audio.update;this._deckAudioFrame={distanceM:0};
   this.audio.update=(dt,opts={})=>{const d=this._deckAudioFrame.distanceM;
+   const gait=this.player?.userData?.userRig?.motionDiagnostics;
+   if(gait?.clip==='walk'&&Number.isFinite(gait.strideM))opts={...opts,sourceStepM:gait.strideM*.5};
    if(opts.paused||!this._carrierView?.hover)this._hoverAudioMotion=null;
    if(this.m.carrierVisit&&!this._carrierView?.deck)return update.call(this.audio,dt,{paused:true});
    if(this.m.carrierVisit?.mode?.startsWith('hover'))return update.call(this.audio,dt,{...opts,hoverSourceReady:!!this._carrierView?.hover,hoverMotion:this._hoverAudioMotion});

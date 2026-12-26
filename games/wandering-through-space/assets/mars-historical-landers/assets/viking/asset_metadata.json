@@ -1,0 +1,170 @@
+{
+  "asset_id": "viking",
+  "exhibits": [
+    "viking_1",
+    "viking_2"
+  ],
+  "units": "metres",
+  "static": true,
+  "source": {
+    "credit": "NASA/Michael D. Carbajal",
+    "page": "https://science.nasa.gov/3d-resources/viking-lander/",
+    "download": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/viking-lander/Viking%20Lander.glb",
+    "original_file": "../../sources/viking_nasa_original.glb",
+    "sha256": "1233dc2c96a1c0b08ca9a20f7ed9c09e0223f06f14f6ae6371349504c1929149",
+    "bytes": 1849384,
+    "triangles": 99526,
+    "bounds_blender_source_units": {
+      "min": [
+        -5.973552227020264,
+        -5.458048343658447,
+        0.20741939544677734
+      ],
+      "max": [
+        10.765862464904785,
+        7.093461990356445,
+        9.179618835449219
+      ],
+      "dimensions": [
+        16.73941469192505,
+        12.551510334014893,
+        8.972199440002441
+      ]
+    }
+  },
+  "configuration": "Common NASA Viking surface visualization with source dish, mast and sampling-boom pose retained. Shared by Viking 1 and Viking 2; no fabricated mission-specific differences.",
+  "scale": {
+    "uniform_factor": 0.1750788751854474,
+    "method": "Calibrate mean horizontal footpad diameter to published 0.305 metres.",
+    "reference_m": 0.305,
+    "reference_source": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf",
+    "reference_pdf_page_one_based": 97,
+    "raw_footpad_measurements": [
+      {
+        "source_part": "polySurfa1",
+        "diameter_source_units": 1.7420721856206378,
+        "center_source_units": [
+          -5.104612112045288,
+          -3.3428014516830444
+        ]
+      },
+      {
+        "source_part": "polySurfa1.036",
+        "diameter_source_units": 1.7420720068762374,
+        "center_source_units": [
+          0.03396901488304138,
+          6.272326946258545
+        ]
+      },
+      {
+        "source_part": "polySurfa1.080",
+        "diameter_source_units": 1.7420717003731916,
+        "center_source_units": [
+          5.564186096191406,
+          -3.2908294200897217
+        ]
+      }
+    ],
+    "raw_mean_footpad_diameter": 1.7420719642900222,
+    "raw_origin_translation": [
+      -0.16451433300971985,
+      0.12043464183807373,
+      -0.20741939544677734
+    ],
+    "nonuniform_scaling_applied": false
+  },
+  "published_hardware_comparison": {
+    "overall_widest_diameter_m": 3.02,
+    "overall_height_m": 2.13,
+    "source": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table3.121.htm",
+    "export_source_dimensions_blender_xyz_m": [
+      2.9307178258895874,
+      2.1975043416023254,
+      1.5708425045013428
+    ],
+    "height_difference_percent": -26.251525610265592,
+    "note": "The NASA visualization is not dimensionally exact. Footpad-calibrated height differs substantially from hardware. Original proportions are preserved; this is not engineering CAD."
+  },
+  "coordinates": {
+    "blender": "right-handed Z-up",
+    "glb": "right-handed Y-up",
+    "conversion": "[x,y,z] -> [x,z,-y]",
+    "origin": "centroid of three footpad centers at the lowest foot-contact plane",
+    "historical_yaw_degrees": null,
+    "placement": "Use metadata/landing_sites.json and snap the root to terrain. Local orientation is not a historical heading.",
+    "glb_anchors": [
+      "VIKING_GROUND_ANCHOR",
+      "VIKING_FOOT_CONTACT_1",
+      "VIKING_FOOT_CONTACT_2",
+      "VIKING_FOOT_CONTACT_3"
+    ],
+    "static_prepared_blender": true
+  },
+  "lods": {
+    "high": {
+      "triangles": 61771,
+      "vertices_blender": 32788,
+      "materials": 9,
+      "bounds_blender_m": {
+        "min": [
+          -1.074645757675171,
+          -0.934531033039093,
+          0.0
+        ],
+        "max": [
+          1.8560720682144165,
+          1.2630009651184082,
+          1.5708425045013428
+        ],
+        "dimensions": [
+          2.9307178258895874,
+          2.197531998157501,
+          1.5708425045013428
+        ]
+      },
+      "component_decimate_ratio": 0.55,
+      "protected_component_vertex_limit": 200,
+      "bytes": 1169300
+    },
+    "low": {
+      "triangles": 25604,
+      "vertices_blender": 14541,
+      "materials": 9,
+      "bounds_blender_m": {
+        "min": [
+          -1.074645757675171,
+          -0.9344817399978638,
+          0.0
+        ],
+        "max": [
+          1.8560720682144165,
+          1.2630009651184082,
+          1.5708425045013428
+        ],
+        "dimensions": [
+          2.9307178258895874,
+          2.197482705116272,
+          1.5708425045013428
+        ]
+      },
+      "component_decimate_ratio": 0.12,
+      "protected_component_vertex_limit": 200,
+      "bytes": 513960
+    }
+  },
+  "materials": {
+    "source_base_colors_preserved": true,
+    "texture_count": 0,
+    "appearance": "NASA flat visualization colors; not measured reflectances.",
+    "specular_conversion": "Out-of-range source KHR_materials_specular specularColorFactor (up to 2) replaced with standard core PBR dielectric specular. Original retained unchanged."
+  },
+  "collision": "collision.json",
+  "editable_source": "source.blend",
+  "limitations": [
+    "Official NASA visualization, not photogrammetry or CAD.",
+    "No claimed final dust, degradation, antenna pointing or mission-specific wear.",
+    "Small source components retained; large ones reduced for LODs.",
+    "Conservative AABB contains empty space.",
+    "Studio floor/lights only in preview renders; absent from GLBs."
+  ]
+}

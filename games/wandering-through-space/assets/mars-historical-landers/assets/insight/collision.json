@@ -1,0 +1,58 @@
+{
+  "assetId": "insight",
+  "type": "AABB",
+  "units": "meters",
+  "anchor": "InSight_ROOT at ground center",
+  "padding": {
+    "horizontalMeters": 0.015,
+    "topMeters": 0.015,
+    "belowGroundMeters": 0
+  },
+  "blender": {
+    "axisConvention": "+Z up",
+    "min": [
+      -3.014802589416504,
+      -1.6900639677047729,
+      0.0
+    ],
+    "max": [
+      3.0151976490020753,
+      1.5979038619995116,
+      2.1341596984863282
+    ],
+    "center": [
+      0.00019752979278564453,
+      -0.046080052852630615,
+      1.0670798492431641
+    ],
+    "size": [
+      6.030000238418579,
+      3.2879678297042845,
+      2.1341596984863282
+    ]
+  },
+  "gltf": {
+    "axisConvention": "+Y up; (x,y,z)=(Blender x,Blender z,-Blender y)",
+    "min": [
+      -3.014802589416504,
+      0.0,
+      -1.5979038619995116
+    ],
+    "max": [
+      3.0151976490020753,
+      2.1341596984863282,
+      1.6900639677047729
+    ],
+    "center": [
+      0.00019752979278564453,
+      1.0670798492431641,
+      0.046080052852630615
+    ],
+    "size": [
+      6.030000238418579,
+      2.1341596984863282,
+      3.2879678297042845
+    ]
+  },
+  "usage": "Conservative broad-phase / placement volume for the complete deployed configuration. Empty spaces below arrays and around the arm are deliberately included."
+}

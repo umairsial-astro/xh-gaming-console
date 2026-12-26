@@ -28,3 +28,20 @@
 
 #world-hud .mobile-hover-boost[hidden]{display:none!important}
 @media (pointer:coarse){html[data-mobile-landscape=true] #world-hud .touch-controls[data-hover-boost=true] .touch-actions{display:grid;grid-template-columns:repeat(2,46px);gap:4px;}html[data-mobile-landscape=true] #world-hud .mobile-hover-boost:not([hidden]){display:flex;}}
+
+#astra-speed-control[hidden],#astra-cruise-hold[hidden]{display:none!important}
+/* Native select is an actual control: desktop telemetry ancestors deliberately
+   ignore pointer input, so explicitly restore interaction here. */
+#astra-speed-control{display:flex;align-items:center;gap:4px;font-size:10px;pointer-events:auto;}
+#astra-speed-select{background:#202529;color:#fff;border:1px solid #a7abad80;border-radius:5px;padding:5px;min-height:44px;min-width:44px;pointer-events:auto;touch-action:manipulation;}
+#astra-speed-select:focus-visible{outline:2px solid #ebc28a;outline-offset:1px}
+#weather-reading[data-astra-game-warning=true]{color:#ffd0a0!important;font-weight:700!important}
+.astra-warning-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);border:0;pointer-events:none}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape=true] #mobile-command-rail #astra-speed-control{flex:1 1 80px;min-width:76px;max-width:116px;min-height:44px;justify-content:center;flex-direction:row;gap:2px;background:#15191b;border:1px solid #a7abad80;border-radius:6px;padding:0 2px;line-height:1.1;box-sizing:border-box;}
+ html[data-mobile-landscape=true] #mobile-command-rail #astra-speed-select{min-height:44px;min-width:44px;width:44px;max-width:100%;padding:3px;font-size:11px;}
+ html[data-mobile-landscape=true] #mobile-command-rail #astra-cruise-hold{flex-basis:74px;min-width:70px;}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:700px){
+ html[data-mobile-landscape=true] #mobile-command-rail:has(#astra-speed-control:not([hidden])) button:not(#astra-cruise-hold){flex-basis:50px;min-width:48px;}
+}

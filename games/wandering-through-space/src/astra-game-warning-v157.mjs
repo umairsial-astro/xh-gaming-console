@@ -1,0 +1,6 @@
+// A presentation warning at the existing fictional Astra scene guard. This is
+// not an atmosphere prediction, real altitude limit, spacecraft hazard model,
+// or guidance for real flight. The warning never alters vehicle controls.
+export const ASTRA_GAME_EDGE=Object.freeze({enterGameM:125000,clearGameM:126000});
+export function updateAstraGameWarning(q){if(!q||!Number.isFinite(q.positionM?.[1]))return false;const altitude=q.positionM[1];q.atmosphereWarning=q.atmosphereWarning===true?altitude<ASTRA_GAME_EDGE.clearGameM:altitude<=ASTRA_GAME_EDGE.enterGameM;return q.atmosphereWarning;}
+export function gameAtmosphereWarning(m){const q=m?.astraFlight;if(!q?.active||m?.vehicleControl?.owner!=='astra-pilot'||m?.planetExpedition||!Number.isFinite(q.positionM?.[1]))return null;const active=q.atmosphereWarning===true?q.positionM[1]<ASTRA_GAME_EDGE.clearGameM:q.positionM[1]<=ASTRA_GAME_EDGE.enterGameM;if(!active)return null;return {kind:'astra-atmosphere-edge',active:true,label:'GAME ATMOSPHERE EDGE',altitudeGameM:q.positionM[1],enterGameM:ASTRA_GAME_EDGE.enterGameM,clearGameM:ASTRA_GAME_EDGE.clearGameM,message:'Astra is close to its fictional atmospheric scene boundary. Carrier stays above its modeled guard; no actual re-entry prediction.'};}

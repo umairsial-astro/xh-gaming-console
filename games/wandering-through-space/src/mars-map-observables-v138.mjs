@@ -8,8 +8,8 @@ import {isLocalSpace} from './local-space-state-v105.mjs';
 export const NASA_LANDING_SITE_SOURCE='https://www.giss.nasa.gov/tools/mars24/help/landers.html';
 const historic=(name,lat,lon,year,id)=>Object.freeze({name,lat,lon,year,id,approximate:true});
 export const MARS_HISTORICAL_SITES=Object.freeze([
- ...HERITAGE_SITES.map(s=>Object.freeze({name:s.id==='bradbury-landing'?'Curiosity / Bradbury':'Perseverance / Jezero',lat:s.lat,lon:s.lon,year:Number(s.date.slice(-4)),id:s.id,short:s.short,approximate:false})),
- historic('Viking 1',22.27,-47.95,1976,'viking-1'),historic('Viking 2',48.27,134.28,1976,'viking-2'),historic('Pathfinder',19.47,-33.25,1997,'pathfinder'),historic('Spirit',-14.57,175.48,2004,'spirit'),historic('Opportunity',-1.95,-5.53,2004,'opportunity'),historic('Phoenix',68.22,-125.75,2008,'phoenix'),historic('InSight',4.50,135.62,2018,'insight')
+ ...HERITAGE_SITES.map(s=>Object.freeze({name:s.id==='bradbury-landing'?'Curiosity / Bradbury':s.id==='jezero-landing'?'Perseverance / Jezero':s.short,lat:s.lat,lon:s.lon,year:Number(s.date.slice(-4)),id:s.id,short:s.short,approximate:false})),
+ historic('Pathfinder',19.47,-33.25,1997,'pathfinder'),historic('Spirit',-14.57,175.48,2004,'spirit'),historic('Opportunity',-1.95,-5.53,2004,'opportunity'),historic('Phoenix',68.22,-125.75,2008,'phoenix')
 ]);
 // Real historical records are fixed by source latitude/longitude; no stored tile offsets.
 // Rounded GISS records are chart-reference markers, not exact local objects.

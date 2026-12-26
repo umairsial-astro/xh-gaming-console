@@ -1,0 +1,1089 @@
+{
+  "assetId": "insight",
+  "name": "NASA InSight lander",
+  "version": "1.0",
+  "credit": "NASA / Brian E. Kumanchik",
+  "sourceURLs": {
+    "landingPage": "https://science.nasa.gov/3d-resources/insight-cruise-lander/",
+    "originalGLB": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/insight-cruise-lander/InSight%20Cruise%20Lander%20%28arm%20deployed%29.glb",
+    "originalBlenderZIP": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/insight-cruise-lander/InSight%20Cruise%20Lander%20%28arm%20deployed%29.zip",
+    "physicalDimensions": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/facts/"
+  },
+  "configuration": "Landed; solar arrays and robotic arm deployed; seismometer and heat probe still on the deck.",
+  "geometryProvenance": "Official NASA editable Blender source; evaluated geometry agrees with the official NASA GLB triangle total. No spacecraft parts have been invented or added.",
+  "originalFiles": [
+    {
+      "file": "source/NASA_InSight_Cruise_Lander_arm_deployed.glb",
+      "bytes": 3949036,
+      "sha256": "298434c885069f49b9e4f1d178e019c7ec2771fe1a9ce21278c70521eb9caac5"
+    },
+    {
+      "file": "source/NASA_InSight_Cruise_Lander_arm_deployed.zip",
+      "bytes": 5729426,
+      "sha256": "98ca500fb92cc585def9d9b3cd1f1571ee7ab64f336ab8a07ea73d3d70f36393"
+    },
+    {
+      "file": "source/NASA_InSight_Cruise_Lander_arm_deployed.blend",
+      "bytes": 16784824,
+      "sha256": "8c4660407feb9decf803fb7596945922205502f1e73a406a30992e5023fbfef6"
+    }
+  ],
+  "units": "meters",
+  "axisConventions": {
+    "Blender": "+Z up; solar array span along X; arm extends toward negative Y",
+    "glTF": "+Y up; (x,y,z)=(Blender x,Blender z,-Blender y); arm extends toward positive Z"
+  },
+  "anchor": {
+    "name": "InSight_ROOT",
+    "location": [
+      0,
+      0,
+      0
+    ],
+    "method": "XY centroid of the three landing-foot contact regions, and common minimum foot elevation. All vertex coordinates baked into calibrated meters; root and mesh transforms are identity.",
+    "sourceGroundCenter": [
+      -4.551839083433151e-08,
+      4.967053879312289e-09,
+      -0.6358910202980042
+    ],
+    "sourceFootContacts": [
+      {
+        "part": "leg_b",
+        "minimumZSource": -0.6358910202980042,
+        "contactCentroidSource": [
+          -1.9835890270769596e-05,
+          1.2923564910888672,
+          -0.6356649845838547
+        ],
+        "sampleCount": 8
+      },
+      {
+        "part": "leg_l",
+        "minimumZSource": -0.6358910202980042,
+        "contactCentroidSource": [
+          -1.1192037165164948,
+          -0.6461953222751617,
+          -0.6356649845838547
+        ],
+        "sampleCount": 8
+      },
+      {
+        "part": "leg_r",
+        "minimumZSource": -0.6358910202980042,
+        "contactCentroidSource": [
+          1.119223415851593,
+          -0.6461611539125443,
+          -0.6356649845838547
+        ],
+        "sampleCount": 8
+      }
+    ],
+    "finalFootMinimumZ": [
+      0,
+      0,
+      0
+    ]
+  },
+  "scaleCalibration": {
+    "method": "One uniform scale to exact vertex-to-vertex solar-array X span of 6.00 m from JPL facts.",
+    "sourceSpan": 6.1353771686553955,
+    "targetSpanMeters": 6.0,
+    "uniformFactor": 0.9779349883578446,
+    "sourceToFinalBlenderMatrix": [
+      [
+        0.9779350161552429,
+        0.0,
+        0.0,
+        4.4514028019193574e-08
+      ],
+      [
+        0.0,
+        0.9779350161552429,
+        0.0,
+        -4.857455770945762e-09
+      ],
+      [
+        0.0,
+        0.0,
+        0.9779350161552429,
+        0.6218600869178772
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "officialDeckWidthMeters": 1.56,
+    "officialFootToDeckHeightRangeMeters": [
+      0.83,
+      1.08
+    ],
+    "sourceDeckSurfaceZApprox": 0.4596425,
+    "finalFootToDeckHeightMetersApprox": 1.0713605604182572,
+    "heightMeaning": "Overall bounding height includes the deployed arm and antennas; the JPL height interval describes foot bottoms to deck top."
+  },
+  "bounds": {
+    "rawEvaluatedBlender": {
+      "min": [
+        -3.067486524581909,
+        -1.7128582000732422,
+        -0.6358910202980042
+      ],
+      "max": [
+        3.0678906440734863,
+        1.6186186075210571,
+        1.5310829877853394
+      ],
+      "size": [
+        6.1353771686553955,
+        3.3314768075942993,
+        2.1669740080833435
+      ]
+    },
+    "finalHighBlenderMeters": {
+      "min": [
+        -2.999802589416504,
+        -1.675063967704773,
+        0.0
+      ],
+      "max": [
+        3.000197649002075,
+        1.5829038619995117,
+        2.119159698486328
+      ],
+      "size": [
+        6.000000238418579,
+        3.2579678297042847,
+        2.119159698486328
+      ]
+    },
+    "finalLowBlenderMeters": {
+      "min": [
+        -2.999802589416504,
+        -1.675241470336914,
+        0.0
+      ],
+      "max": [
+        3.000197649002075,
+        1.5829038619995117,
+        2.119159698486328
+      ],
+      "size": [
+        6.000000238418579,
+        3.258145332336426,
+        2.119159698486328
+      ]
+    },
+    "finalHighGLTFMeters": {
+      "min": [
+        -2.999802589416504,
+        0.0,
+        -1.5829038619995117
+      ],
+      "max": [
+        3.000197649002075,
+        2.119159698486328,
+        1.675063967704773
+      ],
+      "size": [
+        6.000000238418579,
+        2.119159698486328,
+        3.2579678297042847
+      ]
+    }
+  },
+  "sourceStats": {
+    "meshObjects": 100,
+    "triangles": 146890,
+    "explicitMaterials": 11,
+    "implicitDefaultMaterials": 1,
+    "drawCalls": 143,
+    "trianglesUnmodifiedBlender": 146890,
+    "textures": 11
+  },
+  "outputs": {
+    "high": {
+      "file": "high.glb",
+      "bytes": 8348664,
+      "sha256": "fc92b99f07c6cb46d97a5f0f9aad104685255243c44b101a027030cd797378d2",
+      "triangles": 146890,
+      "vertices": 176827,
+      "meshCount": 1,
+      "nodeCount": 2,
+      "materialCount": 12,
+      "drawCalls": 12,
+      "textureCount": 11,
+      "embeddedTextureBytes": 1792675,
+      "vertexAttributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_unlit"
+      ],
+      "extensionsRequired": [],
+      "cameraCount": 0,
+      "hasLights": false
+    },
+    "low": {
+      "file": "low.glb",
+      "bytes": 5444136,
+      "sha256": "846634ccd64dc4681c9fb3f0329afea81bfe53d80a6c19658618f53f81d99968",
+      "triangles": 70699,
+      "vertices": 100347,
+      "meshCount": 1,
+      "nodeCount": 2,
+      "materialCount": 12,
+      "drawCalls": 12,
+      "textureCount": 11,
+      "embeddedTextureBytes": 1792675,
+      "vertexAttributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "extensionsUsed": [
+        "KHR_materials_unlit"
+      ],
+      "extensionsRequired": [],
+      "cameraCount": 0,
+      "hasLights": false
+    },
+    "collision": {
+      "file": "collision.glb",
+      "bytes": 3320,
+      "sha256": "34c8073a9711737774628efe4eeffc5760eef3e17400b14ff8a6daaaf646f308",
+      "triangles": 12,
+      "vertices": 24,
+      "meshCount": 1,
+      "nodeCount": 2,
+      "materialCount": 0,
+      "drawCalls": 1,
+      "textureCount": 0,
+      "embeddedTextureBytes": 0,
+      "vertexAttributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "extensionsUsed": [],
+      "extensionsRequired": [],
+      "cameraCount": 0,
+      "hasLights": false
+    },
+    "blend": {
+      "file": "source.blend",
+      "bytes": 12544997,
+      "sha256": "c344028ebf766c8b3f23fb16be83b785b8310072a19a99716fdeeb179020b729",
+      "metricUnitScale": 1.0,
+      "collections": [
+        "SOURCE_PARTS",
+        "LOD_HIGH",
+        "LOD_LOW",
+        "COLLISION",
+        "PREVIEW_STUDIO",
+        "ANCHOR"
+      ],
+      "allUsedFileImagesPacked": true
+    },
+    "preview": {
+      "file": "preview.png",
+      "bytes": 2919405,
+      "resolution": [
+        1600,
+        1200
+      ],
+      "renderer": "Blender Cycles CPU, 48 samples, no denoising",
+      "content": "Actual HIGH mesh under neutral studio lighting; camera, lights, and floor are excluded from all GLBs."
+    }
+  },
+  "optimization": {
+    "highGeometry": "All evaluated NASA geometry retained; original named source parts remain editable in SOURCE_PARTS.",
+    "encoding": "Decoder-free GLB: no Draco or meshopt compression. NASA's original GLB uses Draco and optional WebP images, so original and exported file sizes are not like-for-like measures of geometry complexity.",
+    "texturePolicy": "Both LODs retain the same eleven byte-identical NASA JPEG source textures at their original 256, 512, or 1024 pixel dimensions. No texture resolution reduction.",
+    "attributePolicy": "Original color attributes were measured and are constant white. Redundant COLOR_0 and COLOR_1 are omitted from exports; POSITION, NORMAL, and TEXCOORD_0 are retained.",
+    "lowGeometry": "Selective collapse decimation of dense deck and instruments. All legs, solar arrays, and small parts retained without geometry reduction.",
+    "triangleReductionPercent": 51.86942610116414,
+    "drawCallReductionPercent": 91.6083916083916,
+    "materialConsolidation": "12 material primitives including explicit equivalent of source glTF default material. No texture atlasing or rebaking.",
+    "perPartReduction": [
+      {
+        "part": "cable_02",
+        "sourceTriangles": 24,
+        "lowTriangles": 24,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "deck",
+        "sourceTriangles": 76434,
+        "lowTriangles": 17579,
+        "ratioRequested": 0.23
+      },
+      {
+        "part": "ICC",
+        "sourceTriangles": 1190,
+        "lowTriangles": 809,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "pressure_inlet",
+        "sourceTriangles": 498,
+        "lowTriangles": 498,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "RISE_antennas",
+        "sourceTriangles": 772,
+        "lowTriangles": 523,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "TWINS",
+        "sourceTriangles": 1356,
+        "lowTriangles": 922,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "lens_cap_ICC",
+        "sourceTriangles": 328,
+        "lowTriangles": 328,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "SEIS",
+        "sourceTriangles": 1828,
+        "lowTriangles": 1243,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "WTS",
+        "sourceTriangles": 9690,
+        "lowTriangles": 2907,
+        "ratioRequested": 0.3
+      },
+      {
+        "part": "WTS_boot",
+        "sourceTriangles": 1560,
+        "lowTriangles": 1060,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "WTS_leg_left",
+        "sourceTriangles": 258,
+        "lowTriangles": 258,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "WTS_leg_right",
+        "sourceTriangles": 258,
+        "lowTriangles": 258,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "WTS_leg_front",
+        "sourceTriangles": 258,
+        "lowTriangles": 258,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "HP3_v3d_baked",
+        "sourceTriangles": 2945,
+        "lowTriangles": 1325,
+        "ratioRequested": 0.45
+      },
+      {
+        "part": "cable_01",
+        "sourceTriangles": 480,
+        "lowTriangles": 480,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "UHF_antenna",
+        "sourceTriangles": 690,
+        "lowTriangles": 469,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "leg_b",
+        "sourceTriangles": 5862,
+        "lowTriangles": 5862,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "leg_l",
+        "sourceTriangles": 5862,
+        "lowTriangles": 5862,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "leg_r",
+        "sourceTriangles": 5862,
+        "lowTriangles": 5862,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "arm_01",
+        "sourceTriangles": 1115,
+        "lowTriangles": 758,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "arm_02",
+        "sourceTriangles": 3585,
+        "lowTriangles": 1613,
+        "ratioRequested": 0.45
+      },
+      {
+        "part": "arm_03",
+        "sourceTriangles": 3171,
+        "lowTriangles": 1425,
+        "ratioRequested": 0.45
+      },
+      {
+        "part": "IDC",
+        "sourceTriangles": 1770,
+        "lowTriangles": 1203,
+        "ratioRequested": 0.68
+      },
+      {
+        "part": "grapple",
+        "sourceTriangles": 3492,
+        "lowTriangles": 1571,
+        "ratioRequested": 0.45
+      },
+      {
+        "part": "claw_01",
+        "sourceTriangles": 170,
+        "lowTriangles": 170,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "claw_02",
+        "sourceTriangles": 170,
+        "lowTriangles": 170,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "claw_03",
+        "sourceTriangles": 170,
+        "lowTriangles": 170,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "claw_04",
+        "sourceTriangles": 170,
+        "lowTriangles": 170,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "claw_05",
+        "sourceTriangles": 170,
+        "lowTriangles": 170,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "knob",
+        "sourceTriangles": 152,
+        "lowTriangles": 152,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "lens_cap_IDC",
+        "sourceTriangles": 328,
+        "lowTriangles": 328,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "shovel",
+        "sourceTriangles": 166,
+        "lowTriangles": 166,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l_root",
+        "sourceTriangles": 628,
+        "lowTriangles": 628,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.004",
+        "sourceTriangles": 1287,
+        "lowTriangles": 1287,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.019",
+        "sourceTriangles": 551,
+        "lowTriangles": 551,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.001",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.034",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.065",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.064",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.035",
+        "sourceTriangles": 329,
+        "lowTriangles": 329,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.063",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.062",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.036",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.061",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.060",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.037",
+        "sourceTriangles": 281,
+        "lowTriangles": 281,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.059",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.058",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.020",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.021",
+        "sourceTriangles": 329,
+        "lowTriangles": 329,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.031",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.057",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.056",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.032",
+        "sourceTriangles": 281,
+        "lowTriangles": 281,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.055",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.054",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l.033",
+        "sourceTriangles": 1975,
+        "lowTriangles": 1975,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.053",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.052",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.051",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.050",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.049",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.048",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.047",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.046",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_l_rod",
+        "sourceTriangles": 156,
+        "lowTriangles": 156,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_r_rod",
+        "sourceTriangles": 156,
+        "lowTriangles": 156,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "panel_r_root",
+        "sourceTriangles": 628,
+        "lowTriangles": 628,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.026",
+        "sourceTriangles": 1273,
+        "lowTriangles": 1273,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.071",
+        "sourceTriangles": 551,
+        "lowTriangles": 551,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.002",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.070",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.069",
+        "sourceTriangles": 329,
+        "lowTriangles": 329,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.068",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.067",
+        "sourceTriangles": 281,
+        "lowTriangles": 281,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.079",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.080",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.081",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.082",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.083",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.084",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.085",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.086",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.072",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.073",
+        "sourceTriangles": 329,
+        "lowTriangles": 329,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.074",
+        "sourceTriangles": 343,
+        "lowTriangles": 343,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.075",
+        "sourceTriangles": 281,
+        "lowTriangles": 281,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.066",
+        "sourceTriangles": 1989,
+        "lowTriangles": 1989,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.097",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.095",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.096",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.093",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.094",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.091",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.092",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.089",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.090",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.087",
+        "sourceTriangles": 56,
+        "lowTriangles": 56,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.088",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      },
+      {
+        "part": "Cube.078",
+        "sourceTriangles": 32,
+        "lowTriangles": 32,
+        "ratioRequested": 1.0
+      }
+    ]
+  },
+  "textures": [
+    {
+      "file": "source/textures/InSIGHT_tex_02.jpg",
+      "name": "NASA_InSIGHT_tex_02",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 166848,
+      "sha256": "d426f45aaa3ba4d42ea93644ce515ea4e351124fd1005bba87a9ae8636168a93",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_tex_01.jpg",
+      "name": "NASA_InSIGHT_tex_01",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 169694,
+      "sha256": "b5f5999a579bfde7a3664444f6591717d2e3c2bb6ef7cac449536c65c3277682",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_08.jpg",
+      "name": "NASA_InSIGHT_AO_08",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 326760,
+      "sha256": "8c617ba727c3281e037533985a2d60701cce6810af8721d479ae4f5fcbe6ac32",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_06.jpg",
+      "name": "NASA_InSIGHT_AO_06",
+      "width": 512,
+      "height": 512,
+      "bytes": 63287,
+      "sha256": "9d5acf34b93c186c6c416d282d0d7ed6ee057c2a076aabb71d35f1a217dc8769",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_01.jpg",
+      "name": "NASA_InSIGHT_AO_01",
+      "width": 512,
+      "height": 512,
+      "bytes": 66234,
+      "sha256": "b60e60569b54624cc3ad84bf5d53a377d36879c3fe0c0b3dfc17bc8df617fa8b",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_02.jpg",
+      "name": "NASA_InSIGHT_AO_02",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 391039,
+      "sha256": "f36e213913de0f19b0d50bfa0b6a90859b0585c0c437d1712dc4665e04c2c1cc",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/foil_silver_ramp.jpg",
+      "name": "NASA_foil_silver_ramp",
+      "width": 256,
+      "height": 256,
+      "bytes": 6091,
+      "sha256": "e90f49d190175cb00c5b358d100190f031be090653d624e95727b5e4b98d67b2",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_05.jpg",
+      "name": "NASA_InSIGHT_AO_05",
+      "width": 512,
+      "height": 512,
+      "bytes": 27193,
+      "sha256": "2ee321894fe03b71f527ac86239dedc2fc0b6bbc34ef195e2306b072d9515e39",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_04.jpg",
+      "name": "NASA_InSIGHT_AO_04",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 335525,
+      "sha256": "28ffc8e5275ec3680ed92fb3ec13348ecfae13d3f295510112efcbd42ca097a3",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_03.jpg",
+      "name": "NASA_InSIGHT_AO_03",
+      "width": 512,
+      "height": 512,
+      "bytes": 87009,
+      "sha256": "7f182b73739c081699e4d1b561f107a0714542cfd80eeb20522e586a14d6b85b",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    },
+    {
+      "file": "source/textures/InSIGHT_AO_07.jpg",
+      "name": "NASA_InSIGHT_AO_07",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 152995,
+      "sha256": "9922b1678c7f712b4df62d0919db4213ca06aa8296a811722cedf461badd1e22",
+      "role": "NASA supplied base color with baked shading / ambient occlusion"
+    }
+  ],
+  "collision": {
+    "assetId": "insight",
+    "type": "AABB",
+    "units": "meters",
+    "anchor": "InSight_ROOT at ground center",
+    "padding": {
+      "horizontalMeters": 0.015,
+      "topMeters": 0.015,
+      "belowGroundMeters": 0
+    },
+    "blender": {
+      "axisConvention": "+Z up",
+      "min": [
+        -3.014802589416504,
+        -1.6900639677047729,
+        0.0
+      ],
+      "max": [
+        3.0151976490020753,
+        1.5979038619995116,
+        2.1341596984863282
+      ],
+      "center": [
+        0.00019752979278564453,
+        -0.046080052852630615,
+        1.0670798492431641
+      ],
+      "size": [
+        6.030000238418579,
+        3.2879678297042845,
+        2.1341596984863282
+      ]
+    },
+    "gltf": {
+      "axisConvention": "+Y up; (x,y,z)=(Blender x,Blender z,-Blender y)",
+      "min": [
+        -3.014802589416504,
+        0.0,
+        -1.5979038619995116
+      ],
+      "max": [
+        3.0151976490020753,
+        2.1341596984863282,
+        1.6900639677047729
+      ],
+      "center": [
+        0.00019752979278564453,
+        1.0670798492431641,
+        0.046080052852630615
+      ],
+      "size": [
+        6.030000238418579,
+        2.1341596984863282,
+        3.2879678297042845
+      ]
+    },
+    "usage": "Conservative broad-phase / placement volume for the complete deployed configuration. Empty spaces below arrays and around the arm are deliberately included."
+  },
+  "knownLimitations": [
+    "This is NASA's visualization mesh, not engineering CAD; dimension calibration does not establish engineering tolerances.",
+    "The shown instruments remain on the deck. This is the source's pre-instrument-deployment landed configuration, not the later operating configuration with SEIS and HP3 on Mars.",
+    "NASA base-color textures contain baked shading and ambient occlusion. These are retained; they are not physically separated albedo/roughness/metalness maps.",
+    "The foil material retains the source GLB's unlit shading, and original missing-material primitives use the glTF default appearance.",
+    "One uniform scale is calibrated to the published 6.00 m solar span; other mesh proportions remain the supplied source proportions.",
+    "LOW reduces fine deck/instrument curvature and surface geometry; use HIGH for close inspection.",
+    "The conservative AABB collision volume contains empty space around appendages and below the solar arrays.",
+    "Exports are static deployed geometry without articulation or animation. The archived NASA Blender original retains its original hierarchy."
+  ],
+  "rebuild": {
+    "script": "scripts/build_asset.py",
+    "command": "blender --background --threads 4 --python scripts/build_asset.py",
+    "testedBlenderVersion": "4.3.2"
+  }
+}

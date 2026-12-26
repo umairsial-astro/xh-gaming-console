@@ -16,7 +16,7 @@ const closeGeo=(g,site)=>{assert(Math.abs(g.latitudeDeg-site.lat)<1e-7);assert(d
 const flush=()=>new Promise(r=>setImmediate(r));async function idle(s){for(let i=0;i<100&&s.pending;i++)await flush();assert(!s.pending,'stream still pending');}
 test('all nine canonical historical labels round-trip through home, distant, dateline and near-polar tangent frames; rounded markers remain approximate',()=>{
  for(const frame of [null,frameAt(-4.5,138),frameAt(48,134),frameAt(0,179.9),frameAt(70,-120)]){
-  activateGroundFrame(frame);const records=chartHistoricalRecords();assert.equal(records.length,9);assert.equal(records.filter(s=>s.approximate).length,7);assert.equal(chartHistoricalRecords({includeRounded:false}).length,2);for(const s of records){closeGeo(groundCoordinates(frame,s.x,s.z),s);assert.equal(s.lat,MARS_HISTORICAL_SITES.find(v=>v.id===s.id).lat);}
+  activateGroundFrame(frame);const records=chartHistoricalRecords();assert.equal(records.length,9);assert.equal(records.filter(s=>s.approximate).length,4);assert.equal(chartHistoricalRecords({includeRounded:false}).length,5);for(const s of records){closeGeo(groundCoordinates(frame,s.x,s.z),s);assert.equal(s.lat,MARS_HISTORICAL_SITES.find(v=>v.id===s.id).lat);}
  }activateGroundFrame(null);
 });
 test('canonical optical geographic coverage and exact source terrain vertices, across active origin and LOD',()=>{

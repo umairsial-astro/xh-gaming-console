@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.0.0",
+  "prepared_date": "2026-12-26",
+  "pack_credits": {
+    "original_insight_model": "NASA/Brian E. Kumanchik",
+    "original_viking_model": "NASA/Michael D. Carbajal",
+    "adaptation": "Original NASA source geometry adapted for this asset pack: format conversion, uniform scaling, optimization, collision proxies, and previews. These adaptations are not NASA-reviewed engineering products.",
+    "endorsement": "NASA, JPL, Caltech and the original contributors do not endorse this pack.",
+    "license_handling": "Keep original source credits/notices. Consult the linked NASA guidelines. No blanket relicensing of original materials is asserted."
+  },
+  "scope": {
+    "eligible_geometry_families": [
+      "insight",
+      "viking"
+    ],
+    "omitted_geometry": [
+      "pathfinder",
+      "sojourner"
+    ],
+    "omission_basis": "Authentic reusable original NASA meshes were not located for Pathfinder or Sojourner during the official catalog/repository search for this pack; this is not a claim that none exist anywhere.",
+    "geometry_measurements": "Published hardware dimensions below are reference facts. Export bounds, applied scales, triangle counts and collision proxy measurements belong in the asset build metadata.",
+    "repository_links": "Read-only provenance links to the official NASA source mirror. This pack is delivered as files; these references do not authorize or indicate a push."
+  },
+  "sources": [
+    {
+      "id": "insight_model",
+      "title": "InSight Cruise Lander",
+      "publisher": "NASA Science 3D Resources",
+      "role": "original_geometry",
+      "url": "https://science.nasa.gov/3d-resources/insight-cruise-lander/",
+      "credit": "NASA/Brian E. Kumanchik",
+      "download_url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/insight-cruise-lander/InSight%20Cruise%20Lander%20%28arm%20deployed%29.glb",
+      "official_mirror_url": "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/InSight%20Cruise%20Lander",
+      "source_state": "Landed configuration with panels and arm deployed, before deployment of seismometer and heat probe.",
+      "reuse_policy_ids": [
+        "nasa_3d_hub",
+        "nasa_media_policy"
+      ],
+      "notes": "Credit and state copied as facts from the official catalog. Exact packaged file hashes and conversion choices belong in build provenance.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "viking_model",
+      "title": "Viking Lander",
+      "publisher": "NASA Science 3D Resources",
+      "role": "original_geometry",
+      "url": "https://science.nasa.gov/3d-resources/viking-lander/",
+      "credit": "NASA/Michael D. Carbajal",
+      "download_url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/model/viking-lander/Viking%20Lander.glb",
+      "official_mirror_url": "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Viking%20Lander",
+      "source_state": "Shared Viking lander visualization; the catalog associates it with Viking 1 and describes both missions.",
+      "reuse_policy_ids": [
+        "nasa_3d_hub",
+        "nasa_media_policy"
+      ],
+      "notes": "The same source geometry may represent both mission exhibits. It is not evidence for separate mission-specific poses.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "ode_sites",
+      "title": "ODE Supported Existing and Proposed Landing Sites",
+      "publisher": "NASA PDS Geosciences Node, Washington University in St. Louis",
+      "role": "landing_coordinates",
+      "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm",
+      "source_reference": "Folkner et al., Interior Structure and Seasonal Mass Redistribution of Mars from Radio Tracking of Mars Pathfinder, Science 278, 1749-1752 (1997).",
+      "facts": {
+        "viking_1": {
+          "latitude_deg_north": 22.269,
+          "longitude_deg_east": 312.049
+        },
+        "viking_2": {
+          "latitude_deg_north": 47.668,
+          "longitude_deg_east": 134.28
+        },
+        "pathfinder": {
+          "latitude_deg_north": 19.095,
+          "longitude_deg_east": 326.747
+        }
+      },
+      "limitation": "The page does not state an exact datum realization or numerical absolute uncertainty for these entries.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "ode_frame",
+      "title": "ODE Search Page: Find by Product Latitude / Longitude",
+      "publisher": "NASA PDS Geosciences Node",
+      "role": "coordinate_convention",
+      "url": "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Web_Interface/Data_Products_Search_Tab/Search_Page.htm",
+      "facts": [
+        "Mars ODE uses areocentric latitude, positive north.",
+        "Areocentric longitude increases east."
+      ],
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "insight_location",
+      "title": "Location and Setting of the Mars InSight Lander, Instruments, and Landing Site",
+      "authors": "Golombek et al.",
+      "publisher": "Earth and Space Science / American Geophysical Union",
+      "publication_year": 2020,
+      "doi": "10.1029/2020EA001248",
+      "role": "cartographic_localization",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020EA001248",
+      "facts": {
+        "latitude_deg_north": 4.50238417,
+        "longitude_deg_east": 135.6234469,
+        "elevation_relative_to_local_mars_geoid_m": -2613.426
+      },
+      "frame": "IAU/IAG 2000, planetocentric, positive east, MOLA-tied",
+      "limitation": "The approximately 220 m cartographic/radio-solution offset discussed in the paper is not a symmetric guaranteed error bound.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "insight_location_archive",
+      "title": "Archival full text of Golombek et al. 2020EA001248",
+      "publisher": "PubMed Central / U.S. National Library of Medicine",
+      "role": "primary_paper_archive",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7583488/",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "insight_dimensions",
+      "title": "InSight Landing Press Kit: Quick Facts",
+      "publisher": "NASA/JPL-Caltech",
+      "role": "hardware_reference_dimensions",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/insight/landing/facts/",
+      "published_hardware_dimensions_m": {
+        "solar_arrays_deployed_span": 6.0,
+        "deck_width": 1.56,
+        "ground_to_deck_height_range": [
+          0.83,
+          1.08
+        ],
+        "robotic_arm_length": 1.8
+      },
+      "scope_note": "Ground-to-deck height is not total spacecraft height. Landing coordinates in this prelanding press kit describe the target region, not actual touchdown.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "viking_dimensions",
+      "title": "NASA Historical Data Book, Volume III, Table 3-121: Viking I Characteristics",
+      "publisher": "NASA",
+      "role": "hardware_reference_dimensions",
+      "url": "https://www.nasa.gov/wp-content/uploads/static/history/SP-4012/vol3/table3.121.htm",
+      "published_hardware_dimensions_m": {
+        "widest_lander_diameter": 3.02,
+        "lander_height": 2.13
+      },
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "viking_presskit",
+      "title": "Viking Encounter Press Kit, Viking Lander section",
+      "publisher": "NASA",
+      "role": "hardware_component_reference_dimensions",
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/09/viking-encounter-press-kit.pdf",
+      "location_in_document": "PDF page 97; printed page 94",
+      "published_hardware_dimensions_m": {
+        "footpad_diameter": 0.305,
+        "body_width": 1.5,
+        "body_depth": 0.46,
+        "landing_leg_length": 1.3
+      },
+      "scope_note": "Approximate historical hardware descriptions; not measured bounds of the GLB.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "sojourner_dimensions",
+      "title": "Mars Pathfinder Rover: Sojourner (1996)",
+      "publisher": "JPL Robotics / NASA/JPL-Caltech",
+      "role": "omitted_asset_hardware_and_mission_reference",
+      "url": "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/pathfinder/",
+      "published_hardware_dimensions_m": {
+        "length": 0.65,
+        "width": 0.48,
+        "height": 0.3
+      },
+      "mass_kg": 10.5,
+      "scope_note": "Scientific reference only. No Sojourner geometry is provided.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "pathfinder_dimensions",
+      "title": "Mars 1996 Launch Press Kit: Quick Facts",
+      "publisher": "NASA/JPL",
+      "role": "omitted_asset_hardware_reference",
+      "url": "https://www.jpl.nasa.gov/news/press_kits/m96pkt.pdf",
+      "published_hardware_dimensions_m": {
+        "folded_tetrahedral_lander_height": 0.9
+      },
+      "scope_note": "This folded height is not the deployed petal span; no deployed overall span is asserted.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "pathfinder_archive",
+      "title": "Mars Pathfinder Lander Description",
+      "publisher": "NASA PDS / JPL",
+      "role": "omitted_asset_configuration_reference",
+      "url": "https://planetarydata.jpl.nasa.gov/img/data/mpfl-m-imp-2-edr-v1.0/mpim_0001/document/insthost.htm",
+      "published_hardware_dimensions_m": {
+        "aeroshell_diameter": 2.65
+      },
+      "scope_note": "The aeroshell diameter is not the deployed lander footprint.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "usgs_frame",
+      "title": "Gazetteer of Planetary Nomenclature: Mars coordinate systems",
+      "publisher": "USGS Astrogeology",
+      "role": "coordinate_frame_background",
+      "url": "https://planetarynames.wr.usgs.gov/Page/MARS/system",
+      "facts": [
+        "Pre-2002 Mars maps commonly used planetographic latitude and west-positive longitude.",
+        "Modern Mars mapping convention uses planetocentric latitude and east-positive longitude."
+      ],
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "viking_historical",
+      "title": "Archive of Viking Lander 1 and 2 EDR Images: Volume Information",
+      "publisher": "NASA PDS / JPL",
+      "role": "historical_coordinate_alternative",
+      "url": "https://planetarydata.jpl.nasa.gov/w10n/viking_lander/vl_0002/document/volinfo.htm",
+      "historical_planetographic_coordinates": {
+        "viking_1": {
+          "latitude_deg_north": 22.48,
+          "longitude_deg_west": 47.968
+        },
+        "viking_2": {
+          "latitude_deg_north": 47.967,
+          "longitude_deg_west": 225.737
+        }
+      },
+      "scope_note": "Do not substitute these planetographic latitudes directly for the default planetocentric values.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "viking_mission",
+      "title": "Viking Project",
+      "publisher": "NASA Science",
+      "role": "rounded_mission_coordinate_alternative",
+      "url": "https://science.nasa.gov/mission/viking/",
+      "planetocentric_coordinates": {
+        "viking_1": {
+          "latitude_deg_north": 22.27,
+          "longitude_deg_east": 312.05
+        },
+        "viking_2": {
+          "latitude_deg_north": 47.64,
+          "longitude_deg_east": 134.29
+        }
+      },
+      "scope_note": "Retained as a documented difference between official publications; these are not the selected defaults.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "new_location_research",
+      "title": "Updated Mars Orientation and Gravity Field and Indication of Decadal Changes in Rotation Rate",
+      "authors": "Konopliv et al.",
+      "publisher": "The Planetary Science Journal / American Astronomical Society",
+      "publication_date": "2026-09-14",
+      "doi": "10.3847/PSJ/ae9ba7",
+      "role": "coordinate_alternatives_and_frame_uncertainty",
+      "url": "https://iopscience.iop.org/article/10.3847/PSJ/ae9ba7",
+      "location_in_document": "Table 7",
+      "hirise_mola_tied_estimates": {
+        "viking_1": {
+          "latitude_deg_north": 22.2692,
+          "longitude_deg_east_signed": -47.9505,
+          "longitude_deg_east_0_360": 312.0495
+        },
+        "pathfinder": {
+          "latitude_deg_north": 19.0979,
+          "longitude_deg_east_signed": -33.2529,
+          "longitude_deg_east_0_360": 326.7471
+        },
+        "insight": {
+          "latitude_deg_north": 4.4988,
+          "longitude_deg_east_signed": 135.618,
+          "longitude_deg_east_0_360": 135.618
+        }
+      },
+      "reported_cartographic_frame_tie_uncertainty_m": [
+        100,
+        300
+      ],
+      "scope_note": "Alternative cartographic estimates, not selected defaults. Do not mix with the distinct DSN/MRO120G solutions also present in Table 7.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "nasa_3d_hub",
+      "title": "NASA 3D Resources",
+      "publisher": "NASA Science",
+      "role": "official_asset_catalog_and_reuse_statement",
+      "url": "https://science.nasa.gov/3d-resources/",
+      "reuse_summary": "The official hub makes its assets available to download and use and points to NASA media usage guidelines.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "nasa_media_policy",
+      "title": "NASA Images and Media Usage Guidelines",
+      "publisher": "NASA",
+      "role": "reuse_guidance",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "reuse_summary": "NASA media guidance expressly covers polygon and texture data. It permits factual educational/informational use with source acknowledgement, subject to identified third-party material and branding restrictions. Do not imply agency endorsement or assign a new blanket CC0 license to all source materials.",
+      "checked_date": "2026-12-26"
+    },
+    {
+      "id": "jpl_image_policy",
+      "title": "JPL Image Use Policy",
+      "publisher": "NASA/JPL-Caltech",
+      "role": "reference_image_reuse_guidance",
+      "url": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+      "reuse_summary": "For JPL public-site imagery, preserve the caption credit or default Courtesy NASA/JPL-Caltech credit; observe special cases and do not imply endorsement. This is supporting image guidance, not a substitute for model-specific notices.",
+      "checked_date": "2026-12-26"
+    }
+  ]
+}

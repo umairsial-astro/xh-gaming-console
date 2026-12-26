@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: verified development build 0.10.48; 0.10.49 natural walking, hovercar blue boost and suit breath under integration. Do not register a game card until release gates are met.
+Status: verified development build 0.10.49; 0.10.50 Astra game speed/hold warning and Mars historical assets under integration. Do not register a game card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -152,3 +152,6 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 ### 0.10.9 Carrier, docking and hovercar
 - Clear license-separated original carrier shell, independent corridor/control/crew/dock and actual aperture at corrected endcap, dedicated garage supports simultaneous hovercar and Surveyor.
 - Test actual source geometry, walking/control/garage doors, orbit dock and undock, hovercar travel/return, saved visit state and exact terrain return. Browser end-to-end and physical GPU/mobile validation required.
+
+
+.50 verification: historical source geometry/marker tests, 1–10x manual speed & V hold plus fictional edge warning, accessible native speed select and warning checked in desktop and mobile fixture; physical-phone GPU comparison pending.

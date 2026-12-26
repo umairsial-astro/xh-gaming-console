@@ -1,0 +1,158 @@
+{
+  "schema": "mars-historical-landers/1.0",
+  "prepared_date": "2026-12-26",
+  "title": "Mars Historical Landers",
+  "units": "metres",
+  "glb_up_axis": "+Y",
+  "blender_up_axis": "+Z",
+  "coordinate_mapping": "Blender [x,y,z] maps to glTF [x,z,-y]",
+  "use": "Stationary historical exhibits; asset package only",
+  "source_geometry_families": 2,
+  "eligible_exhibit_records": [
+    "insight",
+    "viking_1",
+    "viking_2"
+  ],
+  "omitted_records": [
+    "pathfinder",
+    "sojourner"
+  ],
+  "omission_reason": "No authentic reusable official NASA mesh located in sources checked; no substitute created.",
+  "assets": {
+    "insight": {
+      "metadata": "assets/insight/asset_metadata.json",
+      "editable_blender": "assets/insight/source.blend",
+      "high": {
+        "path": "assets/insight/high.glb",
+        "bytes": 8348664,
+        "sha256": "fc92b99f07c6cb46d97a5f0f9aad104685255243c44b101a027030cd797378d2",
+        "triangles": 146890,
+        "draw_calls": 12,
+        "materials": 12,
+        "textures": 11,
+        "extensions_used": [
+          "KHR_materials_unlit"
+        ],
+        "node_names": [
+          "InSight_HIGH",
+          "InSight_ROOT"
+        ]
+      },
+      "low": {
+        "path": "assets/insight/low.glb",
+        "bytes": 5444136,
+        "sha256": "846634ccd64dc4681c9fb3f0329afea81bfe53d80a6c19658618f53f81d99968",
+        "triangles": 70699,
+        "draw_calls": 12,
+        "materials": 12,
+        "textures": 11,
+        "extensions_used": [
+          "KHR_materials_unlit"
+        ],
+        "node_names": [
+          "InSight_LOW",
+          "InSight_ROOT"
+        ]
+      },
+      "collision": {
+        "glb": "assets/insight/collision.glb",
+        "bounds": "assets/insight/collision.json"
+      },
+      "preview": "assets/insight/preview.png"
+    },
+    "viking": {
+      "metadata": "assets/viking/asset_metadata.json",
+      "editable_blender": "assets/viking/source.blend",
+      "high": {
+        "path": "assets/viking/high.glb",
+        "bytes": 1169300,
+        "sha256": "957463edbbbb99db2f8a15d1fcaa7a25b1c417dda147ee22fe8247f5c0a4e62d",
+        "triangles": 61771,
+        "draw_calls": 9,
+        "materials": 9,
+        "textures": 0,
+        "extensions_used": [],
+        "node_names": [
+          "VIKING_FOOT_CONTACT_1",
+          "VIKING_FOOT_CONTACT_2",
+          "VIKING_FOOT_CONTACT_3",
+          "VIKING_GROUND_ANCHOR",
+          "Viking_HIGH",
+          "VIKING_ROOT"
+        ]
+      },
+      "low": {
+        "path": "assets/viking/low.glb",
+        "bytes": 513960,
+        "sha256": "66c828e19a565665336bc1ca6df4fd7f5558c13a25b5b82dc2a416ab88a7b5fc",
+        "triangles": 25604,
+        "draw_calls": 9,
+        "materials": 9,
+        "textures": 0,
+        "extensions_used": [],
+        "node_names": [
+          "VIKING_FOOT_CONTACT_1",
+          "VIKING_FOOT_CONTACT_2",
+          "VIKING_FOOT_CONTACT_3",
+          "VIKING_GROUND_ANCHOR",
+          "Viking_LOW",
+          "VIKING_ROOT"
+        ]
+      },
+      "collision": {
+        "glb": "assets/viking/collision.glb",
+        "bounds": "assets/viking/collision.json"
+      },
+      "preview": "assets/viking/preview.png"
+    }
+  },
+  "placement_presets": [
+    {
+      "exhibit_id": "insight",
+      "asset_family": "insight",
+      "latitude_deg_planetocentric": 4.502384,
+      "longitude_deg_east_0_360": 135.623447,
+      "longitude_deg_east_signed": 135.623447,
+      "uniform_model_scale": 1.0,
+      "high_glb": "assets/insight/high.glb",
+      "low_glb": "assets/insight/low.glb",
+      "placement_mode": "terrain_snap",
+      "historical_heading_degrees": null,
+      "coordinate_details": "metadata/landing_sites.json#insight"
+    },
+    {
+      "exhibit_id": "viking_1",
+      "asset_family": "viking",
+      "latitude_deg_planetocentric": 22.269,
+      "longitude_deg_east_0_360": 312.049,
+      "longitude_deg_east_signed": -47.951,
+      "uniform_model_scale": 1.0,
+      "high_glb": "assets/viking/high.glb",
+      "low_glb": "assets/viking/low.glb",
+      "placement_mode": "terrain_snap",
+      "historical_heading_degrees": null,
+      "coordinate_details": "metadata/landing_sites.json#viking_1"
+    },
+    {
+      "exhibit_id": "viking_2",
+      "asset_family": "viking",
+      "latitude_deg_planetocentric": 47.668,
+      "longitude_deg_east_0_360": 134.28,
+      "longitude_deg_east_signed": 134.28,
+      "uniform_model_scale": 1.0,
+      "high_glb": "assets/viking/high.glb",
+      "low_glb": "assets/viking/low.glb",
+      "placement_mode": "terrain_snap",
+      "historical_heading_degrees": null,
+      "coordinate_details": "metadata/landing_sites.json#viking_2"
+    }
+  ],
+  "landing_sites": "metadata/landing_sites.json",
+  "sources": "metadata/sources.json",
+  "scientific_notes": "metadata/SCIENTIFIC_NOTES.md",
+  "source_search": "metadata/SOURCE_SEARCH.md",
+  "validation_report": "metadata/validation_report.json",
+  "blender_load_report": "metadata/blender_roundtrip.json",
+  "mars_scene_testing": "Not run in the target game; terrain product, historical heading and final placement must be checked there.",
+  "github_push_performed": false
+}
