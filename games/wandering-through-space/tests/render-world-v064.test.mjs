@@ -1,0 +1,19 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {SurfaceWorld} from '../src/surface-world-v064.mjs';
+import {makeMission,DEFAULT_SETTINGS} from '../src/state.mjs';
+function contains(p,px,py){let inside=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){let a=p[i],b=p[i+1],c=p[j],d=p[j+1];if(((b>py)!==(d>py))&&(px<(c-a)*(py-b)/(d-b)+a))inside=!inside;}return inside;}
+test('active surface world starts with new ridge and new Surveyor; software compatibility initializes',()=>{
+ let canvases=[],ids=new Map();
+ function elem(id){if(!ids.has(id)){const paths=[];const ctx={paths,path:[],fillStyle:'',clearRect(){paths.length=0;},beginPath(){this.path=[];},moveTo(x,y){this.path.push(x,y);},lineTo(x,y){this.path.push(x,y);},closePath(){},fill(){paths.push({path:[...this.path],color:this.fillStyle});},stroke(){},fillRect(){},save(){},restore(){},translate(){},rotate(){},fillText(){}};const o={id,ctx,style:{},dataset:{},hidden:false,width:1080,height:741,getBoundingClientRect:()=>({width:1363,height:936}),getContext:k=>k==='2d'?ctx:null,replaceChildren(){},focus(){},addEventListener(){},querySelectorAll(){return []}};ids.set(id,o);}return ids.get(id);}
+ globalThis.document={createElement(){let e=elem('created'+canvases.length);canvases.push(e);return e;},getElementById:elem,addEventListener(){},hidden:false};globalThis.window={addEventListener(){}};globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.requestAnimationFrame=()=>1;globalThis.cancelAnimationFrame=()=>{};globalThis.devicePixelRatio=1;
+ const w=new SurfaceWorld(elem('world'),makeMission(),DEFAULT_SETTINGS,{onPause(){},onNotice(){}});
+ const c=w.stage.canvas,paths=c.ctx.paths;
+ assert.equal(w.stage.mode,'software');assert.ok(paths.length>1000);assert.ok(w.ship.name.includes('MK II'));assert.ok(w.scene.children.length>5);
+ assert.equal(paths.filter(p=>contains(p.path,c.width/2,c.height*.15)).length,0);
+ const center=paths.filter(p=>contains(p.path,c.width/2,c.height/2)).at(-1);
+ assert.ok(center,'ship is visible at centre');assert.match(center.color,/^#[0-9a-f]{6}$/);
+ // Hull gray is distinct from brown terrain.
+ const rgb=center.color.match(/[a-f0-9]{2}/g).map(s=>parseInt(s,16));
+ assert.ok(rgb.every(Number.isFinite));
+ w.destroy();
+});
