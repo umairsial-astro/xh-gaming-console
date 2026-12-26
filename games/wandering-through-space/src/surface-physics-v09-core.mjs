@@ -1,0 +1,117 @@
+// Local terrain coordinates are metres. This unknown world and its environmental
+// constants are fictional; simulation mechanics are educational approximations.
+export const ENV=Object.freeze({id:'unknown-world-01',gravityMps2:3.92,temperatureK:238,pressurePa:780,solarDaySeconds:91200,radiusM:3_400_000,playClockRate:30,oxygenEVASeconds:6*3600,extentM:76,terrainSegments:64});
+export const SITES=Object.freeze({ship:{x:-2,z:-12,r:4.12,name:'Surveyor'},rover:{x:-10,z:-3,r:3.70,name:'Rover'},kit:{x:4,z:-6,r:.7,name:'Supply crate'},hab:{x:13,z:-12,r:3.8,name:'Habitat deployment site'}});
+export const ROVER=Object.freeze({radiusM:3.70,visualWidthM:4.1,visualLengthM:5.93,visualHeightM:3.98,maxSpeedMps:2.70,reverseMps:1.2,cabinReserveSeconds:6*3600});
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const f=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
+const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+export function shipSite(m){const f=m.surface?.flight;return {...SITES.ship,x:Number.isFinite(f?.x)?f.x:SITES.ship.x,z:Number.isFinite(f?.z)?f.z:SITES.ship.z,yaw:Number.isFinite(f?.heading)?f.heading:.14};}
+export function roverSite(m){const r=m.surface?.rover;return {...SITES.rover,x:r?.x??SITES.rover.x,z:r?.z??SITES.rover.z};}
+export function roverState(m){return m.surface.rover;}
+function canRoverMove(m,x,z){
+ if(Math.abs(x)>L-ROVER.radiusM-.5||Math.abs(z)>L-ROVER.radiusM-.5)return false;
+ for(const [id,base] of Object.entries(SITES)){const o=id==='ship'?shipSite(m):base;if(id==='rover'||id==='ship'&&m.surface?.flight?.altitudeM>8||id==='kit'&&m.surface.kitRecovered||id==='hab'&&!m.surface.habDeployed)continue;if(Math.hypot(x-o.x,z-o.z)<ROVER.radiusM+o.r+.30)return false;}
+ return true;
+}
+function normalizeRover(m){
+ const s=m.surface,value=s.rover&&typeof s.rover==='object'?s.rover:{};
+ const r={x:f(value.x,SITES.rover.x),z:f(value.z,SITES.rover.z),yawRad:wrap(f(value.yawRad,.45)),speedMps:0,chargePercent:clamp(f(value.chargePercent,100),0,100),cabinReserveSeconds:clamp(f(value.cabinReserveSeconds,ROVER.cabinReserveSeconds),0,ROVER.cabinReserveSeconds),driving:value.driving===true,wheelTravelM:f(value.wheelTravelM,0)};
+ if(!canRoverMove(m,r.x,r.z)){r.x=SITES.rover.x;r.z=SITES.rover.z;r.yawRad=.45;}
+ s.rover=r;return r;
+}
+export function rawTerrain(x,z){
+ const flat=1-Math.exp(-(x*x+z*z)/1500);
+ return flat*(.62*Math.sin(x*.17)*Math.cos(z*.19)+1.25*Math.sin(z*.071+x*.04)+.19*Math.sin(z*.53+x*.31)+.60*Math.sin(x*.095-z*.1))
+}
+const L=ENV.extentM,N=ENV.terrainSegments,DX=2*L/N;
+export function terrainHeight(x,z){
+ // Exact linear interpolation matching THREE.PlaneGeometry triangle topology.
+ const gx=clamp((x+L)/DX,0,N-1e-9),gz=clamp((z+L)/DX,0,N-1e-9),ix=Math.floor(gx),iz=Math.floor(gz),u=gx-ix,v=gz-iz;
+ const X=-L+ix*DX,Z=-L+iz*DX,a=rawTerrain(X,Z),b=rawTerrain(X+DX,Z),c=rawTerrain(X,Z+DX),d=rawTerrain(X+DX,Z+DX);
+ return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
+}
+export function ensureSurface(m){
+ const p=m.player;
+ m.phase='surface';m.simulationReady=true;
+ if(!m.surface||m.surface.schema!==1){m.surface={schema:1,kitRecovered:false,habDeployed:false,oxygenReserveSeconds:8*3600,velocityY:0,grounded:true};p.positionM=[0,terrainHeight(0,0),0];p.yawRad=0;p.pitchRad=0;}
+ const s=m.surface;s.oxygenReserveSeconds=clamp(f(s.oxygenReserveSeconds,8*3600),0,8*3600);s.kitRecovered=s.kitRecovered===true;s.habDeployed=s.habDeployed===true;s.velocityY=0;s.grounded=true;const rover=normalizeRover(m);
+ p.positionM[0]=clamp(f(p.positionM[0],0),-L+2,L-2);p.positionM[2]=clamp(f(p.positionM[2],0),-L+2,L-2);if(rover.driving){p.positionM[0]=rover.x;p.positionM[2]=rover.z;p.yawRad=rover.yawRad;p.pitchRad=0;}else{for(const site of [shipSite(m),roverSite(m)]){const dist=Math.hypot(p.positionM[0]-site.x,p.positionM[2]-site.z);if(dist<site.r+.3){const dx=dist>.001?(p.positionM[0]-site.x)/dist:0,dz=dist>.001?(p.positionM[2]-site.z)/dist:1;p.positionM[0]=site.x+dx*(site.r+.4);p.positionM[2]=site.z+dz*(site.r+.4);}}}p.positionM[1]=terrainHeight(p.positionM[0],p.positionM[2]);p.pitchRad=clamp(f(p.pitchRad,0),-1.38,1.38);p.yawRad=f(p.yawRad,0);
+ m.hab={...m.hab,deployed:s.habDeployed};
+ if(!Array.isArray(m.inventory))m.inventory=[];
+ return m;
+}
+export const distance=(p,site)=>Math.hypot(p[0]-site.x,p[2]-site.z);
+export function currentTarget(m){
+ const p=m.player.positionM,s=m.surface;if(s.rover?.driving)return 'rover-exit';
+ if(!s.kitRecovered&&distance(p,SITES.kit)<2.6)return 'recover';
+ if(s.kitRecovered&&!s.habDeployed&&distance(p,SITES.hab)<4.9)return 'deploy';
+ if(s.habDeployed&&distance(p,SITES.hab)<5.0)return 'refill';
+ if(distance(p,roverSite(m))<ROVER.radiusM+1.4)return 'rover';
+ if(distance(p,shipSite(m))<7.4)return 'inspect';
+ return null;
+}
+export function interact(m){
+ const s=m.surface;switch(currentTarget(m)){
+ case 'recover':s.kitRecovered=true;m.inventory.push({id:'hab-kit',name:'Habitat kit',conditionPercent:100});return 'Habitat kit recovered';
+ case 'deploy':{
+ const rs=roverSite(m);if(Math.hypot(rs.x-SITES.hab.x,rs.z-SITES.hab.z)<ROVER.radiusM+SITES.hab.r+.35)return 'Move rover clear of the habitat site before deploying';
+ s.habDeployed=true;m.hab.deployed=true;m.inventory=m.inventory.filter(x=>x.id!=='hab-kit');
+ // Prevent the deployed solid model from trapping a player standing on its footprint.
+ const p=m.player.positionM,o=SITES.hab,d=distance(p,o);
+ if(d<o.r+.45){const dx=d>1e-6?(p[0]-o.x)/d:1,dz=d>1e-6?(p[2]-o.z)/d:0;p[0]=o.x+dx*(o.r+.55);p[2]=o.z+dz*(o.r+.55);p[1]=terrainHeight(p[0],p[2]);}
+ return 'Habitat deployed';
+}
+ case 'refill':{const needed=(100-m.player.oxygenPercent)*ENV.oxygenEVASeconds/100,take=Math.min(needed,s.oxygenReserveSeconds);s.oxygenReserveSeconds-=take;m.player.oxygenPercent=clamp(m.player.oxygenPercent+take/ENV.oxygenEVASeconds*100,0,100);return take>.001?'Oxygen replenished':'No refill needed or reserve empty';}
+ case 'inspect':return 'Surveyor hull integrity '+Math.round(m.vehicle.conditionPercent)+'%';
+ case 'rover':{const r=s.rover;r.driving=true;r.speedMps=0;m.player.positionM=[r.x,terrainHeight(r.x,r.z),r.z];m.player.yawRad=r.yawRad;m.player.pitchRad=0;s.velocityY=0;s.grounded=true;return 'Rover boarded · W/S accelerate/reverse · A/D steer · Space brake';}
+ case 'rover-exit':{const r=s.rover;if(Math.abs(r.speedMps)>.22)return 'Brake to a stop before exiting';const rad=ROVER.radiusM+.65;for(const a of [r.yawRad+Math.PI/2,r.yawRad-Math.PI/2,r.yawRad+Math.PI,r.yawRad,0,Math.PI]){const x=r.x+Math.sin(a)*rad,z=r.z+Math.cos(a)*rad;if(canMove(m,x,z)){r.driving=false;r.speedMps=0;m.player.positionM=[x,terrainHeight(x,z),z];m.player.yawRad=r.yawRad;m.player.pitchRad=0;return 'Rover parked';}}return 'Exit blocked · reposition rover';}
+ default:return '';
+ }
+}
+function canMove(m,x,z){
+ if(Math.abs(x)>L-2||Math.abs(z)>L-2)return false;
+ for(const [id,base] of Object.entries(SITES)){const o=id==='rover'?roverSite(m):id==='ship'?shipSite(m):base;
+  if(id==='kit'&&m.surface.kitRecovered||id==='hab'&&!m.surface.habDeployed)continue;
+  if(id==='ship'){if(Math.hypot(x-o.x,z-o.z)<o.r+.24)return false;}
+  else if(Math.hypot(x-o.x,z-o.z)<o.r+.30)return false;
+ }return true;
+}
+export function stepSurface(m,input,dt){
+ if(!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0)return;
+ const p=m.player,s=m.surface;const v=p.positionM;if(s.rover?.driving){driveStep(m,input,dt);return;}
+ let F=clamp(f(input.forward,0),-1,1),R=clamp(f(input.right,0),-1,1),n=Math.hypot(F,R);
+ if(n>1){F/=n;R/=n;}
+ const speed=input.sprint?3.6:1.55;
+ const dx=(R*Math.cos(p.yawRad)-F*Math.sin(p.yawRad))*speed*dt,dz=(-F*Math.cos(p.yawRad)-R*Math.sin(p.yawRad))*speed*dt;
+ if(canMove(m,v[0]+dx,v[2]))v[0]+=dx;
+ if(canMove(m,v[0],v[2]+dz))v[2]+=dz;
+ let ground=terrainHeight(v[0],v[2]);
+ if(s.grounded){v[1]=ground;if(input.jump){s.grounded=false;s.velocityY=2.8;}}
+ if(!s.grounded){s.velocityY-=ENV.gravityMps2*dt;v[1]+=s.velocityY*dt;if(v[1]<=ground&&s.velocityY<0){v[1]=ground;s.velocityY=0;s.grounded=true;}}
+ const gameDt=ENV.playClockRate*dt;
+ m.elapsedSimulationSeconds+=gameDt;
+ m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/ENV.solarDaySeconds);
+ const rate=(!n?1:input.sprint?1.8:1.25)*(1+(100-p.suitPercent)/60+(100-p.helmetPercent)/45);
+ p.oxygenPercent=clamp(p.oxygenPercent-gameDt/ENV.oxygenEVASeconds*100*rate,0,100);
+ if(p.oxygenPercent<=0)p.healthPercent=clamp(p.healthPercent-gameDt/180*100,0,100);
+}
+function driveStep(m,input,dt){
+ const r=m.surface.rover,p=m.player,throttle=clamp(f(input.forward,0),-1,1),steer=clamp(f(input.right,0),-1,1),brake=!!input.jump||r.chargePercent<=0;
+ const target=brake?0:throttle>=0?throttle*ROVER.maxSpeedMps:throttle*ROVER.reverseMps;
+ const accel=brake?4.5:Math.abs(throttle)>.02?1.8:1.2,delta=clamp(target-r.speedMps,-accel*dt,accel*dt);r.speedMps+=delta;
+ const turn=Math.abs(r.speedMps)>.08?-steer*Math.sign(r.speedMps)*Math.min(.85,.35+Math.abs(r.speedMps)*.24)*dt:0;
+ r.yawRad=wrap(r.yawRad+turn);p.yawRad=wrap(p.yawRad+turn);
+ const dx=-Math.sin(r.yawRad)*r.speedMps*dt,dz=-Math.cos(r.yawRad)*r.speedMps*dt,nx=r.x+dx,nz=r.z+dz;
+ if(canRoverMove(m,nx,nz)){r.x=nx;r.z=nz;r.wheelTravelM+=Math.sign(r.speedMps)*Math.hypot(dx,dz);}else r.speedMps=0;
+ p.positionM=[r.x,terrainHeight(r.x,r.z),r.z];m.surface.grounded=true;
+ const gameDt=ENV.playClockRate*dt;m.elapsedSimulationSeconds+=gameDt;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/ENV.solarDaySeconds);
+ r.chargePercent=clamp(r.chargePercent-gameDt*(.00010+.00058*Math.abs(r.speedMps)/ROVER.maxSpeedMps),0,100);
+ const cabinTake=Math.min(r.cabinReserveSeconds,gameDt);r.cabinReserveSeconds-=cabinTake;
+ const eva=gameDt-cabinTake;if(eva>0)p.oxygenPercent=clamp(p.oxygenPercent-eva/ENV.oxygenEVASeconds*100,0,100);
+ if(p.oxygenPercent<=0&&r.cabinReserveSeconds<=0)p.healthPercent=clamp(p.healthPercent-gameDt/180*100,0,100);
+}
+export function rotateLook(m,dx,dy,settings){const p=m.player,k=.0025*settings.sensitivity;
+ p.yawRad=((p.yawRad-dx*k+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+ p.pitchRad=clamp(p.pitchRad+dy*k*(settings.invertY?1:-1),-1.38,1.38);if(m.surface?.rover?.driving){const r=m.surface.rover;p.yawRad=wrap(r.yawRad+clamp(wrap(p.yawRad-r.yawRad),-1.22,1.22));p.pitchRad=clamp(p.pitchRad,-.45,.45);}
+}
