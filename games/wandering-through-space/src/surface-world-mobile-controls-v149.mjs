@@ -1,3 +1,4 @@
+import {bindAstraDisplayInspection} from './astra-display-inspect-v155.mjs';
 import {applyAstraPilotHUD,resetAstraPilotHUD} from './astra-pilot-hud-v152.mjs';
 import {SurfaceWorld as Base} from './surface-world-deck-audio-v145.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
@@ -12,7 +13,7 @@ const $=id=>document.getElementById(id),mobile=()=>document.documentElement?.dat
 const MOVABLE=['expedition-open','expedition-survey','expedition-site','moon-sortie-start','expedition-retry','travel-mode-button','local-space-button','precision-mode-button'];
 const allowed=o=>{if(!o)return false;for(let p=o;p;p=p.parentElement)if(p.hidden)return false;return true;};
 export class SurfaceWorld extends Base{
- bind(){super.bind();const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(this.overlay||!mobile()||this.disposed||view.disabled)return;this.settings.camera=this.settings.camera==='first-person'?'third-person':'first-person';this.cameraFrame();this.updateHUD();this.onNotice(this.settings.camera==='first-person'?'First-person camera selected.':'Third-person camera selected.');});
+ bind(){super.bind();bindAstraDisplayInspection(this);const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(this.overlay||!mobile()||this.disposed||view.disabled)return;this.settings.camera=this.settings.camera==='first-person'?'third-person':'first-person';this.cameraFrame();this.updateHUD();this.onNotice(this.settings.camera==='first-person'?'First-person camera selected.':'Third-person camera selected.');});
   if(light)this.listen(light,'click',()=>{if(this.overlay||!mobile()||this.disposed||light.hidden)return;activatePilotInstrument(this,'light');this.updateHUD();});
  }
  updateHUD(){resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncMobileCommands();}
@@ -28,8 +29,10 @@ export class SurfaceWorld extends Base{
   for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(!b)continue;if(!strafe&&!b.hidden){for(const [pointer,hold]of this.holdPointers||[]){if(hold.b===b){this.holdPointers.delete(pointer);try{b.releasePointerCapture(pointer);}catch{}}}if(!this.keyboardKeys?.has(key))this.keys.delete(key);b.classList.remove('held');}b.hidden=!strafe;b.disabled=!strafe;}
   const controls=$('touch-controls');if(controls)controls.dataset.strafe=String(strafe);
  }
+ release(){this._astraDisplayFocus=null;return super.release();}
+ look(dx,dy){if(this._astraDisplayFocus&&(Math.abs(dx)+Math.abs(dy)>0))this._astraDisplayFocus=null;return super.look(dx,dy);}
  // Overlay changes suspend flight and hide the command bar immediately; the
  // original DOM positions are restored for desktop and pause-world teardown.
- toggle(wanted){const result=super.toggle(wanted);this.syncMobileCommands();return result;}
+ toggle(wanted){this._astraDisplayFocus=null;const result=super.toggle(wanted);this.syncMobileCommands();return result;}
  destroy(){for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail');if(rail)rail.hidden=true;for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const controls=$('touch-controls');if(controls)delete controls.dataset.strafe;return super.destroy();}
 }

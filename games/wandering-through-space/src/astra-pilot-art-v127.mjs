@@ -1,3 +1,4 @@
+import {displayAim,frameDisplayAim} from './astra-display-inspect-v155.mjs';
 import {installAstraSternVisual,frameAstraSternVisual,resetAstraSternVisual,releaseAstraSternVisual,frameAstraExteriorCamera} from './astra-stern-visual-v154.mjs';
 import {poseAstraBridgeControls,resetAstraBridgeControls,releaseAstraBridgeControls} from './astra-bridge-controls-v153.mjs';
 import {poseAstraBridgeActor,bridgePilotEye,clearAstraBridgeActor} from './astra-bridge-pilot-pose-v149.mjs';
@@ -20,12 +21,12 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);for(const {id,o}of rec.groups)o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';root.updateMatrixWorld(true);
  const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt);const stemPower=frameAstraSternVisual(rec.stern,q,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
- if(exterior){releaseBridgeActor(rec);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation);}else{
+ if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation);}else{
   // Same native chair orientation (+Z), actual source pilot eye and independent look.
-  const control=pilotControl,actor=world.player,lookPitch=Math.max(-1.13,Math.min(.83,q.lookPitch-.58)),lookYaw=q.lookYaw;
+  const control=pilotControl,actor=world.player,aim=displayAim(world,root),lookPitch=aim?aim.pitch:Math.max(-1.13,Math.min(.83,q.lookPitch-.58)),lookYaw=aim?aim.yaw:q.lookYaw;
   if(actor?.userData.userRig?.astraMotion&&control){if(!rec.actor){rec.actor=actor;rec.actorParent=actor.parent;}actual=poseAstraBridgeActor(actor,root,control,t*.001,lookYaw,lookPitch);}
   const eye=actual?bridgePilotEye(actor,root):root.localToWorld(new T.Vector3(12.70,1.48,-1.72)),localDir=new T.Vector3(-Math.sin(lookYaw)*Math.cos(lookPitch),Math.sin(lookPitch),Math.cos(lookYaw)*Math.cos(lookPitch)),dir=localDir.transformDirection(root.matrixWorld);
-  cam.position.copy(eye);cam.lookAt(eye.clone().add(dir));
+  cam.position.copy(eye);cam.lookAt(eye.clone().add(dir));frameDisplayAim(world,cam,aim);
   if(actual){applyAstronautFPP({root:actor,camera:cam,enabled:true,allowCutaway:true});cam.near=.000016;cam.updateProjectionMatrix();}
  }
  cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=actual;world.stage.host.dataset.astraPilotGrip=actual?'source-contact':'not visible / exterior';world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}

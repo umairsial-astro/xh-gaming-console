@@ -3,7 +3,7 @@ import {applyMissionClockHUD} from './mission-clock-hud-v149.mjs';
 import {recenterCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {SurfaceWorld as Base} from './surface-world-moon-cabin-v142.mjs';
 import {moonSortieActive} from './moon-sortie-state-v139.mjs';
-import {carrierDeckPosition,primaryDeckPosition} from './surface-audio-astra-v149.mjs';
+import {carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion} from './surface-audio-astra-v156.mjs';
 const deckPosition=m=>m.carrierVisit?carrierDeckPosition(m.carrierVisit):primaryDeckPosition(m);
 // One audio context. Count actual collision-resolved deck moves only, not
 // camera movement, seat transitions, crossing a hatch or a render-only pose.
@@ -21,6 +21,9 @@ export class SurfaceWorld extends Base{
   if(moonSortieActive(this.m))return super.frame(t);
   const update=this.audio.update;this._deckAudioFrame={distanceM:0};
   this.audio.update=(dt,opts={})=>{const d=this._deckAudioFrame.distanceM;
+   if(opts.paused||!this._carrierView?.hover)this._hoverAudioMotion=null;
+   if(this.m.carrierVisit&&!this._carrierView?.deck)return update.call(this.audio,dt,{paused:true});
+   if(this.m.carrierVisit?.mode?.startsWith('hover'))return update.call(this.audio,dt,{...opts,hoverSourceReady:!!this._carrierView?.hover,hoverMotion:this._hoverAudioMotion});
    if(opts.paused||!deckPosition(this.m))return update.call(this.audio,dt,opts);
    return update.call(this.audio,dt,{...opts,deckTravelM:d,speed:d/Math.max(.001,Number(dt)||0),terrain:'metal'});
   };
@@ -28,7 +31,9 @@ export class SurfaceWorld extends Base{
  }
  stepSimulation(input,dt){
   const rec=this._deckAudioFrame,before=rec&&!moonSortieActive(this.m)?deckPosition(this.m):null;
+  const hoverBefore=rec&&this._carrierView?.hover?hoverAudioPosition(this.m):null;
   const result=super.stepSimulation(input,dt);
+  this._hoverAudioMotion=hoverBefore&&this._carrierView?.hover?hoverAudioMotion(hoverBefore,hoverAudioPosition(this.m),dt):null;
   const after=before?deckPosition(this.m):null;
   if(rec&&before&&after&&before.mode===after.mode&&before.anchor===after.anchor){const d=Math.hypot(after.x-before.x,after.z-before.z);
    if(d<=Math.max(.025,15*dt))rec.distanceM+=d;}
