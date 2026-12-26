@@ -45,3 +45,5 @@ Three.js r180, copyright © 2010–2025 Three.js authors, MIT. Exact unmodified 
 
 ## 0.9.5 Source astronaut
 - **Antropik — astronaut**, https://sketchfab.com/3d-models/astronaut-482bf87662fd4b378bcb3a2931d59ca3, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). USDZ supplied by the project owner; source geometry (19,584 triangles), original 71-joint skeleton, skin weights, UV layout and material maps retained; converted to quantized web modules, normalized to 1.82 m, WebP maps, and original game gait authored from the source skeleton (the source file contains only one pose sample). No NASA authorship, endorsement or operational suit claim; insignia are part of the supplied source art. Used in world, cinematic and Options guide.
+
+- 0.9.6: Original authored articulated standing/crouching/prone, head and arm gesture animation on the same credited Antropik 71-joint source skeleton. No external animation clips, additional model sources or music.
