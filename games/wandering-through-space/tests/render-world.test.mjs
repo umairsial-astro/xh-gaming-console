@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {SurfaceWorld} from '../src/surface-world-v031.mjs';
+import {SurfaceWorld} from '../src/surface-world-v04.mjs';
 import {makeMission,DEFAULT_SETTINGS} from '../src/state.mjs';
 function contains(p,px,py){let inside=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){let a=p[i],b=p[i+1],c=p[j],d=p[j+1];if(((b>py)!==(d>py))&&(px<(c-a)*(py-b)/(d-b)+a))inside=!inside;}return inside;}
 test('real surface software renderer leaves upper sky clear and projects Surveyor into centre',()=>{
