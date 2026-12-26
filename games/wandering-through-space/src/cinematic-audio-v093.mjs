@@ -1,0 +1,13 @@
+// Original, non-musical diegetic cabin ventilation, filtered radio static
+// and a brief internal landing vibration. No sound propagation through vacuum.
+export class CinematicAudio {
+ constructor(ctx,settings={}){this.ctx=ctx;this.enabled=!!ctx&&settings.sound!==false&&(settings.masterVolume??65)>0;this.cues=new Set();if(!this.enabled)return;
+  try{const c=ctx,len=c.sampleRate*2,b=c.createBuffer(1,len,c.sampleRate),data=b.getChannelData(0);let s=91237;for(let i=0;i<len;i++){s=(Math.imul(s,1664525)+1013904223)|0;data[i]=(s>>>0)/2147483648-1;}this.noise=b;this.master=c.createGain();this.master.gain.value=(settings.masterVolume??65)/100*.16;this.master.connect(c.destination);const loop=c.createBufferSource();loop.buffer=b;loop.loop=true;const filter=c.createBiquadFilter();filter.type='lowpass';filter.frequency.value=150;this.hum=c.createGain();this.hum.gain.value=.055;loop.connect(filter).connect(this.hum).connect(this.master);loop.start();this.loop=loop;this.filter=filter;}
+  catch{this.enabled=false;}
+ }
+ cue(name,impact=false){if(!this.enabled||this.cues.has(name)||this.ctx.state!=='running')return;this.cues.add(name);const c=this.ctx,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),now=c.currentTime;n.buffer=this.noise;f.type=impact?'lowpass':'bandpass';f.frequency.value=impact?90:1350;f.Q.value=.8;g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(impact?.34:.16,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+(impact?.64:.27));n.connect(f).connect(g).connect(this.master);n.start(now,0,impact?.7:.32);n.onended=()=>{n.disconnect();f.disconnect();g.disconnect();};}
+ prime(index,u){for(const [i,at] of [[0,.07],[0,.37],[1,.04],[1,.36],[1,.80],[2,.04],[2,.51],[2,.74]])if(i===index&&u>at)this.cues.add(i+':'+at);}
+ pause(){if(this.enabled&&this.ctx.state==='running')this.hum.gain.setTargetAtTime(0,this.ctx.currentTime,.04);}
+ update(index,u){if(!this.enabled||this.ctx.state!=='running')return;const c=this.ctx,t=c.currentTime,level=index===0?.045:index===1?.05+.025*u:index===2&&u<.60?.12-.08*u:.025;this.hum.gain.setTargetAtTime(level,t,.25);this.filter.frequency.setTargetAtTime(index===2&&u<.65?250:125,t,.25);for(const [i,at,impact] of [[0,.07,false],[0,.37,false],[1,.04,false],[1,.36,false],[1,.80,false],[2,.04,false],[2,.51,true],[2,.74,false]])if(i===index&&u>=at)this.cue(i+':'+at,impact);}
+ destroy(){if(!this.enabled)return;try{this.hum.gain.setTargetAtTime(0,this.ctx.currentTime,.02);this.loop.stop(this.ctx.currentTime+.1);this.loop.onended=()=>{this.loop.disconnect();this.filter.disconnect();this.hum.disconnect();this.master.disconnect();};}catch{}this.enabled=false;}
+}

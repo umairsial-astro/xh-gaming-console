@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {SHOTS,cinematicPlan,cinemaTick} from '../src/cinematic-plan-v093.mjs';import {terrainHeight,SITES} from '../src/surface-physics-v091-core.mjs';import * as T from '../vendor/three/three.module.min.js';
+test('all cinematic stages have finite authored choreography and serialized continuity',()=>{
+ assert.ok(SHOTS.reduce((sum,s)=>sum+s.duration,0)>38000);
+ for(let i=0;i<3;i++)for(let j=0;j<=100;j++){const p=cinematicPlan(i,j/100);assert.ok([...p.ship,...p.camera,...p.look,p.yaw,p.fov,p.fade].every(Number.isFinite));assert.ok(p.fade>=0&&p.fade<=1);if(i===1)assert.ok(p.ship[1]<-3,'ship staged away from centre of black-hole plate');}
+ const earth0=cinematicPlan(0,0),earth1=cinematicPlan(0,1);assert.ok(earth1.ship[2]-earth0.ship[2]>10);assert.equal(earth1.fade,1);assert.equal(cinematicPlan(1,1).fade,1);
+});
+test('descent shows above-surface craft, contact at exact game site and exact spawn camera',()=>{
+ const a=cinematicPlan(2,0),p=cinematicPlan(2,.52),f=cinematicPlan(2,1);assert.ok(a.ship[1]-terrainHeight(a.ship[0],a.ship[2])>50);assert.deepEqual(p.ship,[SITES.ship.x,terrainHeight(SITES.ship.x,SITES.ship.z)-.03,SITES.ship.z]);assert.equal(f.ship[0],SITES.ship.x);assert.equal(f.ship[2],SITES.ship.z);assert.equal(f.yaw,.14);assert.deepEqual(f.camera,[0,terrainHeight(0,0)+1.61,0]);assert.deepEqual(f.look,[0,terrainHeight(0,0)+1.61,-12]);assert.equal(f.fov,69);assert.equal(f.crewVisible,false);assert.equal(f.meter,true);assert.ok(cinematicPlan(2,.5).dust>0);
+});
+test('story timer does not count hidden tab wall time or giant background-return cue jump',()=>{let t=cinemaTick(0,null,100,false);t=cinemaTick(t.elapsed,t.last,200,false);assert.equal(t.elapsed,100);t=cinemaTick(t.elapsed,t.last,99999,true);assert.equal(t.elapsed,100);t=cinemaTick(t.elapsed,t.last,110000,false);assert.equal(t.elapsed,100);t=cinemaTick(t.elapsed,t.last,110120,false);assert.equal(t.elapsed,220);assert.equal(cinemaTick(t.elapsed,t.last,999999,false).elapsed,220);});
