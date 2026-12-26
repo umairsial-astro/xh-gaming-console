@@ -1,3 +1,4 @@
+import {applyAstraPilotHUD,resetAstraPilotHUD} from './astra-pilot-hud-v152.mjs';
 import {SurfaceWorld as Base} from './surface-world-deck-audio-v145.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
@@ -14,7 +15,7 @@ export class SurfaceWorld extends Base{
  bind(){super.bind();const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(this.overlay||!mobile()||this.disposed||view.disabled)return;this.settings.camera=this.settings.camera==='first-person'?'third-person':'first-person';this.cameraFrame();this.updateHUD();this.onNotice(this.settings.camera==='first-person'?'First-person camera selected.':'Third-person camera selected.');});
   if(light)this.listen(light,'click',()=>{if(this.overlay||!mobile()||this.disposed||light.hidden)return;activatePilotInstrument(this,'light');this.updateHUD();});
  }
- updateHUD(){super.updateHUD();this.syncMobileCommands();}
+ updateHUD(){resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncMobileCommands();}
  syncMobileCommands(){
   const rail=$('mobile-command-rail'),actions=$('mobile-command-actions');if(!rail||!actions)return;const enabled=mobile()&&!this.disposed&&!this.overlay;this._mobileOrigins??=new Map();
   for(const id of MOVABLE){const b=$(id);if(!b)continue;let record=this._mobileOrigins.get(id);if(!record||record.node!==b){record={node:b,parent:b.parentElement,next:b.nextSibling};this._mobileOrigins.set(id,record);}

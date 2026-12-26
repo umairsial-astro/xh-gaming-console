@@ -1,3 +1,4 @@
+import {drawAstraPlan} from './carrier-plan-v152.mjs';
 import {SurfaceWorld as Base} from './surface-world-machinery-mars-v125.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
 import {ASTRA_LAYOUT} from './astra-original-carrier-v116.mjs';
@@ -11,11 +12,11 @@ import {isCarrierVisit,restoreCarrierVisit,beginCarrierDock,carrierAction,carrie
 import {makeCarrierView,frameCarrierView,releaseCarrierView,requestCarrierHovercar} from './carrier-art-dock-clearance-v141.mjs';
 const $=id=>document.getElementById(id);
 const notices={'astra-docked':'Docked at Astra · E leaves the pilot seat, then walk through Surveyor airlock.','pilot-seat-cleared':'Pilot seat cleared · passage opening. Walk through Mission Control to the airlock.','astra-departing':'Undocking Surveyor · fictional visual transit.','astra-undocked':'Surveyor clear of Astra · R returns to the preserved terrain anchor.','hover-departed':'Civilian hovercar · bounded nearby travel; E returns.','hover-returned':'Hovercar safely back in its own garage.'};
-function drawCarrierMap(canvas,m){
- const ctx=canvas?.getContext('2d');if(!ctx)return;const W=canvas.width,H=canvas.height,s=m.carrierVisit,inside=s.mode==='ship-cabin';ctx.clearRect(0,0,W,H);ctx.fillStyle='#10191e';ctx.fillRect(0,0,W,H);
+function drawCarrierMap(canvas,m,large=false,hoverReady=true){
+ const ctx=canvas?.getContext('2d');if(!ctx)return;const W=canvas.width,H=canvas.height,s=m.carrierVisit,inside=s.mode==='ship-cabin';if(!inside){drawAstraPlan(canvas,s,{large,hoverReady});return;}ctx.clearRect(0,0,W,H);ctx.fillStyle='#10191e';ctx.fillRect(0,0,W,H);
  const span=inside?10:55,scale=Math.min(W-12,H-12)/span,ox=inside?W/2:W/2+9.5*scale,oz=inside?H/2:H/2-2.6*scale;const rect=(x,z,w,d,color)=>{ctx.fillStyle=color;ctx.fillRect(ox+(x-w/2)*scale,oz+(z-d/2)*scale,w*scale,d*scale);};const dot=(x,z,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(ox+x*scale,oz+z*scale,Math.max(2,W*.012),0,Math.PI*2);ctx.fill();};
  if(inside){for(const q of SHIP_DECK.sections)rect(0,(q.z0+q.z1)/2,q.width,q.z1-q.z0,'#385564');for(const q of SHIP_DECK.racks)rect(q.x,q.z,q.w,q.d,'#202f36');for(const d of SHIP_DECK.doors)rect(0,d.z,d.width,.11,s.shipDoors[d.id]?'#8ec8a1':'#cda56c');dot(s.cabinX,s.cabinZ,'#f3f6f5');}
- else{for(const q of ASTRA_LAYOUT.zones)rect((q.minX+q.maxX)/2,q.centerZ||0,q.maxX-q.minX,q.width,'#385564');for(const d of ASTRA_LAYOUT.doors)rect(d.closed[0],d.closed[2],d.size[0],d.size[2],s.doors[d.id]?'#8ec8a1':'#cda56c');rect(-26,0,13.3225,6.3136,'#61797f');if(!s.mode.startsWith('hover'))rect(-30.2,9.2,5.8,2.794,'#8b7960');if(s.mode==='carrier')dot(s.x,s.z,'#f4f6f6');else if(s.mode.startsWith('hover'))dot(s.hover.x,s.hover.z,'#f4f6f6');}
+
  if(W>=320){ctx.font='12px system-ui';ctx.fillStyle='#d3d9d9';ctx.fillText(inside?'Surveyor / local cabin metres':'Astra / local carrier metres',8,15);}
 }
 export class SurfaceWorld extends Base{
@@ -77,7 +78,7 @@ export class SurfaceWorld extends Base{
   $('flight-speed').textContent=hover?Math.round((this._carrierSpeed||0)*3.6)+' km/h':'—';$('flight-speed').setAttribute?.('title',hover?'Measured horizontal position change / gameplay second; illustrative nearby scene speed':'No active local craft speed');
   if(hover)$('flight-energy').textContent=Math.round(s.hover.charge)+'%';$('local-space-phase').textContent=hover?'CIVILIAN HOVERCAR':'ASTRA CARRIER';$('local-space-progress').value=status.progress;
   button.hidden=false;button.disabled=hoverTransit;button.textContent=seated?'Leave pilot seat · E / R':s.mode==='hover-flight'?'Return hovercar · R':s.mode==='hover-launch'?'Leaving garage…':s.mode==='hover-return'?'Returning to garage…':'Return via Surveyor · R';button.setAttribute('aria-label',button.textContent);
-  inter.hidden=!(target||this._carrierError);inter.disabled=!this._carrierError&&(target==='wait-hatch'||hoverTransit);txt.textContent=this._carrierError?'E  ·  Restore local orbit':target?'E  ·  '+carrierTargetLabel(this.m,target):'';
+  inter.hidden=!(target||this._carrierError);inter.disabled=!this._carrierError&&(target==='wait-hatch'||hoverTransit);txt.textContent=this._carrierError?'E  ·  Restore local orbit':target?'E  ·  '+(guide?.actionLabel||carrierTargetLabel(this.m,target)):'';
   $('world-controls').textContent=seated?'E leave pilot seat / open passage · WASD also stands · mouse look · Esc pause':walking?'WASD walk · Mouse look · E doors / board · M map · Esc pause':s.mode==='hover-flight'?'W/S move · A/D turn · Space/Shift up/down · E/R return · Esc pause':hover?'Assisted garage transit · exterior camera · Esc pause':'Fictional docking sequence · Esc pause';
   $('posture-control').hidden=!walking||seated;$('posture-label').textContent=this.m.player.stance.toUpperCase();$('gesture-control').hidden=!walking||this.settings.camera==='first-person';
   const sprint=this.root.querySelector?.('[data-hold="ShiftLeft"]'),brake=this.root.querySelector?.('[data-hold="Space"]');if(sprint){sprint.hidden=s.mode!=='hover-flight';if(hover){sprint.setAttribute('aria-label','Hold to descend hovercar');sprint.classList?.toggle('descend',true);sprint.querySelector?.('use')?.setAttribute('href','#ic-chevron');}}if(brake){brake.hidden=s.mode!=='hover-flight';if(hover){brake.setAttribute('aria-label','Hold to ascend hovercar');brake.querySelector?.('use')?.setAttribute('href','#ic-chevron');}}
@@ -89,7 +90,7 @@ export class SurfaceWorld extends Base{
   this.stage.host.dataset.carrierVerticalSpeed=String(hover?vertical.toFixed(2):'');this.stage.host.dataset.carrierDistance=String(hover?dist.toFixed(2):'');
   this.stage.host.dataset.carrierMode=s.mode;this.stage.host.dataset.carrierDoor=target||'';this.map($('mini-map'),false);
  }
- updateWaypoint(){if(isCarrierVisit(this.m)){const tab=$('surface-map')?.querySelector?.('[data-astro-tabs] button');if(tab)tab.textContent='Carrier plan';$('map-title').textContent='Astra carrier';$('map-subtitle').textContent='LOCAL CARRIER PLAN / METRES';for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])$(id).hidden=true;$('waypoint-label').textContent='Open doors green, closed doors gold. Surveyor and hovercar occupy separate bays. The world return anchor is retained.';return;}super.updateWaypoint();}
- map(c,large){if(isCarrierVisit(this.m)){drawCarrierMap(c,this.m);return;}super.map(c,large);}
+ updateWaypoint(){if(isCarrierVisit(this.m)){const tab=$('surface-map')?.querySelector?.('[data-astro-tabs] button');if(tab)tab.textContent='Carrier plan';$('map-title').textContent='Astra carrier';$('map-subtitle').textContent='LOCAL CARRIER PLAN / METRES';for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])$(id).hidden=true;$('waypoint-label').textContent='White arrow: you and facing direction. Garage route: Bridge → Transit → Crew → Dock → Garage hatch. Green doors open; amber doors closed or moving.';return;}super.updateWaypoint();}
+ map(c,large){if(isCarrierVisit(this.m)){drawCarrierMap(c,this.m,large,!!this._carrierView?.hover);return;}super.map(c,large);}
  destroy(){if(this._carrierView)this.releaseCarrier();super.destroy();}
 }
