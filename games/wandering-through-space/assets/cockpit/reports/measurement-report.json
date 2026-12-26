@@ -1,0 +1,684 @@
+{
+  "schema_version": 1,
+  "reference_commit": "10239d00422069c36f698a294a89f14f349429f5",
+  "repository": "umairsial-astro/xh-gaming-console",
+  "units": "metres assigned by existing game asset coordinates; not real-vehicle metrology",
+  "method": "Decode source Int16 positions at stored scale, apply closed skin pivots, double-sided Moller-Trumbore ray/triangle intersections. Deduplicate intersections rounded to 1 micrometre for report stability, not accuracy.",
+  "position_quantization_step_m": [
+    0.0003
+  ],
+  "source_vertices_with_original_seams": 27862,
+  "source_triangles_closed_reference": 24682,
+  "source_topology_diagnostic": {
+    "weld_grid_m": 0.0003,
+    "welded_vertices": 12480,
+    "boundary_edges": 467,
+    "nonmanifold_edges_over_two_faces": 9,
+    "interpretation": "Source is not watertight at this weld grid; ray fit is a sampled envelope check, not closed-volume containment."
+  },
+  "source_bounds_hull_m": {
+    "minimum": [
+      -3.1569,
+      0.48,
+      -6.6612
+    ],
+    "maximum": [
+      3.1569,
+      4.7379,
+      6.6612
+    ],
+    "extent": [
+      6.3138,
+      4.2579,
+      13.3224
+    ]
+  },
+  "source_files": [
+    {
+      "path": "games/wandering-through-space/assets/models/jazoone-ship-cut-high-v103.mjs",
+      "sha256": "f3ebb34c04dbdee5711ccee3801b905e78554f0b88387059107788aafd7d8326",
+      "bytes": 792412
+    },
+    {
+      "path": "games/wandering-through-space/src/jazoone-access-v103.mjs",
+      "sha256": "a34f0d172a7a7030112bcbe72b67bdc083a7a90ffca0eaa10dfeb756f143dc4c",
+      "bytes": 6483
+    },
+    {
+      "path": "games/wandering-through-space/src/carrier-art-v117-dock.mjs",
+      "sha256": "aaf6f2c4f75d0b7670f624bc91b42cc35077a0b70812998d29646f074f7f090d",
+      "bytes": 13508
+    },
+    {
+      "path": "games/wandering-through-space/src/ship-deck-v101.mjs",
+      "sha256": "8270fb93a4b2ae2e72042f00248dd39a10db4e9e28ae2ca5c4d9fb69ace86d24",
+      "bytes": 2631
+    },
+    {
+      "path": "games/wandering-through-space/src/pilot-controls-v117.mjs",
+      "sha256": "9a8ae52d26cc7ca6ebc4a14645335ddeb377e40501aaa15c1d4d1f1308e296e7",
+      "bytes": 7969
+    }
+  ],
+  "coordinates": {
+    "deck": "X right, Y up, negative Z forward.",
+    "hull": "Source root coordinates; Y up, positive Z nose.",
+    "deck_to_hull": "[-deckX, deckY + 1.94, -deckZ]",
+    "deck_to_hull_column_major": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      1.94,
+      0,
+      1
+    ],
+    "deck_to_blender": "[deckX,-deckZ,deckY]",
+    "blend_mount": "MOUNT_SurveyorHull at Blender[0,0,1.94], Z rotation pi; GLB export is hull-root aligned.",
+    "scale_note": "Cut source is already in root-space metres. Do not reapply legacy SHIP_SCALE1.15."
+  },
+  "legacy_independent_interior": {
+    "pilot_width_m": 1.9,
+    "pilot_height_m": 2.18,
+    "pilot_z_range_m": [
+      -4.6,
+      -2.05
+    ],
+    "centerline_measured_source_intersections": [
+      {
+        "deck_z_m": -2.05,
+        "all_intersections_y_m": [
+          -0.829588,
+          1.628473
+        ]
+      },
+      {
+        "deck_z_m": -2.6,
+        "all_intersections_y_m": [
+          -0.800821,
+          1.514662
+        ]
+      },
+      {
+        "deck_z_m": -3.2,
+        "all_intersections_y_m": [
+          -0.470528,
+          1.421205
+        ]
+      },
+      {
+        "deck_z_m": -3.55,
+        "all_intersections_y_m": [
+          -0.07069,
+          1.327141
+        ]
+      },
+      {
+        "deck_z_m": -3.8,
+        "all_intersections_y_m": [
+          -0.070383,
+          1.313501
+        ]
+      },
+      {
+        "deck_z_m": -4.25,
+        "all_intersections_y_m": [
+          -0.071401,
+          1.292579
+        ]
+      },
+      {
+        "deck_z_m": -4.6,
+        "all_intersections_y_m": [
+          -0.073426,
+          1.275629
+        ]
+      }
+    ],
+    "interpretation": "These legacy room dimensions are authored independently and cannot be treated as measured shell clearance. Existing carrier interior view deliberately hides the opaque exterior hull."
+  },
+  "measured_cross_sections": [
+    {
+      "deck_z_m": -2.08,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.56261,
+          "ceiling_y_m": 1.601619,
+          "all_intersections_y_m": [
+            -0.56261,
+            1.601619
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.888543,
+          "ceiling_y_m": 1.627347,
+          "all_intersections_y_m": [
+            -0.888543,
+            1.627347
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.915519,
+          "ceiling_y_m": 1.752174,
+          "all_intersections_y_m": [
+            -0.915519,
+            1.752174
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.914336,
+          "ceiling_y_m": 1.720173,
+          "all_intersections_y_m": [
+            -0.914336,
+            1.720173
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.914295,
+          "ceiling_y_m": 1.727051,
+          "all_intersections_y_m": [
+            -0.914295,
+            1.727051
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.776227,
+          "ceiling_y_m": 1.63472,
+          "all_intersections_y_m": [
+            -0.776227,
+            1.63472
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.510325,
+          "ceiling_y_m": 1.520019,
+          "all_intersections_y_m": [
+            -0.510325,
+            1.520019
+          ]
+        }
+      ]
+    },
+    {
+      "deck_z_m": -2.6,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.549431,
+          "ceiling_y_m": 1.437531,
+          "all_intersections_y_m": [
+            -0.549431,
+            1.437531
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.814585,
+          "ceiling_y_m": 1.578916,
+          "all_intersections_y_m": [
+            -0.814585,
+            1.578916
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.801484,
+          "ceiling_y_m": 1.724007,
+          "all_intersections_y_m": [
+            -0.801484,
+            1.724007
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.786447,
+          "ceiling_y_m": 1.696857,
+          "all_intersections_y_m": [
+            -0.786447,
+            1.696857
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.736351,
+          "ceiling_y_m": 1.710068,
+          "all_intersections_y_m": [
+            -0.736351,
+            1.710068
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.757807,
+          "ceiling_y_m": 1.628322,
+          "all_intersections_y_m": [
+            -0.757807,
+            1.628322
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.447226,
+          "ceiling_y_m": 1.52692,
+          "all_intersections_y_m": [
+            -0.447226,
+            1.52692
+          ]
+        }
+      ]
+    },
+    {
+      "deck_z_m": -3.2,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.389857,
+          "ceiling_y_m": 1.335737,
+          "all_intersections_y_m": [
+            -0.389857,
+            1.335737
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.518717,
+          "ceiling_y_m": 1.583728,
+          "all_intersections_y_m": [
+            -0.518717,
+            1.583728
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.534986,
+          "ceiling_y_m": 1.692481,
+          "all_intersections_y_m": [
+            -0.534986,
+            1.692481
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.650857,
+          "ceiling_y_m": 1.669952,
+          "all_intersections_y_m": [
+            -0.650857,
+            1.669952
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.646525,
+          "ceiling_y_m": 1.694419,
+          "all_intersections_y_m": [
+            -0.646525,
+            1.694419
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.466793,
+          "ceiling_y_m": 1.586784,
+          "all_intersections_y_m": [
+            -0.466793,
+            1.586784
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.430859,
+          "ceiling_y_m": 1.348891,
+          "all_intersections_y_m": [
+            -0.430859,
+            1.348891
+          ]
+        }
+      ]
+    },
+    {
+      "deck_z_m": -3.8,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.002975,
+          "ceiling_y_m": 1.284777,
+          "all_intersections_y_m": [
+            -0.002975,
+            1.284777
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.126477,
+          "ceiling_y_m": 1.529837,
+          "all_intersections_y_m": [
+            -0.126477,
+            1.529837
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.407386,
+          "ceiling_y_m": 1.587983,
+          "all_intersections_y_m": [
+            -0.407386,
+            1.587983,
+            1.634217,
+            1.656231
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.668762,
+          "ceiling_y_m": 1.643044,
+          "all_intersections_y_m": [
+            -0.668762,
+            1.643044
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.596159,
+          "ceiling_y_m": 1.672243,
+          "all_intersections_y_m": [
+            -0.596159,
+            1.672243
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.186216,
+          "ceiling_y_m": 1.584416,
+          "all_intersections_y_m": [
+            -0.186216,
+            1.584416
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.079431,
+          "ceiling_y_m": 1.322875,
+          "all_intersections_y_m": [
+            -0.079431,
+            1.322875
+          ]
+        }
+      ]
+    },
+    {
+      "deck_z_m": -4.25,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.003647,
+          "ceiling_y_m": 1.288083,
+          "all_intersections_y_m": [
+            -0.003647,
+            1.288083
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.12586,
+          "ceiling_y_m": 1.399747,
+          "all_intersections_y_m": [
+            -0.12586,
+            1.399747
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.386389,
+          "ceiling_y_m": 1.547672,
+          "all_intersections_y_m": [
+            -0.386389,
+            1.547672,
+            1.572726,
+            1.626998
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.689251,
+          "ceiling_y_m": 1.622864,
+          "all_intersections_y_m": [
+            -0.689251,
+            1.622864
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.69377,
+          "ceiling_y_m": 1.655035,
+          "all_intersections_y_m": [
+            -0.69377,
+            1.655035
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.235211,
+          "ceiling_y_m": 1.515952,
+          "all_intersections_y_m": [
+            -0.328674,
+            -0.242543,
+            -0.235211,
+            1.515952,
+            1.533444,
+            1.604155
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.121476,
+          "ceiling_y_m": 1.337534,
+          "all_intersections_y_m": [
+            -0.121476,
+            1.337534
+          ]
+        }
+      ]
+    },
+    {
+      "deck_z_m": -4.45,
+      "cross_section": [
+        {
+          "deck_x_m": -0.12,
+          "floor_y_m": -0.00446,
+          "ceiling_y_m": 1.278892,
+          "all_intersections_y_m": [
+            -0.00446,
+            1.278892
+          ]
+        },
+        {
+          "deck_x_m": 0.1,
+          "floor_y_m": -0.125551,
+          "ceiling_y_m": 1.586074,
+          "all_intersections_y_m": [
+            -0.125551,
+            1.586074
+          ]
+        },
+        {
+          "deck_x_m": 0.35,
+          "floor_y_m": -0.369583,
+          "ceiling_y_m": 1.619065,
+          "all_intersections_y_m": [
+            -0.369583,
+            1.619065
+          ]
+        },
+        {
+          "deck_x_m": 0.65,
+          "floor_y_m": -0.647714,
+          "ceiling_y_m": 1.613895,
+          "all_intersections_y_m": [
+            -0.647714,
+            1.613895
+          ]
+        },
+        {
+          "deck_x_m": 0.95,
+          "floor_y_m": -0.702733,
+          "ceiling_y_m": 1.647387,
+          "all_intersections_y_m": [
+            -0.702733,
+            1.647387
+          ]
+        },
+        {
+          "deck_x_m": 1.2,
+          "floor_y_m": -0.351181,
+          "ceiling_y_m": 1.519304,
+          "all_intersections_y_m": [
+            -0.351181,
+            1.519304
+          ]
+        },
+        {
+          "deck_x_m": 1.38,
+          "floor_y_m": -0.139588,
+          "ceiling_y_m": 1.520074,
+          "all_intersections_y_m": [
+            -0.139588,
+            1.520074
+          ]
+        }
+      ]
+    }
+  ],
+  "derived_authoring_recommendation": {
+    "center_deck_x_m": 0.65,
+    "initial_x_range_m": [
+      -0.12,
+      1.38
+    ],
+    "z_range_m": [
+      -4.45,
+      -2.08
+    ],
+    "floor_top_deck_y_m": 0.06,
+    "desired_surface_inset_m": 0.025,
+    "description": "Low seated cockpit, tapered to actual mesh. Width and height must vary with source section; final geometry needs independent fit checks.",
+    "reference_anchors": {
+      "seat_actor_reference": {
+        "deck_m": [
+          0.65,
+          0,
+          -3.55
+        ],
+        "hull_m": [
+          -0.65,
+          1.94,
+          3.55
+        ]
+      },
+      "seat_cushion_top": {
+        "deck_m": [
+          0.65,
+          0.412,
+          -3.1
+        ],
+        "hull_m": [
+          -0.65,
+          2.352,
+          3.1
+        ]
+      },
+      "pilot_eye_reference": {
+        "deck_m": [
+          0.65,
+          1.28,
+          -3.24
+        ],
+        "hull_m": [
+          -0.65,
+          3.22,
+          3.24
+        ]
+      },
+      "left_grip_pivot": {
+        "deck_m": [
+          0.3,
+          0.64,
+          -3.58
+        ],
+        "hull_m": [
+          -0.3,
+          2.58,
+          3.58
+        ]
+      },
+      "right_grip_pivot": {
+        "deck_m": [
+          1.0,
+          0.64,
+          -3.58
+        ],
+        "hull_m": [
+          -1.0,
+          2.58,
+          3.58
+        ]
+      },
+      "rear_access_reference": {
+        "deck_m": [
+          0.65,
+          0.06,
+          -2.08
+        ],
+        "hull_m": [
+          -0.65,
+          2.0,
+          2.08
+        ]
+      }
+    }
+  },
+  "helmet_proxy_scan": {
+    "deck_x_range_m": [
+      0.4,
+      0.9
+    ],
+    "deck_z_range_m": [
+      -3.6,
+      -3.0
+    ],
+    "top_y_m": 1.52,
+    "samples": 117,
+    "minimum_ceiling_y_m": 1.651684,
+    "minimum_vertical_gap_m": 0.131684,
+    "scope": "Authored proxy only; not actual astronaut mesh or human-factors certification."
+  },
+  "limitations": [
+    "Reference mesh is exterior art, with no certified wall thickness or pressure-vessel interior.",
+    "Finite source samples are not a continuous all-surface clearance guarantee. The final model fit checker is separate.",
+    "Opaque source hull has no individually named transparent canopy panes. New inner glazing does not automatically create visible apertures through it.",
+    "The shifted lower cockpit supplies new anchors; legacy centered door/player coordinates need deliberate host integration.",
+    "Source hull geometry and textures are not included in new original cockpit deliverables."
+  ],
+  "reference_credit": {
+    "creator": "JazOone",
+    "title": "SpaceShip",
+    "url": "https://sketchfab.com/3d-models/spaceship-8dc6c42edd9e4ddeb9283bd5f47701fc",
+    "license": "CC BY 4.0 (as credited in existing repository)",
+    "use": "Existing owner-provided source measured for fit; not new cockpit geometry."
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "lod": 0,
+    "toggle_angle_samples": 9,
+    "guard_angle_samples": 17,
+    "mesh_pair_tests": 2448,
+    "closed_minimum_roof_gap_m": 0.0025000013411045074,
+    "surface_intersections": 0,
+    "status": "PASS"
+  },
+  {
+    "lod": 1,
+    "toggle_angle_samples": 9,
+    "guard_angle_samples": 17,
+    "mesh_pair_tests": 2448,
+    "closed_minimum_roof_gap_m": 0.0025000013411045074,
+    "surface_intersections": 0,
+    "status": "PASS"
+  },
+  {
+    "lod": 2,
+    "toggle_angle_samples": 9,
+    "guard_angle_samples": 17,
+    "mesh_pair_tests": 2448,
+    "closed_minimum_roof_gap_m": 0.0023125261068344116,
+    "surface_intersections": 0,
+    "status": "PASS"
+  }
+]

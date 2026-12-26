@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "file": "source/surveyor-cockpit.blend",
+  "sha256": "d8dd8e22add6eff4da8fc10636afa0ba875bd8773d5f523c896e4f8ff95bbb4f",
+  "blender_version": "4.3.2",
+  "method": "Read-only Blender open; verify local editable mesh data, UVs, packed file images, all component IDs, all 53 neutral anchors, and all 39 separate muted NLA actions against controls.json.",
+  "controls_sha256": "b2183a2907c59959e573b310c9f7139305738ac1f5de9a14529b589c165e6bd2",
+  "source_unchanged": true,
+  "external_libraries": 0,
+  "object_counts": {
+    "EMPTY": 131,
+    "MESH": 727,
+    "LIGHT": 2
+  },
+  "components": 32,
+  "anchors": [
+    {
+      "name": "ANCHOR_AccessRear",
+      "position_error_m": 1.7508363868749436e-08
+    },
+    {
+      "name": "ANCHOR_CockpitCenter",
+      "position_error_m": 2.4353278972969722e-08
+    },
+    {
+      "name": "ANCHOR_Dashboard",
+      "position_error_m": 3.830567987674133e-08
+    },
+    {
+      "name": "ANCHOR_Light_0",
+      "position_error_m": 2.8601812576813907e-07
+    },
+    {
+      "name": "ANCHOR_Light_1",
+      "position_error_m": 2.622937638515007e-07
+    },
+    {
+      "name": "ANCHOR_PilotActor",
+      "position_error_m": 6.768978997720736e-08
+    },
+    {
+      "name": "ANCHOR_PilotEye",
+      "position_error_m": 3.725018773442039e-08
+    },
+    {
+      "name": "ANCHOR_SourceDatum",
+      "position_error_m": 4.277954102072101e-08
+    },
+    {
+      "name": "CTRL_Button_01_CONTACT",
+      "position_error_m": 5.7829075815646554e-08
+    },
+    {
+      "name": "CTRL_Button_02_CONTACT",
+      "position_error_m": 6.313989812368789e-08
+    },
+    {
+      "name": "CTRL_Button_03_CONTACT",
+      "position_error_m": 5.54319657984768e-08
+    },
+    {
+      "name": "CTRL_Button_04_CONTACT",
+      "position_error_m": 4.6923707482370824e-08
+    },
+    {
+      "name": "CTRL_Button_05_CONTACT",
+      "position_error_m": 5.637785439465197e-08
+    },
+    {
+      "name": "CTRL_Button_06_CONTACT",
+      "position_error_m": 4.233949275868108e-08
+    },
+    {
+      "name": "CTRL_Button_L1_CONTACT",
+      "position_error_m": 3.66236651476949e-08
+    },
+    {
+      "name": "CTRL_Button_L2_CONTACT",
+      "position_error_m": 1.6986066177323438e-08
+    },
+    {
+      "name": "CTRL_Button_R1_CONTACT",
+      "position_error_m": 3.2735252499214454e-08
+    },
+    {
+      "name": "CTRL_Button_R2_CONTACT",
+      "position_error_m": 1.6568410519785326e-08
+    },
+    {
+      "name": "CTRL_Grip_Left_HAND",
+      "position_error_m": 4.040418156512455e-08
+    },
+    {
+      "name": "CTRL_Grip_Left_TRIGGER_CONTACT",
+      "position_error_m": 5.351466868961096e-08
+    },
+    {
+      "name": "CTRL_Grip_Right_HAND",
+      "position_error_m": 3.719473995696861e-08
+    },
+    {
+      "name": "CTRL_Grip_Right_TRIGGER_CONTACT",
+      "position_error_m": 5.113482724599541e-08
+    },
+    {
+      "name": "CTRL_Guard_Aux_CONTACT",
+      "position_error_m": 3.443979060194997e-08
+    },
+    {
+      "name": "CTRL_Guard_Power_CONTACT",
+      "position_error_m": 4.362865954853768e-08
+    },
+    {
+      "name": "CTRL_Knob_01_CONTACT",
+      "position_error_m": 6.641872881238984e-08
+    },
+    {
+      "name": "CTRL_Knob_02_CONTACT",
+      "position_error_m": 5.785855808381184e-08
+    },
+    {
+      "name": "CTRL_Knob_03_CONTACT",
+      "position_error_m": 6.185941082788408e-08
+    },
+    {
+      "name": "CTRL_Knob_04_CONTACT",
+      "position_error_m": 6.127693883611459e-08
+    },
+    {
+      "name": "CTRL_Knob_05_CONTACT",
+      "position_error_m": 6.070386099250742e-08
+    },
+    {
+      "name": "CTRL_Knob_06_CONTACT",
+      "position_error_m": 4.902288812931861e-08
+    },
+    {
+      "name": "CTRL_Pedal_Left_FOOT",
+      "position_error_m": 3.952843140084129e-08
+    },
+    {
+      "name": "CTRL_Pedal_Right_FOOT",
+      "position_error_m": 5.684315693974265e-08
+    },
+    {
+      "name": "CTRL_Throttle_HAND",
+      "position_error_m": 6.138219382949054e-08
+    },
+    {
+      "name": "CTRL_Toggle_01_CONTACT",
+      "position_error_m": 6.375476322980515e-08
+    },
+    {
+      "name": "CTRL_Toggle_02_CONTACT",
+      "position_error_m": 6.81811996435683e-08
+    },
+    {
+      "name": "CTRL_Toggle_03_CONTACT",
+      "position_error_m": 6.44871106557994e-08
+    },
+    {
+      "name": "CTRL_Toggle_04_CONTACT",
+      "position_error_m": 5.673763699024769e-08
+    },
+    {
+      "name": "CTRL_Toggle_05_CONTACT",
+      "position_error_m": 5.8323023187706554e-08
+    },
+    {
+      "name": "CTRL_Toggle_06_CONTACT",
+      "position_error_m": 6.660640103683443e-08
+    },
+    {
+      "name": "CTRL_Toggle_07_CONTACT",
+      "position_error_m": 6.599203865670408e-08
+    },
+    {
+      "name": "CTRL_Toggle_08_CONTACT",
+      "position_error_m": 5.785593381142913e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Attitude_Screen",
+      "position_error_m": 4.685476644245465e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Communications_Screen",
+      "position_error_m": 5.753320611848683e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Environment_Screen",
+      "position_error_m": 4.718985042621491e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Navigation_Screen",
+      "position_error_m": 2.8030940319476557e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Power_Screen",
+      "position_error_m": 2.6442981672728398e-08
+    },
+    {
+      "name": "ANCHOR_SCREEN_Systems_Screen",
+      "position_error_m": 4.9394450437870264e-08
+    },
+    {
+      "name": "SEAT_Pilot_EGRESS",
+      "position_error_m": 3.2820271173578706e-08
+    },
+    {
+      "name": "SEAT_Pilot_MOUNT",
+      "position_error_m": 2.7531826818483042e-08
+    },
+    {
+      "name": "SEAT_Pilot_HAND_L",
+      "position_error_m": 6.553273247997309e-08
+    },
+    {
+      "name": "SEAT_Pilot_HAND_R",
+      "position_error_m": 4.473031037402515e-08
+    },
+    {
+      "name": "SEAT_Pilot_EYE",
+      "position_error_m": 3.725018773442039e-08
+    },
+    {
+      "name": "SEAT_Pilot_SIT",
+      "position_error_m": 2.2489346565193992e-08
+    }
+  ],
+  "clips": [
+    {
+      "name": "CTRL_Toggle_01_off_to_on",
+      "target": "CTRL_Toggle_01_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_02_off_to_on",
+      "target": "CTRL_Toggle_02_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_03_off_to_on",
+      "target": "CTRL_Toggle_03_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_04_off_to_on",
+      "target": "CTRL_Toggle_04_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_05_off_to_on",
+      "target": "CTRL_Toggle_05_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_06_off_to_on",
+      "target": "CTRL_Toggle_06_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_07_off_to_on",
+      "target": "CTRL_Toggle_07_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Toggle_08_off_to_on",
+      "target": "CTRL_Toggle_08_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_01_sweep",
+      "target": "CTRL_Knob_01_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_02_sweep",
+      "target": "CTRL_Knob_02_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_03_sweep",
+      "target": "CTRL_Knob_03_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_04_sweep",
+      "target": "CTRL_Knob_04_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_05_sweep",
+      "target": "CTRL_Knob_05_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Knob_06_sweep",
+      "target": "CTRL_Knob_06_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_01_press",
+      "target": "CTRL_Button_01_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_02_press",
+      "target": "CTRL_Button_02_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_03_press",
+      "target": "CTRL_Button_03_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_04_press",
+      "target": "CTRL_Button_04_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_05_press",
+      "target": "CTRL_Button_05_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_06_press",
+      "target": "CTRL_Button_06_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_L1_press",
+      "target": "CTRL_Button_L1_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_L2_press",
+      "target": "CTRL_Button_L2_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_R1_press",
+      "target": "CTRL_Button_R1_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Button_R2_press",
+      "target": "CTRL_Button_R2_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Guard_Power_open",
+      "target": "CTRL_Guard_Power_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Guard_Aux_open",
+      "target": "CTRL_Guard_Aux_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "SEAT_Pilot_slide",
+      "target": "SEAT_Pilot_SLIDE",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "SEAT_Pilot_recline",
+      "target": "SEAT_Pilot_RECLINE",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "SEAT_Pilot_arm_left_fold",
+      "target": "SEAT_Pilot_ARM_L",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "SEAT_Pilot_arm_right_fold",
+      "target": "SEAT_Pilot_ARM_R",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Left_pitch",
+      "target": "CTRL_Grip_Left_PITCH",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Left_roll",
+      "target": "CTRL_Grip_Left_ROLL",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Left_trigger_press",
+      "target": "CTRL_Grip_Left_TRIGGER",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Right_pitch",
+      "target": "CTRL_Grip_Right_PITCH",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Right_roll",
+      "target": "CTRL_Grip_Right_ROLL",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Grip_Right_trigger_press",
+      "target": "CTRL_Grip_Right_TRIGGER",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Throttle_travel",
+      "target": "CTRL_Throttle_PIVOT",
+      "keys": 2,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Pedal_Left_press",
+      "target": "CTRL_Pedal_Left_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    },
+    {
+      "name": "CTRL_Pedal_Right_press",
+      "target": "CTRL_Pedal_Right_PIVOT",
+      "keys": 3,
+      "status": "PASS"
+    }
+  ],
+  "packed_images": [
+    {
+      "name": "display_atlas.png",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "packed_bytes": 189095,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "fabric_basecolor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 87603,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "fabric_normal.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 361476,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "fabric_orm.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 65473,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "labels_atlas.png",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "packed_bytes": 43327,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "metal_basecolor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 22480,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "metal_normal.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 77052,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "metal_orm.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 60594,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "panel_dark_basecolor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 30180,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "panel_dark_normal.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 107757,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "panel_dark_orm.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 60661,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "rubber_basecolor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 31949,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "rubber_normal.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 532028,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "rubber_orm.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 63449,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "shell_white_basecolor.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 26362,
+      "color_space": "sRGB"
+    },
+    {
+      "name": "shell_white_normal.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 93398,
+      "color_space": "Non-Color"
+    },
+    {
+      "name": "shell_white_orm.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "packed_bytes": 61566,
+      "color_space": "Non-Color"
+    }
+  ],
+  "scope": "Native data integrity and authored neutral poses; does not certify game input behavior or simultaneous-control collision handling."
+}

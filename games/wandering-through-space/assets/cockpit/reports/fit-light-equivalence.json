@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "method": "Independent pre-patch snapshots were SHA-matched to the accepted fit reports. Compare raw BIN bytes and full JSON after masking ONLY translations on four specifically allowed non-mesh, non-animated leaf nodes. Independently evaluate every mesh world matrix and compare geometry/animation hashes.",
+  "expected_hull_light_positions_m": {
+    "0": [
+      -0.18,
+      3.158204625,
+      3.28
+    ],
+    "1": [
+      -1.13,
+      3.317235087,
+      3.28
+    ]
+  },
+  "total_surface_samples_covered": 10085570,
+  "results": [
+    {
+      "lod": 0,
+      "file": "models/surveyor-cockpit-lod0.glb",
+      "before_light_adjustment_sha256": "99e7ec8465002eaed4f95c350404a81747876bad9b94aeafc1eabb5ab1a631c1",
+      "final_file_sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+      "raw_bin_sha256": "03bf67978bc08701f9fbde43be2caac59b1f305013717ab18b385abe02b1422a",
+      "raw_bin_identical": true,
+      "all_other_json_identical": true,
+      "changed_nodes_are_non_mesh_non_animated_leaves": true,
+      "changed_nodes": [
+        {
+          "node_index": 3,
+          "name": "ANCHOR_Light_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 4,
+          "name": "ANCHOR_Light_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        },
+        {
+          "node_index": 194,
+          "name": "LIGHT_Cabin_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 195,
+          "name": "LIGHT_Cabin_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        }
+      ],
+      "mesh_nodes_checked": 133,
+      "maximum_mesh_world_matrix_delta": 0.0,
+      "mesh_world_transforms_sha256": "ec6f9b778b2e4f89e65c55abddf244d9a58f405e5af9bf1561f029f777b8bc8c",
+      "positions_topology_sha256": "1d81d3862a1073ce9d5e25578bb7bfa48a4419c10c7d3c51b074496d6b4f5944",
+      "animations_sha256": "ee5bc41dec5afae8b9f377aa2e7ff1413e79e6c998e78331cee5f01f10233fad",
+      "original_all_nodes_signature": "d49367de5d2dc34f5b02e6ea0211b76f1999f86a9d37a01f505bf1823c9c818a",
+      "final_all_nodes_signature": "6d0210724b2febf12c558dfb53555839766a1b237dc3b0f5a8e0105281c37a9f",
+      "status": "PASS"
+    },
+    {
+      "lod": 1,
+      "file": "models/surveyor-cockpit-lod1.glb",
+      "before_light_adjustment_sha256": "0496885843362efab25d4cbb6a54f9b387cfbf835d0c814ee15dfe47b75b11d4",
+      "final_file_sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+      "raw_bin_sha256": "2800f5cc1c035af6b513c280ce76e9fa38a560263449166b9a56ce93a2f4c3a8",
+      "raw_bin_identical": true,
+      "all_other_json_identical": true,
+      "changed_nodes_are_non_mesh_non_animated_leaves": true,
+      "changed_nodes": [
+        {
+          "node_index": 3,
+          "name": "ANCHOR_Light_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 4,
+          "name": "ANCHOR_Light_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        },
+        {
+          "node_index": 194,
+          "name": "LIGHT_Cabin_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 195,
+          "name": "LIGHT_Cabin_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        }
+      ],
+      "mesh_nodes_checked": 131,
+      "maximum_mesh_world_matrix_delta": 0.0,
+      "mesh_world_transforms_sha256": "94684c1c69f0b6fcf7d0e9a89ce3c527689cc0dc1cd80675e82226a5eb49106c",
+      "positions_topology_sha256": "8c9f309c3e062703218f9132d414320f7ec83cc4bbd6ae70a7f71c16bcd9c60c",
+      "animations_sha256": "ee5bc41dec5afae8b9f377aa2e7ff1413e79e6c998e78331cee5f01f10233fad",
+      "original_all_nodes_signature": "84a98c1c105426cec946a77dd985c45fa779069d596a69d683cd16fbc324ffd1",
+      "final_all_nodes_signature": "379a50fe462b3cf44e68052b203f81a4ef97c34409f3463a8687358d362479a4",
+      "status": "PASS"
+    },
+    {
+      "lod": 2,
+      "file": "models/surveyor-cockpit-lod2.glb",
+      "before_light_adjustment_sha256": "68c7b098b391c9a6b0245dc52d7ad563a048d7170845e2adcdfc1364ff37984e",
+      "final_file_sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882",
+      "raw_bin_sha256": "b4423bbcbfb8a09adfdd84108ae39ef1ecc4fb307286d76584b896b5032ec324",
+      "raw_bin_identical": true,
+      "all_other_json_identical": true,
+      "changed_nodes_are_non_mesh_non_animated_leaves": true,
+      "changed_nodes": [
+        {
+          "node_index": 3,
+          "name": "ANCHOR_Light_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 4,
+          "name": "ANCHOR_Light_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        },
+        {
+          "node_index": 194,
+          "name": "LIGHT_Cabin_0",
+          "old_local_translation": [
+            0.18000000715255737,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            0.18000000715255737,
+            1.218204625,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -0.17999972040585208,
+            3.1582046822204592,
+            3.2799999871258594
+          ],
+          "target_max_error_m": 2.7959414791722814e-07
+        },
+        {
+          "node_index": 195,
+          "name": "LIGHT_Cabin_1",
+          "old_local_translation": [
+            1.1299999952316284,
+            1.3899998664855957,
+            -3.2799999713897705
+          ],
+          "new_local_translation": [
+            1.1299999952316284,
+            1.377235087,
+            -3.2799999713897705
+          ],
+          "new_hull_position_m": [
+            -1.1299997084849198,
+            3.317235144220459,
+            3.280000070177496
+          ],
+          "target_max_error_m": 2.915150800752997e-07
+        }
+      ],
+      "mesh_nodes_checked": 130,
+      "maximum_mesh_world_matrix_delta": 0.0,
+      "mesh_world_transforms_sha256": "3a06e435af4153f6b3dccc0d23f4206d4a226a2e5e9ec0e754e5fbd74f4ff176",
+      "positions_topology_sha256": "2e590a0220ae0d2b8376d3bfdafa611e53ff3b07693bafb0c7353b503539ac89",
+      "animations_sha256": "ee5bc41dec5afae8b9f377aa2e7ff1413e79e6c998e78331cee5f01f10233fad",
+      "original_all_nodes_signature": "2a53dd6dc40ac15806f2bc0a70213269ecb8a906a7654a90b7b55a0d7a61fe4b",
+      "final_all_nodes_signature": "5a113f5950af27b8cdb20dbc1cb2c84c7f62281756db7a80b30ecbed3e811012",
+      "status": "PASS"
+    }
+  ]
+}

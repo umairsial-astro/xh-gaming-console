@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Surveyor · Cockpit Asset Review · X HORIZON</title>
+  <link rel="stylesheet" href="viewer/viewer.css">
+  <script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js"}}</script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="X HORIZON cockpit review"><span class="brand-mark" aria-hidden="true">X</span><span>X HORIZON<span class="brand-sub">ASTRA ASSET COLLECTION</span></span></a>
+    <div class="heading"><span class="eyebrow">SURVEYOR / FLIGHT DECK</span><h1>Cockpit asset review</h1></div>
+    <span class="asset-badge"><i aria-hidden="true"></i> ORIGINAL ASSET</span>
+  </header>
+  <main class="workspace">
+    <section class="stage" aria-label="Interactive 3D asset viewport">
+      <div class="viewport" id="viewport">
+        <canvas id="canvas" tabindex="0" aria-label="3D cockpit. Drag to orbit; right-drag or shift-drag to pan; scroll to zoom."></canvas>
+        <div class="stage-top"><span id="view-label">REVIEW VIEW</span><span id="lod-badge">LOD 0</span></div>
+        <div class="loading-card" id="loading" role="status" aria-live="polite"><span class="loading-ring" aria-hidden="true"></span><strong id="load-title">Preparing cockpit</strong><span id="load-detail">Loading local geometry and materials…</span><button id="retry" type="button" hidden>Retry load</button></div>
+        <div class="file-note" id="file-note" hidden><strong>Open this preview through a local server</strong><p>From the repository root run:</p><code>python3 -m http.server 8000</code><p>Then open <a href="http://localhost:8000/games/wandering-through-space/assets/cockpit/">the cockpit review on localhost</a>.</p></div>
+        <div class="anchor-tag" id="anchor-tag" hidden></div>
+        <div class="stage-bottom"><span id="interaction-hint">Drag to orbit · Shift/right-drag to pan · Scroll to zoom</span><button id="fullscreen" type="button" aria-label="Toggle viewport fullscreen">Fullscreen ↗</button></div>
+      </div>
+      <div class="viewbar" role="group" aria-label="Camera presets"><button class="active" id="review-view" type="button">Assembly view</button><button id="pilot-view" type="button">Pilot eye</button><button id="frame-view" type="button">Frame all</button><span class="viewbar-note">Metres · Y up · Hull coordinates</span></div>
+      <div class="metrics" aria-label="Loaded asset metrics"><div><span>TRIANGLES</span><strong id="triangles">—</strong></div><div><span>MESHES</span><strong id="meshes">—</strong></div><div><span>DRAW CALLS</span><strong id="drawcalls">—</strong></div><div><span>FILE SIZE</span><strong id="filesize">—</strong></div></div>
+    </section>
+    <aside class="inspector" aria-label="Asset inspection controls">
+      <section class="control-section"><div class="section-title"><span>01</span><h2>Assembly</h2></div>
+        <label class="field" for="lod">Geometry detail<select id="lod"><option value="0">LOD 0 · Detailed</option><option value="1">LOD 1 · Balanced</option><option value="2">LOD 2 · Lightweight</option></select></label>
+        <label class="field" for="isolation">Show assembly<select id="isolation"><option value="all">Complete cockpit</option><option value="controls">Controls and displays</option><option value="seating">Seating</option><option value="structure">Structure</option></select></label>
+        <label class="toggle"><span>Canopy / windows</span><input id="canopy" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        <label class="toggle"><span>Interior shell</span><input id="shell" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        <label class="toggle"><span>Interior lights</span><input id="lights" type="checkbox" checked><span class="switch" aria-hidden="true"></span></label>
+        <p class="microcopy">One LOD is loaded at a time. Review lighting remains available when interior fixtures are off.</p>
+      </section>
+      <section class="control-section"><div class="section-title"><span>02</span><h2>Control motion</h2><span class="count" id="clip-count">0</span></div>
+        <label class="field" for="clip">Animation clip<select id="clip" disabled><option>No clips loaded</option></select></label>
+        <div class="motion-buttons"><button id="play" type="button" disabled>Play once</button><button id="rest" type="button" disabled>Rest pose</button></div>
+        <label class="scrub-label" for="scrub"><span>Scrub clip</span><output id="clip-time">0.00 / 0.00 s</output></label><input id="scrub" type="range" min="0" max="1000" value="0" step="1" disabled>
+        <p class="microcopy">Visual articulation only. This preview does not connect controls to gameplay.</p>
+      </section>
+      <section class="control-section"><div class="section-title"><span>03</span><h2>Named anchors</h2><span class="count" id="anchor-count">0</span></div>
+        <label class="toggle"><span>Show attachment markers</span><input id="anchors" type="checkbox"><span class="switch" aria-hidden="true"></span></label>
+        <label class="field" for="anchor">Inspect anchor<select id="anchor" disabled><option>No anchors loaded</option></select></label>
+        <div class="anchor-readout"><span id="anchor-name">No anchor selected</span><code id="anchor-position">X —   Y —   Z —</code><span id="anchor-purpose">Named attachment points are read from the asset.</span></div>
+        <button id="focus-anchor" class="wide" type="button" disabled>Focus selected anchor</button>
+      </section>
+      <section class="control-section provenance"><span class="eyebrow">ASSET NOTES</span><p>Original cockpit furnishings, materials and demonstration displays. The underlying Surveyor exterior is a fit reference and is not included in this GLB.</p><div class="doc-links"><a href="README.md">Pack guide ↗</a><a href="MEASUREMENTS.md">Fit measurements ↗</a><a href="manifest.json">Asset metadata ↗</a></div></section>
+    </aside>
+  </main>
+  <footer class="footer"><span>SURVEYOR / COCKPIT</span><span id="status" aria-live="polite">Local preview · No external runtime services</span><span>ASTRA — X HORIZON</span></footer>
+  <script>if(location.protocol==='file:'){document.getElementById('file-note').hidden=false;document.getElementById('loading').hidden=true;}</script>
+  <script type="module" src="viewer/viewer.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+{
+  "schema_version": 2,
+  "gltf_version": "2.0",
+  "method": "Decode every final GLB; verify material factor ranges, texture references and embedded image references. See export_validation.json for image decoding and tangent checks.",
+  "materials": [
+    {
+      "name": "SURVEYOR / emissive_cyan",
+      "alpha_mode": "OPAQUE",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 1.47599994802475
+        }
+      },
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SURVEYOR / panel_dark",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": true,
+      "has_normal_map": true
+    },
+    {
+      "name": "SURVEYOR / shell_white",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": true,
+      "has_normal_map": true
+    },
+    {
+      "name": "SURVEYOR / emissive_amber",
+      "alpha_mode": "OPAQUE",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 1.7000000476837158
+        }
+      },
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SURVEYOR / metal",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": true,
+      "has_normal_map": true
+    },
+    {
+      "name": "SURVEYOR / rubber",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": true,
+      "has_normal_map": true
+    },
+    {
+      "name": "SURVEYOR / screen",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SURVEYOR / fabric",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": true,
+      "has_normal_map": true
+    },
+    {
+      "name": "SURVEYOR / glass",
+      "alpha_mode": "OPAQUE",
+      "extensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.9399999976158142
+        },
+        "KHR_materials_ior": {
+          "ior": 1.4600000381469727
+        }
+      },
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SV_panel_dark",
+      "alpha_mode": "OPAQUE",
+      "extensions": {},
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SURVEYOR / emissive_white",
+      "alpha_mode": "OPAQUE",
+      "extensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 1.7200000286102295
+        }
+      },
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    },
+    {
+      "name": "SURVEYOR / label",
+      "alpha_mode": "BLEND",
+      "extensions": {},
+      "has_metallic_roughness_texture": false,
+      "has_normal_map": false
+    }
+  ],
+  "texture_count": 18,
+  "extensions_used": [
+    "KHR_materials_transmission",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_ior",
+    "KHR_lights_punctual"
+  ],
+  "all_images_embedded": true,
+  "files": [
+    {
+      "file": "models/surveyor-cockpit-lod0.glb",
+      "sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_cyan",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.47599994802475
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / screen",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / fabric",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / glass",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_transmission": {
+              "transmissionFactor": 0.9399999976158142
+            },
+            "KHR_materials_ior": {
+              "ior": 1.4600000381469727
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SV_panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / emissive_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7200000286102295
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / label",
+          "alpha_mode": "BLEND",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 12,
+      "texture_count": 18,
+      "image_count": 17,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "models/surveyor-cockpit-lod1.glb",
+      "sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_cyan",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.47599994802475
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / screen",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / fabric",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / glass",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_transmission": {
+              "transmissionFactor": 0.9399999976158142
+            },
+            "KHR_materials_ior": {
+              "ior": 1.4600000381469727
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / emissive_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7200000286102295
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / label",
+          "alpha_mode": "BLEND",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 11,
+      "texture_count": 18,
+      "image_count": 17,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "models/surveyor-cockpit-lod2.glb",
+      "sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_cyan",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.47599994802475
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / screen",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / fabric",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / glass",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_transmission": {
+              "transmissionFactor": 0.9399999976158142
+            },
+            "KHR_materials_ior": {
+              "ior": 1.4600000381469727
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / emissive_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7200000286102295
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / label",
+          "alpha_mode": "BLEND",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 11,
+      "texture_count": 18,
+      "image_count": 17,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/button.glb",
+      "sha256": "7f4630e3e77738af3656524ff474e2d152241158a649dccfd1bc8ae18f806d4e",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_cyan",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.47599994802475
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        }
+      ],
+      "material_count": 5,
+      "texture_count": 12,
+      "image_count": 12,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/guard.glb",
+      "sha256": "e4bf6860ad6fecaa616a12cc4930bddfefc0fcb4eae7c3faaaacd7104d862b57",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        }
+      ],
+      "material_count": 3,
+      "texture_count": 6,
+      "image_count": 6,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/joystick.glb",
+      "sha256": "4b07d67d047da0e73a4e12e093d42c34d5f74ab1d1872937de3a9c1855415da1",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SV_panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 5,
+      "texture_count": 9,
+      "image_count": 9,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/knob.glb",
+      "sha256": "be49d8adfd25f3a840171dd1d73e1a0384e5d5af5d26eb94b5b2b2ca9c931771",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        }
+      ],
+      "material_count": 4,
+      "texture_count": 12,
+      "image_count": 12,
+      "all_images_embedded": true,
+      "extensions_used": [],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/pedal.glb",
+      "sha256": "bf5e0cf278b1db8161bd3c5c1c66bb7ae82ea4c298deb9db6b730f6a650f991e",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        }
+      ],
+      "material_count": 3,
+      "texture_count": 9,
+      "image_count": 9,
+      "all_images_embedded": true,
+      "extensions_used": [],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/seat.glb",
+      "sha256": "05d9f738cf49874c140b596e357fe79037c17f460ec9f3a7e46e9a20552b91d4",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / fabric",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SV_panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 7,
+      "texture_count": 15,
+      "image_count": 15,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/throttle.glb",
+      "sha256": "9caf59957be69bb00d7583ae278e296db6f22be04393df3ebd94abe8ee7dab52",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / emissive_amber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {
+            "KHR_materials_emissive_strength": {
+              "emissiveStrength": 1.7000000476837158
+            }
+          },
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        },
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        }
+      ],
+      "material_count": 5,
+      "texture_count": 12,
+      "image_count": 12,
+      "all_images_embedded": true,
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "status": "PASS"
+    },
+    {
+      "file": "modules/toggle.glb",
+      "sha256": "d3ea0b45417d30c0e59810f0f267d6f72f22cdb8c1425e662250f29454f019e6",
+      "generator": "Khronos glTF Blender I/O v4.3.47",
+      "materials": [
+        {
+          "name": "SURVEYOR / metal",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / shell_white",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SURVEYOR / rubber",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": true,
+          "has_normal_map": true
+        },
+        {
+          "name": "SV_panel_dark",
+          "alpha_mode": "OPAQUE",
+          "extensions": {},
+          "has_metallic_roughness_texture": false,
+          "has_normal_map": false
+        }
+      ],
+      "material_count": 5,
+      "texture_count": 12,
+      "image_count": 12,
+      "all_images_embedded": true,
+      "extensions_used": [],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

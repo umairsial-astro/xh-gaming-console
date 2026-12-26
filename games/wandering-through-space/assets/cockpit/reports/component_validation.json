@@ -1,0 +1,1373 @@
+[
+  {
+    "component": "seat",
+    "lod": 0,
+    "triangles": 4464,
+    "bounds": {
+      "min": [
+        -0.32600000500679016,
+        -0.42333292961120605,
+        0.0
+      ],
+      "max": [
+        0.32600000500679016,
+        0.3165000081062317,
+        1.1889076232910156
+      ]
+    },
+    "nodes": 65,
+    "anchors": [
+      "mount",
+      "sit",
+      "eye",
+      "egress",
+      "hand_left",
+      "hand_right"
+    ],
+    "clips": [
+      {
+        "name": "SV_SEAT_slide",
+        "target": "SV_SEAT_SLIDE",
+        "path": "location",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.07
+          ],
+          [
+            1.0,
+            0.07
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Seat carriage travel along fixed deck rails."
+      },
+      {
+        "name": "SV_SEAT_recline",
+        "target": "SV_SEAT_RECLINE",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.09
+          ],
+          [
+            1.0,
+            0.25
+          ]
+        ],
+        "neutral": 0.09,
+        "interpolation": "LINEAR",
+        "description": "Seat back recline from mechanical pivot."
+      },
+      {
+        "name": "SV_SEAT_arm_left_fold",
+        "target": "SV_SEAT_ARM_L",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      },
+      {
+        "name": "SV_SEAT_arm_right_fold",
+        "target": "SV_SEAT_ARM_R",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "toggle",
+    "lod": 0,
+    "triangles": 452,
+    "bounds": {
+      "min": [
+        -0.020999999716877937,
+        -0.017000000923871994,
+        0.0
+      ],
+      "max": [
+        0.020999999716877937,
+        0.017000000923871994,
+        0.04300464689731598
+      ]
+    },
+    "nodes": 12,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_TOGGLE_off_to_on",
+        "target": "SV_TOGGLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.45
+          ],
+          [
+            0.22,
+            0.45
+          ]
+        ],
+        "neutral": -0.45,
+        "interpolation": "LINEAR",
+        "description": "Lever rotates about its mechanical hinge; reverse to switch off."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "knob",
+    "lod": 0,
+    "triangles": 876,
+    "bounds": {
+      "min": [
+        -0.024000000208616257,
+        -0.024000000208616257,
+        0.0
+      ],
+      "max": [
+        0.024000000208616257,
+        0.024000000208616257,
+        0.027299998328089714
+      ]
+    },
+    "nodes": 16,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_KNOB_sweep",
+        "target": "SV_KNOB_PIVOT",
+        "path": "rotation_euler",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            -2.356194490192345
+          ],
+          [
+            1.0,
+            2.356194490192345
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Rotary travel between authored end stops; no value mapping."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "button",
+    "lod": 0,
+    "triangles": 444,
+    "bounds": {
+      "min": [
+        -0.017999999225139618,
+        -0.017999999225139618,
+        0.0
+      ],
+      "max": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.015699999406933784
+      ]
+    },
+    "nodes": 8,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_BUTTON_press",
+        "target": "SV_BUTTON_PIVOT",
+        "path": "location",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            0.0065
+          ],
+          [
+            0.09,
+            0.0033
+          ],
+          [
+            0.18,
+            0.0065
+          ]
+        ],
+        "neutral": 0.0065,
+        "interpolation": "LINEAR",
+        "description": "Momentary pushbutton visual cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "guard",
+    "lod": 0,
+    "triangles": 832,
+    "bounds": {
+      "min": [
+        -0.029500000178813934,
+        -0.02800000086426735,
+        0.0
+      ],
+      "max": [
+        0.029500000178813934,
+        0.05299999937415123,
+        0.05250000208616257
+      ]
+    },
+    "nodes": 11,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_GUARD_open",
+        "target": "SV_GUARD_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.35,
+            1.88
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent safety-guard hinge; reverse to close."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "joystick",
+    "lod": 0,
+    "triangles": 1740,
+    "bounds": {
+      "min": [
+        -0.06650000065565109,
+        -0.07649999856948853,
+        0.0
+      ],
+      "max": [
+        0.06650000065565109,
+        0.07649999856948853,
+        0.28200000524520874
+      ]
+    },
+    "nodes": 31,
+    "anchors": [
+      "hand",
+      "trigger_contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_JOYSTICK_pitch",
+        "target": "SV_JOYSTICK_PITCH",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.22
+          ],
+          [
+            1.0,
+            0.22
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Mechanical pitch pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_roll",
+        "target": "SV_JOYSTICK_ROLL",
+        "path": "rotation_euler",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.23
+          ],
+          [
+            1.0,
+            0.23
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Nested roll pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_trigger_press",
+        "target": "SV_JOYSTICK_TRIGGER",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.12,
+            -0.19
+          ],
+          [
+            0.24,
+            0.0
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent trigger cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "throttle",
+    "lod": 0,
+    "triangles": 904,
+    "bounds": {
+      "min": [
+        -0.06499999761581421,
+        -0.09600000083446503,
+        0.0
+      ],
+      "max": [
+        0.06499999761581421,
+        0.09600000083446503,
+        0.19500000774860382
+      ]
+    },
+    "nodes": 17,
+    "anchors": [
+      "hand"
+    ],
+    "clips": [
+      {
+        "name": "SV_THROTTLE_travel",
+        "target": "SV_THROTTLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            1.0,
+            -0.47
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Authored travel arc, no throttle value or game binding."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "pedal",
+    "lod": 0,
+    "triangles": 1340,
+    "bounds": {
+      "min": [
+        -0.08100000023841858,
+        -0.16100001335144043,
+        0.0
+      ],
+      "max": [
+        0.08100000023841858,
+        0.11100000888109207,
+        0.09926264733076096
+      ]
+    },
+    "nodes": 16,
+    "anchors": [
+      "foot"
+    ],
+    "clips": [
+      {
+        "name": "SV_PEDAL_press",
+        "target": "SV_PEDAL_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.24
+          ],
+          [
+            0.18,
+            0.055
+          ],
+          [
+            0.36,
+            0.24
+          ]
+        ],
+        "neutral": 0.24,
+        "interpolation": "LINEAR",
+        "description": "Independent pedal plate travel."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "seat",
+    "lod": 1,
+    "triangles": 2032,
+    "bounds": {
+      "min": [
+        -0.32600000500679016,
+        -0.42333292961120605,
+        0.0
+      ],
+      "max": [
+        0.32600000500679016,
+        0.3165000081062317,
+        1.1889076232910156
+      ]
+    },
+    "nodes": 61,
+    "anchors": [
+      "mount",
+      "sit",
+      "eye",
+      "egress",
+      "hand_left",
+      "hand_right"
+    ],
+    "clips": [
+      {
+        "name": "SV_SEAT_slide",
+        "target": "SV_SEAT_SLIDE",
+        "path": "location",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.07
+          ],
+          [
+            1.0,
+            0.07
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Seat carriage travel along fixed deck rails."
+      },
+      {
+        "name": "SV_SEAT_recline",
+        "target": "SV_SEAT_RECLINE",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.09
+          ],
+          [
+            1.0,
+            0.25
+          ]
+        ],
+        "neutral": 0.09,
+        "interpolation": "LINEAR",
+        "description": "Seat back recline from mechanical pivot."
+      },
+      {
+        "name": "SV_SEAT_arm_left_fold",
+        "target": "SV_SEAT_ARM_L",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      },
+      {
+        "name": "SV_SEAT_arm_right_fold",
+        "target": "SV_SEAT_ARM_R",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "toggle",
+    "lod": 1,
+    "triangles": 236,
+    "bounds": {
+      "min": [
+        -0.020999999716877937,
+        -0.017000000923871994,
+        0.0
+      ],
+      "max": [
+        0.020999999716877937,
+        0.017000000923871994,
+        0.04291698336601257
+      ]
+    },
+    "nodes": 10,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_TOGGLE_off_to_on",
+        "target": "SV_TOGGLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.45
+          ],
+          [
+            0.22,
+            0.45
+          ]
+        ],
+        "neutral": -0.45,
+        "interpolation": "LINEAR",
+        "description": "Lever rotates about its mechanical hinge; reverse to switch off."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "knob",
+    "lod": 1,
+    "triangles": 304,
+    "bounds": {
+      "min": [
+        -0.024000000208616257,
+        -0.024000000208616257,
+        0.0
+      ],
+      "max": [
+        0.024000000208616257,
+        0.024000000208616257,
+        0.027299998328089714
+      ]
+    },
+    "nodes": 15,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_KNOB_sweep",
+        "target": "SV_KNOB_PIVOT",
+        "path": "rotation_euler",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            -2.356194490192345
+          ],
+          [
+            1.0,
+            2.356194490192345
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Rotary travel between authored end stops; no value mapping."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "button",
+    "lod": 1,
+    "triangles": 188,
+    "bounds": {
+      "min": [
+        -0.017999999225139618,
+        -0.017999999225139618,
+        0.0
+      ],
+      "max": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.015699999406933784
+      ]
+    },
+    "nodes": 8,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_BUTTON_press",
+        "target": "SV_BUTTON_PIVOT",
+        "path": "location",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            0.0065
+          ],
+          [
+            0.09,
+            0.0033
+          ],
+          [
+            0.18,
+            0.0065
+          ]
+        ],
+        "neutral": 0.0065,
+        "interpolation": "LINEAR",
+        "description": "Momentary pushbutton visual cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "guard",
+    "lod": 1,
+    "triangles": 352,
+    "bounds": {
+      "min": [
+        -0.029500000178813934,
+        -0.02800000086426735,
+        0.0
+      ],
+      "max": [
+        0.029500000178813934,
+        0.05299999937415123,
+        0.05250000208616257
+      ]
+    },
+    "nodes": 11,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_GUARD_open",
+        "target": "SV_GUARD_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.35,
+            1.88
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent safety-guard hinge; reverse to close."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "joystick",
+    "lod": 1,
+    "triangles": 904,
+    "bounds": {
+      "min": [
+        -0.06650000065565109,
+        -0.07649999856948853,
+        0.0
+      ],
+      "max": [
+        0.06650000065565109,
+        0.07649999856948853,
+        0.28200000524520874
+      ]
+    },
+    "nodes": 26,
+    "anchors": [
+      "hand",
+      "trigger_contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_JOYSTICK_pitch",
+        "target": "SV_JOYSTICK_PITCH",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.22
+          ],
+          [
+            1.0,
+            0.22
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Mechanical pitch pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_roll",
+        "target": "SV_JOYSTICK_ROLL",
+        "path": "rotation_euler",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.23
+          ],
+          [
+            1.0,
+            0.23
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Nested roll pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_trigger_press",
+        "target": "SV_JOYSTICK_TRIGGER",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.12,
+            -0.19
+          ],
+          [
+            0.24,
+            0.0
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent trigger cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "throttle",
+    "lod": 1,
+    "triangles": 396,
+    "bounds": {
+      "min": [
+        -0.06499999761581421,
+        -0.09600000083446503,
+        0.0
+      ],
+      "max": [
+        0.06499999761581421,
+        0.09600000083446503,
+        0.19500000774860382
+      ]
+    },
+    "nodes": 12,
+    "anchors": [
+      "hand"
+    ],
+    "clips": [
+      {
+        "name": "SV_THROTTLE_travel",
+        "target": "SV_THROTTLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            1.0,
+            -0.47
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Authored travel arc, no throttle value or game binding."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "pedal",
+    "lod": 1,
+    "triangles": 572,
+    "bounds": {
+      "min": [
+        -0.08100000023841858,
+        -0.16100001335144043,
+        0.0
+      ],
+      "max": [
+        0.08100000023841858,
+        0.11100000888109207,
+        0.09926264733076096
+      ]
+    },
+    "nodes": 16,
+    "anchors": [
+      "foot"
+    ],
+    "clips": [
+      {
+        "name": "SV_PEDAL_press",
+        "target": "SV_PEDAL_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.24
+          ],
+          [
+            0.18,
+            0.055
+          ],
+          [
+            0.36,
+            0.24
+          ]
+        ],
+        "neutral": 0.24,
+        "interpolation": "LINEAR",
+        "description": "Independent pedal plate travel."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "seat",
+    "lod": 2,
+    "triangles": 832,
+    "bounds": {
+      "min": [
+        -0.32600000500679016,
+        -0.4257596433162689,
+        0.0
+      ],
+      "max": [
+        0.32600000500679016,
+        0.3165000081062317,
+        1.1913343667984009
+      ]
+    },
+    "nodes": 61,
+    "anchors": [
+      "mount",
+      "sit",
+      "eye",
+      "egress",
+      "hand_left",
+      "hand_right"
+    ],
+    "clips": [
+      {
+        "name": "SV_SEAT_slide",
+        "target": "SV_SEAT_SLIDE",
+        "path": "location",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.07
+          ],
+          [
+            1.0,
+            0.07
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Seat carriage travel along fixed deck rails."
+      },
+      {
+        "name": "SV_SEAT_recline",
+        "target": "SV_SEAT_RECLINE",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.09
+          ],
+          [
+            1.0,
+            0.25
+          ]
+        ],
+        "neutral": 0.09,
+        "interpolation": "LINEAR",
+        "description": "Seat back recline from mechanical pivot."
+      },
+      {
+        "name": "SV_SEAT_arm_left_fold",
+        "target": "SV_SEAT_ARM_L",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      },
+      {
+        "name": "SV_SEAT_arm_right_fold",
+        "target": "SV_SEAT_ARM_R",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.4,
+            1.35
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent arm-rest hinge."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "toggle",
+    "lod": 2,
+    "triangles": 100,
+    "bounds": {
+      "min": [
+        -0.020999999716877937,
+        -0.017000000923871994,
+        0.0
+      ],
+      "max": [
+        0.020999999716877937,
+        0.01728794351220131,
+        0.0437869131565094
+      ]
+    },
+    "nodes": 8,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_TOGGLE_off_to_on",
+        "target": "SV_TOGGLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.45
+          ],
+          [
+            0.22,
+            0.45
+          ]
+        ],
+        "neutral": -0.45,
+        "interpolation": "LINEAR",
+        "description": "Lever rotates about its mechanical hinge; reverse to switch off."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "knob",
+    "lod": 2,
+    "triangles": 124,
+    "bounds": {
+      "min": [
+        -0.024000000208616257,
+        -0.024000000208616257,
+        0.0
+      ],
+      "max": [
+        0.024000000208616257,
+        0.024000000208616257,
+        0.027299998328089714
+      ]
+    },
+    "nodes": 8,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_KNOB_sweep",
+        "target": "SV_KNOB_PIVOT",
+        "path": "rotation_euler",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            -2.356194490192345
+          ],
+          [
+            1.0,
+            2.356194490192345
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Rotary travel between authored end stops; no value mapping."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "button",
+    "lod": 2,
+    "triangles": 60,
+    "bounds": {
+      "min": [
+        -0.017999999225139618,
+        -0.017999999225139618,
+        0.0
+      ],
+      "max": [
+        0.017999999225139618,
+        0.017999999225139618,
+        0.015699999406933784
+      ]
+    },
+    "nodes": 8,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_BUTTON_press",
+        "target": "SV_BUTTON_PIVOT",
+        "path": "location",
+        "index": 2,
+        "keyframes": [
+          [
+            0.0,
+            0.0065
+          ],
+          [
+            0.09,
+            0.0033
+          ],
+          [
+            0.18,
+            0.0065
+          ]
+        ],
+        "neutral": 0.0065,
+        "interpolation": "LINEAR",
+        "description": "Momentary pushbutton visual cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "guard",
+    "lod": 2,
+    "triangles": 112,
+    "bounds": {
+      "min": [
+        -0.029500000178813934,
+        -0.02800000086426735,
+        0.0
+      ],
+      "max": [
+        0.029500000178813934,
+        0.05299999937415123,
+        0.05250000208616257
+      ]
+    },
+    "nodes": 11,
+    "anchors": [
+      "contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_GUARD_open",
+        "target": "SV_GUARD_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.35,
+            1.88
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent safety-guard hinge; reverse to close."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "joystick",
+    "lod": 2,
+    "triangles": 368,
+    "bounds": {
+      "min": [
+        -0.06650000065565109,
+        -0.07649999856948853,
+        0.0
+      ],
+      "max": [
+        0.06650000065565109,
+        0.07649999856948853,
+        0.28200000524520874
+      ]
+    },
+    "nodes": 18,
+    "anchors": [
+      "hand",
+      "trigger_contact"
+    ],
+    "clips": [
+      {
+        "name": "SV_JOYSTICK_pitch",
+        "target": "SV_JOYSTICK_PITCH",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            -0.22
+          ],
+          [
+            1.0,
+            0.22
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Mechanical pitch pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_roll",
+        "target": "SV_JOYSTICK_ROLL",
+        "path": "rotation_euler",
+        "index": 1,
+        "keyframes": [
+          [
+            0.0,
+            -0.23
+          ],
+          [
+            1.0,
+            0.23
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Nested roll pivot, no input binding."
+      },
+      {
+        "name": "SV_JOYSTICK_trigger_press",
+        "target": "SV_JOYSTICK_TRIGGER",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.12,
+            -0.19
+          ],
+          [
+            0.24,
+            0.0
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Independent trigger cycle."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "throttle",
+    "lod": 2,
+    "triangles": 172,
+    "bounds": {
+      "min": [
+        -0.06499999761581421,
+        -0.09600000083446503,
+        0.0
+      ],
+      "max": [
+        0.06499999761581421,
+        0.09600000083446503,
+        0.19500000774860382
+      ]
+    },
+    "nodes": 12,
+    "anchors": [
+      "hand"
+    ],
+    "clips": [
+      {
+        "name": "SV_THROTTLE_travel",
+        "target": "SV_THROTTLE_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.4
+          ],
+          [
+            1.0,
+            -0.47
+          ]
+        ],
+        "neutral": 0.0,
+        "interpolation": "LINEAR",
+        "description": "Authored travel arc, no throttle value or game binding."
+      }
+    ],
+    "degenerate_triangles": 0
+  },
+  {
+    "component": "pedal",
+    "lod": 2,
+    "triangles": 136,
+    "bounds": {
+      "min": [
+        -0.08100000023841858,
+        -0.16100001335144043,
+        0.0
+      ],
+      "max": [
+        0.08100000023841858,
+        0.11100000888109207,
+        0.09985258430242538
+      ]
+    },
+    "nodes": 13,
+    "anchors": [
+      "foot"
+    ],
+    "clips": [
+      {
+        "name": "SV_PEDAL_press",
+        "target": "SV_PEDAL_PIVOT",
+        "path": "rotation_euler",
+        "index": 0,
+        "keyframes": [
+          [
+            0.0,
+            0.24
+          ],
+          [
+            0.18,
+            0.055
+          ],
+          [
+            0.36,
+            0.24
+          ]
+        ],
+        "neutral": 0.24,
+        "interpolation": "LINEAR",
+        "description": "Independent pedal plate travel."
+      }
+    ],
+    "degenerate_triangles": 0
+  }
+]

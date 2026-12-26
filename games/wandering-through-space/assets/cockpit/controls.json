@@ -1,0 +1,1998 @@
+{
+  "units": "metres",
+  "coordinate_frame": "Surveyor hull root, glTF +Y up",
+  "deck_to_hull": {
+    "x": "-deckX",
+    "y": "deckY+1.94",
+    "z": "-deckZ"
+  },
+  "components": [
+    {
+      "id": "CTRL_Toggle_01",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.16,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_01_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_01_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_02",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.30000000000000004,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_02_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_02_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_03",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.44000000000000006,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_03_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_03_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_04",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.5800000000000001,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_04_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_04_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_05",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.7200000000000001,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_05_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_05_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_06",
+      "kind": "toggle",
+      "location_blender_deck": [
+        0.8600000000000001,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_06_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_06_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_07",
+      "kind": "toggle",
+      "location_blender_deck": [
+        1.0,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_07_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_07_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Toggle_08",
+      "kind": "toggle",
+      "location_blender_deck": [
+        1.1400000000000001,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Toggle_08_off_to_on"
+      ],
+      "anchors": {
+        "contact": "CTRL_Toggle_08_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_01",
+      "kind": "knob",
+      "location_blender_deck": [
+        0.19,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_01_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_01_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_02",
+      "kind": "knob",
+      "location_blender_deck": [
+        0.366,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_02_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_02_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_03",
+      "kind": "knob",
+      "location_blender_deck": [
+        0.542,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_03_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_03_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_04",
+      "kind": "knob",
+      "location_blender_deck": [
+        0.718,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_04_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_04_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_05",
+      "kind": "knob",
+      "location_blender_deck": [
+        0.8939999999999999,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_05_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_05_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Knob_06",
+      "kind": "knob",
+      "location_blender_deck": [
+        1.0699999999999998,
+        3.86,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Knob_06_sweep"
+      ],
+      "anchors": {
+        "contact": "CTRL_Knob_06_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_01",
+      "kind": "button",
+      "location_blender_deck": [
+        0.2,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_01_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_01_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_02",
+      "kind": "button",
+      "location_blender_deck": [
+        0.37,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_02_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_02_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_03",
+      "kind": "button",
+      "location_blender_deck": [
+        0.54,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_03_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_03_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_04",
+      "kind": "button",
+      "location_blender_deck": [
+        0.71,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_04_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_04_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_05",
+      "kind": "button",
+      "location_blender_deck": [
+        0.8800000000000001,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_05_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_05_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_06",
+      "kind": "button",
+      "location_blender_deck": [
+        1.05,
+        3.947,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Button_06_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_06_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_L1",
+      "kind": "button",
+      "location_blender_deck": [
+        0.035,
+        3.22,
+        0.664
+      ],
+      "clips": [
+        "CTRL_Button_L1_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_L1_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_L2",
+      "kind": "button",
+      "location_blender_deck": [
+        0.035,
+        3.35,
+        0.664
+      ],
+      "clips": [
+        "CTRL_Button_L2_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_L2_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_R1",
+      "kind": "button",
+      "location_blender_deck": [
+        1.205,
+        3.22,
+        0.664
+      ],
+      "clips": [
+        "CTRL_Button_R1_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_R1_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Button_R2",
+      "kind": "button",
+      "location_blender_deck": [
+        1.205,
+        3.35,
+        0.664
+      ],
+      "clips": [
+        "CTRL_Button_R2_press"
+      ],
+      "anchors": {
+        "contact": "CTRL_Button_R2_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Guard_Power",
+      "kind": "guard",
+      "location_blender_deck": [
+        0.16,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Guard_Power_open"
+      ],
+      "anchors": {
+        "contact": "CTRL_Guard_Power_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Guard_Aux",
+      "kind": "guard",
+      "location_blender_deck": [
+        1.14,
+        4.035,
+        0.839
+      ],
+      "clips": [
+        "CTRL_Guard_Aux_open"
+      ],
+      "anchors": {
+        "contact": "CTRL_Guard_Aux_CONTACT"
+      }
+    },
+    {
+      "id": "SEAT_Pilot",
+      "kind": "seat",
+      "location_blender_deck": [
+        0.65,
+        3.1,
+        0.072
+      ],
+      "clips": [
+        "SEAT_Pilot_slide",
+        "SEAT_Pilot_recline",
+        "SEAT_Pilot_arm_left_fold",
+        "SEAT_Pilot_arm_right_fold"
+      ],
+      "anchors": {
+        "mount": "SEAT_Pilot_MOUNT",
+        "sit": "SEAT_Pilot_SIT",
+        "eye": "SEAT_Pilot_EYE",
+        "egress": "SEAT_Pilot_EGRESS",
+        "hand_left": "SEAT_Pilot_HAND_L",
+        "hand_right": "SEAT_Pilot_HAND_R"
+      }
+    },
+    {
+      "id": "CTRL_Grip_Left",
+      "kind": "joystick",
+      "location_blender_deck": [
+        0.3,
+        3.58,
+        0.588
+      ],
+      "clips": [
+        "CTRL_Grip_Left_pitch",
+        "CTRL_Grip_Left_roll",
+        "CTRL_Grip_Left_trigger_press"
+      ],
+      "anchors": {
+        "hand": "CTRL_Grip_Left_HAND",
+        "trigger_contact": "CTRL_Grip_Left_TRIGGER_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Grip_Right",
+      "kind": "joystick",
+      "location_blender_deck": [
+        1.0,
+        3.58,
+        0.588
+      ],
+      "clips": [
+        "CTRL_Grip_Right_pitch",
+        "CTRL_Grip_Right_roll",
+        "CTRL_Grip_Right_trigger_press"
+      ],
+      "anchors": {
+        "hand": "CTRL_Grip_Right_HAND",
+        "trigger_contact": "CTRL_Grip_Right_TRIGGER_CONTACT"
+      }
+    },
+    {
+      "id": "CTRL_Throttle",
+      "kind": "throttle",
+      "location_blender_deck": [
+        0.035,
+        3.96,
+        0.665
+      ],
+      "clips": [
+        "CTRL_Throttle_travel"
+      ],
+      "anchors": {
+        "hand": "CTRL_Throttle_HAND"
+      }
+    },
+    {
+      "id": "CTRL_Pedal_Left",
+      "kind": "pedal",
+      "location_blender_deck": [
+        0.49,
+        3.89,
+        0.073
+      ],
+      "clips": [
+        "CTRL_Pedal_Left_press"
+      ],
+      "anchors": {
+        "foot": "CTRL_Pedal_Left_FOOT"
+      }
+    },
+    {
+      "id": "CTRL_Pedal_Right",
+      "kind": "pedal",
+      "location_blender_deck": [
+        0.81,
+        3.89,
+        0.073
+      ],
+      "clips": [
+        "CTRL_Pedal_Right_press"
+      ],
+      "anchors": {
+        "foot": "CTRL_Pedal_Right_FOOT"
+      }
+    }
+  ],
+  "anchors": [
+    {
+      "name": "ANCHOR_AccessRear",
+      "kind": "rear_access_center",
+      "hull_position_m": [
+        -0.6499998,
+        2.01,
+        2.1199999
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_CockpitCenter",
+      "kind": "layout_reference",
+      "hull_position_m": [
+        -0.6499997,
+        2.01,
+        3.2650001
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_Dashboard",
+      "kind": "dashboard_mount",
+      "hull_position_m": [
+        -0.6499996,
+        2.8299999,
+        4.0799999
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_Light_0",
+      "kind": "light_mount",
+      "hull_position_m": [
+        -0.18,
+        3.158204625,
+        3.28
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_Light_1",
+      "kind": "light_mount",
+      "hull_position_m": [
+        -1.13,
+        3.317235087,
+        3.28
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_PilotActor",
+      "kind": "legacy_actor_root_lateral_offset_only",
+      "hull_position_m": [
+        -0.6499997,
+        1.9400001,
+        3.55
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_PilotEye",
+      "kind": "camera_eye_reference",
+      "hull_position_m": [
+        -0.6499997,
+        3.22,
+        3.24
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "ANCHOR_SourceDatum",
+      "kind": "original_deck_origin",
+      "hull_position_m": [
+        0.0,
+        1.9400001,
+        -0.0
+      ],
+      "control_id": null,
+      "parent": "MOUNT_SurveyorHull"
+    },
+    {
+      "name": "CTRL_Button_01_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.1999997,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_01",
+      "parent": "CTRL_Button_01_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_02_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.3699996,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_02",
+      "parent": "CTRL_Button_02_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_03_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.5399997,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_03",
+      "parent": "CTRL_Button_03_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_04_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.7099996,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_04",
+      "parent": "CTRL_Button_04_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_05_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.8799996,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_05",
+      "parent": "CTRL_Button_05_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_06_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -1.0499996,
+        2.7965,
+        3.947
+      ],
+      "control_id": "CTRL_Button_06",
+      "parent": "CTRL_Button_06_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_L1_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.0349997,
+        2.6215,
+        3.22
+      ],
+      "control_id": "CTRL_Button_L1",
+      "parent": "CTRL_Button_L1_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_L2_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -0.0349997,
+        2.6215,
+        3.3499999
+      ],
+      "control_id": "CTRL_Button_L2",
+      "parent": "CTRL_Button_L2_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_R1_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -1.2049998,
+        2.6215,
+        3.22
+      ],
+      "control_id": "CTRL_Button_R1",
+      "parent": "CTRL_Button_R1_PIVOT"
+    },
+    {
+      "name": "CTRL_Button_R2_CONTACT",
+      "kind": "push",
+      "hull_position_m": [
+        -1.2049998,
+        2.6215,
+        3.3499999
+      ],
+      "control_id": "CTRL_Button_R2",
+      "parent": "CTRL_Button_R2_PIVOT"
+    },
+    {
+      "name": "CTRL_Grip_Left_HAND",
+      "kind": "grip",
+      "hull_position_m": [
+        -0.2999997,
+        2.7280002,
+        3.5749998
+      ],
+      "control_id": "CTRL_Grip_Left",
+      "parent": "CTRL_Grip_Left_ROLL"
+    },
+    {
+      "name": "CTRL_Grip_Left_TRIGGER_CONTACT",
+      "kind": "trigger",
+      "hull_position_m": [
+        -0.2999997,
+        2.7460001,
+        3.6129999
+      ],
+      "control_id": "CTRL_Grip_Left_trigger",
+      "parent": "CTRL_Grip_Left_TRIGGER"
+    },
+    {
+      "name": "CTRL_Grip_Right_HAND",
+      "kind": "grip",
+      "hull_position_m": [
+        -0.9999997,
+        2.7280002,
+        3.5749998
+      ],
+      "control_id": "CTRL_Grip_Right",
+      "parent": "CTRL_Grip_Right_ROLL"
+    },
+    {
+      "name": "CTRL_Grip_Right_TRIGGER_CONTACT",
+      "kind": "trigger",
+      "hull_position_m": [
+        -0.9999997,
+        2.7460001,
+        3.6129999
+      ],
+      "control_id": "CTRL_Grip_Right_trigger",
+      "parent": "CTRL_Grip_Right_TRIGGER"
+    },
+    {
+      "name": "CTRL_Guard_Aux_CONTACT",
+      "kind": "guard",
+      "hull_position_m": [
+        -1.1399996,
+        2.8340001,
+        4.0830002
+      ],
+      "control_id": "CTRL_Guard_Aux",
+      "parent": "CTRL_Guard_Aux_PIVOT"
+    },
+    {
+      "name": "CTRL_Guard_Power_CONTACT",
+      "kind": "guard",
+      "hull_position_m": [
+        -0.1599996,
+        2.8340001,
+        4.0830002
+      ],
+      "control_id": "CTRL_Guard_Power",
+      "parent": "CTRL_Guard_Power_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_01_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -0.1899997,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_01",
+      "parent": "CTRL_Knob_01_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_02_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -0.3659997,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_02",
+      "parent": "CTRL_Knob_02_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_03_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -0.5419996,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_03",
+      "parent": "CTRL_Knob_03_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_04_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -0.7179996,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_04",
+      "parent": "CTRL_Knob_04_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_05_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -0.8939996,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_05",
+      "parent": "CTRL_Knob_05_PIVOT"
+    },
+    {
+      "name": "CTRL_Knob_06_CONTACT",
+      "kind": "rotary",
+      "hull_position_m": [
+        -1.0699997,
+        2.8085001,
+        3.8599999
+      ],
+      "control_id": "CTRL_Knob_06",
+      "parent": "CTRL_Knob_06_PIVOT"
+    },
+    {
+      "name": "CTRL_Pedal_Left_FOOT",
+      "kind": "pedal",
+      "hull_position_m": [
+        -0.4899997,
+        2.110091,
+        3.9137399
+      ],
+      "control_id": "CTRL_Pedal_Left",
+      "parent": "CTRL_Pedal_Left_PIVOT"
+    },
+    {
+      "name": "CTRL_Pedal_Right_FOOT",
+      "kind": "pedal",
+      "hull_position_m": [
+        -0.8099996,
+        2.110091,
+        3.9137399
+      ],
+      "control_id": "CTRL_Pedal_Right",
+      "parent": "CTRL_Pedal_Right_PIVOT"
+    },
+    {
+      "name": "CTRL_Throttle_HAND",
+      "kind": "lever",
+      "hull_position_m": [
+        -0.0349997,
+        2.7770002,
+        3.9349999
+      ],
+      "control_id": "CTRL_Throttle",
+      "parent": "CTRL_Throttle_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_01_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.1599996,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_01",
+      "parent": "CTRL_Toggle_01_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_02_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.2999997,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_02",
+      "parent": "CTRL_Toggle_02_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_03_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.4399996,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_03",
+      "parent": "CTRL_Toggle_03_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_04_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.5799996,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_04",
+      "parent": "CTRL_Toggle_04_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_05_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.7199997,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_05",
+      "parent": "CTRL_Toggle_05_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_06_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.8599997,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_06",
+      "parent": "CTRL_Toggle_06_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_07_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -0.9999996,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_07",
+      "parent": "CTRL_Toggle_07_PIVOT"
+    },
+    {
+      "name": "CTRL_Toggle_08_CONTACT",
+      "kind": "toggle",
+      "hull_position_m": [
+        -1.1399996,
+        2.8190134,
+        4.048049
+      ],
+      "control_id": "CTRL_Toggle_08",
+      "parent": "CTRL_Toggle_08_PIVOT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Attitude_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -0.2074893,
+        3.041106,
+        4.1486883
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Attitude_MOUNT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Communications_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -1.1943365,
+        2.8664813,
+        3.676616
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Communications_MOUNT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Environment_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -0.0556627,
+        2.8664813,
+        3.676616
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Environment_MOUNT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Navigation_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -0.6499996,
+        3.041106,
+        4.1685877
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Navigation_MOUNT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Power_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -1.09251,
+        3.041106,
+        4.1486883
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Power_MOUNT"
+    },
+    {
+      "name": "ANCHOR_SCREEN_Systems_Screen",
+      "kind": "display_surface",
+      "hull_position_m": [
+        -0.0876626,
+        3.0438998,
+        2.7274203
+      ],
+      "control_id": null,
+      "parent": "SCREEN_Systems_MOUNT"
+    },
+    {
+      "name": "SEAT_Pilot_EGRESS",
+      "kind": "authored_egress_target",
+      "hull_position_m": [
+        -1.1899997,
+        2.0120001,
+        3.22
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot"
+    },
+    {
+      "name": "SEAT_Pilot_MOUNT",
+      "kind": "seat_mount",
+      "hull_position_m": [
+        -0.6499997,
+        2.0120001,
+        3.0999999
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot"
+    },
+    {
+      "name": "SEAT_Pilot_HAND_L",
+      "kind": "arm_rest",
+      "hull_position_m": [
+        -0.3649997,
+        2.586,
+        3.1799998
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot_ARM_L"
+    },
+    {
+      "name": "SEAT_Pilot_HAND_R",
+      "kind": "arm_rest",
+      "hull_position_m": [
+        -0.9349997,
+        2.586,
+        3.1799998
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot_ARM_R"
+    },
+    {
+      "name": "SEAT_Pilot_EYE",
+      "kind": "authored_eye_reference",
+      "hull_position_m": [
+        -0.6499997,
+        3.22,
+        3.24
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot_SLIDE"
+    },
+    {
+      "name": "SEAT_Pilot_SIT",
+      "kind": "seat_cushion_reference",
+      "hull_position_m": [
+        -0.6499997,
+        2.352,
+        3.1099999
+      ],
+      "control_id": null,
+      "parent": "SEAT_Pilot_SLIDE"
+    }
+  ],
+  "animations": [
+    {
+      "name": "CTRL_Toggle_01_off_to_on",
+      "target": "CTRL_Toggle_01_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_02_off_to_on",
+      "target": "CTRL_Toggle_02_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_03_off_to_on",
+      "target": "CTRL_Toggle_03_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_04_off_to_on",
+      "target": "CTRL_Toggle_04_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_05_off_to_on",
+      "target": "CTRL_Toggle_05_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_06_off_to_on",
+      "target": "CTRL_Toggle_06_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_07_off_to_on",
+      "target": "CTRL_Toggle_07_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Toggle_08_off_to_on",
+      "target": "CTRL_Toggle_08_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.45
+        ],
+        [
+          0.23333333333333334,
+          0.45
+        ]
+      ],
+      "neutral": -0.45,
+      "interpolation": "LINEAR",
+      "description": "Lever rotates about its mechanical hinge; reverse to switch off.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_01_sweep",
+      "target": "CTRL_Knob_01_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_02_sweep",
+      "target": "CTRL_Knob_02_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_03_sweep",
+      "target": "CTRL_Knob_03_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_04_sweep",
+      "target": "CTRL_Knob_04_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_05_sweep",
+      "target": "CTRL_Knob_05_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Knob_06_sweep",
+      "target": "CTRL_Knob_06_PIVOT",
+      "path": "rotation_euler",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          -2.356194490192345
+        ],
+        [
+          1.0,
+          2.356194490192345
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Rotary travel between authored end stops; no value mapping.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_01_press",
+      "target": "CTRL_Button_01_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_02_press",
+      "target": "CTRL_Button_02_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_03_press",
+      "target": "CTRL_Button_03_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_04_press",
+      "target": "CTRL_Button_04_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_05_press",
+      "target": "CTRL_Button_05_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_06_press",
+      "target": "CTRL_Button_06_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_L1_press",
+      "target": "CTRL_Button_L1_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_L2_press",
+      "target": "CTRL_Button_L2_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_R1_press",
+      "target": "CTRL_Button_R1_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Button_R2_press",
+      "target": "CTRL_Button_R2_PIVOT",
+      "path": "location",
+      "index": 2,
+      "keyframes": [
+        [
+          0.0,
+          0.0065
+        ],
+        [
+          0.1,
+          0.0033
+        ],
+        [
+          0.16666666666666666,
+          0.0065
+        ]
+      ],
+      "neutral": 0.0065,
+      "interpolation": "LINEAR",
+      "description": "Momentary pushbutton visual cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Guard_Power_open",
+      "target": "CTRL_Guard_Power_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.3333333333333333,
+          1.88
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent safety-guard hinge; reverse to close.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Guard_Aux_open",
+      "target": "CTRL_Guard_Aux_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.3333333333333333,
+          1.88
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent safety-guard hinge; reverse to close.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "SEAT_Pilot_slide",
+      "target": "SEAT_Pilot_SLIDE",
+      "path": "location",
+      "index": 1,
+      "keyframes": [
+        [
+          0.0,
+          -0.07
+        ],
+        [
+          1.0,
+          0.07
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Seat carriage travel along fixed deck rails.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "SEAT_Pilot_recline",
+      "target": "SEAT_Pilot_RECLINE",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.09
+        ],
+        [
+          1.0,
+          0.25
+        ]
+      ],
+      "neutral": 0.09,
+      "interpolation": "LINEAR",
+      "description": "Seat back recline from mechanical pivot.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "SEAT_Pilot_arm_left_fold",
+      "target": "SEAT_Pilot_ARM_L",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          1.35
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent arm-rest hinge.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "SEAT_Pilot_arm_right_fold",
+      "target": "SEAT_Pilot_ARM_R",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.4,
+          1.35
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent arm-rest hinge.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Left_pitch",
+      "target": "CTRL_Grip_Left_PITCH",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.22
+        ],
+        [
+          1.0,
+          0.22
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Mechanical pitch pivot, no input binding.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Left_roll",
+      "target": "CTRL_Grip_Left_ROLL",
+      "path": "rotation_euler",
+      "index": 1,
+      "keyframes": [
+        [
+          0.0,
+          -0.23
+        ],
+        [
+          1.0,
+          0.23
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Nested roll pivot, no input binding.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Left_trigger_press",
+      "target": "CTRL_Grip_Left_TRIGGER",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.13333333333333333,
+          -0.19
+        ],
+        [
+          0.23333333333333334,
+          0.0
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent trigger cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Right_pitch",
+      "target": "CTRL_Grip_Right_PITCH",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          -0.22
+        ],
+        [
+          1.0,
+          0.22
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Mechanical pitch pivot, no input binding.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Right_roll",
+      "target": "CTRL_Grip_Right_ROLL",
+      "path": "rotation_euler",
+      "index": 1,
+      "keyframes": [
+        [
+          0.0,
+          -0.23
+        ],
+        [
+          1.0,
+          0.23
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Nested roll pivot, no input binding.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Grip_Right_trigger_press",
+      "target": "CTRL_Grip_Right_TRIGGER",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.13333333333333333,
+          -0.19
+        ],
+        [
+          0.23333333333333334,
+          0.0
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Independent trigger cycle.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Throttle_travel",
+      "target": "CTRL_Throttle_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.4
+        ],
+        [
+          1.0,
+          -0.47
+        ]
+      ],
+      "neutral": 0.0,
+      "interpolation": "LINEAR",
+      "description": "Authored travel arc, no throttle value or game binding.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Pedal_Left_press",
+      "target": "CTRL_Pedal_Left_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.24
+        ],
+        [
+          0.16666666666666666,
+          0.055
+        ],
+        [
+          0.36666666666666664,
+          0.24
+        ]
+      ],
+      "neutral": 0.24,
+      "interpolation": "LINEAR",
+      "description": "Independent pedal plate travel.",
+      "sample_rate_hz": 30
+    },
+    {
+      "name": "CTRL_Pedal_Right_press",
+      "target": "CTRL_Pedal_Right_PIVOT",
+      "path": "rotation_euler",
+      "index": 0,
+      "keyframes": [
+        [
+          0.0,
+          0.24
+        ],
+        [
+          0.16666666666666666,
+          0.055
+        ],
+        [
+          0.36666666666666664,
+          0.24
+        ]
+      ],
+      "neutral": 0.24,
+      "interpolation": "LINEAR",
+      "description": "Independent pedal plate travel.",
+      "sample_rate_hz": 30
+    }
+  ],
+  "displays": [
+    {
+      "id": "attitude",
+      "node": "SCREEN_Attitude_DISPLAY",
+      "mount": "SCREEN_Attitude_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Attitude_Screen",
+      "size_m": [
+        0.37,
+        0.23124999999999998
+      ],
+      "material": "SURVEYOR / screen"
+    },
+    {
+      "id": "navigation",
+      "node": "SCREEN_Navigation_DISPLAY",
+      "mount": "SCREEN_Navigation_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Navigation_Screen",
+      "size_m": [
+        0.4,
+        0.25
+      ],
+      "material": "SURVEYOR / screen"
+    },
+    {
+      "id": "power_thermal",
+      "node": "SCREEN_Power_DISPLAY",
+      "mount": "SCREEN_Power_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Power_Screen",
+      "size_m": [
+        0.37,
+        0.23124999999999998
+      ],
+      "material": "SURVEYOR / screen"
+    },
+    {
+      "id": "environment",
+      "node": "SCREEN_Environment_DISPLAY",
+      "mount": "SCREEN_Environment_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Environment_Screen",
+      "size_m": [
+        0.205,
+        0.128125
+      ],
+      "material": "SURVEYOR / screen"
+    },
+    {
+      "id": "communications",
+      "node": "SCREEN_Communications_DISPLAY",
+      "mount": "SCREEN_Communications_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Communications_Screen",
+      "size_m": [
+        0.205,
+        0.128125
+      ],
+      "material": "SURVEYOR / screen"
+    },
+    {
+      "id": "systems",
+      "node": "SCREEN_Systems_DISPLAY",
+      "mount": "SCREEN_Systems_MOUNT",
+      "anchor": "ANCHOR_SCREEN_Systems_Screen",
+      "size_m": [
+        0.24,
+        0.15
+      ],
+      "material": "SURVEYOR / screen"
+    }
+  ],
+  "no_gameplay_wiring": true,
+  "source_base_commit": "10239d00422069c36f698a294a89f14f349429f5"
+}

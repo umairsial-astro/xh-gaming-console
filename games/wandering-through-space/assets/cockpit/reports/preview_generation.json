@@ -1,0 +1,53 @@
+{
+  "method": "Actual Blender Cycles renders; Intel OIDN RT denoise in display-linear color; Pillow contact-sheet layout.",
+  "geometry_or_source_scene_changed": false,
+  "image_generation_used": false,
+  "sheet": "previews/Astra-Cockpit.jpg",
+  "sheet_sha256": "99b63f24e3252eb323344bc44d4a2f67bd029a5d59d34ad15c255b753f5203ca",
+  "sheet_dimensions": [
+    2304,
+    1920
+  ],
+  "views": [
+    {
+      "source": "previews/cockpit-hero-delivery.png",
+      "source_sha256": "faa5734284be0903608a27e7eafcdd5b47f26772dcabcde18980557cdd1acffb",
+      "review": "previews/cockpit-hero-review.jpg",
+      "review_sha256": "e82484c172a900b37338dce7715ac70725cbdb3b3bfc9d08c70d120b15487808",
+      "dimensions": [
+        1080,
+        750
+      ]
+    },
+    {
+      "source": "previews/cockpit-pilot.png",
+      "source_sha256": "a9a22727568178a7a675ddb88320f5f01dd369b0954d6dbe65d1d856a9a5d33b",
+      "review": "previews/cockpit-pilot-review.jpg",
+      "review_sha256": "82002da15a234ab242c1568d42bd756914a7ece03935752c9ae7f71adf27100a",
+      "dimensions": [
+        1104,
+        736
+      ]
+    },
+    {
+      "source": "previews/cockpit-assembly-delivery.png",
+      "source_sha256": "de7a75bcbd0c55ea378c6273e59c149ec3830898d8af40abf3911d536804a068",
+      "review": "previews/cockpit-assembly-review.jpg",
+      "review_sha256": "c2931e709cdb3f2564d0768590eac2aedb49ff1c418cfae061470fcc28c3fa41",
+      "dimensions": [
+        1000,
+        750
+      ]
+    },
+    {
+      "source": "previews/cockpit-seat-delivery.png",
+      "source_sha256": "2424a1f17726853d4491893ff63da569f00cbdc98113e28cd7be40352ad3a46b",
+      "review": "previews/cockpit-seat-review.jpg",
+      "review_sha256": "903f7cb38bc1f74e17de92d9bbbac6ae8b4f59007594fa3a10bf68cf3ae68e92",
+      "dimensions": [
+        960,
+        720
+      ]
+    }
+  ]
+}

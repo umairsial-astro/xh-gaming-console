@@ -1,0 +1,259 @@
+{
+  "reference_commit": "10239d00422069c36f698a294a89f14f349429f5",
+  "method": "Existing Antropik mesh and seated action evaluated with original game loader. Actor deck translation[.65,0,-3.55],yawpi. Each helmet/visor vertex is compared with seven-knot canopy curve less23mm inner rib radius.",
+  "scope": "Five nominal seated head poses only; excludes camera-specific first-person rigid shell realignment, other seated clip times, combined seat slide/recline and human ergonomics. Source mesh is not distributed.",
+  "source_files": [
+    {
+      "path": "games/wandering-through-space/src/antropik-motion-v113.mjs",
+      "sha256": "f2144a4849d9eacfca5b17cc80076d9aef99de2db4b01a3189e89372247ee351"
+    },
+    {
+      "path": "games/wandering-through-space/src/antropik-astronaut-v100.mjs",
+      "sha256": "39b8e424e766d419a1604da0c7cd40bc33f99715e03258a9db51548cd42e6854"
+    },
+    {
+      "path": "games/wandering-through-space/assets/models/antropik-astronaut-rig-v095.mjs",
+      "sha256": "5d39ce51b9f01de255a84ac2e9ac7e9f0480f9dee1396e8328fa72f43a6f7101"
+    },
+    {
+      "path": "games/wandering-through-space/assets/models/antropik-astronaut-mesh0-v095.mjs",
+      "sha256": "1aa1d5a7cc72538ccd00072e1c1467587fada85fc3995eaa7b7a5be870f2ea23"
+    },
+    {
+      "path": "games/wandering-through-space/assets/models/antropik-astronaut-mesh1-v095.mjs",
+      "sha256": "8855aaee6b40a4743910946b1984512b6d51e50e8a632563c66182e251529aac"
+    },
+    {
+      "path": "games/wandering-through-space/assets/models/antropik-astronaut-mesh2-v095.mjs",
+      "sha256": "bdeaa747bb02cb47eadefd808e9f962db5cba1547e38ce17904c45ef7b14f35b"
+    },
+    {
+      "path": "games/wandering-through-space/assets/models/antropik-astronaut-mesh3-v095.mjs",
+      "sha256": "f4672daddb48c18697a9d79e72e19bf7a75d1f72695ada2c8279e18ad64d13e3"
+    },
+    {
+      "path": "games/wandering-through-space/assets/astronaut-animations/astra-motion-clips-v113.mjs",
+      "sha256": "7c55ea987a380d489f6fed6d57781ebbbd0119ba68c79260849937dd1cf5f44b"
+    }
+  ],
+  "reference_credit": {
+    "creator": "Antropik",
+    "title": "astronaut",
+    "url": "https://sketchfab.com/3d-models/astronaut-482bf87662fd4b378bcb3a2931d59ca3",
+    "license": "CC BY 4.0 (as credited in existing repository)",
+    "use": "In-memory fit reference only."
+  },
+  "poses": [
+    {
+      "pose": "neutral",
+      "head_yaw_rad": 0,
+      "head_pitch_rad": 0,
+      "parts": [
+        {
+          "part": "helmet_astronaut_0",
+          "min": [
+            0.4641179829835892,
+            1.1307810544967651,
+            -3.378680008649826
+          ],
+          "max": [
+            0.830171012878418,
+            1.4262622594833374,
+            -3.1116579353809355
+          ],
+          "vertices": 3510
+        },
+        {
+          "part": "_",
+          "min": [
+            0.5142967492341995,
+            1.14397394657135,
+            -3.418651211261749
+          ],
+          "max": [
+            0.7815478533506394,
+            1.4065676927566528,
+            -3.2714078605175017
+          ],
+          "vertices": 568
+        }
+      ],
+      "vertex_samples": 4078,
+      "minimum_vertical_gap_to_conservative_roof_minus23mm_m": 0.127866910365793,
+      "tightest_helmet_vertex_deck_m": [
+        0.6005545236170292,
+        1.4210902452468872,
+        -3.276468116044998
+      ]
+    },
+    {
+      "pose": "left",
+      "head_yaw_rad": 0.7,
+      "head_pitch_rad": 0,
+      "parts": [
+        {
+          "part": "helmet_astronaut_0",
+          "min": [
+            0.45189146101474764,
+            1.1292011737823486,
+            -3.3990033000707625
+          ],
+          "max": [
+            0.7997689187526703,
+            1.42647123336792,
+            -3.108226019144058
+          ],
+          "vertices": 3510
+        },
+        {
+          "part": "_",
+          "min": [
+            0.48308935165405276,
+            1.1452581882476807,
+            -3.4103762239217756
+          ],
+          "max": [
+            0.7365512862801552,
+            1.4071781635284424,
+            -3.2025903940200804
+          ],
+          "vertices": 568
+        }
+      ],
+      "vertex_samples": 4078,
+      "minimum_vertical_gap_to_conservative_roof_minus23mm_m": 0.12264429998911797,
+      "tightest_helmet_vertex_deck_m": [
+        0.5849220097064972,
+        1.4227466583251953,
+        -3.248589503765106
+      ]
+    },
+    {
+      "pose": "right",
+      "head_yaw_rad": -0.7,
+      "head_pitch_rad": 0,
+      "parts": [
+        {
+          "part": "helmet_astronaut_0",
+          "min": [
+            0.4888761430978775,
+            1.129784345626831,
+            -3.379622223973274
+          ],
+          "max": [
+            0.8477247595787049,
+            1.4263356924057007,
+            -3.1098627626895903
+          ],
+          "vertices": 3510
+        },
+        {
+          "part": "_",
+          "min": [
+            0.5387511715292931,
+            1.1443630456924438,
+            -3.4153685599565504
+          ],
+          "max": [
+            0.8027280956506729,
+            1.4067589044570923,
+            -3.237286615371704
+          ],
+          "vertices": 568
+        }
+      ],
+      "vertex_samples": 4078,
+      "minimum_vertical_gap_to_conservative_roof_minus23mm_m": 0.13162922659397736,
+      "tightest_helmet_vertex_deck_m": [
+        0.6276603821665049,
+        1.4235115051269531,
+        -3.2521296620368956
+      ]
+    },
+    {
+      "pose": "look_up",
+      "head_yaw_rad": 0,
+      "head_pitch_rad": 0.35,
+      "parts": [
+        {
+          "part": "helmet_astronaut_0",
+          "min": [
+            0.4693217366933823,
+            1.1435335874557495,
+            -3.3701143592596052
+          ],
+          "max": [
+            0.8352779388427735,
+            1.4372469186782837,
+            -3.0745490372180937
+          ],
+          "vertices": 3510
+        },
+        {
+          "part": "_",
+          "min": [
+            0.5177899688482285,
+            1.1833192110061646,
+            -3.384793150424957
+          ],
+          "max": [
+            0.7849703818559647,
+            1.4222502708435059,
+            -3.232545244693756
+          ],
+          "vertices": 568
+        }
+      ],
+      "vertex_samples": 4078,
+      "minimum_vertical_gap_to_conservative_roof_minus23mm_m": 0.11912942185966058,
+      "tightest_helmet_vertex_deck_m": [
+        0.6162111811339855,
+        1.4333994388580322,
+        -3.2450032114982603
+      ]
+    },
+    {
+      "pose": "look_down",
+      "head_yaw_rad": 0,
+      "head_pitch_rad": -0.35,
+      "parts": [
+        {
+          "part": "helmet_astronaut_0",
+          "min": [
+            0.46658352911472323,
+            1.1062889099121094,
+            -3.396718907356262
+          ],
+          "max": [
+            0.833018371462822,
+            1.4169869422912598,
+            -3.1319118618965147
+          ],
+          "vertices": 3510
+        },
+        {
+          "part": "_",
+          "min": [
+            0.5163524389266968,
+            1.1164041757583618,
+            -3.4417763009667395
+          ],
+          "max": [
+            0.7838822841644287,
+            1.3862998485565186,
+            -3.2986409842967985
+          ],
+          "vertices": 568
+        }
+      ],
+      "vertex_samples": 4078,
+      "minimum_vertical_gap_to_conservative_roof_minus23mm_m": 0.13845574211219946,
+      "tightest_helmet_vertex_deck_m": [
+        0.6125955708324909,
+        1.4132483005523682,
+        -3.2774549603462217
+      ]
+    }
+  ],
+  "minimum_gap_m": 0.11912942185966058
+}

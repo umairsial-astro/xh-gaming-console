@@ -1,0 +1,3232 @@
+[
+  {
+    "file": "surveyor-cockpit-lod0.glb",
+    "sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+    "clip_count": 39,
+    "sample_count": 615,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "CTRL_Button_01_press",
+        "target": "CTRL_Button_01_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168749787,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.21299966146942265,
+            2.783299943897873,
+            3.934000025487027
+          ],
+          "max": [
+            -0.18699965903765495,
+            2.794700112528517,
+            3.9600000279187944
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_02_press",
+        "target": "CTRL_Button_02_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541688893404,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.3829996483564021,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -0.3569996459246344,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_03_press",
+        "target": "CTRL_Button_03_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541690740767,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5529996650457039,
+            2.783299943897873,
+            3.9340000254870264
+          ],
+          "max": [
+            -0.5269996626139362,
+            2.794700112528517,
+            3.960000027918794
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_04_press",
+        "target": "CTRL_Button_04_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054169327835,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.722999622130361,
+            2.783299943897873,
+            3.93400002548703
+          ],
+          "max": [
+            -0.6969996196985933,
+            2.794700112528517,
+            3.9600000279187975
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_05_press",
+        "target": "CTRL_Button_05_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541696506155,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8929996388196628,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -0.8669996363878951,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_06_press",
+        "target": "CTRL_Button_06_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054170042419,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.06299959590432,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -1.036999593472552,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L1_press",
+        "target": "CTRL_Button_L1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168703045,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999718242833105,
+            2.608299991581589,
+            3.2070000273943706
+          ],
+          "max": [
+            -0.021999715811065405,
+            2.6197001602122327,
+            3.233000029826138
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L2_press",
+        "target": "CTRL_Button_L2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541687029547,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999707066972624,
+            2.608299991581589,
+            3.3369999034167104
+          ],
+          "max": [
+            -0.021999704635204925,
+            2.6197001602122327,
+            3.362999905848478
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R1_press",
+        "target": "CTRL_Button_R1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541707251336,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998057126582,
+            2.608299991581589,
+            3.2070000273943724
+          ],
+          "max": [
+            -1.1919998032808903,
+            2.6197001602122327,
+            3.23300002982614
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R2_press",
+        "target": "CTRL_Button_R2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541708983228,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998057126686,
+            2.608299991581589,
+            3.3369999034167126
+          ],
+          "max": [
+            -1.1919998032809007,
+            2.6197001602122327,
+            3.36299990584848
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_pitch",
+        "target": "CTRL_Grip_Left_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511630798973,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582898969728,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.33699969951008596,
+            2.5733172419656305,
+            3.4858010025620034
+          ],
+          "max": [
+            -0.262999698384705,
+            2.8118559774706986,
+            3.651436143910736
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_roll",
+        "target": "CTRL_Grip_Left_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05357543651540085,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942982,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.37283882882498987,
+            2.5729465304911097,
+            3.53199991911372
+          ],
+          "max": [
+            -0.22716057256671657,
+            2.810450901901797,
+            3.616999950499414
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_trigger_press",
+        "target": "CTRL_Grip_Left_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008541084238901014,
+        "maximum_anchor_displacement_from_rest_m": 0.0051082093282292795,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.30949969666656774,
+            2.7244470853120886,
+            3.59959776237859
+          ],
+          "max": [
+            -0.29049969633972605,
+            2.769977265781988,
+            3.616288735976699
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_pitch",
+        "target": "CTRL_Grip_Right_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511800312058,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582381695323,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.036999687589157,
+            2.5733172419656305,
+            3.4858010037721754
+          ],
+          "max": [
+            -0.9629996864637761,
+            2.81185598556084,
+            3.6514360851351375
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_roll",
+        "target": "CTRL_Grip_Right_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.0535754356657832,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942988,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0728388169040664,
+            2.5729465304911097,
+            3.5319999188423727
+          ],
+          "max": [
+            -0.927160560645793,
+            2.8104508982483383,
+            3.6170000116953567
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_trigger_press",
+        "target": "CTRL_Grip_Right_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008541080412999039,
+        "maximum_anchor_displacement_from_rest_m": 0.005108203265044846,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0094996847456494,
+            2.724447096920739,
+            3.599597701746105
+          ],
+          "max": [
+            -0.990499684418808,
+            2.769977265781988,
+            3.6162886742380618
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Aux_open",
+        "target": "CTRL_Guard_Aux_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.13886993037964188,
+        "maximum_anchor_displacement_from_rest_m": 0.13528476500770137,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.168999635485984,
+            2.7753533313060426,
+            3.949288381953629
+          ],
+          "max": [
+            -1.11099962633246,
+            2.873702636515218,
+            4.087999681956715
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Power_open",
+        "target": "CTRL_Guard_Power_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.13887004503065423,
+        "maximum_anchor_displacement_from_rest_m": 0.13528487562932417,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.1889996462148147,
+            2.7753534129243795,
+            3.9492883570216537
+          ],
+          "max": [
+            -0.1309996261182471,
+            2.873702710567494,
+            4.087999763920458
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_01_sweep",
+        "target": "CTRL_Knob_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03436832047787257,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.2085996614209746,
+            2.7845001127570868,
+            3.8413999104490837
+          ],
+          "max": [
+            -0.17139965890683703,
+            2.8063001995324157,
+            3.8785999129632214
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_02_sweep",
+        "target": "CTRL_Knob_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.034368320477872596,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.38459966046730026,
+            2.7845001127570868,
+            3.8413999258354923
+          ],
+          "max": [
+            -0.3473996579531627,
+            2.8063001995324157,
+            3.87859992834963
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_03_sweep",
+        "target": "CTRL_Knob_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.034368320477872596,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5605996595136259,
+            2.7845001127570868,
+            3.841399941221901
+          ],
+          "max": [
+            -0.5233996569994884,
+            2.8063001995324157,
+            3.8785999437360386
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_04_sweep",
+        "target": "CTRL_Knob_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.034368320477872596,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7365996585599516,
+            2.7845001127570868,
+            3.8413999566083095
+          ],
+          "max": [
+            -0.6993996560458141,
+            2.8063001995324157,
+            3.878599959122447
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_05_sweep",
+        "target": "CTRL_Knob_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.034368320477872596,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9125996576062773,
+            2.7845001127570868,
+            3.841399971994718
+          ],
+          "max": [
+            -0.8753996550921398,
+            2.8063001995324157,
+            3.8785999745088557
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_06_sweep",
+        "target": "CTRL_Knob_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03436832047787249,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0885997162572478,
+            2.7845001127570868,
+            3.841399987381132
+          ],
+          "max": [
+            -1.0513997137431101,
+            2.8063001995324157,
+            3.8785999898952697
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Left_press",
+        "target": "CTRL_Pedal_Left_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028344553121829614,
+        "maximum_anchor_displacement_from_rest_m": 0.015380865455460678,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.557999677112989,
+            2.058876520855415,
+            3.8384617370962255
+          ],
+          "max": [
+            -0.4219996566797868,
+            2.112262684794974,
+            4.000411900091639
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Right_press",
+        "target": "CTRL_Pedal_Right_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028344549094734484,
+        "maximum_anchor_displacement_from_rest_m": 0.015380862248350818,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8779996699604363,
+            2.058876521874751,
+            3.8384617120084505
+          ],
+          "max": [
+            -0.741999649527234,
+            2.11226268561205,
+            4.0004118755882825
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Throttle_travel",
+        "target": "CTRL_Throttle_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.07000982544035625,
+        "maximum_anchor_displacement_from_rest_m": 0.05914216825873394,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.08949966961005143,
+            2.6459239911930834,
+            3.8637967190922207
+          ],
+          "max": [
+            0.019500352571622925,
+            2.8003222617885553,
+            4.013879153092458
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_01_off_to_on",
+        "target": "CTRL_Toggle_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830322902318582,
+        "maximum_anchor_displacement_from_rest_m": 0.02609811517123639,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.16449964475700155,
+            2.790869718285026,
+            4.018493997062618
+          ],
+          "max": [
+            -0.1554996425886608,
+            2.824529705763892,
+            4.051505725736889
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_02_off_to_on",
+        "target": "CTRL_Toggle_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830322416723455,
+        "maximum_anchor_displacement_from_rest_m": 0.026098110310116884,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.30449966025420905,
+            2.7908697140919925,
+            4.018494011732368
+          ],
+          "max": [
+            -0.29549965808586864,
+            2.8245297001874987,
+            4.051505735545518
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_03_off_to_on",
+        "target": "CTRL_Toggle_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303219311284187,
+        "maximum_anchor_displacement_from_rest_m": 0.026098105448997377,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.4444996459490941,
+            2.7908697090603525,
+            4.018494026402116
+          ],
+          "max": [
+            -0.4354996437807541,
+            2.8245296946111056,
+            4.051505745354146
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_04_off_to_on",
+        "target": "CTRL_Toggle_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303214455333802,
+        "maximum_anchor_displacement_from_rest_m": 0.02609810058787787,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5844996316439791,
+            2.7908697040287125,
+            4.018494041071863
+          ],
+          "max": [
+            -0.5754996294756395,
+            2.824529689034713,
+            4.051505755162774
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_05_off_to_on",
+        "target": "CTRL_Toggle_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320959938344,
+        "maximum_anchor_displacement_from_rest_m": 0.026098095726758364,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7244996769435089,
+            2.790869699835679,
+            4.018494055741615
+          ],
+          "max": [
+            -0.7154996747751697,
+            2.82452968345832,
+            4.051505764971407
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_06_off_to_on",
+        "target": "CTRL_Toggle_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320474343308,
+        "maximum_anchor_displacement_from_rest_m": 0.026098090865638857,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.864499662638394,
+            2.790869694804039,
+            4.0184940704113625
+          ],
+          "max": [
+            -0.8554996604700552,
+            2.824529677881927,
+            4.0515057747800345
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_07_off_to_on",
+        "target": "CTRL_Toggle_07_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320150613282,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808762489252,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0044996483332789,
+            2.790869689772399,
+            4.018494084270923
+          ],
+          "max": [
+            -0.9954996461649407,
+            2.8245296741643315,
+            4.051505785398849
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_08_off_to_on",
+        "target": "CTRL_Toggle_08_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303196650182466,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808276377301,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.1444996340281641,
+            2.790869684740759,
+            4.01849409894067
+          ],
+          "max": [
+            -1.1354996318598263,
+            2.824529668587939,
+            4.0515057952074764
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_slide",
+        "target": "SEAT_Pilot_SLIDE",
+        "path": "translation",
+        "samples_checked": 31,
+        "descendant_meshes": 16,
+        "descendant_anchors": 4,
+        "maximum_vertex_displacement_from_rest_m": 0.06999999284745138,
+        "maximum_anchor_displacement_from_rest_m": 0.06999999284745095,
+        "maximum_pivot_displacement_from_rest_m": 0.06999999284745095,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9759996903449737,
+            2.061999785761716,
+            2.606666719731877
+          ],
+          "max": [
+            -0.32399963822073036,
+            3.188907682839704,
+            3.4864997704693304
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_left_fold",
+        "target": "SEAT_Pilot_ARM_L",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4181759967508425,
+        "maximum_anchor_displacement_from_rest_m": 0.32221687304641156,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.40599969807930425,
+            2.4990406647986685,
+            2.8822227493727204
+          ],
+          "max": [
+            -0.3239996652333637,
+            2.851131575835417,
+            3.264499862095735
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_right_fold",
+        "target": "SEAT_Pilot_ARM_R",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4181759408966256,
+        "maximum_anchor_displacement_from_rest_m": 0.3222168188699566,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.975999720729074,
+            2.4990406331221644,
+            2.8822227447098783
+          ],
+          "max": [
+            -0.8939996878831367,
+            2.8511315322171797,
+            3.2644998225197526
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_recline",
+        "target": "SEAT_Pilot_RECLINE",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 6,
+        "descendant_anchors": 0,
+        "maximum_vertex_displacement_from_rest_m": 0.1368397016432383,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9165826421607607,
+            2.3249396783703578,
+            2.549268229415003
+          ],
+          "max": [
+            -0.3834168141783306,
+            3.188907682400844,
+            2.964761865710548
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "surveyor-cockpit-lod1.glb",
+    "sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+    "clip_count": 39,
+    "sample_count": 615,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "CTRL_Button_01_press",
+        "target": "CTRL_Button_01_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168749787,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.21299966146942265,
+            2.783299943897873,
+            3.934000025487027
+          ],
+          "max": [
+            -0.18699965903765495,
+            2.794700112528517,
+            3.9600000279187944
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_02_press",
+        "target": "CTRL_Button_02_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541688893404,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.3829996483564021,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -0.3569996459246344,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_03_press",
+        "target": "CTRL_Button_03_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541690740767,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5529996650457039,
+            2.783299943897873,
+            3.9340000254870264
+          ],
+          "max": [
+            -0.5269996626139362,
+            2.794700112528517,
+            3.960000027918794
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_04_press",
+        "target": "CTRL_Button_04_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054169327835,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.722999622130361,
+            2.783299943897873,
+            3.93400002548703
+          ],
+          "max": [
+            -0.6969996196985933,
+            2.794700112528517,
+            3.9600000279187975
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_05_press",
+        "target": "CTRL_Button_05_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541696506155,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8929996388196628,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -0.8669996363878951,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_06_press",
+        "target": "CTRL_Button_06_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054170042419,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.06299959590432,
+            2.783299943897873,
+            3.934000025487028
+          ],
+          "max": [
+            -1.036999593472552,
+            2.794700112528517,
+            3.9600000279187957
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L1_press",
+        "target": "CTRL_Button_L1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168703045,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999718242833105,
+            2.608299991581589,
+            3.2070000273943706
+          ],
+          "max": [
+            -0.021999715811065405,
+            2.6197001602122327,
+            3.233000029826138
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L2_press",
+        "target": "CTRL_Button_L2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541687029547,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999707066972624,
+            2.608299991581589,
+            3.3369999034167104
+          ],
+          "max": [
+            -0.021999704635204925,
+            2.6197001602122327,
+            3.362999905848478
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R1_press",
+        "target": "CTRL_Button_R1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541707251336,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998057126582,
+            2.608299991581589,
+            3.2070000273943724
+          ],
+          "max": [
+            -1.1919998032808903,
+            2.6197001602122327,
+            3.23300002982614
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R2_press",
+        "target": "CTRL_Button_R2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541708983228,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998057126686,
+            2.608299991581589,
+            3.3369999034167126
+          ],
+          "max": [
+            -1.1919998032809007,
+            2.6197001602122327,
+            3.36299990584848
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_pitch",
+        "target": "CTRL_Grip_Left_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511630798973,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582898969728,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.33699969951008596,
+            2.5733172419656305,
+            3.4858010025620034
+          ],
+          "max": [
+            -0.262999698384705,
+            2.8118559774706986,
+            3.651436143910736
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_roll",
+        "target": "CTRL_Grip_Left_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05357543651540085,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942982,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.37283882882498987,
+            2.5729465304911097,
+            3.53199991911372
+          ],
+          "max": [
+            -0.22716057256671657,
+            2.810450901901797,
+            3.616999950499414
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_trigger_press",
+        "target": "CTRL_Grip_Left_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008541084238901014,
+        "maximum_anchor_displacement_from_rest_m": 0.0051082093282292795,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.30949969666656774,
+            2.7244470853120886,
+            3.59959776237859
+          ],
+          "max": [
+            -0.29049969633972605,
+            2.769977265781988,
+            3.616288735976699
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_pitch",
+        "target": "CTRL_Grip_Right_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511800312058,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582381695323,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.036999687589157,
+            2.5733172419656305,
+            3.4858010037721754
+          ],
+          "max": [
+            -0.9629996864637761,
+            2.81185598556084,
+            3.6514360851351375
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_roll",
+        "target": "CTRL_Grip_Right_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.0535754356657832,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942988,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0728388169040664,
+            2.5729465304911097,
+            3.5319999188423727
+          ],
+          "max": [
+            -0.927160560645793,
+            2.8104508982483383,
+            3.6170000116953567
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_trigger_press",
+        "target": "CTRL_Grip_Right_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008541080412999039,
+        "maximum_anchor_displacement_from_rest_m": 0.005108203265044846,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0094996847456494,
+            2.724447096920739,
+            3.599597701746105
+          ],
+          "max": [
+            -0.990499684418808,
+            2.769977265781988,
+            3.6162886742380618
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Aux_open",
+        "target": "CTRL_Guard_Aux_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.13859759151793918,
+        "maximum_anchor_displacement_from_rest_m": 0.13528476500770137,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.168999635485984,
+            2.7753533313060426,
+            3.949288381953629
+          ],
+          "max": [
+            -1.11099962633246,
+            2.873633648496449,
+            4.087999681956715
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Power_open",
+        "target": "CTRL_Guard_Power_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.13859770720747114,
+        "maximum_anchor_displacement_from_rest_m": 0.13528487562932417,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.1889996462148147,
+            2.7753534129243795,
+            3.9492883570216537
+          ],
+          "max": [
+            -0.1309996261182471,
+            2.8736337225487247,
+            4.087999763920458
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_01_sweep",
+        "target": "CTRL_Knob_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.033259665506571896,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.20799965938904544,
+            2.7845001127570868,
+            3.841999912481013
+          ],
+          "max": [
+            -0.1719996609387662,
+            2.8063001995324157,
+            3.877999910931292
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_02_sweep",
+        "target": "CTRL_Knob_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.033259665506571896,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.3839996584353711,
+            2.7845001127570868,
+            3.8419999278674215
+          ],
+          "max": [
+            -0.34799965998509186,
+            2.8063001995324157,
+            3.8779999263177007
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_03_sweep",
+        "target": "CTRL_Knob_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.033259665506571896,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5599996574816968,
+            2.7845001127570868,
+            3.84199994325383
+          ],
+          "max": [
+            -0.5239996590314175,
+            2.8063001995324157,
+            3.8779999417041093
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_04_sweep",
+        "target": "CTRL_Knob_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.033259665506571896,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7359996565280225,
+            2.7845001127570868,
+            3.8419999586402387
+          ],
+          "max": [
+            -0.6999996580777432,
+            2.8063001995324157,
+            3.877999957090518
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_05_sweep",
+        "target": "CTRL_Knob_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.033259665506571896,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9119996555743481,
+            2.7845001127570868,
+            3.8419999740266473
+          ],
+          "max": [
+            -0.8759996571240689,
+            2.8063001995324157,
+            3.8779999724769265
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_06_sweep",
+        "target": "CTRL_Knob_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966550657191,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0879997142253186,
+            2.7845001127570868,
+            3.841999989413061
+          ],
+          "max": [
+            -1.0519997157750394,
+            2.8063001995324157,
+            3.8779999878633404
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Left_press",
+        "target": "CTRL_Pedal_Left_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028344553121829614,
+        "maximum_anchor_displacement_from_rest_m": 0.015380865455460678,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.557999677112989,
+            2.058876520855415,
+            3.8384617370962255
+          ],
+          "max": [
+            -0.4219996566797868,
+            2.112262684794974,
+            4.000411900091639
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Right_press",
+        "target": "CTRL_Pedal_Right_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028344549094734484,
+        "maximum_anchor_displacement_from_rest_m": 0.015380862248350818,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8779996699604363,
+            2.058876521874751,
+            3.8384617120084505
+          ],
+          "max": [
+            -0.741999649527234,
+            2.11226268561205,
+            4.0004118755882825
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Throttle_travel",
+        "target": "CTRL_Throttle_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.07000982544035625,
+        "maximum_anchor_displacement_from_rest_m": 0.05914216825873394,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.08949966963122713,
+            2.6459239911930834,
+            3.8638874882797425
+          ],
+          "max": [
+            0.01950035254282681,
+            2.8003222617885553,
+            4.014124853331506
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_01_off_to_on",
+        "target": "CTRL_Toggle_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830322902318582,
+        "maximum_anchor_displacement_from_rest_m": 0.02609811517123639,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.16449964475700155,
+            2.790869718285026,
+            4.01858166149245
+          ],
+          "max": [
+            -0.1554996425886608,
+            2.824529705763892,
+            4.051418061307056
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_02_off_to_on",
+        "target": "CTRL_Toggle_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830322416723455,
+        "maximum_anchor_displacement_from_rest_m": 0.026098110310116884,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.30449966025420905,
+            2.7908697140919925,
+            4.018581676162201
+          ],
+          "max": [
+            -0.29549965808586864,
+            2.8245297001874987,
+            4.051418071115686
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_03_off_to_on",
+        "target": "CTRL_Toggle_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303219311284187,
+        "maximum_anchor_displacement_from_rest_m": 0.026098105448997377,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.4444996459490941,
+            2.7908697090603525,
+            4.018581690831948
+          ],
+          "max": [
+            -0.4354996437807541,
+            2.8245296946111056,
+            4.051418080924313
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_04_off_to_on",
+        "target": "CTRL_Toggle_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303214455333802,
+        "maximum_anchor_displacement_from_rest_m": 0.02609810058787787,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5844996316439791,
+            2.7908697040287125,
+            4.0185817055016955
+          ],
+          "max": [
+            -0.5754996294756395,
+            2.824529689034713,
+            4.051418090732941
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_05_off_to_on",
+        "target": "CTRL_Toggle_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320959938344,
+        "maximum_anchor_displacement_from_rest_m": 0.026098095726758364,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7244996769435089,
+            2.790869699835679,
+            4.018581720171448
+          ],
+          "max": [
+            -0.7154996747751697,
+            2.82452968345832,
+            4.051418100541574
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_06_off_to_on",
+        "target": "CTRL_Toggle_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320474343308,
+        "maximum_anchor_displacement_from_rest_m": 0.026098090865638857,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.864499662638394,
+            2.790869694804039,
+            4.018581734841195
+          ],
+          "max": [
+            -0.8554996604700552,
+            2.824529677881927,
+            4.051418110350202
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_07_off_to_on",
+        "target": "CTRL_Toggle_07_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02830320150613282,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808762489252,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0044996483332789,
+            2.790869689772399,
+            4.018581748700756
+          ],
+          "max": [
+            -0.9954996461649407,
+            2.8245296741643315,
+            4.051418120969016
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_08_off_to_on",
+        "target": "CTRL_Toggle_08_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028303196650182466,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808276377301,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.1444996340281641,
+            2.790869684740759,
+            4.018581763370503
+          ],
+          "max": [
+            -1.1354996318598263,
+            2.824529668587939,
+            4.051418130777644
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_slide",
+        "target": "SEAT_Pilot_SLIDE",
+        "path": "translation",
+        "samples_checked": 31,
+        "descendant_meshes": 16,
+        "descendant_anchors": 4,
+        "maximum_vertex_displacement_from_rest_m": 0.06999999284745138,
+        "maximum_anchor_displacement_from_rest_m": 0.06999999284745095,
+        "maximum_pivot_displacement_from_rest_m": 0.06999999284745095,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9759996903449737,
+            2.061999785761716,
+            2.606666719731877
+          ],
+          "max": [
+            -0.32399963822073036,
+            3.188907682839704,
+            3.4864997704693304
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_left_fold",
+        "target": "SEAT_Pilot_ARM_L",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4181759967508425,
+        "maximum_anchor_displacement_from_rest_m": 0.32221687304641156,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.40599969807930425,
+            2.500701251593564,
+            2.8822227493727204
+          ],
+          "max": [
+            -0.3239996652333637,
+            2.851131575835417,
+            3.264499862095735
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_right_fold",
+        "target": "SEAT_Pilot_ARM_R",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4181759408966256,
+        "maximum_anchor_displacement_from_rest_m": 0.3222168188699566,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.975999720729074,
+            2.5007012367909365,
+            2.8822227447098783
+          ],
+          "max": [
+            -0.8939996878831367,
+            2.8511315322171797,
+            3.2644998225197526
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_recline",
+        "target": "SEAT_Pilot_RECLINE",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 6,
+        "descendant_anchors": 0,
+        "maximum_vertex_displacement_from_rest_m": 0.1368397016432383,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9165826421607607,
+            2.3249396783703578,
+            2.549268229415003
+          ],
+          "max": [
+            -0.3834168141783306,
+            3.188907682400844,
+            2.964761865710548
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "surveyor-cockpit-lod2.glb",
+    "sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882",
+    "clip_count": 39,
+    "sample_count": 615,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "CTRL_Button_01_press",
+        "target": "CTRL_Button_01_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168749787,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168749787,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.21299966165825582,
+            2.783299943897873,
+            3.9340000252981935
+          ],
+          "max": [
+            -0.18699965884882178,
+            2.794700112528517,
+            3.9600000281076277
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_02_press",
+        "target": "CTRL_Button_02_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541688893404,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541688893404,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.38299964854523527,
+            2.783299943897873,
+            3.934000025298195
+          ],
+          "max": [
+            -0.35699964573580123,
+            2.794700112528517,
+            3.960000028107629
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_03_press",
+        "target": "CTRL_Button_03_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541690740767,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541690740767,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.552999665234537,
+            2.783299943897873,
+            3.934000025298193
+          ],
+          "max": [
+            -0.526999662425103,
+            2.794700112528517,
+            3.9600000281076273
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_04_press",
+        "target": "CTRL_Button_04_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054169327835,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054169327835,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7229996223191941,
+            2.783299943897873,
+            3.9340000252981966
+          ],
+          "max": [
+            -0.6969996195097601,
+            2.794700112528517,
+            3.960000028107631
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_05_press",
+        "target": "CTRL_Button_05_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541696506155,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541696506155,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.892999639008496,
+            2.783299943897873,
+            3.934000025298195
+          ],
+          "max": [
+            -0.866999636199062,
+            2.794700112528517,
+            3.960000028107629
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_06_press",
+        "target": "CTRL_Button_06_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054170042419,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054170042419,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.062999596093153,
+            2.783299943897873,
+            3.934000025298195
+          ],
+          "max": [
+            -1.0369995932837188,
+            2.794700112528517,
+            3.960000028107629
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L1_press",
+        "target": "CTRL_Button_L1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_anchor_displacement_from_rest_m": 0.003200054168703045,
+        "maximum_pivot_displacement_from_rest_m": 0.003200054168703045,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999718431666276,
+            2.608299991581589,
+            3.2070000272055372
+          ],
+          "max": [
+            -0.021999715622232234,
+            2.6197001602122327,
+            3.2330000300149715
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_L2_press",
+        "target": "CTRL_Button_L2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541687029547,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541687029547,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.047999707255805796,
+            2.608299991581589,
+            3.336999903227877
+          ],
+          "max": [
+            -0.021999704446371754,
+            2.6197001602122327,
+            3.3629999060373112
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R1_press",
+        "target": "CTRL_Button_R1_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541707251336,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541707251336,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998059014912,
+            2.608299991581589,
+            3.207000027205539
+          ],
+          "max": [
+            -1.1919998030920573,
+            2.6197001602122327,
+            3.2330000300149733
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Button_R2_press",
+        "target": "CTRL_Button_R2_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_anchor_displacement_from_rest_m": 0.0032000541708983228,
+        "maximum_pivot_displacement_from_rest_m": 0.0032000541708983228,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.2179998059015018,
+            2.608299991581589,
+            3.336999903227879
+          ],
+          "max": [
+            -1.1919998030920675,
+            2.6197001602122327,
+            3.3629999060373135
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_pitch",
+        "target": "CTRL_Grip_Left_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511630798973,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582898969728,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.33699969951008596,
+            2.5733172419656305,
+            3.485801028010512
+          ],
+          "max": [
+            -0.262999698384705,
+            2.8118559774706986,
+            3.651645973057059
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_roll",
+        "target": "CTRL_Grip_Left_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05357543651540085,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942982,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.37283882882498764,
+            2.5729465304911097,
+            3.531999945190752
+          ],
+          "max": [
+            -0.2271605725667143,
+            2.810450901901797,
+            3.616999950499414
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Left_trigger_press",
+        "target": "CTRL_Grip_Left_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008663458673558763,
+        "maximum_anchor_displacement_from_rest_m": 0.0051082093282292795,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.3094996969391143,
+            2.724327116956771,
+            3.599477793733072
+          ],
+          "max": [
+            -0.29049969604120984,
+            2.770425580095615,
+            3.6167370506569756
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_pitch",
+        "target": "CTRL_Grip_Right_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156511800312058,
+        "maximum_anchor_displacement_from_rest_m": 0.03780582381695323,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.036999687589157,
+            2.5733172419656305,
+            3.4858010892064546
+          ],
+          "max": [
+            -0.9629996864637761,
+            2.81185598556084,
+            3.6516459142814606
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_roll",
+        "target": "CTRL_Grip_Right_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.0535754356657832,
+        "maximum_anchor_displacement_from_rest_m": 0.03878437108942988,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0728388169040588,
+            2.5729465304911097,
+            3.5320000063866948
+          ],
+          "max": [
+            -0.9271605606457854,
+            2.8104508982483383,
+            3.6170000116953567
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Grip_Right_trigger_press",
+        "target": "CTRL_Grip_Right_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.008663454144219833,
+        "maximum_anchor_displacement_from_rest_m": 0.005108203265044846,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.009499685018196,
+            2.7243271285654216,
+            3.5994777331005867
+          ],
+          "max": [
+            -0.9904996841202917,
+            2.770425580095615,
+            3.6167369889183383
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Aux_open",
+        "target": "CTRL_Guard_Aux_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.140033375445467,
+        "maximum_anchor_displacement_from_rest_m": 0.13528476500770137,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.1689996356442105,
+            2.7749151393133005,
+            3.9487406418053403
+          ],
+          "max": [
+            -1.1109996262065713,
+            2.874404890309591,
+            4.087999682114075
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Guard_Power_open",
+        "target": "CTRL_Guard_Power_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.1400334899488172,
+        "maximum_anchor_displacement_from_rest_m": 0.13528487562932417,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.18899964637304134,
+            2.7749152209316374,
+            3.948740616873365
+          ],
+          "max": [
+            -0.13099962599235832,
+            2.874404964361867,
+            4.087999764077819
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_01_sweep",
+        "target": "CTRL_Knob_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143678,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.2079996614653975,
+            2.7845001127570868,
+            3.841999910404661
+          ],
+          "max": [
+            -0.17199965886241414,
+            2.8063001995324157,
+            3.877999913007644
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_02_sweep",
+        "target": "CTRL_Knob_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143678,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.38399966051172313,
+            2.7845001127570868,
+            3.8419999257910695
+          ],
+          "max": [
+            -0.3479996579087398,
+            2.8063001995324157,
+            3.8779999283940527
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_03_sweep",
+        "target": "CTRL_Knob_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143683,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.5599996595580489,
+            2.7845001127570868,
+            3.841999941177478
+          ],
+          "max": [
+            -0.5239996569550655,
+            2.8063001995324157,
+            3.8779999437804613
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_04_sweep",
+        "target": "CTRL_Knob_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143683,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7359996586043746,
+            2.7845001127570868,
+            3.8419999565638867
+          ],
+          "max": [
+            -0.6999996560013911,
+            2.8063001995324157,
+            3.87799995916687
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_05_sweep",
+        "target": "CTRL_Knob_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143683,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9119996576507002,
+            2.7845001127570868,
+            3.8419999719502953
+          ],
+          "max": [
+            -0.8759996550477168,
+            2.8063001995324157,
+            3.8779999745532785
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Knob_06_sweep",
+        "target": "CTRL_Knob_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03325966457143683,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0879997163016706,
+            2.7845001127570868,
+            3.841999987336709
+          ],
+          "max": [
+            -1.0519997136986874,
+            2.8063001995324157,
+            3.8779999899396924
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Left_press",
+        "target": "CTRL_Pedal_Left_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02845948060120156,
+        "maximum_anchor_displacement_from_rest_m": 0.015380865455460678,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.55799967779791,
+            2.057336207850053,
+            3.83692142385643
+          ],
+          "max": [
+            -0.42199965608300194,
+            2.1128527044797316,
+            4.000768121051182
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Pedal_Right_press",
+        "target": "CTRL_Pedal_Right_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028459476641027267,
+        "maximum_anchor_displacement_from_rest_m": 0.015380862248350818,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8779996706453573,
+            2.057336208869389,
+            3.8369213987686552
+          ],
+          "max": [
+            -0.7419996489304491,
+            2.112852705499068,
+            4.000768096547826
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Throttle_travel",
+        "target": "CTRL_Throttle_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.07005789390074511,
+        "maximum_anchor_displacement_from_rest_m": 0.05914216825873394,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.0894996694295119,
+            2.6459239911930834,
+            3.865399108922596
+          ],
+          "max": [
+            0.01950035256447626,
+            2.800438774369526,
+            4.013185945238293
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_01_off_to_on",
+        "target": "CTRL_Toggle_01_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436606293415222,
+        "maximum_anchor_displacement_from_rest_m": 0.02609811517123639,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.1644996449904925,
+            2.790869718285026,
+            4.017711729919652
+          ],
+          "max": [
+            -0.15549964235516986,
+            2.824658188659935,
+            4.0522879928798545
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_02_off_to_on",
+        "target": "CTRL_Toggle_02_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436601460240046,
+        "maximum_anchor_displacement_from_rest_m": 0.026098110310116884,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.3044996604877,
+            2.7908697140919925,
+            4.017711744589403
+          ],
+          "max": [
+            -0.2954996578523777,
+            2.8246581830835424,
+            4.052288002688484
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_03_off_to_on",
+        "target": "CTRL_Toggle_03_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436596627065717,
+        "maximum_anchor_displacement_from_rest_m": 0.026098105448997377,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.44449964618258503,
+            2.7908697090603525,
+            4.01771175925915
+          ],
+          "max": [
+            -0.43549964354726317,
+            2.8246581775071493,
+            4.052288012497112
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_04_off_to_on",
+        "target": "CTRL_Toggle_04_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.02843659179389144,
+        "maximum_anchor_displacement_from_rest_m": 0.02609810058787787,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.58449963187747,
+            2.7908697040287125,
+            4.017711773928897
+          ],
+          "max": [
+            -0.5754996292421486,
+            2.824658171930756,
+            4.052288022305739
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_05_off_to_on",
+        "target": "CTRL_Toggle_05_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436586960717127,
+        "maximum_anchor_displacement_from_rest_m": 0.026098095726758364,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.7244996771769998,
+            2.790869699835679,
+            4.01771178859865
+          ],
+          "max": [
+            -0.7154996745416788,
+            2.8246581663543635,
+            4.052288032114372
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_06_off_to_on",
+        "target": "CTRL_Toggle_06_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436582127542825,
+        "maximum_anchor_displacement_from_rest_m": 0.026098090865638857,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.8644996628718848,
+            2.790869694804039,
+            4.017711803268397
+          ],
+          "max": [
+            -0.8554996602365643,
+            2.8246581607779704,
+            4.052288041923
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_07_off_to_on",
+        "target": "CTRL_Toggle_07_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436578905426675,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808762489252,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.0044996485667699,
+            2.790869689772399,
+            4.0177118171279576
+          ],
+          "max": [
+            -0.9954996459314498,
+            2.8246581570603753,
+            4.052288052541814
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "CTRL_Toggle_08_off_to_on",
+        "target": "CTRL_Toggle_08_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028436574072252387,
+        "maximum_anchor_displacement_from_rest_m": 0.02609808276377301,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -1.1444996342616551,
+            2.790869684740759,
+            4.017711831797705
+          ],
+          "max": [
+            -1.1354996316263353,
+            2.824658151483982,
+            4.052288062350442
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_slide",
+        "target": "SEAT_Pilot_SLIDE",
+        "path": "translation",
+        "samples_checked": 31,
+        "descendant_meshes": 16,
+        "descendant_anchors": 4,
+        "maximum_vertex_displacement_from_rest_m": 0.06999999284745138,
+        "maximum_anchor_displacement_from_rest_m": 0.06999999284745095,
+        "maximum_pivot_displacement_from_rest_m": 0.06999999284745095,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9759996913835559,
+            2.061999784552486,
+            2.6042400004581077
+          ],
+          "max": [
+            -0.32399963718214814,
+            3.191334404440591,
+            3.4864997712561356
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_left_fold",
+        "target": "SEAT_Pilot_ARM_L",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4188794976143804,
+        "maximum_anchor_displacement_from_rest_m": 0.32221687304641156,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.40599969932012975,
+            2.493655907057747,
+            2.8796209547333227
+          ],
+          "max": [
+            -0.3239996641947815,
+            2.8539786575205333,
+            3.2647428561748195
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_arm_right_fold",
+        "target": "SEAT_Pilot_ARM_R",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.4188794418539697,
+        "maximum_anchor_displacement_from_rest_m": 0.3222168188699566,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9759997219698996,
+            2.4936558753812426,
+            2.8796209500704806
+          ],
+          "max": [
+            -0.8939996868445544,
+            2.853978613902296,
+            3.2647428168814283
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "SEAT_Pilot_recline",
+        "target": "SEAT_Pilot_RECLINE",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 6,
+        "descendant_anchors": 0,
+        "maximum_vertex_displacement_from_rest_m": 0.1372775171934227,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.9179115730058117,
+            2.321476022059981,
+            2.542588330042486
+          ],
+          "max": [
+            -0.38208789899080153,
+            3.191334403913113,
+            2.964761865710548
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "button.glb",
+    "sha256": "7f4630e3e77738af3656524ff474e2d152241158a649dccfd1bc8ae18f806d4e",
+    "clip_count": 1,
+    "sample_count": 6,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_button_press",
+        "target": "MODULE_button_PIVOT",
+        "path": "translation",
+        "samples_checked": 6,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.003200000151991844,
+        "maximum_anchor_displacement_from_rest_m": 0.003200000151991844,
+        "maximum_pivot_displacement_from_rest_m": 0.003200000151991844,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.013000000268220901,
+            0.004300000611692667,
+            -0.013000000268220901
+          ],
+          "max": [
+            0.013000000268220901,
+            0.015699999741627835,
+            0.013000000268220901
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "guard.glb",
+    "sha256": "e4bf6860ad6fecaa616a12cc4930bddfefc0fcb4eae7c3faaaacd7104d862b57",
+    "clip_count": 1,
+    "sample_count": 11,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_guard_open",
+        "target": "MODULE_guard_PIVOT",
+        "path": "rotation",
+        "samples_checked": 11,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.13887047919750403,
+        "maximum_anchor_displacement_from_rest_m": 0.13528466113834262,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.02900000079534948,
+            -0.0036467105396365412,
+            -0.052999998442828655
+          ],
+          "max": [
+            0.029000001028180122,
+            0.09470287341036568,
+            0.08571183373098351
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "joystick.glb",
+    "sha256": "4b07d67d047da0e73a4e12e093d42c34d5f74ab1d1872937de3a9c1855415da1",
+    "clip_count": 3,
+    "sample_count": 70,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_joystick_pitch",
+        "target": "MODULE_joystick_PITCH",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.05156509806638041,
+        "maximum_anchor_displacement_from_rest_m": 0.03780585076373757,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.03700000047683716,
+            0.04531703773681047,
+            -0.07143620068060189
+          ],
+          "max": [
+            0.03700000047683716,
+            0.283855752299955,
+            0.0941989219223766
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "MODULE_joystick_roll",
+        "target": "MODULE_joystick_ROLL",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 5,
+        "descendant_anchors": 2,
+        "maximum_vertex_displacement_from_rest_m": 0.053575415319839344,
+        "maximum_anchor_displacement_from_rest_m": 0.03878439160774232,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.07283912812913665,
+            0.04494632640358211,
+            -0.03700000047683716
+          ],
+          "max": [
+            0.07283912812913665,
+            0.2824506671550372,
+            0.04800000041723251
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "MODULE_joystick_trigger_press",
+        "target": "MODULE_joystick_TRIGGER",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 1,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.00854110246460762,
+        "maximum_anchor_displacement_from_rest_m": 0.005108217963707583,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.009499999694526196,
+            0.19644693781196984,
+            -0.036288792926142746
+          ],
+          "max": [
+            0.009499999694526196,
+            0.2419771233566894,
+            -0.019597802942344717
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "knob.glb",
+    "sha256": "be49d8adfd25f3a840171dd1d73e1a0384e5d5af5d26eb94b5b2b2ca9c931771",
+    "clip_count": 1,
+    "sample_count": 31,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_knob_sweep",
+        "target": "MODULE_knob_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.03436832047787227,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.018600001257068666,
+            0.005499999970197678,
+            -0.018600001257068666
+          ],
+          "max": [
+            0.018600001257068666,
+            0.027299999201204628,
+            0.018600001257068666
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "pedal.glb",
+    "sha256": "bf5e0cf278b1db8161bd3c5c1c66bb7ae82ea4c298deb9db6b730f6a650f991e",
+    "clip_count": 1,
+    "sample_count": 12,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_pedal_press",
+        "target": "MODULE_pedal_PIVOT",
+        "path": "rotation",
+        "samples_checked": 12,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028344655523749037,
+        "maximum_anchor_displacement_from_rest_m": 0.015380889971681876,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.06800000369548798,
+            0.04587641227898705,
+            -0.11041242968643059
+          ],
+          "max": [
+            0.06800000369548798,
+            0.09926263877371685,
+            0.051537694927896185
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "seat.glb",
+    "sha256": "05d9f738cf49874c140b596e357fe79037c17f460ec9f3a7e46e9a20552b91d4",
+    "clip_count": 4,
+    "sample_count": 88,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_seat_slide",
+        "target": "MODULE_seat_SLIDE",
+        "path": "translation",
+        "samples_checked": 31,
+        "descendant_meshes": 16,
+        "descendant_anchors": 4,
+        "maximum_vertex_displacement_from_rest_m": 0.07000000029802328,
+        "maximum_anchor_displacement_from_rest_m": 0.07000000029802322,
+        "maximum_pivot_displacement_from_rest_m": 0.07000000029802322,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.32599999755620956,
+            0.049999821047681636,
+            -0.38650000374764204
+          ],
+          "max": [
+            0.32599999755620956,
+            1.176907587622936,
+            0.49333289435511907
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "MODULE_seat_arm_left_fold",
+        "target": "MODULE_seat_ARM_L",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.41817595951469727,
+        "maximum_anchor_displacement_from_rest_m": 0.32221692736733454,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.32599999755620956,
+            0.48704061936230403,
+            -0.16449999809265137
+          ],
+          "max": [
+            -0.24399999529123306,
+            0.8391315224378975,
+            0.21777707052493317
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "MODULE_seat_arm_right_fold",
+        "target": "MODULE_seat_ARM_R",
+        "path": "rotation",
+        "samples_checked": 13,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.41817595951469727,
+        "maximum_anchor_displacement_from_rest_m": 0.32221692736733454,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            0.24399999529123306,
+            0.48704061936230403,
+            -0.16449999809265137
+          ],
+          "max": [
+            0.32599999755620956,
+            0.8391315224378975,
+            0.21777707052493317
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "name": "MODULE_seat_recline",
+        "target": "MODULE_seat_RECLINE",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 6,
+        "descendant_anchors": 0,
+        "maximum_vertex_displacement_from_rest_m": 0.13683970827219957,
+        "maximum_anchor_displacement_from_rest_m": 0,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.2665829143206542,
+            0.31293950504005097,
+            0.13523788724489905
+          ],
+          "max": [
+            0.26658294913163616,
+            1.176907587184076,
+            0.5507313828624685
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "throttle.glb",
+    "sha256": "9caf59957be69bb00d7583ae278e296db6f22be04393df3ebd94abe8ee7dab52",
+    "clip_count": 1,
+    "sample_count": 31,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_throttle_travel",
+        "target": "MODULE_throttle_PIVOT",
+        "path": "rotation",
+        "samples_checked": 31,
+        "descendant_meshes": 3,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.07000982494698428,
+        "maximum_anchor_displacement_from_rest_m": 0.05914212662315896,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.05450000404007845,
+            0.04092400389703291,
+            -0.05387917859414741
+          ],
+          "max": [
+            0.054500015685092565,
+            0.19532216692823276,
+            0.09620318996557775
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  },
+  {
+    "file": "toggle.glb",
+    "sha256": "d3ea0b45417d30c0e59810f0f267d6f72f22cdb8c1425e662250f29454f019e6",
+    "clip_count": 1,
+    "sample_count": 8,
+    "scope": "Each clip individually, with unrelated controls at neutral. Checks actual descendant mesh movement and fixed rotation origins; not a full multi-control collision simulation.",
+    "clips": [
+      {
+        "name": "MODULE_toggle_off_to_on",
+        "target": "MODULE_toggle_PIVOT",
+        "path": "rotation",
+        "samples_checked": 8,
+        "descendant_meshes": 2,
+        "descendant_anchors": 1,
+        "maximum_vertex_displacement_from_rest_m": 0.028302866445549902,
+        "maximum_anchor_displacement_from_rest_m": 0.026097938550555647,
+        "maximum_pivot_displacement_from_rest_m": 0,
+        "swept_world_bounds_m": {
+          "min": [
+            -0.0044999998062849045,
+            0.011869090471780724,
+            -0.016505682839322983
+          ],
+          "max": [
+            0.0044999998062849045,
+            0.04552923434833012,
+            0.016505682839322983
+          ]
+        },
+        "status": "PASS"
+      }
+    ],
+    "status": "PASS"
+  }
+]

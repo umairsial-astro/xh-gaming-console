@@ -1,0 +1,380 @@
+{
+  "units": "m",
+  "coordinate_system": "Deck X right, Y up, Z aft. Hull = [-deckX, deckY+1.94, -deckZ].",
+  "floor_height_hull": 1.94,
+  "recommended_center_deck_x": 0.65,
+  "requested_cockpit_zone_deck_z": [
+    -4.45,
+    -2.08
+  ],
+  "roof_stations": [
+    {
+      "z": -2.08,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.56261,
+          "ceiling": 1.60162
+        },
+        {
+          "x": 0.1,
+          "floor": -0.88854,
+          "ceiling": 1.62735
+        },
+        {
+          "x": 0.35,
+          "floor": -0.91552,
+          "ceiling": 1.75217
+        },
+        {
+          "x": 0.65,
+          "floor": -0.91434,
+          "ceiling": 1.72017
+        },
+        {
+          "x": 0.95,
+          "floor": -0.91429,
+          "ceiling": 1.72705
+        },
+        {
+          "x": 1.2,
+          "floor": -0.77623,
+          "ceiling": 1.63472
+        },
+        {
+          "x": 1.38,
+          "floor": -0.51032,
+          "ceiling": 1.52002
+        }
+      ]
+    },
+    {
+      "z": -2.6,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.54943,
+          "ceiling": 1.43753
+        },
+        {
+          "x": 0.1,
+          "floor": -0.81458,
+          "ceiling": 1.57892
+        },
+        {
+          "x": 0.35,
+          "floor": -0.80148,
+          "ceiling": 1.72401
+        },
+        {
+          "x": 0.65,
+          "floor": -0.78645,
+          "ceiling": 1.69686
+        },
+        {
+          "x": 0.95,
+          "floor": -0.73635,
+          "ceiling": 1.71007
+        },
+        {
+          "x": 1.2,
+          "floor": -0.75781,
+          "ceiling": 1.62832
+        },
+        {
+          "x": 1.38,
+          "floor": -0.44723,
+          "ceiling": 1.52692
+        }
+      ]
+    },
+    {
+      "z": -3.2,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.38986,
+          "ceiling": 1.33574
+        },
+        {
+          "x": 0.1,
+          "floor": -0.51872,
+          "ceiling": 1.58373
+        },
+        {
+          "x": 0.35,
+          "floor": -0.53499,
+          "ceiling": 1.69248
+        },
+        {
+          "x": 0.65,
+          "floor": -0.65086,
+          "ceiling": 1.66995
+        },
+        {
+          "x": 0.95,
+          "floor": -0.64652,
+          "ceiling": 1.69442
+        },
+        {
+          "x": 1.2,
+          "floor": -0.46679,
+          "ceiling": 1.58678
+        },
+        {
+          "x": 1.38,
+          "floor": -0.43086,
+          "ceiling": 1.34889
+        }
+      ]
+    },
+    {
+      "z": -3.8,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.00297,
+          "ceiling": 1.28478
+        },
+        {
+          "x": 0.1,
+          "floor": -0.12648,
+          "ceiling": 1.52984
+        },
+        {
+          "x": 0.35,
+          "floor": -0.40739,
+          "ceiling": 1.58798
+        },
+        {
+          "x": 0.65,
+          "floor": -0.66876,
+          "ceiling": 1.64304
+        },
+        {
+          "x": 0.95,
+          "floor": -0.59616,
+          "ceiling": 1.67224
+        },
+        {
+          "x": 1.2,
+          "floor": -0.18622,
+          "ceiling": 1.58442
+        },
+        {
+          "x": 1.38,
+          "floor": -0.07943,
+          "ceiling": 1.32287
+        }
+      ]
+    },
+    {
+      "z": -4.25,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.00365,
+          "ceiling": 1.28808
+        },
+        {
+          "x": 0.1,
+          "floor": -0.12586,
+          "ceiling": 1.39975
+        },
+        {
+          "x": 0.35,
+          "floor": -0.38639,
+          "ceiling": 1.54767
+        },
+        {
+          "x": 0.65,
+          "floor": -0.68925,
+          "ceiling": 1.62286
+        },
+        {
+          "x": 0.95,
+          "floor": -0.69377,
+          "ceiling": 1.65503
+        },
+        {
+          "x": 1.2,
+          "floor": -0.23521,
+          "ceiling": 1.51595
+        },
+        {
+          "x": 1.38,
+          "floor": -0.12148,
+          "ceiling": 1.33753
+        }
+      ]
+    },
+    {
+      "z": -4.45,
+      "cross_section": [
+        {
+          "x": -0.12,
+          "floor": -0.00446,
+          "ceiling": 1.27889
+        },
+        {
+          "x": 0.1,
+          "floor": -0.12555,
+          "ceiling": 1.58607
+        },
+        {
+          "x": 0.35,
+          "floor": -0.36958,
+          "ceiling": 1.61907
+        },
+        {
+          "x": 0.65,
+          "floor": -0.64771,
+          "ceiling": 1.6139
+        },
+        {
+          "x": 0.95,
+          "floor": -0.70273,
+          "ceiling": 1.64739
+        },
+        {
+          "x": 1.2,
+          "floor": -0.35118,
+          "ceiling": 1.5193
+        },
+        {
+          "x": 1.38,
+          "floor": -0.13959,
+          "ceiling": 1.52007
+        }
+      ]
+    }
+  ],
+  "suggested_shell_clearance_m": 0.025,
+  "suggested_floor_top_deck_y": 0.06,
+  "features": {
+    "seat_origin": {
+      "deck": [
+        0.65,
+        0,
+        -3.55
+      ],
+      "basis": "authored lateral offset .65 from existing actor anchor, source model root alignment remains integration task",
+      "hull": [
+        -0.65,
+        1.94,
+        3.55
+      ]
+    },
+    "seat_cushion_top": {
+      "deck": [
+        0.65,
+        0.412,
+        -3.1
+      ],
+      "basis": "preserves existing fitted seat cushion height and longitudinal location",
+      "hull": [
+        -0.65,
+        2.352,
+        3.1
+      ]
+    },
+    "eye_reference": {
+      "deck": [
+        0.65,
+        1.28,
+        -3.24
+      ],
+      "basis": "existing eye point translated laterally to source hull cavity",
+      "hull": [
+        -0.65,
+        3.2199999999999998,
+        3.24
+      ]
+    },
+    "grip_left_pivot": {
+      "deck": [
+        0.3,
+        0.64,
+        -3.58
+      ],
+      "basis": "existing left pivot translated laterally",
+      "hull": [
+        -0.3,
+        2.58,
+        3.58
+      ]
+    },
+    "grip_right_pivot": {
+      "deck": [
+        1.0,
+        0.64,
+        -3.58
+      ],
+      "basis": "existing right pivot translated laterally",
+      "hull": [
+        -1.0,
+        2.58,
+        3.58
+      ]
+    },
+    "dashboard_center": {
+      "deck": [
+        0.65,
+        0.89,
+        -4.08
+      ],
+      "basis": "authored target for forward connected display console",
+      "hull": [
+        -0.65,
+        2.83,
+        4.08
+      ]
+    },
+    "rear_access_center": {
+      "deck": [
+        0.65,
+        0,
+        -2.08
+      ],
+      "basis": "authored rear access opening; legacy deck door remains separately authored and needs transition when integrated",
+      "hull": [
+        -0.65,
+        1.94,
+        2.08
+      ]
+    }
+  },
+  "helmet_proxy": {
+    "bounds_deck": {
+      "x": [
+        0.4,
+        0.9
+      ],
+      "z": [
+        -3.6,
+        -3.0
+      ],
+      "top_y": 1.52
+    },
+    "minimum_sampled_source_roof_y": 1.6516840000000013,
+    "minimum_vertical_gap_at_1_52m": 0.13168400000000124,
+    "sample_count": 117,
+    "warning": "Proxy, not measurement of astronaut model or human engineering validation."
+  },
+  "legacy_deck": {
+    "pilot_width": 1.9,
+    "pilot_height": 2.18,
+    "pilot_z": [
+      -4.6,
+      -2.05
+    ],
+    "height_fit": "does not fit actual source hull at carrier scene transform",
+    "wiring": "do not move existing live anchors; this pack supplies new anchors for later deliberate integration."
+  },
+  "limitations": [
+    "Underlying source is exterior art mesh with panel protrusions, no certified structural liner or measured wall thickness. Coordinates are mesh measurements in game-assigned metres.",
+    "Ray envelopes quantify geometry; no statement of engineering safety, manufacturability or physical pressurization capability.",
+    "Keep original source hull out of delivered cockpit GLB. Use private reference only for fit inspection.",
+    "New glazing follows an interior offset surface; current exterior opaque source glazing may occlude view unless host integrator splits/replaces exterior window triangles."
+  ]
+}

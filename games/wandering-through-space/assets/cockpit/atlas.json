@@ -1,0 +1,1328 @@
+{
+  "version": 1,
+  "author": "Original asset authoring for X HORIZON / Astra",
+  "textures": {
+    "shell_white": {
+      "basecolor": "shell_white_basecolor.png",
+      "orm": "shell_white_orm.png",
+      "normal": "shell_white_normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "tile_metres": 0.25,
+      "roughness_mean": 0.52,
+      "metallic": 0.04,
+      "normal_convention": "OpenGL tangent +Y",
+      "orm_channels": {
+        "r": "ambient occlusion = 1 (no baked geometry AO)",
+        "g": "roughness",
+        "b": "metallic"
+      },
+      "origin": "original deterministic periodic mathematical surface; not a material scan",
+      "seed": 181
+    },
+    "panel_dark": {
+      "basecolor": "panel_dark_basecolor.png",
+      "orm": "panel_dark_orm.png",
+      "normal": "panel_dark_normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "tile_metres": 0.25,
+      "roughness_mean": 0.58,
+      "metallic": 0.58,
+      "normal_convention": "OpenGL tangent +Y",
+      "orm_channels": {
+        "r": "ambient occlusion = 1 (no baked geometry AO)",
+        "g": "roughness",
+        "b": "metallic"
+      },
+      "origin": "original deterministic periodic mathematical surface; not a material scan",
+      "seed": 182
+    },
+    "metal": {
+      "basecolor": "metal_basecolor.png",
+      "orm": "metal_orm.png",
+      "normal": "metal_normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "tile_metres": 0.25,
+      "roughness_mean": 0.31,
+      "metallic": 0.94,
+      "normal_convention": "OpenGL tangent +Y",
+      "orm_channels": {
+        "r": "ambient occlusion = 1 (no baked geometry AO)",
+        "g": "roughness",
+        "b": "metallic"
+      },
+      "origin": "original deterministic periodic mathematical surface; not a material scan",
+      "seed": 183
+    },
+    "rubber": {
+      "basecolor": "rubber_basecolor.png",
+      "orm": "rubber_orm.png",
+      "normal": "rubber_normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "tile_metres": 0.25,
+      "roughness_mean": 0.87,
+      "metallic": 0.0,
+      "normal_convention": "OpenGL tangent +Y",
+      "orm_channels": {
+        "r": "ambient occlusion = 1 (no baked geometry AO)",
+        "g": "roughness",
+        "b": "metallic"
+      },
+      "origin": "original deterministic periodic mathematical surface; not a material scan",
+      "seed": 184
+    },
+    "fabric": {
+      "basecolor": "fabric_basecolor.png",
+      "orm": "fabric_orm.png",
+      "normal": "fabric_normal.png",
+      "resolution": [
+        512,
+        512
+      ],
+      "tile_metres": 0.25,
+      "roughness_mean": 0.94,
+      "metallic": 0.0,
+      "normal_convention": "OpenGL tangent +Y",
+      "orm_channels": {
+        "r": "ambient occlusion = 1 (no baked geometry AO)",
+        "g": "roughness",
+        "b": "metallic"
+      },
+      "origin": "original deterministic periodic mathematical surface; not a material scan",
+      "seed": 185
+    }
+  },
+  "display_atlas": {
+    "file": "display_atlas.png",
+    "size": [
+      2048,
+      2048
+    ],
+    "color_space": "sRGB",
+    "regions": {
+      "attitude": {
+        "rect_px": [
+          0,
+          0,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.0,
+          0.6875
+        ],
+        "uv_max": [
+          0.5,
+          1.0
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      },
+      "navigation": {
+        "rect_px": [
+          1024,
+          0,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.5,
+          0.6875
+        ],
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      },
+      "power_thermal": {
+        "rect_px": [
+          0,
+          640,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.0,
+          0.375
+        ],
+        "uv_max": [
+          0.5,
+          0.6875
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      },
+      "environment": {
+        "rect_px": [
+          1024,
+          640,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.5,
+          0.375
+        ],
+        "uv_max": [
+          1.0,
+          0.6875
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      },
+      "communications": {
+        "rect_px": [
+          0,
+          1280,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.0,
+          0.0625
+        ],
+        "uv_max": [
+          0.5,
+          0.375
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      },
+      "systems": {
+        "rect_px": [
+          1024,
+          1280,
+          1024,
+          640
+        ],
+        "uv_min": [
+          0.5,
+          0.0625
+        ],
+        "uv_max": [
+          1.0,
+          0.375
+        ],
+        "aspect": 1.6,
+        "data_status": "original fictional static demonstration; not live telemetry"
+      }
+    }
+  },
+  "label_atlas": {
+    "file": "labels_atlas.png",
+    "size": [
+      2048,
+      1024
+    ],
+    "color_space": "sRGB, alpha coverage",
+    "regions": {
+      "SURVEYOR": {
+        "rect_px": [
+          0,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.875
+        ],
+        "uv_max": [
+          0.125,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "FLIGHT DECK": {
+        "rect_px": [
+          256,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.875
+        ],
+        "uv_max": [
+          0.25,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "ATTITUDE": {
+        "rect_px": [
+          512,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.875
+        ],
+        "uv_max": [
+          0.375,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "NAVIGATION": {
+        "rect_px": [
+          768,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.875
+        ],
+        "uv_max": [
+          0.5,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "POWER / THERMAL": {
+        "rect_px": [
+          1024,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.875
+        ],
+        "uv_max": [
+          0.625,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "ENVIRONMENT": {
+        "rect_px": [
+          1280,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.875
+        ],
+        "uv_max": [
+          0.75,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "COMMUNICATIONS": {
+        "rect_px": [
+          1536,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.875
+        ],
+        "uv_max": [
+          0.875,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "SYSTEMS": {
+        "rect_px": [
+          1792,
+          0,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.875
+        ],
+        "uv_max": [
+          1.0,
+          1.0
+        ],
+        "aspect": 2
+      },
+      "MAIN BUS": {
+        "rect_px": [
+          0,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.75
+        ],
+        "uv_max": [
+          0.125,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "AUX BUS": {
+        "rect_px": [
+          256,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.75
+        ],
+        "uv_max": [
+          0.25,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "CABIN LIGHTS": {
+        "rect_px": [
+          512,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.75
+        ],
+        "uv_max": [
+          0.375,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "PANEL DIM": {
+        "rect_px": [
+          768,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.75
+        ],
+        "uv_max": [
+          0.5,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "INTERCOM": {
+        "rect_px": [
+          1024,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.75
+        ],
+        "uv_max": [
+          0.625,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "MASTER SAFE": {
+        "rect_px": [
+          1280,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.75
+        ],
+        "uv_max": [
+          0.75,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "AVIONICS": {
+        "rect_px": [
+          1536,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.75
+        ],
+        "uv_max": [
+          0.875,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "AIR CIRC": {
+        "rect_px": [
+          1792,
+          128,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.75
+        ],
+        "uv_max": [
+          1.0,
+          0.875
+        ],
+        "aspect": 2
+      },
+      "PITCH / ROLL": {
+        "rect_px": [
+          0,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.625
+        ],
+        "uv_max": [
+          0.125,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "TRANSLATION": {
+        "rect_px": [
+          256,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.625
+        ],
+        "uv_max": [
+          0.25,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "THROTTLE": {
+        "rect_px": [
+          512,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.625
+        ],
+        "uv_max": [
+          0.375,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "TRIM": {
+        "rect_px": [
+          768,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.625
+        ],
+        "uv_max": [
+          0.5,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "SEAT RELEASE": {
+        "rect_px": [
+          1024,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.625
+        ],
+        "uv_max": [
+          0.625,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "HARNESS": {
+        "rect_px": [
+          1280,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.625
+        ],
+        "uv_max": [
+          0.75,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "BRAKE": {
+        "rect_px": [
+          1536,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.625
+        ],
+        "uv_max": [
+          0.875,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "PARK": {
+        "rect_px": [
+          1792,
+          256,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.625
+        ],
+        "uv_max": [
+          1.0,
+          0.75
+        ],
+        "aspect": 2
+      },
+      "OFF": {
+        "rect_px": [
+          0,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.5
+        ],
+        "uv_max": [
+          0.125,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "ON": {
+        "rect_px": [
+          256,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.5
+        ],
+        "uv_max": [
+          0.25,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "AUTO": {
+        "rect_px": [
+          512,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.5
+        ],
+        "uv_max": [
+          0.375,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "SAFE": {
+        "rect_px": [
+          768,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.5
+        ],
+        "uv_max": [
+          0.5,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "ARM": {
+        "rect_px": [
+          1024,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.5
+        ],
+        "uv_max": [
+          0.625,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "OPEN": {
+        "rect_px": [
+          1280,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.5
+        ],
+        "uv_max": [
+          0.75,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "CLOSE": {
+        "rect_px": [
+          1536,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.5
+        ],
+        "uv_max": [
+          0.875,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "HOLD": {
+        "rect_px": [
+          1792,
+          384,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.5
+        ],
+        "uv_max": [
+          1.0,
+          0.625
+        ],
+        "aspect": 2
+      },
+      "EMERGENCY": {
+        "rect_px": [
+          0,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.375
+        ],
+        "uv_max": [
+          0.125,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "MANUAL": {
+        "rect_px": [
+          256,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.375
+        ],
+        "uv_max": [
+          0.25,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "RESET": {
+        "rect_px": [
+          512,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.375
+        ],
+        "uv_max": [
+          0.375,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "TEST": {
+        "rect_px": [
+          768,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.375
+        ],
+        "uv_max": [
+          0.5,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "DISPLAY": {
+        "rect_px": [
+          1024,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.375
+        ],
+        "uv_max": [
+          0.625,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "BRIGHT": {
+        "rect_px": [
+          1280,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.375
+        ],
+        "uv_max": [
+          0.75,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "VENT": {
+        "rect_px": [
+          1536,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.375
+        ],
+        "uv_max": [
+          0.875,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "ISOLATE": {
+        "rect_px": [
+          1792,
+          512,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.375
+        ],
+        "uv_max": [
+          1.0,
+          0.5
+        ],
+        "aspect": 2
+      },
+      "X HORIZON": {
+        "rect_px": [
+          0,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.25
+        ],
+        "uv_max": [
+          0.125,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "01  PILOT": {
+        "rect_px": [
+          256,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.25
+        ],
+        "uv_max": [
+          0.25,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "02  SERVICE": {
+        "rect_px": [
+          512,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.25
+        ],
+        "uv_max": [
+          0.375,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "NO STEP": {
+        "rect_px": [
+          768,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.25
+        ],
+        "uv_max": [
+          0.5,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "CAUTION": {
+        "rect_px": [
+          1024,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.25
+        ],
+        "uv_max": [
+          0.625,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "ACCESS": {
+        "rect_px": [
+          1280,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.25
+        ],
+        "uv_max": [
+          0.75,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "LOCK": {
+        "rect_px": [
+          1536,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.25
+        ],
+        "uv_max": [
+          0.875,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "UNLOCK": {
+        "rect_px": [
+          1792,
+          640,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.25
+        ],
+        "uv_max": [
+          1.0,
+          0.375
+        ],
+        "aspect": 2
+      },
+      "CAMERA": {
+        "rect_px": [
+          0,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.125
+        ],
+        "uv_max": [
+          0.125,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "FWD": {
+        "rect_px": [
+          256,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.125
+        ],
+        "uv_max": [
+          0.25,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "AFT": {
+        "rect_px": [
+          512,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.125
+        ],
+        "uv_max": [
+          0.375,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "PORT": {
+        "rect_px": [
+          768,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.125
+        ],
+        "uv_max": [
+          0.5,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "STARBOARD": {
+        "rect_px": [
+          1024,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.125
+        ],
+        "uv_max": [
+          0.625,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "DEMO ONLY": {
+        "rect_px": [
+          1280,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.125
+        ],
+        "uv_max": [
+          0.75,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "NO LIVE INPUT": {
+        "rect_px": [
+          1536,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.125
+        ],
+        "uv_max": [
+          0.875,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "CONTROLS": {
+        "rect_px": [
+          1792,
+          768,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.125
+        ],
+        "uv_max": [
+          1.0,
+          0.25
+        ],
+        "aspect": 2
+      },
+      "BUS A": {
+        "rect_px": [
+          0,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.0,
+          0.0
+        ],
+        "uv_max": [
+          0.125,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "BUS B": {
+        "rect_px": [
+          256,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.125,
+          0.0
+        ],
+        "uv_max": [
+          0.25,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "COOLANT": {
+        "rect_px": [
+          512,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.25,
+          0.0
+        ],
+        "uv_max": [
+          0.375,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "CABIN": {
+        "rect_px": [
+          768,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.375,
+          0.0
+        ],
+        "uv_max": [
+          0.5,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "STATUS": {
+        "rect_px": [
+          1024,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.5,
+          0.0
+        ],
+        "uv_max": [
+          0.625,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "MODE": {
+        "rect_px": [
+          1280,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.625,
+          0.0
+        ],
+        "uv_max": [
+          0.75,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "ENGAGE": {
+        "rect_px": [
+          1536,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.75,
+          0.0
+        ],
+        "uv_max": [
+          0.875,
+          0.125
+        ],
+        "aspect": 2
+      },
+      "DISENGAGE": {
+        "rect_px": [
+          1792,
+          896,
+          256,
+          128
+        ],
+        "uv_min": [
+          0.875,
+          0.0
+        ],
+        "uv_max": [
+          1.0,
+          0.125
+        ],
+        "aspect": 2
+      }
+    }
+  },
+  "uv_convention": "glTF/Blender bottom-left. Pixel rectangles use top-left origin. Apply uv_min/uv_max to quad corners.",
+  "credits": {
+    "image_sources": "All PBR images and instrument/decal artwork are original; no stock, NASA/ESA or third-party imagery used.",
+    "fonts": "DejaVu Sans and DejaVu Sans Mono. Typeface software bundled under its original license; raster atlas graphics are authored for this pack.",
+    "telemetry": "All numerical display values, plots, navigation marks and instrument arrangements are illustrative and fictional."
+  }
+}

@@ -1,0 +1,436 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-26",
+  "status": "PASS",
+  "scope": "Local cockpit asset-review viewer; no gameplay integration.",
+  "environment": {
+    "browser": "Chromium 143.0.7499.0",
+    "automation": "Playwright",
+    "graphics": "Software WebGL / ANGLE SwiftShader",
+    "desktop_viewport": [
+      1200,
+      900
+    ],
+    "mobile_viewports": [
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ]
+    ],
+    "test_observation": "Test-only read-only accessors observed Three.js scene state. They are not included in the delivered viewer."
+  },
+  "source_sha256": {
+    "viewer/viewer.mjs": "1232107627bb3a424a04f6e048727e679cbb00f7389c16fe8b33ccc00438cb24",
+    "viewer/viewer.css": "b085aebc3fd9f46cdb2e68bed42f4071f3b28e9ce70dab58a421f9d8d74e5a65",
+    "index.html": "1c19f982695cd89ca70c5c02b635117a160035c93e3a98ba3cb64a1729b4d7df",
+    "README.md": "44ade443659e713978c335fcd4fbfef9e5c6a4b7647c24604e806cad8cb249d3",
+    "models/surveyor-cockpit-lod0.glb": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+    "models/surveyor-cockpit-lod1.glb": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+    "models/surveyor-cockpit-lod2.glb": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882"
+  },
+  "lod_baseline": [
+    {
+      "lod": 0,
+      "metrics": [
+        "54,870",
+        "133",
+        "267",
+        "7.45 MiB",
+        "39",
+        "53"
+      ],
+      "clipCount": 39,
+      "anchorCount": 53
+    },
+    {
+      "lod": 1,
+      "metrics": [
+        "24,234",
+        "131",
+        "263",
+        "3.10 MiB",
+        "39",
+        "53"
+      ],
+      "clipCount": 39,
+      "anchorCount": 53
+    },
+    {
+      "lod": 2,
+      "metrics": [
+        "10,026",
+        "130",
+        "261",
+        "1.25 MiB",
+        "39",
+        "53"
+      ],
+      "clipCount": 39,
+      "anchorCount": 53
+    }
+  ],
+  "baseline_passed_checks": [
+    {
+      "name": "LOD 0 load and metadata",
+      "pass": true,
+      "details": [
+        "54,870",
+        "133",
+        "267",
+        "7.45 MiB",
+        "39",
+        "53"
+      ]
+    },
+    {
+      "name": "LOD 0 scrub changes target",
+      "pass": true,
+      "details": {
+        "rest": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scrub": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0.10977833718061447,
+            0,
+            0,
+            0.9939561486244202
+          ]
+        }
+      }
+    },
+    {
+      "name": "LOD 0 rest restores target",
+      "pass": true
+    },
+    {
+      "name": "LOD 1 load and metadata",
+      "pass": true,
+      "details": [
+        "24,234",
+        "131",
+        "263",
+        "3.10 MiB",
+        "39",
+        "53"
+      ]
+    },
+    {
+      "name": "LOD 1 stable clip and anchor IDs",
+      "pass": true
+    },
+    {
+      "name": "LOD 1 scrub changes target",
+      "pass": true,
+      "details": {
+        "rest": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scrub": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0.10977833718061447,
+            0,
+            0,
+            0.9939561486244202
+          ]
+        }
+      }
+    },
+    {
+      "name": "LOD 1 rest restores target",
+      "pass": true
+    },
+    {
+      "name": "LOD 2 load and metadata",
+      "pass": true,
+      "details": [
+        "10,026",
+        "130",
+        "261",
+        "1.25 MiB",
+        "39",
+        "53"
+      ]
+    },
+    {
+      "name": "LOD 2 stable clip and anchor IDs",
+      "pass": true
+    },
+    {
+      "name": "LOD 2 scrub changes target",
+      "pass": true,
+      "details": {
+        "rest": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scrub": {
+          "p": [
+            0,
+            0.04900002479553223,
+            0
+          ],
+          "q": [
+            0.10977833718061447,
+            0,
+            0,
+            0.9939561486244202
+          ]
+        }
+      }
+    },
+    {
+      "name": "LOD 2 rest restores target",
+      "pass": true
+    },
+    {
+      "name": "Isolation controls",
+      "pass": true,
+      "details": {
+        "visible": 103
+      }
+    },
+    {
+      "name": "Isolation seating",
+      "pass": true,
+      "details": {
+        "visible": 18
+      }
+    },
+    {
+      "name": "Isolation structure",
+      "pass": true,
+      "details": {
+        "visible": 9
+      }
+    },
+    {
+      "name": "Canopy hides canopy meshes",
+      "pass": true
+    },
+    {
+      "name": "Shell hides structure meshes",
+      "pass": true
+    },
+    {
+      "name": "Lights off",
+      "pass": true,
+      "details": {
+        "lights": [
+          {
+            "name": "LIGHT_Cabin_0",
+            "intensity": 0
+          },
+          {
+            "name": "LIGHT_Cabin_1",
+            "intensity": 0
+          }
+        ],
+        "fixtureCount": 1
+      }
+    },
+    {
+      "name": "Lights restore",
+      "pass": true
+    },
+    {
+      "name": "Anchor focus",
+      "pass": true,
+      "details": {
+        "name": "CTRL_Grip_Right_HAND",
+        "world": [
+          -0.9999996874635981,
+          2.7280001640319824,
+          3.5749998091435913
+        ]
+      }
+    },
+    {
+      "name": "Play advances clip",
+      "pass": true,
+      "details": {
+        "time": 0.21669999999999712
+      }
+    }
+  ],
+  "corrected_viewer_checks": [
+    {
+      "name": "Corrected viewer loads complete LOD0",
+      "pass": true
+    },
+    {
+      "name": "Preview light normalization preserves authored values",
+      "pass": true,
+      "details": [
+        {
+          "name": "LIGHT_Cabin_0",
+          "intensity": 9.783254351858806,
+          "authored": 978.3254351858807
+        },
+        {
+          "name": "LIGHT_Cabin_1",
+          "intensity": 9.783254351858806,
+          "authored": 978.3254351858807
+        }
+      ]
+    },
+    {
+      "name": "Scrubbed anchor readout with markers hidden",
+      "pass": true,
+      "details": {
+        "actual": "X -1.000   Y 2.723   Z 3.542 m",
+        "expected": "X -1.000   Y 2.723   Z 3.542 m",
+        "markersVisible": false
+      }
+    },
+    {
+      "name": "Restored anchor readout with markers hidden",
+      "pass": true,
+      "details": {
+        "actual": "X -1.000   Y 2.728   Z 3.575 m",
+        "expected": "X -1.000   Y 2.728   Z 3.575 m",
+        "markersVisible": false
+      }
+    },
+    {
+      "name": "Scrubbed anchor readout with markers visible",
+      "pass": true,
+      "details": {
+        "actual": "X -1.000   Y 2.723   Z 3.542 m",
+        "expected": "X -1.000   Y 2.723   Z 3.542 m",
+        "markersVisible": true
+      }
+    },
+    {
+      "name": "Restored anchor readout with markers visible",
+      "pass": true,
+      "details": {
+        "actual": "X -1.000   Y 2.728   Z 3.575 m",
+        "expected": "X -1.000   Y 2.728   Z 3.575 m",
+        "markersVisible": true
+      }
+    },
+    {
+      "name": "Mobile overflow 390px",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390,
+        "canvasWidth": 362,
+        "inspectorWidth": 364
+      }
+    },
+    {
+      "name": "Mobile overflow 768px",
+      "pass": true,
+      "details": {
+        "width": 768,
+        "scrollWidth": 768,
+        "canvasWidth": 740,
+        "inspectorWidth": 742
+      }
+    },
+    {
+      "name": "Pilot camera preset",
+      "pass": true
+    },
+    {
+      "name": "Assembly camera preset",
+      "pass": true
+    },
+    {
+      "name": "No blocking console or asset load errors",
+      "pass": true,
+      "details": {
+        "errors": [],
+        "requestFailures": [],
+        "httpErrors": []
+      }
+    },
+    {
+      "name": "No renderer warnings",
+      "pass": true,
+      "details": []
+    }
+  ],
+  "resolved_findings": [
+    {
+      "issue": "Moving anchor coordinates remained stale after scrubbing and restoring clips, including when attachment markers were hidden.",
+      "observed_before": {
+        "readout": "X -1.000 Y 2.728 Z 3.575 m",
+        "actual": "X -1.000 Y 2.723 Z 3.542 m"
+      },
+      "fix": "Refresh selected-anchor coordinates before the marker-visibility early return on every rendered change.",
+      "verification": "Scrub and rest coordinates match actual world transforms with markers both hidden and visible."
+    },
+    {
+      "issue": "Authored cabin point-light values overwhelmed the fixed review exposure and clipped nearby materials.",
+      "fix": "Apply a preview-only cabin-light intensity factor of 0.01: approximately 978.325 cd authored becomes 9.783 cd in the viewer. Source values remain in the GLBs and in previewSourceIntensity.",
+      "verification": "Runtime intensity ratio verified for both point lights; corrected desktop image visually inspected for visible panel, floor and seat detail."
+    },
+    {
+      "issue": "Procedural environment blur requested more samples than the Three.js PMREM limit.",
+      "fix": "Reduce review-environment sigma from 0.08 to 0.04.",
+      "verification": "No renderer warnings in the corrected-viewer run."
+    }
+  ],
+  "runtime_errors": [],
+  "console_warnings": [],
+  "request_failures": [],
+  "http_errors": [],
+  "limitations": [
+    "Measurements verify this local asset review and the tested viewport sizes; no game input, player rig, telemetry, entry/exit, or live-site behavior was exercised.",
+    "Software-rendered checks do not establish device-specific frame rate or GPU memory performance.",
+    "Completed runtime checks are listed explicitly. Fullscreen permission handling, every possible camera gesture, and every animation combination were not exhaustively exercised.",
+    "Source GLB geometry, animations, materials and authored light values were not modified during this viewer review."
+  ],
+  "documentation_update_after_runtime_checks": {
+    "file": "README.md",
+    "previous_sha256": "20cfd00d2e7a451d042cc564903d651fee5f09bf56ed233ce55aed931a78917c",
+    "current_sha256": "44ade443659e713978c335fcd4fbfef9e5c6a4b7647c24604e806cad8cb249d3",
+    "note": "Preview rebuild instructions and optional OIDN fallback were documented after runtime checks. Runtime viewer source and model hashes were verified unchanged."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "method": "Independently decode final GLBs after tangent-only postprocessing; compare canonical semantic SHA-256 for positions, topology, scene/node hierarchy and transforms, mesh/skin weights and all animation data against captured inputs from the completed dense sweep. Shading-only normals/tangents/materials/textures are excluded. Original validation hashes were matched to the captured before signatures. A later light-only adjustment is verified separately in fit-light-equivalence.json; only four non-mesh/non-animated leaf Y translations differ. The original all-node signature intentionally differs, while every mesh world matrix and all geometry/animation data remain identical.",
+  "total_surface_samples": 10085570,
+  "results": [
+    {
+      "lod": 0,
+      "file": "models/surveyor-cockpit-lod0.glb",
+      "original_validated_file_sha256": "d7976c11f69b4a47dbeeb42011cfed725e04e38377e6c65dd29b119e99a90660",
+      "final_file_sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+      "fit_input_sha256": "6d0210724b2febf12c558dfb53555839766a1b237dc3b0f5a8e0105281c37a9f",
+      "equivalence_checks": {
+        "positions_topology_identical": true,
+        "animation_data_identical": true,
+        "skins_identical": true,
+        "all_mesh_world_transforms_identical": true,
+        "raw_bin_identical_during_light_adjustment": true,
+        "only_expected_four_non_mesh_leaf_translations_changed": true
+      },
+      "status": "PASS",
+      "after_tangent_normalization_sha256": "99e7ec8465002eaed4f95c350404a81747876bad9b94aeafc1eabb5ab1a631c1",
+      "original_validated_fit_input_sha256": "d49367de5d2dc34f5b02e6ea0211b76f1999f86a9d37a01f505bf1823c9c818a",
+      "light_adjustment_report": "fit-light-equivalence.json",
+      "note": "All-node scene hash intentionally changes for the four verified light/anchor leaf translations. This does not alter mesh fit.",
+      "tangent_stage_equivalence_checks": {
+        "fit_input_sha256": true,
+        "scene_nodes_sha256": true,
+        "positions_topology_sha256": true,
+        "animations_sha256": true,
+        "skins_sha256": true
+      },
+      "all_node_scene_hash_unchanged_after_light_adjustment": false
+    },
+    {
+      "lod": 1,
+      "file": "models/surveyor-cockpit-lod1.glb",
+      "original_validated_file_sha256": "91dc1f7f1d5026e51f850b6b57b2483962f366b14d2ed619f4df767ad3e6d252",
+      "final_file_sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+      "fit_input_sha256": "379a50fe462b3cf44e68052b203f81a4ef97c34409f3463a8687358d362479a4",
+      "equivalence_checks": {
+        "positions_topology_identical": true,
+        "animation_data_identical": true,
+        "skins_identical": true,
+        "all_mesh_world_transforms_identical": true,
+        "raw_bin_identical_during_light_adjustment": true,
+        "only_expected_four_non_mesh_leaf_translations_changed": true
+      },
+      "status": "PASS",
+      "after_tangent_normalization_sha256": "0496885843362efab25d4cbb6a54f9b387cfbf835d0c814ee15dfe47b75b11d4",
+      "original_validated_fit_input_sha256": "84a98c1c105426cec946a77dd985c45fa779069d596a69d683cd16fbc324ffd1",
+      "light_adjustment_report": "fit-light-equivalence.json",
+      "note": "All-node scene hash intentionally changes for the four verified light/anchor leaf translations. This does not alter mesh fit.",
+      "tangent_stage_equivalence_checks": {
+        "fit_input_sha256": true,
+        "scene_nodes_sha256": true,
+        "positions_topology_sha256": true,
+        "animations_sha256": true,
+        "skins_sha256": true
+      },
+      "all_node_scene_hash_unchanged_after_light_adjustment": false
+    },
+    {
+      "lod": 2,
+      "file": "models/surveyor-cockpit-lod2.glb",
+      "original_validated_file_sha256": "ef65d7d72210912577226f220596d47b3da2013840ceff207aef69426a4a5392",
+      "final_file_sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882",
+      "fit_input_sha256": "5a113f5950af27b8cdb20dbc1cb2c84c7f62281756db7a80b30ecbed3e811012",
+      "equivalence_checks": {
+        "positions_topology_identical": true,
+        "animation_data_identical": true,
+        "skins_identical": true,
+        "all_mesh_world_transforms_identical": true,
+        "raw_bin_identical_during_light_adjustment": true,
+        "only_expected_four_non_mesh_leaf_translations_changed": true
+      },
+      "status": "PASS",
+      "after_tangent_normalization_sha256": "68c7b098b391c9a6b0245dc52d7ad563a048d7170845e2adcdfc1364ff37984e",
+      "original_validated_fit_input_sha256": "2a53dd6dc40ac15806f2bc0a70213269ecb8a906a7654a90b7b55a0d7a61fe4b",
+      "light_adjustment_report": "fit-light-equivalence.json",
+      "note": "All-node scene hash intentionally changes for the four verified light/anchor leaf translations. This does not alter mesh fit.",
+      "tangent_stage_equivalence_checks": {
+        "fit_input_sha256": true,
+        "scene_nodes_sha256": true,
+        "positions_topology_sha256": true,
+        "animations_sha256": true,
+        "skins_sha256": true
+      },
+      "all_node_scene_hash_unchanged_after_light_adjustment": false
+    }
+  ]
+}
