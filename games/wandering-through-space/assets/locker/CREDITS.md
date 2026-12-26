@@ -1,0 +1,2 @@
+# Surveyor emergency service stores
+Original fictional game prop model authored locally in Blender 4.3.2 for X HORIZON / Wandering Through Space, December 2026. All geometry and material colors are original; no external meshes, textures, sounds or logos. Includes original editable .blend and GLB. The two articulated case restraints are fictional visual gameplay props; supplied game repair amount/finite reserve retained, not real spacecraft service engineering or flight-qualified hardware.

@@ -1,0 +1,37 @@
+/* Options control reference: compact, device-aware, keyboard-accessible. */
+#settings .controls-reference{margin:16px 0 12px;padding:10px 12px;background:linear-gradient(145deg,#222426,#111214);border:1px solid #ffffff2c;border-radius:7px;max-width:none}
+#settings .controls-reference-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+#settings .controls-reference-head .eyebrow{margin:0 0 4px;font-size:9px;letter-spacing:.11em;color:#cfd2d4}
+#settings .controls-reference h3{font-size:17px;margin:0;color:white;line-height:1.15}
+#settings .controls-reference-head>p{font-size:11px;color:#c5c9cb;margin:0;max-width:31ch;text-align:right;line-height:1.35}
+#settings .controls-reference details{border-top:1px solid #fff2}
+#settings .controls-reference summary{min-height:44px;padding:11px 2px;cursor:pointer;color:#f1f2f3;font-weight:650;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#settings .controls-reference summary:focus-visible{outline:2px solid #ebc28a;outline-offset:2px}
+#settings .control-reference-rows{margin:0 0 7px;padding:0}
+#settings .control-reference-rows>div{display:grid;grid-template-columns:minmax(96px,1fr) minmax(0,1.55fr);gap:8px 12px;padding:7px 0;border-top:1px solid #fff1;font-size:12px;line-height:1.5}
+#settings .control-reference-rows dt{color:#f1f2f3;min-width:0;overflow-wrap:anywhere}
+#settings .control-reference-rows dd{margin:0;color:#d2d5d7;min-width:0;overflow-wrap:anywhere}
+#settings .control-reference-rows kbd{display:inline-block;background:#353739;border:1px solid #777a7c;border-bottom-width:2px;border-radius:4px;padding:0 4px;color:#f3f5f6;font:650 11px/1.65 system-ui,sans-serif;white-space:nowrap}
+#settings .controls-reference .note{font-size:11px;max-width:none;margin:8px 0 0;color:#c2c6c8}
+#settings .settings-grid :is(select,input[type=range]){min-height:44px}
+#settings .settings-grid label:has(input[type=checkbox]){min-height:44px;cursor:pointer}
+#settings .settings-grid input[type=checkbox]{width:18px;height:18px;accent-color:#d9dbdd;cursor:pointer}
+#settings .settings-grid small{overflow-wrap:anywhere}
+#guide .guide-count{overflow-wrap:anywhere;line-height:1.3}
+#guide .archive-header #guide-atmosphere{min-height:44px;white-space:normal}
+#guide .guide-scroll .archive-body{grid-template-columns:minmax(130px,200px) minmax(0,1fr) minmax(180px,290px)}
+@media(max-width:680px){#settings .controls-reference-head{display:block}#settings .controls-reference-head>p{text-align:left;max-width:none;margin-top:6px}#guide .guide-scroll .archive-body{grid-template-columns:1fr 1fr}#guide .guide-scroll .object-info{grid-column:1/-1}}
+@media(max-width:430px){#settings .control-reference-rows>div{grid-template-columns:1fr;gap:2px}#guide .archive-header h2{font-size:17px}#guide .archive-header>div:last-child{justify-content:flex-end}#guide .archive-header #guide-atmosphere{font-size:11px;padding:5px 7px;min-width:0}#guide #guide-back{font-size:11px;min-width:0;padding:6px 9px}#guide .guide-scroll .archive-body{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:540px){html[data-mobile-landscape=true] #guide .guide-scroll .archive-body{grid-template-columns:minmax(110px,.8fr) minmax(150px,1.35fr) minmax(130px,1fr)}html[data-mobile-landscape=true] #guide .guide-scroll .object-info{grid-column:auto}html[data-mobile-landscape=true] #guide .archive-header #guide-atmosphere{font-size:11px;padding:5px 8px}}
+@media(orientation:landscape) and (max-height:330px) and (max-width:580px){html[data-mobile-landscape=true] #guide .guide-scroll .archive-body{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)}html[data-mobile-landscape=true] #guide .guide-scroll .object-info{grid-column:1/-1}}
+/* Actual existing key mappings retain their input handlers. Add visible words to changing touch action glyphs. */
+#world-hud .touch-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:3px}
+#world-hud .touch-actions button .hud-icon{width:19px;height:19px;flex:0 0 19px}
+#world-hud .touch-actions button::after{font-size:8px;letter-spacing:0;font-weight:750;text-align:center;line-height:1;color:inherit;white-space:nowrap}
+#world-hud .touch-actions button[aria-label="Sprint"]::after{content:'RUN'}
+#world-hud .touch-actions button[aria-label="Jump"]::after{content:'JUMP'}
+#world-hud .touch-actions button[aria-label*="Brake" i]::after{content:'BRAKE'}
+#world-hud .touch-actions button[aria-label*="ascend" i]::after{content:'UP'}
+#world-hud .touch-actions button[aria-label*="descend" i]::after{content:'DOWN'}
+#world-hud .touch-actions button[aria-label*="cruise" i]::after{content:'CRUISE'}
+#world-hud .touch-actions button[aria-label*="boost" i]::after{content:'BOOST'}

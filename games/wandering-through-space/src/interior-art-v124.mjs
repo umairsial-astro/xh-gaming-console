@@ -3,6 +3,7 @@ import {roundedBox} from './crew-art-v051.mjs';
 import {makeInterior as makeHabInterior,drawCabinMap as drawHabMap,updateInteriorDisplay as updateHabDisplay} from './interior-art-v081.mjs';
 import {SHIP_DECK,shipRoomAt} from './ship-deck-v124.mjs';
 import {requestSurveyorGalley,updateSurveyorGalley} from './surveyor-galley-v132.mjs';
+import {requestSurveyorLocker,updateSurveyorLocker} from './surveyor-locker-v136.mjs';
 
 const mat=(color,roughness=.66,metalness=.15)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const lit=(color)=>new T.MeshBasicMaterial({color});
@@ -127,7 +128,7 @@ export function makeInterior(kind,software=false){
  const a=SHIP_DECK.hatch,x=a[0]+.018,z=a[1];bevel(root,frame,x,1.055,z,.12,2.05,1.04,.035,software);bevel(root,dark,x+.068,1.06,z,.05,1.85,.87,.022,software);
  for(let k=0;k<7;k++)box(root,panel,x+.10,.29+k*.225,z,.035,.195,.79);box(root,amber,x+.13,1.11,z+.29,.038,.22,.053);
  sign(root,'AIRLOCK / EXIT',x+.13,1.99,z,.88,.13,Math.PI/2,'#473623','#fff2d5');for(let side of [-1,1])tube(root,metal,[x+.14,.6,z+side*.59],[x+.14,1.46,z+side*.59],.024);
- for(const f of d.racks){if(['diagnostics','science','ship-oxygen'].includes(f.id)){const g=new T.Group();g.name='machine-fallback-'+f.id;root.add(g);addFurniture(g,f,materials,software,displays);}else if(['water','food'].includes(f.id)){/* Original native galley only; no obsolete cabinet fallback. */}else addFurniture(root,f.id==='seat-l'?{...f,x:0}:f,materials,software,displays);}
+ for(const f of d.racks){if(['diagnostics','science','ship-oxygen'].includes(f.id)){const g=new T.Group();g.name='machine-fallback-'+f.id;root.add(g);addFurniture(g,f,materials,software,displays);}else if(['water','food','ship-locker'].includes(f.id)){/* Source-only native galley and service locker. */}else addFurniture(root,f.id==='seat-l'?{...f,x:0}:f,materials,software,displays);}
  s.add(new T.HemisphereLight(0xf2f4ea,0x747c80,1.7),new T.AmbientLight(0xe8e9e6,.55));s.userData.sunDirection=new T.Vector3(.12,.94,.23).normalize();
  s.userData.interior={kind:'ship',root,doors,displays,terminal:displays.find(t=>t.label==='MISSION CONTROL')?.info,materialState:'Original connected deck geometry'};
  if(typeof Image!=='undefined'){import('../assets/ship/alloy-plate-albedo-v062.mjs').then(m=>new Promise((res,rej)=>new T.TextureLoader().load(m.default,res,undefined,rej))).then(t=>{if(s.userData.interior.disposed){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,3);floor.map=t;floor.color.set(0x9ea3a2);floor.needsUpdate=true;const wallMap=t.clone();wallMap.repeat.set(1,1);wallMap.needsUpdate=true;panel.map=wallMap;panel.color.set(0xe3e5e0);panel.needsUpdate=true;s.userData.interior.materialState='AmbientCG CC0 metal plate / original connected crew deck';}).catch(()=>{});}
@@ -137,7 +138,7 @@ export function syncDoors(scene,m){
  const deck=scene?.userData.interior;if(deck?.kind!=='ship')return;for(const [id,door] of Object.entries(deck.doors)){const p=m.surface.shipDoorProgress?.[id]||0,k=p*p*(3-2*p);door.left.position.x=-door.base-door.travel*k;door.right.position.x=door.base+door.travel*k;door.status.color.set(m.surface.shipDoors?.[id]&&p>.9?0x9cd0b8:0xe7b262);}
 }
 export function updateInteriorDisplay(scene,m,wx){
- const c=scene?.userData.interior;if(c?.kind!=='ship'){updateHabDisplay(scene,m,wx);return;}syncDoors(scene,m);if(c.galley||m.surface.interior?.kind==='ship'&&m.surface.interior.z>.72){requestSurveyorGalley(scene,SHIP_DECK.racks);updateSurveyorGalley(scene,m);}
+ const c=scene?.userData.interior;if(c?.kind!=='ship'){updateHabDisplay(scene,m,wx);return;}syncDoors(scene,m);if(c.galley||m.surface.interior?.kind==='ship'&&m.surface.interior.z>.72){requestSurveyorGalley(scene,SHIP_DECK.racks);updateSurveyorGalley(scene,m);}if(c.locker||m.surface.interior?.kind==='ship'&&m.surface.interior.z>1.38){requestSurveyorLocker(scene,SHIP_DECK.racks);updateSurveyorLocker(scene,m);}
  const res=m.surface.cabins.ship,f=m.surface.flight,alt=Math.round(f?.altitudeM||0),spd=Math.round((f?.speedMps||0)*3.6),pow=Math.round(res.powerPercent),energy=Math.round(f?.energyPercent??100),hull=Math.round(m.vehicle.conditionPercent),air=(res.airSeconds/3600).toFixed(1),thermal=Math.round(m.surface.environment?.thermalLoad||0),pressure=Math.round(wx.pressurePa);
  const key=[hull,air,pow,energy,alt,spd,wx.weather,thermal,pressure].join('|');if(key===c.last)return;
  const now=performance.now();if(c.last&&c.lastDisplayAt&&now-c.lastDisplayAt<420)return;c.last=key;c.lastDisplayAt=now;

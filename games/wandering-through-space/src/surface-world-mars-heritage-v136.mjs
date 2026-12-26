@@ -23,7 +23,7 @@ export class SurfaceWorld extends Base{
   label.parentElement.append(section);this._heritageList=section;
  }section.hidden=!surfaceMap(m)||!!this.atlasBridge?.active;}
  markHeritage(site){if(!surfaceMap(this.m))return false;const p=projectHeritage(site);if(Math.hypot(p.x,p.z)>ENV.extentM){this.onNotice('Historical position outside the current mapped surface.');return false;}
- setWaypoint(this.m,p.x,p.z);const v=this.m.player.positionM,d=Math.hypot(v[0]-p.x,v[2]-p.z);this.mapMode=d<11000?'region':d<450000?'continent':'broad';this.updateWaypoint();this.map($('large-map'),true);this.onNotice(site.name+' historical waypoint set. Travel remains manual.');return true;
+ setWaypoint(this.m,p.x,p.z);const v=this.m.player.positionM,d=Math.hypot(v[0]-p.x,v[2]-p.z);this.mapMode=d<11000?'region':d<450000?'continent':'broad';this.updateWaypoint();this.atlasBridge?.refreshContext?.();this.map($('large-map'),true);this.onNotice(site.name+' historical waypoint set. Travel remains manual.');return true;
  }
  use(){if(this.overlay==='heritage'){this.closeHeritageInfo();return;}const site=!this.overlay?this.historicalTarget():null;if(!site)return super.use();this.openHeritageInfo(site);}
  updateHUD(){super.updateHUD();const site=this.historicalTarget();if(site&&!this.overlay){const b=$('world-interact');if(b){b.hidden=false;b.disabled=false;}const tx=$('interaction-text');if(tx)tx.textContent='E · Inspect historical landing site';}}

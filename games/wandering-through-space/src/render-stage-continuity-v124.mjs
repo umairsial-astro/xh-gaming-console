@@ -1,6 +1,6 @@
 import {RenderStage as Base,clearScene} from './render-stage-v051.mjs';
 import {paintMarsSky as paintSky} from './mars-sky-raster-v135.mjs';
-import {SoftwareRaster} from './software-raster-surface-v134.mjs';
+import {SoftwareRaster} from './software-raster-perf-v136.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
 // actual frame time, preserving full geometry/materials and the GPU path.
