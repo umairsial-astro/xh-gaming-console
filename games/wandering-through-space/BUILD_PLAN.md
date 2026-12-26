@@ -146,3 +146,7 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 ### 0.10.6 Celestial atlas
 - Independent local/floor plan/return anchor vs celestial tabs, persistent selected object/reference marks per view, PC and touch interactions. Measured curated nearby stars, JPL planet ellipses and five sourced images. No false unknown-world location or automatic navigation.
 - Check actual desktop/mobile map, keep local waypoints intact, test close/back and save/load. Later connect to explicitly fictional interstellar travel.
+
+### 0.10.9 Carrier, docking and hovercar
+- Clear license-separated original carrier shell, independent corridor/control/crew/dock and actual aperture at corrected endcap, dedicated garage supports simultaneous hovercar and Surveyor.
+- Test actual source geometry, walking/control/garage doors, orbit dock and undock, hovercar travel/return, saved visit state and exact terrain return. Browser end-to-end and physical GPU/mobile validation required.

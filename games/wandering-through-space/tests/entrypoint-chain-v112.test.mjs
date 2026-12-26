@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,stat} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+const root=resolve(process.env.WTS_GAME_ROOT||new URL('../',import.meta.url).pathname);
+const expected=process.env.WTS_EXPECT_MENU||'menu-v112.mjs';
+const read=p=>readFile(resolve(root,p),'utf8');
+const exists=async p=>assert((await stat(resolve(root,p))).isFile(),`${p} missing`);
+const imported=(s,name)=>s.includes(name);
+test(`index selects ${expected} with active gameplay and equipment guide`,async()=>{
+ const html=await read('index.html');
+ const scripts=[...html.matchAll(/<script\b[^>]*\btype=["']module["'][^>]*\bsrc=["']([^"']+)["'][^>]*>/g)].map(m=>m[1].split('?')[0]);
+ assert.deepEqual(scripts,[`src/${expected}`],'entrypoint stale, absent or ambiguous');
+ const active=await read(scripts[0]);
+ const version=expected.match(/v(\d+)/)[1];
+ assert(imported(active,`./surface-world-v${version}.mjs`),'entrypoint does not load current world');
+ assert(imported(active,'./field-guide-v110.mjs'),'equipment guide not selected');
+ assert(imported(active,'./cinematic-v103.mjs'));
+ let w=`src/surface-world-v${version}.mjs`;
+ const visited=new Set();
+ while(!visited.has(w)){
+  visited.add(w);const s=await read(w);
+  const base=s.match(/import\s*\{\s*SurfaceWorld\s+as\s+Base\s*\}\s*from\s*['"]([^'"]+)['"]/);
+  if(!base)break;w=resolve(root,dirname(w),base[1]).slice(root.length+1);
+ }
+ for(const x of ['src/surface-world-v111.mjs'])assert(visited.has(x),`missing inheritance layer ${x}`);
+ const v111=await read('src/surface-world-v111.mjs');assert(imported(v111,'./astra-equipment-v110.mjs')||imported(v111,'./equipment-props-v110.mjs'),'equipment import absent');
+ assert(imported(v111,'./travel-mode-v110.mjs'),'travel mode absent');assert(imported(v111,'./map-atlas-bridge-v109.mjs'),'atlas bridge absent');
+ if(version==='112'){const v112=await read('src/surface-world-v112.mjs');assert(imported(v112,'./carrier-state-v110.mjs'),'carrier state absent');assert(imported(v112,'./carrier-art-v110.mjs'),'carrier art absent');}
+ for(const file of ['src/field-guide-v110.mjs','src/cinematic-v103.mjs','src/travel-mode-v110.mjs','src/map-atlas-bridge-v109.mjs'])await exists(file);
+});

@@ -1,0 +1,52 @@
+{
+  "author": "sparshgupta (https://sketchfab.com/SPARSHGUPTA)",
+  "copyright": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "generator": "Sketchfab-15.50.0",
+  "title": "Spaceship Cockpit + Seat",
+  "url": "https://sketchfab.com/3d-models/spaceship-cockpit-seat-8fe765ad88bf4da4a32e3656dfbe9133",
+  "filename": "Spaceship_Cockpit__Seat.usdz",
+  "sha256": "f4743b631383c498acb5091b884176c103b55e1c6aa51e249af0ee8bd7ed526f",
+  "maps": [
+    "0/ChairBase.002_baseColor.jpg",
+    "0/ChairBase.002_normal.jpg",
+    "0/ChairMain.002_baseColor.jpg",
+    "0/ChairMain.002_normal.jpg",
+    "0/CharDisplays.002_baseColor.jpg",
+    "0/CharDisplays.002_normal.jpg",
+    "0/CharDisplays.002_emissive.jpg",
+    "0/ChairMain2.002_baseColor.jpg",
+    "0/ChairMain2.002_normal.jpg",
+    "0/ChairExtras.002_baseColor.jpg",
+    "0/ChairExtras.002_normal.jpg",
+    "0/CockpitMainBody.001_baseColor.jpg",
+    "0/CockpitMainBody.001_normal.jpg",
+    "0/CockpitPanels.001_baseColor.jpg",
+    "0/CockpitPanels.001_normal.jpg",
+    "0/CockpitSecondaryPanels.001_baseColor.jpg",
+    "0/CockpitSecondaryPanels.001_normal.jpg",
+    "0/CockpitMoreExtras.001_baseColor.jpg",
+    "0/Old_White_Metal.006_baseColor.jpg",
+    "0/ScreenSELFMADEDomeTablets.001_emissive.jpg",
+    "0/Material.021_baseColor.jpg",
+    "0/Material.021_normal.jpg",
+    "0/Material.021_emissive.jpg",
+    "0/Material.020_baseColor.jpg",
+    "0/Old_White_Metal.005_normal.jpg",
+    "0/COckpitGauges_baseColor.jpg",
+    "0/Gauges_2_baseColor.jpg",
+    "0/ScreenSELFMADE.003_emissive.jpg"
+  ],
+  "triangles": 593803,
+  "bounds_m": [
+    [
+      -0.7800172977145615,
+      -0.9915974239445643,
+      0.35812915569394166
+    ],
+    [
+      1.136907851318094,
+      0.756480632506759,
+      1.9672874466384593
+    ]
+  ]
+}

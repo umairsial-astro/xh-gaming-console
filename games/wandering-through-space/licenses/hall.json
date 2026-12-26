@@ -1,0 +1,30 @@
+{
+  "author": "the_table (https://sketchfab.com/the_table)",
+  "copyright": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+  "generator": "Sketchfab-12.63.0",
+  "title": "Spaceship Corridor",
+  "url": "https://sketchfab.com/3d-models/spaceship-corridor-1cdd1db557b8428892af4773bdada913",
+  "filename": "Spaceship_Corridor.usdz",
+  "sha256": "ef0284de5318d6cae2f866a8653eede659adc2cd3b2c0cecb232ee62ce6d3775",
+  "maps": [
+    "0/01_-_Default_baseColor.jpg",
+    "0/01_-_Default_metallicRoughness_metal.jpg",
+    "0/01_-_Default_metallicRoughness_rough_scale0.jpg",
+    "0/01_-_Default_normal.jpg",
+    "0/01_-_Default_emissive.jpg",
+    "0/01_-_Default_metallicRoughness_occl.jpg"
+  ],
+  "triangles": 125571,
+  "bounds_m": [
+    [
+      -1.9463703866018978,
+      -1.7629353403716161,
+      -0.11534081488902516
+    ],
+    [
+      12.864381550206629,
+      1.356983471170681,
+      3.1114467165847226
+    ]
+  ]
+}

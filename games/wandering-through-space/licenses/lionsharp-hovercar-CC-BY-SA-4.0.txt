@@ -1,0 +1,14 @@
+MODEL AND DERIVATIVE ASSET ATTRIBUTION
+
+Title: (FREE) Cyberpunk Hovercar
+Author: Lionsharp Studios
+Source: https://sketchfab.com/3d-models/free-cyberpunk-hovercar-3205b1075bb44ffc826bce0c2a04d74c
+License: Creative Commons Attribution-ShareAlike 4.0 International
+License URL: https://creativecommons.org/licenses/by-sa/4.0/
+Source archive: free-cyberpunk-hovercar.zip (user-provided download).
+
+Changes: original Blender scene model geometry evaluated, orientation changed from Blender to Y-up / +Z-forward and scaled to a 5.8 metre game vehicle, original disconnected/degenerate scene props removed; original UVs retained; original non-node material assignments restored with supplied diffuse, AO, glossiness, specular, normal and emissive textures (body diffuse absent, recreated from supplied AO and neutral material tint). Lower mesh-detail copies and compressed web textures generated for browser use.
+
+The adapted model and texture files prefixed lionsharp-hovercar- in this asset package are released under the same CC BY-SA 4.0 license. Maintain this attribution, source link, license link and change disclosure when distributing them. Any further adapted model or texture must be shared under CC BY-SA 4.0 or an officially compatible license. This model license does not purport to license unrelated, separately authored game software or assets, and no endorsement by the author is implied.
+
+This is an art asset for a fictional civilian vehicle, not a real aerospace system.
