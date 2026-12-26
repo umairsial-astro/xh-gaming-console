@@ -1,0 +1,130 @@
+/* X HORIZON mission instrument cluster. All actual controls, status IDs and map retained. */
+#world-hud{--xh-ink:#f1f2f2;--xh-muted:#c4c7c9;--xh-shell:linear-gradient(150deg,#282a2dea,#0a0b0dec 58%,#181a1ce8);--xh-line:#9d9fa354;--xh-gold:#ebc28a;--xh-red:#fa938a;--xh-safe:#b8d8c0;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}
+#world-hud .world-top-left{padding:9px 13px 10px 11px;max-width:min(268px,30vw);gap:4px;background:linear-gradient(90deg,#0b0d0fef,#0b0d0fa6 68%,#0b0d0f10);border-left:1px solid #c8cacc9c;border-radius:4px;color:var(--xh-ink);pointer-events:none}
+#world-hud .world-identity{gap:8px;align-items:baseline}
+#world-hud .world-identity span:first-child{font-size:21px;line-height:1;letter-spacing:.07em;font-weight:750;color:white}
+#world-hud .world-identity span:last-child{font-size:10px;color:#d8dcdf;font-weight:650;letter-spacing:.09em;white-space:nowrap}
+#world-hud .world-top-left small,#world-hud .planet-conditions{font-size:11px;line-height:1.3;color:var(--xh-muted);font-weight:500;letter-spacing:0;overflow-wrap:anywhere}
+#world-hud .world-objective{border-top:1px solid #fff2;margin-top:4px;padding-top:5px;gap:8px;min-width:0;max-width:100%}
+#world-hud .world-objective i{width:6px;height:6px;flex:0 0 6px;background:var(--xh-gold);box-shadow:none}
+#world-hud .world-objective>div{min-width:0;overflow-wrap:anywhere}
+#world-hud .world-objective span{font-size:13px;line-height:1.28;font-weight:650;color:white}
+#world-hud .world-objective small{color:var(--xh-gold);font-weight:650;font-size:11px}
+#world-hud .world-objective small:empty{display:none}
+#world-hud .rover-telemetry{padding:7px 8px;gap:4px 9px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:100%;width:100%;background:var(--xh-shell);border:1px solid var(--xh-line);border-radius:7px;box-shadow:0 3px 10px #0004;box-sizing:border-box;align-items:center}
+#world-hud .rover-telemetry>*{min-width:0;overflow-wrap:anywhere}
+#world-hud .rover-telemetry .rover-tag{font-size:10px;letter-spacing:.09em;color:var(--xh-muted);font-weight:700}
+#world-hud .rover-telemetry strong{font-size:15px;color:#fff;font-weight:740;line-height:1.1}
+#world-hud .rover-telemetry small{font-size:10px;color:var(--xh-muted)}
+#world-hud .rover-telemetry small b{display:block;font-size:12px;font-weight:700;color:#fff;white-space:normal}
+#world-hud #flight-mode,#world-hud #local-space-phase,#world-hud #local-space-progress{grid-column:1/-1}
+#world-hud #flight-mode{color:var(--xh-gold);font-size:11px;border-top:1px solid #fff2;padding-top:4px}
+#world-hud #flight-telemetry button{min-width:0;max-width:100%;font-size:11px;line-height:1.2;color:white;background:linear-gradient(#303236,#111315);border:1px solid #a7abad82;border-radius:6px;min-height:44px;padding:6px;overflow-wrap:anywhere;pointer-events:auto}
+#world-hud #flight-telemetry button:not([hidden]){display:block}
+#world-hud #flight-telemetry button:disabled{opacity:.6}
+#world-hud .world-top-right{gap:7px;align-items:flex-start}
+#world-hud .vitals{min-width:176px;padding:9px 10px;gap:7px;background:var(--xh-shell);border:1px solid var(--xh-line);border-radius:8px;box-shadow:inset 0 1px #ffffff1d,0 4px 12px #0007;backdrop-filter:none}
+#world-hud .vital-heading{font:700 9px/1.2 system-ui,sans-serif;letter-spacing:.15em;color:#e0e2e3;margin:0}
+#world-hud .vital-heading i{width:5px;height:5px;background:var(--xh-safe);box-shadow:none;flex:none}
+#world-hud[data-danger=true] .vital-heading i{background:var(--xh-red);box-shadow:0 0 8px #fa938a80}
+#world-hud[data-danger=true] .vital-heading{color:var(--xh-red)}
+#world-hud .vitals .vital-row{--vital:#d6d8db;grid-template-columns:20px minmax(0,1fr) auto;grid-template-rows:16px 3px;gap:3px 6px;align-items:center;font:700 10px/1.1 system-ui,sans-serif;color:var(--xh-muted);letter-spacing:.025em;min-width:0}
+#world-hud .vitals .vital-row.health{--vital:#c1d7c8}
+#world-hud .vitals .vital-row.oxygen{--vital:#ebc28a}
+#world-hud[data-danger=true] .vitals .vital-row.oxygen{--vital:var(--xh-red)}
+#world-hud .vitals .hud-icon{width:18px;height:18px;color:var(--vital);filter:none}
+#world-hud .vitals output{font:700 15px/1 system-ui,sans-serif;color:var(--vital);font-variant-numeric:tabular-nums;letter-spacing:0;text-shadow:none}
+#world-hud .vitals progress{height:3px;border:0;border-radius:3px;background:#ffffff24;min-width:0;margin:0}
+#world-hud .vitals progress::-webkit-progress-bar{background:#ffffff24}
+#world-hud .vitals .vital-row progress::-webkit-progress-value{background:var(--vital)}
+#world-hud .vitals .vital-row progress::-moz-progress-bar{background:var(--vital)}
+#world-hud .equipped-stack{gap:6px;align-items:stretch}
+#world-hud .world-equipped{box-sizing:border-box;width:82px;height:auto;min-height:84px;padding:6px 4px 5px;gap:4px;background:var(--xh-shell);border:1px solid var(--xh-line);border-radius:8px;box-shadow:inset 0 1px #ffffff1d,0 4px 12px #0007;backdrop-filter:none;text-align:center;overflow:hidden}
+#world-hud .world-equipped .meter-art{display:block;width:100%;height:49px;object-fit:contain;filter:none}
+#world-hud .world-equipped .meter-art[hidden]{display:none!important}
+#world-hud .world-equipped small{font-size:9px;line-height:1.1;color:#e9ecee;letter-spacing:.015em;overflow-wrap:anywhere;max-width:100%}
+#world-hud #equipped-number{display:none!important} /* old arbitrary slot number is not an inventory count */
+#world-hud .world-equipped .hud-state-art{display:none;width:100%;height:49px;object-fit:contain}
+#world-hud .world-equipped[aria-label="Civilian hovercar exterior controls"] .meter-art{display:none!important}
+#world-hud .world-equipped[aria-label="Civilian hovercar exterior controls"] .hovercar-art{display:block}
+#world-hud .world-equipped[aria-label*="stowed" i] .meter-art{display:none!important}
+#world-hud .world-equipped[aria-label*="stowed" i] .stowed-art{display:block;height:28px;color:#d7dbdf}
+#world-host[data-pickup-phase]:not([data-pickup-phase="idle"])~#world-hud .world-equipped :is(.meter-art,.hud-state-art){display:none!important}
+#world-host[data-pickup-phase]:not([data-pickup-phase="idle"])~#world-hud .world-equipped .pickup-art{display:block!important;color:var(--xh-gold);height:28px}
+#world-hud :is(.hud-button,.interaction,.direction-pad button,.touch-actions button){background:var(--xh-shell);border:1px solid #a7abad80;color:#f7f8f8;border-radius:7px;box-shadow:inset 0 1px #ffffff22,0 3px 10px #0006;backdrop-filter:none;filter:none}
+#world-hud :is(.hud-button,.interaction,.direction-pad button,.touch-actions button):focus-visible,#world-hud .map-button:focus-visible{outline:2px solid var(--xh-gold);outline-offset:3px}
+#world-hud :is(.hud-button,.interaction,.direction-pad button,.touch-actions button):hover{background:#292d30;border-color:#d1d5d7}
+#world-hud .hud-button .hud-icon{color:#f1f2f2;filter:none}
+#world-hud .pause-icon{width:100%;height:44px;min-height:44px;border-radius:7px}
+#world-hud .interaction{color:var(--xh-gold);border-color:#d1af7b9c;text-shadow:none}
+#world-hud .interaction:disabled{opacity:.78}
+#world-hud .radar-ring{border:1px solid #dce0e1;box-shadow:0 0 0 3px #08090bdc,0 4px 12px #0009;background:#101214}
+#world-hud .map-button span{color:#f1f2f2;border-color:var(--xh-line);background:var(--xh-shell);border-radius:5px;font-size:10px;letter-spacing:.045em;gap:4px;padding:5px 7px;white-space:normal;text-align:center;line-height:1.15}
+#world-hud .map-button b{color:#e5e7e8;float:none}
+#world-hud .map-button span svg{color:#e2e5e7}
+#world-hud .touch-actions button{border-radius:50%}
+#world-hud .touch-actions button.held,#world-hud .direction-pad button.held{background:#dfe1e2;color:#0c0d0e;border-color:white}
+#world-hud .joystick{background:#10121472;border:1px solid #c5c9ca9c;box-shadow:inset 0 0 12px #0004}
+#world-hud .joystick i{background:radial-gradient(circle at 35% 28%,#c7cacc,#5e6265 52%,#191c1f);border:1px solid #ced1d2;box-shadow:0 2px 8px #000a}
+#world-hud .world-controls{font-size:10px;color:#eee;text-shadow:0 1px 3px black;max-width:56vw;white-space:normal;line-height:1.3}
+#world-hud .world-mode{color:var(--xh-muted);pointer-events:none}
+/* Fine primary-pointer laptops retain keyboard layout even in a narrow window. */
+@media(hover:hover) and (pointer:fine){html:not([data-mobile-landscape=true]) #world-hud .touch-controls{display:none}}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape=true] #world-hud .world-top-left{max-width:min(200px,31vw);padding:5px 7px;gap:3px;max-height:calc(100dvh - var(--ml-top) - var(--ml-bottom) - 127px);overflow:auto;overscroll-behavior:contain}
+ html[data-mobile-landscape=true] #world-hud .world-top-left:has(#flight-telemetry:not([hidden])){pointer-events:auto}
+ html[data-mobile-landscape=true] #world-hud .world-identity span:first-child{font-size:16px}
+ html[data-mobile-landscape=true] #world-hud .world-identity span:last-child{font-size:10px}
+ html[data-mobile-landscape=true] #world-hud .world-top-left small,html[data-mobile-landscape=true] #world-hud .planet-conditions{font-size:10px;line-height:1.16}
+ html[data-mobile-landscape=true] #world-hud .world-objective{padding-top:3px;margin-top:1px;gap:5px}
+ html[data-mobile-landscape=true] #world-hud .world-objective span{font-size:11px;line-height:1.2}
+ html[data-mobile-landscape=true] #world-hud .world-objective small{font-size:10px}
+ html[data-mobile-landscape=true] #world-hud .rover-telemetry{padding:5px 6px;gap:3px 5px;margin-top:2px}
+ html[data-mobile-landscape=true] #world-hud .rover-telemetry .rover-tag{font-size:9px}
+ html[data-mobile-landscape=true] #world-hud .rover-telemetry strong{font-size:13px}
+ html[data-mobile-landscape=true] #world-hud .rover-telemetry small{font-size:9px}
+ html[data-mobile-landscape=true] #world-hud .rover-telemetry small b{font-size:11px}
+ html[data-mobile-landscape=true] #world-hud #flight-telemetry button{font-size:10px;line-height:1.12;padding:5px 4px;grid-column:auto}
+ html[data-mobile-landscape=true] #world-hud .world-top-right{gap:5px}
+ html[data-mobile-landscape=true] #world-hud .vitals{grid-template-columns:repeat(2,minmax(0,1fr));width:158px;min-width:0;padding:6px;gap:5px 8px;border-radius:7px}
+ html[data-mobile-landscape=true] #world-hud .vital-heading{grid-column:1/-1;font-size:8px;letter-spacing:.1em}
+ html[data-mobile-landscape=true] #world-hud .vitals .vital-row{grid-template-columns:13px minmax(0,1fr);grid-template-rows:10px 13px 3px;gap:2px 3px;font-size:8px}
+ html[data-mobile-landscape=true] #world-hud .vitals .vital-row .hud-icon{grid-row:1/3;width:13px;height:15px;align-self:center}
+ html[data-mobile-landscape=true] #world-hud .vitals .vital-row span{grid-column:2;grid-row:1}
+ html[data-mobile-landscape=true] #world-hud .vitals .vital-row output{grid-column:2;grid-row:2;font-size:13px}
+ html[data-mobile-landscape=true] #world-hud .vitals .vital-row progress{grid-column:1/-1;grid-row:3}
+ html[data-mobile-landscape=true] #world-hud .world-equipped{width:58px;min-height:57px;padding:4px;gap:3px}
+ html[data-mobile-landscape=true] #world-hud .world-equipped :is(.meter-art,.hud-state-art){height:32px}
+ html[data-mobile-landscape=true] #world-hud .world-equipped small{font-size:8px;line-height:1.1}
+ html[data-mobile-landscape=true] #world-hud .equipped-stack{gap:4px}
+ html[data-mobile-landscape=true] #world-hud .world-map-box{width:104px}
+ html[data-mobile-landscape=true] #world-hud .map-button{width:100%;min-width:0;align-items:center}
+ html[data-mobile-landscape=true] #world-hud .map-button span{min-height:22px;width:100%;font-size:9px;padding:3px 4px}
+ html[data-mobile-landscape=true] #world-hud .map-button span svg{width:11px;height:11px;flex:0 0 11px}
+ html[data-mobile-landscape=true] #world-hud .world-bottom-right{width:116px;max-width:116px;gap:4px}
+ html[data-mobile-landscape=true] #world-hud .posture-actions .motion-button{flex-direction:column;gap:3px;padding:3px;min-height:44px;line-height:1;font-size:9px;overflow-wrap:anywhere}
+ html[data-mobile-landscape=true] #world-hud .posture-actions .motion-button span{max-width:100%;overflow-wrap:anywhere}
+ html[data-mobile-landscape=true] #world-hud .touch-controls{left:calc(var(--ml-left) + 112px);right:calc(var(--ml-right) + 126px);gap:8px}
+ html[data-mobile-landscape=true] #world-hud .touch-actions{gap:6px;flex:none}
+ html[data-mobile-landscape=true] #world-hud .touch-actions button{width:46px;height:46px;min-width:44px;min-height:44px}
+ html[data-mobile-landscape=true] #world-hud .world-mode{bottom:calc(var(--ml-bottom) + 96px);right:var(--ml-right);font-size:9px;max-width:116px;text-align:right;overflow-wrap:anywhere}
+}
+@media(orientation:landscape) and (max-height:330px){
+ html[data-mobile-landscape=true] #world-hud .world-top-left{max-height:calc(100dvh - var(--ml-top) - var(--ml-bottom) - 107px)}
+ html[data-mobile-landscape=true] #world-hud .world-map-box{width:82px}
+ html[data-mobile-landscape=true] #world-hud .radar-ring{width:76px;height:76px}
+ html[data-mobile-landscape=true] #world-hud .world-bottom-right{width:100px;max-width:100px}
+ html[data-mobile-landscape=true] #world-hud .touch-controls{left:calc(var(--ml-left) + 90px);right:calc(var(--ml-right) + 108px)}
+ html[data-mobile-landscape=true] #world-hud .world-mode{max-width:100px}
+}
+@media(orientation:landscape) and (max-height:330px) and (max-width:540px){
+ html[data-mobile-landscape=true] #world-hud .touch-actions{flex-direction:column;gap:4px}
+ html[data-mobile-landscape=true] #world-hud .touch-actions button{width:44px;height:44px}
+ html[data-mobile-landscape=true] #world-hud .vitals{width:142px;gap:4px 5px}
+ html[data-mobile-landscape=true] #world-hud .world-equipped{width:52px}
+}
+@media(orientation:landscape) and (max-height:540px){html[data-mobile-landscape=true] #world-hud .world-top-left:has(:is(#flight-telemetry,#cabin-telemetry,#rover-telemetry):not([hidden])){pointer-events:auto}}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape=true] #world-hud #world-interact{max-width:min(310px,calc(100vw - 2 * min(200px,31vw) - 2 * max(var(--ml-left),var(--ml-right)) - 12px));overflow-wrap:anywhere}
+ html[data-mobile-landscape=true] #world-hud[data-driving=true] #world-interact{top:48%}
+}

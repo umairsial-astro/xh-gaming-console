@@ -1,4 +1,5 @@
-import {RenderStage as Base,clearScene,paintSky} from './render-stage-v051.mjs';
+import {RenderStage as Base,clearScene} from './render-stage-v051.mjs';
+import {paintMarsSky as paintSky} from './mars-sky-raster-v135.mjs';
 import {SoftwareRaster} from './software-raster-surface-v134.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
@@ -29,7 +30,7 @@ export class RenderStage extends Base{
    const sky=scene.userData.sky,e=camera.matrixWorld.elements,p=camera.projectionMatrix.elements;
    // Existing exact sky painter reused. Translation cancels in its distant-sun
    // direction projection; include orientation and every visible color/day value.
-   const key=sky?[W,H,e[0],e[1],e[2],e[4],e[5],e[6],e[8],e[9],e[10],p[0],p[5],sky.day,sky.zenith?.r,sky.zenith?.g,sky.zenith?.b,sky.horizon?.r,sky.horizon?.g,sky.horizon?.b,sky.ground?.r,sky.ground?.g,sky.ground?.b,sky.direction?.x,sky.direction?.y,sky.direction?.z].join(','):'transparent:'+W+'x'+H;
+   const key=sky?[W,H,e[0],e[1],e[2],e[4],e[5],e[6],e[8],e[9],e[10],p[0],p[5],sky.day,sky.zenith?.r,sky.zenith?.g,sky.zenith?.b,sky.horizon?.r,sky.horizon?.g,sky.horizon?.b,sky.ground?.r,sky.ground?.g,sky.ground?.b,sky.direction?.x,sky.direction?.y,sky.direction?.z,sky.marsOptics?.pressureVisual,sky.marsOptics?.twilight].join(','):'transparent:'+W+'x'+H;
    if(key!==this.skyKey){this.skyCtx.clearRect(0,0,W,H);if(sky)paintSky(this.skyCtx,W,H,camera,sky);this.skyPixels=this.skyCtx.getImageData(0,0,W,H).data;this.skyKey=key;}
    this.cpuImage.data.set(this.skyPixels);image=this.cpuImage;
   }catch{ctx.clearRect(0,0,W,H);if(scene.userData.sky)paintSky(ctx,W,H,camera,scene.userData.sky);image=ctx.getImageData(0,0,W,H);}

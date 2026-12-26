@@ -17,7 +17,7 @@ import {loadSEV,poseSEV} from './lezalit-rover-v099.mjs';
 import {makeRoverDash,fitRoverDash,updateRoverDash} from './rover-dash-v073.mjs';
 import {CABINS,canWalk,doorClearance,shipRoomAt} from './interior-state-mars-v124.mjs';
 import {makeInterior,drawCabinMap,updateInteriorDisplay,syncDoors} from './interior-art-v124.mjs';
-import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v119.mjs';
+import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v135.mjs';
 import {makeFlightDeck,fitFlightDeck,updateFlightDeck} from './flight-art-v09.mjs';
 import {makeTrackLayer,updateTrackLayer} from './rover-tracks-mars-v119.mjs';
 import {SurfaceAudio} from './surface-audio-astra-v120.mjs';
@@ -175,7 +175,7 @@ export class SurfaceWorld{
   const size=this.stage.host.getBoundingClientRect(),aspect=size.width/Math.max(1,size.height),fov=fpp&&aspect<.8?86:69;if(this.camera.fov!==fov){this.camera.fov=fov;this.camera.updateProjectionMatrix();}
   if(fpp&&this.cabinScene){this.poseCabinTransform();this.camera.position.set(0,1.40,-3.08);const yaw=wrapYaw(p.yawRad-f.heading-Math.PI),look=new T.Vector3(-Math.sin(yaw)*Math.cos(p.pitchRad),Math.sin(p.pitchRad),-Math.cos(yaw)*Math.cos(p.pitchRad));this.localLook(this.camera.position.clone().add(look));updateInteriorDisplay(this.cabinScene,this.m,conditionsAt(this.m.elapsedSimulationSeconds,this.m.player.positionM,this.m.surface.flight?.altitudeM||0));}
   else{const distance=f.cameraDistanceM||Math.hypot(16,4.6),elevation=bound(Math.atan2(4.6,16)+(p.pitchRad||0),-.4,1.46),reach=distance*Math.cos(elevation),px=f.x+Math.sin(p.yawRad)*reach,pz=f.z+Math.cos(p.yawRad)*reach;this.camera.position.set(px,Math.max(y+2.8+distance*Math.sin(elevation),terrainHeight(px,pz)+2),pz);this.camera.lookAt(f.x,y+2.8,f.z);}
-  const wx=conditionsAt(this.m.elapsedSimulationSeconds,this.m.player.positionM,this.m.surface.flight?.altitudeM||0);updateEnvironment(this.scene,this.m.elapsedSimulationSeconds,{position:this.camera.getWorldPosition(new T.Vector3())});applyWeather(this.scene,wx);updateAtmosphericFlow(this.atmoFX,this.camera,terrainHeight,wx,performance.now()*.001,{visible:f.altitudeM<10,reducedMotion:this.settings.reducedMotion});updateFlightEffects(this.flightFX,visual,performance.now(),terrainHeight,wx,this.camera);
+  const wx=conditionsAt(this.m.elapsedSimulationSeconds,this.m.player.positionM,this.m.surface.flight?.altitudeM||0);updateEnvironment(this.scene,this.m.elapsedSimulationSeconds,{position:this.camera.getWorldPosition(new T.Vector3())});applyWeather(this.scene,wx);updateAtmosphericFlow(this.atmoFX,this.camera,terrainHeight,wx,performance.now()*.001,{visible:f.altitudeM<45,reducedMotion:this.settings.reducedMotion});updateFlightEffects(this.flightFX,visual,performance.now(),terrainHeight,wx,this.camera);
   if(this.software)this.scene.userData.groundOccluders=[{x:f.x,z:f.z,rx:3.0,rz:6.7,height:2.6+f.altitudeM,opacity:Math.max(.08,.7-f.altitudeM*.008)}];this.stage.host.dataset.flight='piloting';this.stage.host.dataset.altitude=String(f.altitudeM.toFixed(2));this.stage.host.dataset.heading=String(f.heading.toFixed(3));this.stage.host.dataset.yawRate=String(f.yawRate.toFixed(3));this.stage.host.dataset.plume=String(f.plume.toFixed(2));
  }
 

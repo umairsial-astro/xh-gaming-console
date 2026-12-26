@@ -11,7 +11,7 @@ import {loadEquipment} from './astra-equipment-material-v117.mjs';
 import {gripSourceScanner} from './astronaut-scanner-grip-v119.mjs';
 import {buildLandscape} from './surface-art-mars-rigid-v122.mjs';
 import {initializeEnvironment,updateEnvironment} from './environment-mars-v119.mjs';
-import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v119.mjs';
+import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v135.mjs';
 import {terrainHeight,SITES,ensureSurface} from './surface-physics-machinery-mars-v124.mjs';
 import {makeFlightEffects,updateFlightEffects,disposeFlightEffects} from './ship-flight-effects-v124.mjs';
 import {makeInterior} from './interior-art-v124.mjs';

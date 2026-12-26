@@ -1,3 +1,4 @@
+import {heritageBlocked} from './mars-heritage-state-v136.mjs';
 import {GALE_SITE,measuredGaleHeight} from './gale-measured-terrain-v118.mjs';
 import {ATMOSPHERE} from './atmosphere-survival-mars-v119.mjs';
 import {geologyBlocked,configureGeologyField} from './astra-geology-layout-v127.mjs';
@@ -18,6 +19,7 @@ export function shipBlocked(site,x,z,pad=.28){const [lx,lz]=shipLocal(site,x,z);
 export function roverSite(m){const r=m.surface?.rover;return {...SITES.rover,x:r?.x??SITES.rover.x,z:r?.z??SITES.rover.z};}
 export function roverState(m){return m.surface.rover;}
 function canRoverMove(m,x,z){
+ if(heritageBlocked(m,x,z,ROVER.radiusM+.3,m.surface.rover?.x,m.surface.rover?.z))return false;
  if(geologyBlocked(x,z,ROVER.radiusM+.3,m.surface.rover?.x,m.surface.rover?.z))return false;
  if(Math.abs(x)>L-ROVER.radiusM-.5||Math.abs(z)>L-ROVER.radiusM-.5)return false;
  for(const [id,base] of Object.entries(SITES)){const o=id==='ship'?shipSite(m):base;if(id==='rover'||id==='ship'&&m.surface?.flight?.altitudeM>8||id==='kit'&&m.surface.kitRecovered||id==='hab'&&!m.surface.habDeployed)continue;if(id==='hab'?habExternalBlocked(o,x,z,ROVER.radiusM+.30):Math.hypot(x-o.x,z-o.z)<ROVER.radiusM+o.r+.30)return false;}
@@ -82,6 +84,7 @@ export function interact(m){
  }
 }
 export function canMove(m,x,z){
+ if(heritageBlocked(m,x,z,.3,m.player.positionM[0],m.player.positionM[2]))return false;
  if(geologyBlocked(x,z,.3,m.player.positionM[0],m.player.positionM[2]))return false;
  if(Math.abs(x)>L-2||Math.abs(z)>L-2)return false;
  for(const [id,base] of Object.entries(SITES)){const o=id==='rover'?roverSite(m):id==='ship'?shipSite(m):base;
