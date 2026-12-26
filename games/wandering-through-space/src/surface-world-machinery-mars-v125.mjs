@@ -29,7 +29,7 @@ import {makeInterior,drawCabinMap,updateInteriorDisplay,syncDoors} from './inter
 import {conditionsAt,applyWeather,makeAtmosphericFlow,updateAtmosphericFlow,disposeAtmosphericFlow} from './weather-art-mars-v135.mjs';
 import {makeFlightDeck,fitFlightDeck,updateFlightDeck} from './flight-art-v09.mjs';
 import {makeTrackLayer,updateTrackLayer} from './rover-tracks-mars-v119.mjs';
-import {SurfaceAudio} from './surface-audio-astra-v120.mjs';
+import {SurfaceAudio} from './surface-audio-astra-v140.mjs';
 import {makeCrate,makeBeacon} from './surface-props-v1.mjs';
 import {makeRover,makeHab} from './models.mjs';
 import {ENV,SITES,shipSite,shipBlocked,rawTerrain,terrainHeight,ensureSurface,stepSurface,onStairs,changeStance,rotateLook,currentTarget,interact,roverSite,roverState,ROVER} from './surface-physics-machinery-mars-v124.mjs';

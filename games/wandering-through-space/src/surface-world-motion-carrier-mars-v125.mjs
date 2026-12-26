@@ -7,7 +7,7 @@ import {enrichAstraMotionInput} from './astra-motion-input-v113.mjs';
 import {poseCrew} from './crew-art-v051.mjs';
 import {normalizeStance,nextStance} from './stance-v096.mjs';
 import {isCarrierVisit,restoreCarrierVisit,beginCarrierDock,carrierAction,carrierTarget,carrierTargetLabel,carrierStatus,carrierLook,carrierPosition,stepCarrierVisit} from './carrier-state-v124-dock.mjs';
-import {makeCarrierView,frameCarrierView,releaseCarrierView} from './carrier-art-v124-dock.mjs';
+import {makeCarrierView,frameCarrierView,releaseCarrierView} from './carrier-art-dock-clearance-v141.mjs';
 const $=id=>document.getElementById(id);
 const notices={'astra-docked':'Docked at Astra · E leaves the pilot seat, then walk through Surveyor airlock.','pilot-seat-cleared':'Pilot seat cleared · passage opening. Walk through Mission Control to the airlock.','astra-departing':'Undocking Surveyor · fictional visual transit.','astra-undocked':'Surveyor clear of Astra · R returns to the preserved terrain anchor.','hover-departed':'Civilian hovercar · bounded nearby travel; E returns.','hover-returned':'Hovercar safely back in its own garage.'};
 function drawCarrierMap(canvas,m){

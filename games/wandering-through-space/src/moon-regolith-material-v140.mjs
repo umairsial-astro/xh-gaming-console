@@ -1,0 +1,26 @@
+import * as T from '../vendor/three/three.module.min.js';
+export const MOON_REGOLITH=Object.freeze({periodM:.14,nearM:3,farM:28,credit:'NASA/Buzz Aldrin AS11-40-5877 / NARA 16685058 · adjacent undisturbed soil photo analogue (approximate scale, not mapped)',asset:'../assets/moon-surface/apollo11-regolith-detail-v140.webp'});
+// Preserve the true optical map as base at every distance. This neutral source
+// photo factor fades with camera depth, and does not fabricate terrain relief.
+export function attachMoonRegolith(material,micro){
+ micro.wrapS=micro.wrapT=T.RepeatWrapping;micro.colorSpace=T.NoColorSpace;micro.anisotropy=4;micro.userData.moonMicroDetail=true;micro.userData.orbitalBilinear=false;micro.needsUpdate=true;material.userData.secondaryTerrainMap=micro;material.terrainCliffMap=micro;
+ material.onBeforeCompile=shader=>{shader.uniforms.moonMicro={value:micro};shader.vertexShader='attribute vec2 terrainCliffUV; attribute float terrainMix; varying vec2 vMoonMicroUV; varying float vMoonMicroMix;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMoonMicroUV=terrainCliffUV; vMoonMicroMix=terrainMix;');
+ shader.fragmentShader='uniform sampler2D moonMicro; varying vec2 vMoonMicroUV; varying float vMoonMicroMix;\n'+shader.fragmentShader.replace('#include <map_fragment>',T.ShaderChunk.map_fragment.replace('diffuseColor *= sampledDiffuseColor;', 'float moonNear=(1.0-smoothstep(3.0,28.0,max(vViewPosition.z,0.0)))*vMoonMicroMix; float factor=1.0; if(moonNear>0.002){float grain=texture2D(moonMicro,vMoonMicroUV).r;factor=1.0+clamp((grain-0.4862745)*1.25,-0.37,0.37)*moonNear;} sampledDiffuseColor.rgb*=factor; diffuseColor *= sampledDiffuseColor;'));};material.customProgramCacheKey=()=> 'moon-regolith-source-factor-v140';material.needsUpdate=true;return material;
+}
+const SIZE=64,EDGE=32,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Actual local source DEM sampled on native 2m near mesh and 8m distant
+// interior. Every tile edge is stitched on native 2m sample lattice.
+export function moonTerrainTile(tile,ix,iz,segments){
+ const x0=-256+ix*SIZE,z0=-256+iz*SIZE,ps=[],uv=[],micro=[],mix=[],idx=[],vertices=new Map(),points=[];
+ const add=(x,z,y=tile.heightAt(clamp(x,-255.9999,255.9999),clamp(z,-255.9999,255.9999)))=>{const k=x.toFixed(6)+':'+z.toFixed(6);if(vertices.has(k))return vertices.get(k);const id=ps.length/3;vertices.set(k,id);ps.push(x-x0,y,z-z0);const st=tile.uvAt(clamp(x,-255.9998,255.9998),clamp(z,-255.9998,255.9998));uv.push(...st);micro.push((x-x0)/MOON_REGOLITH.periodM+x0/MOON_REGOLITH.periodM-Math.floor(x0/MOON_REGOLITH.periodM),(z-z0)/MOON_REGOLITH.periodM+z0/MOON_REGOLITH.periodM-Math.floor(z0/MOON_REGOLITH.periodM));mix.push(1);return id;};
+ for(let j=0;j<=segments;j++)for(let i=0;i<=segments;i++){const x=x0+i*SIZE/segments,z=z0+j*SIZE/segments;points.push([x,z]);add(x,z);}
+ const border=(a,b)=>{const [ax,az]=points[a],[bx,bz]=points[b],outer=ax===bx&&(ax===x0||ax===x0+SIZE)||az===bz&&(az===z0||az===z0+SIZE),p=[a];if(outer&&segments<EDGE){const n=EDGE/segments;for(let i=1;i<n;i++)p.push(add(ax+(bx-ax)*i/n,az+(bz-az)*i/n));}return p;};
+ const tri=(a,b,c)=>{if(segments===EDGE){idx.push(a,b,c);return;}const p=[...border(a,b),...border(b,c),...border(c,a)];if(p.length===3){idx.push(a,b,c);return;}const x=(points[a][0]+points[b][0]+points[c][0])/3,z=(points[a][1]+points[b][1]+points[c][1])/3,y=(ps[a*3+1]+ps[b*3+1]+ps[c*3+1])/3,mid=add(x,z,y);for(let j=0;j<p.length;j++)idx.push(mid,p[j],p[(j+1)%p.length]);};
+ for(let z=0;z<segments;z++)for(let x=0;x<segments;x++){let a=z*(segments+1)+x,b=a+1,c=a+segments+1,d=c+1;tri(a,c,b);tri(b,c,d);}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setAttribute('terrainCliffUV',new T.Float32BufferAttribute(micro,2));g.setAttribute('terrainMix',new T.Float32BufferAttribute(mix,1));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();return g;
+}
+export function makeMoonTerrain(tile,{software=false,quality='balanced'}={}){
+ const group=new T.Group(),material=new T.MeshStandardMaterial({map:tile.texture,color:0xffffff,roughness:.98,metalness:0});material.userData.receiverTerrain=true;tile.texture.userData.orbitalBilinear=true;group.name='Apollo 11 actual 512m NAC DTM, source optical and optional analogue micro-detail';const tiles=new Map();let key='';
+ function update(x,z,altitude=0){let cx=Math.floor((x+256)/SIZE),cz=Math.floor((z+256)/SIZE),near=altitude<50?(software?0:quality==='low'?1:2):0,fx=x+256-cx*SIZE,fz=z+256-cz*SIZE,k=cx+':'+cz+':'+near+':'+(software&&altitude<30?[fx<12,fx>52,fz<12,fz>52].join(','):'');if(k===key)return;key=k;for(let j=0;j<8;j++)for(let i=0;i<8;i++){const dist=Math.max(Math.abs(i-cx),Math.abs(j-cz)),left=-256+i*SIZE,top=-256+j*SIZE,dx=Math.max(0,left-x,x-left-SIZE),dz=Math.max(0,top-z,z-top-SIZE),close=dist<=near||(software&&altitude<30&&Math.max(dx,dz)<12),seg=close?32:8,id=i+':'+j,old=tiles.get(id);if(old?.seg===seg)continue;const mesh=new T.Mesh(moonTerrainTile(tile,i,j,seg),material);mesh.position.set(-256+i*SIZE,0,-256+j*SIZE);mesh.receiveShadow=true;mesh.name='Native source lunar terrain LOD';if(old){group.remove(old.mesh);old.mesh.geometry.dispose();}tiles.set(id,{mesh,seg});group.add(mesh);}}
+ update(0,0,0);return {group,material,tiles,update};
+}

@@ -1,0 +1,42 @@
+{
+  "id": "apollo11-regolith-detail-v140",
+  "credit": "NASA / Edwin Buzz Aldrin, Apollo 11 AS11-40-5877, original adjacent undisturbed soil crop; NARA 16685058",
+  "license": "NASA US government work/public domain, no logos/endorsement",
+  "sourcePage": "https://catalog.archives.gov/id/16685058",
+  "sourceImage": "https://upload.wikimedia.org/wikipedia/commons/b/bf/AS11-40-5877_-_Apollo_11_-_Apollo_11_Mission_image_-_Astronaut_bootprint_on_the_lunar_surface_-_NARA_-_16685058.jpg",
+  "sourceSHA256": "344378ccb9312818196312897fba60357935cb34a77948f974f1a02ef166b6d3",
+  "beforeReference": "NASA AS11-40-5876 NARA 16685055 https://catalog.archives.gov/id/16685055",
+  "beforeSHA256": "a5b7458f6de2215025dd34a399571a83253b0aaff4085f5b4fe79b1030eeed3f",
+  "photographySequence": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Photogrammetry.html",
+  "bootDimensionReference": "https://ntrs.nasa.gov/api/citations/19700000726/downloads/19700000726.pdf#page=116",
+  "bootLengthM": 0.3302,
+  "manualAxisImagePixels": [
+    [
+      1988.5800000000002,
+      1886.4
+    ],
+    [
+      2161.5,
+      3242.25
+    ]
+  ],
+  "axisPixelLength": 1366.8323046006776,
+  "estimatedImagePlaneMPerPixel": 0.00024158047690895664,
+  "cropSourcePixels": [
+    2800,
+    2800,
+    3400,
+    3400
+  ],
+  "cropContains": "actual unstepped soil adjacent to bootprint, no print/cross mark in crop",
+  "nominalRepeatM": 0.14,
+  "scaleEstimateM": 0.14494828614537397,
+  "scaleCaveat": "Approximate image-plane scale from documented 13-inch boot sole and visually digitized print endpoints; oblique view and crop location cause uncertainty. This is not a calibrated regolith survey or exact grain dimension. Repeat 0.14m chosen from estimate ~0.145m.",
+  "processing": "actual grayscale luminance, log-domain local illumination removal Gaussian sigma16, periodic-plus-smooth edge seam correction, bounded contrast, no generated particles; dimensionless analogue reflectance detail factor, not measured albedo or surface relief.",
+  "textureSize": [
+    512,
+    512
+  ],
+  "sha256": "7b095a5055e043ac294743ca9e3b8428aa787376d8080c60dff2d250205b2ba9",
+  "bytes": 44786
+}

@@ -1,0 +1,8 @@
+#world-hud[data-moon-sortie=true] .world-equipped[data-moon-eva=true] .moon-suit-art{display:block;width:100%;height:38px;color:#e0e3e4}
+#world-hud .moon-suit-art{display:none}
+#world-hud[data-moon-sortie=true] .world-equipped[data-moon-eva=true]{min-height:55px}
+#world-hud[data-moon-sortie=true] .touch-actions button:disabled,#world-hud[data-moon-sortie=true] .direction-pad button:disabled{opacity:.35;cursor:not-allowed}
+#world-hud #moon-source-status{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:min(300px,46vw);padding:8px 12px;border:1px solid #fff4;border-radius:6px;background:#101214e8;color:#e7e7e7;text-align:center;font-size:12px;line-height:1.35;pointer-events:none}
+#world-hud #moon-source-status[hidden]{display:none!important}
+#world-hud[data-moon-sortie=true] #world-pack span{white-space:normal;text-align:center}
+@media(orientation:landscape) and (max-height:540px){html[data-mobile-landscape=true] #world-hud[data-moon-sortie=true] .world-equipped[data-moon-eva=true] .moon-suit-art{height:25px}html[data-mobile-landscape=true] #world-hud #moon-source-status{font-size:11px;width:min(260px,42vw)}}

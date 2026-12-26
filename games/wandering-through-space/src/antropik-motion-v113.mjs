@@ -19,14 +19,14 @@ function assertRig(rig,d){
  return true;
 }
 function makeState(d,rig){
- const st={d,current:'idle',time:0,fade:1,fadeSeconds:.16,from:null,output:new Float32Array(71*7),sample:new Float32Array(71*7),aux:new Float32Array(71*7),idle:new Float32Array(71*7),stance:'stand',transition:null,pendingAction:null,phase:0,headYaw:0,headPitch:0,raise:0,side:0,reach:0,lastYaw:null,lastY:null,stairDirection:1,airborne:false,landing:false,seat:0,groundY:0,soleGroups:[],descendants:[],visibleClip:'idle',contact:[]};
+ const st={d,current:'idle',time:0,fade:1,fadeSeconds:.16,from:null,output:new Float32Array(71*7),sample:new Float32Array(71*7),aux:new Float32Array(71*7),idle:new Float32Array(71*7),stance:'stand',transition:null,pendingAction:null,phase:0,headYaw:0,headPitch:0,raise:0,side:0,reach:0,lastYaw:null,lastY:null,stairDirection:1,airborne:false,landing:false,seat:0,groundY:0,soleGroups:[],soleCandidates:[[],[]],plantAnchors:[null,null],plantOffsets:[new T.Vector3(),new T.Vector3()],plantParent:null,plantRoot:null,plantYaw:null,plantClip:null,descendants:[],visibleClip:'idle',contact:[]};
  for(let i=0;i<71;i++)st.descendants[i]=Array.from({length:71},(_,n)=>n).filter(n=>{let k=n;while(k>=0){if(k===i)return true;k=rig.parents[k]}return false});
  // Determine source foot-sole candidates from actual source skin weights (including independent controllers).
  for(const part of rig.parts){
   const tags=new Int8Array(part.count);for(let i=0;i<part.count;i++){
    let l=0,r=0;for(let j=0;j<4;j++){const index=part.joints[i*4+j],w=part.weights[i*4+j];if([8,9,16].includes(index))l+=w;if([13,14,15].includes(index))r+=w;}
    if(l>.5)tags[i]=1;else if(r>.5)tags[i]=2;
-  }st.soleGroups.push(tags);
+  }const pi=st.soleGroups.length;st.soleGroups.push(tags);for(let i=0;i<tags.length;i++)if(tags[i])st.soleCandidates[tags[i]-1].push([pi,i]);
  }
  sampleClip(d,'idle',0,st.output);st.idle.set(st.output);return st;
 }
@@ -136,9 +136,9 @@ function skin(rig,st,write=true){
 const gamePos=(rig,i)=>new T.Vector3().setFromMatrixPosition(rig.correction.clone().multiply(rig.global[i]));
 function applyGameTransform(rig,st,ids,mat){const source=rig.correctionInverse.clone().multiply(mat).multiply(rig.correction);for(const i of ids)rig.global[i].premultiply(source);}
 function rotateSubtree(rig,st,index,pivot,q){const mat=new T.Matrix4().makeTranslation(pivot.x,pivot.y,pivot.z).multiply(new T.Matrix4().makeRotationFromQuaternion(q)).multiply(new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z));applyGameTransform(rig,st,st.descendants[index],mat);}
-function adjustAnkleY(rig,st,leg,dy){
- const [hip,knee,ankle,controller]=leg===0?[5,7,8,16]:[10,12,13,15];if(Math.abs(dy)<.006)return false;
- const H=gamePos(rig,hip),K=gamePos(rig,knee),A=gamePos(rig,ankle),target=A.clone().add(new T.Vector3(0,clamp(dy,-.18,.22),0)),u=target.clone().sub(H);let dist=u.length();if(dist<1e-6)return false;u.normalize();
+function adjustAnkleTarget(rig,st,leg,delta){
+ const [hip,knee,ankle,controller]=leg===0?[5,7,8,16]:[10,12,13,15];if(delta.lengthSq()<.000016)return false;
+ const H=gamePos(rig,hip),K=gamePos(rig,knee),A=gamePos(rig,ankle),target=A.clone().add(new T.Vector3(delta.x,clamp(delta.y,-.18,.22),delta.z)),u=target.clone().sub(H);let dist=u.length();if(dist<1e-6)return false;u.normalize();
  const L1=H.distanceTo(K),L2=K.distanceTo(A);dist=clamp(dist,Math.abs(L1-L2)+.004,L1+L2-.004);target.copy(H).addScaledVector(u,dist);
  let bend=K.clone().sub(H);bend.addScaledVector(u,-bend.dot(u));if(bend.lengthSq()<1e-6)bend.set(0,0,1).addScaledVector(u,-u.z);bend.normalize();
  const a=(L1*L1-L2*L2+dist*dist)/(2*dist),b=Math.sqrt(Math.max(0,L1*L1-a*a)),nextK=H.clone().addScaledVector(u,a).addScaledVector(bend,b);
@@ -147,36 +147,53 @@ function adjustAnkleY(rig,st,leg,dy){
  const movedK=gamePos(rig,knee),movedA=gamePos(rig,ankle);
  q.setFromUnitVectors(movedA.clone().sub(movedK).normalize(),target.clone().sub(movedK).normalize());rotateSubtree(rig,st,knee,movedK,q);
  const current=gamePos(rig,ankle),footQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[ankle])));q.copy(oldFootQ).multiply(footQ.invert());rotateSubtree(rig,st,ankle,current,q);
- const d=current.clone().sub(A);applyGameTransform(rig,st,st.descendants[controller],new T.Matrix4().makeTranslation(d.x,d.y,d.z));return true;
+ const d=current.clone().sub(A);applyGameTransform(rig,st,st.descendants[controller],new T.Matrix4().makeTranslation(d.x,d.y,d.z));st.legLengthError=Math.max(st.legLengthError||0,Math.abs(gamePos(rig,hip).distanceTo(gamePos(rig,knee))-L1),Math.abs(gamePos(rig,knee).distanceTo(gamePos(rig,ankle))-L2));return true;
 }
 function supportFeet(st){
- const clip=st.d.clips[st.current],t=st.time;return [8,13].map(n=>(clip.contacts?.['ankle'+n]||[]).some(([a,b])=>t>=a-.002&&t<=b+.002));
+ const walk=st.current==='crouch_idle'&&st.crouchMove,clip=st.d.clips[walk?'walk':st.current],t=walk?st.phase*clip.duration:st.time;return [8,13].map(n=>(clip.contacts?.['ankle'+n]||[]).some(([a,b])=>t>=a-.002&&t<=b+.002));
 }
-function contactCorrection(st,rig,g,sole){
+function sampleSoles(rig,st){
+ const mats=rig.skin.map(m=>m.elements),sole=[{y:Infinity,x:0,z:0},{y:Infinity,x:0,z:0}];
+ for(let leg=0;leg<2;leg++)for(const [p0,v] of st.soleCandidates[leg]){const p=rig.parts[p0],i=v*3,j=v*4,x=p.rest[i],y=p.rest[i+1],z=p.rest[i+2];let px=0,py=0,pz=0;
+  for(let k=0;k<4;k++){const w=p.weights[j+k];if(w<=0)continue;const m=mats[p.joints[j+k]];px+=w*(m[0]*x+m[4]*y+m[8]*z+m[12]);py+=w*(m[1]*x+m[5]*y+m[9]*z+m[13]);pz+=w*(m[2]*x+m[6]*y+m[10]*z+m[14]);}
+  if(py<sole[leg].y)sole[leg]={y:py,x:px,z:pz};
+ }return sole;
+}
+function resetPlants(st){st.plantAnchors=[null,null];for(const o of st.plantOffsets)o.set(0,0,0);st.plantRoot=null;st.plantClip=null;st.plantParent=null;st.plantYaw=null;}
+function plantDeltas(root,rig,st,g,support,dt){
+ const dx=[new T.Vector3(),new T.Vector3()],clip=st.current,loop=['walk','run','stairs_up','stairs_down','crouch_idle','idle'].includes(clip);
+ if(!root||!loop||g.reduced||g.grounded===false||st.transition){resetPlants(st);return dx;}
+ const yaw=root.rotation.y,kind=st.crouchMove?'crouch_walk':clip,parent=root.parent;
+ if(st.plantParent!==parent||st.plantClip!==kind||!st.plantRoot||st.plantRoot.distanceTo(root.position)>.65||Math.abs(wrap(yaw-(st.plantYaw??yaw)))>.70){resetPlants(st);st.plantParent=parent;st.plantClip=kind;}
+ st.plantRoot=root.position.clone();st.plantYaw=yaw;const inv=root.quaternion.clone().invert();
+ for(let j=0;j<2;j++){const ankle=gamePos(rig,j===0?8:13),anchor=ankle.clone().applyQuaternion(root.quaternion).add(root.position);
+  if(support[j]){
+   if(!st.plantAnchors[j])st.plantAnchors[j]=anchor;
+   const q=st.plantAnchors[j].clone().sub(root.position).applyQuaternion(inv).sub(ankle);q.y=0;
+   // Bounded to original leg reach. A very fast reposition/turn releases an
+   // anchor instead of dragging the source boot or stretching its limb.
+   if(q.length()>.25){q.setLength(.25);st.plantAnchors[j]=ankle.clone().add(q).applyQuaternion(root.quaternion).add(root.position);}
+   dx[j].copy(q);st.plantOffsets[j].copy(q);
+  }else{st.plantAnchors[j]=null;st.plantOffsets[j].multiplyScalar(Math.exp(-Math.min(.1,dt)*19));if(st.plantOffsets[j].length()<.004)st.plantOffsets[j].set(0,0,0);dx[j].copy(st.plantOffsets[j]);}
+ }return dx;
+}
+function contactCorrection(st,rig,g,sole,root=null,dt=.033){
  const clip=st.current,support=supportFeet(st);st.contact=support;let changed=false;
- // Jump root height is already supplied by physics: strip only the authored
- // airtime lift from the whole source pose, retaining limb action. No double jump.
- if(st.airborne){const dy=-rig.bounds.minY;if(Math.abs(dy)>.005){applyGameTransform(rig,st,st.descendants[0].length===71?st.descendants[0]:Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,dy,0));changed=true;}return changed;}
- // Source authored root translations already ground the model on flat ground.
- // Do NOT repeat the old unconditional sole lift. Only correct actual small
- // support errors on sampled uneven terrain/stair treads; ignore prone/crawling/seat.
- if((st.stance==='prone'||clip==='crawl')&&rig.bounds.minY<-.006){applyGameTransform(rig,st,Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,Math.min(.05,-rig.bounds.minY),0));return true;}
- if(typeof g.footGroundAt!=='function'||st.stance==='prone'||['seat_entry','seated','seat_exit','to_prone','rise_prone'].includes(clip))return false;
- const dy=[null,null];for(let j=0;j<2;j++)if(support[j]&&Number.isFinite(sole[j].y)){
-  const want=g.footGroundAt(sole[j].x,sole[j].z);if(Number.isFinite(want)&&Math.abs(want-sole[j].y)<.30)dy[j]=want-sole[j].y;
- }
- // Straightened source legs cannot extend below the current root. Lower the
- // visual pelvis only by a small measured support correction, then bend the
- // opposite leg as required; the game root and collision/eye position stay unchanged.
- const lower=clamp(Math.min(0,...dy.filter(v=>v!==null)),-.12,0);
- const shift=lower<-.008?lower:0;
+ if(st.airborne){resetPlants(st);const dy=-rig.bounds.minY;if(Math.abs(dy)>.005){applyGameTransform(rig,st,st.descendants[0].length===71?st.descendants[0]:Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,dy,0));changed=true;}return changed;}
+ if((st.stance==='prone'||clip==='crawl')&&rig.bounds.minY<-.006){resetPlants(st);applyGameTransform(rig,st,Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,Math.min(.05,-rig.bounds.minY),0));return true;}
+ if(typeof g.footGroundAt!=='function'||st.stance==='prone'||['seat_entry','seated','seat_exit','to_prone','rise_prone'].includes(clip)){resetPlants(st);return false;}
+ const delta=plantDeltas(root,rig,st,g,support,dt),dy=[null,null];
+ for(let j=0;j<2;j++)if(support[j]&&Number.isFinite(sole[j].y)){const want=g.footGroundAt(sole[j].x+delta[j].x,sole[j].z+delta[j].z);if(Number.isFinite(want)&&Math.abs(want-sole[j].y)<.30)dy[j]=want-sole[j].y;}
+ // Existing visual root-height support correction; original capsule/game root
+ // and both actual source leg segment lengths remain authoritative.
+ const lower=clamp(Math.min(0,...dy.filter(v=>v!==null)),-.12,0),shift=lower<-.008?lower:0;
  if(shift){applyGameTransform(rig,st,Array.from({length:71},(_,i)=>i),new T.Matrix4().makeTranslation(0,shift,0));changed=true;}
- for(let j=0;j<2;j++)if(dy[j]!==null&&Math.abs(dy[j]-shift)>.008)changed=adjustAnkleY(rig,st,j,dy[j]-shift)||changed;
+ for(let j=0;j<2;j++){if(dy[j]!==null)delta[j].y=dy[j]-shift;if(delta[j].lengthSq()>.000016)changed=adjustAnkleTarget(rig,st,j,delta[j])||changed;}
  return changed;
 }
 export function poseAstraClip(root,name,t=0,{headYaw=0,headPitch=0,gesture='none',footGroundAt,rawSource=false}={}){
  const rig=root?.userData.userRig,st=rig?.astraMotion;if(!st||!st.d.clips[name])return false;
- st.current=name;st.time=clamp(t,0,st.d.clips[name].duration);st.fade=1;st.from=null;st.crouchMove=false;st.airborne=false;sampleClip(st.d,name,st.time,st.output);
+ resetPlants(st);st.current=name;st.time=clamp(t,0,st.d.clips[name].duration);st.fade=1;st.from=null;st.crouchMove=false;st.airborne=false;sampleClip(st.d,name,st.time,st.output);
  if(headYaw||headPitch||gesture!=='none')applyPose(st,rig,{headYaw,headPitch,gesture},.1);
  calculateGlobals(st,rig,rawSource);let sole=skin(rig,st,true);if(!rawSource&&contactCorrection(st,rig,{footGroundAt},sole)){updateSkin(rig);sole=skin(rig,st,true);}rig.motionDiagnostics={clip:name,time:st.time,sole,bounds:rig.bounds,support:st.contact};return true;
 }
@@ -184,7 +201,10 @@ export function poseUserAstronaut(root,g={}){
  const rig=root?.userData.userRig;if(!rig)return;
  if(!rig.astraMotion){attachAstraMotion(root);fallbackPose(root,g);return;}
  const st=rig.astraMotion,dt=clamp(Number(g.dt)||.033,.001,.1);if(g.actionClip&&g.actionClip!==st.lastAction){requestAstraAction(root,g.actionClip);st.lastAction=g.actionClip;}else if(!g.actionClip)st.lastAction=null;
- choose(st,root,g,dt);applyPose(st,rig,g,dt);calculateGlobals(st,rig);let sole=skin(rig,st,true);if(contactCorrection(st,rig,g,sole)){updateSkin(rig);sole=skin(rig,st,true);}
+ st.legLengthError=0;choose(st,root,g,dt);applyPose(st,rig,g,dt);calculateGlobals(st,rig);const pre=st.airborne||st.stance==='prone'||st.current==='crawl'?skin(rig,st,false):sampleSoles(rig,st);if(contactCorrection(st,rig,g,pre,root,dt))updateSkin(rig);let sole=skin(rig,st,true);
+ // Discrete authored stair treads can change under the final weighted sole
+ // point after IK; refine only the rare residual near an actual tread edge.
+ if(g.climbing&&typeof g.footGroundAt==='function'&&!st.airborne){let refine=false;for(let j=0;j<2;j++)if(st.contact[j]){const want=g.footGroundAt(sole[j].x,sole[j].z),dy=want-sole[j].y;if(Number.isFinite(dy)&&Math.abs(dy)>.022&&Math.abs(dy)<.26)refine=adjustAnkleTarget(rig,st,j,new T.Vector3(0,dy,0))||refine;}if(refine){updateSkin(rig);sole=skin(rig,st,true);}}
  rig.gait={active:g.speed>.10?1:0,phase:st.phase,legs:st.contact.map((v,i)=>({stance:v,phase:st.phase+i*.5})),stance:st.stance,headYaw:st.headYaw,posture:{crouch:st.stance==='crouch'?1:0,prone:st.stance==='prone'?1:0,seat:st.seat}};
- rig.motionDiagnostics={clip:st.current,time:st.time,sole,bounds:rig.bounds,support:st.contact,source:'Astra actual action curves'};root.userData.motionClip=st.current;
+ rig.motionDiagnostics={clip:st.current,time:st.time,sole,bounds:rig.bounds,support:st.contact,plantLocked:st.plantAnchors.map(Boolean),legLengthErrorM:st.legLengthError||0,groundReference:g.groundReference||'local game floor',source:'Astra actual action curves'};root.userData.motionClip=st.current;
 }
