@@ -1,3 +1,4 @@
+import {impact,recoil} from './astra-impact-v160.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {resolveAstraSweep} from './astra-freelight-collision-v143.mjs';
 import {activeGroundFrame,activateGroundFrame,groundTangent,normalizeGroundFrame} from './mars-ground-frame-v134.mjs';
@@ -53,6 +54,7 @@ export function stepManualSpace(m,input={},dt,options={}){if(!isManualSpace(m)||
  const verticalRate=manualClimbRate(altitude,{boost,precision:q.precision});
  const commandedSpeed=manualHorizontalRate(altitude,{boost,precision:q.precision}), vx=Math.sin(q.heading)*cruise*commandedSpeed,vz=Math.cos(q.heading)*cruise*commandedSpeed,vy=vertical*verticalRate;
  const k=active?clamp(dt*5,0,1):0,target=[vx,vy,vz];for(let i=0;i<3;i++){q.velocityGameMps[i]+=(target[i]-q.velocityGameMps[i])*k;p[i]+=q.velocityGameMps[i]*dt;}
+ recoil(m,dt);if(q.burst&&(q.burst.age+=dt)>=1)delete q.burst;
  const collision=!q.geodesic?resolveAstraSweep(m,old,p):null;if(collision){p.splice(0,3,...collision.position);q.astraContact=true;q.astraRecovery=collision.recovered;}else{q.astraContact=false;q.astraRecovery=false;}
  const bounds=surveyorChapterBounds(m,options.extentM??ENV.extentM),a=s.anchor,baseGround=Number.isFinite(a.sourceGroundM)?a.sourceGroundM:terrainHeight(a.x,a.z);let globalStep=false,transition=null;
  if(q.geodesic){
@@ -76,7 +78,7 @@ export function stepManualSpace(m,input={},dt,options={}){if(!isManualSpace(m)||
  // No anchor-relative floor or return-column teleport. Actual source ground
  // determines the hidden local scene LOD handoff. Keep the integrated position.
  if(!nextLocation)p[1]=Math.max(p[1],MANUAL.sceneHandoffM);
- if(collision){q.velocityGameMps=[0,0,0];}else if(!globalStep){for(let i=0;i<3;i++)q.velocityGameMps[i]=(p[i]-old[i])/dt;}else q.velocityGameMps[1]=(p[1]-old[1])/dt;q.throttle=boost?1.5:cruise||Math.abs(vertical);s.altitudeM=p[1];s.phase=p[1]>=MANUAL.boundaryM?'orbit':'ascent';s.elapsedRealSeconds+=dt;s.legRealSeconds=clamp(p[1]/MANUAL.boundaryM,0,1)*s.legDurationSeconds;
+ if(collision){impact(m,collision);}else if(!globalStep){for(let i=0;i<3;i++)q.velocityGameMps[i]=(p[i]-old[i])/dt;}else q.velocityGameMps[1]=(p[1]-old[1])/dt;q.throttle=boost?1.5:cruise||Math.abs(vertical);s.altitudeM=p[1];s.phase=p[1]>=MANUAL.boundaryM?'orbit':'ascent';s.elapsedRealSeconds+=dt;s.legRealSeconds=clamp(p[1]/MANUAL.boundaryM,0,1)*s.legDurationSeconds;
  const gameDt=dt*LOCAL_SPACE.clockRate,airUsed=c.powerPercent>0?Math.min(gameDt,c.airSeconds):0;c.airSeconds=Math.max(0,c.airSeconds-airUsed);c.powerPercent=clamp(c.powerPercent-gameDt/(4*3600*1.25)*100,0,100);f.energyPercent=clamp(f.energyPercent-dt*(.018+.045*q.throttle),0,100);if(airUsed<gameDt)m.player.oxygenPercent=clamp(m.player.oxygenPercent-(gameDt-airUsed)/LOCAL_SPACE.oxygenReserveSeconds*100,0,100);if(m.player.oxygenPercent<=0)m.player.healthPercent=clamp(m.player.healthPercent-gameDt*100/180,0,100);m.elapsedSimulationSeconds+=gameDt;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
  if(q.geodesic&&nextLocation?.remoteGroundReady&&nextLocation.clearanceM<=MANUAL.sceneHandoffM+.001&&vertical<0){if(finishCanonicalGround(m,terrainHeight,MANUAL.sceneHandoffM))return 'surface-returned';}
  if(!q.geodesic&&nextLocation&&nextLocation.clearanceM<=MANUAL.sceneHandoffM+.001&&(vertical<0||(priorLocation?.clearanceM??Infinity)>MANUAL.sceneHandoffM)){if(finishManual(m,options))return 'surface-returned';}

@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
-const B='/workspace/scratch/0ffe85d2dead/wts-priority-0521',F='/workspace/shared/wts-carrier-lifecycle-0522';
+import {fileURLToPath} from 'node:url';
+const F=fileURLToPath(new URL('..',import.meta.url));
 const T=await import(F+'/vendor/three/three.module.min.js');
-const {SoftwareRaster:Old}=await import(B+'/src/software-raster-source-occlusion-v149.mjs');
+// Reproduce the former count-blind cache independently of the checkout location.
+const file=new URL('../src/software-raster-source-occlusion-v149.mjs',import.meta.url);
+const regression=(await readFile(file,'utf8')).replace('&&cache.candidateIndexCount===count','')
+ .replace(/from '([.][^']+)'/g,(_,path)=>"from '"+new URL(path,file).href+"'");
+const {SoftwareRaster:Old}=await import('data:text/javascript;base64,'+Buffer.from(regression).toString('base64'));
 const {SoftwareRaster:New}=await import(F+'/src/software-raster-source-occlusion-v149.mjs');
 const {updateCatalogueSky}=await import(F+'/src/catalogue-night-sky-v148.mjs');
 const W=320,H=240,cam=new T.PerspectiveCamera(60,W/H,.05,700);cam.updateMatrixWorld(true);

@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
-const R='/workspace/scratch/0ffe85d2dead/wts-priority-0522',S='/workspace/shared/wts-carrier-lifecycle-0522',vendor=await readFile(R+'/vendor/three/three.module.min.js','utf8');
+import {fileURLToPath} from 'node:url';
+const R=fileURLToPath(new URL('..',import.meta.url)),vendor=await readFile(R+'/vendor/three/three.module.min.js','utf8');
 const at=vendor.indexOf('function Ln(e){const t=new WeakMap;'),end=vendor.indexOf('const Pn=',at),geo=vendor.indexOf('function sr(e,t,n,r){'),geoEnd=vendor.indexOf('function lr(',geo);assert(at>0&&geo>0);
 const createAttributes=new Function(vendor.slice(at,end)+'return Ln')(),createGeometries=new Function(vendor.slice(geo,geoEnd)+'return sr')();
 const bytes=await readFile(R+'/assets/sky-catalog/hyg-v41-bright-5p5.json');
-for(const [tag,root]of [['baseline',R],['fixed',S]]){
+for(const [tag,root]of [['fixed',R]]){
  const T=await import(root+'/vendor/three/three.module.min.js'),mod=await import(root+'/src/catalogue-night-sky-v148.mjs');let made=0,deleted=0,uploads=0,updates=0;const living=new Set(),gl={ARRAY_BUFFER:34962,ELEMENT_ARRAY_BUFFER:34963,FLOAT:5126,UNSIGNED_SHORT:5123,UNSIGNED_INT:5125,createBuffer(){const b={id:++made};living.add(b);return b;},deleteBuffer(b){deleted++;living.delete(b);},bindBuffer(){},bufferData(){uploads++;},bufferSubData(){updates++;}};
  const attributes=createAttributes(gl),info={memory:{geometries:0}},geometryLifecycle=createGeometries(gl,attributes,info,{releaseStatesOfGeometry(){}});
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(69,4/3,.05,700);scene.add(new T.Group());camera.updateMatrixWorld(true);const options={visibility:1,upperOnly:false,mobile:false,magnitudeLimit:3.8,orientation:new T.Quaternion(),fetchImpl:async()=>new Response(bytes)};

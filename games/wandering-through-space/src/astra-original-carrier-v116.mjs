@@ -1,3 +1,4 @@
+import {fitArray} from './astra-array-v160.mjs';
 import {installAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {loadAstraDressingRoom,disposeAstraDressingRoom,DRESSING_LAYOUT} from './astra-dressing-room-v154.mjs';
 import {loadAstraSleepChamber,disposeAstraSleepChamber,SLEEP_LAYOUT} from './astra-sleep-chamber-v153.mjs';
@@ -67,7 +68,7 @@ export async function ensureAstraSection(root,id){
    const cut=cutOldBridgeDesk(id,p,positions,decode(p.i,Uint16Array));removedDesk+=cut.removed;geo.setIndex(new T.BufferAttribute(cut.indices,1));geo.computeBoundingBox();geo.computeBoundingSphere();
    const mesh=new T.Mesh(geo,mats[i]);mesh.position.set(...p.pivot);mesh.name=id+' / '+p.material;mesh.castShadow=!mesh.material.transparent;mesh.receiveShadow=!mesh.material.transparent;group.add(mesh);
   }
-  const outerTriangles=id==='shell'?await installAstraOuterDoors(group,s.lod,s.originalMaterialCache):0;
+  const outerTriangles=id==='shell'?fitArray(group,s.originalMaterialCache,s.software)+await installAstraOuterDoors(group,s.lod,s.originalMaterialCache):0;
   if(id==='crew'){
    // Both native rooms belong to the same physical section; overlap their
    // fetches but never attach a partial room or retain failed parse bytes.

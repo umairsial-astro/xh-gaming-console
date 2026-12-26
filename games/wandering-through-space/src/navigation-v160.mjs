@@ -1,0 +1,141 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
+import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
+import {loadAstraOriginalCarrier,disposeAstraCarrierDeck} from './astra-original-carrier-v116.mjs';
+import {installAstraSternVisual,frameAstraSternVisual,releaseAstraSternVisual} from './astra-stern-visual-v154.mjs';
+import {updateCatalogueSky,inertialCatalogueOrientation,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
+const body=id=>BODIES.find(x=>x.id===id),vec=a=>new T.Vector3(...a);
+const dist=n=>n>9e11?(n/9.46073e12).toFixed(3)+' ly':n>1e7?(n/149597870.7).toFixed(3)+' AU':Math.round(n).toLocaleString('en')+' km';
+const ui=`<style>
+*{box-sizing:border-box}section{position:absolute;inset:0;background:#02060c;color:#f2f6fa;font:13px/1.45 system-ui;overflow:hidden;user-select:none}
+#view{width:100%;height:100%}header,footer,aside,article{position:absolute;background:#091119e8;border:1px solid #ffffff32;border-radius:10px;padding:12px}
+header,footer{display:flex;align-items:center;gap:6px;left:12px;right:12px;padding:6px 10px}header{top:10px}footer{bottom:10px;justify-content:center}
+aside,article{top:76px;max-height:calc(100% - 152px);overflow:auto}aside{left:12px;width:min(26%,280px)}article{right:12px;width:min(21%,230px)}#scope{width:100%;max-height:26vh;object-fit:contain;display:block}
+b,label{color:#ffdb7b;letter-spacing:.1em;text-transform:uppercase;font:600 11px monospace}strong{font-size:14px;letter-spacing:.08em}#state{flex:1;text-align:center}
+button,select{background:#192632;border:1px solid #ffffff35;border-radius:6px;color:white;padding:10px;cursor:pointer;font:600 13px system-ui;touch-action:none}
+select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{background:#ffd575;color:#13191c}button:hover{border-color:#ffe097}
+#targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccd6de}progress{width:100%;accent-color:#ffd575}#info{max-height:23vh;overflow:auto}
+@media(max-height:530px),(max-width:850px){header,footer{left:4px;right:4px;gap:3px;padding:3px;justify-content:space-between}header{top:3px}footer{bottom:3px}section,#targets{font-size:10px}aside,article{top:51px;max-height:calc(100% - 102px);padding:7px}article{right:4px}aside{left:4px;width:28%}button,select{font-size:11px;padding:8px 6px}strong,b,label{font-size:10px}select,#go{margin:3px 0 5px}#scope{max-height:22vh}#help{display:none}}
+@media(max-width:520px){aside{width:42%}article{width:32%;top:auto;bottom:100px}footer{flex-wrap:wrap}strong{display:none}aside{max-height:calc(100% - 158px)}}
+</style><section><canvas id="view"></canvas>
+<header><strong>ASTRA / NAV</strong><span id="state"></span><button id="panels">Hide panels</button><button id="back">Local bridge</button></header>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><p id="info"></p><small>Simulated slipstream · Autopilot continues on the local bridge. Manual thrust cancels it.</small></aside>
+<article><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
+<footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
+export function openNavigation({mission,onClose}){
+ const d=document.createElement('dialog');
+ d.id='astra-navigation';
+ d.style.cssText='width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+ const host=d.appendChild(document.createElement('div')),root=host.attachShadow({mode:'open'});
+ root.innerHTML=ui;
+ const $=id=>root.getElementById(id),canvas=$('view'),ctx=$('scope').getContext('2d');
+ const gl=canvas.getContext("webgl2",{antialias:true});
+ const renderer=gl?new T.WebGLRenderer({canvas,context:gl}):null,scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.01,500);
+ document.body.append(d);d.showModal();
+ const sun=new T.DirectionalLight(0xfff3de,2.6);scene.add(camera,sun,new T.HemisphereLight(0xf6faff,0x8095be,1.15));
+ const keys=new Set(),abort=new AbortController();
+ if(!validFlight(mission.astraNavigation,body))mission.astraNavigation=startFlight(body('mars'),positionKm('mars'));
+ const f=mission.astraNavigation;
+ let hull,stern,raf,last=performance.now(),closed=false;
+ const globes=new Map();
+ function close(){
+  if(closed)return;
+  closed=true;cancelAnimationFrame(raf);abort.abort();d.close();d.remove();
+  releaseAstraSternVisual(stern);disposeAstraCarrierDeck(hull);releaseCatalogueSky(scene);
+  for(const g of globes.values())g.dispose();
+  renderer?.dispose();renderer?.forceContextLoss();onClose?.();
+ }
+ d.oncancel=e=>{e.preventDefault();close()};$('back').onclick=close;
+ $('panels').onclick=e=>{for(const p of root.querySelectorAll('aside,article'))p.hidden=!p.hidden;e.target.textContent=root.querySelector('aside').hidden?'Show panels':'Hide panels'};
+ if(renderer)loadAstraOriginalCarrier({software:true,sections:['shell','garage']}).then(o=>{
+  if(closed)return disposeAstraCarrierDeck(o);
+  hull=o;camera.add(o);o.position.set(0,-1.44,-4.45);o.rotation.set(.26,Math.PI/2,0);o.scale.setScalar(.019);
+  stern=installAstraSternVisual(o.userData.astra.loaded.get('shell'),{software:true});
+ }).catch(console.warn);
+ for(const type of ['keydown','keyup'])window.addEventListener(type,e=>{
+  e.stopImmediatePropagation();
+  if(e.code==='Escape'){e.preventDefault();close();return}
+  if(root.activeElement?.tagName==='SELECT'&&['Space','ArrowUp','ArrowDown'].includes(e.code)&&type==='keydown')return;
+  if(root.querySelector('[data-code="'+e.code+'"]')){
+   e.preventDefault();if(type==='keydown')keys.add(e.code);else keys.delete(e.code);
+  }
+ },{capture:true,signal:abort.signal});
+ window.addEventListener('blur',()=>keys.clear(),{signal:abort.signal});
+ for(const b of root.querySelectorAll('[data-code]')){
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.code)};
+  b.onlostpointercapture=()=>keys.delete(b.dataset.code);
+ }
+ const sys=$('system'),target=$('target');
+ for(const s of new Set(BODIES.map(x=>x.system)))sys.add(new Option(s,s));
+ sys.value=body(f.target).system;
+ sys.onchange=()=>{target.replaceChildren();for(const b of BODIES.filter(x=>x.system===sys.value))target.add(new Option(b.name,b.id));target.onchange()};
+ target.onchange=()=>{$('info').textContent=body(target.value).description;target.blur()};
+ sys.onchange();target.value=f.target;target.onchange();
+ $('go').onclick=()=>engage(f,body(target.value),positionKm(target.value));
+ $('manual').onclick=()=>release(f);
+ $('aim').onclick=()=>{release(f);f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]))};
+ function frame(now){
+  const dt=Math.min(.15,Math.max(.001,(now-last)/1000));last=now;
+  const ms=Date.now(),get=id=>positionKm(id,ms);
+  step(f,dt,get,keys);
+  const rows=contacts(f,BODIES,get),selected=rows.find(x=>x.body.id===target.value);
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(w&&h&&(w!==canvas.width||h!==canvas.height)){if(renderer)renderer.setSize(w,h,false);else{canvas.width=w;canvas.height=h}camera.aspect=w/h;camera.updateProjectionMatrix()}
+  camera.lookAt(vec(heading(f)));camera.rotateX(-.09);
+  if(renderer){
+  updateCatalogueSky(scene,camera,{visibility:1,upperOnly:false,sceneRadius:300,orientation:inertialCatalogueOrientation()});
+  frameAstraSternVisual(stern,{active:true,boost:f.boost,energyPercent:100},{},dt,now);
+  const visible=rows.filter(x=>x.body.id===f.target||x.body.radiusKm/x.range>.002).slice(0,6);
+  for(const [id,g] of globes)if(!visible.some(x=>x.body.id===id)){scene.remove(g);g.dispose();globes.delete(id)}
+  for(const [i,x] of visible.entries()){
+   const b=x.body;
+   if(!globes.has(b.id)){const g=makeGlobe(b.id);scene.add(g);globes.set(b.id,g)}
+   const g=globes.get(b.id),z=60+i*30;
+   g.position.copy(vec(x.delta).normalize().multiplyScalar(z));
+   g.scale.setScalar(z*Math.min(.85,Math.max(b.id===f.target?.006:0,b.radiusKm/Math.max(.001,x.range))));
+   g.update(ms);
+  }
+  const host=body(f.target);
+  sun.position.copy(host.star?new T.Vector3(1,1,1):vec(get(host.hostId)).sub(vec(get(host.id))).normalize());
+  renderer.render(scene,camera);
+  }else chart(canvas,camera,rows,f);
+  const b=body(f.target);
+  $('state').textContent=b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'');
+  root.querySelector('progress').value=f.route?f.route.t/f.route.duration:f.lock?1:0;
+  $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
+  $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
+  ctx.clearRect(0,0,300,300);ctx.strokeStyle='#415363';ctx.lineWidth=2;
+  for(const r of [46,92,138]){ctx.beginPath();ctx.arc(150,150,r,0,7);ctx.stroke()}
+  ctx.beginPath();ctx.moveTo(150,150);ctx.lineTo(150+138*Math.sin(now*.002),150+138*Math.cos(now*.002));ctx.stroke();
+  const inv=camera.quaternion.clone().invert();
+  for(const x of [...rows,selected]){
+   const v=vec(x.delta).applyQuaternion(inv).normalize(),a=Math.atan2(v.y,v.x),r=Math.acos(Math.max(-1,Math.min(1,-v.z)))*44;
+   ctx.fillStyle=x===selected?'#ffd575':'#cde5ff';ctx.beginPath();ctx.arc(150+r*Math.cos(a),150-r*Math.sin(a),x===selected?7:3,0,7);ctx.fill();
+  }
+  raf=requestAnimationFrame(frame);
+ }
+ raf=requestAnimationFrame(frame);
+ return close;
+}
+// Bearing chart for devices without WebGL2. The flight/radar loop is shared.
+function chart(canvas,camera,rows,f){
+ const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,m=Math.min(w,h);
+ const inv=camera.quaternion.clone().invert();
+ c.clearRect(0,0,w,h);c.save();c.translate(w/2,h/2);
+ c.strokeStyle='#294055';c.fillStyle='#99b4cf';c.textAlign='center';c.font='12px monospace';
+ for(let i=1;i<=4;i++){
+  c.beginPath();c.arc(0,0,m*i*.08,0,7);c.stroke();
+ }
+ c.fillText('BEARING CHART',0,-m*.21);
+ c.beginPath();c.moveTo(-m*.33,0);c.lineTo(m*.33,0);c.moveTo(0,-m*.33);c.lineTo(0,m*.33);c.stroke();
+ for(const x of [...rows,rows.find(y=>y.body.id===f.target)]){
+  const v=vec(x.delta).applyQuaternion(inv).normalize(),a=Math.atan2(v.y,v.x),r=Math.acos(Math.max(-1,Math.min(1,-v.z)))*m*.102;
+  const target=x.body.id===f.target,X=r*Math.cos(a),Y=-r*Math.sin(a);
+  c.fillStyle=target?'#ffdc76':'#c0ccda';
+  c.beginPath();c.arc(X,Y,target?6:2,0,7);c.fill();
+  if(target)c.fillText(x.body.name+' · '+dist(x.range),X,Y-14);
+ }
+ c.fillStyle='#e2ebf4';c.beginPath();c.moveTo(0,0);c.lineTo(12,24);c.lineTo(0,20);c.lineTo(-12,24);c.fill();
+ if(f.boost){c.fillStyle='#ffce67';c.beginPath();c.moveTo(-5,24);c.lineTo(5,24);c.lineTo(0,42);c.fill()}
+ c.restore();
+}
