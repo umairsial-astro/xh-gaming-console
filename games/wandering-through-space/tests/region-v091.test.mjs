@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as T from '../vendor/three/three.module.min.js';
+import {REGION,geology} from '../src/regional-geology-v091.mjs';
+import {ENV,terrainHeight,ensureSurface,stepSurface,currentTarget,interact} from '../src/surface-physics-v091.mjs';
+import {regionTile,buildLandscape} from '../src/surface-art-v091.mjs';
+import {mapSpec,projectRadar,unprojectRadar,setWaypoint} from '../src/radar-v091.mjs';
+import {makeMission} from '../src/state.mjs';
+test('regional extent and meaningful landform elevation; central basin unmodified',()=>{assert.equal(ENV.extentM*2,1216);assert.equal(REGION.tileM/16,2.375);assert.equal(geology(0,0),0);assert.equal(terrainHeight(0,0),0);assert.ok(terrainHeight(-35,-142)>45);assert.ok(terrainHeight(-215,65)>55);assert.notEqual(terrainHeight(320,-180),terrainHeight(-320,-180));});
+test('full resolution shared tile edges and rendered triangle intersection match collision',()=>{
+ const a=regionTile(-1,-4,16),b=regionTile(0,-4,16);let verts=new Map();for(const g of [a.gravel,a.rock]){const p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)===0)verts.set(p.getZ(i),p.getY(i));}const p=b.gravel.attributes.position;for(let i=0;i<p.count;i++)if(p.getX(i)===0)assert.equal(Math.abs(p.getY(i)-verts.get(p.getZ(i)))<1e-5,true);
+ const meshes=[a.gravel,a.rock].filter(g=>g.index.count).map(g=>new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide})));const ray=new T.Raycaster();for(const [x,z] of [[-15.7,-140.4],[-25.1,-128.2],[-4.2,-150.3]]){ray.set(new T.Vector3(x,300,z),new T.Vector3(0,-1,0));const got=ray.intersectObjects(meshes)[0];assert.ok(got);assert.ok(Math.abs(got.point.y-terrainHeight(x,z))<.0001,'exact near geometry collision surface');}
+ for(const g of [...Object.values(a),...Object.values(b)])g.dispose();
+});
+test('streamed chunks bounded and relocate as player traverses past former wall',()=>{let scene=new T.Scene(),l=buildLandscape(scene,'balanced',true);assert.ok(l.tiles.size<=121);assert.ok(l.tiles.has('0:0'));l.updateLOD(360,310);assert.ok(l.tiles.size<=121);assert.equal(l.tiles.has('0:0'),false);assert.equal(l.tiles.get('9:8').res,16);assert.equal(scene.userData.regionExtent,1216);});
+test('walk/flight beyond original 76m boundary, region coordinates and map click share chart projection',()=>{const m=ensureSurface(makeMission());m.player.positionM=[80,terrainHeight(80,80),80];m.player.yawRad=0;for(let i=0;i<180;i++)stepSurface(m,{right:1},1/60);assert.ok(m.player.positionM[0]>80);
+ const spec=mapSpec(m,true,'region'),local=mapSpec(m,true,'local');assert.equal(spec.half,608);assert.equal(local.half,76);assert.equal(local.cx,m.player.positionM[0]);const xy=projectRadar(250,-180,spec.cx,spec.cz,spec.yaw,360/(2*spec.half),540,360),world=unprojectRadar(...xy,spec.cx,spec.cz,spec.yaw,360/(2*spec.half),540,360);assert.ok(Math.abs(world[0]-250)<1e-9);assert.ok(Math.abs(world[1]+180)<1e-9);assert.ok(Math.abs(setWaypoint(m,...world).x-250)<1e-9);
+ m.player.positionM=[-2,0,-7];interact(m);for(let i=0;i<28;i++)stepSurface(m,{forward:1},1/60);for(let i=0;i<15;i++)stepSurface(m,{right:-1},1/60);assert.equal(currentTarget(m),'pilot');interact(m);for(let i=0;i<240;i++)stepSurface(m,{jump:true},1/60);for(let i=0;i<1350;i++)stepSurface(m,{forward:1},1/60);assert.ok(Math.hypot(m.surface.flight.x,m.surface.flight.z)>76);assert.ok(m.surface.flight.piloting);});
