@@ -142,3 +142,7 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 ### 0.10.5 Astra habitat
 - Same physical source-adapted HAB model for external and internal views, fictional six-room wing, six authored movable hatches, pressure/dynamic collision, grade and anchor, and persistent survival resources.
 - Verify native model load, actual deployment, outer hatch traversal, chamber/inner hatch, room interactions, save/resume and exit. Do not claim verified physical mobile GPU or real MDRS measured interiors.
+
+### 0.10.6 Celestial atlas
+- Independent local/floor plan/return anchor vs celestial tabs, persistent selected object/reference marks per view, PC and touch interactions. Measured curated nearby stars, JPL planet ellipses and five sourced images. No false unknown-world location or automatic navigation.
+- Check actual desktop/mobile map, keep local waypoints intact, test close/back and save/load. Later connect to explicitly fictional interstellar travel.
