@@ -1,0 +1,45 @@
+import * as T from '../vendor/three/three.module.min.js';
+// Purely illustrated vacuum light, attached to the original fictional hull's
+// aft recessed visual panels. No hardware, propulsion, guidance or physical
+// interpretation. Source native geometry/materials in crew/docked view remain
+// shared and immutable. Dimensions here are measured source art coordinates.
+const CENTERS=[-3.6,0,3.6],FACE_X=-40.100000,UP=new T.Vector3(0,1,0),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+export const ASTRA_VISUAL_BOUNDS=Object.freeze({hullMin:[-40.2551,-3.800,-10.905],hullMax:[36.0001,16.806,11.451],artMin:[-50.25,-3.800,-10.905],center:[-2.1275,6.503,.273]});
+function compactGeometry(geo,indices){const g=new T.BufferGeometry(),lookup=new Map(),source=[],out=[];for(const i of indices){if(!lookup.has(i)){lookup.set(i,source.length);source.push(i);}out.push(lookup.get(i));}
+ for(const [key,a]of Object.entries(geo.attributes)){const ar=new a.array.constructor(source.length*a.itemSize);for(let j=0;j<source.length;j++)for(let k=0;k<a.itemSize;k++)ar[j*a.itemSize+k]=a.array[source[j]*a.itemSize+k];g.setAttribute(key,new T.BufferAttribute(ar,a.itemSize,a.normalized));}g.setIndex(out);g.computeBoundingBox();g.computeBoundingSphere();return g;}
+function texture(){const W=128,H=64,p=new Uint8Array(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs((y/(H-1))*2-1),width=.09+.91*Math.pow(1-u,.72),soft=Math.max(0,1-(v/width)**2),tail=Math.pow(1-u,1.72)*Math.exp(-1.6*u),alpha=tail*soft**2,i=(y*W+x)*4;const blend=Math.min(1,u*.86+v*.14);p[i]=255*(1-blend)+162*blend;p[i+1]=222*(1-blend)+171*blend;p[i+2]=177*(1-blend)+184*blend;p[i+3]=Math.round(alpha*255);}
+ const t=new T.DataTexture(p,W,H,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;}
+function stripGeometry(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,-.5,0,-1,-.5,0,-1,.5,0,0,.5,0],3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();return g;}
+export function installAstraSternVisual(shell,{software=false}={}){
+ if(!shell)return null;if(shell.userData.astraSternVisual)return shell.userData.astraSternVisual;
+ const plans=[],counts=[0,0,0],v=new T.Vector3();for(const mesh of shell.children){if(!mesh.isMesh||mesh.material?.name!=='panelDark')continue;const p=mesh.geometry.attributes.position,ix=mesh.geometry.index?.array;if(!ix)continue;mesh.updateMatrix();const chosen=[],remaining=[];for(let i=0;i<ix.length;i+=3){let side=-1,valid=true;for(let k=0;k<3;k++){v.fromBufferAttribute(p,ix[i+k]).applyMatrix4(mesh.matrix);const j=CENTERS.findIndex(z=>Math.abs(v.z-z)<1.36);if(v.x>=-39.98||v.y<=9||v.y>=11.25||j<0||k&&side!==j){valid=false;break;}side=j;}const dest=valid?chosen:remaining;dest.push(ix[i],ix[i+1],ix[i+2]);if(valid)counts[side]++;}
+  if(chosen.length)plans.push({mesh,chosen,remaining});}
+ // Exact exported native low/high louver counts. If the source changes no
+ // guessed hotspot appears: its original exterior continues unchanged.
+ if(!counts.every(c=>c===176)&&!counts.every(c=>c===420))return null;
+ const ownedGeometry=[],lit=[],originalMaterial=new Map();
+ for(const {mesh,chosen,remaining}of plans){
+  let material=originalMaterial.get(mesh.material);if(!material){material=mesh.material.clone();material.name='Astra source stern louver / illustrated light';originalMaterial.set(mesh.material,material);}
+  const geom=compactGeometry(mesh.geometry,chosen);ownedGeometry.push(geom);const o=new T.Mesh(geom,material);o.name='Exact source aft louver face partition';o.position.copy(mesh.position);o.quaternion.copy(mesh.quaternion);o.scale.copy(mesh.scale);o.castShadow=mesh.castShadow;o.receiveShadow=mesh.receiveShadow;lit.push({o,material,original:mesh.material});shell.add(o);
+  if(remaining.length){const g=mesh.geometry.clone();g.setIndex(new T.BufferAttribute(new mesh.geometry.index.array.constructor(remaining),1));g.computeBoundingBox();g.computeBoundingSphere();ownedGeometry.push(g);mesh.geometry=g;}else mesh.removeFromParent();
+ }
+ const group=new T.Group();group.name='Astra native stern mounted visual light streaks';shell.add(group);const map=texture(),geometry=stripGeometry(),cards=[];
+ for(let j=0;j<CENTERS.length;j++){const anchor=new T.Group();anchor.name='Native aft panel visual '+j;anchor.position.set(FACE_X,10.05,CENTERS[j]);group.add(anchor);const row=[];for(const [angle,width]of [[0,1.08],[Math.PI/2,1.84],[Math.PI/4,1.36]]){const material=new T.MeshBasicMaterial({name:'Fictional soft vacuum light',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,material);o.rotation.x=angle;o.scale.set(2,width,1);anchor.add(o);row.push({o,width});}cards.push(row);}
+ group.visible=false;const rec={group,geometry,map,cards,lit,ownedGeometry,materials:[...originalMaterial.values()],counts,power:0};shell.userData.astraSternVisual=rec;return rec;
+}
+export function frameAstraSternVisual(rec,flight,input={},dt=.033,t=0){
+ if(!rec)return 0;const thrust=flight?.active&&flight.energyPercent>0&&(input.jump||flight.boost),target=thrust?(flight.boost?1:.43):0,k=1-Math.exp(-clamp(Number(dt)||.033,.001,.1)*(target>rec.power?11:7));rec.power+=(target-rec.power)*k;
+ const p=rec.power<.002?0:rec.power;for(const {material,original}of rec.lit){material.emissive?.copy(original.emissive).lerp(new T.Color(0xffdeb3),p);material.emissiveIntensity=p>0?1.75*p:original.emissiveIntensity;}
+ rec.group.visible=p>.012;for(let j=0;j<rec.cards.length;j++){const len=(2.0+8.0*p)*(.97+.03*Math.sin(t*.011+j*1.9));for(const {o,width}of rec.cards[j]){o.scale.set(len,width,1);o.material.opacity=p*.37;}}
+ return p;
+}
+export function resetAstraSternVisual(rec){if(!rec)return;rec.power=0;rec.group.visible=false;for(const {material,original}of rec.lit){material.emissive?.copy(original.emissive);material.emissiveIntensity=original.emissiveIntensity;}for(const row of rec.cards)for(const {o}of row)o.material.opacity=0;}
+export function releaseAstraSternVisual(rec){if(!rec)return;resetAstraSternVisual(rec);rec.group.removeFromParent();rec.group.traverse(o=>{if(o.isMesh)o.material.dispose();});rec.geometry.dispose();rec.map.dispose();for(const g of rec.ownedGeometry)g.dispose();for(const m of rec.materials)m.dispose();}
+// Frame the true native source envelope and maximum decorative streak length,
+// not a fixed distance that shrinks an aft-view craft. Existing camera orbit
+// yaw/elevation and source root transforms remain authoritative.
+export function frameAstraExteriorCamera(root,camera,az,el){
+ root.updateWorldMatrix(true,true);const center=root.localToWorld(new T.Vector3(...ASTRA_VISUAL_BOUNDS.center)),dir=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).normalize(),right=new T.Vector3().crossVectors(dir,UP).normalize(),vup=new T.Vector3().crossVectors(right,dir).normalize(),t=Math.tan(camera.fov*Math.PI/360),aspect=Math.max(.35,camera.aspect||1.5);let need=.068;
+ for(const x of [ASTRA_VISUAL_BOUNDS.artMin[0],ASTRA_VISUAL_BOUNDS.hullMax[0]])for(const y of [ASTRA_VISUAL_BOUNDS.hullMin[1],ASTRA_VISUAL_BOUNDS.hullMax[1]])for(const z of [ASTRA_VISUAL_BOUNDS.hullMin[2],ASTRA_VISUAL_BOUNDS.hullMax[2]]){const d=root.localToWorld(new T.Vector3(x,y,z)).sub(center);need=Math.max(need,d.dot(dir)+Math.max(Math.abs(d.dot(right))/(t*aspect*.78),Math.abs(d.dot(vup))/(t*.78))+.004);}
+ camera.position.copy(dir.multiplyScalar(need).add(center));camera.lookAt(center);return need;
+}
