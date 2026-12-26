@@ -166,7 +166,7 @@ export class SoftwareRaster {
   let cache=this.meshBatches.get(g);
   // Animated/skinned buffers increment position.version. Never reuse stale
   // bounds; wait one unchanged frame before batching any mutated geometry.
-  if(!cache||cache.version!==p.version){const old=cache;cache={version:p.version,batches:null};this.meshBatches.set(g,cache);if(p.version!==0)return null;}
+  if(!cache||cache.version!==p.version||cache.index!==ind||cache.indexVersion!==(ind?.version??0)||cache.indexCount!==count){cache={version:p.version,index:ind,indexVersion:ind?.version??0,indexCount:count,batches:null};this.meshBatches.set(g,cache);if(p.version!==0)return null;}
   if(!cache.batches){
    if(!g.boundingBox||p.version!==0)g.computeBoundingBox();
    const b=g.boundingBox,dx=b.max.x-b.min.x,dy=b.max.y-b.min.y,dz=b.max.z-b.min.z,max=Math.max(dx,dy,dz);
@@ -288,7 +288,7 @@ export class SoftwareRaster {
    const rimDepth=o.name==='Illustrative thin atmospheric rim'&&material.depthWrite===false?opaqueDepthTiles(buf.depth,W,H):null;
    // Cache only geometry/frustum/backface/viewport survivors; never cache a
    // depth test or visibility affected by another moving model.
-   const reused=sameTransform&&cache.candidateSide===material.side&&cache.candidateIndex===ind&&cache.candidateIndexVersion===(ind?.version||0)&&cache.candidateIndices?.length>=0;
+   const reused=sameTransform&&cache.candidateSide===material.side&&cache.candidateIndex===ind&&cache.candidateIndexVersion===(ind?.version||0)&&cache.candidateIndexCount===count&&cache.candidateIndices?.length>=0;
    const remember=sameTransform&&!reused,candidates=reused?cache.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
    for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
     let A=projected[ai],B=projected[bi],C=projected[ci];
@@ -303,7 +303,7 @@ export class SoftwareRaster {
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<camera.near&&db<camera.near&&dc<camera.near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],camera.near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);}
    }
-   if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;}
+   if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}
   }
   // Source deck remains fully mounted; only stale CPU projection/shading
   // scratch buffers are released. WeakMap does not otherwise drop caches

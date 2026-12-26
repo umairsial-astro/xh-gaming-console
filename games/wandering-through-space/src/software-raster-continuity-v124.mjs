@@ -129,7 +129,7 @@ export class SoftwareRaster {
   let cache=this.meshBatches.get(g);
   // Animated/skinned buffers increment position.version. Never reuse stale
   // bounds; wait one unchanged frame before batching any mutated geometry.
-  if(!cache||cache.version!==p.version){const old=cache;cache={version:p.version,batches:null};this.meshBatches.set(g,cache);if(p.version!==0)return null;}
+  if(!cache||cache.version!==p.version||cache.index!==ind||cache.indexVersion!==(ind?.version??0)||cache.indexCount!==count){cache={version:p.version,index:ind,indexVersion:ind?.version??0,indexCount:count,batches:null};this.meshBatches.set(g,cache);if(p.version!==0)return null;}
   if(!cache.batches){
    if(!g.boundingBox||p.version!==0)g.computeBoundingBox();
    const b=g.boundingBox,dx=b.max.x-b.min.x,dy=b.max.y-b.min.y,dz=b.max.z-b.min.z,max=Math.max(dx,dy,dz);

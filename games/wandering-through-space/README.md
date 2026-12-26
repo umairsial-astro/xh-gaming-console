@@ -162,3 +162,10 @@ The sleeping chamber now supports a deliberate two-step E interaction at the phy
 
 ### 0.10.52.1 compatibility hotfix
 The CPU renderer now frees stale projection-only scratch caches from long-lived interior source meshes after a bounded period out of view. Actual source models, textures, LOD, lighting, collision and gameplay are unchanged; caches rebuild when the player returns. This is a measured memory improvement, not a claim of eliminating every browser renderer crash.
+
+### 0.10.52.2 renderer stabilization only
+Three consecutive slow software interior draws (>80ms measured) trigger a bounded 18–48ms rest and at least one subsequent render opportunity yielded; existing camera inputs, movement simulation, HUD, audio, source assets and resolution policy are preserved. A recoverable JavaScript renderer interruption pauses with the in-memory mission and explicit Resume; compatibility pause reuses the last finished canvas. Does not guarantee FPS or recovery after the browser process terminates. No game feature additions, source models, saved-slot modifications or other website changes in this hotfix.
+
+The same stabilization candidate retains catalogue index buffers instead of repeatedly allocating them when observed star membership is unchanged; active triangle counts invalidate software scratch caches correctly. The existing source star appearance and gameplay remain unchanged.
+
+The active native canvas also handles recoverable WebGL context-loss events with an explicit pause/Resume path rather than a silent frozen screen. There is no automatic retry or automatic saved-game change.
