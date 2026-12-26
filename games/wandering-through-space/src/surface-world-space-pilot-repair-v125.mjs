@@ -3,7 +3,7 @@ import {makeFppSurfaceWorld} from './surface-fpp-grip-mixin-v119.mjs';
 import {projectAstraMarker,updateAstraMarker,hideAstraMarker} from './astra-range-marker-v120.mjs';
 import {isManualSpace,manualStatus} from './manual-space-state-v124.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
-import {createSpaceCockpit,frameSpaceCockpit,detachSpaceCockpit} from './space-cockpit-v124.mjs';
+import {createSpaceCockpit,frameSpaceCockpit,detachSpaceCockpit} from './space-cockpit-native-v127.mjs';
 class SpacePilotWorld extends PilotBase{
  cameraFrame(t=0,input=this.input()){
   const manual=()=>isManualSpace(this.m)&&!this.m.manualSpace.emergency&&!isCarrierVisit(this.m),want=()=>manual()&&this.settings.camera==='first-person';
@@ -12,7 +12,7 @@ class SpacePilotWorld extends PilotBase{
   }}
   super.cameraFrame(t,input);
   if(!manual()||!this.spaceView){hideAstraMarker(this);return;}
-  if(want()){if(!this._spaceCockpit)this._spaceCockpit=createSpaceCockpit(this.spaceView,this.software);frameSpaceCockpit(this._spaceCockpit,this,input,t);}
+  if(want()){if(!this._spaceCockpit)this._spaceCockpit=createSpaceCockpit(this.spaceView,this.software,this.settings.quality);frameSpaceCockpit(this._spaceCockpit,this,input,t);}
   if(this.overlay)hideAstraMarker(this);else updateAstraMarker(this,manualStatus(this.m));
  }
  destroy(){hideAstraMarker(this);this._astraRangeMarker?.remove?.();if(this._spaceCockpit){detachSpaceCockpit(this._spaceCockpit,this,{dispose:true});this._spaceCockpit=null;}return super.destroy();}

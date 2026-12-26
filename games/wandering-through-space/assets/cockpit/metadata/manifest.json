@@ -1,0 +1,2195 @@
+{
+  "schema_version": 1,
+  "asset_id": "xhorizon-surveyor-cockpit",
+  "title": "Surveyor original cockpit asset pack",
+  "version": "1.0.0",
+  "authored_date": "2026-12-26",
+  "branch": "astra-cockpit",
+  "repository": "umairsial-astro/xh-gaming-console",
+  "source_reference_commit": "10239d00422069c36f698a294a89f14f349429f5",
+  "units": "metres",
+  "complete_model_coordinate_frame": "Surveyor hull root, glTF +Y up",
+  "complete_model_mount": "Identity transform under the Surveyor hull root; source mount is already included.",
+  "deck_to_hull": {
+    "x": "-deckX",
+    "y": "deckY+1.94",
+    "z": "-deckZ"
+  },
+  "module_coordinate_frame": "Local mounting plane origin; glTF +Y up and -Z forward.",
+  "counts": {
+    "control_assemblies": 32,
+    "control_kinds": {
+      "toggle": 8,
+      "knob": 6,
+      "button": 10,
+      "guard": 2,
+      "seat": 1,
+      "joystick": 2,
+      "throttle": 1,
+      "pedal": 2
+    },
+    "clips_per_full_lod": 39,
+    "anchors_per_full_lod": 53,
+    "static_demonstration_displays": 6,
+    "standalone_modules": 8
+  },
+  "native_source": "source/surveyor-cockpit.blend",
+  "controls": "controls.json",
+  "texture_atlas": "atlas.json",
+  "lods": [
+    {
+      "file": "models/surveyor-cockpit-lod0.glb",
+      "bytes": 7809688,
+      "sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55",
+      "triangles": 54870,
+      "nodes": 266,
+      "meshes": 133,
+      "materials": 12,
+      "mesh_primitives": 133,
+      "animation_count": 39,
+      "anchor_count": 53,
+      "animations": [
+        "CTRL_Button_01_press",
+        "CTRL_Button_02_press",
+        "CTRL_Button_03_press",
+        "CTRL_Button_04_press",
+        "CTRL_Button_05_press",
+        "CTRL_Button_06_press",
+        "CTRL_Button_L1_press",
+        "CTRL_Button_L2_press",
+        "CTRL_Button_R1_press",
+        "CTRL_Button_R2_press",
+        "CTRL_Grip_Left_pitch",
+        "CTRL_Grip_Left_roll",
+        "CTRL_Grip_Left_trigger_press",
+        "CTRL_Grip_Right_pitch",
+        "CTRL_Grip_Right_roll",
+        "CTRL_Grip_Right_trigger_press",
+        "CTRL_Guard_Aux_open",
+        "CTRL_Guard_Power_open",
+        "CTRL_Knob_01_sweep",
+        "CTRL_Knob_02_sweep",
+        "CTRL_Knob_03_sweep",
+        "CTRL_Knob_04_sweep",
+        "CTRL_Knob_05_sweep",
+        "CTRL_Knob_06_sweep",
+        "CTRL_Pedal_Left_press",
+        "CTRL_Pedal_Right_press",
+        "CTRL_Throttle_travel",
+        "CTRL_Toggle_01_off_to_on",
+        "CTRL_Toggle_02_off_to_on",
+        "CTRL_Toggle_03_off_to_on",
+        "CTRL_Toggle_04_off_to_on",
+        "CTRL_Toggle_05_off_to_on",
+        "CTRL_Toggle_06_off_to_on",
+        "CTRL_Toggle_07_off_to_on",
+        "CTRL_Toggle_08_off_to_on",
+        "SEAT_Pilot_slide",
+        "SEAT_Pilot_arm_left_fold",
+        "SEAT_Pilot_arm_right_fold",
+        "SEAT_Pilot_recline"
+      ],
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "lights": 2,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        },
+        {
+          "name": "display_atlas",
+          "size": [
+            2048,
+            2048
+          ],
+          "bytes": 189095
+        },
+        {
+          "name": "fabric_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 361476
+        },
+        {
+          "name": "fabric_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 87603
+        },
+        {
+          "name": "fabric_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 65473
+        },
+        {
+          "name": "labels_atlas",
+          "size": [
+            2048,
+            1024
+          ],
+          "bytes": 43327
+        }
+      ],
+      "embedded_image_bytes": 1914450,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 40894464,
+      "world_bounds_m": {
+        "min": [
+          -1.3374997519634133,
+          1.9660000801086426,
+          2.1199998794394883
+        ],
+        "max": [
+          0.09750035218088729,
+          3.5388287901878357,
+          4.380000218648873
+        ]
+      },
+      "validation": "PASS",
+      "lod": 0
+    },
+    {
+      "file": "models/surveyor-cockpit-lod1.glb",
+      "bytes": 3254448,
+      "sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790",
+      "triangles": 24234,
+      "nodes": 264,
+      "meshes": 131,
+      "materials": 11,
+      "mesh_primitives": 131,
+      "animation_count": 39,
+      "anchor_count": 53,
+      "animations": [
+        "CTRL_Button_01_press",
+        "CTRL_Button_02_press",
+        "CTRL_Button_03_press",
+        "CTRL_Button_04_press",
+        "CTRL_Button_05_press",
+        "CTRL_Button_06_press",
+        "CTRL_Button_L1_press",
+        "CTRL_Button_L2_press",
+        "CTRL_Button_R1_press",
+        "CTRL_Button_R2_press",
+        "CTRL_Grip_Left_pitch",
+        "CTRL_Grip_Left_roll",
+        "CTRL_Grip_Left_trigger_press",
+        "CTRL_Grip_Right_pitch",
+        "CTRL_Grip_Right_roll",
+        "CTRL_Grip_Right_trigger_press",
+        "CTRL_Guard_Aux_open",
+        "CTRL_Guard_Power_open",
+        "CTRL_Knob_01_sweep",
+        "CTRL_Knob_02_sweep",
+        "CTRL_Knob_03_sweep",
+        "CTRL_Knob_04_sweep",
+        "CTRL_Knob_05_sweep",
+        "CTRL_Knob_06_sweep",
+        "CTRL_Pedal_Left_press",
+        "CTRL_Pedal_Right_press",
+        "CTRL_Throttle_travel",
+        "CTRL_Toggle_01_off_to_on",
+        "CTRL_Toggle_02_off_to_on",
+        "CTRL_Toggle_03_off_to_on",
+        "CTRL_Toggle_04_off_to_on",
+        "CTRL_Toggle_05_off_to_on",
+        "CTRL_Toggle_06_off_to_on",
+        "CTRL_Toggle_07_off_to_on",
+        "CTRL_Toggle_08_off_to_on",
+        "SEAT_Pilot_slide",
+        "SEAT_Pilot_arm_left_fold",
+        "SEAT_Pilot_arm_right_fold",
+        "SEAT_Pilot_recline"
+      ],
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "lights": 2,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 58255
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 22099
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 37008
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 52673
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 20943
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 37879
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 46126
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 15623
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 37911
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 147745
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 22462
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 38311
+        },
+        {
+          "name": "display_atlas",
+          "size": [
+            1024,
+            1024
+          ],
+          "bytes": 139700
+        },
+        {
+          "name": "fabric_normal",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 113158
+        },
+        {
+          "name": "fabric_basecolor",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 40814
+        },
+        {
+          "name": "fabric_orm",
+          "size": [
+            256,
+            256
+          ],
+          "bytes": 40078
+        },
+        {
+          "name": "labels_atlas",
+          "size": [
+            1024,
+            512
+          ],
+          "bytes": 48166
+        }
+      ],
+      "embedded_image_bytes": 918951,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 10223616,
+      "world_bounds_m": {
+        "min": [
+          -1.3374997519634133,
+          1.9660000801086426,
+          2.1199998794394883
+        ],
+        "max": [
+          0.09750035218088729,
+          3.5384470224380493,
+          4.380000218648873
+        ]
+      },
+      "validation": "PASS",
+      "lod": 1
+    },
+    {
+      "file": "models/surveyor-cockpit-lod2.glb",
+      "bytes": 1314296,
+      "sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882",
+      "triangles": 10026,
+      "nodes": 263,
+      "meshes": 130,
+      "materials": 11,
+      "mesh_primitives": 130,
+      "animation_count": 39,
+      "anchor_count": 53,
+      "animations": [
+        "CTRL_Button_01_press",
+        "CTRL_Button_02_press",
+        "CTRL_Button_03_press",
+        "CTRL_Button_04_press",
+        "CTRL_Button_05_press",
+        "CTRL_Button_06_press",
+        "CTRL_Button_L1_press",
+        "CTRL_Button_L2_press",
+        "CTRL_Button_R1_press",
+        "CTRL_Button_R2_press",
+        "CTRL_Grip_Left_pitch",
+        "CTRL_Grip_Left_roll",
+        "CTRL_Grip_Left_trigger_press",
+        "CTRL_Grip_Right_pitch",
+        "CTRL_Grip_Right_roll",
+        "CTRL_Grip_Right_trigger_press",
+        "CTRL_Guard_Aux_open",
+        "CTRL_Guard_Power_open",
+        "CTRL_Knob_01_sweep",
+        "CTRL_Knob_02_sweep",
+        "CTRL_Knob_03_sweep",
+        "CTRL_Knob_04_sweep",
+        "CTRL_Knob_05_sweep",
+        "CTRL_Knob_06_sweep",
+        "CTRL_Pedal_Left_press",
+        "CTRL_Pedal_Right_press",
+        "CTRL_Throttle_travel",
+        "CTRL_Toggle_01_off_to_on",
+        "CTRL_Toggle_02_off_to_on",
+        "CTRL_Toggle_03_off_to_on",
+        "CTRL_Toggle_04_off_to_on",
+        "CTRL_Toggle_05_off_to_on",
+        "CTRL_Toggle_06_off_to_on",
+        "CTRL_Toggle_07_off_to_on",
+        "CTRL_Toggle_08_off_to_on",
+        "SEAT_Pilot_slide",
+        "SEAT_Pilot_arm_left_fold",
+        "SEAT_Pilot_arm_right_fold",
+        "SEAT_Pilot_recline"
+      ],
+      "extensions_used": [
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior",
+        "KHR_lights_punctual"
+      ],
+      "lights": 2,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 18416
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 7898
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 12140
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 16966
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 7820
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 12384
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 15060
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 5928
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 12476
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 30378
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 8022
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 12520
+        },
+        {
+          "name": "display_atlas",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61300
+        },
+        {
+          "name": "fabric_normal",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 19008
+        },
+        {
+          "name": "fabric_basecolor",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 10105
+        },
+        {
+          "name": "fabric_orm",
+          "size": [
+            128,
+            128
+          ],
+          "bytes": 13035
+        },
+        {
+          "name": "labels_atlas",
+          "size": [
+            512,
+            256
+          ],
+          "bytes": 19553
+        }
+      ],
+      "embedded_image_bytes": 283009,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 2555904,
+      "world_bounds_m": {
+        "min": [
+          -1.3374997535370239,
+          1.9660000801086426,
+          2.1199998785652614
+        ],
+        "max": [
+          0.09750035375449784,
+          3.537087172269821,
+          4.380000219348257
+        ]
+      },
+      "validation": "PASS",
+      "lod": 2
+    }
+  ],
+  "modules": [
+    {
+      "file": "modules/button.glb",
+      "bytes": 1229672,
+      "sha256": "7f4630e3e77738af3656524ff474e2d152241158a649dccfd1bc8ae18f806d4e",
+      "triangles": 444,
+      "nodes": 8,
+      "meshes": 5,
+      "materials": 5,
+      "mesh_primitives": 5,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_button_press"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        }
+      ],
+      "embedded_image_bytes": 1167476,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 12582912,
+      "world_bounds_m": {
+        "min": [
+          -0.017999999225139618,
+          0.0,
+          -0.017999999225139618
+        ],
+        "max": [
+          0.017999999225139618,
+          0.015699999741627835,
+          0.017999999225139618
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/guard.glb",
+      "bytes": 464164,
+      "sha256": "e4bf6860ad6fecaa616a12cc4930bddfefc0fcb4eae7c3faaaacd7104d862b57",
+      "triangles": 832,
+      "nodes": 7,
+      "meshes": 4,
+      "materials": 3,
+      "mesh_primitives": 4,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_guard_open"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        }
+      ],
+      "embedded_image_bytes": 358724,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 6291456,
+      "world_bounds_m": {
+        "min": [
+          -0.029500000178813934,
+          0.0,
+          -0.052999998442828655
+        ],
+        "max": [
+          0.029499998316168785,
+          0.052500000689178705,
+          0.028000001795589924
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/joystick.glb",
+      "bytes": 1144080,
+      "sha256": "4b07d67d047da0e73a4e12e093d42c34d5f74ab1d1872937de3a9c1855415da1",
+      "triangles": 1740,
+      "nodes": 14,
+      "meshes": 8,
+      "materials": 5,
+      "mesh_primitives": 8,
+      "animation_count": 3,
+      "anchor_count": 2,
+      "animations": [
+        "MODULE_joystick_pitch",
+        "MODULE_joystick_roll",
+        "MODULE_joystick_trigger_press"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        }
+      ],
+      "embedded_image_bytes": 986150,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 9437184,
+      "world_bounds_m": {
+        "min": [
+          -0.06650000065565109,
+          0.0,
+          -0.07649999856948853
+        ],
+        "max": [
+          0.06650000438094139,
+          0.28200000105425715,
+          0.07649999856948853
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/knob.glb",
+      "bytes": 1256200,
+      "sha256": "be49d8adfd25f3a840171dd1d73e1a0384e5d5af5d26eb94b5b2b2ca9c931771",
+      "triangles": 876,
+      "nodes": 9,
+      "meshes": 6,
+      "materials": 4,
+      "mesh_primitives": 6,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_knob_sweep"
+      ],
+      "extensions_used": [],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        }
+      ],
+      "embedded_image_bytes": 1167476,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 12582912,
+      "world_bounds_m": {
+        "min": [
+          -0.024000000208616257,
+          0.0,
+          -0.024000000208616257
+        ],
+        "max": [
+          0.024000000208616257,
+          0.027299999201204628,
+          0.024000000208616257
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/pedal.glb",
+      "bytes": 1150680,
+      "sha256": "bf5e0cf278b1db8161bd3c5c1c66bb7ae82ea4c298deb9db6b730f6a650f991e",
+      "triangles": 1340,
+      "nodes": 8,
+      "meshes": 5,
+      "materials": 3,
+      "mesh_primitives": 5,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_pedal_press"
+      ],
+      "extensions_used": [],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        },
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        }
+      ],
+      "embedded_image_bytes": 986150,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 9437184,
+      "world_bounds_m": {
+        "min": [
+          -0.08100000023841858,
+          0.0,
+          -0.11100000701844692
+        ],
+        "max": [
+          0.08100000023841858,
+          0.09926264055213639,
+          0.16100000776350498
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/seat.glb",
+      "bytes": 2213940,
+      "sha256": "05d9f738cf49874c140b596e357fe79037c17f460ec9f3a7e46e9a20552b91d4",
+      "triangles": 4464,
+      "nodes": 30,
+      "meshes": 19,
+      "materials": 7,
+      "mesh_primitives": 19,
+      "animation_count": 4,
+      "anchor_count": 6,
+      "animations": [
+        "MODULE_seat_slide",
+        "MODULE_seat_arm_left_fold",
+        "MODULE_seat_arm_right_fold",
+        "MODULE_seat_recline"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        },
+        {
+          "name": "fabric_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 361476
+        },
+        {
+          "name": "fabric_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 87603
+        },
+        {
+          "name": "fabric_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 65473
+        },
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        }
+      ],
+      "embedded_image_bytes": 1682028,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 15728640,
+      "world_bounds_m": {
+        "min": [
+          -0.32599999755620956,
+          0.0,
+          -0.3165000034496188
+        ],
+        "max": [
+          0.32599999755620956,
+          1.176907587622936,
+          0.42333289405709584
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/throttle.glb",
+      "bytes": 1269968,
+      "sha256": "9caf59957be69bb00d7583ae278e296db6f22be04393df3ebd94abe8ee7dab52",
+      "triangles": 904,
+      "nodes": 10,
+      "meshes": 7,
+      "materials": 5,
+      "mesh_primitives": 7,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_throttle_travel"
+      ],
+      "extensions_used": [
+        "KHR_materials_emissive_strength"
+      ],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        },
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        }
+      ],
+      "embedded_image_bytes": 1167476,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 12582912,
+      "world_bounds_m": {
+        "min": [
+          -0.06499999761581421,
+          0.0,
+          -0.09600000083446503
+        ],
+        "max": [
+          0.06499999761581421,
+          0.19500000379048288,
+          0.09600000083446503
+        ]
+      },
+      "validation": "PASS"
+    },
+    {
+      "file": "modules/toggle.glb",
+      "bytes": 1219116,
+      "sha256": "d3ea0b45417d30c0e59810f0f267d6f72f22cdb8c1425e662250f29454f019e6",
+      "triangles": 452,
+      "nodes": 9,
+      "meshes": 6,
+      "materials": 5,
+      "mesh_primitives": 6,
+      "animation_count": 1,
+      "anchor_count": 1,
+      "animations": [
+        "MODULE_toggle_off_to_on"
+      ],
+      "extensions_used": [],
+      "lights": 0,
+      "embedded_images": [
+        {
+          "name": "metal_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 77052
+        },
+        {
+          "name": "metal_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 22480
+        },
+        {
+          "name": "metal_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60594
+        },
+        {
+          "name": "shell_white_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 93398
+        },
+        {
+          "name": "shell_white_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 26362
+        },
+        {
+          "name": "shell_white_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 61566
+        },
+        {
+          "name": "panel_dark_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 107757
+        },
+        {
+          "name": "panel_dark_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 30180
+        },
+        {
+          "name": "panel_dark_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 60661
+        },
+        {
+          "name": "rubber_normal",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 532028
+        },
+        {
+          "name": "rubber_basecolor",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 31949
+        },
+        {
+          "name": "rubber_orm",
+          "size": [
+            512,
+            512
+          ],
+          "bytes": 63449
+        }
+      ],
+      "embedded_image_bytes": 1167476,
+      "estimated_rgba8_texture_bytes_without_mipmaps": 12582912,
+      "world_bounds_m": {
+        "min": [
+          -0.020999999716877937,
+          0.0,
+          -0.017000000923871994
+        ],
+        "max": [
+          0.020999999716877937,
+          0.04300464735900998,
+          0.017000000923871994
+        ]
+      },
+      "validation": "PASS"
+    }
+  ],
+  "loading_guidance": {
+    "one_complete_lod_at_a_time": true,
+    "suggested_default": "LOD1; use LOD0 for close inspection and LOD2 for smaller screen coverage.",
+    "decoder_dependency": "None; ordinary embedded glTF 2.0 geometry and images.",
+    "texture_memory_note": "RGBA8 figures count each embedded image once, without mipmaps or renderer overhead; these are estimates, not measured GPU memory.",
+    "draw_call_note": "Primitive counts are asset statistics. Actual renderer draw calls include transparency/transmission and lighting passes."
+  },
+  "fit_validation": {
+    "status": "PASS",
+    "sampled_surface_points": 10085570,
+    "scope": "Dense source-art roof/floor/side envelope sampling at rest and through control clips; source hull is not watertight.",
+    "reports": [
+      "reports/fit-lod0.json",
+      "reports/fit-lod1.json",
+      "reports/fit-lod2.json",
+      "reports/fit-geometry-equivalence.json",
+      "reports/fit-light-equivalence.json"
+    ]
+  },
+  "integration": {
+    "gameplay_wiring_included": false,
+    "live_telemetry_included": false,
+    "outer_hull_modified": false,
+    "astronaut_mesh_included": false,
+    "displays": "Original fictional demonstration values; see DEMO/SIMULATED labels.",
+    "glazing": "Original inner glazing is provided; the existing opaque outer hull must be handled deliberately during host integration."
+  },
+  "credits": "CREDITS.md",
+  "measurements": "MEASUREMENTS.md",
+  "inventory": [
+    {
+      "path": ".gitignore",
+      "bytes": 37,
+      "sha256": "cfb8f3d6f12a033f77a58122e34f6bf59877efe2148ee3e55e68619741d612f4"
+    },
+    {
+      "path": "CREDITS.md",
+      "bytes": 4781,
+      "sha256": "d21021f590ed60a0a1237c3991cc0eea8a2340c72312ef9880e59c3ae36cd9ad"
+    },
+    {
+      "path": "MEASUREMENTS.md",
+      "bytes": 8282,
+      "sha256": "af767e024476dd73e9d18af35972d310f3f8c342ccb76eb565296789b73d16fa"
+    },
+    {
+      "path": "README-materials.md",
+      "bytes": 4825,
+      "sha256": "84115db59128b988939a3fd850962c2a13f2aee746755e6adc85b6deb43e5b6c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 15657,
+      "sha256": "44ade443659e713978c335fcd4fbfef9e5c6a4b7647c24604e806cad8cb249d3"
+    },
+    {
+      "path": "atlas.json",
+      "bytes": 22912,
+      "sha256": "2a5403c5012596794325a58fdd531c566ecb0496bfc92854597c1635a91233c3"
+    },
+    {
+      "path": "controls.json",
+      "bytes": 42310,
+      "sha256": "b2183a2907c59959e573b310c9f7139305738ac1f5de9a14529b589c165e6bd2"
+    },
+    {
+      "path": "index.html",
+      "bytes": 6590,
+      "sha256": "1c19f982695cd89ca70c5c02b635117a160035c93e3a98ba3cb64a1729b4d7df"
+    },
+    {
+      "path": "models/surveyor-cockpit-lod0.glb",
+      "bytes": 7809688,
+      "sha256": "dfdedb9ff2a50d49436e0054750d99887be1c89f52dddd70e6389774089a4a55"
+    },
+    {
+      "path": "models/surveyor-cockpit-lod1.glb",
+      "bytes": 3254448,
+      "sha256": "14c3a044cef59fceb942aed5d545e380dc708f410dae16596313ca9cf4abe790"
+    },
+    {
+      "path": "models/surveyor-cockpit-lod2.glb",
+      "bytes": 1314296,
+      "sha256": "dddc9bcaee255a6a057081e96ed1d85cb812fd1b423a6e7817bc3af5164bd882"
+    },
+    {
+      "path": "modules/button.glb",
+      "bytes": 1229672,
+      "sha256": "7f4630e3e77738af3656524ff474e2d152241158a649dccfd1bc8ae18f806d4e"
+    },
+    {
+      "path": "modules/guard.glb",
+      "bytes": 464164,
+      "sha256": "e4bf6860ad6fecaa616a12cc4930bddfefc0fcb4eae7c3faaaacd7104d862b57"
+    },
+    {
+      "path": "modules/joystick.glb",
+      "bytes": 1144080,
+      "sha256": "4b07d67d047da0e73a4e12e093d42c34d5f74ab1d1872937de3a9c1855415da1"
+    },
+    {
+      "path": "modules/knob.glb",
+      "bytes": 1256200,
+      "sha256": "be49d8adfd25f3a840171dd1d73e1a0384e5d5af5d26eb94b5b2b2ca9c931771"
+    },
+    {
+      "path": "modules/pedal.glb",
+      "bytes": 1150680,
+      "sha256": "bf5e0cf278b1db8161bd3c5c1c66bb7ae82ea4c298deb9db6b730f6a650f991e"
+    },
+    {
+      "path": "modules/seat.glb",
+      "bytes": 2213940,
+      "sha256": "05d9f738cf49874c140b596e357fe79037c17f460ec9f3a7e46e9a20552b91d4"
+    },
+    {
+      "path": "modules/throttle.glb",
+      "bytes": 1269968,
+      "sha256": "9caf59957be69bb00d7583ae278e296db6f22be04393df3ebd94abe8ee7dab52"
+    },
+    {
+      "path": "modules/toggle.glb",
+      "bytes": 1219116,
+      "sha256": "d3ea0b45417d30c0e59810f0f267d6f72f22cdb8c1425e662250f29454f019e6"
+    },
+    {
+      "path": "previews/Astra-Cockpit.jpg",
+      "bytes": 607724,
+      "sha256": "99b63f24e3252eb323344bc44d4a2f67bd029a5d59d34ad15c255b753f5203ca"
+    },
+    {
+      "path": "previews/cockpit-assembly-delivery.png",
+      "bytes": 974293,
+      "sha256": "de7a75bcbd0c55ea378c6273e59c149ec3830898d8af40abf3911d536804a068"
+    },
+    {
+      "path": "previews/cockpit-assembly-review.jpg",
+      "bytes": 80361,
+      "sha256": "c2931e709cdb3f2564d0768590eac2aedb49ff1c418cfae061470fcc28c3fa41"
+    },
+    {
+      "path": "previews/cockpit-hero-delivery.png",
+      "bytes": 1063141,
+      "sha256": "faa5734284be0903608a27e7eafcdd5b47f26772dcabcde18980557cdd1acffb"
+    },
+    {
+      "path": "previews/cockpit-hero-review.jpg",
+      "bytes": 92109,
+      "sha256": "e82484c172a900b37338dce7715ac70725cbdb3b3bfc9d08c70d120b15487808"
+    },
+    {
+      "path": "previews/cockpit-pilot-review.jpg",
+      "bytes": 172799,
+      "sha256": "82002da15a234ab242c1568d42bd756914a7ece03935752c9ae7f71adf27100a"
+    },
+    {
+      "path": "previews/cockpit-pilot.png",
+      "bytes": 1543979,
+      "sha256": "a9a22727568178a7a675ddb88320f5f01dd369b0954d6dbe65d1d856a9a5d33b"
+    },
+    {
+      "path": "previews/cockpit-seat-delivery.png",
+      "bytes": 1439433,
+      "sha256": "2424a1f17726853d4491893ff63da569f00cbdc98113e28cd7be40352ad3a46b"
+    },
+    {
+      "path": "previews/cockpit-seat-review.jpg",
+      "bytes": 163346,
+      "sha256": "903f7cb38bc1f74e17de92d9bbbac6ae8b4f59007594fa3a10bf68cf3ae68e92"
+    },
+    {
+      "path": "previews/measured-fit-sections.png",
+      "bytes": 125538,
+      "sha256": "2cb2de4d963a27327caa899e9146c8a8ba74cf32f62d9c07096975ac554427ab"
+    },
+    {
+      "path": "previews/measured-fit-sections.svg",
+      "bytes": 125190,
+      "sha256": "512cb0c2cd08d22b3933c677b4636d0d95010a6619494dd3ff440af1b1518da2"
+    },
+    {
+      "path": "reports/animation_sweeps.json",
+      "bytes": 101607,
+      "sha256": "2e08a2e1ef4d6f2d4bc793e192307a52de97a281eae383d36ffbb29dcf2cca9d"
+    },
+    {
+      "path": "reports/browser-review.json",
+      "bytes": 10740,
+      "sha256": "e939782dcd76f0b33f2bd18c920cc96e3a16a3eda74ad66c1743db1e7b6dd735"
+    },
+    {
+      "path": "reports/cockpit-fit-spec.json",
+      "bytes": 8054,
+      "sha256": "a189b6ab0099a481a175f149724b3bedd7d9a0b38efd4b98ee5d524a0d9e1c94"
+    },
+    {
+      "path": "reports/component_validation.json",
+      "bytes": 27207,
+      "sha256": "755c321efd2773c6b82333f11e65ac8843f7c1cedfd257f9dcc38efdeb545de0"
+    },
+    {
+      "path": "reports/export_validation.json",
+      "bytes": 81317,
+      "sha256": "b018f28a6ae281add600bde3972ba464a2764f6385bb9f6f5a52fd65b25ebfd1"
+    },
+    {
+      "path": "reports/final_asset_audit.json",
+      "bytes": 8894,
+      "sha256": "e34a1431282eafee5ed3f9d9003775fec5d69d72d5a6c7d5d761a8d99eb1d268"
+    },
+    {
+      "path": "reports/fit-geometry-equivalence.json",
+      "bytes": 5208,
+      "sha256": "290c243bd178a585f466bfc2b544b2800ee04bb3e4ede03f0eddda881d156d1e"
+    },
+    {
+      "path": "reports/fit-light-equivalence.json",
+      "bytes": 10879,
+      "sha256": "16757810d6d286569199632cb3aaf80c06b18855edb568fbd8d4fd81c2af8012"
+    },
+    {
+      "path": "reports/fit-lod0.json",
+      "bytes": 122097,
+      "sha256": "d9e631ddf0a02eb1ee7cb7d21feff1aeb10368536c0b41a9334ffc234d670ba8"
+    },
+    {
+      "path": "reports/fit-lod1.json",
+      "bytes": 121470,
+      "sha256": "6df7763a9681a91878cff1f6be74ff985275e8d117e60666435d5037ff6a1d32"
+    },
+    {
+      "path": "reports/fit-lod2.json",
+      "bytes": 121078,
+      "sha256": "38f1d40a2a17bb6223112bea0e53719846f7e700a460c9ceab0ec662beef38ed"
+    },
+    {
+      "path": "reports/guard_clearance.json",
+      "bytes": 672,
+      "sha256": "3fc8d76dbfa284265f8db7b521d7094ae3dfdb2bd9a0323060269b12cf64b7d9"
+    },
+    {
+      "path": "reports/helmet-clearance-reference.json",
+      "bytes": 7531,
+      "sha256": "e1a2003ac16ee959e01217eaf2387c74f05d9c743ff8843ccfa3909596dfdadc"
+    },
+    {
+      "path": "reports/light_mount_adjustment.json",
+      "bytes": 10938,
+      "sha256": "84a1f54d6da274e0ecbed327442cd6978fadc048366a3fab81b4ea4f2dac33c4"
+    },
+    {
+      "path": "reports/material_validation.json",
+      "bytes": 25293,
+      "sha256": "ffa45db625fc520e077886b1c8a62e0943f8766ee65407dacf9d4af6241fc269"
+    },
+    {
+      "path": "reports/measurement-report.json",
+      "bytes": 16482,
+      "sha256": "d67288ed55c99b245e2136ff5ef382410b4c115f617f4b028ddf8e02a3fe7399"
+    },
+    {
+      "path": "reports/native_scene_validation.json",
+      "bytes": 14125,
+      "sha256": "cd0d9d4160e507b3e707df6c3517a38a04a14e8c3f3f10d3eaddfff6bab0805c"
+    },
+    {
+      "path": "reports/preview_generation.json",
+      "bytes": 1824,
+      "sha256": "56cbdc04c628e31fb70959167e115a60fb0901438294f667b87e24c2742313bb"
+    },
+    {
+      "path": "reports/safe-roof-profile.json",
+      "bytes": 7339,
+      "sha256": "21d4679c55b0375365025be49ca3aae7774d5c91db4b720a24146f8e8c062078"
+    },
+    {
+      "path": "reports/source-provenance.json",
+      "bytes": 1434,
+      "sha256": "b01f62877c436a3a0db69f9426306ef6d6fa6e928a91445c78ec3b0c96d427a2"
+    },
+    {
+      "path": "reports/tangent_repair.json",
+      "bytes": 11050,
+      "sha256": "b12222604836418aa192d1abd0c0742c4681084f2f113d588a67ae46332795c2"
+    },
+    {
+      "path": "reports/tangent_repair_idempotence.json",
+      "bytes": 113,
+      "sha256": "7b3d0c17e4d3c95c046d334147552830383e558c2d99bab29b033d53b4af32f4"
+    },
+    {
+      "path": "reports/texture_validation.json",
+      "bytes": 4993,
+      "sha256": "72569fc4f4beb87658a5b08f71cd0347377c795c333995dbc4aec30da91b50de"
+    },
+    {
+      "path": "source/README-controls.md",
+      "bytes": 5024,
+      "sha256": "3b132e58cd38b01aef50aeb92dde8f073ada43fade09d3e120ee8cd9d3930863"
+    },
+    {
+      "path": "source/build_cockpit.py",
+      "bytes": 28391,
+      "sha256": "2398bd6e8ed27b32ee4900041e3ec3a509d97d296509e1f30215812ff20aaa25"
+    },
+    {
+      "path": "source/build_textures.py",
+      "bytes": 12510,
+      "sha256": "1f332befc0e8fd2084863b59fcd04bd705cdbc909f448b03e9171cbaafe609ee"
+    },
+    {
+      "path": "source/compose_previews.py",
+      "bytes": 6424,
+      "sha256": "41eada4e8617c6e8e0af536b3c699223cddb79303675b883de4f0d29bc232b2f"
+    },
+    {
+      "path": "source/controls.py",
+      "bytes": 26792,
+      "sha256": "8507b95508030ad6eab4130fa91ac84b31b0c970b9b922686e60e87534987f2a"
+    },
+    {
+      "path": "source/fonts/DejaVuSans.ttf",
+      "bytes": 759720,
+      "sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e"
+    },
+    {
+      "path": "source/fonts/DejaVuSansMono.ttf",
+      "bytes": 343140,
+      "sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8"
+    },
+    {
+      "path": "source/fonts/LICENSE-DejaVu.txt",
+      "bytes": 3859,
+      "sha256": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9"
+    },
+    {
+      "path": "source/materials.py",
+      "bytes": 3455,
+      "sha256": "beed611afb021f898f0ee75326b1bf1f629c6df22ec1516eda5d47978253ccb2"
+    },
+    {
+      "path": "source/render_previews.py",
+      "bytes": 2238,
+      "sha256": "bbf105f1c9c89902e20b7bb859fe2cde41c5999b56e548a464a157ae577b32a6"
+    },
+    {
+      "path": "source/render_review_stills.py",
+      "bytes": 1796,
+      "sha256": "988bd78129f6ac46944ca626baf498859459ecc3f32ba8a2719fce84759cad0c"
+    },
+    {
+      "path": "source/surveyor-cockpit.blend",
+      "bytes": 2232715,
+      "sha256": "d8dd8e22add6eff4da8fc10636afa0ba875bd8773d5f523c896e4f8ff95bbb4f"
+    },
+    {
+      "path": "textures/display_atlas.png",
+      "bytes": 189095,
+      "sha256": "f8cb3edd74ecb39a2a5a2b8109b0e430421401fdfcce050c452ab606f9f2229c"
+    },
+    {
+      "path": "textures/fabric_basecolor.png",
+      "bytes": 87603,
+      "sha256": "944941252cff0fdc4d3c12fc8cc00addaae2f6ea03e220e23733b639333cb4f0"
+    },
+    {
+      "path": "textures/fabric_normal.png",
+      "bytes": 361476,
+      "sha256": "0d745c773a879cfa7da5f0d29f3b0bd9e6fc407ab51d595a5cbfeab3e5637040"
+    },
+    {
+      "path": "textures/fabric_orm.png",
+      "bytes": 65473,
+      "sha256": "26814f6c838aeabf44d5c66260e4dff7ba6d31c3b4e89bc751b63f59e80dc551"
+    },
+    {
+      "path": "textures/labels_atlas.png",
+      "bytes": 43327,
+      "sha256": "fb23185931f1a5b9a6f0a663d72dce709d8cba7c202abbf3a192b4c941f8c6cb"
+    },
+    {
+      "path": "textures/metal_basecolor.png",
+      "bytes": 22480,
+      "sha256": "7e018b6169a446d0213ec91bd0dbd888f89699d1659b47b1abf5cf9535882dac"
+    },
+    {
+      "path": "textures/metal_normal.png",
+      "bytes": 77052,
+      "sha256": "3d6c32e85265cc46d15e07ffc4349fb61595337d6713e598854ae7077795cebe"
+    },
+    {
+      "path": "textures/metal_orm.png",
+      "bytes": 60594,
+      "sha256": "535597d19d7372615bedae4cbe0ed900a707f1e5104d93c08d87624ae35472a9"
+    },
+    {
+      "path": "textures/panel_dark_basecolor.png",
+      "bytes": 30180,
+      "sha256": "1cfa89e7676d7998b45bb0b619b7fa143c0c460263197d47ae22fdd41f22c20b"
+    },
+    {
+      "path": "textures/panel_dark_normal.png",
+      "bytes": 107757,
+      "sha256": "14fc080a71301e6ca0d4b074bbfca5da89e59385278f88910a0d4ef805838c4d"
+    },
+    {
+      "path": "textures/panel_dark_orm.png",
+      "bytes": 60661,
+      "sha256": "342503d236bfc6ef39eb0e6835a4987694c07af6c5755dbc112dea8fafdccf22"
+    },
+    {
+      "path": "textures/rubber_basecolor.png",
+      "bytes": 31949,
+      "sha256": "e5fc3335fb85cd1ad0cc812b9c7b01ff5ffbc9456641297f609889d07b5048f9"
+    },
+    {
+      "path": "textures/rubber_normal.png",
+      "bytes": 532028,
+      "sha256": "cf7c0c63ed97d3a6e7a37b389a50a0a31bfe18d85cc3e27f26a94a4dc46f0758"
+    },
+    {
+      "path": "textures/rubber_orm.png",
+      "bytes": 63449,
+      "sha256": "00a2684e77accde0b45623af5f58954452cf2326e871c769f3669f0de3e0e579"
+    },
+    {
+      "path": "textures/shell_white_basecolor.png",
+      "bytes": 26362,
+      "sha256": "38b8960c9f0243d78754a42eed7e88c59007eb1cc16c13dc5d294ddee07ce451"
+    },
+    {
+      "path": "textures/shell_white_normal.png",
+      "bytes": 93398,
+      "sha256": "a3b27cdf120a05342a3352dae9b46083584ff329ba095ef466d42d6ee6eea847"
+    },
+    {
+      "path": "textures/shell_white_orm.png",
+      "bytes": 61566,
+      "sha256": "b9ff655b48fd4b9296f7ff103ec1dca2d1614677fc2cbc976ba0cbece2aeed42"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 7021,
+      "sha256": "1136c5578fc423de850d0dccf495635f9c1a79c68dfa4bba235db7d6bf39a158"
+    },
+    {
+      "path": "tools/check_fit.py",
+      "bytes": 11751,
+      "sha256": "a8ed5ed4b6fb8f625e099d6e718d61f8684594c4facaffcd96c1e3aff701d605"
+    },
+    {
+      "path": "tools/check_helmet_reference.mjs",
+      "bytes": 4401,
+      "sha256": "a9d9a284205d1badb56702e276be32a315d2a7c8bc5e9ef446d2418df9c92eda"
+    },
+    {
+      "path": "tools/fix_tangent_frames.py",
+      "bytes": 8025,
+      "sha256": "2ce681bbdae5865e0317d4940610b55c4a9311017824bb62c0ad612b78deb75e"
+    },
+    {
+      "path": "tools/geometry_signature.py",
+      "bytes": 4909,
+      "sha256": "77050e3d8eaad460077b3a7095dc0015917bb6f62ed5a2b3a637490e5ea2b571"
+    },
+    {
+      "path": "tools/measure_source.py",
+      "bytes": 8971,
+      "sha256": "774582d3355d1e29f601f9078c98c5ee85020fd68b9aaa584fa91ebaa3697596"
+    },
+    {
+      "path": "tools/validate_animation_sweeps.py",
+      "bytes": 3501,
+      "sha256": "cbe9f8995e88e1135196929770334993a6d3a25f90f0db22eac2b5a65ebf9fda"
+    },
+    {
+      "path": "tools/validate_exported_pack.py",
+      "bytes": 9663,
+      "sha256": "fe8355f7b1aaa1bdcb68543c1bf426603f8026ced2b09d2c2d4b6019df9ccf34"
+    },
+    {
+      "path": "tools/validate_final_reports.py",
+      "bytes": 7925,
+      "sha256": "be64fec1b8c03e50ce2e656a79efc32f62d4abe61352bffa9b4fa7fe320b6c9f"
+    },
+    {
+      "path": "tools/validate_guard_clearance.py",
+      "bytes": 2516,
+      "sha256": "f115387fafb1adf90a7b2c95765413a8ba293b7d76feef798b4809f7acae078d"
+    },
+    {
+      "path": "tools/validate_native_scene.py",
+      "bytes": 5116,
+      "sha256": "ddc949169e62f3a91b6335af387278922e14e444914640bfaff6b9e3e9105072"
+    },
+    {
+      "path": "viewer/vendor/BufferGeometryUtils.js",
+      "bytes": 35540,
+      "sha256": "6fab5a2a888cbc8e4a33cc85b78df7e4dfea1e07e4ef967a5e303cb1c44d9773"
+    },
+    {
+      "path": "viewer/vendor/GLTFLoader.js",
+      "bytes": 114733,
+      "sha256": "1a1d90da698b2d12920bb40648695ee32928de35c3533055465573bd49389b24"
+    },
+    {
+      "path": "viewer/vendor/LICENSE.three.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "viewer/viewer.css",
+      "bytes": 10184,
+      "sha256": "b085aebc3fd9f46cdb2e68bed42f4071f3b28e9ce70dab58a421f9d8d74e5a65"
+    },
+    {
+      "path": "viewer/viewer.mjs",
+      "bytes": 21191,
+      "sha256": "1232107627bb3a424a04f6e048727e679cbb00f7389c16fe8b33ccc00438cb24"
+    }
+  ],
+  "inventory_summary": {
+    "file_count_excluding_manifest": 98,
+    "bytes_excluding_manifest": 35136946,
+    "hash_algorithm": "SHA-256",
+    "self_hash_omitted": true
+  }
+}
