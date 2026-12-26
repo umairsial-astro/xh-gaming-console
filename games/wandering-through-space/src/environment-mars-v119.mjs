@@ -1,6 +1,6 @@
 import {marsSolarAt} from './mars-solar-context-v147.mjs';
 import {formatLocalTime} from './planet-solar-time-v147.mjs';
-import {makeStars} from './local-space-art-v105.mjs';
+
 import * as T from '../vendor/three/three.module.min.js';
 import {ATMOSPHERE as ENV} from './atmosphere-survival-mars-v119.mjs';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -46,12 +46,11 @@ export function initializeEnvironment(scene,stage){
 }
 export function updateEnvironment(scene,elapsed,camera=null,context=null){
  const rig=scene.userData.solarRig;if(!rig)return;
- if(camera&&scene.userData.skyMesh)scene.userData.skyMesh.position.copy(camera.position);if(camera&&scene.userData.surfaceNightStars)scene.userData.surfaceNightStars.position.copy(camera.position);
+ if(camera&&scene.userData.skyMesh)scene.userData.skyMesh.position.copy(camera.position);if(camera)scene.userData.solarCamera=camera;scene.userData.solarElapsed=elapsed;
  if(context)scene.userData.solarContext=context;const geo=scene.userData.solarContext,key=geo?[Math.round(geo.latitudeDeg*10000),Math.round(geo.longitudeDeg*10000)].join(':'):'default';
  if(Math.abs(elapsed-rig.last)<12&&rig.solarKey===key)return;
  rig.last=elapsed;rig.solarKey=key;const sun=solarAt(elapsed,geo),c=skyColors(sun.day);scene.userData.sunDirection=sun.direction;scene.userData.sky={...c,day:sun.day,direction:sun.direction,hour:sun.hour};scene.userData.localSolar=sun;
  rig.key.position.copy(sun.direction).multiplyScalar(38).add(rig.key.target.position);rig.key.intensity=3.15*sun.day;rig.hemi.intensity=.13+1.07*sun.day;rig.key.color.set(0xead4ae).lerp(new T.Color(0xfff1dc),smooth(.05,.65,sun.direction.y));rig.key.castShadow=!!scene.userData.skyMesh&&sun.direction.y>.10;
  scene.fog.color.copy(c.horizon);scene.fog.density=.0055+.003*(1-sun.day);
- if(sun.day<.06&&!scene.userData.surfaceNightStars){const stars=makeStars(true,{upperOnly:true});stars.name='Authored night star field (not an astrometric sky)';stars.material.transparent=true;stars.material.depthWrite=false;stars.scale.setScalar(Math.max(1,(camera?.far||6000)*.9/480));stars.frustumCulled=false;scene.add(stars);scene.userData.surfaceNightStars=stars;}const stars=scene.userData.surfaceNightStars;if(stars){if(camera){stars.position.copy(camera.position);stars.scale.setScalar(Math.max(1,(camera.far||6000)*.9/480));}stars.visible=sun.day<.06;stars.material.opacity=Math.max(0,1-sun.day/.06);}
  const shader=scene.userData.skyMesh?.material;if(shader){shader.uniforms.zenith.value.copy(c.zenith);shader.uniforms.horizon.value.copy(c.horizon);shader.uniforms.ground.value.copy(c.ground);shader.uniforms.sunDir.value.copy(sun.direction);shader.uniforms.day.value=sun.day;}
 }

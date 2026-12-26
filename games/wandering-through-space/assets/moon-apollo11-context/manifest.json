@@ -1,0 +1,166 @@
+{
+  "id": "moon-apollo11-context",
+  "name": "Apollo 11 NAC measured context, visual only outside local sortie",
+  "centerLatLon": [
+    0.67408,
+    23.47297
+  ],
+  "centerProjected": [
+    -4745702,
+    20440
+  ],
+  "datumElevationM": -1927.4634704934294,
+  "actualElevationRangeM": [
+    -1966.42431640625,
+    -1905.153564453125
+  ],
+  "grid": [
+    512,
+    512
+  ],
+  "sampleM": 4,
+  "extentM": 2048,
+  "heightEncoding": "Float32 little endian relative metres, rows north to south",
+  "heightBoundsRelativeM": [
+    -1024.0000013988465,
+    -1024.0000000061918,
+    1023.9999986011535,
+    1023.999999994423
+  ],
+  "orthoBoundsRelativeM": [
+    -1024.0000014239922,
+    -1024.0000000064392,
+    1023.9999985760078,
+    1023.9999999941756
+  ],
+  "sourceDEM": {
+    "id": "moon",
+    "kind": "dem",
+    "source": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11.TIF",
+    "sourceSize": [
+      2111,
+      13978
+    ],
+    "sourcePixel": [
+      2.0000000000006,
+      -2.0000000000006
+    ],
+    "sourceProjection": "PROJCS[\"Equirectangular Moon\",GEOGCS[\"GCS_Moon\",DATUM[\"D_Moon\",SPHEROID[\"Moon_localRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",1],PARAMETER[\"central_meridian\",180],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "sourceWindow": [
+      1014,
+      8016,
+      1024,
+      1024
+    ],
+    "projectedBounds": [
+      -4746726.000001399,
+      21464.000000006192,
+      -4744678.000001399,
+      19416.000000005577
+    ],
+    "geoCorners": [
+      [
+        23.43916509611412,
+        0.7078373497577725
+      ],
+      [
+        23.506714095125883,
+        0.6402986387857292
+      ]
+    ],
+    "centerLonLat": [
+      23.472939595666148,
+      0.6740679942715567
+    ],
+    "tileGrid": [
+      512,
+      512
+    ],
+    "pixelSizeM": 4,
+    "validFraction": 1.0,
+    "nativeNoData": -3.4028226550889045e+38,
+    "sourceBandType": "Float32",
+    "minimum": -1966.42431640625,
+    "maximum": -1905.153564453125,
+    "resampling": "nearest, no interpolation beyond native product"
+  },
+  "sourceOptical": {
+    "id": "moon",
+    "kind": "opt",
+    "source": "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150368601_2M.IMG",
+    "sourceSize": [
+      2111,
+      13978
+    ],
+    "sourcePixel": [
+      2.0000000000006,
+      -2.0000000000006
+    ],
+    "sourceProjection": "PROJCS[\"EQUIRECTANGULAR MOON\",GEOGCS[\"GCS_MOON\",DATUM[\"D_MOON\",SPHEROID[\"MOON_localRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",1],PARAMETER[\"central_meridian\",180],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "sourceWindow": [
+      1014,
+      8016,
+      1024,
+      1024
+    ],
+    "projectedBounds": [
+      -4746726.000001424,
+      21464.00000000644,
+      -4744678.000001424,
+      19416.000000005824
+    ],
+    "geoCorners": [
+      [
+        23.439165096113307,
+        0.7078373497577806
+      ],
+      [
+        23.506714095125044,
+        0.6402986387857375
+      ]
+    ],
+    "centerLonLat": [
+      23.472939595666148,
+      0.6740679942715567
+    ],
+    "tileGrid": [
+      512,
+      512
+    ],
+    "pixelSizeM": 4,
+    "validFraction": 1.0,
+    "nativeNoData": -32768.0,
+    "sourceBandType": "Int16",
+    "minimum": 31.0,
+    "maximum": 400.0,
+    "resampling": "nearest, no interpolation beyond native product"
+  },
+  "sourceOpticalStretch": {
+    "percentiles": [
+      1,
+      99
+    ],
+    "sourceDNLimits": [
+      147.0,
+      239.0
+    ],
+    "display": "clipped and mapped linearly to 8-bit grayscale, no synthetic details"
+  },
+  "credit": "NASA/GSFC/Arizona State University LRO/LROC team; Henriksen et al. 2016, Apollo 11 NAC stereo DTM and M150368601 orthophoto. NASA media use guidance; retain source credit.",
+  "sourcePages": [
+    "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+    "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_2M",
+    "https://science.nasa.gov/moon/facts/"
+  ],
+  "limitations": "Same real NAC stereo DTM and M150368601 orthophoto as local 512m crop, nearest resampled from native 2m to 4m visual context, original datum and stretch retained. Entire 2.048km crop 100% valid, no claim elsewhere. Non-playable beyond original 512m collision/source boundaries. No Apollo hardware or exact footprints reconstructed.",
+  "files": {
+    "height.bin": {
+      "bytes": 1048576,
+      "sha256": "1e5396a2d72989dc510fbf220ec4da645d061c3c72ccdde0eb2e42aa65a1e9c2"
+    },
+    "ortho.webp": {
+      "bytes": 127050,
+      "sha256": "1db3ee9bca802d4aacc9be9e7ea47cfdd92b6c8da57c23e8d39001dd8ffef67e"
+    }
+  }
+}
