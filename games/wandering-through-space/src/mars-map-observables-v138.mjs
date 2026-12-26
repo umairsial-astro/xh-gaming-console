@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic} from './mars-geodesic-flight-v133.mjs';
-import {activeGroundFrame,activeGroundCoordinates,activeGroundOffset,groundCoordinates} from './mars-ground-frame-v134.mjs';
+import {activeGroundFrame,activeGroundCoordinates,activeGroundOffset,groundCoordinates,groundOffset} from './mars-ground-frame-v134.mjs';
 import {galeCoordinates,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
 import {playableCoverageAt} from './gale-wide-height-v126.mjs';
 import {HERITAGE_SITES} from './mars-heritage-state-v136.mjs';
@@ -8,9 +8,13 @@ import {isLocalSpace} from './local-space-state-v105.mjs';
 export const NASA_LANDING_SITE_SOURCE='https://www.giss.nasa.gov/tools/mars24/help/landers.html';
 const historic=(name,lat,lon,year,id)=>Object.freeze({name,lat,lon,year,id,approximate:true});
 export const MARS_HISTORICAL_SITES=Object.freeze([
- ...HERITAGE_SITES.map(s=>Object.freeze({name:s.id==='bradbury-landing'?'Curiosity / Bradbury':'Perseverance / Jezero',lat:s.lat,lon:s.lon,year:Number(s.date.slice(-4)),id:s.id,approximate:false})),
+ ...HERITAGE_SITES.map(s=>Object.freeze({name:s.id==='bradbury-landing'?'Curiosity / Bradbury':'Perseverance / Jezero',lat:s.lat,lon:s.lon,year:Number(s.date.slice(-4)),id:s.id,short:s.short,approximate:false})),
  historic('Viking 1',22.27,-47.95,1976,'viking-1'),historic('Viking 2',48.27,134.28,1976,'viking-2'),historic('Pathfinder',19.47,-33.25,1997,'pathfinder'),historic('Spirit',-14.57,175.48,2004,'spirit'),historic('Opportunity',-1.95,-5.53,2004,'opportunity'),historic('Phoenix',68.22,-125.75,2008,'phoenix'),historic('InSight',4.50,135.62,2018,'insight')
 ]);
+// Real historical records are fixed by source latitude/longitude; no stored tile offsets.
+// Rounded GISS records are chart-reference markers, not exact local objects.
+export function projectHistoricalRecord(site,frame=activeGroundFrame()){if(!site||!Number.isFinite(site.lat+site.lon)||Math.abs(site.lat)>90)return null;const xy=groundOffset(frame,site.lat,site.lon);return xy&&xy.every(Number.isFinite)?{...site,x:xy[0],z:xy[1]}:null;}
+export function chartHistoricalRecords({frame=activeGroundFrame(),includeRounded=true}={}){return MARS_HISTORICAL_SITES.filter(s=>includeRounded||!s.approximate).map(s=>projectHistoricalRecord(s,frame)).filter(Boolean);}
 const wrap=lon=>((lon+180)%360+360)%360-180;
 export function mapProject(lat,lon,W,H){return [(wrap(lon)+180)/360*W,(90-Math.max(-90,Math.min(90,lat)))/180*H];}
 export function fitGlobalViewport(W,H){const width=Math.min(W,H*2),height=width/2;return{x:(W-width)/2,y:(H-height)/2,width,height};}

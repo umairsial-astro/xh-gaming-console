@@ -31,6 +31,6 @@ export function frameMoonCockpit(rec,camera,s,input={},dt=.033,time=0){
  // remains behind the fitted existing canopy, not a composited scenery image.
  ship.visible=false;actor.visible=!!posed;actor.userData.moonShadowActive=false;
  if(posed)applyAstronautFPP({root:actor,camera,enabled:true});
- rec.active=true;updateDisplays(rec,s,time);view.scene.updateMatrixWorld(true);return true;
+ rec.active=true;view.scene.userData.cabinExposureActive=true;updateDisplays(rec,s,time);view.scene.updateMatrixWorld(true);return true;
 }
-export function detachMoonCockpit(rec,camera,{dispose=false}={}){if(!rec)return;const {view,cabin}=rec;if(rec.active){const actor=view.astronaut;applyAstronautFPP({root:actor,camera,enabled:false});view.scene.add(actor);actor.visible=false;view.ship.visible=true;rec.active=false;}cabin.visible=false;if(dispose&&!rec.disposed){rec.disposed=true;cabin.userData.interior.disposed=true;cabin.removeFromParent();clearScene(cabin);}}
+export function detachMoonCockpit(rec,camera,{dispose=false}={}){if(!rec)return;const {view,cabin}=rec;if(rec.active){const actor=view.astronaut;applyAstronautFPP({root:actor,camera,enabled:false});view.scene.add(actor);actor.visible=false;view.ship.visible=true;rec.active=false;}cabin.visible=false;view.scene.userData.cabinExposureActive=false;if(dispose&&!rec.disposed){rec.disposed=true;cabin.userData.interior.disposed=true;cabin.removeFromParent();clearScene(cabin);}}

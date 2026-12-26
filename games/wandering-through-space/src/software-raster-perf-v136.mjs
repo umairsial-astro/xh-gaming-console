@@ -1,3 +1,4 @@
+import {cabinExposureContext,cabinExposureMesh,cabinExposureMaterial,cabinReflectedLight} from './cabin-exposure-v144.mjs';
 import {atlasUV} from './mars-orbit-detail-v123.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {terrainHeight} from './surface-physics-core-mars-v118.mjs';
@@ -178,14 +179,14 @@ export class SoftwareRaster {
   // Render opaque near-to-far to reject hidden fragments early; translucent
   // presentation slices are composited far-to-near after the opaque depth pass.
   const entries=[],center=new T.Vector3(),cpuLamps=[];
-  scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
+  scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye)});});
-  const interior=scene.userData.interiorActive===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
+  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   for(const {o,d:distance2} of entries){
    const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
    if(!material?.visible||material.isShaderMaterial)continue;
-   const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
+   const cabinTone=cabinExposureMesh(o,exposure)&&cabinExposureMaterial(material);const localInterior=exposure.active?cabinExposureMesh(o,exposure):interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
    const receive=material.userData.receiverTerrain,pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    const transformKey=cache.transformKey,wm=o.matrixWorld.elements,cm=viewMat.elements;
@@ -203,7 +204,7 @@ export class SoftwareRaster {
    const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
    if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
    const tang=nTex?g.attributes.tangent:null;
-   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,interior]:null;
+   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone]:null;
    const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
    if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length)cache.shadeSignature=null;}
    const shadeRevision=cache.shadeRevision;
@@ -247,10 +248,11 @@ export class SoftwareRaster {
     if(material.side===T.DoubleSide&&normal.dot(view)<0)normal.negate();
     vcv.setRGB(1,1,1);if(vc&&material.vertexColors)vcv.setRGB(vc.getX(i),vc.getY(i),vc.getZ(i));
     const em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
-    let local=0;if(pbr&&interior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz;if(dist<64){const attenuation=1-dist/64;local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04,dist)));}}}
-    if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,interior,glass,half,vcv,local,interior&&cpuLamps.length>0);
+    let local=0;if(pbr&&localInterior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz,radius=localInterior&&exposure.active?8*lamp.scale:8;if(dist<radius*radius){const attenuation=1-dist/(radius*radius);local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04*(localInterior&&exposure.active?lamp.scale**2:1),dist)));}}}
+    if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,localInterior,glass,half,vcv,local,localInterior&&cpuLamps.length>0);
     else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
     const contact=rockContacts?.length?geologyVertexContact(rockContacts,world.x,world.z,sun,day):1;
+    if(cabinTone){lit[0]=cabinReflectedLight(lit[0]);lit[1]=cabinReflectedLight(lit[1]);lit[2]=cabinReflectedLight(lit[2]);}
     const r=srgb(lit[0]*contact+(em?.r||0)*emission),gg=srgb(lit[1]*contact+(em?.g||0)*emission),bb=srgb(lit[2]*contact+(em?.b||0)*emission);
     const f=material.fog!==false?1-Math.exp(-Math.pow(Math.max(depth,0)*fogDensity,2)):0;
     let u=u0,v=v0;

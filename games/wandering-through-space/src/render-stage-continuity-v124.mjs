@@ -1,3 +1,4 @@
+import {withCabinExposure} from './cabin-exposure-v144.mjs';
 import {RenderStage as Base,clearScene} from './render-stage-v051.mjs';
 import {paintMarsSky as paintSky} from './mars-sky-raster-v135.mjs';
 import {SoftwareRaster} from './software-raster-perf-v136.mjs';
@@ -14,7 +15,7 @@ export class RenderStage extends Base{
   this.host.dataset.cpuResolution=w+'x'+h;
  }
  draw(scene,camera,now=performance.now()){
-  const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
+  const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{if(this.renderer)withCabinExposure(scene,camera,()=>super.draw(scene,camera,now));else super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
   this.lastAdapt??=now;if(now-this.lastAdapt<750)return;this.lastAdapt=now;
   const min=this.quality==='high'?600:this.quality==='low'?360:480,max=this.quality==='high'?1000:this.quality==='low'?560:760;
   if(this.drawMs>105)this.cpuWidth=Math.max(min,Math.round(this.cpuWidth*.83));else if(this.drawMs<45)this.cpuWidth=Math.min(max,this.cpuWidth+40);

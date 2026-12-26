@@ -1,5 +1,6 @@
 import {SurfaceWorld as Base} from './surface-world-dock-slab-v131.mjs';
 import {HERITAGE_SITES,projectHeritage,heritageSites,nearestHeritage,exhibitActive} from './mars-heritage-state-v136.mjs';
+import {chartHistoricalRecords} from './mars-map-observables-v138.mjs';
 import {updateHeritage,releaseHeritage} from './mars-heritage-art-v136.mjs';
 import {ENV,terrainHeight,currentTarget} from './surface-physics-machinery-mars-v124.mjs';
 import {mapSpec,projectRadar,setWaypoint} from './radar-mars-v119.mjs';
@@ -7,18 +8,18 @@ import {isLocalSpace} from './local-space-state-v105.mjs';
 const $=id=>document.getElementById(id);
 function el(name,text){const n=document.createElement(name);if(text!==undefined)n.textContent=text;return n;}
 function surfaceMap(m){return !isLocalSpace(m)&&!m.surface?.interior;}
-export function drawHeritagePins(canvas,m,large,mode){if(!surfaceMap(m))return;const ctx=canvas?.getContext('2d');if(!ctx?.arc||!ctx?.save||!ctx?.strokeText)return;const W=canvas.width,H=canvas.height,{half,cx,cz,yaw}=mapSpec(m,large,mode),scale=Math.min(W,H)/(2*half),side=Math.min(W,H)/2-8;ctx.save();for(const site of heritageSites()){
+export function drawHeritagePins(canvas,m,large,mode){if(!surfaceMap(m))return;const ctx=canvas?.getContext('2d');if(!ctx?.arc||!ctx?.save||!ctx?.strokeText)return;const W=canvas.width,H=canvas.height,{half,cx,cz,yaw,regional}=mapSpec(m,large,mode),scale=Math.min(W,H)/(2*half),side=Math.min(W,H)/2-8;ctx.save();for(const site of chartHistoricalRecords({includeRounded:!!regional})){
  const [x,y]=projectRadar(site.x,site.z,cx,cz,yaw,scale,W,H);
  if(large?Math.abs(x-W/2)>side||Math.abs(y-H/2)>side:Math.hypot(x-W/2,y-H/2)>side)continue;
- ctx.beginPath();ctx.arc(x,y,large?5:3,0,Math.PI*2);ctx.fillStyle='#e5b677';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#101010';ctx.stroke();
- if(large){const label=site.short;ctx.font='600 11px system-ui';ctx.textAlign=x>W*.65?'right':'left';const tx=x+(x>W*.65?-8:8);ctx.lineWidth=3;ctx.strokeStyle='#151617';ctx.strokeText(label,tx,y-6);ctx.fillStyle='#f5dfbd';ctx.fillText(label,tx,y-6);}
+ ctx.beginPath();ctx.arc(x,y,large?5:3,0,Math.PI*2);ctx.fillStyle='#e5b677';ctx.lineWidth=site.approximate?1.8:1.4;if(!site.approximate)ctx.fill();ctx.strokeStyle=site.approximate?'#e5b677':'#101010';ctx.stroke();
+ if(large){const label=site.approximate?'~ '+site.name:site.short||site.name;ctx.font='600 11px system-ui';ctx.textAlign=x>W*.65?'right':'left';const tx=x+(x>W*.65?-8:8);ctx.lineWidth=3;ctx.strokeStyle='#151617';ctx.strokeText(label,tx,y-6);ctx.fillStyle='#f5dfbd';ctx.fillText(label,tx,y-6);}
  }ctx.restore();}
 export class SurfaceWorld extends Base{
  historicalTarget(){const m=this.m,s=m.surface;if(!surfaceMap(m)||s.rover?.driving||s.flight?.piloting||s.flight?.preparing||currentTarget(m))return null;return nearestHeritage(m.player.positionM,8);}
  cameraFrame(t=0,input=this.input()){super.cameraFrame(t,input);if(!this.disposed)updateHeritage(this,terrainHeight);}
  map(c,large){super.map(c,large);if(this.atlasBridge?.active)return;drawHeritagePins(c,this.m,large,this.mapMode);}
  updateWaypoint(){super.updateWaypoint();this.updateHeritageList();}
- updateHeritageList(){const m=this.m,label=$('waypoint-label');if(!label?.parentElement)return;let section=this._heritageList;if(!section){section=el('details');section.id='mars-history-sites';section.style.cssText='margin:8px 0;padding:8px;background:#151719;border:1px solid #353a3e;border-radius:7px';section.append(el('summary','Historical NASA landing sites'));const caption=el('p','Actual historical touchdown coordinates. Mark to explore in the game; no live rover tracking.');caption.style.cssText='font-size:12px;color:#c8d0d2;margin:6px 0';section.append(caption);
+ updateHeritageList(){const m=this.m,label=$('waypoint-label');if(!label?.parentElement)return;let section=this._heritageList;if(!section){section=el('details');section.id='mars-history-sites';section.style.cssText='margin:8px 0;padding:8px;background:#151719;border:1px solid #353a3e;border-radius:7px';section.append(el('summary','Historical NASA landing sites'));const caption=el('p','Two precise historical touchdown records below. Regional charts also show rounded NASA GISS locations (~ hollow markers), not local objects or live rover positions. Mark precise records to explore in the game.');caption.style.cssText='font-size:12px;color:#c8d0d2;margin:6px 0';section.append(caption);
   for(const site of HERITAGE_SITES){const row=el('div');row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0';const text=el('span',site.name+' · '+site.date+(site.model?' · educational display':' · historical location only'));text.style.cssText='flex:1;min-width:150px;font-size:12px';const b=el('button','Set waypoint');b.type='button';b.className='map-clear';b.style.minHeight='40px';b.setAttribute('aria-label','Set waypoint to '+site.name);b.addEventListener('click',()=>this.markHeritage(site));row.append(text,b);section.append(row);}
   label.parentElement.append(section);this._heritageList=section;
  }section.hidden=!surfaceMap(m)||!!this.atlasBridge?.active;}

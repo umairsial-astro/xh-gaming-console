@@ -11,7 +11,7 @@ import {requestSurveyorGalley} from './surveyor-galley-v132.mjs';
 import {requestSurveyorLocker} from './surveyor-locker-v136.mjs';
 import {canWalkMoonCabin} from './moon-cabin-state-v142.mjs';
 const V=new T.Vector3(),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-export function detachMoonCabinWalk(rec,camera){if(!rec?.cabinWalkActive)return;const {view,cabin}=rec,actor=view.astronaut;applyAstronautFPP({root:actor,camera,enabled:false});view.scene.add(actor);actor.visible=false;view.ship.visible=true;cabin.visible=false;rec.cabinWalkActive=false;rec.cabinLast=null;}
+export function detachMoonCabinWalk(rec,camera){if(!rec?.cabinWalkActive)return;const {view,cabin}=rec,actor=view.astronaut;applyAstronautFPP({root:actor,camera,enabled:false});view.scene.add(actor);actor.visible=false;view.ship.visible=true;cabin.visible=false;rec.cabinWalkActive=false;rec.cabinLast=null;view.scene.userData.cabinExposureActive=false;}
 export function frameMoonCabinWalk(rec,camera,s,settings,dt=.033,t=performance.now()){
  if(!rec?.source||!s.cabin)return false;const {view,cabin,source}=rec,ship=view.ship,actor=view.astronaut,c=s.cabin;
  cabin.position.copy(ship.position).add(new T.Vector3(0,ACCESS.sillY,0).applyQuaternion(ship.quaternion));cabin.quaternion.copy(ship.quaternion).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),Math.PI));cabin.visible=true;cabin.add(actor);cabin.updateMatrixWorld(true);syncDoors(cabin,{surface:{shipDoors:c.doors,shipDoorProgress:c.progress}});
@@ -29,5 +29,5 @@ export function frameMoonCabinWalk(rec,camera,s,settings,dt=.033,t=performance.n
  const eyeLocal=seat?cabin.worldToLocal(actor.localToWorld(astronautEyeLocal(actor)||new T.Vector3(0,1.6,0))):new T.Vector3(c.x,1.65,c.z),dir=new T.Vector3(-Math.sin(c.yaw)*Math.cos(c.pitch),Math.sin(c.pitch),-Math.cos(c.yaw)*Math.cos(c.pitch));
  let fpp=first||seat;let origin=eyeLocal.clone(),target=eyeLocal.clone().add(dir);
  if(!fpp){const pos=new T.Vector3(c.x,1.9,c.z),back=new T.Vector3(Math.sin(c.yaw),0,Math.cos(c.yaw));for(let d=.8;d>=.35;d-=.15){const candidate=pos.clone().addScaledVector(back,d);if(Array.from({length:9},(_,i)=>i/8).every(k=>canWalkMoonCabin(c,pos.x+(candidate.x-pos.x)*k,pos.z+(candidate.z-pos.z)*k))){origin=candidate;target.set(c.x,1.25,c.z);break;}}if(origin===eyeLocal||origin.distanceTo(eyeLocal)<.01)fpp=true;}
- camera.position.copy(cabin.localToWorld(origin));camera.up.set(0,1,0);camera.lookAt(cabin.localToWorld(target));camera.near=fpp?.016:.08;camera.fov=camera.aspect<.8?80:69;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);applyAstronautFPP({root:actor,camera,enabled:fpp});rec.cabinWalkActive=true;rec.cabinFpp=fpp;view.scene.updateMatrixWorld(true);return true;
+ camera.position.copy(cabin.localToWorld(origin));camera.up.set(0,1,0);camera.lookAt(cabin.localToWorld(target));camera.near=fpp?.016:.08;camera.fov=camera.aspect<.8?80:69;camera.updateProjectionMatrix();camera.updateMatrixWorld(true);applyAstronautFPP({root:actor,camera,enabled:fpp});rec.cabinWalkActive=true;rec.cabinFpp=fpp;view.scene.userData.cabinExposureActive=true;view.scene.updateMatrixWorld(true);return true;
 }

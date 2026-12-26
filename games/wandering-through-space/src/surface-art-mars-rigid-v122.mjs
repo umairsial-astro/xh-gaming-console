@@ -17,6 +17,14 @@ export const MARDI_TILE_METRES=.448; // 896 source pixels × NASA 0.5mm image sc
 const CTX_EDGE=11856,OLD_EXTENT=11400;
 const C=REGION.tileM,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const low=new T.Color(0xb6aa91),high=new T.Color(0xe4d9bf),slopeColor=new T.Color(0xad987b);
+// Geographic containment is identical after rebase; only the old native CTX UVs
+// require the original chart. Whole tile must fit source coverage, not its centre.
+export function selectMappedTerrainSource(bounds){
+ const [l,t,r,b]=bounds,edge=Math.max(...bounds.map(Math.abs));
+ if(!activeGroundFrame()&&edge<=CTX_EDGE)return edge>608?'ctx':false;
+ const points=[[l,t],[l,b],[r,t],[r,b],[(l+r)/2,(t+b)/2]],a=GALE_ATLAS;
+ return points.every(([x,z])=>{const q=activeGroundCoordinates(x,z);return Math.min(q.longitudeDeg-a.west,a.east-q.longitudeDeg,q.latitudeDeg-a.south,a.north-q.latitudeDeg)>.05;})?'atlas':'global';
+}
 export function rockMix(normalY,x,z){const slope=smooth((.94-normalY)/.31),variation=.16*terrainTone(x,z);return clamp(slope*(.60+variation),0,.76);}
 export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=false,chunkLocal=false}={}){
  if(![4,8,16].includes(segments))throw new Error('Regional tile resolution must divide 16');
@@ -54,7 +62,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false}={}){
    requestGlobal();return {material:globalMat,mapped:'global'};
  }
  });
- const tiles=new Map();let key='',frameRevision=-1; const MACRO=4*C;
+ const tiles=new Map();let key='',frameRevision=-1,streamNeeded=false; const MACRO=4*C;
  function applyStreamTile(t,mosaic){if(t.mapped!=='atlas'&&t.mapped!=='global')return;const fallback=t.mapped==='global'?globalMat:atlasMat;
   if(t.streamKey===mosaic?.key)return;
   const geom=t.root.geometry,a=geom.attributes.terrainCliffUV,p=geom.attributes.position;
@@ -63,18 +71,16 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false}={}){
   for(let i=0;i<p.count;i++){const geo=activeGroundCoordinates(p.getX(i)+t.root.position.x,p.getZ(i)+t.root.position.z),q=ctxMosaicUV(mosaic.bounds,geo.latitudeDeg,geo.longitudeDeg);if(!q){if(t.streamKey&&t.sourceUV){a.array.set(t.sourceUV);a.needsUpdate=true;t.root.material=fallback;t.streamKey=null;}return;}uv[i*2]=q[0];uv[i*2+1]=q[1];}
   t.sourceUV??=a.array.slice();a.array.set(uv);a.needsUpdate=true;t.root.material=streamMat;t.streamKey=mosaic.key;
  }
- if(onlineCTX===true&&typeof Image!=='undefined'&&typeof document!=='undefined')streamer=createCTXStreamer({onReady(mosaic){if(!ground.parent){streamer?.dispose();return;}attachTerrainBlend(streamMat,mosaic.texture,{optical:true});for(const t of tiles.values())applyStreamTile(t,mosaic);},onStatus(text){scene.userData.continentalOptical=text;}});
+ if(onlineCTX===true&&typeof Image!=='undefined'&&typeof document!=='undefined')streamer=createCTXStreamer({onReady(mosaic){if(!ground.parent){streamer?.dispose();return;}attachTerrainBlend(streamMat,mosaic.texture,{optical:true});if(groundFrameRevision()===frameRevision)for(const t of tiles.values())applyStreamTile(t,mosaic);},onStatus(text){scene.userData.continentalOptical=text;}});
  function dispose(t){ground.remove(t.root);t.root.geometry.dispose();}
  function make(v){const chunkLocal=true;const root=new T.Mesh(regionTile(v.ix,v.iz,v.res,{size:v.size,edgeSegments:v.size===C?16:64,mapped:v.mapped,chunkLocal}),v.mapped==='atlas'?atlasMat:v.mapped==='global'?globalMat:v.mapped?mappedMat:mat);if(chunkLocal)root.position.set(v.ix*v.size,0,v.iz*v.size);root.receiveShadow=true;ground.add(root);const tile={root,...v,chunkLocal};if(streamer?.current)applyStreamTile(tile,streamer.current);return tile;}
- function sourceType(ix,iz,size){if(activeGroundFrame())return 'global';const edge=Math.max(Math.abs(ix*size),Math.abs((ix+1)*size),Math.abs(iz*size),Math.abs((iz+1)*size));if(edge<=CTX_EDGE)return edge>608?'ctx':false;
- const geo=activeGroundCoordinates((ix+.5)*size,(iz+.5)*size),b=GALE_ATLAS;
- // Never stretch regional edge pixels across the rest of Mars.
- const distance=Math.min(geo.longitudeDeg-b.west,b.east-geo.longitudeDeg,geo.latitudeDeg-b.south,b.north-geo.latitudeDeg);
- return distance>.05?'atlas':'global';}
+ function sourceType(ix,iz,size){return selectMappedTerrainSource([ix*size,iz*size,(ix+1)*size,(iz+1)*size]);}
  function updateLOD(x,z,altitude=0){
-  const rev=groundFrameRevision();if(rev!==frameRevision){for(const t of tiles.values())dispose(t);tiles.clear();key='';frameRevision=rev;}
+  const rev=groundFrameRevision();if(rev!==frameRevision){for(const t of tiles.values())dispose(t);tiles.clear();key='';streamNeeded=false;frameRevision=rev;}
   const remote=!!activeGroundFrame();geology.root.visible=!remote;if(!remote)geology.update(x,z);else scene.userData.astraGeologyOccluders=[];horizon.update(x,z,altitude);
-  const tx=Math.floor(x/C),tz=Math.floor(z/C),mx=Math.floor(x/MACRO),mz=Math.floor(z/MACRO),radius=altitude>80?(software?4:5):(software?2:3),k=tx+':'+tz+':'+radius;if(k===key)return;key=k;
+  const tx=Math.floor(x/C),tz=Math.floor(z/C),mx=Math.floor(x/MACRO),mz=Math.floor(z/MACRO),radius=altitude>80?(software?4:5):(software?2:3),k=tx+':'+tz+':'+radius;
+  // Pump while stationary too: the request throttle/retry window can expire without a terrain LOD change. CTX selection always uses canonical geographic position.
+  if(k===key){if(streamer&&streamNeeded){const geo=activeGroundCoordinates(x,z);streamer.update(geo.latitudeDeg,geo.longitudeDeg);}return;}key=k;
   const want=new Map(),lim=ENV.extentM/MACRO;
   for(let iz=mz-radius;iz<=mz+radius;iz++)for(let ix=mx-radius;ix<=mx+radius;ix++){
    if(ix< -lim||ix>=lim||iz< -lim||iz>=lim)continue;
@@ -84,7 +90,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false}={}){
   }
   for(const [id,t] of tiles)if(!want.has(id)||want.get(id).res!==t.res){dispose(t);tiles.delete(id);}
   for(const [id,v] of want)if(!tiles.has(id))tiles.set(id,make(v));
-  if([...want.values()].some(v=>v.mapped==='ctx'))requestMapped();if([...want.values()].some(v=>v.mapped==='atlas'))requestAtlas();if([...want.values()].some(v=>v.mapped==='global'))requestGlobal();if([...want.values()].some(v=>v.mapped==='atlas'||v.mapped==='global')){const geo=activeGroundCoordinates(x,z);streamer?.update(geo.latitudeDeg,geo.longitudeDeg);}
+  if([...want.values()].some(v=>v.mapped==='ctx'))requestMapped();if([...want.values()].some(v=>v.mapped==='atlas'))requestAtlas();if([...want.values()].some(v=>v.mapped==='global'))requestGlobal();streamNeeded=[...want.values()].some(v=>v.mapped==='atlas'||v.mapped==='global');if(streamNeeded&&streamer){const geo=activeGroundCoordinates(x,z);streamer.update(geo.latitudeDeg,geo.longitudeDeg);}
   scene.userData.refinedTiles=[...tiles.values()].filter(t=>t.size===C&&t.res===16).length;scene.userData.regionTiles=tiles.size;scene.userData.regionMacroTiles=[...tiles.values()].filter(t=>t.size===MACRO).length;scene.userData.regionExtent=ENV.extentM*2;scene.userData.groundFrameRevision=frameRevision;scene.userData.terrainSeams='shared 2.375m edge lattice; chunk-local geometry in continental region; near 38m / distant 152m';scene.userData.terrainSource=remote?'NASA global MOLA4 / native 14.8km, interpolated source ground; no mapped individual rocks':'USGS measured local; NASA MOLA 463m Gale / 1.85km continental / 14.8km broad (interpolated)';
  }
  updateLOD(0,0);
