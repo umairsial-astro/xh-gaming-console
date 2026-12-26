@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from '../vendor/three/three.module.min.js';
-import {materialPixels,ridgeHeight,fitHand,noise} from '../src/surface-art.mjs';
-import {makeCrew,poseCrew} from '../src/crew-art-v04.mjs';
-import {triangleTextureTransform} from '../src/render-stage-v04.mjs';
+import {materialPixels,ridgeHeight,fitHand,noise} from '../src/surface-art-v041.mjs';
+import {makeCrew,poseCrew} from '../src/crew-art-v041.mjs';
+import {triangleTextureTransform} from '../src/render-stage-v041.mjs';
 import {SurfaceAudio,noiseBuffer} from '../src/surface-audio.mjs';
 test('original tile deterministic, repeatable across seam and valid normal map',()=>{
  const a=materialPixels(32),b=materialPixels(32);assert.deepEqual(a.color,b.color);assert.equal(a.normal.length,32*32*4);assert.ok(new Set(a.color).size>40);assert.ok(a.normal.every(v=>v>=0&&v<=255));assert.ok(Math.abs(noise(1.3,2.5,4)-noise(5.3,2.5,4))<1e-12);
@@ -31,5 +31,5 @@ test('audio gesture starts original breath, gait emits steps, paused/destroy han
  let a=new SurfaceAudio({sound:true,masterVolume:45});assert.equal(a.ctx,null);a.activate();assert.ok(a.ctx);assert.ok(started>=1);for(let i=0;i<12;i++)a.update(.1,{speed:1.55,grounded:true,oxygen:90});assert.ok(a.events>0);a.update(0,{paused:true});assert.equal(a.breath.gain.value,0);a.destroy();assert.equal(closed,1);assert.equal(a.ctx,null);
 });
 test('actual decimated NASA reference has finite aligned geometry, no textures and correct scale',async()=>{
- const {makeEMU}=await import('../src/nasa-emu-v04.mjs'),g=await makeEMU();let n=0;g.traverse(o=>{if(o.isMesh){n+=o.geometry.index.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));assert.equal(o.material.map,null);}});assert.equal(n,14081);const b=new T.Box3().setFromObject(g);assert.ok(b.max.y-b.min.y>1.8&&b.max.y-b.min.y<2.1);
+ const {makeEMU}=await import('../src/nasa-emu-v041.mjs'),g=await makeEMU();let n=0;g.traverse(o=>{if(o.isMesh){n+=o.geometry.index.count/3;assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));assert.equal(o.material.map,null);}});assert.equal(n,18000);const b=new T.Box3().setFromObject(g);assert.ok(b.max.y-b.min.y>1.8&&b.max.y-b.min.y<2.1);
 });
