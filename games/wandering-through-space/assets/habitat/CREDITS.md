@@ -1,0 +1,3 @@
+# Astra habitat
+Original supplied model: [HAB – Mars Desert Research Station](https://sketchfab.com/3d-models/hab-mars-desert-research-station-5c1f4c9726754652946098616b7614a1) by The Mars Society, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Adapted from the user-supplied mesh via Astra: converted, reduced, retextured, and augmented with an original fictional walkable extension, lighting, integrated six movable doors and game collision. The original photogrammetric scan stays non-walkable scenery; the connected extension is fictional. The high and low native mesh/texture resources are lazy-loaded only when the habitat is deployed/selected. No claim of an actual NASA habitat blueprint.

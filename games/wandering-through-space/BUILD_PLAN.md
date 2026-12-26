@@ -138,3 +138,7 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 ### 0.10.4 Local space
 - Independent optional launch from piloting mode, explicit return, reserved supply handling, separate space scene, return anchor map and exact coordinate restoration. Time/scale intentionally compressed, unknown world remains fictional.
 - Preserve previous hull, doors, rover, textures and local controls. Check actual desktop and touch interface, pause/save and resume, return to interactive terrain. Carrier docking/hangar is a separate next milestone.
+
+### 0.10.5 Astra habitat
+- Same physical source-adapted HAB model for external and internal views, fictional six-room wing, six authored movable hatches, pressure/dynamic collision, grade and anchor, and persistent survival resources.
+- Verify native model load, actual deployment, outer hatch traversal, chamber/inner hatch, room interactions, save/resume and exit. Do not claim verified physical mobile GPU or real MDRS measured interiors.
