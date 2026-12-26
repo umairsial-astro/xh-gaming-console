@@ -1,3 +1,6 @@
+import {syncNativeMachineRoom} from './native-machine-room-v138.mjs';
+import {requestSurveyorGalley,updateSurveyorGalley} from './surveyor-galley-v132.mjs';
+import {requestSurveyorLocker,updateSurveyorLocker} from './surveyor-locker-v136.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeLocalOrbitView,releaseLocalOrbit} from './local-space-art-v105.mjs';
 import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor} from './astra-original-carrier-v116.mjs';
@@ -84,7 +87,14 @@ export function frameCarrierView(view,w,t,input){
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
  if(view.hover)poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001});
- if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});}
+ if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
+ // Same original source cabinetry while docked; carrier's preexisting
+ // interaction state is unchanged, so these displays honestly remain read-only.
+ const local={kind:'ship',x:s.cabinX,z:s.cabinZ};
+ syncNativeMachineRoom(T,cabin,'ship',{interior:local,mission:m,dt:w.frameDt,software:w.software,quality:w.settings.quality,interactive:false,isDisposed:()=>view.disposed||w.disposed});
+ if(local.z>.72||cabin.userData.interior.galley){requestSurveyorGalley(cabin,SHIP_DECK.racks,{interactive:false});updateSurveyorGalley(cabin,m);}
+ if(local.z>1.38||cabin.userData.interior.locker){requestSurveyorLocker(cabin,SHIP_DECK.racks,{interactive:false});updateSurveyorLocker(cabin,m);}
+ }
  else{view.scene.add(c,w.player);if(view.cabin)view.cabin.visible=false;}
  c.up.copy(up);c.near=.045;c.far=700;c.fov=walk?69:60;c.updateProjectionMatrix();w.hand.visible=w.dash.visible=w.flightDash.visible=false;
  view.scene.userData.interiorActive=walk;w._astraCameraClipped=false;

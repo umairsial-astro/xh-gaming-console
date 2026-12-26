@@ -190,7 +190,11 @@ export class SoftwareRaster {
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    const transformKey=cache.transformKey,wm=o.matrixWorld.elements,cm=viewMat.elements;
    const sameTransform=!!transformKey&&transformKey.position===p&&transformKey.version===p.version&&transformKey.W===W&&transformKey.H===H&&transformKey.fx===fx&&transformKey.fy===fy&&transformKey.near===camera.near&&transformKey.far===camera.far&&transformKey.second===!!second&&wm.every((v,i)=>v===transformKey.wm[i])&&cm.every((v,i)=>v===transformKey.cm[i]);
-   if(!sameTransform){cache.transformKey={position:p,version:p.version,W,H,fx,fy,near:camera.near,far:camera.far,second:!!second,wm:wm.slice(),cm:cm.slice()};cache.transformRevision=revision;}
+   if(!sameTransform){
+    const key=transformKey||{wm:new Float64Array(16),cm:new Float64Array(16)};
+    key.position=p;key.version=p.version;key.W=W;key.H=H;key.fx=fx;key.fy=fy;key.near=camera.near;key.far=camera.far;key.second=!!second;key.wm.set(wm);key.cm.set(cm);cache.transformKey=key;cache.transformRevision=revision;
+    cache.candidateIndices=null;
+   }
    const transformRevision=cache.transformRevision;
    const positions=!p.isInterleavedBufferAttribute&&!p.normalized&&p.itemSize===3?p.array:null,indexArray=ind&&!ind.isInterleavedBufferAttribute&&!ind.normalized&&ind.itemSize===1?ind.array:null;
    const normals=n&&!n.isInterleavedBufferAttribute&&!n.normalized&&n.itemSize===3?n.array:null,uvs=uv&&!uv.isInterleavedBufferAttribute&&!uv.normalized&&uv.itemSize===2?uv.array:null;
@@ -199,8 +203,8 @@ export class SoftwareRaster {
    const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
    if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
    const tang=nTex?g.attributes.tangent:null;
-   const shadeSignature=[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,interior];
-   const mayReuseShade=sameTransform&&!rockContacts?.length&&!cpuLamps.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
+   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,interior]:null;
+   const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
    if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length)cache.shadeSignature=null;}
    const shadeRevision=cache.shadeRevision;
    const plen=second?12:9,me=o.matrixWorld.elements,ve=viewMat.elements,terrainFast=receive&&material.side!==T.DoubleSide&&me[0]===1&&me[5]===1&&me[10]===1&&me[1]===0&&me[2]===0&&me[4]===0&&me[6]===0&&me[8]===0&&me[9]===0;
@@ -256,7 +260,7 @@ export class SoftwareRaster {
    // Cache only geometry/frustum/backface/viewport survivors; never cache a
    // depth test or visibility affected by another moving model.
    const reused=sameTransform&&cache.candidateSide===material.side&&cache.candidateIndex===ind&&cache.candidateIndexVersion===(ind?.version||0)&&cache.candidateIndices?.length>=0;
-   const candidates=reused?cache.candidateIndices:[],end=reused?candidates.length:Math.floor(count/3),remember=!reused;
+   const remember=sameTransform&&!reused,candidates=reused?cache.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
    for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
     let A=projected[ai],B=projected[bi],C=projected[ci];
     if(A&&B&&C){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;

@@ -1,3 +1,4 @@
+import {activeGroundFrame} from './mars-ground-frame-v134.mjs';
 // Geometry from original Astra assets, placed as illustrative gameplay on the
 // measured Gale topography. These are not mapped or observed individual rocks.
 import oldCatalog from '../assets/geology/catalog.mjs';
@@ -55,7 +56,7 @@ function cell(ix,iz){
  }
  const result=Object.freeze(list);cache.set(key,result);if(cache.size>CACHE_MAX)cache.delete(cache.keys().next().value);return result;
 }
-export function geologySitesNear(x,z,radius=100){
+export function geologySitesNear(x,z,radius=100){if(activeGroundFrame())return [];
  if(![x,z,radius].every(Number.isFinite)||radius<0)return [];
  // Static legacy anchors remain stable. Beyond that only adjacent cells read;
  // art and collision query the same hash/terrain-generated descriptors.

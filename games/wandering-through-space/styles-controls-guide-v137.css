@@ -25,13 +25,13 @@
 @media(orientation:landscape) and (max-height:540px){html[data-mobile-landscape=true] #guide .guide-scroll .archive-body{grid-template-columns:minmax(110px,.8fr) minmax(150px,1.35fr) minmax(130px,1fr)}html[data-mobile-landscape=true] #guide .guide-scroll .object-info{grid-column:auto}html[data-mobile-landscape=true] #guide .archive-header #guide-atmosphere{font-size:11px;padding:5px 8px}}
 @media(orientation:landscape) and (max-height:330px) and (max-width:580px){html[data-mobile-landscape=true] #guide .guide-scroll .archive-body{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)}html[data-mobile-landscape=true] #guide .guide-scroll .object-info{grid-column:1/-1}}
 /* Actual existing key mappings retain their input handlers. Add visible words to changing touch action glyphs. */
-#world-hud .touch-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:3px}
-#world-hud .touch-actions button .hud-icon{width:19px;height:19px;flex:0 0 19px}
-#world-hud .touch-actions button::after{font-size:8px;letter-spacing:0;font-weight:750;text-align:center;line-height:1;color:inherit;white-space:nowrap}
-#world-hud .touch-actions button[aria-label="Sprint"]::after{content:'RUN'}
-#world-hud .touch-actions button[aria-label="Jump"]::after{content:'JUMP'}
-#world-hud .touch-actions button[aria-label*="Brake" i]::after{content:'BRAKE'}
-#world-hud .touch-actions button[aria-label*="ascend" i]::after{content:'UP'}
-#world-hud .touch-actions button[aria-label*="descend" i]::after{content:'DOWN'}
-#world-hud .touch-actions button[aria-label*="cruise" i]::after{content:'CRUISE'}
-#world-hud .touch-actions button[aria-label*="boost" i]::after{content:'BOOST'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:3px}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button .hud-icon{width:19px;height:19px;flex:0 0 19px}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button::after{font-size:8px;letter-spacing:0;font-weight:750;text-align:center;line-height:1;color:inherit;white-space:nowrap}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label="Sprint"]::after{content:'RUN'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label="Jump"]::after{content:'JUMP'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label*="Brake" i]::after{content:'BRAKE'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label*="ascend" i]::after{content:'UP'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label*="descend" i]::after{content:'DOWN'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label*="cruise" i]::after{content:'CRUISE'}
+html[data-mobile-landscape=true] body[data-screen=crash] #world-hud .touch-actions button[aria-label*="boost" i]::after{content:'BOOST'}

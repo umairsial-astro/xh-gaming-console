@@ -1,0 +1,19 @@
+import {activeGroundFrame,activateGroundFrame,makeGroundFrame,normalizeGroundFrame,groundCoordinates,groundRadial,canonicalPose,poseInFrame,rebaseGround,remoteSourceHeight,GROUND_FRAME} from './mars-ground-frame-v134.mjs';
+import {GALE_SITE,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
+import {geodesicCoordinates,normalizeGeodesic} from './mars-geodesic-flight-v133.mjs';
+import {expandedGaleHeight} from './gale-wide-height-v126.mjs';
+const finite=(v,d=0)=>Number.isFinite(v)?v:d;
+// Only callable at the actual manual source-ground handoff. Does not initiate
+// descent, set a destination, or bypass ownership. Old story data untouched.
+export function prepareRemoteLanding(m,{anchorGroundM,ceilingM=170}={}){const q=m?.manualSpace,f=m?.surface?.flight;if(!q?.geodesic||!m.spaceTravel||!f?.piloting||m.carrierVisit||m.planetExpedition||m.vehicleControl?.owner!=='surveyor')return {ok:false,reason:'Surveyor manual flight required'};const s=normalizeGeodesic(q.geodesic);if(!s)return {ok:false,reason:'Invalid canonical position'};if(!Number.isFinite(anchorGroundM))return {ok:false,reason:'Preserved departure source elevation required'};
+ const frame=makeGroundFrame(s),ground=remoteSourceHeight(frame,0,0,expandedGaleHeight),absolute=anchorGroundM+q.positionM[1],agl=absolute-ground;if(!(agl>=-.001&&agl<=ceilingM+.001))return {ok:false,reason:'Continue actual manual descent',clearanceM:agl};
+ const g=geodesicCoordinates(s),old=galeLocalOffset(g.latitudeDeg,g.longitudeDeg);return {ok:true,frame,geo:g,clearanceM:agl,groundM:ground,absoluteM:absolute,originalChartLocation:old};}
+export function commitRemoteLanding(m,plan){if(!plan?.ok)return false;const q=m.manualSpace,f=m.surface.flight,p=m.player;if(!q?.geodesic||m.vehicleControl?.owner!=='surveyor'||!f?.piloting)return false;
+ // Canonical reference is persisted with the mission. Story/hab/rover fields
+ // retain their original Gale coordinates, inventory and history unchanged.
+ m.groundFrame=normalizeGroundFrame(plan.frame);activateGroundFrame(m.groundFrame);m.surface.rover.driving=false;
+ Object.assign(f,{x:0,z:0,altitudeM:Math.max(0,plan.clearanceM),heading:q.heading,piloting:true,landing:false,preparing:false,vx:q.velocityGameMps[0],vz:q.velocityGameMps[2],speedMps:Math.hypot(q.velocityGameMps[0],q.velocityGameMps[2]),climbMps:q.velocityGameMps[1],yawRate:-q.yawRate,bank:Math.max(-.28,Math.min(.28,q.bank/.16)),pitch:q.pitch,cameraDistanceM:q.cameraDistanceM});
+ p.positionM=[0,plan.absoluteM,0];p.yawRad=q.cameraMode==='first-person'?q.heading+Math.PI-(m.spaceTravel.lookYaw||0):q.cameraYaw;p.pitchRad=q.cameraMode==='first-person'?(m.spaceTravel.lookPitch||0):q.cameraElevation-.36;p.bodyYawRad=p.yawRad;m.surface.interior=null;delete m.spaceTravel;delete m.manualSpace;m.phase='surface';return true;}
+export function activateMissionGround(m){return activateGroundFrame(m?.groundFrame||null);}
+export function rebaseRemoteGround(m,{heading=m?.surface?.flight?.heading??0,cameraYaw=m?.player?.yawRad??0,allowHome=false,toHome=false}={}){const f=m.surface.flight,p=m.player,old=normalizeGroundFrame(m.groundFrame);if(!old&&!allowHome)return null;const pose={x:p.positionM[0],z:p.positionM[2],y:p.positionM[1],heading,cameraYaw,vx:finite(f.vx),vz:finite(f.vz)};const next=toHome?{frame:null,canonical:canonicalPose(old,pose),pose:poseInFrame(null,canonicalPose(old,pose))}:rebaseGround(old,pose),ship=canonicalPose(old,{x:f.x,z:f.z,y:0,heading:f.heading,cameraYaw:p.yawRad,vx:f.vx,vz:f.vz}),newShip=poseInFrame(next.frame,ship);if(!newShip||!next.pose)return null;m.groundFrame=next.frame;activateGroundFrame(next.frame);p.positionM=[next.pose.x,next.pose.y,next.pose.z];p.yawRad=next.pose.cameraYaw;p.bodyYawRad=next.pose.cameraYaw;Object.assign(f,{x:newShip.x,z:newShip.z,heading:newShip.heading,vx:newShip.vx,vz:newShip.vz});return next;}
+export function canonicalWaypoint(frame,x,z){return {version:1,radial:groundRadial(frame,x,z).toArray()};}

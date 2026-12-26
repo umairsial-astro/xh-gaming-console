@@ -1,3 +1,5 @@
+import {activeGroundFrame} from './mars-ground-frame-v134.mjs';
+import {globalHandoffPose} from './mars-ground-handoff-v137.mjs';
 import {globalFlightFrame} from './mars-geodesic-flight-v133.mjs';
 import {CONTINENTAL} from './mars-global-source-v129.mjs';
 import {expandedGaleHeight,REGION_PLAYABLE} from './gale-wide-height-v126.mjs';
@@ -16,7 +18,7 @@ export function sourceLocalPoint(x,z,yM=0){
  return eastUpSouth(new T.Vector3(r*Math.cos(lat)*Math.sin(lon),r*Math.sin(lat),r*Math.cos(lat)*Math.cos(lon)));
 }
 export function manualPlanetFrame(m,q){
- const a=m.spaceTravel.anchor,x=a.x+q.positionM[0],z=a.z+q.positionM[2],h=terrainHeight(a.x,a.z);if(m.manualSpace?.geodesic)return {...globalFlightFrame(m.manualSpace.geodesic,h+q.positionM[1]),anchorGround:h,absoluteX:x,absoluteZ:z,globalFlight:true};const point=sourceLocalPoint(x,z,h+q.positionM[1]);
+ const a=m.spaceTravel.anchor,x=a.x+q.positionM[0],z=a.z+q.positionM[2],h=Number.isFinite(a.sourceGroundM)?a.sourceGroundM:terrainHeight(a.x,a.z);if(m.manualSpace?.geodesic){const d=globalHandoffPose(m,terrainHeight);return {...globalFlightFrame(m.manualSpace.geodesic,h+q.positionM[1]),anchorGround:h,absoluteX:d?.ready?d.xy[0]:x,absoluteZ:d?.ready?d.xy[1]:z,groundReady:!!d?.ready,rotationY:d?.rotationY||0,globalFlight:true};}const point=sourceLocalPoint(x,z,h+q.positionM[1]);
  const radial=sourceLocalPoint(x,z,0).normalize(),east=sourceLocalPoint(x+1,z,0).sub(sourceLocalPoint(x-1,z,0));east.addScaledVector(radial,-east.dot(radial)).normalize();
  const south=new T.Vector3().crossVectors(east,radial).normalize();
  const basis=new T.Matrix4().set(east.x,east.y,east.z,0,radial.x,radial.y,radial.z,0,south.x,south.y,south.z,0,0,0,0,1);
@@ -26,9 +28,9 @@ export function manualPlanetFrame(m,q){
 function localXY(lat,lon){return galeLocalOffset(lat,lon);}
 export function orbitalElevation(grid,lat,lon,wide=null){
  const [x,z]=localXY(lat,lon),r=Math.max(Math.abs(x),Math.abs(z)),mola=grid?sampleElevation(grid,lat,lon):SITE.datum;
- let h=mola;const extended=expandedGaleHeight(x,z);if(extended!==null){const sourceHeight=r<=REGION_PLAYABLE.extentM?terrainHeight(x,z):extended;h+=(SITE.datum+sourceHeight-h)*smooth((REGION_PLAYABLE.extentM+80000-r)/80000);}
+ let h=mola;const extended=expandedGaleHeight(x,z);if(extended!==null){const sourceHeight=r<=REGION_PLAYABLE.extentM&&!activeGroundFrame()?terrainHeight(x,z):extended;h+=(SITE.datum+sourceHeight-h)*smooth((REGION_PLAYABLE.extentM+80000-r)/80000);}
  if(wide){const w=wide.heightAt(x,z);if(w!==null){const [L,T,R,B]=wide.meta.heightBoundsRelativeM,k=smooth(Math.min(x-L,R-x,z-T,B-z)/900);h+=(w+SITE.datum-h)*k;}}
- const v=measuredGaleHeight(x,z);if(v!==null){const y=r<=608?terrainHeight(x,z):v,edge=smooth((750-r)/FADE);h+=(SITE.datum+y-h)*edge;}
+ const v=measuredGaleHeight(x,z);if(v!==null){const y=r<=608&&!activeGroundFrame()?terrainHeight(x,z):v,edge=smooth((750-r)/FADE);h+=(SITE.datum+y-h)*edge;}
  return h;
 }
 // Exact old UV geometry convention. Dense near Gale and intermediate wide region;

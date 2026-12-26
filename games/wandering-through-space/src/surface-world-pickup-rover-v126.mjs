@@ -1,5 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {SurfaceWorld as Base} from './surface-world-rover-v125.mjs';
+import {inventoryFeedback} from './inventory-ui-v138.mjs';
 import {SITES,currentTarget,interact,terrainHeight} from './surface-physics-machinery-mars-v124.mjs';
 import {PickupTransaction,IDLE_INPUT,seatGroundItem} from './pickup-transaction-v126.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
@@ -33,7 +34,7 @@ export class SurfaceWorld extends Base{
  nextGesture(){if(this.pickupBusy())return;return super.nextGesture();}
  spaceCommand(){if(this.pickupBusy())return;return super.spaceCommand();}
  travelCommand(){if(this.pickupBusy())return;return super.travelCommand();}
- toggle(wanted){if(this._loadingPickup&&wanted)this._loadingPickup=null;if(this._pickup&&wanted){this.cancelPickup('Pickup cancelled · object returned');}return super.toggle(wanted);}
+ toggle(wanted){if(this._loadingPickup){this._loadingPickup=null;inventoryFeedback(this,'Pending supply pickup cancelled · no stock transferred.',{global:true});}if(this._pickup&&wanted){this.cancelPickup('Pickup cancelled · object returned');}return super.toggle(wanted);}
  cancelPickup(message){const p=this._pickup;this._pickup=null;this._loadingPickup=null;if(p){p.cancel();if(p.temporary)clearScene(p.item);this.finishPickupPose();this.release();this.syncObjects();this.updateHUD();if(message)this.onNotice(message);}}
  finishPickupPose(){const st=this.player?.userData.userRig?.astraMotion;if(st){st.pendingAction=null;st.transition=null;st.current='idle';st.time=0;st.from=null;st.fade=1;}if(this.player)this.player.userData.motionClip='idle';}
  cameraFrame(t=0,input=this.input()){
@@ -45,12 +46,12 @@ export class SurfaceWorld extends Base{
   if(result){if(result.ok)this.audio?.pickupContact?.();this._pickup=null;if(p.temporary)clearScene(p.item);this.finishPickupPose();this.release();this.syncObjects();this.updateHUD();this.onNotice(result.message||'Pickup complete');}
  }
  updateHUD(){const b=$('world-interact');if(this._pickupHudDisabled){b.disabled=false;this._pickupHudDisabled=false;}super.updateHUD();if(!this._pickup){this.stage.host.dataset.pickupPhase='idle';return;}b.hidden=false;b.disabled=true;this._pickupHudDisabled=true;$('interaction-text').textContent=this._pickup.phase==='carry'?'STORING IN BACKPACK…':'REACHING FOR OBJECT…';$('equipped-label').textContent=this._pickup.phase==='carry'?'OBJECT IN HAND':'REACHING';$('equipped-card').setAttribute('aria-label',this._pickup.phase==='carry'?'Physical object in hand; storing in backpack':'Reaching for physical object');this.stage.host.dataset.pickupPhase=this._pickup.phase;}
- equipmentRows(){const rows=super.equipmentRows();for(const [i,id] of ['tank','water','ration','patches','med'].entries()){const btn=[...rows[i].querySelectorAll('button')].find(b=>b.textContent==='Pack');if(!btn)continue;const b=btn.cloneNode(true);btn.replaceWith(b);b.addEventListener('click',()=>this.packPhysical(id));}return rows;}
+ equipmentRows(snapshot){return super.equipmentRows(snapshot);}
  async packPhysical(id){
-  if(this.pickupBusy())return;const target=currentTarget(this.m),m=this.m,c=m.surface.interior;if(!c||!this.canPickup()){this.onNotice('Stand safely near the supply station');return;}
+  if(this.pickupBusy())return;const target=currentTarget(this.m),m=this.m,c=m.surface.interior;if(!c||!this.canPickup()){inventoryFeedback(this,'Stand safely near the supply station');return;}
   // Dry-run the actual finite transfer on a detached copy, then commit ONLY at clip finish.
-  const preview=packEquipment(cloneMission(m),id,target);if(!preview.ok){this.onNotice(preview.message);return;}
-  const token={};this._loadingPickup=token;let item,temp=false;
+  const preview=packEquipment(cloneMission(m),id,target);if(!preview.ok){inventoryFeedback(this,preview.message);this.inventory();return;}
+  const token={};this._loadingPickup=token;inventoryFeedback(this,'Preparing physical supply pickup · no stock transferred yet.');if(this.overlay==='inventory')this.inventory();let item,temp=false;
   try{const fixtures=this.hab?.userData.equipmentFixtures?.userData.items;
    if(c.kind==='hab'){const key=id==='tank'?(fixtures?.tankR.visible?'tankR':'tankL'):id;item=fixtures?.[key];if(!item?.visible)item=null;}
    if(!item){item=await loadEquipment(id,{T,quality:'low',software:this.software});temp=true;if(this.disposed||this._loadingPickup!==token){clearScene(item);return;}
@@ -63,7 +64,7 @@ export class SurfaceWorld extends Base{
    this._loadingPickup=null;item.updateWorldMatrix(true,true);const local=this.player.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3()));
    const clip=local.y<.72?'pickup':'tool_use';
    this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:1.20,contactRadius:.028,adaptive:true,temporary:temp,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
-  }catch(e){if(temp&&item){item.removeFromParent();clearScene(item);}this._loadingPickup=null;this.onNotice('Could not reach the physical supply. Try again closer to the station.');}
+  }catch(e){if(temp&&item){item.removeFromParent();clearScene(item);}if(this._loadingPickup!==token)return;this._loadingPickup=null;inventoryFeedback(this,'Could not reach the physical supply. Try again closer to the station.');if(this.overlay==='inventory')this.inventory();}
  }
  destroy(){this.cancelPickup();return super.destroy();}
 }

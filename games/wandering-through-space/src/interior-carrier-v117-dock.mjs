@@ -138,7 +138,7 @@ export function makeInterior(kind,software=false){
  box(hinge,amber,.084,1.11,.78,.038,.22,.053);sign(root,'AIRLOCK / EXIT',x+.07,2.03,z,.88,.115,Math.PI/2,'#473623','#fff2d5');
  hinge.userData.openProgress=0;
 
- for(const f of d.racks)addFurniture(root,f,materials,software,displays);
+ for(const f of d.racks)if(!['diagnostics','science','ship-oxygen','water','food','ship-locker'].includes(f.id))addFurniture(root,f,materials,software,displays);
  s.add(new T.HemisphereLight(0xf2f4ea,0x747c80,1.7),new T.AmbientLight(0xe8e9e6,.55));s.userData.sunDirection=new T.Vector3(.12,.94,.23).normalize();
  s.userData.interior={kind:'ship',root,doors,airlock:hinge,displays,terminal:displays.find(t=>t.label==='MISSION CONTROL')?.info,materialState:'Original connected deck geometry'};
  if(typeof Image!=='undefined'){import('../assets/ship/alloy-plate-albedo-v062.mjs').then(m=>new Promise((res,rej)=>new T.TextureLoader().load(m.default,res,undefined,rej))).then(t=>{if(s.userData.interior.disposed){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,3);floor.map=t;floor.color.set(0x9ea3a2);floor.needsUpdate=true;const wallMap=t.clone();wallMap.repeat.set(1,1);wallMap.needsUpdate=true;panel.map=wallMap;panel.color.set(0xe3e5e0);panel.needsUpdate=true;s.userData.interior.materialState='AmbientCG CC0 metal plate / original connected crew deck';}).catch(()=>{});}

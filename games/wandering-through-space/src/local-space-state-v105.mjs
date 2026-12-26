@@ -23,7 +23,7 @@ export function restoreLocalSpace(m,{extentM=Infinity,ceilingM=170}={}){
  const min=LOCAL_SPACE.minLaunchAltitudeM,max=LOCAL_SPACE.stagingAltitudeM;
  const maxDuration=old.phase==='ascent'?LOCAL_SPACE.ascentRealSeconds:LOCAL_SPACE.descentRealSeconds;
  const s={version:1,worldId:m.worldId,phase:old.phase,
-  anchor:{x:a.x,z:a.z,altitudeM:a.altitudeM,heading:wrap(a.heading),playerYaw:wrap(a.playerYaw),playerPitch:clamp(a.playerPitch,-1.4,1.4)},
+  anchor:{x:a.x,z:a.z,altitudeM:a.altitudeM,heading:wrap(a.heading),playerYaw:wrap(a.playerYaw),playerPitch:clamp(a.playerPitch,-1.4,1.4),...(Number.isFinite(a.sourceGroundM)?{sourceGroundM:a.sourceGroundM}:{}),groundFrame:a.groundFrame||null},
   legRealSeconds:clamp(finite(old.legRealSeconds,0),0,maxDuration),
   legDurationSeconds:clamp(finite(old.legDurationSeconds,maxDuration),1,maxDuration),
   startAltitudeM:clamp(finite(old.startAltitudeM,a.altitudeM),a.altitudeM,max),

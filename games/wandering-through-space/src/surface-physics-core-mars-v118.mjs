@@ -1,4 +1,5 @@
 import {heritageBlocked} from './mars-heritage-state-v136.mjs';
+import {activeGroundFrame,remoteSourceHeight,homeLocationInActive} from './mars-ground-frame-v134.mjs';
 import {GALE_SITE,measuredGaleHeight} from './gale-measured-terrain-v118.mjs';
 import {ATMOSPHERE} from './atmosphere-survival-mars-v119.mjs';
 import {geologyBlocked,configureGeologyField} from './astra-geology-layout-v127.mjs';
@@ -8,7 +9,7 @@ import {initAccess,accessReady,stairLane,stairHeight,accessLocal,accessWorld,ACC
 import {REGION_PLAYABLE as REGION,expandedGaleHeight} from './gale-wide-height-v126.mjs';
 // Local Mars source geometry, rounded Gale representative site; survival remains game simulation.
 export const ENV=Object.freeze({id:'mars',legacyWorldId:'unknown-world-01',gravityMps2:ATMOSPHERE.gravityMps2,temperatureK:ATMOSPHERE.referenceTemperatureK,pressurePa:ATMOSPHERE.referencePressurePa,solarDaySeconds:ATMOSPHERE.solarDaySeconds,radiusM:ATMOSPHERE.radiusM,playClockRate:ATMOSPHERE.playClockRate,oxygenEVASeconds:6*3600,extentM:REGION.extentM,terrainSegments:REGION.segments,terrainSource:'USGS Gale local 2/12m + NASA MOLA 128ppd Gale and 32ppd continental',site:GALE_SITE});
-export const SITES=Object.freeze({ship:{x:-2,z:-12,r:6.8,name:'Surveyor'},rover:{x:-10,z:-3,r:3.24,name:'Rover'},kit:{x:4,z:-6,r:.7,name:'Supply crate'},hab:{x:13,z:-12,r:3.8,name:'Habitat deployment site'}});
+const homeSite=(x,z,r,name)=>Object.freeze({get x(){return homeLocationInActive(x,z).x;},get z(){return homeLocationInActive(x,z).z;},r,name});export const SITES=Object.freeze({ship:homeSite(-2,-12,6.8,'Surveyor'),rover:homeSite(-10,-3,3.24,'Rover'),kit:homeSite(4,-6,.7,'Supply crate'),hab:homeSite(13,-12,3.8,'Habitat deployment site')});
 export const ROVER=Object.freeze({radiusM:3.24,visualWidthM:3.520,visualLengthM:4.846,visualHeightM:2.998,maxSpeedMps:2.70,reverseMps:1.2,cabinReserveSeconds:6*3600});
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const f=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
@@ -16,7 +17,7 @@ const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
 export function shipSite(m){const f=m.surface?.flight;return {...SITES.ship,x:Number.isFinite(f?.x)?f.x:SITES.ship.x,z:Number.isFinite(f?.z)?f.z:SITES.ship.z,yaw:Number.isFinite(f?.heading)?f.heading:.14};}
 export function shipLocal(site,x,z){const dx=x-site.x,dz=z-site.z,c=Math.cos(site.yaw),a=Math.sin(site.yaw);return [dx*c-dz*a,dx*a+dz*c];}
 export function shipBlocked(site,x,z,pad=.28){const [lx,lz]=shipLocal(site,x,z);return (lx/(3.16+pad))**2+(lz/(6.67+pad))**2<1;}
-export function roverSite(m){const r=m.surface?.rover;return {...SITES.rover,x:r?.x??SITES.rover.x,z:r?.z??SITES.rover.z};}
+export function roverSite(m){const r=m.surface?.rover;if(activeGroundFrame()){const p=homeLocationInActive(r?.x??-10,r?.z??-3);return {...SITES.rover,x:p.x,z:p.z};}return {...SITES.rover,x:r?.x??SITES.rover.x,z:r?.z??SITES.rover.z};}
 export function roverState(m){return m.surface.rover;}
 function canRoverMove(m,x,z){
  if(heritageBlocked(m,x,z,ROVER.radiusM+.3,m.surface.rover?.x,m.surface.rover?.z))return false;
@@ -28,13 +29,13 @@ function canRoverMove(m,x,z){
 function normalizeRover(m){
  const s=m.surface,value=s.rover&&typeof s.rover==='object'?s.rover:{};
  const r={x:f(value.x,SITES.rover.x),z:f(value.z,SITES.rover.z),yawRad:wrap(f(value.yawRad,.45)),speedMps:0,chargePercent:clamp(f(value.chargePercent,100),0,100),cabinReserveSeconds:clamp(f(value.cabinReserveSeconds,ROVER.cabinReserveSeconds),0,ROVER.cabinReserveSeconds),driving:value.driving===true,wheelTravelM:f(value.wheelTravelM,0),steerRad:clamp(f(value.steerRad,0),-.48,.48),tracks:Array.isArray(value.tracks)?value.tracks.filter(t=>t&&Number.isFinite(t.x)&&Number.isFinite(t.z)&&Number.isFinite(t.yawRad)&&Math.abs(t.x)<=L&&Math.abs(t.z)<=L).slice(-180).map(t=>({x:t.x,z:t.z,yawRad:wrap(t.yawRad)})):[]};
- if(!canRoverMove(m,r.x,r.z)){r.x=SITES.rover.x;r.z=SITES.rover.z;r.yawRad=.45;}
+ if(activeGroundFrame())r.driving=false;else if(!canRoverMove(m,r.x,r.z)){r.x=SITES.rover.x;r.z=SITES.rover.z;r.yawRad=.45;}
  s.rover=r;return r;
 }
 export function rawTerrain(x,z){
  // Existing physical playfield remains inside complete USGS context coverage.
  // The only local grading is the explicitly game-built level habitat foundation.
- const y=expandedGaleHeight(x,z);if(y===null)return NaN;
+ const frame=activeGroundFrame();if(frame)return remoteSourceHeight(frame,x,z,expandedGaleHeight);const y=expandedGaleHeight(x,z);if(y===null)return NaN;
  return habTerrainGrade(SITES.hab,x,z,y);
 }
 const L=ENV.extentM,N=ENV.terrainSegments,DX=2*L/N;

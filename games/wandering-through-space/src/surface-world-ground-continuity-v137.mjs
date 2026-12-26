@@ -1,0 +1,13 @@
+import {galeLocalOffset} from './gale-measured-terrain-v118.mjs';
+import {SITES,terrainHeight,ENV} from './surface-physics-core-mars-v118.mjs';
+import {SurfaceWorld as Base} from './surface-world-mars-heritage-v136.mjs';
+import {activateGroundFrame,activeGroundFrame,groundFrameRevision,activeGroundCoordinates} from './mars-ground-frame-v134.mjs';
+import {rebaseRemoteGround} from './mars-ground-mission-v134.mjs';
+import {isLocalSpace} from './local-space-state-v105.mjs';
+export class SurfaceWorld extends Base{
+ constructor(root,mission,settings,events){activateGroundFrame(mission.pendingGroundReady&&mission.manualSpace?.geodesic?mission.pendingGroundFrame:mission.groundFrame);super(root,mission,settings,events);this._wasRemote=!!mission.groundFrame;}
+ restoreHomeObjects(){if(this.rover)this.rover.visible=true;if(this.trackLayer)this.trackLayer.visible=true;if(this.hab){this.hab.position.set(SITES.hab.x+34,0,SITES.hab.z);this.hab.visible=!!this.m.surface.habDeployed;}if(this.crate){this.crate.position.set(SITES.kit.x,terrainHeight(SITES.kit.x,SITES.kit.z),SITES.kit.z);this.crate.visible=!this.m.surface.kitRecovered;}if(this.beacon){this.beacon.position.set(SITES.hab.x,terrainHeight(SITES.hab.x,SITES.hab.z),SITES.hab.z);this.beacon.visible=!this.m.surface.habDeployed;}}
+ cameraFrame(t=0,input=this.input()){if(this.m.pendingGroundReady&&!this.m.pendingGroundFrame)this.restoreHomeObjects();super.cameraFrame(t,input);if(!isLocalSpace(this.m)){const remote=!!activeGroundFrame();if(remote){for(const o of [this.rover,this.hab,this.crate,this.beacon,this.trackLayer])if(o)o.visible=false;this.stage.host.dataset.groundReference='NASA MOLA4 global source / 14.8km native, interpolated';}else if(this._wasRemote){this.restoreHomeObjects();this.stage.host.dataset.groundReference='Gale source chart';}this._wasRemote=remote;}}
+ stepSimulation(input,dt){const e=super.stepSimulation(input,dt);const p=this.m.player.positionM,f=this.m.surface.flight;if(!isLocalSpace(this.m)&&!this.m.surface.interior&&(f.piloting||Math.hypot(f.x-p[0],f.z-p[2])<10000)){const remote=!!activeGroundFrame(),geo=activeGroundCoordinates(p[0],p[2]),home=galeLocalOffset(geo.latitudeDeg,geo.longitudeDeg),toHome=remote&&Math.hypot(...home)<100000,edge=!remote&&Math.max(Math.abs(p[0]),Math.abs(p[2]))>ENV.extentM-200;if(toHome||edge||remote&&Math.hypot(p[0],p[2])>100000){const changed=rebaseRemoteGround(this.m,{allowHome:edge,toHome});if(changed&&f.piloting)f.altitudeM=Math.max(0,this.m.player.positionM[1]-terrainHeight(f.x,f.z));this.landscape.updateLOD(this.m.player.positionM[0],this.m.player.positionM[2],f.altitudeM);this.updateWaypoint();}}return e;}
+ destroy(){super.destroy();activateGroundFrame(null);}
+}
