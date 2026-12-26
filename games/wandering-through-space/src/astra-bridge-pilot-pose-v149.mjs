@@ -1,3 +1,4 @@
+import {astraBridgeAnimatedGripFrames} from './astra-bridge-controls-v153.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {poseAstraClip} from './antropik-motion-v113.mjs';
 import {applyAstronautFPP,astronautEyeLocal} from './astronaut-fpp-v117.mjs';
@@ -51,14 +52,14 @@ export function poseAstraBridgeActor(actor,root,control,time,lookYaw=0,lookPitch
  // seated lean closes the surveyed low-profile joystick reach without scaling.
  const pivot=joint(rig,0),lean=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),BRIDGE_SEAT.lean);
  transformTree(rig,1,pivot,lean);transformTree(rig,17,pivot,lean);
- const targets=control.userData.bridgeSourceGripCenters||(control.userData.bridgeSourceGripCenters=bridgeSourceGrips(control));
+ const animated=astraBridgeAnimatedGripFrames(control),targets=animated||control.userData.bridgeSourceGripCenters||(control.userData.bridgeSourceGripCenters=bridgeSourceGrips(control));
  if(!targets||targets.some(v=>!v))return false;
  const metrics=[];for(const side of [-1,1]){
   const positive=side>0,shoulder=positive?24:48,elbow=positive?25:49,wrist=positive?27:51,knuckle=positive?29:53,src=targets[positive?1:0],center=src.center.clone().sub(actor.position);
-  const outward=new T.Vector3(side,0,0),up=new T.Vector3(0,1,0),forward=new T.Vector3(0,0,1),g={center,up,outward,forward}; 
-  const offset=joint(rig,knuckle).sub(joint(rig,wrist)).multiplyScalar(.72),targetPalm=center.clone().addScaledVector(outward,.035).addScaledVector(up,.039).addScaledVector(forward,-.012),targetWrist=targetPalm.clone().sub(offset);
+  const qGrip=src.q||new T.Quaternion(),outward=src.outward||new T.Vector3(side,0,0),up=src.up||new T.Vector3(0,1,0),forward=src.forward||new T.Vector3(0,0,1),g={center,up,outward,forward}; 
+  const offset=joint(rig,knuckle).sub(joint(rig,wrist)).multiplyScalar(.72).applyQuaternion(qGrip),targetPalm=center.clone().addScaledVector(outward,.035).addScaledVector(up,.039).addScaledVector(forward,-.012),targetWrist=targetPalm.clone().sub(offset);
   const oldQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[wrist]))),aLen=joint(rig,shoulder).distanceTo(joint(rig,elbow))+joint(rig,elbow).distanceTo(joint(rig,wrist));
-  solveArm(rig,shoulder,elbow,wrist,targetWrist);const nextQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[wrist])));transformTree(rig,wrist,joint(rig,wrist),oldQ.multiply(nextQ.invert()));
+  solveArm(rig,shoulder,elbow,wrist,targetWrist);const nextQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[wrist])));transformTree(rig,wrist,joint(rig,wrist),qGrip.clone().multiply(oldQ).multiply(nextQ.invert()));
   const radii=closeSourceFingers(rig,positive,g);const palm=joint(rig,wrist).add(offset),errorM=palm.distanceTo(targetPalm),length=joint(rig,shoulder).distanceTo(joint(rig,elbow))+joint(rig,elbow).distanceTo(joint(rig,wrist));
   metrics.push({side,errorM,palm:palm.toArray(),center:center.toArray(),lengthErrorM:Math.abs(aLen-length),fingerRadii:radii});
  }

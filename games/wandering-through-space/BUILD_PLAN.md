@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: verified development build 0.10.44; 0.10.45 Astra wayfinding and pilot HUD under integration. Do not register a game card until release gates are met.
+Status: verified development build 0.10.45; 0.10.46 native Astra control articulation under integration. Do not register a game card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
