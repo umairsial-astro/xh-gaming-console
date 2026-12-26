@@ -8,7 +8,7 @@ import {syncVehicleOwner,authorizeVehicleDock,canRequestVehicleDock,bridgePilotA
 const $=id=>document.getElementById(id);
 const noWalk={forward:0,right:0,strafe:0,jump:false,sprint:false};
 export class SurfaceWorld extends Base{
- ensureOwner(){if(!this._vehicleOwnerInitialized){this._vehicleOwnerInitialized=true;return syncVehicleOwner(this.m,{allowLegacy:true,restore:true});}return syncVehicleOwner(this.m);}
+ ensureOwner(){if(!this._vehicleOwnerInitialized){this._vehicleOwnerInitialized=true;return syncVehicleOwner(this.m,{allowLegacy:true,restore:!this._resumeInMemory});}return syncVehicleOwner(this.m);}
  initCarrier(){this.ensureOwner();return super.initCarrier();}
  manualFlight(){this.ensureOwner();return super.manualFlight();}
  async startCarrier(){this.ensureOwner();this.ensureManual();if(this.overlay||!canRequestVehicleDock(this.m)){this.onNotice('Surveyor remains in manual control. Reach the actual dock approach and release thrust before E docking.');return;}if(this._ownerDockRequest||this._carrierLoad)return;

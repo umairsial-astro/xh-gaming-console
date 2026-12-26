@@ -1,3 +1,4 @@
+import {anchorAftExhaust} from './ship-flight-effects-v124.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {makeLocalOrbitView,attachOrbitModel,frameLocalOrbit,releaseLocalOrbit} from './local-space-art-v105.mjs';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -9,7 +10,7 @@ export {makeLocalOrbitView};
 export function attachTravelOrbitModel(view,source){clearFX(view);return attachOrbitModel(view,source);}
 export function releaseTravelOrbit(view,camera){clearFX(view);releaseLocalOrbit(view,camera);}
 function makeFX(view,localFX){
- if(!localFX?.aftAnchored||!view.shipAnchor.children[0]?.children[0])return null;
+ if(!anchorAftExhaust(localFX)||!view.shipAnchor.children[0]?.children[0])return null;
  const clone=view.shipAnchor.children[0].children[0],group=new T.Group();group.name='Anchored illustrated aft flame / cinematic ascent';clone.add(group);
  const geometry=new T.PlaneGeometry(1,1),jets=[],cores=[];
  for(const source of localFX.aft){

@@ -1,6 +1,7 @@
 import {SurfaceWorld as Base} from './surface-world-ground-continuity-v137.mjs';
 import {drawMarsContextMap} from './mars-context-map-v138.mjs';
 import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance} from './mars-map-observables-v138.mjs';
+import {elevationTierAtGeo,opticalAtCurrentTile,globalMapPixelM,ctxCoverageStatus} from './mars-coverage-v143.mjs';
 import {activeGroundFrame,groundFrameRevision} from './mars-ground-frame-v134.mjs';
 import {HERITAGE_SITES,projectHeritage} from './mars-heritage-state-v136.mjs';
 import {releaseHeritage} from './mars-heritage-art-v136.mjs';
@@ -45,9 +46,11 @@ export class SurfaceWorld extends Base{
   this.atlasBridge?.refreshContext?.();
  }
  updateMapSourceCue(global,local){const label=$('waypoint-label');if(!label?.parentElement)return;let cue=this._mapSourceCue;if(!cue){cue=document.createElement('p');cue.id='mars-map-source-observables';cue.style.cssText='font-size:12px;line-height:1.5;color:#bbc8cb;margin:8px 0;padding:8px;background:#13191c;border-left:2px solid #8c9b9d;border-radius:4px';label.parentElement.insertBefore(cue,label.nextSibling);this._mapSourceCue=cue;}cue.hidden=!global&&!local;if(cue.hidden)return;
-  const g=mapGeoForMission(this.m),wp=waypointObservables(this.m);
-  if(global){cue.textContent='Processed NASA/USGS Viking MDIM2.1 optical mosaic · game copy 2048×1024 (~10.4 km equatorial pixels). Exact source-coordinate display is not terrain resolution. Curiosity/Jezero use precise historic touchdown records; seven other GISS markers are rounded. Historical points are not live rovers.'+(wp?' Saved waypoint '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' reference-sphere arc.':'');return;}
-  const cov=sourceCoverageForGeo(g),s=mapSpec(this.m,true,this.mapMode);cue.textContent='Game location '+coordinateLabel(g)+' · '+cov.source+' · nominal source sample '+fmtDistance(cov.nominalSpacingM)+'. Chart span '+fmtDistance(s.half*2)+'. Grid axes/distances differ from planetary geographic distances; interpolated terrain is not newly measured. Reference arc uses the game Mars source sphere (3,396.19 km radius).';
+  const g=mapGeoForMission(this.m),wp=waypointObservables(this.m),elev=elevationTierAtGeo(g),elevation=elev?'Elevation source at game location: '+elev.label+' · nominal sample '+fmtDistance(elev.spacingM)+'. '+elev.detail:'Elevation source not identified.';
+  const put=value=>{if(cue.textContent!==value)cue.textContent=value;};
+  if(global){put('Global reference image: NASA/USGS Viking MDIM2.1 · game copy 2048×1024 (~'+fmtDistance(globalMapPixelM())+' equatorial pixels), not its 232m source posting. '+elevation+' Historical coordinates are fixed reference records, not live rovers or terrain resolution; seven GISS markers are rounded.'+(wp?' Saved waypoint '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' reference-sphere arc.':'')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true));return;}
+  const s=mapSpec(this.m,true,this.mapMode),f=this.m.surface?.flight,p=this.m.player?.positionM,optical=opticalAtCurrentTile(this.landscape,f?.piloting?f.x:p?.[0],f?.piloting?f.z:p?.[2],g);
+  put('Game location '+coordinateLabel(g)+' · '+elevation+' Optical layer on current ground tile: '+(optical?optical.label+(Number.isFinite(optical.spacingM)?' · ~'+fmtDistance(optical.spacingM)+' equatorial output pixel':'')+'. '+optical.detail:'Not confirmed loaded.')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true)+' Chart span '+fmtDistance(s.half*2)+'. Mesh interpolation and representative materials are not new measurements; geographic reference arc uses the 3,396.19 km game source sphere.');
  }
  updateWaypointHud(){
   const m=this.m,el=$('objective-distance');if(!el?.parentElement)return;

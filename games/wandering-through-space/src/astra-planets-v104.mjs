@@ -53,11 +53,13 @@ export async function decodeHeightPNG(buffer){
 }
 /* Data are pixel-centered: longitude -179.875 east, latitude 89.875 north.
    Seam samples wrap; no navigation-grade claim. Pole values are clamped to nearest rows. */
+const polarMeans=new WeakMap();
+function gridPoleMeans(grid){let m=polarMeans.get(grid);if(m)return m;let n=0,s=0;for(let i=0;i<W;i++){n+=grid.heights[i];s+=grid.heights[(H-1)*W+i];}m=[n/W,s/W];polarMeans.set(grid,m);return m;}
 export function sampleElevation(grid,latDeg,lonDeg){
  if(!grid||grid.width!==W||grid.height!==H||!Number.isFinite(latDeg)||!Number.isFinite(lonDeg)||Math.abs(latDeg)>90)throw Error('Latitude/longitude or grid is invalid');
  const x=wrap(lonDeg+180,360)*4-.5,y=clamp((90-latDeg)*4-.5,0,H-1),ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy;
  const x0=wrap(ix,W),x1=wrap(ix+1,W),y1=Math.min(iy+1,H-1),d=grid.heights;
- return (d[iy*W+x0]*(1-fx)+d[iy*W+x1]*fx)*(1-fy)+(d[y1*W+x0]*(1-fx)+d[y1*W+x1]*fx)*fy;
+ const h=(d[iy*W+x0]*(1-fx)+d[iy*W+x1]*fx)*(1-fy)+(d[y1*W+x0]*(1-fx)+d[y1*W+x1]*fx)*fy,cap=90-.5/4;if(Math.abs(latDeg)<=cap)return h;const t=(Math.abs(latDeg)-cap)/(90-cap),pole=gridPoleMeans(grid)[latDeg>0?0:1];return h+(pole-h)*t;
 }
 export function geoOffset(body,latDeg,lonDeg,eastM,northM){
  if(!body||![latDeg,lonDeg,eastM,northM].every(Number.isFinite)||Math.abs(latDeg)>90)throw Error('Invalid geographic offset');

@@ -80,6 +80,7 @@ export function makeInterior(kind,software=false){
  if(kind!=='ship')return makeHabInterior(kind,software);
  const d=SHIP_DECK,s=new T.Scene(),root=new T.Group();s.add(root);s.name=d.name;s.background=new T.Color(0x101415);root.name='Surveyor original three-room crew deck';
  const materials={panel:mat(0xc4c9c6,.63,.22),frame:mat(0x4e5759,.50,.42),dark:mat(0x252d30,.78,.12),metal:mat(0xa4adab,.39,.65),cloth:mat(0x404f4e,.94,.03),floor:mat(0x777d7c,.83,.09),black:mat(0x171d1d,.84,.12),light:lit(0xeceee0),amber:lit(0xe7b262),green:lit(0x9cd0b8)};
+ materials.panel.userData.cabinPanel=true;materials.light.userData.cabinPracticalLight=true;
  const {panel,frame,dark,metal,floor,light,amber,black}=materials,H=d.height,doors={},displays=[];
  // Build each pressurized compartment as owned geometry, with a genuine
  // opening exactly at each door and tapered pilot envelope.

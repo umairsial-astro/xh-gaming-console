@@ -48,6 +48,15 @@ function measuredAnchors(root){
  }
  return out;
 }
+// The in-space world can be rebuilt directly after Pause, without running a
+// surface flight frame. Measure the same actual source exhaust anchors on demand.
+export function anchorAftExhaust(fx){
+ if(!fx?.root?.userData.hullMesh)return false;
+ if(fx.aftAnchored)return true;
+ const points=measuredAft(fx.root);if(!points)return false;
+ for(let i=0;i<points.length;i++)fx.aft[i].anchor.position.copy(points[i]);
+ fx.aftAnchored=true;return true;
+}
 export function makeFlightEffects(root,scene,software=false){
  const group=new T.Group();group.name='Source-belly emissive plume cards (fictional)';root.add(group);
  const dust=new T.Group();dust.name='Soft translucent airborne exhaust and local ground dust';scene.add(dust);
@@ -85,7 +94,7 @@ export function updateFlightEffects(fx,f,t,terrainHeight,wx,camera){
  if(fx.root.userData.hullMesh&&!fx.anchored){
   const anchors=measuredAnchors(fx.root);if(anchors){for(let i=0;i<anchors.length;i++){fx.jets[i].anchor.position.copy(anchors[i]);fx.jets[i].pivot.position.copy(anchors[i]);}fx.anchored=true;}else fx.group.visible=false;
  }
- if(fx.root.userData.hullMesh&&!fx.aftAnchored){const points=measuredAft(fx.root);if(points){for(let i=0;i<points.length;i++)fx.aft[i].anchor.position.copy(points[i]);fx.aftAnchored=true;}}
+ anchorAftExhaust(fx);
  fx.nozzleGroup.visible=false;fx.group.visible=fx.anchored&&(power>.015||aftPower>.015);fx.dust.visible=fx.anchored&&(power>.025||aftPower>.025||[...fx.motes,...fx.aftMotes].some(m=>m.age<m.life));
  const tiltX=f?.piloting?travel*Math.PI*.5+(1-travel)*clamp((f.pitch||0)*1.8,-.28,.28):0,tiltZ=f?.piloting?(1-travel)*clamp((f.bank||0)*.82,-.24,.24):0;
  for(const j of fx.jets){j.anchor.rotation.set(tiltX,0,tiltZ);j.pivot.rotation.copy(j.anchor.rotation);}
