@@ -1,0 +1,205 @@
+/* Original X HORIZON orbital shell — only main and pause menus. */
+body[data-screen="menu"],body[data-screen="pause-menu"] {
+  --orbital-ink:#f7f7f7; --orbital-muted:#c2c7cb; --orbital-secondary:#969ea5;
+  color:var(--orbital-ink);
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) #app {
+  min-height:100vh; min-height:100svh;
+  background:transparent;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) #stars {background:#06080a}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) #backdrop {
+  background:#06080a; overflow:hidden;
+}
+.menu-orbit,.menu-craft,.pause-scene {
+  position:absolute; inset:0; width:100%;height:100%;object-fit:cover;pointer-events:none;
+  opacity:0; visibility:hidden;
+}
+/* A static source-derived orbital scene, with zero per-frame 3D cost. */
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .menu-orbit{
+  visibility:visible;opacity:1;object-position:54% 55%;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) #menu-globe {
+  display:none;
+}
+body:not(:is([data-screen="menu"],[data-screen="pause-menu"])) .menu-orbit,
+body:not(:is([data-screen="menu"],[data-screen="pause-menu"])) .menu-craft,
+body:not(:is([data-screen="menu"],[data-screen="pause-menu"])) .pause-scene {
+  display:none;
+}
+body[data-screen="menu"] .menu-craft,
+body[data-screen="pause-menu"] #backdrop:not([data-paused-scene="true"]) .menu-craft {
+  visibility:visible; opacity:1; inset:auto;
+  right:11%; top:44%; width:clamp(250px,38vw,690px);height:auto;object-fit:contain;
+  transform:translateY(-50%); filter:drop-shadow(0 24px 50px #0008);
+}
+body[data-screen="pause-menu"] #backdrop[data-paused-scene="true"] .pause-scene {
+  visibility:visible;opacity:1;object-position:center;filter:saturate(.78) contrast(1.08);
+}
+body[data-screen="pause-menu"] #backdrop[data-paused-scene="true"] .menu-orbit {visibility:hidden}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) #backdrop .menu-shadow{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,rgba(5,6,8,.97) 0%,rgba(7,8,10,.91) 21%,rgba(6,8,10,.62) 38%,rgba(5,7,9,.16) 62%,transparent 80%),
+    linear-gradient(180deg,#030506aa 0%,transparent 22%,transparent 68%,#020406b3 100%);
+}
+body[data-screen="pause-menu"] #backdrop .menu-shadow {
+  background:
+    linear-gradient(90deg,#07090bec 0%,#090a0bdc 26%,#0b0d108a 49%,#0b0d103a 77%,#0b0d1049 100%),
+    linear-gradient(180deg,#030405a0 0%,#06070908 35%,#0203059a 100%);
+  backdrop-filter:brightness(.78) blur(.8px);
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .top {
+  padding:clamp(17px,2.2vw,34px) clamp(22px,5.3vw,104px);
+  border:0; align-items:center; gap:16px;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .brand {
+  color:#f3f3f3; font-size:11px;letter-spacing:.23em;font-weight:700;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .brand small {
+  color:#b9bec1;font-weight:550;letter-spacing:.19em;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .build {
+  font-size:9px; color:#c2c5c9; letter-spacing:.13em; font-weight:550;text-align:right;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .status-dot {
+  background:#c8d8c5; box-shadow:0 0 9px #abc4a55c;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .stage {
+  width:100%;max-width:none;
+  padding:clamp(28px,4vh,70px) clamp(24px,7.3vw,145px);
+  align-items:center; flex:1 0 auto;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu {
+  width:min(100%,460px); max-width:460px;
+  margin:0; padding:0; color:var(--orbital-ink); isolation:isolate;
+  background:none;border:none;border-radius:0;box-shadow:none;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-kicker {
+  color:var(--orbital-secondary); font-size:10px;line-height:1.25;
+  font-weight:650;letter-spacing:.23em;text-transform:uppercase;margin:0 0 20px;
+  display:flex;gap:9px;align-items:center;
+}
+.orbital-kicker .orbital-index {
+  display:inline-flex;align-items:center;justify-content:center;
+  width:25px;height:18px;border:1px solid #a5aeb45c;color:#d0d3d5;border-radius:3px;
+  background:linear-gradient(145deg,#34383d,#101216);font-size:9px;letter-spacing:.05em;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-title {
+  color:#fbfbfa;
+  font-size:clamp(39px,3.5vw,69px);font-weight:350;
+  line-height:1.04;letter-spacing:-.047em;max-width:none;margin:0;
+  text-shadow:0 3px 26px #0009;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-title span {
+  font-size:1em;font-weight:350;letter-spacing:inherit;color:inherit;white-space:normal;
+}
+.orbital-rule{
+  width:66px;height:3px; margin:21px 0 27px; border-radius:3px;
+  background:linear-gradient(90deg,#fff,#aab2b7);box-shadow:0 0 9px #dfe9f149;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .menu-actions {
+  display:grid;width:100%;gap:2px;border:0;margin:0;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action {
+  position:relative;display:flex;justify-content:space-between;align-items:center;
+  width:100%;min-height:49px;box-sizing:border-box;
+  padding:11px 16px;border:1px solid transparent;border-left:2px solid transparent;
+  border-radius:5px;background:transparent;box-shadow:none;
+  color:#bcc3c8;font-size:16px;line-height:1.3;font-weight:420;letter-spacing:.005em;
+  text-align:left;text-decoration:none;transition:background .16s,color .16s,border-color .16s;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action .action-label {
+  color:inherit;display:flex;align-items:center;gap:11px;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action .action-arrow {
+  color:#bfc6ca;opacity:0;font-size:19px;font-weight:400;transition:opacity .12s;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action .tag{
+  color:#969fa6;font-size:10px;font-weight:520;letter-spacing:.08em;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action.primary,
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action:not(:disabled):is(:hover,:focus-visible) {
+  background:linear-gradient(90deg,rgba(221,227,230,.19),rgba(100,107,111,.07) 70%,transparent);
+  border-color:rgba(237,242,244,.13);border-left-color:#e7eef0;
+  border-right-color:transparent;color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action:is(:hover,:focus-visible,.primary) .action-arrow {opacity:1}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .menu-actions:has(.action:is(:hover,:focus-visible)) .action.primary:not(:hover):not(:focus-visible){
+  background:transparent;border-color:transparent;box-shadow:none;color:#bcc3c8;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .menu-actions:has(.action:is(:hover,:focus-visible)) .action.primary:not(:hover):not(:focus-visible) .action-arrow {opacity:0}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action:focus-visible {
+  outline:2px solid #d8e4ed;outline-offset:2px;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action:disabled {
+  color:#81888c;opacity:.55;background:transparent;box-shadow:none;border-color:transparent;cursor:not-allowed;
+}
+.orbital-menu .orbital-caption{
+  margin:19px 0 0;color:#b1b7bd;font-size:12px;line-height:1.45;letter-spacing:.015em;
+}
+.orbital-menu .orbital-caption strong{
+  color:#e4e7ea;font-weight:580;
+}
+body:is([data-screen="menu"],[data-screen="pause-menu"]) .bottom {
+  border:0;font-size:9px;color:#c1c6c8;font-weight:500;letter-spacing:.13em;
+  padding:clamp(15px,1.9vw,29px) clamp(22px,5.3vw,104px);gap:9px;
+}
+body[data-screen="menu"] .orbital-kicker .orbital-index{border-color:#9da5ab66}
+body[data-screen="pause-menu"] .orbital-menu .orbital-caption {display:flex;align-items:center;gap:8px;}
+body[data-screen="pause-menu"] .orbital-menu .orbital-caption kbd{
+  color:#e9edf0;font:600 10px system-ui;padding:3px 5px;
+  background:linear-gradient(150deg,#41474b,#171b1f);border:1px solid #8c939c66;border-radius:4px;
+}
+@media(max-width:760px){
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .stage {
+   padding:clamp(28px,5vh,60px) 24px; align-items:center;
+ }
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .top,
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .bottom {padding:16px 20px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu {
+   width:min(100%,410px);
+ }
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-title {
+   font-size:clamp(38px,9.4vw,53px)
+ }
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-kicker {margin-bottom:14px;font-size:9px}
+ .orbital-rule {margin:16px 0 21px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action {font-size:15px;min-height:48px;padding:11px 13px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) #backdrop .menu-shadow {
+   background:linear-gradient(90deg,#050608df 0%,#060709bf 46%,#05070955 100%),linear-gradient(0deg,#040608c7,transparent 74%);
+ }
+ body[data-screen="menu"] .menu-craft,
+ body[data-screen="pause-menu"] #backdrop:not([data-paused-scene="true"]) .menu-craft{
+   right:-12%; top:17%;width:62vw;opacity:.76;
+ }
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .menu-orbit{object-position:62% 74%}
+}
+@media(max-height:650px) and (min-width:761px){
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .stage{padding-top:16px;padding-bottom:16px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-kicker{margin-bottom:11px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-title{font-size:clamp(35px,5.7vh,52px)}
+ .orbital-rule{margin:14px 0 16px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action{min-height:42px;font-size:15px;padding:8px 15px}
+ .orbital-menu .orbital-caption{margin-top:14px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .top,
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .bottom{padding:12px 24px}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .stage{padding:12px 28px;align-items:center}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu{width:100%;max-width:none;display:grid;grid-template-columns:minmax(200px,250px) minmax(200px,320px);column-gap:25px;align-items:center}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-head{grid-column:1;grid-row:1}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .menu-actions{grid-column:2;grid-row:1/3}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-caption{grid-column:1;grid-row:2;align-self:start;margin:0}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .orbital-title{font-size:clamp(31px,5.6vw,43px)}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action{min-height:42px}
+}
+@media(max-width:420px){
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .brand{font-size:10px;letter-spacing:.13em}
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .build{font-size:8px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action,
+ body:is([data-screen="menu"],[data-screen="pause-menu"]) .orbital-menu .action .action-arrow {transition:none}
+}
