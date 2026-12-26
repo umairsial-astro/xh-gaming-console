@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "prepared_date": "2026-12-26",
+  "body": "Mars",
+  "coordinate_units": "degrees",
+  "distance_units": "metres",
+  "purpose": "Historical exhibit location metadata. This file does not place objects or modify any terrain.",
+  "global_rules": [
+    "North latitude is positive; south latitude is negative.",
+    "Longitudes are east-positive in [0, 360).",
+    "Preserve each coordinate source and frame; do not average differing published coordinates.",
+    "Resolve map-frame differences against the game terrain before claiming precise placement.",
+    "Unknown heading and elevation are null, never invented zero values.",
+    "Source reporting decimals do not establish absolute survey accuracy.",
+    "Geometry eligibility records authentic source availability; inspect the pack asset manifest for actual files."
+  ],
+  "sites": [
+    {
+      "id": "insight",
+      "display_name": "InSight lander",
+      "site_name": "Elysium Planitia",
+      "position_kind": "lander_resting_site_cartographic_localization",
+      "geometry": {
+        "eligible": true,
+        "omitted": false,
+        "family": "insight",
+        "source_id": "insight_model",
+        "stationary_exhibit": true
+      },
+      "coordinates": {
+        "default": {
+          "latitude_deg": 4.502384,
+          "longitude_deg_east_0_360": 135.623447
+        },
+        "source_native": {
+          "latitude_text": "4.50238417 N",
+          "longitude_text": "135.62344690 E",
+          "latitude_deg": 4.50238417,
+          "longitude_deg_east": 135.6234469
+        },
+        "latitude_type": "planetocentric (areocentric)",
+        "longitude_direction": "east-positive",
+        "longitude_range_degrees": [
+          0,
+          360
+        ],
+        "frame_description": "IAU/IAG 2000 positive-east planetocentric frame, hierarchically registered to the MOLA cartographic grid, as reported by Golombek et al. (2020).",
+        "datum_realization": "IAU/IAG 2000 / MOLA-tied cartographic localization reported in Golombek et al. 2020EA001248",
+        "datum_status": "Source-specific cartographic result; not interchangeable with an inertial radio-tracking solution.",
+        "source_ids": [
+          "insight_location",
+          "insight_location_archive"
+        ],
+        "source_urls": [
+          "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020EA001248",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7583488/"
+        ],
+        "published_absolute_uncertainty_m": null,
+        "precision_note": "Eight decimal places preserve the paper values. Six-place defaults are rounded for convenient loading, not claimed metre accuracy. The paper discusses an approximately 220 m offset from a RISE inertial solution.",
+        "reference_frame_offset_example_m": 220,
+        "reference_frame_offset_is_uncertainty_bound": false,
+        "elevation_m": -2613.426,
+        "elevation_datum": "Local Mars geoid radius from MOLA; the paper quotes 3390460.34 m for that local geoid radius.",
+        "elevation_use": "Reference metadata only. Terrain-snap placement does not impose this value on an arbitrary terrain datum."
+      },
+      "placement": {
+        "enabled_when_geometry_available": true,
+        "mode": "terrain_snap",
+        "target_elevation_m": null,
+        "yaw_degrees_clockwise_from_north": null,
+        "historical_pitch_degrees": null,
+        "historical_roll_degrees": null,
+        "heading_status": "Not established by the sources used in this pack. A viewer orientation is not a historical heading.",
+        "terrain_action": "Read terrain height when integrating; do not change the terrain or lighting.",
+        "offset_above_sampled_terrain_m": 0
+      },
+      "source_configuration": "Official source describes landed configuration with solar panels and arm deployed, before seismometer and heat-probe deployment. The catalog title includes Cruise Lander.",
+      "historical_condition_note": "A source visualization configuration, not a scan of the final dust-covered flight article or a reconstruction of all deployed surface instruments."
+    },
+    {
+      "id": "viking_1",
+      "display_name": "Viking 1 lander",
+      "site_name": "Chryse Planitia",
+      "position_kind": "lander_resting_site_tabulated_reference",
+      "geometry": {
+        "eligible": true,
+        "omitted": false,
+        "family": "viking",
+        "source_id": "viking_model",
+        "stationary_exhibit": true
+      },
+      "coordinates": {
+        "default": {
+          "latitude_deg": 22.269,
+          "longitude_deg_east_0_360": 312.049
+        },
+        "source_native": {
+          "latitude_text": "22.269 N",
+          "longitude_text": "312.049 E",
+          "latitude_deg": 22.269,
+          "longitude_deg_east": 312.049
+        },
+        "latitude_type": "planetocentric (areocentric)",
+        "longitude_direction": "east-positive",
+        "longitude_range_degrees": [
+          0,
+          360
+        ],
+        "frame_description": "PDS Geosciences Node ODE tabulated landing site; Mars areocentric/east-positive coordinate convention.",
+        "datum_realization": null,
+        "datum_status": "Exact cartographic datum realization is not stated on the ODE landing-site table. Do not label these coordinates as a verified exact IAU2000 realization.",
+        "source_ids": [
+          "ode_sites",
+          "ode_frame"
+        ],
+        "source_urls": [
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm",
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Web_Interface/Data_Products_Search_Tab/Search_Page.htm"
+        ],
+        "published_absolute_uncertainty_m": null,
+        "precision_note": "Three decimal places are source reporting precision, not a guaranteed positional accuracy. Source/date and terrain frame can produce offsets.",
+        "elevation_m": null,
+        "elevation_datum": null
+      },
+      "placement": {
+        "enabled_when_geometry_available": true,
+        "mode": "terrain_snap",
+        "target_elevation_m": null,
+        "yaw_degrees_clockwise_from_north": null,
+        "historical_pitch_degrees": null,
+        "historical_roll_degrees": null,
+        "heading_status": "Not established by the sources used in this pack. A viewer orientation is not a historical heading.",
+        "terrain_action": "Read terrain height when integrating; do not change the terrain or lighting.",
+        "offset_above_sampled_terrain_m": 0
+      },
+      "source_configuration": "Shared official Viking lander visualization. Separate mission identity and location use the same source family.",
+      "historical_condition_note": "No claim of mission-specific sampler pose, heading, dust condition, instrument condition, or landing-leg compression."
+    },
+    {
+      "id": "viking_2",
+      "display_name": "Viking 2 lander",
+      "site_name": "Utopia Planitia",
+      "position_kind": "lander_resting_site_tabulated_reference",
+      "geometry": {
+        "eligible": true,
+        "omitted": false,
+        "family": "viking",
+        "source_id": "viking_model",
+        "stationary_exhibit": true
+      },
+      "coordinates": {
+        "default": {
+          "latitude_deg": 47.668,
+          "longitude_deg_east_0_360": 134.28
+        },
+        "source_native": {
+          "latitude_text": "47.668 N",
+          "longitude_text": "134.280 E",
+          "latitude_deg": 47.668,
+          "longitude_deg_east": 134.28
+        },
+        "latitude_type": "planetocentric (areocentric)",
+        "longitude_direction": "east-positive",
+        "longitude_range_degrees": [
+          0,
+          360
+        ],
+        "frame_description": "PDS Geosciences Node ODE tabulated landing site; Mars areocentric/east-positive coordinate convention.",
+        "datum_realization": null,
+        "datum_status": "Exact cartographic datum realization is not stated on the ODE landing-site table. Do not label these coordinates as a verified exact IAU2000 realization.",
+        "source_ids": [
+          "ode_sites",
+          "ode_frame"
+        ],
+        "source_urls": [
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm",
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Web_Interface/Data_Products_Search_Tab/Search_Page.htm"
+        ],
+        "published_absolute_uncertainty_m": null,
+        "precision_note": "Three decimal places are source reporting precision, not a guaranteed positional accuracy. Source/date and terrain frame can produce offsets.",
+        "elevation_m": null,
+        "elevation_datum": null
+      },
+      "placement": {
+        "enabled_when_geometry_available": true,
+        "mode": "terrain_snap",
+        "target_elevation_m": null,
+        "yaw_degrees_clockwise_from_north": null,
+        "historical_pitch_degrees": null,
+        "historical_roll_degrees": null,
+        "heading_status": "Not established by the sources used in this pack. A viewer orientation is not a historical heading.",
+        "terrain_action": "Read terrain height when integrating; do not change the terrain or lighting.",
+        "offset_above_sampled_terrain_m": 0
+      },
+      "source_configuration": "Shared official Viking lander visualization; not an independently sourced Viking 2 mesh.",
+      "historical_condition_note": "No claim of mission-specific sampler pose, heading, dust condition, instrument condition, or landing-leg compression."
+    },
+    {
+      "id": "pathfinder",
+      "display_name": "Mars Pathfinder lander",
+      "site_name": "Ares Vallis / Carl Sagan Memorial Station",
+      "position_kind": "lander_final_resting_site_after_bounces_not_first_impact",
+      "geometry": {
+        "eligible": false,
+        "omitted": true,
+        "family": null,
+        "source_id": null,
+        "stationary_exhibit": false,
+        "omission_reason": "No authentic reusable NASA-original Pathfinder lander mesh was located in the official catalog/repository search for this pack. No substitute geometry is supplied."
+      },
+      "coordinates": {
+        "default": {
+          "latitude_deg": 19.095,
+          "longitude_deg_east_0_360": 326.747
+        },
+        "source_native": {
+          "latitude_text": "19.095 N",
+          "longitude_text": "326.747 E",
+          "latitude_deg": 19.095,
+          "longitude_deg_east": 326.747
+        },
+        "latitude_type": "planetocentric (areocentric)",
+        "longitude_direction": "east-positive",
+        "longitude_range_degrees": [
+          0,
+          360
+        ],
+        "frame_description": "PDS Geosciences Node ODE tabulated landing site; Mars areocentric/east-positive coordinate convention.",
+        "datum_realization": null,
+        "datum_status": "Exact cartographic datum realization is not stated on the ODE landing-site table. Do not label these coordinates as a verified exact IAU2000 realization.",
+        "source_ids": [
+          "ode_sites",
+          "ode_frame"
+        ],
+        "source_urls": [
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Missions_Instruments/Landing_Sites.htm",
+          "https://ode.rsl.wustl.edu/mars/pagehelp/Content/Web_Interface/Data_Products_Search_Tab/Search_Page.htm"
+        ],
+        "published_absolute_uncertainty_m": null,
+        "precision_note": "Three decimal places are source reporting precision, not a guaranteed positional accuracy. Source/date and terrain frame can produce offsets.",
+        "elevation_m": null,
+        "elevation_datum": null
+      },
+      "placement": {
+        "enabled_when_geometry_available": false,
+        "mode": "terrain_snap",
+        "target_elevation_m": null,
+        "yaw_degrees_clockwise_from_north": null,
+        "historical_pitch_degrees": null,
+        "historical_roll_degrees": null,
+        "heading_status": "Not established by the sources used in this pack. A viewer orientation is not a historical heading.",
+        "terrain_action": "Read terrain height when integrating; do not change the terrain or lighting.",
+        "offset_above_sampled_terrain_m": 0
+      }
+    },
+    {
+      "id": "sojourner",
+      "display_name": "Sojourner rover",
+      "site_name": "Pathfinder mission landing site; rover surface location unspecified",
+      "position_kind": "mission_touchdown_reference_only",
+      "geometry": {
+        "eligible": false,
+        "omitted": true,
+        "family": null,
+        "source_id": null,
+        "stationary_exhibit": false,
+        "omission_reason": "No authentic reusable NASA-original Sojourner mesh was located in the official catalog/repository search for this pack. No substitute geometry is supplied."
+      },
+      "mission_touchdown_site_id": "pathfinder",
+      "coordinates": null,
+      "final_rover_position": null,
+      "historical_local_offset_from_lander_m": null,
+      "placement": {
+        "enabled_when_geometry_available": false,
+        "mode": "terrain_snap",
+        "target_elevation_m": null,
+        "yaw_degrees_clockwise_from_north": null,
+        "historical_pitch_degrees": null,
+        "historical_roll_degrees": null,
+        "heading_status": "Not established by the sources used in this pack. A viewer orientation is not a historical heading.",
+        "terrain_action": "Read terrain height when integrating; do not change the terrain or lighting.",
+        "offset_above_sampled_terrain_m": 0
+      },
+      "source_ids": [
+        "sojourner_dimensions"
+      ],
+      "source_urls": [
+        "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/pathfinder/"
+      ],
+      "position_note": "The rover arrived with Pathfinder and subsequently drove away. The parent mission landing site is not a separate rover landing or final resting position. No fabricated local exhibit offset is supplied."
+    }
+  ]
+}
