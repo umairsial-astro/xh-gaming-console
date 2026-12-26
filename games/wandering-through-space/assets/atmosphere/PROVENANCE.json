@@ -1,0 +1,1203 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-12-26",
+  "default_origin": "original-analytic",
+  "third_party_imagery": false,
+  "measured_pixel_data": false,
+  "authors": "Original mathematical texture and rendering implementation commissioned for X HORIZON. AI-assisted authoring.",
+  "source_registry": "SOURCES.json",
+  "assets": [
+    {
+      "asset_id": "panoramas.airless-mobile",
+      "path": "panoramas/airless-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "moon_exosphere",
+        "mercury_exosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Black visible sky. Sun, terrain and exposure-dependent stars are separate layers.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-low-day-mobile",
+      "path": "panoramas/earth-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-low-twilight-mobile",
+      "path": "panoramas/earth-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-high-day-mobile",
+      "path": "panoramas/earth-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-high-twilight-mobile",
+      "path": "panoramas/earth-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-low-day-mobile",
+      "path": "panoramas/mars-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-low-twilight-mobile",
+      "path": "panoramas/mars-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-high-day-mobile",
+      "path": "panoramas/mars-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-high-twilight-mobile",
+      "path": "panoramas/mars-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-low-day-mobile",
+      "path": "panoramas/venus-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-low-twilight-mobile",
+      "path": "panoramas/venus-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-high-day-mobile",
+      "path": "panoramas/venus-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-high-twilight-mobile",
+      "path": "panoramas/venus-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-low-day-mobile",
+      "path": "panoramas/titan-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-low-twilight-mobile",
+      "path": "panoramas/titan-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-high-day-mobile",
+      "path": "panoramas/titan-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-high-twilight-mobile",
+      "path": "panoramas/titan-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-low-day-mobile",
+      "path": "panoramas/jupiter-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-low-twilight-mobile",
+      "path": "panoramas/jupiter-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-high-day-mobile",
+      "path": "panoramas/jupiter-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-high-twilight-mobile",
+      "path": "panoramas/jupiter-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-low-day-mobile",
+      "path": "panoramas/saturn-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-low-twilight-mobile",
+      "path": "panoramas/saturn-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-high-day-mobile",
+      "path": "panoramas/saturn-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-high-twilight-mobile",
+      "path": "panoramas/saturn-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-low-day-mobile",
+      "path": "panoramas/uranus-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-low-twilight-mobile",
+      "path": "panoramas/uranus-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-high-day-mobile",
+      "path": "panoramas/uranus-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-high-twilight-mobile",
+      "path": "panoramas/uranus-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-low-day-mobile",
+      "path": "panoramas/neptune-low-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-low-twilight-mobile",
+      "path": "panoramas/neptune-low-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-high-day-mobile",
+      "path": "panoramas/neptune-high-day-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-high-twilight-mobile",
+      "path": "panoramas/neptune-high-twilight-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.airless-desktop",
+      "path": "panoramas/airless-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "moon_exosphere",
+        "mercury_exosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Black visible sky. Sun, terrain and exposure-dependent stars are separate layers.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-low-day-desktop",
+      "path": "panoramas/earth-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-low-twilight-desktop",
+      "path": "panoramas/earth-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-high-day-desktop",
+      "path": "panoramas/earth-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.earth-high-twilight-desktop",
+      "path": "panoramas/earth-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-low-day-desktop",
+      "path": "panoramas/mars-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-low-twilight-desktop",
+      "path": "panoramas/mars-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-high-day-desktop",
+      "path": "panoramas/mars-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.mars-high-twilight-desktop",
+      "path": "panoramas/mars-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-low-day-desktop",
+      "path": "panoramas/venus-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-low-twilight-desktop",
+      "path": "panoramas/venus-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-high-day-desktop",
+      "path": "panoramas/venus-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.venus-high-twilight-desktop",
+      "path": "panoramas/venus-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-low-day-desktop",
+      "path": "panoramas/titan-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-low-twilight-desktop",
+      "path": "panoramas/titan-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-high-day-desktop",
+      "path": "panoramas/titan-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.titan-high-twilight-desktop",
+      "path": "panoramas/titan-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-low-day-desktop",
+      "path": "panoramas/jupiter-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-low-twilight-desktop",
+      "path": "panoramas/jupiter-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-high-day-desktop",
+      "path": "panoramas/jupiter-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.jupiter-high-twilight-desktop",
+      "path": "panoramas/jupiter-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-low-day-desktop",
+      "path": "panoramas/saturn-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-low-twilight-desktop",
+      "path": "panoramas/saturn-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-high-day-desktop",
+      "path": "panoramas/saturn-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.saturn-high-twilight-desktop",
+      "path": "panoramas/saturn-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-low-day-desktop",
+      "path": "panoramas/uranus-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-low-twilight-desktop",
+      "path": "panoramas/uranus-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-high-day-desktop",
+      "path": "panoramas/uranus-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.uranus-high-twilight-desktop",
+      "path": "panoramas/uranus-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-low-day-desktop",
+      "path": "panoramas/neptune-low-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-low-twilight-desktop",
+      "path": "panoramas/neptune-low-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-high-day-desktop",
+      "path": "panoramas/neptune-high-day-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.neptune-high-twilight-desktop",
+      "path": "panoramas/neptune-high-twilight-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original analytical authored approximation. Upper sky hemisphere only; lower hemisphere black sentinel for scene occlusion. Not mission imagery or measured radiance.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.synthetic-stars-mobile",
+      "path": "panoramas/synthetic-stars-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "star_exposure"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic random stars; no real constellations, catalog positions, celestial coordinates or navigation accuracy. Exposure-controlled.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "panoramas.synthetic-stars-desktop",
+      "path": "panoramas/synthetic-stars-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "star_exposure"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic random stars; no real constellations, catalog positions, celestial coordinates or navigation accuracy. Exposure-controlled.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.earth-low-cumulus-mobile",
+      "path": "layers/earth-low-cumulus-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.earth-low-cumulus-desktop",
+      "path": "layers/earth-low-cumulus-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.earth-high-cirrus-mobile",
+      "path": "layers/earth-high-cirrus-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.earth-high-cirrus-desktop",
+      "path": "layers/earth-high-cirrus-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.mars-thin-ice-mobile",
+      "path": "layers/mars-thin-ice-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.mars-thin-ice-desktop",
+      "path": "layers/mars-thin-ice-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.venus-opaque-deck-mobile",
+      "path": "layers/venus-opaque-deck-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.venus-opaque-deck-desktop",
+      "path": "layers/venus-opaque-deck-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.titan-methane-cloud-mobile",
+      "path": "layers/titan-methane-cloud-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.titan-methane-cloud-desktop",
+      "path": "layers/titan-methane-cloud-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.giant-banded-cloud-mobile",
+      "path": "layers/giant-banded-cloud-mobile.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere",
+        "saturn_atmosphere",
+        "uranus_atmosphere",
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "layers.giant-banded-cloud-desktop",
+      "path": "layers/giant-banded-cloud-desktop.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere",
+        "saturn_atmosphere",
+        "uranus_atmosphere",
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Synthetic periodic noise opacity; fictional formation, no measured cloud map. RGB is white; tint at runtime.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "particles.dust-soft-density",
+      "path": "particles/dust-soft-density.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original mathematical kernel; particle size and opacity are artistic; not a measured grain micrograph.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "particles.ballistic-grain-density",
+      "path": "particles/ballistic-grain-density.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "moon_exosphere",
+        "mercury_exosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original mathematical kernel; particle size and opacity are artistic; not a measured grain micrograph.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "particles.storm-wisp-density",
+      "path": "particles/storm-wisp-density.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original mathematical kernel; particle size and opacity are artistic; not a measured grain micrograph.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "particles.ice-grain-density",
+      "path": "particles/ice-grain-density.webp",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_clouds",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original mathematical kernel; particle size and opacity are artistic; not a measured grain micrograph.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.scattering-phase",
+      "path": "luts/scattering-phase.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "rendering_scattering"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Normalized analytic Rayleigh and Henyey-Greenstein phase functions only. Not measured sky radiance, multiple scattering, or a Bruneton implementation.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.mercury-day-night",
+      "path": "luts/mercury-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.venus-day-night",
+      "path": "luts/venus-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "venus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.earth-day-night",
+      "path": "luts/earth-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "earth_scattering",
+        "earth_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.moon-day-night",
+      "path": "luts/moon-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.mars-day-night",
+      "path": "luts/mars-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "mars_sunset",
+        "mars_clouds"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.jupiter-day-night",
+      "path": "luts/jupiter-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "jupiter_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.saturn-day-night",
+      "path": "luts/saturn-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "saturn_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.uranus-day-night",
+      "path": "luts/uranus-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "uranus_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.neptune-day-night",
+      "path": "luts/neptune-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "neptune_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "luts.titan-day-night",
+      "path": "luts/titan-day-night.png",
+      "origin": "original-analytic",
+      "science_source_ids": [
+        "titan_atmosphere"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Authored artistic ramp sampled at solar elevation; no measured illumination or calibrated photometry. Read linear bytes; RGB palette values are authored.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original ASTRA asset construction for X HORIZON, 2026-12-26."
+    },
+    {
+      "asset_id": "particles.dust-puff-art-mobile",
+      "path": "particles/dust-puff-art-mobile.webp",
+      "origin": "original-imagegen",
+      "science_source_ids": [
+        "mars_sunset"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original fictional diffuse dust puff illustration, not a measured density field. Runtime tint/alpha must be conservative; use only atmospheric dust contexts or carefully bounded ballistic contact plumes.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original imagegen artwork commissioned for X HORIZON, 2026-12-26.",
+      "modifications": "Resized from original transparent 1280 x 1280 PNG to browser WebP using ffmpeg. No external image sources.",
+      "generation_brief": "Original diffuse white neutral dust puff, transparent background, soft irregular turbulent wisps with clear padding; no text, objects, horizon, shadows or directional lighting."
+    },
+    {
+      "asset_id": "particles.dust-puff-art-desktop",
+      "path": "particles/dust-puff-art-desktop.webp",
+      "origin": "original-imagegen",
+      "science_source_ids": [
+        "mars_sunset"
+      ],
+      "measured_inputs": [],
+      "representation_limitations": "Original fictional diffuse dust puff illustration, not a measured density field. Runtime tint/alpha must be conservative; use only atmospheric dust contexts or carefully bounded ballistic contact plumes.",
+      "license": "No additional public redistribution license granted by this pack; original commissioned assets for X HORIZON.",
+      "attribution": "Original imagegen artwork commissioned for X HORIZON, 2026-12-26.",
+      "modifications": "Resized from original transparent 1280 x 1280 PNG to browser WebP using ffmpeg. No external image sources.",
+      "generation_brief": "Original diffuse white neutral dust puff, transparent background, soft irregular turbulent wisps with clear padding; no text, objects, horizon, shadows or directional lighting."
+    }
+  ]
+}

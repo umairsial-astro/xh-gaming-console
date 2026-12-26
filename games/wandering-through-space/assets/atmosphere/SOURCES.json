@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "reviewed_on": "2026-12-26",
+  "purpose": "Scientific references for original planetary atmosphere and non-musical game audio assets. References are not a claim that generated textures or sounds are measured mission data.",
+  "sources": [
+    {
+      "id": "earth_scattering",
+      "title": "Why Is the Sky Blue?",
+      "publisher": "NASA Space Place",
+      "url": "https://spaceplace.nasa.gov/blue-sky/en/",
+      "supports": [
+        "Molecular scattering favors shorter wavelengths in Earth's visible sky.",
+        "Earth's horizon can appear paler than its zenith; a long solar path supports warm sunsets.",
+        "Mars can have rusty daytime sky and blue-gray coloration near the setting Sun."
+      ],
+      "limits": "No calibrated RGB values, optical coefficients or tone mapping are supplied by this educational reference."
+    },
+    {
+      "id": "earth_clouds",
+      "title": "What Are Clouds?",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/learning-resources/for-kids-and-students/what-are-clouds-grades-5-8/",
+      "supports": [
+        "Earth clouds form from condensation and can contain water droplets and ice.",
+        "Cloud shape, base altitude and environment distinguish low, middle and high clouds."
+      ],
+      "limits": "A game cloud layer's exact height, geometry, coverage, velocity and opacity remain artistic parameters."
+    },
+    {
+      "id": "earth_cloud_levels",
+      "title": "Cloud Tutorial - Transcript",
+      "publisher": "NASA Langley S'COOL",
+      "url": "https://scool.larc.nasa.gov/tutorial/clouds/cloudtypes_transcript.html",
+      "supports": [
+        "This classification uses cloud bases below 2 km as low, 2-6 km as middle, and above 6 km as high."
+      ],
+      "limits": "These are educational classification boundaries, not globally invariant physical layers; cloud heights depend on latitude and conditions."
+    },
+    {
+      "id": "mars_sunset",
+      "title": "What Do Sunrises and Sunsets Look Like on Mars?",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/",
+      "supports": [
+        "Fine dust can make the region near the Sun blue during Martian sunset while daytime dust colors are rustier."
+      ],
+      "limits": "Blue should be localized near the solar direction, not used as a uniform blue Earth-like sunset. A stylized palette is not calibrated rover radiometry."
+    },
+    {
+      "id": "mars_clouds",
+      "title": "Cloudy Sols Are Here Again",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/blog/cloudy-sols-are-here-again/",
+      "supports": [
+        "Mars has thin water-ice clouds and also CO2 ice clouds.",
+        "Martian water-ice clouds can resemble thinner terrestrial cirrus."
+      ],
+      "limits": "Do not show Earth-like dense liquid-water cumulus as a default Mars cloud layer. Coverage and animation are illustrative."
+    },
+    {
+      "id": "venus_atmosphere",
+      "title": "Venus Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/venus/venus-facts/",
+      "supports": [
+        "Venus has a dense atmosphere dominated by carbon dioxide and thick sulfuric-acid clouds."
+      ],
+      "limits": "A surface view with a direct star field or crisp solar disc would conflict with an opaque cloud-deck preset. Disabling stars beneath the deck is a rendering inference from cloud opacity, not a separately measured star-visibility dataset. Any RGB palette is artistic."
+    },
+    {
+      "id": "titan_atmosphere",
+      "title": "Titan Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/saturn/moons/titan/facts/",
+      "supports": [
+        "Titan has a dense nitrogen-dominated atmosphere with methane.",
+        "Photochemistry produces organic haze.",
+        "Methane condenses into clouds and can produce rain."
+      ],
+      "limits": "Near-surface and bulk composition numbers can differ; avoid treating one proportion as an exact vertical profile. A uniformly clear star field through dense surface haze is not supported. Exact cloud arrangements and haze palettes are illustrative."
+    },
+    {
+      "id": "jupiter_atmosphere",
+      "title": "Jupiter Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+      "supports": [
+        "Jupiter has no true surface for landing.",
+        "Its cloud bands and storms occupy a hydrogen-helium atmosphere.",
+        "A likely layered cloud structure includes upper ammonia ice, ammonium hydrosulfide below, and deeper water ice/vapor."
+      ],
+      "limits": "The source uses likely/probable wording for layers. An in-atmosphere game panorama is a conceptual cloud-top viewpoint, not a surface photograph or measured global cloud map."
+    },
+    {
+      "id": "moon_exosphere",
+      "title": "The Moon's Atmosphere",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/moon/lunar-atmosphere/",
+      "supports": [
+        "The Moon has a very tenuous exosphere rather than an Earth-like scattering atmosphere."
+      ],
+      "limits": "Use no ordinary atmospheric sky haze, weather clouds or wind. Impact/boot dust can exist as ballistic particles; its animation is not atmospheric drift."
+    },
+    {
+      "id": "mercury_exosphere",
+      "title": "Mercury Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/mercury/facts/",
+      "supports": [
+        "Mercury has a thin exosphere supplied in part by solar-wind and meteoroid interactions with the surface."
+      ],
+      "limits": "Use no ordinary cloudy atmosphere, storm wind or Earth-like twilight scattering. Sparse exospheric emissions are outside the scope of a simple visible game sky."
+    },
+    {
+      "id": "star_exposure",
+      "title": "Where are the stars?",
+      "publisher": "NASA Earth Observatory",
+      "url": "https://science.nasa.gov/blogs/earth-matters/2011/09/28/where-are-the-stars/",
+      "supports": [
+        "Short exposures suitable for bright planetary surfaces often do not capture stars; longer exposures can."
+      ],
+      "limits": "Black airless sky does not imply a bright visible star field beside sunlit terrain. Star visibility requires exposure/adaptation control. Synthetic stars must be labeled non-astrometric and must not claim real constellations or navigation accuracy."
+    },
+    {
+      "id": "vacuum_acoustics",
+      "title": "Cosmicopia: Sound in Space; Tuning Fork in Space",
+      "publisher": "NASA Goddard",
+      "url": "https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_ev.html",
+      "supports": [
+        "Sound needs a material medium and cannot travel through vacuum.",
+        "Air inside a space capsule permits ordinary sound.",
+        "A vibrating object can carry mechanical vibrations internally even in vacuum."
+      ],
+      "limits": "Suit/body/cabin/contact-transmitted cues are plausible sound design interpretations, not field recordings. A separated external listener in vacuum must hear no footsteps, rover motor, hatch, wind or explosion through empty space."
+    },
+    {
+      "id": "mars_acoustics",
+      "title": "What Sounds Captured by NASA's Perseverance Rover Reveal About Mars",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/solar-system/what-sounds-captured-by-nasas-perseverance-rover-reveal-about-mars/",
+      "supports": [
+        "Perseverance measurements show a quiet, thin-atmosphere sound environment.",
+        "Sound travels more slowly than on Earth and attenuation is strong."
+      ],
+      "limits": "A muffled generated Mars wind or rover cue is a fictional interpretation; it must not be described as a NASA recording or calibrated reconstruction."
+    },
+    {
+      "id": "mars_acoustic_measurements",
+      "title": "In situ recording of Mars soundscape",
+      "publisher": "Nature; Maurice et al. (2022)",
+      "url": "https://www.nature.com/articles/s41586-022-04679-0",
+      "doi": "10.1038/s41586-022-04679-0",
+      "supports": [
+        "Microphone measurements constrain Mars atmospheric acoustics, including frequency-dependent propagation and strong high-frequency attenuation."
+      ],
+      "limits": "Do not claim that a fixed low-pass filter or volume gain accurately reproduces these pressure-, temperature-, frequency- and distance-dependent measurements."
+    },
+    {
+      "id": "rendering_scattering",
+      "title": "Precomputed Atmospheric Scattering",
+      "publisher": "Computer Graphics Forum; Bruneton and Neyret (2008)",
+      "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-8659.2008.01245.x",
+      "doi": "10.1111/j.1467-8659.2008.01245.x",
+      "supports": [
+        "Physically based real-time atmosphere rendering can precompute light transport across view positions, light directions and view directions, with Rayleigh and Mie multiple scattering."
+      ],
+      "limits": "Citing this paper does not make an artistic ramp its implementation. A simple gradient, phase texture or analytic approximation must not be labeled a Bruneton solver or a measured radiance lookup table."
+    },
+    {
+      "id": "nasa_media_terms",
+      "title": "Guidelines for using NASA Images and Media",
+      "publisher": "NASA Brand Center",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "supports": [
+        "NASA media is generally not subject to United States copyright, with exceptions including third-party material."
+      ],
+      "limits": "Verify each individual credit. NASA hosting alone is not permission for third-party copyrighted content, and logos/endorsement have separate constraints. Bibliographic references alone do not place NASA imagery in this pack."
+    },
+    {
+      "id": "esa_media_terms",
+      "title": "Terms and conditions of use of images and videos available on the ESA website",
+      "publisher": "ESA",
+      "url": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+      "supports": [
+        "ESA media is copyrighted; some specific items carry CC BY-SA 3.0 IGO.",
+        "Generic educational/editorial reuse permission is not a blanket commercial entertainment license."
+      ],
+      "limits": "For game assets, use only individually verified open-licensed ESA works and retain exact attribution/license/change notices, or use original assets. Do not call all ESA imagery public domain."
+    },
+    {
+      "id": "saturn_atmosphere",
+      "title": "Saturn Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/saturn/facts/",
+      "supports": [
+        "Saturn has no true surface for landing.",
+        "Its hydrogen-helium atmosphere has cloud bands, jet streams and storms."
+      ],
+      "limits": "Treat every Saturn scene as atmospheric/cloud-top. Preset colors, cloud depths and storm geometry are authored. A ring-bearing sky needs an independently specified observer geometry; a rectangular sky gradient is not a measured ring view."
+    },
+    {
+      "id": "uranus_atmosphere",
+      "title": "Uranus Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/uranus/facts/",
+      "supports": [
+        "Uranus has no true surface for landing.",
+        "Its atmosphere is chiefly hydrogen and helium with methane; methane absorbs red light and contributes to its blue-green appearance.",
+        "Cloud activity varies."
+      ],
+      "limits": "Atmospheric/cloud-top view only. Methane absorption does not determine exact display RGB or justify extreme color saturation. Haze strength, cloud placement and a vertical profile remain model/artistic assumptions."
+    },
+    {
+      "id": "neptune_atmosphere",
+      "title": "Neptune Facts",
+      "publisher": "NASA Science",
+      "url": "https://science.nasa.gov/neptune/neptune-facts/",
+      "supports": [
+        "Neptune has no solid surface for landing.",
+        "Its hydrogen-helium atmosphere contains methane and has methane clouds and changing dark storms.",
+        "The historic Great Dark Spot disappeared; new dark storms have appeared.",
+        "Reprocessed imagery shows Neptune and Uranus more similar in visible color than many enhanced Voyager images suggest."
+      ],
+      "limits": "Atmospheric/cloud-top view only. Do not label saturated blue as measured natural color or treat the 1989 storm as permanent/current. Sky palettes and storm animation are illustrative rather than a dated observation."
+    }
+  ],
+  "recommended_provenance_fields": [
+    "asset_id",
+    "path",
+    "origin",
+    "science_source_ids",
+    "measured_inputs",
+    "artistic_parameters",
+    "representation_limitations",
+    "license",
+    "attribution",
+    "modifications"
+  ],
+  "recommended_validation": [
+    "Every asset resolves to a provenance entry and each cited source ID resolves to this registry.",
+    "Moon and Mercury cloud/wind/scattering presets are disabled; any dust is ballistic, local and opt-in.",
+    "Mars sunset blue enhancement is localized around the solar direction and thin ice clouds differ from Earth cumulus.",
+    "Venus and dense Titan surface sky presets occlude stars; above-haze presets are explicitly separate.",
+    "Jupiter, Saturn, Uranus and Neptune are labeled cloud-top/atmospheric and have no walkable ground presets.",
+    "Synthetic star positions are labeled non-astrometric, and star brightness is exposure dependent.",
+    "No texture is described as measured radiance, a weather forecast or a real-time sky unless its data supports that claim.",
+    "All exterior airborne audio buses are zero in vacuum; suit/body/cabin/contact channels require the matching coupling condition.",
+    "Gas-flow hiss is enabled only while a gas path and listener coupling exist; an empty vacuum chamber has no airborne vent bed.",
+    "Audio metadata distinguishes original generated sound design from measured mission audio; no NASA recordings are implied.",
+    "Loop boundaries are decoded and checked for discontinuities; listening verifies that breaths, feet or machine cycles do not stutter at seams.",
+    "Panorama horizontal seams and pole handling are verified; uncompressed GPU memory estimates accompany compressed download sizes.",
+    "Uranus and Neptune palettes do not claim exact natural color from methane alone; enhanced historical imagery is not a calibrated color target, and Neptune storms are not labeled permanent/current."
+  ]
+}
