@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {makeMission,saveSlot,loadSlot} from '../src/state.mjs';
+import {SITES,terrainHeight,ensureSurface,currentTarget,interact,stepSurface} from '../src/surface-physics-v110.mjs';
+import {equipmentState,packEquipment,usePackedEquipment,equipmentWalk,RACK_SITE,CRADLE_SITE} from '../src/equipment-state-v110.mjs';
+import {habCameraLineClear,habCameraBlocked} from '../src/astra-habitat-v110.mjs';
+import {canWalk} from '../src/interior-state-v110.mjs';
+const m=ensureSurface(makeMission()),s=m.surface,p=m.player;
+p.positionM=[4,0,-4];assert.match(interact(m),/recovered/);p.positionM=[13,0,-12];assert.match(interact(m),/deployed/);assert(s.habDeployed);
+interact(m);for(let i=0;i<65;i++)stepSurface(m,{},1/60);p.yawRad=-Math.PI/2;for(let i=0;i<120&&!s.interior;i++)stepSurface(m,{forward:1},1/60);assert.equal(s.interior.kind,'hab');
+let c=s.interior;c.x=RACK_SITE.x;c.z=1.61;assert(canWalk('hab',c.x,c.z));assert(!canWalk('hab',RACK_SITE.x,RACK_SITE.z));assert.equal(currentTarget(m),'equipment-rack');
+const water=s.cabins.hab.waterL,meals=s.cabins.hab.meals,patches=s.environment.patchPacks.hab;assert(packEquipment(m,'water',currentTarget(m)).ok);assert(packEquipment(m,'ration',currentTarget(m)).ok);assert(packEquipment(m,'patches',currentTarget(m)).ok);assert(packEquipment(m,'med',currentTarget(m)).ok);assert.equal(s.cabins.hab.waterL,water-.25);assert.equal(s.cabins.hab.meals,meals-1);assert.equal(s.environment.patchPacks.hab,patches-1);
+assert(!usePackedEquipment(m,'med').ok);p.healthPercent=50;p.suitPercent=50;p.helmetPercent=80;for(const id of ['water','ration','med','patches'])assert(usePackedEquipment(m,id).ok);assert.equal(p.healthPercent,68);assert.equal(p.suitPercent,74);
+c.x=CRADLE_SITE.x;c.z=-1.85;assert.equal(currentTarget(m),'equipment-cradle');assert(canWalk('hab',c.x,c.z));assert(!canWalk('hab',CRADLE_SITE.x,CRADLE_SITE.z));const oxygen=s.oxygenReserveSeconds;assert(packEquipment(m,'tank',currentTarget(m)).ok);assert.equal(s.oxygenReserveSeconds,oxygen-1800);assert(!packEquipment(m,'tank',currentTarget(m)).ok);p.oxygenPercent=70;assert(usePackedEquipment(m,'tank').ok);assert(Math.abs(p.oxygenPercent-78.333333333)<.00001);assert.equal(equipmentState(m).pack.tank,0);
+assert(packEquipment(m,'tank',currentTarget(m)).ok);const mem=new Map(),store={getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v)};assert(saveSlot(store,1,m).ok);const loaded=ensureSurface(loadSlot(store,1).mission);assert.equal(loaded.surface.equipment.pack.tank,1800);assert.equal(loaded.surface.equipment.medStock.hab,1);
+assert(!packEquipment(m,'water','equipment-cradle').ok);assert(Math.abs(terrainHeight(40,-12)+.045)<1e-6);
+assert(!habCameraLineClear(SITES.hab,12.2,-12,16,-12));assert(!habCameraLineClear(SITES.hab,20,-16,20,-8));assert(habCameraLineClear(SITES.hab,12.2,-12,8,-12));assert(!habCameraBlocked(SITES.hab,12.2,-12,.25));
+console.log('equipment stock transfer, finite use, save roundtrip, fixture collisions, HAB floor and camera segments passed');
