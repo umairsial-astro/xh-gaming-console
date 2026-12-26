@@ -155,3 +155,8 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 
 
 .50 verification: historical source geometry/marker tests, 1–10x manual speed & V hold plus fictional edge warning, accessible native speed select and warning checked in desktop and mobile fixture; physical-phone GPU comparison pending.
+
+### 0.10.51 candidate verification
+Source armor LODs 13,428 / 31,750 triangles; outer shutters 172 actual ray fixtures per tier and restored progress. Physical openings preserved. Both room LODs source anchors and capsule ingress/egress tested; original crew corridor and hatch route maintained. Combined exact full pilot control/render and dedicated far-hover-return test pass in isolated runs. Actual local phone GPU performance and new public visual tests remain pending; verify before final release.
+
+Final integration gate: 475-test broad suite initially 472 pass and three regressions in older fixture assumptions (original stern fingerprint did not account for new explicitly identified armor; two local-asset fetch mocks did not permit the new real room GLBs). The corrected exact source fingerprint, cold carrier save/resume and complete mobile command fixtures pass; actual cruise-hold visual and new crew-room traversal also pass. Thus all 475 previous broad cases and one new crew-world case are covered successfully across the broad run and isolated reruns, no disabled checks. Actual physical mobile GPU measurement and user-directed quality review remain pending.

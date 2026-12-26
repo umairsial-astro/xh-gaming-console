@@ -1,3 +1,4 @@
+import {setAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {catalogueOrientation,updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {marsSolarContext} from './mars-solar-context-v147.mjs';
 import {astraPosition} from './astra-pilot-state-v127.mjs';
@@ -106,7 +107,7 @@ export function frameCarrierView(view,w,t,input){
   a.bay.visible=!inside||s.stairs>.02;
   a.stairs.visible=s.stairs>.002;
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
- for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);
+ for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);setAstraOuterDoors(view.deck,s);w.stage.host.dataset.astraOuterDock=(s.outerDoorProgress?.dock||0).toFixed(3);w.stage.host.dataset.astraOuterGarage=(s.outerDoorProgress?.garage||0).toFixed(3);
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
  if(!view.hover&&(hover||s.mode==='carrier'&&s.x>=-36&&s.x<=-25&&s.z>4))requestCarrierHovercar(view);
  if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001,boost:s.mode==='hover-flight'&&s.hover.boost===true&&!w.overlay&&!w.disposed});}

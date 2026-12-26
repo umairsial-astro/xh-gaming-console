@@ -1,3 +1,4 @@
+import {restoreOuterDoors,tickOuterDoors,outerDoorTransitClear,outerDoorProgress} from './astra-outer-door-state-v158.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {ASTRA_LAYOUT,canWalkAstra} from './astra-original-carrier-v116.mjs';
 import {isLocalSpace,LOCAL_SPACE} from './local-space-state-v105.mjs';
@@ -48,13 +49,13 @@ export function restoreCarrierVisit(m){
  if(s.mode==='carrier'&&!canWalkCarrier(s,s.x,s.z)){s.x=CARRIER_TRAVEL.stairX;s.z=4.22;}
  if(s.mode==='ship-cabin'&&!s.seated&&!deckWalk(s.cabinX,s.cabinZ,.27,s.shipDoors)){s.cabinX=0;s.cabinZ=-2.43;}
  if(s.mode==='approach'||s.mode==='departing'||s.mode==='securing'){s.hatchTarget=false;if(s.mode!=='securing')s.hatch=s.stairs=0;}
- m.carrierVisit=s;m.surface.interior=null;return s;
+ restoreOuterDoors(s,q.outerDoorProgress);m.carrierVisit=s;m.surface.interior=null;return s;
 }
 export function beginCarrierDock(m){
  if(!isLocalSpace(m)||m.spaceTravel.phase!=='orbit'||isCarrierVisit(m))return {ok:false,message:'Docking is available after reaching the local orbit view.'};
  if(!(m.player.healthPercent>0)||m.surface.flight.energyPercent<LOCAL_SPACE.orbitReservePercent)return {ok:false,message:'Surveyor needs its reserved return energy before visiting the carrier.'};
  const doors=defaults(),shipDoors=shipDefaults();m.carrierVisit={version:1,mode:'approach',t:0,doors,doorProgress:progress(null,doors),shipDoors,shipDoorProgress:progress(null,shipDoors),seated:false,hatchTarget:false,hatch:0,stairs:0,x:CARRIER_TRAVEL.stairX,z:4.22,cabinX:0,cabinZ:-2.47,yaw:0,pitch:0,hover:{x:CARRIER_TRAVEL.garageX,y:0,z:CARRIER_TRAVEL.garageZ,yaw:-Math.PI/2,charge:persistentHoverCharge(m),boost:false,from:[-45,.6,9.2,-Math.PI/2]}};
- return {ok:true,message:'Approaching Astra · fictional docking animation.'};
+ restoreOuterDoors(m.carrierVisit);return {ok:true,message:'Approaching Astra · outer dock hatch opening.'};
 }
 export function carrierShipPose(s){const p=s.mode==='approach'?smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):s.mode==='departing'?1-smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):1;return {x:CARRIER_TRAVEL.approachX+(CARRIER_TRAVEL.dockX-CARRIER_TRAVEL.approachX)*p,y:0,z:0,yaw:-Math.PI/2,gear:s.mode==='approach'||s.mode==='departing'?clamp((p-.78)/.22):1};}
 export function carrierLook(m,dx,dy,settings={}){const s=st(m);if(!s||!Number.isFinite(dx)||!Number.isFinite(dy))return;
@@ -106,11 +107,16 @@ function tickDoor(s,dt){for(const id of Object.keys(s.doors))s.doorProgress[id]=
  if(s.hatchTarget){s.hatch=clamp(s.hatch+dt/.55);if(s.hatch>.99)s.stairs=clamp(s.stairs+dt/1.05);}else{s.stairs=clamp(s.stairs-dt/1.05);if(s.stairs<.01)s.hatch=clamp(s.hatch-dt/.55);}}
 export function stepCarrierVisit(m,input,dt){
  if(!isCarrierVisit(m)||!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0)return null;
- const s=st(m);tickDoor(s,dt);s.t+=dt;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
+ const s=st(m);tickDoor(s,dt);tickOuterDoors(s,dt,{dockX:carrierShipPose(s).x,hoverX:s.hover.x});
+ const candidate={...s,t:s.t+dt};let clear=true;
+ if(s.mode==='approach'||s.mode==='departing')clear=outerDoorTransitClear(s,'dock',carrierShipPose(candidate).x);
+ if(s.mode==='hover-launch'){const u=smooth(candidate.t/CARRIER_TRAVEL.hoverLaunchSeconds);clear=outerDoorTransitClear(s,'garage',CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u);}
+ if(s.mode==='hover-return'){const t=clamp(candidate.t/hoverReturnSeconds(s.hover)),u=smooth(t<.58?t/.58:(t-.58)/.42);const x=t<.58?s.hover.from[0]+(CARRIER_TRAVEL.hoverGateX-s.hover.from[0])*u:CARRIER_TRAVEL.hoverGateX+(CARRIER_TRAVEL.garageX-CARRIER_TRAVEL.hoverGateX)*u;clear=outerDoorTransitClear(s,'garage',x);}
+ if(clear)s.t+=dt;m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);
  // Carrier supplies are separate fictional staging atmosphere; do not secretly drain the
  // Surveyor's saved return reserve while the crew is visiting the carrier.
  if(s.mode==='approach'&&s.t>=CARRIER_TRAVEL.shipDockSeconds){s.mode='ship-cabin';s.seated=true;s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;s.t=0;s.yaw=0;s.pitch=0;m.player.stance='stand';return 'astra-docked';}
- if(s.mode==='securing'&&s.hatch<.005&&s.stairs<.005){s.mode='departing';s.t=0;return 'astra-departing';}
+ if(s.mode==='securing'&&s.hatch<.005&&s.stairs<.005&&outerDoorProgress(s,'dock')>=.99999){s.mode='departing';s.t=0;return 'astra-departing';}
  if(s.mode==='departing'&&s.t>=CARRIER_TRAVEL.shipDockSeconds){storeHoverCharge(m,s);delete m.carrierVisit;return 'astra-undocked';}
  if(s.mode==='ship-cabin'&&s.seated){if(Math.abs(input.forward||0)+Math.abs(input.right||0)>.15){carrierAction(m,'leave-seat');return 'pilot-seat-cleared';}return null;}
  if(s.mode==='carrier'||s.mode==='ship-cabin'){

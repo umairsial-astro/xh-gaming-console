@@ -1,0 +1,5 @@
+# Astra carrier sleeping chamber 01
+
+Original model authored in Blender for Wandering Through Space/X HORIZON, game-development asset. All new meshes, material values, markings, text and geometry were created specifically for this room; no imported third-party textures or models. The host room uses the supplied original Astra carrier `astra-layout-v105.mjs` and existing native crew meshes. Credits/source provenance for the existing carrier remain in their original records. Editable `.blend` builds are included; GLB high/low are exports of those original scenes. Preview images contain actual native crew geometry and new chamber; original crew texture maps are omitted from Blender preview only (live native runtime remains untouched).
+
+Visual shell is science-fiction game art, not a real spacecraft engineering design. Sleeping/docking/door dimensions refer to game-space metres and capsule testing only. Open sliding leaf is physically modeled and separately named; animation anchors are available, but active moving-door logic is not attached in this increment.
