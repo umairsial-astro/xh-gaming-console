@@ -46,3 +46,13 @@ test('all four direct views switch without losing controls, source map state, fo
  allowed=false;b.refreshContext();a.equal(nav.children[0].textContent,'Floor plan');a.equal(nav.children[1].hidden,true);a.equal(nav.children[2].hidden,true);a.equal(b.selectLocal('continent'),false);a.deepEqual(changes,['continent','broad','region']);a.equal(nav.children[0].attrs['aria-pressed'],'true');
  b.destroy();a.deepEqual(f.dialog.children,[f.header,f.canvas,f.waypoint]);a.equal(f.dialog.attrs['data-astro-layout'],undefined);
 });
+test('Global Mars reference tab is explicit and stays separate from the celestial atlas and chart scope',async()=>{
+ const f=fixture();let scope='local',surface=true,global=true;const changes=[];
+ const b=installMapAtlasBridge({...f,getScope:()=>scope,canScope:()=>surface,canGlobal:()=>global,chooseScope:id=>{scope=id;changes.push(id);return true;},context:()=>({localLabel:'Local space',description:'Reference only'}),importAtlas:async()=>({mountAstronomyAtlas(){return{destroy(){}}}})});
+ const nav=f.dialog.querySelector('[data-astro-tabs]'),before=JSON.stringify(f.mission);
+ a.deepEqual(nav.children.map(x=>x.textContent),['Local','Regional','Continental','Broad','Global Mars','Celestial']);
+ nav.children[4].events.click();a.equal(scope,'global');a.equal(nav.children[4].attrs['aria-pressed'],'true');a.equal(b.active,false);
+ a.equal(await b.open(),true);a.equal(nav.children[5].attrs['aria-pressed'],'true');a.equal(b.back(),true);a.equal(nav.children[4].attrs['aria-pressed'],'true');
+ surface=false;b.refreshContext();a.equal(nav.children[1].hidden,true);a.equal(nav.children[4].hidden,false);a.equal(b.selectLocal('local'),true);a.equal(scope,'local');a.equal(b.selectLocal('global'),true);a.equal(scope,'global');
+ global=false;b.refreshContext();a.equal(nav.children[4].hidden,true);a.equal(b.selectLocal('global'),false);a.equal(nav.children[0].attrs['aria-pressed'],'true');a.equal(JSON.stringify(f.mission),before);b.destroy();
+});

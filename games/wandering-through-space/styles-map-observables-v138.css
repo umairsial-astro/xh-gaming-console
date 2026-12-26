@@ -1,0 +1,9 @@
+/* Global Mars is a read-only sibling scope, not the celestial atlas. */
+#surface-map [data-astro-tabs]:has(>[data-map-scope="global"]:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+#surface-map [data-astro-tabs]:has(>[data-map-scope="region"][hidden]):has(>[data-map-scope="global"]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+#surface-map [data-astro-tabs] [hidden]{display:none!important}
+#surface-map #mars-map-source-observables{overflow-wrap:anywhere}
+@media(max-width:640px){
+ #surface-map [data-astro-tabs]:has(>[data-map-scope="global"]:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #surface-map [data-astro-tabs]:has(>[data-map-scope="region"][hidden]):has(>[data-map-scope="global"][hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -1,11 +1,11 @@
 import {readAtlasReference,writeAtlasReference} from './astro-atlas-state-v109.mjs';
 const defaultContext=()=>({localLabel:'Local',description:'Public astronomy reference only. Celestial selections do not modify the game mission.'});
-const SCOPES=[['local','Local'],['region','Regional'],['continent','Continental'],['broad','Broad']];
+const SCOPES=[['local','Local'],['region','Regional'],['continent','Continental'],['broad','Broad'],['global','Global Mars']];
 const isShown=el=>!el.hidden&&!el.closest?.('[hidden]')&&(!el.getClientRects||el.getClientRects().length>0);
 // Single real scroll area below stable title/navigation. Map modes are direct
 // explicit choices, not a repeated cycle. The original map scale button stays
 // intact as fallback when this bridge is unavailable.
-export function installMapAtlasBridge({mission,overlay,context=defaultContext,refreshLocal=()=>{},getScope=()=> 'local',chooseScope=null,canScope=()=>false,importAtlas=()=>import('./astro-atlas-v109.mjs'),doc=globalThis.document}={}){
+export function installMapAtlasBridge({mission,overlay,context=defaultContext,refreshLocal=()=>{},getScope=()=> 'local',chooseScope=null,canScope=()=>false,canGlobal=null,importAtlas=()=>import('./astro-atlas-v109.mjs'),doc=globalThis.document}={}){
  const dialog=overlay?.querySelector?.('section.map-dialog');if(!dialog||!doc?.createElement)return null;
  const header=dialog.querySelector('header'),title=header?.querySelector?.('#map-title'),subtitle=header?.querySelector?.('#map-subtitle');if(!header||!title||!subtitle)return null;
  const direct=typeof chooseScope==='function',original=Array.from(dialog.children).filter(n=>n!==header);
@@ -13,7 +13,7 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
  const top=make('div','data-astro-top'),nav=make('nav','data-astro-tabs');nav.setAttribute('aria-label','Map views');
  const buttons=new Map();
  function button(label,target,controls){const b=make('button');b.type='button';b.className='map-clear';b.textContent=label;b.setAttribute('data-map-scope',target);b.setAttribute('aria-controls',controls);b.setAttribute('aria-pressed','false');buttons.set(target,b);nav.append(b);return b;}
- const localButton=button('Local','local','local-map-panel');if(direct){button('Regional','region','local-map-panel');button('Continental','continent','local-map-panel');button('Broad','broad','local-map-panel');}
+ const localButton=button('Local','local','local-map-panel');if(direct){button('Regional','region','local-map-panel');button('Continental','continent','local-map-panel');button('Broad','broad','local-map-panel');if(typeof canGlobal==='function')button('Global Mars','global','local-map-panel');}
  const openButton=button('Celestial','celestial','celestial-map-panel');top.append(header,nav);
  const local=make('div','data-astro-local');local.id='local-map-panel';local.setAttribute('role','region');local.setAttribute('aria-label','Game map content');local.tabIndex=0;for(const n of original)local.append(n);
  const content=make('div','data-astro-content');content.id='celestial-map-panel';content.hidden=true;content.setAttribute('role','region');content.setAttribute('aria-label','Celestial reference content');content.tabIndex=0;
@@ -22,8 +22,9 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
  let active=false,disposed=false,generation=0,instance=null,priorTitle='',priorSubtitle='',savedLocalScroll=0;
  const ctx=()=>{try{return context()||defaultContext();}catch{return defaultContext();}};
  const scopeAllowed=()=>direct&&!!canScope();
- const selectedScope=()=>scopeAllowed()&&['local','region','continent','broad'].includes(getScope())?getScope():'local';
- function setButtons(){const scope=active?'celestial':selectedScope();for(const [id,b]of buttons){const hide=id!=='local'&&id!=='celestial'&&!scopeAllowed();b.hidden=hide;b.setAttribute('aria-pressed',String(id===scope));}}
+ const globalAllowed=()=>direct&&typeof canGlobal==='function'&&!!canGlobal();
+ const selectedScope=()=>globalAllowed()&&getScope()==='global'?'global':scopeAllowed()&&['local','region','continent','broad'].includes(getScope())?getScope():'local';
+ function setButtons(){const scope=active?'celestial':selectedScope();for(const [id,b]of buttons){const hide=id==='global'?!globalAllowed():id!=='local'&&id!=='celestial'&&!scopeAllowed();b.hidden=hide;b.setAttribute('aria-pressed',String(id===scope));}}
  function refreshContext({reset=false}={}){const c=ctx();localButton.textContent=scopeAllowed()?'Local':c.localLabel||'Local';setButtons();if(reset){local.scrollTop=0;if(!active)content.scrollTop=0;}if(active&&!instance)status.textContent=(c.description||defaultContext().description)+' · Loading atlas…';return c;}
  function presentContext(c=ctx()){status.replaceChildren();status.textContent=c.description||defaultContext().description;}
  function close({focus=false,refresh=false,restoreScroll=true}={}){
@@ -40,9 +41,9 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
  }
  function selectLocal(id){
   if(disposed||!SCOPES.some(([v])=>v===id))return false;
-  if(id!=='local'&&!scopeAllowed())return false;
+  if(id==='global'?!globalAllowed():id!=='local'&&!scopeAllowed())return false;
   const before=selectedScope(),wasActive=active;if(active)close({refresh:false,restoreScroll:false});
-  if(scopeAllowed()&&id!==before){if(chooseScope(id)===false){refreshLocal();refreshContext();return false;}}
+  if((scopeAllowed()||globalAllowed()&&['local','global'].includes(id))&&id!==before){if(chooseScope(id)===false){refreshLocal();refreshContext();return false;}}
   else if(wasActive)refreshLocal();
   refreshContext();local.scrollTop=0;buttons.get(id)?.focus?.({preventScroll:true});return true;
  }

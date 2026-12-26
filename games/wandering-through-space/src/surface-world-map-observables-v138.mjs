@@ -1,0 +1,63 @@
+import {SurfaceWorld as Base} from './surface-world-ground-continuity-v137.mjs';
+import {drawMarsContextMap} from './mars-context-map-v138.mjs';
+import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance} from './mars-map-observables-v138.mjs';
+import {activeGroundFrame,groundFrameRevision} from './mars-ground-frame-v134.mjs';
+import {HERITAGE_SITES,projectHeritage} from './mars-heritage-state-v136.mjs';
+import {releaseHeritage} from './mars-heritage-art-v136.mjs';
+import {ENV} from './surface-physics-core-mars-v118.mjs';
+import {mapSpec,setWaypoint,currentWaypoint} from './radar-mars-v119.mjs';
+import {isLocalSpace} from './local-space-state-v105.mjs';
+const $=id=>document.getElementById(id),globalAllowed=m=>!m.surface?.interior&&!m.carrierVisit&&!m.planetExpedition,chartAllowed=m=>globalAllowed(m)&&!isLocalSpace(m);
+function hide(id,value){const el=$(id);if(el)el.hidden=value;}
+function text(id,value){const el=$(id);if(el)el.textContent=value;}
+export function smallestScopeForPoint(m,p){for(const mode of ['local','region','continent','broad']){const s=mapSpec(m,true,mode),margin=s.half*.035;if(Math.abs(p.x-s.cx)<=s.half-margin&&Math.abs(p.z-s.cz)<=s.half-margin)return mode;}return 'broad';}
+export class SurfaceWorld extends Base{
+ cameraFrame(t=0,input=this.input()){
+  const rev=groundFrameRevision();if(this._heritageFrameRevision!==undefined&&this._heritageFrameRevision!==rev)releaseHeritage(this);this._heritageFrameRevision=rev;super.cameraFrame(t,input);
+ }
+ markHeritage(site){if(!chartAllowed(this.m))return false;const p=projectHeritage(site);if(!Number.isFinite(p.x+p.z)||Math.max(Math.abs(p.x),Math.abs(p.z))>ENV.extentM-2){this.onNotice('Historical site outside active game chart. Global reference remains available; no waypoint changed.');return false;}setWaypoint(this.m,p.x,p.z);this.mapMode=smallestScopeForPoint(this.m,p);this.updateWaypoint();this.atlasBridge?.refreshContext?.();this.map($('large-map'),true);this.onNotice(site.name+' historical waypoint set. Travel remains manual.');return true;}
+ map(c,large){if(large&&this.mapMode==='global'&&globalAllowed(this.m)&&!this.atlasBridge?.active){drawMarsContextMap(c,this.m);return;}super.map(c,large);}
+ updateWaypoint(){
+  super.updateWaypoint();if(this.atlasBridge?.active)return;const m=this.m,global=this.mapMode==='global'&&globalAllowed(m),local=chartAllowed(m);
+  // When a global view is no longer valid (inside a cabin/carrier), reset only
+  // the display scope; saved map pins and mission state stay unchanged.
+  if(this.mapMode==='global'&&!global){this.mapMode='local';this.atlasBridge?.refreshContext?.();}
+  const canvas=$('large-map');if(canvas?.width&&canvas?.height){if(global){if(canvas.height!==270)canvas.height=270;}else if(canvas.height!==360)canvas.height=360;}
+  const reference=$('mars-context-reference'),contextCanvas=$('mars-context-map');if(reference)reference.hidden=!global;if(contextCanvas)contextCanvas.hidden=true;
+  if(global){
+   text('map-title','Global Mars reference');text('map-subtitle','VIKING OPTICAL MOSAIC / HISTORICAL TOUCHDOWN RECORDS');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])hide(id,true);
+   text('waypoint-label','Read-only global map. Historical orange points, teal game position, amber saved waypoint. Select a local scope to set a chart pin. No movement is automatic.');
+   const g=mapGeoForMission(m);text('mars-context-coordinates',coordinateLabel(g));
+  }else if(local){
+   const spec=mapSpec(m,true,this.mapMode),g=mapGeoForMission(m),cov=sourceCoverageForGeo(g),wp=waypointObservables(m),grid=activeGroundFrame()?'active tangent grid':'Gale-centred chart';
+   text('map-title',this.mapMode==='broad'?'Broad Mars game chart':this.mapMode==='continent'?'Continental source chart':this.mapMode==='region'?'Regional source chart':'Local exploration chart');
+   text('map-subtitle','PROJECTED GAME GRID · '+grid.toUpperCase());
+   text('map-scale','Current chart: '+fmtDistance(spec.half*2)+' across · change scale');
+   const label=wp?'Waypoint: '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' source-sphere arc. '+(wp.gridDelta?'Chart ΔX '+Math.round(wp.gridDelta[0])+' m / Δ(−Z) '+Math.round(wp.gridDelta[1])+' m ('+fmtDistance(wp.gridM)+' in chart).':''):'Tap the projected chart or enter chart X / −Z to place a pin. Global Mars is a read-only source reference.';
+   text('waypoint-label',label);
+   if(wp&&!currentWaypoint(m)){text('waypoint-label',label+' · Outside current projected frame; retained on global reference.');}
+   const b=$('clear-waypoint');if(b)b.disabled=!savedWaypoint(m);
+   const east=$('waypoint-east'),north=$('waypoint-north');if(east?.parentElement?.firstChild?.nodeType===3)east.parentElement.firstChild.nodeValue='Chart X (m) ';if(north?.parentElement?.firstChild?.nodeType===3)north.parentElement.firstChild.nodeValue='Chart −Z (m) ';
+  }
+  this.updateMapSourceCue(global||!!(m.manualSpace?.geodesic&&!m.carrierVisit),local);if(typeof this.updateHeritageList==='function')this.updateHeritageList();
+  // Mark history buttons visibly unavailable outside current mapped chart rather than silently clamping.
+  if(this._heritageList){const buttons=this._heritageList.querySelectorAll?.('button')||[];for(let i=0;i<buttons.length;i++){const site=HERITAGE_SITES[i];if(!site)continue;const p=projectHeritage(site),available=Number.isFinite(p.x+p.z)&&Math.max(Math.abs(p.x),Math.abs(p.z))<=ENV.extentM-2;buttons[i].disabled=!available;buttons[i].textContent=available?'Set waypoint':'Outside active chart';buttons[i].title=available?'Historical game waypoint; no auto flight':'Reference location retained on Global Mars; no chart pin can be placed here from this frame';}}
+  this.atlasBridge?.refreshContext?.();
+ }
+ updateMapSourceCue(global,local){const label=$('waypoint-label');if(!label?.parentElement)return;let cue=this._mapSourceCue;if(!cue){cue=document.createElement('p');cue.id='mars-map-source-observables';cue.style.cssText='font-size:12px;line-height:1.5;color:#bbc8cb;margin:8px 0;padding:8px;background:#13191c;border-left:2px solid #8c9b9d;border-radius:4px';label.parentElement.insertBefore(cue,label.nextSibling);this._mapSourceCue=cue;}cue.hidden=!global&&!local;if(cue.hidden)return;
+  const g=mapGeoForMission(this.m),wp=waypointObservables(this.m);
+  if(global){cue.textContent='Processed NASA/USGS Viking MDIM2.1 optical mosaic · game copy 2048×1024 (~10.4 km equatorial pixels). Exact source-coordinate display is not terrain resolution. Curiosity/Jezero use precise historic touchdown records; seven other GISS markers are rounded. Historical points are not live rovers.'+(wp?' Saved waypoint '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' reference-sphere arc.':'');return;}
+  const cov=sourceCoverageForGeo(g),s=mapSpec(this.m,true,this.mapMode);cue.textContent='Game location '+coordinateLabel(g)+' · '+cov.source+' · nominal source sample '+fmtDistance(cov.nominalSpacingM)+'. Chart span '+fmtDistance(s.half*2)+'. Grid axes/distances differ from planetary geographic distances; interpolated terrain is not newly measured. Reference arc uses the game Mars source sphere (3,396.19 km radius).';
+ }
+ updateWaypointHud(){
+  const m=this.m,el=$('objective-distance');if(!el?.parentElement)return;
+  const active=globalAllowed(m)&&m.player.healthPercent>0,wp=active?waypointObservables(m):null;
+  let row=this._waypointHud;if(!row){row=document.createElement('small');row.id='mars-waypoint-observable';row.style.cssText='display:block;font-size:10px;line-height:1.25;color:#e0bb77;white-space:normal;overflow-wrap:anywhere';el.parentElement.append(row);this._waypointHud=row;}
+  row.hidden=!wp;row.style.display=wp?'block':'none';if(wp)row.textContent='PIN · '+fmtDistance(wp.arcM)+' source arc'+(wp.gridDelta?' · grid Δ '+Math.round(wp.gridDelta[0])+' / '+Math.round(wp.gridDelta[1])+' m':'');
+  if(chartAllowed(m)){const co=$('coordinates'),p=m.player.positionM,g=mapGeoForMission(m);if(co){const temperature=co.textContent.match(/ · [−-]?\d+°C$/)?.[0]||'';co.textContent='GAME '+coordinateLabel(g,4)+temperature;co.setAttribute('title','Projected game grid X '+Math.round(p[0])+' / −Z '+Math.round(-p[2])+' m; chart axes are not compass directions. Geographic display is not terrain measurement precision.');}
+   if(activeGroundFrame()&&!m.surface.flight?.piloting&&!m.surface.flight?.preparing&&!m.surface.rover?.driving&&m.player.healthPercent>0){text('objective','Explore remote source chart');text('objective-distance','Home supplies and HAB remain at Gale');}
+  }
+ }
+ updateHUD(){super.updateHUD();this.updateWaypointHud();if(!this._mapSourceCue||this.overlay!=='map'||this.atlasBridge?.active)return;const global=this.mapMode==='global'&&globalAllowed(this.m),local=chartAllowed(this.m);this.updateMapSourceCue(global||!!(this.m.manualSpace?.geodesic&&!this.m.carrierVisit),local);}
+ destroy(){this._mapSourceCue?.remove();this._waypointHud?.remove();return super.destroy();}
+}

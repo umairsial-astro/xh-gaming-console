@@ -1,3 +1,4 @@
+import {normalizeMoonSortie} from './moon-sortie-state-v139.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
 import {isCarrierVisit,canWalkCarrier} from './carrier-state-v124-dock.mjs';
 import {MANUAL,isManualSpace,canManualDock} from './manual-space-state-v127.mjs';
@@ -13,7 +14,7 @@ function blank(){return{version:1,docked:false,anchorKey:null,bridgeAuthorized:f
 export function syncVehicleOwner(m,{allowLegacy=false,restore=false}={}){if(!m)return null;const prior=m.vehicleControl,record=prior?.version===1?prior:blank();m.vehicleControl=record;
  const coherent=coherentVisit(m),authorized=coherent&&record.docked===true&&record.anchorKey===key(m);if(!authorized){if(coherent&&allowLegacy&&prior?.version!==1){record.docked=true;record.anchorKey=key(m);record.bridgeAuthorized=false;}else{delete m.carrierVisit;delete m.planetExpedition;record.docked=false;record.anchorKey=null;record.bridgeAuthorized=false;}}
  // A loaded preview is never automatically reopened; keep the actual bridge location, then require explicit user selection again.
- if(restore){delete m.planetExpedition;record.bridgeAuthorized=false;restoreAstraFlight(m,{park:true});}
+ if(restore){const genuineSortie=authorized&&record.bridgeAuthorized&&bridgePilotAt(m)&&m.planetExpedition?.bodyId==='moon'&&m.planetExpedition.phase==='observing'&&normalizeMoonSortie(m.planetExpedition.moonSortie);if(!genuineSortie){delete m.planetExpedition;record.bridgeAuthorized=false;}restoreAstraFlight(m,{park:true});}
  if(record.bridgeAuthorized&&!bridgePilotAt(m)){record.bridgeAuthorized=false;delete m.planetExpedition;}
  if(!record.bridgeAuthorized&&m.planetExpedition)delete m.planetExpedition;if(!record.bridgeAuthorized&&isAstraPilot(m)){m.astraFlight.active=false;m.astraFlight.velocityGameMps=[0,0,0];}
  const c=m.carrierVisit,f=m.surface?.flight;

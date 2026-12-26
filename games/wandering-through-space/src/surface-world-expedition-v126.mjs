@@ -35,7 +35,7 @@ export class SurfaceWorld extends Base{
    write('expedition-reference-atmosphere',profile.id==='mars'?'~636 Pa at mean radius (seasonal reference 400–870 Pa), 95.1% CO₂. Mean air temperature ~214 K.': 'Extremely tenuous exosphere, approximated as vacuum. No significant atmospheric wind or air temperature.');
    write('expedition-reference-temperature',profile.id==='mars'?'Viking 1 diurnal air range 184–242 K; seasonal wind examples 2–7 / 5–10 m/s; storm 17–30 m/s.':'Surface temperature examples in sunlight/darkness ~400 / 100 K. Not air temperatures.');
    write('expedition-reference-terrain',profile.terrainSource+' Nominal equatorial spacing '+(profile.terrainScaleM/1000).toFixed(1)+' km.');
-   write('expedition-reference-note',profile.environmentNote+' Globe display is illustrative; no landing available in this milestone.');
+   write('expedition-reference-note',profile.environmentNote+(profile.id==='moon'?' Globe display is illustrative; optional separate local source-covered sortie available.':' Globe display is illustrative; this observation is not a landing.'));
    write('expedition-reference-credit',profile.terrainCredit);
    const source=$('expedition-reference-source');if(source)source.href=profile.referenceSource;
    const geology=$('expedition-terrain-source');if(geology)geology.href=profile.id==='mars'?'https://pds-geosciences.wustl.edu/missions/mgs/megdr.html':'https://science.nasa.gov/svs/cgi-moon-kit/';const detail=isPlanetExpedition(this.m)&&this.m.planetExpedition.detail?.progress>=.5?this._expeditionView?.detail.tile?.meta:null;

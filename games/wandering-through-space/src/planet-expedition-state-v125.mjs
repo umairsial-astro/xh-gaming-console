@@ -1,3 +1,4 @@
+import {normalizeMoonSortie} from './moon-sortie-state-v139.mjs';
 // Game-only civilian expedition from Astra's bridge.
 // Mars is the established origin. Destinations are real bodies, but route, elapsed display time and arrival
 // viewpoint are fictional. No trajectories, launch or navigation simulation.
@@ -51,7 +52,7 @@ export function restorePlanetExpedition(m){
  m.planetExpedition={version:1,bodyId:old.bodyId,systemId:'solar-system',phase:old.phase,legSeconds:clamp(finite(old.legSeconds,0),0,duration),legDuration:duration,
   visualFrom:clamp(finite(old.visualFrom,old.phase==='returning'?1:0),0,1),elapsedGameSeconds:Math.max(0,finite(old.elapsedGameSeconds,0)),
   lookYaw:wrap(finite(old.lookYaw,0)),lookPitch:clamp(finite(old.lookPitch,0),-1.1,1.1),survey:{progress:clamp(finite(old.survey?.progress,0),0,1),target:old.survey?.target===true},detail:{progress:clamp(finite(old.detail?.progress,0),0,1),target:old.detail?.target===true},abort:old.abort===true,anchor:{x:a.x,z:a.z}};
- return m.planetExpedition;
+ const moon=old.bodyId==='moon'&&old.phase==='observing'?normalizeMoonSortie(old.moonSortie):null;if(moon)m.planetExpedition.moonSortie=moon;return m.planetExpedition;
 }
 export function expeditionVisualProgress(m){
  if(!isPlanetExpedition(m))return 0;const s=m.planetExpedition,t=clamp(s.legSeconds/s.legDuration,0,1);
