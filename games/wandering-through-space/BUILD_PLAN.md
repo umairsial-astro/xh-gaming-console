@@ -134,3 +134,7 @@ Three user-authorized independent helpers completed: exact source hull cut with 
 - Options field guide displays interactive source globes, only chosen body loads. The real-data resource does not change the fictional crash world before a confirmed future transition.
 - Tight stair arrival from either side should guide player naturally, without teleportation; actual browser QA required.
 - HAB original scan is only scenery with connected fictional extension; validate actual world mapping before deployment. Carrier franchise hull rights unresolved, independently licensed corridor/cockpit/deck and original shell must stay separate. Optional hovercar needs dedicated separate garage to preserve Surveyor bay clearance.
+
+### 0.10.4 Local space
+- Independent optional launch from piloting mode, explicit return, reserved supply handling, separate space scene, return anchor map and exact coordinate restoration. Time/scale intentionally compressed, unknown world remains fictional.
+- Preserve previous hull, doors, rover, textures and local controls. Check actual desktop and touch interface, pause/save and resume, return to interactive terrain. Carrier docking/hangar is a separate next milestone.

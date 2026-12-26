@@ -1,0 +1,8 @@
+#local-space-button{grid-column:1/-1;min-height:44px;max-width:100%;padding:5px 7px;font-size:11px;line-height:1.25;font-weight:700;color:#f4f5f7;background:#16191e;border:1px solid #b5beca;border-radius:5px;touch-action:manipulation;white-space:normal;cursor:pointer;text-align:center}
+#local-space-button:focus-visible{outline:2px solid #f8d993;outline-offset:2px}
+#local-space-button:disabled{opacity:.5;cursor:default}
+#local-space-progress,#local-space-phase{grid-column:1/-1;width:100%;min-width:0;max-width:100%}
+#local-space-phase{font-size:8px;letter-spacing:.07em;color:#eef0f2;font-weight:700}
+#local-space-progress{height:3px;accent-color:#c4d1db}
+#local-space-button[hidden],#local-space-progress[hidden],#local-space-phase[hidden]{display:none!important}
+@media(max-width:440px){#local-space-button{font-size:10px;min-height:44px}#local-space-phase{font-size:7px}}
