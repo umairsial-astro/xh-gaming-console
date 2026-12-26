@@ -2,7 +2,7 @@ import {SurfaceWorld as Base} from './surface-world-map-observables-v138.mjs';
 import {isPlanetExpedition} from './planet-expedition-state-v125.mjs';
 import {moonSortieActive,startMoonSortie,stepMoonSortie,moonInteract,moonLook,requestMoonSortieReturn,moonGeo,MOON_SORTIE} from './moon-sortie-state-v139.mjs';
 import {makeMoonSortieView} from './moon-sortie-art-context-v144.mjs';
-import {moonSortieAudioOptions} from './surface-audio-astra-v145.mjs';
+import {moonSortieAudioOptions} from './surface-audio-astra-v149.mjs';
 const $=id=>document.getElementById(id),write=(id,v)=>{const e=$(id);if(e)e.textContent=v;},show=(id,v)=>{const e=$(id);if(e)e.hidden=!v;};
 export class SurfaceWorld extends Base{
  bind(){super.bind();const b=$('moon-sortie-start');if(b)this.listen(b,'click',()=>this.beginMoonSortie());}
@@ -13,7 +13,7 @@ export class SurfaceWorld extends Base{
   // Reuse the single existing AudioContext and source pack; replace only this
   // frame's stale primary audio telemetry with actual Moon sortie displacement.
   const update=this.audio.update;this._moonSoundFrame={distanceM:0,sprint:false};
-  this.audio.update=(dt,opts={})=>update.call(this.audio,dt,moonSortieAudioOptions(this.m,dt,{ready:!!this._moonView?.ready,paused:!!opts.paused||!!this.overlay,distanceM:this._moonSoundFrame.distanceM,sprint:this._moonSoundFrame.sprint}));
+  this.audio.update=(dt,opts={})=>update.call(this.audio,dt,moonSortieAudioOptions(this.m,dt,{ready:!!this._moonView?.ready,paused:!!opts.paused||!!this.overlay,distanceM:this._moonSoundFrame.distanceM,sprint:this._moonSoundFrame.sprint,flightControl:opts.flightControl}));
   try{return super.frame(t);}finally{this.audio.update=update;this._moonSoundFrame=null;}
  }
  activeScene(){if(moonSortieActive(this.m)&&this._moonView?.ready)return this._moonView.scene;return super.activeScene();}

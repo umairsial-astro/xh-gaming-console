@@ -50,6 +50,8 @@ let activeStore=null,sourceRevision=0;
 export const mola16SourceRevision=()=>sourceRevision;
 export const activeMola16Keys=()=>activeStore?.keys()||[];
 export function activeMola16Elevation(lat,lon,base){return activeStore?activeStore.sample(lat,lon,base):base;}
+// Read-only source sample, independent of blended gameplay height. Null if the actual tile is not loaded.
+export function activeMola16RawElevation(lat,lon){return activeStore?.raw(lat,lon)??null;}
 export function activeMola16Coverage(lat,lon){return activeStore?.coverage(lat,lon)||{active:false,weight:0};}
 function identical(a,b){return a.size===b.size&&[...a.keys()].every(k=>b.has(k));}
 function covers(tiles,lat,lon,guardLat,guardLon){if(!valid(lat,lon))return false;const keys=mola16KeysForBounds(lon-guardLon,Math.max(-90,lat-guardLat),lon+guardLon,Math.min(90,lat+guardLat));return keys.length>0&&keys.every(k=>tiles.has(k));}

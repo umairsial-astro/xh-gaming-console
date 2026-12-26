@@ -15,7 +15,7 @@ export async function prepareMola16Mission(m,{fetchImpl=globalThis.fetch,stillCu
  }
  if(!stillCurrent()){store.dispose({terrainInactive:true});return {ok:false,reason:'Source preparation canceled'};}sessions.set(m,{store,pending:false,lastAttempt:-Infinity,wanted:null});return {ok:true,store};
 }
-export function releaseMola16Mission(m){const s=sessions.get(m);if(!s)return;sessions.delete(m);s.store.dispose({terrainInactive:true});}
+export function releaseMola16Mission(m,{expectedStore}={}){const s=sessions.get(m);if(!s||expectedStore&&s.store!==expectedStore)return;sessions.delete(m);s.store.dispose({terrainInactive:true});}
 function currentLocation(m){
  if(m.carrierVisit||m.planetExpedition||m.surface?.interior)return null;
  const q=m.manualSpace,a=m.spaceTravel?.anchor;

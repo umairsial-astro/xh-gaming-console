@@ -85,7 +85,7 @@ export function cabinAction(m,id,wx){
  if(id==='oxygen'||id==='ship-oxygen'){const pool=id==='oxygen'?s:res,key=id==='oxygen'?'oxygenReserveSeconds':'oxygenSeconds',take=Math.min(pool[key],(100-p.oxygenPercent)*ENV.oxygenEVASeconds/100);pool[key]-=take;p.oxygenPercent=clamp(p.oxygenPercent+take/ENV.oxygenEVASeconds*100,0,100);return take>.01?'Suit replenished from finite reserve':'No refill needed or reserve empty';}
  if(id==='water'){if(res.waterL<.25)return 'Water supply depleted';res.waterL-=.25;p.healthPercent=clamp(p.healthPercent+2,0,100);return 'Water ration consumed · '+res.waterL.toFixed(2)+' L remaining';}
  if(id==='food'){if(res.meals<1)return 'Food supplies depleted';res.meals-=1;p.healthPercent=clamp(p.healthPercent+4,0,100);return 'Meal ration consumed · '+res.meals+' remaining';}
- if(id==='rest'){if(res.airSeconds<3600||res.powerPercent<=0)return 'Not enough cabin life support to rest';advanceCabin(m,3600);p.healthPercent=clamp(p.healthPercent+12,0,100);return 'Rested one simulation hour';}
+ if(id==='rest')return 'Open the crew bunk rest plan and explicitly confirm supply use';
  if(id==='science')return 'Survey log · '+(wx?.weather??'Unknown')+' · '+Math.round(wx?.pressurePa??ENV.pressurePa)+' Pa';
  if(id==='diagnostics')return 'Surveyor integrity '+Math.round(m.vehicle.conditionPercent)+'% · grounded';
  if(id==='ship-locker'){if(res.spares<1)return 'Emergency service packs exhausted';if(m.vehicle.conditionPercent>=100)return 'No repair required';res.spares--;m.vehicle.conditionPercent=clamp(m.vehicle.conditionPercent+12,0,100);return 'Fictional maintenance pack applied · integrity '+Math.round(m.vehicle.conditionPercent)+'%';}

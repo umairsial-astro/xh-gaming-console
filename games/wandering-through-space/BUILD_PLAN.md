@@ -1,5 +1,7 @@
 # Wandering Through Space — production plan
-Status: development build 0.2.0. Do not register a game card until release gates are met.
+Status: verified development build 0.10.40; 0.10.41 under integration. Do not register a game card until release gates are met.
+
+Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
 Survival-led civilian space exploration from a fictional research mission on Earth to a lost astronaut at the edge of an uncharted world. Full story, independent local saves, PC and touch controls, first/third person, habitat/ship/rover, resource management, scientific map and traversal. Keep known astronomy distinct from fiction.
 

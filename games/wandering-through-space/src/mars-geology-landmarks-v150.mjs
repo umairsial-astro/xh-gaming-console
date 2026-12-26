@@ -1,0 +1,56 @@
+// IAU-approved nomenclature via USGS Gazetteer: named feature centres,
+// approximate geographic reference points, not landing sites or waypoints.
+import {activeGroundFrame,groundOffset,groundFrameRevision} from './mars-ground-frame-v134.mjs';
+import {mapSpec,projectRadar} from './radar-mars-v119.mjs';
+import {activeMola16RawElevation,activeMola16Coverage,MOLA16} from './mars-mola16-v144.mjs';
+const wrap=lon=>((lon+180)%360+360)%360-180;
+const site=(id,name,kind,lat,lonEast,featureId,note)=>Object.freeze({id,name,kind,lat,lonEast,lon:wrap(lonEast),featureId,source:'https://planetarynames.wr.usgs.gov/Feature/'+featureId,note});
+export const MARS_GEOLOGY=Object.freeze([
+ site('olympus','Olympus Mons','Volcanic mountain',18.65,226.20,4453,'Gazetteer reference centre of the broad volcanic edifice, not its summit.'),
+ site('ascraeus','Ascraeus Mons','Volcanic mountain',11.92,255.92,417,'One of the large Tharsis volcanic mountains; reference centre, not summit.'),
+ site('valles','Valles Marineris','Canyon system',-14.01,301.41,6288,'Polygon/control-network reference centre of a very extensive canyon system, not a specific canyon floor or wall.'),
+ site('hellas','Hellas Planitia','Impact-basin plain',-42.43,70.50,2432,'Broad impact-basin plain; reference centre, not the lowest point.'),
+ site('argyre','Argyre Planitia','Impact-basin plain',-49.84,316.69,371,'Broad impact-basin plain; reference centre, not its rim or deepest point.'),
+ site('utopia','Utopia Planitia','Impact-basin plain',46.74,117.52,6260,'Extensive northern lowland impact-basin plain; reference centre.'),
+ site('gale','Gale crater','Impact crater',-5.37,137.81,2071,'Crater centre, distinct from Curiosity’s historic landing point and fictional home.'),
+ site('jezero','Jezero crater','Impact crater',18.41,77.69,14300,'Gazetteer crater reference centre, distinct from Perseverance’s historic touchdown or current rover.')
+]);
+export const geologyRecord=id=>MARS_GEOLOGY.find(s=>s.id===id)||null;
+export function projectGeologyRecord(record,frame=activeGroundFrame()){if(!record||!Number.isFinite(record.lat+record.lon)||Math.abs(record.lat)>90)return null;const xy=groundOffset(frame,record.lat,record.lon);return xy?.every(Number.isFinite)?{...record,x:xy[0],z:xy[1]}:null;}
+export const geologyCoordinates=record=>Math.abs(record.lat).toFixed(2)+'° '+(record.lat<0?'S':'N')+' · '+record.lonEast.toFixed(2)+'° E (planetocentric)';
+export function geologySourceSample(record,{raw=activeMola16RawElevation,coverage=activeMola16Coverage}={}){
+ if(!record)return null;const h=raw(record.lat,record.lon);if(!Number.isFinite(h))return null;
+ // Exact 3×3 nearby native cell centres, not a feature-wide min/max; no requests.
+ const row=Math.max(0,Math.min(2879,Math.floor((90-record.lat)*16))),col=Math.floor((wrap(record.lon)+180)*16),samples=[];
+ for(let dr=-1;dr<=1;dr++){if(row+dr<0||row+dr>=2880)continue;for(let dc=-1;dc<=1;dc++){const lat=90-(row+dr+.5)/16,lon=wrap((col+dc+.5)/16-180),v=raw(lat,lon);if(Number.isFinite(v))samples.push(v);}}
+ return {centerM:h,rangeM:samples.length===9?[Math.min(...samples),Math.max(...samples)]:null,sampleCount:samples.length,postingM:MOLA16.sourcePostingM,coverage:coverage(record.lat,record.lon)};
+}
+export function chartGeologyMarkers(m,mode,W,H,{frame=activeGroundFrame()}={}){
+ const {half,cx,cz,yaw}=mapSpec(m,true,mode),scale=Math.min(W,H)/(2*half),limit=Math.min(W,H)/2-8;
+ const result=[];for(const record of MARS_GEOLOGY){const site=projectGeologyRecord(record,frame);if(!site)continue;const [px,py]=projectRadar(site.x,site.z,cx,cz,yaw,scale,W,H);if(Math.abs(px-W/2)>limit||Math.abs(py-H/2)>limit)continue;result.push({...site,px,py});}return result;
+}
+export function drawGeologyChart(canvas,m,mode,selectedId){
+ const ctx=canvas?.getContext?.('2d');if(!ctx?.beginPath||!ctx?.save)return;const W=canvas.width,H=canvas.height;ctx.save();for(const s of chartGeologyMarkers(m,mode,W,H)){
+  const selected=s.id===selectedId,r=selected?7:4.5;ctx.strokeStyle=selected?'#e2fbff':'#8edbe8';ctx.lineWidth=selected?2:1.5;ctx.fillStyle='rgba(13,27,33,.75)';ctx.beginPath();ctx.moveTo(s.px,s.py-r);ctx.lineTo(s.px-r,s.py+r);ctx.lineTo(s.px+r,s.py+r);ctx.closePath?.();ctx.fill?.();ctx.stroke();
+  if(selected&&ctx.fillText){ctx.font='600 11px system-ui';ctx.textAlign=s.px>W*.65?'right':'left';const tx=s.px+(s.px>W*.65?-9:9);ctx.lineWidth=3;ctx.strokeStyle='#101418';const ty=Math.max(12,s.py-8);ctx.strokeText?.(s.name,tx,ty);ctx.fillStyle='#e2fbff';ctx.fillText(s.name,tx,ty);}
+ }ctx.restore();}
+const element=(doc,name,text)=>{const n=doc.createElement(name);if(text!==undefined)n.textContent=text;return n;};
+const meter=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('en-US')+' m';
+// Session-only UI, not mission/saved state; selection never moves, marks or requests tiles.
+export function installGeologyReferencePanel({host,before=null,doc=globalThis.document,onChange=()=>{}}={}){
+ if(!host||!doc?.createElement)return null;const panel=element(doc,'details');panel.id='mars-geology-reference';panel.style.cssText='margin:8px 0;padding:8px;background:#12191c;border:1px solid #45616a;border-radius:7px;color:#d8eef0;overflow-wrap:anywhere';
+ const title=element(doc,'summary','Geology overlay • 8 landmarks');title.style.cssText='font-weight:650;min-height:42px;cursor:pointer;display:list-item;align-content:center';panel.append(title);
+ const caption=element(doc,'p','Open to show cyan geology reference triangles on large maps. Select one to highlight its published centre. No waypoint, automatic travel, or asset loading.');caption.style.cssText='font-size:12px;line-height:1.45;margin:5px 0 8px';panel.append(caption);
+ const label=element(doc,'label','Landmark reference');label.htmlFor='mars-geology-select';label.style.cssText='display:block;font-size:12px;color:#bcd8dd';const select=element(doc,'select');select.id='mars-geology-select';select.style.cssText='width:100%;max-width:100%;box-sizing:border-box;min-height:42px;padding:6px;border:1px solid #68929b;border-radius:6px;background:#1b2428;color:#edf5f5';select.setAttribute('aria-label','Select geology reference, not waypoint');
+ const blank=element(doc,'option','All landmarks / choose for details');blank.value='';select.append(blank);for(const s of MARS_GEOLOGY){const opt=element(doc,'option',s.name);opt.value=s.id;select.append(opt);}panel.append(label,select);
+ const info=element(doc,'div');info.style.cssText='padding:8px 0;font-size:12px;line-height:1.45';info.setAttribute('aria-live','polite');const description=element(doc,'p');description.style.margin='5px 0';const elevation=element(doc,'p');elevation.style.margin='5px 0';const source=element(doc,'a','IAU / USGS Gazetteer record ↗');source.target='_blank';source.rel='noopener noreferrer';source.style.cssText='color:#a8e3ef;display:block;margin:5px 0';source.hidden=true;const molaLink=element(doc,'a','NASA PDS MOLA16 source ↗');molaLink.href=MOLA16.label;molaLink.target='_blank';molaLink.rel='noopener noreferrer';molaLink.style.cssText='color:#a8e3ef;display:block;margin:5px 0';molaLink.hidden=true;info.append(description,elevation,source,molaLink);panel.append(info);if(before&&host.insertBefore)host.insertBefore(panel,before);else host.append(panel);
+ let selected='',revision=-1,disposed=false,lastText='';
+ const update=()=>{if(disposed||!panel.open)return;const s=geologyRecord(selected),rev=groundFrameRevision();if(rev===revision&&lastText)return;revision=rev;if(!s){description.textContent='Select a landmark to inspect its source centre and available MOLA16 elevation.';elevation.textContent='';source.hidden=molaLink.hidden=true;lastText='blank';return;}
+  description.textContent=s.kind+' · '+geologyCoordinates(s)+'. '+s.note+' Published catalogue centre; boundaries/control-network positions approximate.';
+  source.href=s.source;source.hidden=false;molaLink.hidden=false;
+  const v=geologySourceSample(s);
+  lastText=v?'Loaded NASA MOLA16 centre sample ≈ '+meter(v.centerM)+' relative to Mars areoid. '+(v.rangeM?'Nearby 3×3 native-cell range '+meter(v.rangeM[0])+' to '+meter(v.rangeM[1])+'. ':'Nearby full 3×3 range unavailable. ')+'3.705 km nominal native equatorial posting; source interpolation and local grid only, not game collision elevation, feature extrema or landing-height precision.':'MOLA16 source tile not loaded at this reference centre. No elevation estimate displayed; opening this record does not fetch terrain.';elevation.textContent=lastText;
+ };
+ const changed=()=>{revision=-1;lastText='';update();onChange();};select.addEventListener('change',()=>{selected=geologyRecord(select.value)?.id||'';changed();});panel.addEventListener('toggle',changed);
+ return {element:panel,get state(){return {enabled:!disposed&&panel.open&&!panel.hidden,selectedId:selected};},refresh:()=>update(),show(v){panel.hidden=!v;},destroy(){disposed=true;panel.remove();}};
+}

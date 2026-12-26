@@ -1,4 +1,5 @@
 import {SurfaceWorld as Base} from './surface-world-ground-continuity-v137.mjs';
+import {installGeologyReferencePanel,drawGeologyChart} from './mars-geology-landmarks-v150.mjs';
 import {drawMarsContextMap} from './mars-context-map-v138.mjs';
 import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance} from './mars-map-observables-v138.mjs';
 import {elevationTierAtGeo,opticalAtCurrentTile,globalMapPixelM,ctxCoverageStatus} from './mars-coverage-v143.mjs';
@@ -17,7 +18,7 @@ export class SurfaceWorld extends Base{
   const rev=groundFrameRevision();if(this._heritageFrameRevision!==undefined&&this._heritageFrameRevision!==rev)releaseHeritage(this);this._heritageFrameRevision=rev;super.cameraFrame(t,input);
  }
  markHeritage(site){if(!chartAllowed(this.m))return false;const p=projectHeritage(site);if(!Number.isFinite(p.x+p.z)||Math.max(Math.abs(p.x),Math.abs(p.z))>ENV.extentM-2){this.onNotice('Historical site outside active game chart. Global reference remains available; no waypoint changed.');return false;}setWaypoint(this.m,p.x,p.z);this.mapMode=smallestScopeForPoint(this.m,p);this.updateWaypoint();this.atlasBridge?.refreshContext?.();this.map($('large-map'),true);this.onNotice(site.name+' historical waypoint set. Travel remains manual.');return true;}
- map(c,large){if(large&&this.mapMode==='global'&&globalAllowed(this.m)&&!this.atlasBridge?.active){drawMarsContextMap(c,this.m);return;}super.map(c,large);}
+ map(c,large){const geology=large&&!this.atlasBridge?.active?this._geologyPanel?.state:null;if(large&&this.mapMode==='global'&&globalAllowed(this.m)&&!this.atlasBridge?.active){drawMarsContextMap(c,this.m,{geology});return;}super.map(c,large);if(geology?.enabled&&chartAllowed(this.m))drawGeologyChart(c,this.m,this.mapMode,geology.selectedId);}
  updateWaypoint(){
   super.updateWaypoint();if(this.atlasBridge?.active)return;const m=this.m,global=this.mapMode==='global'&&globalAllowed(m),local=chartAllowed(m);
   // When a global view is no longer valid (inside a cabin/carrier), reset only
@@ -27,7 +28,7 @@ export class SurfaceWorld extends Base{
   const reference=$('mars-context-reference'),contextCanvas=$('mars-context-map');if(reference)reference.hidden=!global;if(contextCanvas)contextCanvas.hidden=true;
   if(global){
    text('map-title','Global Mars reference');text('map-subtitle','VIKING OPTICAL MOSAIC / HISTORICAL TOUCHDOWN RECORDS');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])hide(id,true);
-   text('waypoint-label','Read-only global map. Historical orange points, teal game position, amber saved waypoint. Select a local scope to set a chart pin. No movement is automatic.');
+   text('waypoint-label','Read-only global map. Historical orange points, teal game position, amber saved waypoint. Open geology overlay for cyan reference centres. Select a local scope to set a chart pin. No movement is automatic.');
    const g=mapGeoForMission(m);text('mars-context-coordinates',coordinateLabel(g));
   }else if(local){
    const spec=mapSpec(m,true,this.mapMode),g=mapGeoForMission(m),cov=sourceCoverageForGeo(g),wp=waypointObservables(m),grid=activeGroundFrame()?'active tangent grid':'Gale-centred chart';
@@ -40,7 +41,7 @@ export class SurfaceWorld extends Base{
    const b=$('clear-waypoint');if(b)b.disabled=!savedWaypoint(m);
    const east=$('waypoint-east'),north=$('waypoint-north');if(east?.parentElement?.firstChild?.nodeType===3)east.parentElement.firstChild.nodeValue='Chart X (m) ';if(north?.parentElement?.firstChild?.nodeType===3)north.parentElement.firstChild.nodeValue='Chart −Z (m) ';
   }
-  this.updateMapSourceCue(global||!!(m.manualSpace?.geodesic&&!m.carrierVisit),local);if(typeof this.updateHeritageList==='function')this.updateHeritageList();
+  this.updateMapSourceCue(global||!!(m.manualSpace?.geodesic&&!m.carrierVisit),local);this.updateGeologyPanel(global||local);if(typeof this.updateHeritageList==='function')this.updateHeritageList();
   // Mark history buttons visibly unavailable outside current mapped chart rather than silently clamping.
   if(this._heritageList){const buttons=this._heritageList.querySelectorAll?.('button')||[];for(let i=0;i<buttons.length;i++){const site=HERITAGE_SITES[i];if(!site)continue;const p=projectHeritage(site),available=Number.isFinite(p.x+p.z)&&Math.max(Math.abs(p.x),Math.abs(p.z))<=ENV.extentM-2;buttons[i].disabled=!available;buttons[i].textContent=available?'Set waypoint':'Outside active chart';buttons[i].title=available?'Historical game waypoint; no auto flight':'Reference location retained on Global Mars; no chart pin can be placed here from this frame';}}
   this.atlasBridge?.refreshContext?.();
@@ -52,6 +53,7 @@ export class SurfaceWorld extends Base{
   const s=mapSpec(this.m,true,this.mapMode),f=this.m.surface?.flight,p=this.m.player?.positionM,optical=opticalAtCurrentTile(this.landscape,f?.piloting?f.x:p?.[0],f?.piloting?f.z:p?.[2],g);
   put('Game location '+coordinateLabel(g)+' · '+elevation+' Optical layer on current ground tile: '+(optical?optical.label+(Number.isFinite(optical.spacingM)?' · ~'+fmtDistance(optical.spacingM)+' equatorial output pixel':'')+'. '+optical.detail:'Not confirmed loaded.')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true)+' Chart span '+fmtDistance(s.half*2)+'. Mesh interpolation and representative materials are not new measurements; geographic reference arc uses the 3,396.19 km game source sphere.');
  }
+ updateGeologyPanel(visible){const label=$('waypoint-label');if(!label?.parentElement)return;if(!this._geologyPanel)this._geologyPanel=installGeologyReferencePanel({host:label.parentElement,before:label.nextSibling,onChange:()=>{if(!this.atlasBridge?.active)this.map($('large-map'),true);}});this._geologyPanel?.show(visible&&!this.atlasBridge?.active);this._geologyPanel?.refresh();}
  updateWaypointHud(){
   const m=this.m,el=$('objective-distance');if(!el?.parentElement)return;
   const active=globalAllowed(m)&&m.player.healthPercent>0,wp=active?waypointObservables(m):null;
@@ -61,6 +63,6 @@ export class SurfaceWorld extends Base{
    if(activeGroundFrame()&&!m.surface.flight?.piloting&&!m.surface.flight?.preparing&&!m.surface.rover?.driving&&m.player.healthPercent>0){text('objective','Explore remote source chart');text('objective-distance','Home supplies and HAB remain at Gale');}
   }
  }
- updateHUD(){super.updateHUD();this.updateWaypointHud();if(!this._mapSourceCue||this.overlay!=='map'||this.atlasBridge?.active)return;const global=this.mapMode==='global'&&globalAllowed(this.m),local=chartAllowed(this.m);this.updateMapSourceCue(global||!!(this.m.manualSpace?.geodesic&&!this.m.carrierVisit),local);}
- destroy(){this._mapSourceCue?.remove();this._waypointHud?.remove();return super.destroy();}
+ updateHUD(){super.updateHUD();this.updateWaypointHud();if(!this._mapSourceCue||this.overlay!=='map'||this.atlasBridge?.active)return;const global=this.mapMode==='global'&&globalAllowed(this.m),local=chartAllowed(this.m);this.updateMapSourceCue(global||!!(this.m.manualSpace?.geodesic&&!this.m.carrierVisit),local);this._geologyPanel?.refresh();}
+ destroy(){this._geologyPanel?.destroy();this._mapSourceCue?.remove();this._waypointHud?.remove();return super.destroy();}
 }
