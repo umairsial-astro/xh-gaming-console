@@ -1,0 +1,6 @@
+# Wandering Through Space
+X HORIZON Gaming Console — development build, not listed in the console.
+The 0.1.0 build implements main menu, settings, opening story, local mission state, save/load/replace confirmation, pause navigation and a source-backed field guide. The 3D world and interactive survival features are future milestones, not complete. See BUILD_PLAN.md and the build log. 
+Direct development entry: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/ . Local static hosting from repo root: python3 -m http.server 8000 then /games/wandering-through-space/. Do not open via file:// (ES modules use HTTP). No external runtime dependency or paid service in this build.
+Structure: index.html (menu and story), styles.css (menu design), src/state.mjs (validated save/story model), src/menu.mjs (UI), tests/state.test.mjs (domain tests), assets/, models/, maps/, sounds/ (reserved for verified assets and per-region manifests).
+Run node --test games/wandering-through-space/tests/state.test.mjs from repo root. Development story is fiction; physical known objects will be sourced and explicit about observational limits. This is not a real astronaut operating manual.
