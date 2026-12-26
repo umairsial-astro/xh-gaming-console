@@ -1,0 +1,191 @@
+{
+  "title": "NASA MGS MOLA MEGDR 32 points/degree Gale continental elevation subset",
+  "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg032/megt90n000fb.img",
+  "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg032/megt90n000fb.lbl",
+  "credit": "NASA MGS MOLA Team / NASA PDS Geosciences Node (Washington University in St Louis)",
+  "catalog": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+  "sourceShape": [
+    5760,
+    11520
+  ],
+  "sourceEncoding": "signed big-endian int16 areoid-relative metres",
+  "grid": [
+    704,
+    704
+  ],
+  "boundsWestSouthEastNorth": [
+    126.375,
+    -15.59375,
+    148.375,
+    6.40625
+  ],
+  "sampleDegrees": 0.03125,
+  "equatorSpacingM": 1852.3342976033193,
+  "elevationRangeM": [
+    -4593,
+    3441
+  ],
+  "sourceRowRangeRequests": [
+    {
+      "startRow": 2675,
+      "rows": 32,
+      "start": 61632000,
+      "end": 62369279,
+      "sha256": "214ca0dc24b903b27faa1d3fac2b379c035d423e3851355577a69edd6e8b3521"
+    },
+    {
+      "startRow": 2707,
+      "rows": 32,
+      "start": 62369280,
+      "end": 63106559,
+      "sha256": "37818bae2c7d093e26a52474be993ff8375be46896efd635289415a7e6a8b091"
+    },
+    {
+      "startRow": 2739,
+      "rows": 32,
+      "start": 63106560,
+      "end": 63843839,
+      "sha256": "9a8a9136153afb1709e6264923a784a448c9ab33f3ca2ffda64eb513f1a8bb17"
+    },
+    {
+      "startRow": 2771,
+      "rows": 32,
+      "start": 63843840,
+      "end": 64581119,
+      "sha256": "745b354cb4857d7182890a9081a877f72482fb71f10b7506c0249a9013f67869"
+    },
+    {
+      "startRow": 2803,
+      "rows": 32,
+      "start": 64581120,
+      "end": 65318399,
+      "sha256": "bacc88795772aa3873cb3f75da3f0e9e334cc9c3cdaccfda74f97745f23355c4"
+    },
+    {
+      "startRow": 2835,
+      "rows": 32,
+      "start": 65318400,
+      "end": 66055679,
+      "sha256": "03bfff96ce229ea33c3db529787f8b7699ddeaa3c289adf5c9714b580e6130a5"
+    },
+    {
+      "startRow": 2867,
+      "rows": 32,
+      "start": 66055680,
+      "end": 66792959,
+      "sha256": "1e3e1bac75ea8886f1826053f9e4cbf8e0fa8e8da12255faec705b6b9473c4f8"
+    },
+    {
+      "startRow": 2899,
+      "rows": 32,
+      "start": 66792960,
+      "end": 67530239,
+      "sha256": "15dac2b5cf80a46619dedb7f05a70860a5d3fad4f4cffea07aecb6e7e3e1a214"
+    },
+    {
+      "startRow": 2931,
+      "rows": 32,
+      "start": 67530240,
+      "end": 68267519,
+      "sha256": "f1d854d91e85b1574f7b5c2ec333783484fa811bc47ce928ccf159e8cd3df4d5"
+    },
+    {
+      "startRow": 2963,
+      "rows": 32,
+      "start": 68267520,
+      "end": 69004799,
+      "sha256": "c45cc4a797815ddb62a7eb6f1c5562a46027adc3cec0cad6023ec4e0a79cdca6"
+    },
+    {
+      "startRow": 2995,
+      "rows": 32,
+      "start": 69004800,
+      "end": 69742079,
+      "sha256": "e74e04e05bbf697bfbb9274f4fe6461de7f6de3167538ab7ecae4721d85507a5"
+    },
+    {
+      "startRow": 3027,
+      "rows": 32,
+      "start": 69742080,
+      "end": 70479359,
+      "sha256": "83f759f9a01752b8e19e6a6a3b7d0a8914a73e22080cb595eb96ca8799c6a461"
+    },
+    {
+      "startRow": 3059,
+      "rows": 32,
+      "start": 70479360,
+      "end": 71216639,
+      "sha256": "603dead141627d4a7e4b089a33d82795445cf832ac555dfda97bef56a0d31507"
+    },
+    {
+      "startRow": 3091,
+      "rows": 32,
+      "start": 71216640,
+      "end": 71953919,
+      "sha256": "a18b2aea55a8656b19ca518be73a11fe0d23acd5db6300bb1c8608b02abbfc65"
+    },
+    {
+      "startRow": 3123,
+      "rows": 32,
+      "start": 71953920,
+      "end": 72691199,
+      "sha256": "ae94532b69129a15b9d1698084db21fd80b559c16c414f50a5d67664b155ea61"
+    },
+    {
+      "startRow": 3155,
+      "rows": 32,
+      "start": 72691200,
+      "end": 73428479,
+      "sha256": "20a57552e24e8fc5027481af525613b7cd02dda1645b95975a4af5f2d0208faa"
+    },
+    {
+      "startRow": 3187,
+      "rows": 32,
+      "start": 73428480,
+      "end": 74165759,
+      "sha256": "5bf5e2be9b7c42a166c1e999212a12ec8612820755f05cf5a0f982e3e03bce56"
+    },
+    {
+      "startRow": 3219,
+      "rows": 32,
+      "start": 74165760,
+      "end": 74903039,
+      "sha256": "fbb1b6f2602344d773e8632f3c4867848d9c0a5212448b3c58c3e75daf419e0b"
+    },
+    {
+      "startRow": 3251,
+      "rows": 32,
+      "start": 74903040,
+      "end": 75640319,
+      "sha256": "cc5cde63cc8e77b8fcc0e8b18ebea8be9613c00ce8ff573079ca333e5169ac75"
+    },
+    {
+      "startRow": 3283,
+      "rows": 32,
+      "start": 75640320,
+      "end": 76377599,
+      "sha256": "020503caf497f578810040fce082fd4eb1db4abb6462be8ec656e4a802b1db20"
+    },
+    {
+      "startRow": 3315,
+      "rows": 32,
+      "start": 76377600,
+      "end": 77114879,
+      "sha256": "e9cb7e4b9904e22fe6f1f358a5359df8a23199d804a4f66281b031c8cd6e334d"
+    },
+    {
+      "startRow": 3347,
+      "rows": 32,
+      "start": 77114880,
+      "end": 77852159,
+      "sha256": "604ad8cca60fd716600ce7051777cac633b094b62b1b34cf527078051d2a51a1"
+    }
+  ],
+  "sourceColumnWindow": [
+    4044,
+    4748
+  ],
+  "outputEncoding": "Int16 little-endian metres, no synthesized samples, rows north to south",
+  "outputSHA256": "1bd1f401eb40698c0dc53745dd9db134e2f8430654a4af2b3013aefaf802f3a9",
+  "downloadBytes": 16220160
+}

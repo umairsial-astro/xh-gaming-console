@@ -3,7 +3,7 @@ export const VERSION=1;
 export const PREFIX='xh.wandering-through-space.v1';
 export const SETTINGS_KEY=PREFIX+'.settings';
 export const SLOT_COUNT=3;
-export const DEFAULT_SETTINGS=Object.freeze({quality:'balanced',sound:true,masterVolume:65,camera:'first-person',sensitivity:1,mobileControls:'joystick',invertY:false,reducedMotion:false,externalMic:false});
+export const DEFAULT_SETTINGS=Object.freeze({quality:'balanced',sound:true,masterVolume:65,camera:'first-person',sensitivity:1,mobileControls:'joystick',invertY:false,reducedMotion:false,externalMic:false,onlineCTX:false});
 const choices={quality:['low','balanced','high'],camera:['first-person','third-person'],mobileControls:['joystick','arrows']};
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 const finite=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
@@ -14,7 +14,7 @@ export function normalizeSettings(value){
  masterVolume:Math.round(clamp(finite(v.masterVolume,65),0,100)),
  camera:choices.camera.includes(v.camera)?v.camera:DEFAULT_SETTINGS.camera,
  sensitivity:clamp(finite(v.sensitivity,1),.25,3),mobileControls:choices.mobileControls.includes(v.mobileControls)?v.mobileControls:DEFAULT_SETTINGS.mobileControls,
- invertY:v.invertY===true,reducedMotion:v.reducedMotion===true,externalMic:v.externalMic===true};
+ invertY:v.invertY===true,reducedMotion:v.reducedMotion===true,externalMic:v.externalMic===true,onlineCTX:v.onlineCTX===true};
 }
 export const STORY=Object.freeze([
  {id:'departure',chapter:'01 / Departure',title:'Beyond Earth',text:'Earth fades into the sunlight behind Surveyor. Your mission is simple: chart unvisited regions using an experimental civilian research craft. You carry a small habitat kit, scientific instruments and a supply of life-support consumables.',telemetry:'Mission status · Departure nominal',art:'earth'},

@@ -84,8 +84,26 @@ export function makeRoomyCockpitVariant(rec){
   else if(/^SCREEN_/.test(o.name)||/^CTRL_(?:Button_0|Toggle_|Knob_|Guard_|Throttle|Pedal_)/.test(o.name))shiftDeck(o,[0,0,FRONT_SHIFT]);
   else if(/^CTRL_Button_[LR]/.test(o.name))o.visible=false;
  }
- const left=root.getObjectByName('CTRL_Grip_Left'),right=root.getObjectByName('CTRL_Grip_Right');rec.gripRoots=[left,right];rec.gripMounts=gripMounts;rec.leftGripHome=left.position.clone();left.parent.updateWorldMatrix(true,false);rec.leftGripAxis=new T.Vector3(0,0,1).transformDirection(left.parent.matrixWorld.clone().invert()).multiplyScalar(.51);rec.roomyRoot=roomy;roomy.add(root);roomy.position.x=ROOM_SHIFT;roomy.updateWorldMatrix(true,true);rec.adaptation='Safe roomy host; source dash/seat/controls; not fitted low shell';return roomy;
+ const left=root.getObjectByName('CTRL_Grip_Left'),right=root.getObjectByName('CTRL_Grip_Right');rec.gripRoots=[left,right];rec.gripMounts=gripMounts;rec.leftGripHome=left.position.clone();left.parent.updateWorldMatrix(true,false);rec.leftGripAxis=new T.Vector3(0,0,1).transformDirection(left.parent.matrixWorld.clone().invert()).multiplyScalar(.51);addPedalRails(rec,roomy);rec.roomyRoot=roomy;roomy.add(root);roomy.position.x=ROOM_SHIFT;roomy.updateWorldMatrix(true,true);rec.adaptation='Safe roomy host; source dash/seat/controls; not fitted low shell';return roomy;
 }
+// Fictional adjustable game-only pedal rail, mounted on source deck.
+// Original source pedal body, rubber face and authored press pivots retained.
+export const PEDAL_TRAVEL_M=.27;
+function addPedalRails(rec,roomy){
+ const root=rec.root;
+ rec.pedalMounts=['Left','Right'].map(name=>{
+  const pedal=root.getObjectByName('CTRL_Pedal_'+name),metal=pedal.getObjectByName('CTRL_Pedal_'+name+'_PIVOT_metal').material,rubber=pedal.getObjectByName('CTRL_Pedal_'+name+'_PIVOT_rubber').material;
+  pedal.updateWorldMatrix(true,false);const home=pedal.position.clone(),q=pedal.getWorldPosition(new T.Vector3()),axis=new T.Vector3(0,0,1).transformDirection(pedal.parent.matrixWorld.clone().invert());
+  const rail=new T.Group();rail.name='Original flush adjustable pedal track / '+name;roomy.add(rail);
+  const carriage=new T.Group();carriage.name='Sliding pedal mounting shoe / '+name;roomy.add(carriage);
+  function piece(parent,mat,w,h,l,x,y,z){const o=new T.Mesh(new T.BoxGeometry(w,h,l),mat);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o;}
+  for(const side of [-1,1]){piece(rail,metal,.021,.013,.39,q.x+side*.045,.0065,q.z+.135);piece(rail,rubber,.006,.005,.35,q.x+side*.045,.015,q.z+.135);}
+  piece(carriage,metal,.119,.032,.115,q.x,.030,q.z);piece(carriage,rubber,.091,.013,.082,q.x,.049,q.z);
+  piece(carriage,metal,.068,.035,.074,q.x,.068,q.z);
+  return {pedal,home,axis,rail,carriage};
+ });
+}
+export function setNativePedalReach(rec,v){const k=clamp(v);for(const m of rec?.pedalMounts||[]){m.pedal.position.copy(m.home).addScaledVector(m.axis,PEDAL_TRAVEL_M*k);m.carriage.position.z=PEDAL_TRAVEL_M*k;m.pedal.updateMatrix();}rec.pedalReach=k;}
 export function setNativeGripStow(rec,v){if(!rec.roomyRoot)return;const k=clamp(v);rec.gripRoots[0].position.copy(rec.leftGripHome).addScaledVector(rec.leftGripAxis,k);rec.gripMounts[0].position.z=.51*k;rec.gripRoots[0].updateMatrix();}
 export function hideLegacyCockpit(cabin,rec){
  const old=cabin.userData.interior?.root;if(!old)return false;const hidden=[];
@@ -99,5 +117,5 @@ export function installCockpitAsset(cabin,rec){
  if(cabin.userData.nativeAstraCockpit===rec)return true;
  const mount=makeRoomyCockpitVariant(rec);hideLegacyCockpit(cabin,rec);cabin.add(mount);cabin.userData.nativeAstraCockpit=rec;rec.installed=true;cabin.userData.interior.materialState='Astra original dashboard, seat and controls / existing validated roomy aisle';mount.updateWorldMatrix(true,true);
  const ls=Math.abs(cabin.scale.x);if(ls!==1)rec.root.traverse(o=>{if(o.isPointLight){o.intensity*=ls*ls;o.distance*=ls;}});
- rec.referenceSeatSIT=cabin.worldToLocal(cockpitAnchor(rec,'SEAT_Pilot_SIT'));setNativeGripStow(rec,1);return true;
+ rec.referenceSeatSIT=cabin.worldToLocal(cockpitAnchor(rec,'SEAT_Pilot_SIT'));setNativeGripStow(rec,1);setNativePedalReach(rec,0);return true;
 }

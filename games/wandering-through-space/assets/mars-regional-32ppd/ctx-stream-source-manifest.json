@@ -1,0 +1,14 @@
+{
+  "title": "Optional NASA Trek advertised global CTX optical tile streaming",
+  "layer": "CTX_beta01_uncontrolled_5m_Caltech",
+  "officialApi": "https://trek.nasa.gov/tiles/apidoc/trekAPI.html?body=mars",
+  "officialCapabilities": "https://trek.nasa.gov/tiles/Mars/EQ/CTX_beta01_uncontrolled_5m_Caltech/1.0.0/WMTSCapabilities.xml",
+  "advertisedEndpoint": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/{level}/{row}/{column}",
+  "sourceDocumentation": "https://murray-lab.caltech.edu/CTX/beta01.html",
+  "credit": "NASA/JPL/MSSS/The Murray Lab (Caltech)",
+  "sourceNature": "Publicly released MRO CTX grayscale optical data, uncontrolled beta mosaic. Game warm tint only. Not live imagery, true color, DEM, exact observed ground assets or navigation-quality positional control.",
+  "coverageAndResolution": "NASA Trek capabilities advertise global equirectangular coverage, tile levels 0–11, 512x512 tiles, level 11 matrix 4096x2048, NW origin -180/90. Approx 10.37m/pixel nominal equatorial output at level 11. Underlying source may have image gaps and positional/geodetic registration errors; missing tiles are not filled as observed data. Current runtime limits requests to ±88 degrees and the active game chapter.",
+  "verifiedAccess": "HTTPS HTTP200 source sample; image/png 512x512 grayscale; Access-Control-Allow-Origin: *; no API key, token, credentials, payment or subscription used. NASA Trek official API says absent tiles indicate no data coverage. No unlimited-use, SLA or future-availability claim.",
+  "selfImposedUsageLimits": "Explicit user opt-in in local Options (default false); request only when currently playing continental terrain and entering a different 5.2km source tile. At most 9 tiles per 3x3 mosaic, 3 simultaneous fetches, one active mosaic, 18 decoded tile LRU, 8 seconds minimum new mosaic request interval, 30s failure retry. No background polling, full-planet download, paid endpoints, external account, keys or fee. Missing/offline data keeps verified local Viking optical fallback.",
+  "privacy": "Request coordinates are fictional in-game source-map tile indices only. No user personal location, identity or saved profile data supplied. Fetch credentials omitted and referrer policy no-referrer. Normal internet connection necessarily exposes network address to public server."
+}

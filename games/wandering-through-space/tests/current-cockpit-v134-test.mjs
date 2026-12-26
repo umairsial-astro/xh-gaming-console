@@ -1,0 +1,12 @@
+import {fetchLocal} from './node-gltf-shim.mjs';import * as T from '../vendor/three/three.module.min.js';
+import {makeInterior} from '../src/interior-art-v124.mjs';import {installPilotControls,posePilotActor} from '../src/pilot-controls-astra-v127.mjs';import {installPilotInstruments} from '../src/pilot-instruments-astra-v127.mjs';
+import {loadUserAstronaut} from '../src/antropik-motion-v113.mjs';import assert from 'node:assert/strict';
+const ctx={fillRect(){},fillText(){},clearRect(){},strokeRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(){},fill(){},measureText(){return{width:50}}};
+globalThis.document={createElement(){return{width:512,height:256,getContext:()=>ctx}}};globalThis.Image=class{};T.TextureLoader.prototype.load=function(url,ok){const t=new T.DataTexture(new Uint8Array([110,115,120,255]),1,1,T.RGBAFormat);queueMicrotask(()=>ok(t));return t;};
+const cabin=makeInterior('ship',true);cabin.userData.nativeCockpitOptions={software:true,fetchImpl:()=>Promise.reject(Error('test temporary source failure'))};
+assert.equal(installPilotControls(cabin),null);assert(cabin.userData.nativeLegacyHidden);assert(!cabin.userData.pilotControls);assert.equal(installPilotInstruments(cabin),null);assert(!cabin.userData.pilotInstruments);
+assert.equal(await cabin.userData.nativeCockpitPending,null);assert.match(cabin.userData.nativeCockpitError,/test temporary/);assert(!cabin.userData.pilotControls);
+delete cabin.userData.nativeCockpitError;cabin.userData.nativeCockpitOptions.fetchImpl=fetchLocal;assert.equal(installPilotControls(cabin),null);
+const rec=await cabin.userData.nativeCockpitPending;assert(rec?.triangles>0);assert.equal(rec.clips.size,39);assert.equal(installPilotControls(cabin),rec);assert(installPilotInstruments(cabin));assert(!cabin.userData.pilotControls);
+const actor=await loadUserAstronaut({software:true});assert(posePilotActor(actor,cabin,{right:.3},{active:true,travel:true,dt:1/60}));assert(actor.userData.pilotContacts.every(p=>p.errorM<.045));
+console.log('PASS actual native cockpit source only, no legacy controls before/after failure; source-only retry and real grips');

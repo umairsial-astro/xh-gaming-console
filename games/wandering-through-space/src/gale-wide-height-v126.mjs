@@ -1,6 +1,7 @@
+import {CONTINENTAL,continentalElevationAt} from './mars-global-source-v129.mjs';
 import DATA from '../assets/mars-wide-playable/mola-grid-v126.mjs';
 import {GALE_SITE,measuredGaleHeight,galeCoordinates} from './gale-measured-terrain-v118.mjs';
-export const REGION_PLAYABLE=Object.freeze({extentM:11400,tileM:38,segments:9600,localSurveyM:152,legacyExtentM:608,source:'NASA MGS MOLA MEGDR 128ppd regional + USGS Gale local DEM',nominalBroadSpacingM:DATA.spacingM});
+export const REGION_PLAYABLE=Object.freeze({extentM:CONTINENTAL.extentM,tileM:38,segments:CONTINENTAL.segments,localSurveyM:152,legacyExtentM:608,priorRegionExtentM:11400,source:'NASA MOLA 32ppd continental / 128ppd Gale / USGS local DEM',nominalBroadSpacingM:CONTINENTAL.nominalSpacingM});
 const [W,H]=DATA.grid,[west,south,east,north]=DATA.bounds;
 const bytes=Uint8Array.from(atob(DATA.height),x=>x.charCodeAt(0)),buf=new DataView(bytes.buffer),heights=new Float32Array(W*H);
 for(let i=0;i<heights.length;i++){heights[i]=buf.getFloat32(i*4,true);if(!Number.isFinite(heights[i]))throw Error('Invalid MOLA wide source');}
@@ -16,7 +17,7 @@ export function wideElevationAt(x,z){
 // beyond 3km; the transition is interpolation, not new terrain measurements.
 const differences=[];for(let x=-600;x<=600;x+=300)for(let z=-600;z<=600;z+=300){const l=measuredGaleHeight(x,z),w=wideElevationAt(x,z);if(l!==null&&w!==null)differences.push(GALE_SITE.datumElevationM+l-w);}
 differences.sort((a,b)=>a-b);export const LOCAL_ALIGNMENT_M=differences[Math.floor(differences.length/2)];
-export function expandedGaleHeight(x,z){
+function originalGaleHeight(x,z){
  const d=Math.max(Math.abs(x),Math.abs(z)),local=measuredGaleHeight(x,z);
  if(local!==null&&d<=REGION_PLAYABLE.legacyExtentM)return local;
  const broad=wideElevationAt(x,z);if(broad===null)return null;
@@ -24,11 +25,19 @@ export function expandedGaleHeight(x,z){
  if(local!==null&&d<744)return local+(relative-local)*smooth((d-608)/136);
  return relative;
 }
+export function expandedGaleHeight(x,z){
+ if(!Number.isFinite(x+z))return null;const d=Math.max(Math.abs(x),Math.abs(z)),old=originalGaleHeight(x,z);
+ if(d<=11400&&old!==null)return old;
+ const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);if(b===null)return old;
+ const continental=b-GALE_SITE.datumElevationM;
+ if(old!==null&&d<15400)return old+(continental-old)*smooth((d-11400)/4000);
+ return continental;
+}
 export function playableCoverageAt(x,z){
  const d=Math.max(Math.abs(x),Math.abs(z));
- if(!Number.isFinite(d)||d>REGION_PLAYABLE.extentM)return {playable:false,source:'Outside current playable coverage'};
+ if(!Number.isFinite(d)||d>REGION_PLAYABLE.extentM)return {playable:false,source:'Outside current continental source chapter'};
  if(d<=128)return {playable:true,source:'USGS local Gale 2m/12m detail',nominalSpacingM:2};
  if(d<=608)return {playable:true,source:'USGS Gale context',nominalSpacingM:12};
- if(d<744)return {playable:true,source:'USGS/MOLA source alignment seam',nominalSpacingM:DATA.spacingM};
- return {playable:true,source:'NASA MOLA coarse elevation; interpolated game ground',nominalSpacingM:DATA.spacingM};
+ if(d<=11400)return {playable:true,source:'NASA MOLA 128ppd coarse Gale region',nominalSpacingM:DATA.spacingM};
+ return {playable:true,source:d<15400?'MOLA 128/32ppd source seam':'NASA MOLA continental 32ppd (coarse interpolated game ground)',nominalSpacingM:CONTINENTAL.nominalSpacingM};
 }

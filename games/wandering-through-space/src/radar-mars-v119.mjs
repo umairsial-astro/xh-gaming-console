@@ -16,7 +16,7 @@ function marker(ctx,x,y,id,scale=1){ctx.save();ctx.translate(x,y);ctx.scale(scal
  else if(id==='kit'){ctx.rect(-4,-4,8,8);}
  else{ctx.moveTo(0,-7);ctx.lineTo(5,0);ctx.lineTo(0,7);ctx.lineTo(-5,0);ctx.closePath();}
  ctx.fill();ctx.stroke();ctx.restore();}
-export function mapSpec(m,large,mode='local'){const p=m.player.positionM,regional=large&&mode==='region';return {cx:regional?0:p[0],cz:regional?0:p[2],half:regional?ENV.extentM:large?76:26,yaw:large?0:m.player.yawRad,regional};}
+export function mapSpec(m,large,mode='local'){const p=m.player.positionM,continental=large&&mode==='continent',regional=large&&(mode==='region'||continental);return {cx:continental?0:regional?Math.round(p[0]/10000)*10000:p[0],cz:continental?0:regional?Math.round(p[2]/10000)*10000:p[2],half:continental?ENV.extentM:regional?11400:large?76:26,yaw:large?0:m.player.yawRad,regional,continental};}
 function createRaster(cx,cz,half,N,regional){
  const c=document.createElement('canvas');c.width=c.height=N;let ctx=c.getContext('2d');if(!ctx?.createImageData)return null;const data=ctx.createImageData(N,N),values=new Float32Array(N*N),step=half*2/(N-1);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++)values[y*N+x]=terrainHeight(cx-half+x*step,cz-half+y*step);
@@ -25,14 +25,14 @@ function createRaster(cx,cz,half,N,regional){
  ctx.putImageData(data,0,0);return {canvas:c,cx,cz,half};
 }
 export class Radar{
- constructor(){this.local=null;this.regional=null;this.localKey='';}
+ constructor(){this.local=null;this.regional=null;this.continental=null;this.regionKey='';this.localKey='';}
  draw(canvas,m,large=false,mode='local'){
- const ctx=canvas.getContext('2d');if(!ctx?.arc||!ctx?.setLineDash)return;const W=canvas.width,H=canvas.height,P=m.player.positionM,{half,cx,cz,yaw,regional}=mapSpec(m,large,mode),scale=Math.min(W,H)/(half*2),r=Math.min(W,H)/2-6,XYZ=(x,z)=>projectRadar(x,z,cx,cz,yaw,scale,W,H);
- let raster=null;try{if(regional){this.regional??=createRaster(0,0,ENV.extentM,256,true);raster=this.regional;}else{const tx=Math.round(cx/38),tz=Math.round(cz/38),key=tx+':'+tz;if(this.localKey!==key){this.localKey=key;this.local=createRaster(tx*38,tz*38,114,192,false);}raster=this.local;}}catch{}
+ const ctx=canvas.getContext('2d');if(!ctx?.arc||!ctx?.setLineDash)return;const W=canvas.width,H=canvas.height,P=m.player.positionM,{half,cx,cz,yaw,regional,continental}=mapSpec(m,large,mode),scale=Math.min(W,H)/(half*2),r=Math.min(W,H)/2-6,XYZ=(x,z)=>projectRadar(x,z,cx,cz,yaw,scale,W,H);
+ let raster=null;try{if(continental){this.continental??=createRaster(0,0,ENV.extentM,256,true);raster=this.continental;}else if(regional){const key=cx+':'+cz;if(this.regionKey!==key){this.regionKey=key;this.regional=createRaster(cx,cz,half,256,true);}raster=this.regional;}else{const tx=Math.round(cx/38),tz=Math.round(cz/38),key=tx+':'+tz;if(this.localKey!==key){this.localKey=key;this.local=createRaster(tx*38,tz*38,114,192,false);}raster=this.local;}}catch{}
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#181818';ctx.fillRect(0,0,W,H);ctx.save();if(!large){ctx.beginPath();ctx.arc(W/2,H/2,r,0,2*Math.PI);ctx.clip();}else{const side=Math.min(W,H);ctx.beginPath();ctx.rect(W/2-side/2,H/2-side/2,side,side);ctx.clip();}
  if(raster){ctx.save();if(large){const side=Math.min(W,H);ctx.beginPath();ctx.rect(W/2-side/2,H/2-side/2,side,side);ctx.clip();}ctx.translate(W/2,H/2);ctx.rotate(yaw);ctx.drawImage(raster.canvas,(raster.cx-raster.half-cx)*scale,(raster.cz-raster.half-cz)*scale,raster.half*2*scale,raster.half*2*scale);ctx.restore();}
  // Accurate north/east grid, rotated on the local heading-up radar.
- ctx.lineWidth=.8;ctx.strokeStyle='rgba(255,255,255,.18)';const grid=regional?2000:10,reach=half*1.42;for(let x=Math.floor((cx-reach)/grid)*grid;x<=cx+reach;x+=grid){let a=XYZ(x,cz-reach),b=XYZ(x,cz+reach);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}for(let z=Math.floor((cz-reach)/grid)*grid;z<=cz+reach;z+=grid){let a=XYZ(cx-reach,z),b=XYZ(cx+reach,z);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}
+ ctx.lineWidth=.8;ctx.strokeStyle='rgba(255,255,255,.18)';const grid=continental?50000:regional?2000:10,reach=half*1.42;for(let x=Math.floor((cx-reach)/grid)*grid;x<=cx+reach;x+=grid){let a=XYZ(x,cz-reach),b=XYZ(x,cz+reach);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}for(let z=Math.floor((cz-reach)/grid)*grid;z<=cz+reach;z+=grid){let a=XYZ(cx-reach,z),b=XYZ(cx+reach,z);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();}
  const objective=objectiveSite(m),wp=currentWaypoint(m),target=wp||(objective==='ship'?shipSite(m):SITES[objective]),pp=XYZ(P[0],P[2]),tt=XYZ(target.x,target.z);
  ctx.strokeStyle=wp?'#ffd083':'#dedede';ctx.lineWidth=large?2:1.6;ctx.setLineDash([5,5]);ctx.beginPath();ctx.moveTo(...pp);ctx.lineTo(...tt);ctx.stroke();ctx.setLineDash([]);
  for(const [id,base] of Object.entries(SITES)){if(id==='kit'&&m.surface.kitRecovered||id==='rover'&&m.surface.rover?.driving||id==='ship'&&m.surface.flight?.piloting)continue;const o=id==='rover'?roverSite(m):id==='ship'?shipSite(m):base;const [x,y]=XYZ(o.x,o.z);let dx=x-W/2,dy=y-H/2,mag=Math.hypot(dx,dy);if(!large&&mag>r-12){marker(ctx,W/2+dx/mag*(r-12),H/2+dy/mag*(r-12),id,.72);}else{marker(ctx,x,y,id,regional?.72:large?1.3:1);}}
@@ -41,6 +41,6 @@ export class Radar{
  ctx.save();ctx.translate(...pp);ctx.rotate(large?-m.player.yawRad:0);ctx.fillStyle='#f3fff9';ctx.strokeStyle='#111111';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(-6,7);ctx.lineTo(0,4);ctx.lineTo(6,7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
  if(!large){const north=[Math.sin(yaw)*r*.85,-Math.cos(yaw)*r*.85];ctx.fillStyle='#eeeeee';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText('N',W/2+north[0],H/2+north[1]+4);ctx.textAlign='start';}
  ctx.restore();if(!large){ctx.strokeStyle='#dddddd';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,H/2,r,0,2*Math.PI);ctx.stroke();}
- else{ctx.fillStyle='#eeeeee';ctx.font='bold 12px system-ui';ctx.fillText('N ↑',12,18);ctx.fillText(regional?'22.8 km / MOLA COARSE REGION':'152 m / LOCAL SURVEY',12,H-12);const bar=regional?2000:20,px=bar*scale;ctx.strokeStyle='#f4f4f4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,H-35);ctx.lineTo(12+px,H-35);ctx.moveTo(12,H-39);ctx.lineTo(12,H-31);ctx.moveTo(12+px,H-39);ctx.lineTo(12+px,H-31);ctx.stroke();ctx.fillText(bar+' m',12,H-43);ctx.fillStyle='#e1c081';ctx.fillText(wp?'WAYPOINT MARKED':'OPTIONAL OBJECTIVE',W-145,H-12);}
+ else{ctx.fillStyle='#eeeeee';ctx.font='bold 12px system-ui';ctx.fillText('N ↑',12,18);ctx.fillText(continental?'1,000.16 km / MOLA CONTINENTAL':regional?'22.8 km / REGIONAL SURVEY':'152 m / LOCAL SURVEY',12,H-12);const bar=continental?100000:regional?2000:20,px=bar*scale;ctx.strokeStyle='#f4f4f4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(12,H-35);ctx.lineTo(12+px,H-35);ctx.moveTo(12,H-39);ctx.lineTo(12,H-31);ctx.moveTo(12+px,H-39);ctx.lineTo(12+px,H-31);ctx.stroke();ctx.fillText(bar+' m',12,H-43);ctx.fillStyle='#e1c081';ctx.fillText(wp?'WAYPOINT MARKED':'OPTIONAL OBJECTIVE',W-145,H-12);}
  }
 }

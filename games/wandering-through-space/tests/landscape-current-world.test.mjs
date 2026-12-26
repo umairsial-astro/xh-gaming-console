@@ -1,0 +1,18 @@
+import * as T from '../vendor/three/three.module.min.js';import assert from 'node:assert/strict';import {SurfaceWorld} from '../src/surface-world-dock-slab-v131.mjs';import {makeMission,DEFAULT_SETTINGS} from '../src/state-mars-v119.mjs';
+let canvases=[],ids=new Map(),listeners=new Map();
+function elem(id){if(!ids.has(id)){const ctx={paths:[],path:[],fillStyle:'',clearRect(){},beginPath(){this.path=[];},moveTo(){},lineTo(){},closePath(){},fill(){},stroke(){},strokeRect(){},fillRect(){},save(){},restore(){},translate(){},rotate(){},fillText(){},arc(){}};const o={id,ctx,style:{},dataset:{},attrs:new Map(),setAttribute(k,v){this.attrs.set(k,v);},toggleAttribute(){},hidden:false,width:id==='large-map'?540:1080,height:id==='large-map'?360:741,getBoundingClientRect:()=>id==='joystick'?({left:122,top:278,width:94,height:94}):id==='large-map'?({left:249,top:56,width:345,height:230}):({left:0,top:0,width:844,height:390}),setPointerCapture(){},releasePointerCapture(){},classList:{add(){},remove(){}},getContext:k=>k==='2d'?ctx:null,children:[],append(...x){this.children.push(...x)},appendChild(x){this.children.push(x);return x;},remove(){},replaceChildren(){this.children=[]},focus(){},addEventListener(type,fn){listeners.set(id+':'+type,fn);},querySelectorAll(){return []}};ids.set(id,o);}return ids.get(id);}
+globalThis.document={createElement(){let e=elem('created'+canvases.length);canvases.push(e);return e;},getElementById:elem,addEventListener(type,fn){listeners.set('document:'+type,fn);},hidden:false};globalThis.window={innerWidth:844,innerHeight:390,addEventListener(){}};globalThis.ResizeObserver=class{observe(){}disconnect(){}};globalThis.requestAnimationFrame=()=>1;globalThis.cancelAnimationFrame=()=>{};globalThis.devicePixelRatio=1;
+
+let rafs=0;globalThis.requestAnimationFrame=()=>++rafs;
+globalThis.Image=class{};
+T.TextureLoader.prototype.load=function(url,ok){const t=new T.DataTexture(new Uint8Array([110,115,120,255]),1,1,T.RGBAFormat);queueMicrotask(()=>ok(t));return t;};
+const notices=[],m=makeMission(),w=new SurfaceWorld(elem('world'),m,DEFAULT_SETTINGS,{onPause(){},onNotice(n){notices.push(n);}});
+assert(await w.sourceModelsReady);assert.equal(w.stage.host.dataset.sourceModels,'ready');assert(w.stage.width===844&&w.stage.height===390);
+const pe=(x,y,id=1)=>({pointerId:id,pointerType:'touch',button:0,clientX:x,clientY:y,preventDefault(){}});
+const call=(id,event,e)=>{const fn=listeners.get(id+':'+event);assert(fn,id+':'+event);return fn(e)};
+call('joystick','pointerdown',pe(169,295));assert(w.input().forward>.9);assert(Math.abs(w.input().right)<.001);
+call('joystick','pointermove',pe(199,325));assert(w.input().right>.9);assert(Math.abs(w.input().forward)<.001);
+call('joystick','pointerup',pe(199,325));assert.equal(w.input().forward,0);assert.equal(w.input().right,0);
+const yaw=m.player.yawRad,pitch=m.player.pitchRad;
+call('world-host','pointerdown',pe(420,170,2));call('world-host','pointermove',pe(460,190,2));call('world-host','pointerup',pe(460,190,2));assert(Math.abs(m.player.yawRad-yaw)>.01);assert(Math.abs(m.player.pitchRad-pitch)>.01);
+w.toggle('map');assert.equal(w.overlay,'map');call('large-map','pointerdown',pe(421.5,171,3));const marker=m.markers.find(x=>x.id==='local-waypoint');assert(marker);assert(Math.abs(marker.x-m.player.positionM[0])<.001);assert(Math.abs(marker.z-m.player.positionM[2])<.001);w.toggle(null);assert(!w.overlay);w.toggle('inventory');assert.equal(w.overlay,'inventory');w.toggle(null);assert(!w.overlay);w.destroy();console.log('PASS actual current 0.10.26 world chain at 844×390: renderer aspect, joystick forward/right/release, natural look drag, aspect-preserved map center waypoint, map/backpack toggles');

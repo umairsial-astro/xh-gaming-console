@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {poseAstraClip} from './antropik-motion-v113.mjs';
-import {ASTRA_COCKPIT,loadAstraCockpit,installCockpitAsset,sampleCockpitClip,cockpitAnchor,refreshAstraDisplays,setNativeGripStow} from './astra-cockpit-art-v127.mjs';
+import {ASTRA_COCKPIT,loadAstraCockpit,installCockpitAsset,sampleCockpitClip,cockpitAnchor,refreshAstraDisplays,setNativeGripStow,setNativePedalReach} from './astra-cockpit-art-v127.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const joint=(rig,i)=>new T.Vector3().setFromMatrixPosition(rig.correction.clone().multiply(rig.global[i]));
 function transformTree(rig,i,pivot,q){const m=new T.Matrix4().makeTranslation(pivot.x,pivot.y,pivot.z).multiply(new T.Matrix4().makeRotationFromQuaternion(q)).multiply(new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z));const src=rig.correctionInverse.clone().multiply(m).multiply(rig.correction);for(const n of rig.astraMotion.descendants[i])rig.global[n].premultiply(src);}
@@ -32,6 +32,28 @@ function closeSourceFingers(rig,left,g){
  aimChild(rig,th[0],th[1],c.clone().addScaledVector(g.outward,.017).addScaledVector(g.forward,-.046));aimChild(rig,th[1],th[2],c.clone().addScaledVector(g.outward,-.025).addScaledVector(g.forward,-.033).addScaledVector(g.up,-.006));
  return chains.map(chain=>chain.map(i=>{const p=joint(rig,i).sub(g.center);return p.addScaledVector(g.up,-p.dot(g.up)).length();}));
 }
+// Sole contact from actual weighted source vertices, not a decorative shoe.
+const soleCandidates=new WeakMap();
+function soleContact(actor,rig,leg){
+ let groups=soleCandidates.get(rig);
+ if(!groups){groups=[[],[]];for(let k=0;k<rig.parts.length;k++){const p=rig.parts[k],tags=rig.astraMotion.soleGroups[k];for(let i=0;i<p.count;i++)if(tags[i])groups[tags[i]-1].push([p,i]);}soleCandidates.set(rig,groups);}
+ const verts=groups[leg-1];if(!verts.length)return null;let min=Infinity;
+ for(const [p,i] of verts)min=Math.min(min,p.mesh.geometry.attributes.position.getY(i));
+ const c=new T.Vector3();let count=0;
+ for(const [p,i] of verts){const a=p.mesh.geometry.attributes.position,y=a.getY(i);if(y<min+.022){c.x+=a.getX(i);c.y+=y;c.z+=a.getZ(i);count++;}}
+ if(!count)return null;c.multiplyScalar(1/count);c.z+=.012;return c;
+}
+function solvePedalContact(actor,rig,rec,side){
+ const left=side===0,hip=left?5:10,knee=left?7:12,ankle=left?8:13,controller=left?16:15,sole=soleContact(actor,rig,left?1:2);if(!sole)return null;
+ const obj=rec.root.getObjectByName('CTRL_Pedal_'+(left?'Left':'Right')+'_FOOT'),world=obj.getWorldPosition(new T.Vector3()),target=actor.worldToLocal(world.clone()),normal=actor.worldToLocal(world.clone().add(new T.Vector3(0,1,0).applyQuaternion(obj.getWorldQuaternion(new T.Quaternion())))).sub(target).normalize();
+ const prior=joint(rig,ankle),relative=sole.clone().sub(prior),tilt=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),normal),offset=relative.applyQuaternion(tilt),want=target.clone().addScaledVector(normal,.009).sub(offset);
+ const oldQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[ankle])));solveArm(rig,hip,knee,ankle,want);
+ const at=joint(rig,ankle),newQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[ankle])));transformTree(rig,ankle,at,tilt.clone().multiply(oldQ).multiply(newQ.invert()));
+ // Antropik has independent source foot controllers affecting the original boot skin.
+ const delta=at.clone().sub(prior),translation=new T.Matrix4().makeTranslation(delta.x,delta.y,delta.z),src=rig.correctionInverse.clone().multiply(translation).multiply(rig.correction);
+ for(const n of rig.astraMotion.descendants[controller])rig.global[n].premultiply(src);transformTree(rig,controller,at,tilt);
+ return {side,errorM:at.clone().add(offset).distanceTo(target.clone().addScaledVector(normal,.009)),anklePosition:at.toArray(),target:target.toArray(),legLengthM:joint(rig,hip).distanceTo(joint(rig,knee))+joint(rig,knee).distanceTo(at)};
+}
 function reskin(rig){for(let i=0;i<71;i++)rig.skin[i].copy(rig.correction).multiply(rig.global[i]).multiply(rig.inverseBind[i]);const matrices=rig.skin.map(m=>m.elements);let minY=Infinity,maxY=-Infinity;for(const p of rig.parts){const out=p.mesh.geometry.attributes.position.array,norm=p.mesh.geometry.attributes.normal.array;for(let i=0,v=0;v<p.count;v++,i+=3){const x=p.rest[i],y=p.rest[i+1],z=p.rest[i+2],nx=p.normals[i],ny=p.normals[i+1],nz=p.normals[i+2];let px=0,py=0,pz=0,ox=0,oy=0,oz=0;for(let j=0;j<4;j++){const w=p.weights[v*4+j],m=matrices[p.joints[v*4+j]];if(w<=0)continue;px+=w*(m[0]*x+m[4]*y+m[8]*z+m[12]);py+=w*(m[1]*x+m[5]*y+m[9]*z+m[13]);pz+=w*(m[2]*x+m[6]*y+m[10]*z+m[14]);ox+=w*(m[0]*nx+m[4]*ny+m[8]*nz);oy+=w*(m[1]*nx+m[5]*ny+m[9]*nz);oz+=w*(m[2]*nx+m[6]*ny+m[10]*nz);}out[i]=px;out[i+1]=py;out[i+2]=pz;minY=Math.min(minY,py);maxY=Math.max(maxY,py);const l=Math.hypot(ox,oy,oz)||1;norm[i]=ox/l;norm[i+1]=oy/l;norm[i+2]=oz/l;}p.mesh.geometry.attributes.position.needsUpdate=true;p.mesh.geometry.attributes.normal.needsUpdate=true;}rig.bounds={minY,maxY};}
 
 export function ensureNativeCockpit(cabin,{software=false,quality='medium',fetchImpl=globalThis.fetch,onReady}={}){
@@ -48,7 +70,7 @@ export function updateNativeCockpit(rec,input={},options={}){
  for(const [n,p]of Object.entries(target)){const prior=rec.poses[n]??p,now=prior+(clamp(p,0,1)-prior)*k;rec.poses[n]=now;sampleCockpitClip(rec,n,now);}
  // Source trigger press authored clip; bind to currently held game input only.
  for(const [name,held]of [['CTRL_Grip_Left_trigger_press',!!input.jump],['CTRL_Grip_Right_trigger_press',!!input.sprint]]){const p=options.active&&held?.56:0;sampleCockpitClip(rec,name,p);}
- rec.stow=(rec.stow??1)+(Number(!options.occupied)-(rec.stow??1))*k;setNativeGripStow(rec,rec.stow);rec.root.updateWorldMatrix(true,true);return true;
+ rec.stow=(rec.stow??1)+(Number(!options.occupied)-(rec.stow??1))*k;setNativeGripStow(rec,rec.stow);const pedalTarget=Number(!!options.occupied),pedalK=1-Math.exp(-Math.min(.1,Math.max(.001,options.dt||.033))*(pedalTarget?13:24));setNativePedalReach(rec,(rec.pedalReach||0)+(pedalTarget-(rec.pedalReach||0))*pedalK);rec.roomyRoot.updateWorldMatrix(true,true);return true;
 }
 export function poseNativePilot(actor,cabin,rec,input={},options={}){
  const rig=actor?.userData.userRig;if(!rig?.astraMotion||!rec)return false;
@@ -58,5 +80,5 @@ export function poseNativePilot(actor,cabin,rec,input={},options={}){
  if(blend<.95){actor.userData.motionClip=clip;return true;}const metrics=[];
  for(const side of [-1,1]){const right=side<0,shoulder=right?24:48,elbow=right?25:49,wrist=right?27:51,knuckle=right?29:53;const offset=joint(rig,knuckle).sub(joint(rig,wrist)).multiplyScalar(.72);offset.x+=right?-.025:.025;
   const g=gripFrame(actor,rec,side<0),targetPalm=g.center.clone().addScaledVector(g.outward,.038).addScaledVector(g.forward,-.010),targetWrist=targetPalm.clone().sub(offset),oldQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[wrist])));solveArm(rig,shoulder,elbow,wrist,targetWrist);const newQ=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().extractRotation(rig.correction.clone().multiply(rig.global[wrist])));transformTree(rig,wrist,joint(rig,wrist),oldQ.multiply(newQ.invert()));const fingerRadii=closeSourceFingers(rig,side<0,g);metrics.push({side,errorM:joint(rig,wrist).add(offset).distanceTo(targetPalm),fingerRadii});
- }reskin(rig);actor.userData.pilotContacts=metrics;actor.userData.motionClip='seated';return true;
+ }const pedalContacts=[0,1].map(side=>solvePedalContact(actor,rig,rec,side)).filter(Boolean);reskin(rig);actor.userData.pilotContacts=metrics;actor.userData.pedalContacts=pedalContacts;actor.userData.motionClip='seated';return true;
 }

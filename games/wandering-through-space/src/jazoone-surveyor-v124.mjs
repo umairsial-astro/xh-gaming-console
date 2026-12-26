@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.min.js';
-import {makeSurveyor062,placeSurveyor,retireSurveyor} from './surveyor-v062.mjs';
+import {placeSurveyor,retireSurveyor} from './surveyor-v062.mjs';
 import partitionData from '../assets/models/jazoone-ship-material-groups-v124.mjs';
 import {roundedBox} from './crew-art-v051.mjs';
 import {clearScene} from './render-stage-v051.mjs';
@@ -38,8 +38,8 @@ export async function loadJazooneShip(software=false){
  const root=await loadJazooneHullAccess({software,sourceMaterial:mat});root.name='Surveyor / actual source hull with folding access';const supports=crewAccess(root,root.userData.hullMesh);supports.name='Surface-anchored retractable fictional landing pads';root.userData.gear=supports;partitionJazooneMaterials(root,software);root.userData.materialState=materialState+' / source PBR metal, coating and dielectric partitions / integrated hinged source skin';root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);root.userData.setGear=v=>{supports.visible=v>.015;supports.scale.y=Math.max(.02,v);supports.position.y=(1-v)*1.5;};return root;
 }
 export function makeSurveyor124(software=false){
- const root=new T.Group();root.name='Surveyor MK II / source model loading';const fallback=makeSurveyor062(software);root.add(fallback);root.userData.materialState='Original fallback loading';
- root.userData.materialsReady=typeof Image==='undefined'?Promise.resolve(fallback):loadJazooneShip(software).then(ship=>{if(root.userData.disposed){clearScene(ship);return false;}root.remove(fallback);retireSurveyor(fallback);clearScene(fallback);root.add(ship);root.name=ship.name;root.userData.materialState=ship.userData.materialState;root.userData.sourceTriangles=ship.userData.sourceTriangles;root.userData.setAccess=ship.userData.setAccess;root.userData.setGear=ship.userData.setGear;root.userData.hullMesh=ship.userData.hullMesh;root.userData.materialPartitions=ship.userData.materialPartitions;return true;}).catch(()=>{root.userData.materialState='Original fallback';return false;});
+ const root=new T.Group();root.name='Surveyor / current source loading';root.userData.materialState='Awaiting JazOone original source';root.userData.sourcePending=true;
+ root.userData.materialsReady=typeof Image==='undefined'?Promise.resolve(false):loadJazooneShip(software).then(ship=>{if(root.userData.disposed){clearScene(ship);return false;}root.add(ship);root.name=ship.name;root.userData.materialState=ship.userData.materialState;root.userData.sourceTriangles=ship.userData.sourceTriangles;root.userData.setAccess=ship.userData.setAccess;root.userData.setGear=ship.userData.setGear;root.userData.hullMesh=ship.userData.hullMesh;root.userData.materialPartitions=ship.userData.materialPartitions;root.userData.sourcePending=false;return true;}).catch(e=>{root.userData.materialState='Current source unavailable';root.userData.sourceError=String(e?.message||e);return false;});
  return root;
 }
 
