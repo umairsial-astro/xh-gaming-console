@@ -14,7 +14,7 @@ export function engage(f,body,p){
  f.route={start:f.position.slice(),approach,t:0,duration:clamp(4+2*Math.log10(1+dist/1000),4,32)};
  f.phase='Ignition';point(f,delta);
 }
-export function release(f){f.route=null;f.lock=null;f.phase='Manual';}
+export function release(f){f.route=null;f.lock=null;f.boost=false;f.phase='Manual';}
 export function step(f,dt,get,keys){
  const h=(k)=>Number(keys.has(k)),yaw=h('KeyD')-h('KeyA'),pitch=h('ArrowUp')-h('ArrowDown'),throttle=h('KeyW')-h('KeyS');
  f.boost=false;

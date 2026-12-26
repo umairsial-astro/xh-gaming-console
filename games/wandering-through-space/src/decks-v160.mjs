@@ -1,3 +1,5 @@
+import {advanceCourse} from './astra-terminal-v160.mjs';
+import {bindWatch} from './course-watch-v161.mjs';
 import {PerspectiveCamera} from '../vendor/three/three.module.min.js';
 import {deckScene,clearDeck} from './decks-art-v160.mjs';
 import {lifts,cabins,equip,transfer,canStep} from './decks-state-v160.mjs';
@@ -14,6 +16,18 @@ export function bindDecks(world){
  #crash.crew-active>:not(#world-host):not(#crew-decks){visibility:hidden!important;pointer-events:none!important}
  #crew-decks{position:absolute;inset:0;z-index:90;touch-action:none;user-select:none;outline:none}
  #crew-decks output{position:absolute;top:12px;left:12px;max-width:calc(100% - 138px);color:#fff;pointer-events:none;line-height:1.55}
+ #crew-decks .watch{position:absolute;top:66px;right:12px;display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:2px 9px;padding:9px;width:218px;box-sizing:border-box;background:#080f18ee;border:1px solid #ffffff36;border-radius:8px;font:12px/1.35 system-ui;color:#e3ecf2;pointer-events:none}
+ #crew-decks .watch[hidden]{display:none!important}
+ #crew-decks .watch b{color:#ffdf76;line-height:1.15}
+ #crew-decks .watch canvas{grid-row:1/4;width:60px;height:60px}
+ #crew-decks .watch small{font:11px/1.25 system-ui;color:#c5d2e0}
+ #crew-decks .watch progress{grid-column:1/-1;width:100%;height:5px;accent-color:#ffdf76}
+ @media(max-height:460px),(max-width:720px){
+  #crew-decks .watch{top:62px;width:172px;padding:6px;grid-template-columns:42px minmax(0,1fr);font-size:11px;gap:2px 5px}
+  #crew-decks .watch canvas{width:42px;height:42px}
+  #crew-decks output{box-sizing:border-box;max-width:calc(100% - 204px)}
+  #crew-decks .hint{display:none}
+ }
  #crew-decks .back{position:absolute;top:12px;right:12px}
  #crew-decks .use{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);max-width:50%;background:#ffdf76;color:#0c121b}
  #crew-decks .pad{position:absolute;left:24px;bottom:22px;width:102px;height:102px;border:2px solid #fff8;border-radius:50%;background:#0c121b77;touch-action:none}
@@ -24,8 +38,9 @@ export function bindDecks(world){
  `;
  open.id='crew-lift';open.type='button';open.textContent='Crew hall · H';
  ui.id='crew-decks';ui.tabIndex=-1;ui.hidden=open.hidden=true;
- ui.innerHTML='<output></output><button type="button" class="back">Return · Esc</button><button type="button" class="use"></button><div class="pad"><i></i></div><span class="hint">WASD / stick to walk · Drag to look · E to use</span>';
+ ui.innerHTML='<output></output><div class="watch" hidden><canvas width="180" height="180" aria-label="Simulated radar relative to Astra"></canvas><b></b><span></span><small></small><progress max="1" aria-label="Course progress"></progress></div><button type="button" class="back">Return · Esc</button><button type="button" class="use"></button><div class="pad"><i></i></div><span class="hint">WASD / stick to walk · Drag to look · E to use</span>';
  document.head.append(css);root.append(open,ui);
+ const watch=bindWatch(ui.querySelector('.watch'));
  const info=ui.querySelector('output'),use=ui.querySelector('.use'),pad=ui.querySelector('.pad');
  const camera=new PerspectiveCamera(72,1,.045,125),keys=new Set();
  let scene,area,index=0,room=0,x,z,yaw,pitch,last,raf,action,joy,drag,jx=0,jy=0,mutedUntil=0;
@@ -96,7 +111,13 @@ export function bindDecks(world){
  }
  function frame(t){
   if(world.disposed||root.hidden||world.overlay!=='decks'){close();return;}
-  const dt=Math.max(0,Math.min(.08,(t-last)*.001));last=t;
+  if(document.hidden){last=t;raf=requestAnimationFrame(frame);return;}
+  // The normal world update is suspended by the deck overlay. Walk input
+  // must never reach the pilot controls or cancel the selected course.
+  const elapsed=Math.max(0,Math.min(.25,(t-last)*.001));last=t;
+  advanceCourse(world,{},elapsed);
+  watch(m.astraNavigation,t);
+  const dt=Math.min(.08,elapsed);
   const k=code=>Number(keys.has(code));
   yaw+=dt*2*(k('ArrowLeft')-k('ArrowRight'));
   const f=k('KeyW')-k('KeyS')+k('ArrowUp')-k('ArrowDown')-jy,r=k('KeyD')-k('KeyA')+jx;
@@ -120,6 +141,7 @@ export function bindDecks(world){
  },{capture:true});
  world.listen(window,'keyup',e=>keys.delete(e.code),{capture:true});
  world.listen(window,'blur',release);
+ world.listen(document,'visibilitychange',()=>{if(scene){release();last=performance.now();}});
  ui.onpointerdown=e=>{
   if(e.target.closest('button'))return;
   ui.setPointerCapture(e.pointerId);

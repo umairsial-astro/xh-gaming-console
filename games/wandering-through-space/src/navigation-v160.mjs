@@ -5,7 +5,7 @@ import {loadAstraOriginalCarrier,disposeAstraCarrierDeck} from './astra-original
 import {installAstraSternVisual,frameAstraSternVisual,releaseAstraSternVisual} from './astra-stern-visual-v154.mjs';
 import {updateCatalogueSky,inertialCatalogueOrientation,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const body=id=>BODIES.find(x=>x.id===id),vec=a=>new T.Vector3(...a);
-const dist=n=>n>9e11?(n/9.46073e12).toFixed(3)+' ly':n>1e7?(n/149597870.7).toFixed(3)+' AU':Math.round(n).toLocaleString('en')+' km';
+import {rangeLabel as dist,drawRadar,bearing} from './course-watch-v161.mjs';
 const ui=`<style>
 *{box-sizing:border-box}section{position:absolute;inset:0;background:#02060c;color:#f2f6fa;font:13px/1.45 system-ui;overflow:hidden;user-select:none}
 #view{width:100%;height:100%}header,footer,aside,article{position:absolute;background:#091119e8;border:1px solid #ffffff32;border-radius:10px;padding:12px}
@@ -19,7 +19,7 @@ select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{backgrou
 @media(max-width:520px){aside{width:42%}article{width:32%;top:auto;bottom:100px}footer{flex-wrap:wrap}strong{display:none}aside{max-height:calc(100% - 158px)}}
 </style><section><canvas id="view"></canvas>
 <header><strong>ASTRA / NAV</strong><span id="state"></span><button id="panels">Hide panels</button><button id="back">Local bridge</button></header>
-<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><p id="info"></p><small>Simulated slipstream · Autopilot continues on the local bridge. Manual thrust cancels it.</small></aside>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><p id="info"></p><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
 export function openNavigation({mission,onClose}){
@@ -74,7 +74,11 @@ export function openNavigation({mission,onClose}){
  $('go').onclick=()=>engage(f,body(target.value),positionKm(target.value));
  $('manual').onclick=()=>release(f);
  $('aim').onclick=()=>{release(f);f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]))};
+ document.addEventListener('visibilitychange',()=>{
+  last=performance.now();keys.clear();
+ },{signal:abort.signal});
  function frame(now){
+  if(document.hidden){last=now;raf=requestAnimationFrame(frame);return;}
   const dt=Math.min(.15,Math.max(.001,(now-last)/1000));last=now;
   const ms=Date.now(),get=id=>positionKm(id,ms);
   step(f,dt,get,keys);
@@ -98,29 +102,22 @@ export function openNavigation({mission,onClose}){
   const host=body(f.target);
   sun.position.copy(host.star?new T.Vector3(1,1,1):vec(get(host.hostId)).sub(vec(get(host.id))).normalize());
   renderer.render(scene,camera);
-  }else chart(canvas,camera,rows,f);
+  }else chart(canvas,rows,f);
   const b=body(f.target);
   $('state').textContent=b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'');
   root.querySelector('progress').value=f.route?f.route.t/f.route.duration:f.lock?1:0;
   $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
-  ctx.clearRect(0,0,300,300);ctx.strokeStyle='#415363';ctx.lineWidth=2;
-  for(const r of [46,92,138]){ctx.beginPath();ctx.arc(150,150,r,0,7);ctx.stroke()}
-  ctx.beginPath();ctx.moveTo(150,150);ctx.lineTo(150+138*Math.sin(now*.002),150+138*Math.cos(now*.002));ctx.stroke();
-  const inv=camera.quaternion.clone().invert();
-  for(const x of [...rows,selected]){
-   const v=vec(x.delta).applyQuaternion(inv).normalize(),a=Math.atan2(v.y,v.x),r=Math.acos(Math.max(-1,Math.min(1,-v.z)))*44;
-   ctx.fillStyle=x===selected?'#ffd575':'#cde5ff';ctx.beginPath();ctx.arc(150+r*Math.cos(a),150-r*Math.sin(a),x===selected?7:3,0,7);ctx.fill();
-  }
+  drawRadar(ctx,rows,selected,f,now);
   raf=requestAnimationFrame(frame);
  }
  raf=requestAnimationFrame(frame);
  return close;
 }
 // Bearing chart for devices without WebGL2. The flight/radar loop is shared.
-function chart(canvas,camera,rows,f){
+function chart(canvas,rows,f){
  const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,m=Math.min(w,h);
- const inv=camera.quaternion.clone().invert();
+
  c.clearRect(0,0,w,h);c.save();c.translate(w/2,h/2);
  c.strokeStyle='#294055';c.fillStyle='#99b4cf';c.textAlign='center';c.font='12px monospace';
  for(let i=1;i<=4;i++){
@@ -129,8 +126,8 @@ function chart(canvas,camera,rows,f){
  c.fillText('BEARING CHART',0,-m*.21);
  c.beginPath();c.moveTo(-m*.33,0);c.lineTo(m*.33,0);c.moveTo(0,-m*.33);c.lineTo(0,m*.33);c.stroke();
  for(const x of [...rows,rows.find(y=>y.body.id===f.target)]){
-  const v=vec(x.delta).applyQuaternion(inv).normalize(),a=Math.atan2(v.y,v.x),r=Math.acos(Math.max(-1,Math.min(1,-v.z)))*m*.102;
-  const target=x.body.id===f.target,X=r*Math.cos(a),Y=-r*Math.sin(a);
+  const [px,py]=bearing(x.delta,f.yaw,f.pitch);
+  const target=x.body.id===f.target,X=m*.32*px,Y=m*.32*py;
   c.fillStyle=target?'#ffdc76':'#c0ccda';
   c.beginPath();c.arc(X,Y,target?6:2,0,7);c.fill();
   if(target)c.fillText(x.body.name+' · '+dist(x.range),X,Y-14);
