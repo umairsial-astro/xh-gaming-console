@@ -27,6 +27,6 @@ test('Every actual Mars caprock seating stays rigid; talus has physical ground c
  }
 });
 test('Runtime streams repaired geometry at actual licensed source mesh distance with unchanged physics scale and bounded CPU meshes',async()=>{
- const scene=new T.Scene(),g=installAstraGeology(scene,terrainHeight,'balanced',true);g.update(-43,19);await sleep(200);const rock=g.root.children.find(x=>x.name==='Astra / caprock_wall');assert(rock);assert.equal(rock.geometry.index.count/3,2684);assert(rock.userData.supportAudit.talus.length===17);assert(scene.userData.astraGeology.models<=18);assert(scene.userData.astraGeology.triangles<16000);assert.equal(ENV.extentM*2,1216);
+ const scene=new T.Scene(),g=installAstraGeology(scene,terrainHeight,'balanced',true);g.update(-43,19);await sleep(200);const rock=g.root.children.find(x=>x.name==='Astra / caprock_wall');assert(rock);assert.equal(rock.geometry.index.count/3,2684);assert(rock.userData.supportAudit.talus.length===17);assert(scene.userData.astraGeology.models<=18);assert(scene.userData.astraGeology.triangles<16000);assert.equal(ENV.extentM*2,22800);
  g.update(580,580);await sleep(100);assert(g.root.children.every(x=>Math.hypot(x.position.x-580,x.position.z-580)<90));
 });

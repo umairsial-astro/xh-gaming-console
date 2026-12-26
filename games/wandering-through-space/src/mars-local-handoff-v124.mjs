@@ -13,12 +13,12 @@ function cloneMaterial(m,materials){
 }
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export function groundHandoffOpacity(a){return 1-smooth((a-200)/480);}
-export function frameLocalGroundHandoff(view,rec,sourceGround,center,altitude){
+export function frameLocalGroundHandoff(view,rec,sourceGround,center,altitude,sourceFrame=null,sourceAssets=[]){
  if(!sourceGround)return;
  const opacity=groundHandoffOpacity(altitude);
- if(!rec.handoff&&opacity>0){const materials=new Map(),root=copyShared(sourceGround,materials,true);root.name='Original existing Mars terrain handoff';root.scale.setScalar(.001);root.renderOrder=3;root.traverse(o=>{if(o.isMesh){o.renderOrder=3;o.userData.marsContinuityLayer=3;}});view.scene.add(root);rec.handoff={materials,root};}
+ if(!rec.handoff&&opacity>0){const materials=new Map(),root=copyShared(sourceGround,materials,true);for(const obj of sourceAssets||[]){if(!obj?.visible)continue;if(sourceFrame&&Math.hypot(obj.position.x-sourceFrame.x,obj.position.z-sourceFrame.z)>700)continue;root.add(copyShared(obj,materials,false));}root.name='Original existing Mars terrain handoff';root.scale.setScalar(.001);root.renderOrder=3;root.traverse(o=>{if(o.isMesh){o.renderOrder=3;o.userData.marsContinuityLayer=3;}});view.scene.add(root);rec.handoff={materials,root};}
  if(!rec.handoff)return;const {root,materials}=rec.handoff;root.visible=opacity>.001;
- root.position.copy(center).add(sourceLocalPoint(0,0,0).multiplyScalar(.001));root.position.y+=.00055; // render-only sub-metre depth bias against orthophoto layer.
+ if(sourceFrame)root.position.set(-sourceFrame.x*.001,-sourceFrame.y*.001,-sourceFrame.z*.001);else root.position.copy(center).add(sourceLocalPoint(0,0,0).multiplyScalar(.001));root.position.y+=.00055; // render-only sub-metre depth bias against orthophoto layer.
  for(const [source,clone] of materials){clone.map=source.map;clone.userData.secondaryTerrainMap=source.userData.secondaryTerrainMap;clone.terrainCliffMap=source.terrainCliffMap;clone.opacity=opacity;clone.transparent=true;clone.depthWrite=false;}
 }
 export function releaseLocalGroundHandoff(rec){if(!rec?.handoff)return;const {root,materials}=rec.handoff;root.removeFromParent();for(const mat of materials.values())mat.dispose();rec.handoff=null;}

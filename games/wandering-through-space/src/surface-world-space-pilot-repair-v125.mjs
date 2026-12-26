@@ -1,7 +1,7 @@
 import {SurfaceWorld as PilotBase} from './surface-world-pilot-repair-v125.mjs';
 import {makeFppSurfaceWorld} from './surface-fpp-grip-mixin-v119.mjs';
 import {projectAstraMarker,updateAstraMarker,hideAstraMarker} from './astra-range-marker-v120.mjs';
-import {isManualSpace,manualStatus} from './manual-space-state-v120.mjs';
+import {isManualSpace,manualStatus} from './manual-space-state-v124.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
 import {createSpaceCockpit,frameSpaceCockpit,detachSpaceCockpit} from './space-cockpit-v124.mjs';
 class SpacePilotWorld extends PilotBase{
