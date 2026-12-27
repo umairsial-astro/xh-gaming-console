@@ -4,7 +4,7 @@ import * as T from '../vendor/three/three.module.min.js';
 // interpretation. Source native geometry/materials in crew/docked view remain
 // shared and immutable. Dimensions here are measured source art coordinates.
 const CENTERS=[-3.6,0,3.6],FACE_X=-40.100000,UP=new T.Vector3(0,1,0),clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-export const ASTRA_VISUAL_BOUNDS=Object.freeze({hullMin:[-40.2551,-3.800,-22.81],hullMax:[36.0001,16.806,22.81],artMin:[-52.60,-3.800,-22.81],center:[-2.1275,6.503,0]});
+export const ASTRA_VISUAL_BOUNDS=Object.freeze({hullMin:[-40.2551,-3.800,-28.12],hullMax:[36.0001,16.806,28.12],artMin:[-52.60,-3.800,-28.12],center:[-2.1275,6.503,0]});
 function compactGeometry(geo,indices){const g=new T.BufferGeometry(),lookup=new Map(),source=[],out=[];for(const i of indices){if(!lookup.has(i)){lookup.set(i,source.length);source.push(i);}out.push(lookup.get(i));}
  for(const [key,a]of Object.entries(geo.attributes)){const ar=new a.array.constructor(source.length*a.itemSize);for(let j=0;j<source.length;j++)for(let k=0;k<a.itemSize;k++)ar[j*a.itemSize+k]=a.array[source[j]*a.itemSize+k];g.setAttribute(key,new T.BufferAttribute(ar,a.itemSize,a.normalized));}g.setIndex(out);g.computeBoundingBox();g.computeBoundingSphere();return g;}
 function texture(blue=false){const W=128,H=64,p=new Uint8Array(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs((y/(H-1))*2-1),width=.09+.91*Math.pow(1-u,.72),soft=Math.max(0,1-(v/width)**2),tail=Math.pow(1-u,1.72)*Math.exp(-1.6*u),alpha=tail*soft**2,i=(y*W+x)*4;const blend=Math.min(1,u*.86+v*.14);p[i]=blue?230*(1-blend)+44*blend:255*(1-blend)+162*blend;p[i+1]=blue?248*(1-blend)+122*blend:222*(1-blend)+171*blend;p[i+2]=blue?255:177*(1-blend)+184*blend;p[i+3]=Math.round(alpha*255);}

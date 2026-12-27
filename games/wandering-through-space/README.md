@@ -176,3 +176,7 @@ The CPU renderer also conservatively rejects interior triangles only when all co
 
 ### 0.10.52.4 quieter suit breathing
 Original suit breath audible gain reduced by about 10 dB, including movement-dependent and initial playback. Same original waveform, gait-linked cadence, master volume, sound mute, pause and resume behavior. Actual device listening remains subjective.
+
+### 0.10.53.0 · Astra flight computer and crew decks
+
+Open the flight computer with N at the pilot seat or the crew hall with H while walking on Astra. Touch controls are also available. See the [controls, simulation limits and release checklist](docs/ASTRA-EXPANSION.md).
