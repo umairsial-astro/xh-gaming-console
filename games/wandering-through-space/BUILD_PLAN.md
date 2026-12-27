@@ -452,3 +452,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Independent 8/8 stress and integrated focused 12/12 pass; actual selected cockpit native pixels and depth identical; no user save/settings changes.
 - [ ] Public exact first E / X exterior source readiness and return still require ordinary-input browser qualification.
 - [x] Exact integrated broad suite 273/273; .55.45 remains held until prior public .55.44 source-date checks pass.
+
+### 0.10.55.46 qualification (held)
+- [x] Exact source closed crew FPP; 360 + 14 rendering comparisons, portable 2/2 conservative tile bound tests. Original source and gameplay unchanged.
+- [ ] Integrated broad and public exact gameplay regression qualification prior to publication.
+- [x] Exact combined 275/275 and root integrated 360+14 source parity reproduced; no public/device FPS assertion.

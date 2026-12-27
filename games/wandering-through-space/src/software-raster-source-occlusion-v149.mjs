@@ -92,6 +92,25 @@ function sourceRGBA(tex,u,v,out){const w=tex.width,h=tex.height,d=tex.data,x=u*w
 // is a conservative lower bound for every covered pixel; no false occlusion.
 function opaqueDepthTiles(depth,W,H){const size=8,cols=Math.ceil(W/size),rows=Math.ceil(H/size),min=new Float32Array(cols*rows);min.fill(Infinity);for(let y=0;y<H;y++){const row=(y>>3)*cols;for(let x=0;x<W;x++){const i=row+(x>>3),v=depth[y*W+x];if(v<min[i])min[i]=v;}}return {cols,min};}
 function tilesCoverDepth(tiles,l,r,t,b,q){const {cols,min}=tiles;for(let y=t>>3;y<=b>>3;y++)for(let x=l>>3;x<=r>>3;x++)if(min[y*cols+x]<q)return false;return true;}
+// Strict compatibility crew-only source-hall cell rejection from *current frame*
+// already written depth. A perspective projection of a wholly forward of the near plane
+// affine box has image extent and reciprocal depth extrema at its eight
+// corners. A generous screen/depth guard includes all raster edge roundoff.
+// Never cache the rejection: moving doors/objects immediately change depth.
+export function coveredCrewHallCell(buf,o,camera,viewMat,fx,fy,W,H,box){
+ const g=o.geometry,p=g.attributes.position,i=g.index,count=i?.count??p.count,b=box,world=o.matrixWorld.elements,view=viewMat.elements;
+ if(count<4200||p.version!==0||!b||o.isSkinnedMesh||o.morphTargetInfluences?.length||!camera.isPerspectiveCamera||world[3]||world[7]||world[11]||world[15]!==1||view[3]||view[7]||view[11]||view[15]!==1)return false;
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity,maxQ=0;
+ for(let k=0;k<8;k++){const x=k&1?b.max.x:b.min.x,y=k&2?b.max.y:b.min.y,z=k&4?b.max.z:b.min.z;
+  const wx=world[0]*x+world[4]*y+world[8]*z+world[12],wy=world[1]*x+world[5]*y+world[9]*z+world[13],wz=world[2]*x+world[6]*y+world[10]*z+world[14];
+  const px=view[0]*wx+view[4]*wy+view[8]*wz+view[12],py=view[1]*wx+view[5]*wy+view[9]*wz+view[13],depth=-(view[2]*wx+view[6]*wy+view[10]*wz+view[14]);
+  if(!(depth>camera.near*1.01&&depth<camera.far*.99))return false;const q=1/depth,u=W*.5+px*fx*q,v=H*.5-py*fy*q;if(!Number.isFinite(u+v+q))return false;
+  left=Math.min(left,u);right=Math.max(right,u);top=Math.min(top,v);bottom=Math.max(bottom,v);maxQ=Math.max(maxQ,q);
+ }
+ const l=Math.max(0,Math.floor(left)-3),r=Math.min(W-1,Math.ceil(right)+3),t=Math.max(0,Math.floor(top)-3),d=Math.min(H-1,Math.ceil(bottom)+3);
+ if(l>r||t>d||!Number.isFinite(maxQ))return false;
+ return buf.coveredByOpaqueDepth(l,r,t,d,maxQ+Math.max(1e-10,maxQ*.001));
+}
 export class DepthBuffer {
  constructor(W,H,pixels){this.W=W;this.H=H;this.pixels=pixels;this.depth=new Float32Array(W*H);this.receivers=new Uint8Array(W*H);this.rgb0=[0,0,0];this.rgb1=[0,0,0];this.rgba0=[0,0,0,0];this.rgba1=[0,0,0,0];this.nearFilterBudget=Math.min(9000,Math.ceil(W*H*.04));this.triangles=0;this.fragments=0;this.depthCols=Math.ceil(W/8);this.depthRows=Math.ceil(H/8);this.depthTileMin=new Float32Array(this.depthCols*this.depthRows);this.depthTileDirty=new Uint8Array(this.depthTileMin.length);this.depthTileRejects=0;this.depthTilesEnabled=true;}
  reset(pixels){this.pixels=pixels;this.depth.fill(0);this.receivers.fill(0);this.nearFilterBudget=Math.min(9000,Math.ceil(this.W*this.H*.04));this.triangles=0;this.fragments=0;this.depthTileMin.fill(0);this.depthTileDirty.fill(0);this.depthTileRejects=0;}
@@ -396,6 +415,7 @@ export class SoftwareRaster {
    const near=celestial!==null?Math.min(camera.near,1e-6):camera.near;
    const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
    if(!material?.visible||material.isShaderMaterial)continue;
+   
    const cabinMesh=cabinExposureMesh(o,exposure),cabinTone=cabinMesh&&cabinExposureMaterial(material)?cabinExposureProfile(material):0,cabinPractical=cabinMesh&&cabinPracticalLight(material);const localInterior=exposure.active?cabinMesh:interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
    const go=material.userData.marsGlobeComposite,globeOptics=go?{regional:go.regionalOpacity>.001?this.texture(go.regional):null,local:go.localOpacity>.001?this.texture(go.local):null,regionalOpacity:go.regionalOpacity,localOpacity:go.localOpacity}:null;
    const ec=material.userData.earthOrbitalCloud,ct=ec&&tex&&ec.opacity>0?this.earthCloudSource(ec.map):null;
@@ -481,7 +501,13 @@ export class SoftwareRaster {
    // depth test or visibility affected by another moving model.
    const reused=sameTransform&&cache.candidateSide===material.side&&cache.candidateIndex===ind&&cache.candidateIndexVersion===(ind?.version||0)&&cache.candidateIndexCount===count&&cache.candidateIndices?.length>=0;
    const remember=sameTransform&&!reused,candidates=reused?cache.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
-   for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
+   let hiddenCells=null;
+   if(!remember&&crewAtlas&&hiddenCrewSeats&&celestial===null&&!material.transparent&&material.depthWrite!==false&&!material.userData.marsHandoffClipMode&&o.name==='transit / hall__1___Default'){
+    const rec=this.meshBatches.get(g);if(rec?.batches&&rec.version===p.version)for(const group of rec.batches){if(active&&!active[group.indices[0]])continue;
+      if(coveredCrewHallCell(buf,o,camera,viewMat,fx,fy,W,H,group.box)){if(!hiddenCells){hiddenCells=rec.depthMask??(rec.depthMask=new Uint8Array(Math.floor(count/3)));hiddenCells.fill(0);}for(const t of group.indices)hiddenCells[t]=1;}
+    }
+   }
+   for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;if(hiddenCells?.[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
     let A=projected[ai],B=projected[bi],C=projected[ci];
     const celestialClip=celestial!==null&&(!A||!B||!C||Math.max(Math.abs(A[0]),Math.abs(B[0]),Math.abs(C[0]))>8*W||Math.max(Math.abs(A[1]),Math.abs(B[1]),Math.abs(C[1]))>8*H);
     if(A&&B&&C&&!celestialClip){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;
