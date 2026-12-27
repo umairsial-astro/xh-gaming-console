@@ -22,17 +22,19 @@ export function stationMapContext(w,now=Date.now()){
  const origin=(nearby||sun).position.slice(),kind=nearby?'stellar':system?'solar':'galaxy',unit=kind==='galaxy'?LY:AU,label=kind==='solar'?'Solar System':kind==='stellar'?system:'Milky Way · nearby systems';
  const bodies=kind==='galaxy'?hosts:kind==='solar'?BODIES.filter(b=>b.system==='Solar System'&&(b.star||b.planet||b.id==='pluto')):BODIES.filter(b=>b.system===system&&!b.region);
  const points=bodies.map(body=>({id:body.id,label:body.name,position:centerOf(body.id),source:gameCelestialSource(f,body.id).bodySource})).filter(b=>valid(b.position));
+ const ross128Reference=kind==='stellar'&&nearby.body.id==='ross128';
+ if(ross128Reference){const planet=points.find(p=>p.id==='ross128-b');if(planet){planet.label+='*';planet.referenceOnly=true;}}
  const smallBodyLayer=smallBodyMapLayer(w,kind);if(smallBodyLayer)points.push(...smallBodyLayer.points);
  const pos=delta(position,origin),range=Math.hypot(...pos)/unit,source=gameCelestialSource(f);
  const unitLabel=kind==='galaxy'?'ly':'AU',sourceText=kind==='stellar'||kind==='galaxy'?'Registered nearby-star catalogue; exoplanet phase positions approximate.':source.label;
  const regionText=kind==='galaxy'?'Registered nearby systems only; not a mapped full Milky Way.':kind==='stellar'?'2 AU game display neighborhood, not a measured system boundary.':'100,000 AU outer Oort reference is a game display boundary, not a measured edge.';
  const mars=BODIES.find(b=>b.id==='mars'),marsReference=kind==='solar'?marsStationMapPoint(mars,position,centerOf('mars'),marsGameMapEpoch(w.m,now)):null;
  const description=kind==='galaxy'?'Interstellar game position and registered nearby systems; independent celestial atlas is reference only.':label+' game chart uses actual simulated station position and the scene’s registered source centres; celestial atlas is separate.';
- return {kind,marsReference,marsLinkCheck:marsReference&&w.overlay==='map'?validateAstraPointToLocal(w.m,now):null,smallBodyLayer,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
+ return {kind,marsReference,marsLinkCheck:marsReference&&w.overlay==='map'?validateAstraPointToLocal(w.m,now):null,smallBodyLayer,ross128Reference,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
 }
 const fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:4});
 export function stationMapDetail(model){
- return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.'+(model.marsReference?' '+marsStationMapText(model.marsReference):'')+(model.marsLinkCheck?' '+marsLocalValidationText(model.marsLinkCheck):'')+smallBodyMapDetail(model.smallBodyLayer);
+ return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.'+(model.marsReference?' '+marsStationMapText(model.marsReference):'')+(model.marsLinkCheck?' '+marsLocalValidationText(model.marsLinkCheck):'')+smallBodyMapDetail(model.smallBodyLayer)+(model.ross128Reference?' Ross 128: NASA Exoplanet Archive distance 3.374540 ± 0.000805 pc; archive coordinate epoch unspecified, no proper-motion update. M4 host, radius 0.1967 ± 0.0077 solar, 3192 ± 60 K (Bonfils et al. 2018). Ross 128 b*: confirmed by radial velocity; period 9.8658 ± 0.0070 d, semi-major axis 0.0496 ± 0.0017 AU, minimum mass 1.40 ± 0.21 Earth, eccentricity 0.116 ± 0.097. Hollow square marks an illustrative game phase, not measured position; radius, atmosphere and surface unmeasured.':'');
 }
 export function stationMapLayout(model,w,h){
  const cx=w/2,cy=h/2,r=Math.max(1,Math.min(w,h)*.42-8),raw=[...model.points.map(b=>({id:b.id,label:b.label,xyz:delta(b.position,model.origin),source:b.source,referenceOnly:b.referenceOnly===true})),{id:'ownship',label:'ASTRA',xyz:model.pos,source:'simulated game position'}];

@@ -1,3 +1,4 @@
+import {restoreAstraCargoMaterial} from './astra-source-cargo-material-v198.mjs';
 import {loadModel,releaseModel} from './planetary-assets-v168.mjs';
 import {prepareStationCladding,releaseStationCladding} from './station-cladding-v193.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -25,7 +26,7 @@ export async function installStationDesign(deck){
  const [hull,detail]=assets.map(r=>r.value),owned=new Map();
  // Only existing exterior metals; GPU keeps authored GLB PBR unchanged.
  markStationExteriorMetal(hull);prepareStationCladding(hull);
- for(const [id,group] of state.loaded){if(id==='shell')continue;group.traverse(o=>{if(!o.isMesh)return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
+ for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas)return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);
  const garage=state.loaded.get('garage');if(garage)garage.add(detail);else releaseModel(detail);

@@ -1,0 +1,79 @@
+{
+  "id": "moon-apollo11-registered-optical-50cm-v1",
+  "product": "NAC_DTM_APOLLO11_M150368601_50CM",
+  "version": "v1.9",
+  "archiveURL": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/APOLLO11/NAC_DTM_APOLLO11_M150368601_50CM.IMG",
+  "sourcePage": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_50CM",
+  "credit": "NASA/GSFC/Arizona State University, LROC PDS archive; NAC M150368601 L/R, 2011-01-22",
+  "license": "PDS public domain, https://lroc.im-ldi.com/about/terms",
+  "acquisitionUTC": [
+    "2011-01-22T20:48:53",
+    "2011-01-22T20:49:11"
+  ],
+  "productCreatedUTC": "2020-10-10T19:23:00",
+  "radiusM": 1737400,
+  "projection": "Equirectangular planetocentric east-positive, 1\u00b0 standard parallel, 180\u00b0 central meridian",
+  "nativeSize": [
+    8440,
+    55908
+  ],
+  "nativePostingM": 0.5,
+  "sampleProjectionOffset": 9497505.5,
+  "lineProjectionOffset": 74989.5,
+  "cropWindowZeroBased": [
+    5590,
+    33598,
+    1024,
+    1024
+  ],
+  "cropProjectedEdgesM": [
+    -4745958,
+    20696,
+    -4745446,
+    20184
+  ],
+  "originalTerrainBoundsM": [
+    -256,
+    -256,
+    256,
+    256
+  ],
+  "oldOrthoSource": "NAC_DTM_APOLLO11_M150368601_2M",
+  "oldHeightUnchangedSHA256": "6460495824c7e90ce5dec33836843e81d093983e4a987ade3f95092c9b6784f2",
+  "oldEmbeddedJPEG_SHA256": "9041881c2322aea6e3ab1d9b725fa371951b20ea19904c73a9f05523b4649860",
+  "sourceValidFraction": 1,
+  "sourceDNRange": [
+    34,
+    446
+  ],
+  "sourceDNStretch": [
+    147,
+    239
+  ],
+  "clippedSourcePixels": 22968,
+  "registrationCheck": {
+    "sameOrientationCorrelation": 0.9809930319665128,
+    "verticallyFlippedCorrelation": 0.11774117397729929,
+    "horizontallyFlippedCorrelation": -0.002642129563159473,
+    "bothFlippedCorrelation": 0.044327610428495284,
+    "meanAbsolute8bitDifference": 6.072084426879883,
+    "method": "exact original 2m pixel boundaries, mean each 4\u00d74 0.5m block; embedded 2m source JPEG retains same north-up data; comparison validates map orientation/registration, no new physical position accuracy"
+  },
+  "archiveRange": {
+    "fileBytes": 943743920,
+    "rangeBytes": [
+      567134240,
+      584453119
+    ],
+    "rangeSHA256": "c298344ec666795b08f166a55de01d198848b5c5a6f48fab447e58e7d1a117ac",
+    "labelSHA256": "e75a99a5bf0277ac79c5e1d3972391256679274b2bd295b911ec2281c11d6323",
+    "etag": "95decbebbf283e46d6146c47fec988ed"
+  },
+  "files": {
+    "ortho50cm.webp": {
+      "bytes": 579154,
+      "sha256": "2e5da31eb0aa797dad994bd0545e2fd1bd1091f3a2e23de0459dc321b26e046b"
+    }
+  },
+  "limits": "Historical grayscale with observed shadows, fixed original 2m source DN stretch, not current albedo or finer elevation, hardware reconstruction or sub-pixel terrain. Existing 4m visible mesh and collision unchanged."
+}
