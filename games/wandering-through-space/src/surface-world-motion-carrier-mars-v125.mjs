@@ -93,6 +93,10 @@ export class SurfaceWorld extends Base{
   $('radar-caption').textContent=hover?'HOVERCAR / LOCAL':'CARRIER PLAN';$('world-map').setAttribute('aria-label',hover?'Expand local hovercar garage map':'Expand Astra carrier floor plan');
   if(hover){$('equipped-label').textContent='HOVERCAR';$('equipped-number').textContent='04';$('equipped-card').setAttribute('aria-label','Civilian hovercar exterior controls');$('world-host').setAttribute('aria-label',hoverTransit?'Fictional civilian hovercar garage transit':'Civilian hovercar exterior chase, W/S forward/back, A/D turn, Space ascend, Shift descend, R return');}
   if(!hover&&walking){$('equipped-label').textContent='STOWED';$('equipped-number').textContent='—';$('equipped-card').setAttribute('aria-label','Walking inside carrier; equipment stowed');}
+  if(s.mode==='carrier'){// Describe the real on-foot sector, never the inherited generic orbit return.
+   $('world-host').setAttribute('aria-label','Walkable Astra · '+visibleRoom+'; WASD or joystick moves, drag to look, E for nearby interactions, M opens carrier plan.');
+   if(!inter.hidden&&txt.textContent)inter.setAttribute('aria-label',txt.textContent.replace(/^E\s*·\s*/,''));
+  }
   this.stage.host.dataset.carrierVerticalSpeed=String(hover?vertical.toFixed(2):'');this.stage.host.dataset.carrierDistance=String(hover?dist.toFixed(2):'');
   this.stage.host.dataset.carrierMode=s.mode;this.stage.host.dataset.carrierDoor=target||'';this.map($('mini-map'),false);
  }

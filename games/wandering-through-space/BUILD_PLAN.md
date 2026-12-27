@@ -280,3 +280,6 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - Curiosity PDS REMS: 25,393 matched PA/ADR records, 7,545 strict qualifying ambient-air temperature estimates, 24,133 pressure observations. 16/24 hourly temperature windows displayed, 24/24 pressure windows, counts and missing/sparse values shown separately. Native Gale map lazy opt-in, abort/retry, unchanged terrain, weather simulation, mission and return state.
 - Pluto representative horizon: native CPU 18,205 sky pixels changed, 63,985 source ground pixels identical, exact depth, measured-profile values and game state/return preserved. GPU mesh/uniform/position native checks passed; actual GPU pixel validation separate.
 - Actual NAV callback/RAF previews: 20 Uranian cases across new dated, earlier dated, approximate, and legacy modes. Distinct rounded game range values with explicit source limitation, prior labels for unsupported modes; Enceladus source status and existing course/save state preserved.
+
+### 0.10.55.21 qualification
+- Actual native carrier geometry, source guidance and active walking HUD/ARIA across five physical rooms; physical hatch actions, hover launch/return, unchanged mission bytes. Previous pilot minimal controls remain distinct, no new flight panel.

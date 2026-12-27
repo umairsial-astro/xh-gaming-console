@@ -281,3 +281,6 @@ The measured local Gale survey map adds an optional, read-only Curiosity REMS So
 Pluto's current unregistered ice survey receives a faint illustrative, profile-based blue horizon haze rather than an airless-looking horizon. It remains clear at the zenith; no terrain fog, added weather or measured radiance is claimed. The instrument distinguishes the reconstructed terrain and simulated nitrogen/volatile conditions.
 
 Dated satellite options in the actual Astra control computer now identify the fixed source centre accurately and show rounded game kilometre ranges alongside AU, rather than implying that nearby but distinct reference centres have identical positions. Earlier approximate source modes retain their original labeling.
+
+### 0.10.55.21 · Astra crew navigation HUD
+Actual carrier walking retains compact room, direction and interaction guidance across bridge, transit, crew deck, dock and garage, rather than the pilot minimal overlay or a generic space-return prompt. Physical door, hovercar and pilot logic remain unchanged.
