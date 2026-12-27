@@ -17,13 +17,13 @@ function verifyMeta(m){
  m.sourceProjectionParameters?.standardParallelDeg!==STD||m.sourceProjectionParameters.centralMeridianDeg!==LON||m.sourceProjectionParameters.lineProjectionOffset!==-642353.5||m.sourceProjectionParameters.sampleProjectionOffset!==5919.5||
  m.sources?.dtm?.product!=='NAC_DTM_TYCHOPK_E434S3486'||m.sources?.ortho?.product!=='NAC_DTM_TYCHOPK_MOSAIC_2M'||m.files?.['height.bin']?.sha256!==expected.height||m.files?.['ortho.webp']?.sha256!==expected.ortho||m.sources?.orthoHigh?.product!=='NAC_DTM_TYCHOPK_MOSAIC_80CM'||m.files?.['ortho-high.webp']?.sha256!==expected.orthoHigh||m.orthophotoHigh?.postingM!==.8||!equal(m.orthophotoHigh.grid,[642,642])||!equal(m.orthophotoHigh.sourceWindowZeroBased,[13551,39936,642,642])||!equal(m.orthophotoHigh.sourceProjectionOffsets,[14800.5,-1605882.5])||!equal(m.orthophotoHigh.cropCenterIndicesAtMeshNW,[.75,.25])||m.orthophotoHigh.sourceValidFraction!==1||m.relativeVerticalLEM!==2.38||m.lolaRMSM!==2.11)throw Error('Tycho source registration metadata mismatch');
 }
-export function createTychoSurvey(meta,bytes,texture,{software=false,quality='balanced'}={}){
- const high=!(software||quality==='low'),optSize=high?642:NATIVE;
+export function createTychoSurvey(meta,bytes,texture,{software=false,quality='balanced',opticalHigh=!(software||quality==='low')}={}){
+ const high=opticalHigh,optSize=high?642:NATIVE;
  verifyMeta(meta);if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==NATIVE*NATIVE*4||!(texture?.image?.width===optSize&&texture.image.height===optSize))throw Error('Tycho source crop size mismatch');
  const v=new DataView(bytes),source=new Float32Array(NATIVE*NATIVE);let min=Infinity,max=-Infinity;for(let i=0;i<source.length;i++){const h=v.getFloat32(i*4,true);if(!Number.isFinite(h)||Math.abs(h)>500)throw Error('Tycho source invalid elevation');source[i]=h;min=Math.min(min,h);max=Math.max(max,h);}
  if(min!==meta.relativeHeightRangeM[0]||max!==meta.relativeHeightRangeM[1]||source[128*NATIVE+128]!==0)throw Error('Tycho source datum mismatch');
  // Same true local tangent scale for both fixed LODs; no vertical exaggeration.
- const stride=software||quality==='low'?4:2,n=256/stride+1,dx=2*stride*COS,dz=2*stride;
+ const stride=software||quality==='low'?4:quality==='high'?1:2,n=256/stride+1,dx=2*stride*COS,dz=2*stride;
  const pos=new Float32Array(n*n*3),uv=new Float32Array(n*n*2),grid=new Float32Array(n*n),idx=new Uint32Array((n-1)*(n-1)*6);
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,x=(i*stride-128)*2*COS,z=(j*stride-128)*2,y=source[j*stride*NATIVE+i*stride];pos.set([x,y,z],k*3);grid[k]=y;uv.set(high?[(i*stride*2/.8+1.25)/642,(j*stride*2/.8+.75)/642]:[(i*stride+.5)/NATIVE,(j*stride+.5)/NATIVE],k*2);}
  for(let j=0;j<n-1;j++)for(let i=0;i<n-1;i++){const a=j*n+i,b=a+1,c=a+n,d=c+1;idx.set([a,c,b,b,c,d],(j*(n-1)+i)*6);}
@@ -54,7 +54,22 @@ async function defaultTexture(bytes){const u=URL.createObjectURL(new Blob([bytes
 export async function loadTychoSurveyTerrain({software=false,quality='balanced',fetchImpl=globalThis.fetch,textureLoader=defaultTexture}={}){
  const read=async name=>{const response=await fetchImpl(asset(name));if(!response.ok)throw Error('Tycho source unavailable: '+response.status);return response;};
  const high=!(software||quality==='low'),optName=high?'ortho-high.webp':'ortho.webp';
- const [meta,heights,optical]=await Promise.all([read('manifest.json').then(r=>r.json()),read('height.bin').then(r=>r.arrayBuffer()),read(optName).then(r=>r.arrayBuffer())]);
- verifyMeta(meta);if(await digest(heights)!==expected.height||await digest(optical)!==(high?expected.orthoHigh:expected.ortho))throw Error('Tycho source crop integrity mismatch');
- let texture;try{texture=await textureLoader(optical);return createTychoSurvey(meta,heights,texture,{software,quality});}catch(error){texture?.dispose();throw error;}
+ const [meta,heights]=await Promise.all([read('manifest.json').then(r=>r.json()),read('height.bin').then(r=>r.arrayBuffer())]);
+ verifyMeta(meta);if(await digest(heights)!==expected.height)throw Error('Tycho source crop integrity mismatch');
+ async function loadOptical(name,isHigh){
+  const bytes=await read(name).then(r=>r.arrayBuffer());
+  if(await digest(bytes)!==(isHigh?expected.orthoHigh:expected.ortho))throw Error('Tycho source crop integrity mismatch');
+  let texture;try{texture=await textureLoader(bytes);const size=isHigh?642:NATIVE;if(texture?.image?.width!==size||texture.image.height!==size)throw Error('Tycho source optical crop size mismatch');return texture;}catch(error){texture?.dispose();throw error;}
+ }
+ let texture,opticalHigh=high;
+ try{texture=await loadOptical(optName,high);}catch(error){
+  if(!high)throw error;
+  // Optional historical high-resolution optical failure never substitutes
+  // invented art or disables a valid registered terrain.
+  opticalHigh=false;texture=await loadOptical('ortho.webp',false);
+ }
+ try{const result=createTychoSurvey(meta,heights,texture,{software,quality,opticalHigh});
+  if(high&&!opticalHigh){result.field.sourceNote+=' Optional 0.8 m optical unavailable; verified 2 m observation retained.';}
+  return result;
+ }catch(error){texture?.dispose();throw error;}
 }

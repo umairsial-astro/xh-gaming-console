@@ -1,0 +1,22 @@
+{
+  "id": "astra-leading-rim-v204",
+  "title": "Original Astra leading rim satin finish",
+  "source": "Original game artwork; no external images; existing authorized source geometry remains separately credited",
+  "artwork": {
+    "file": "bow-satin.webp",
+    "generator": "make_atlas.py",
+    "width": 640,
+    "height": 896,
+    "bytes": 19648,
+    "sha256": "4e46ac9261e8f9813958d22416c564911e0faf98ca381a56e06fd43e4521c0f8"
+  },
+  "geometry": {
+    "source": "XH_Supplied_Hull_White_Metal / XH_Pearl_White_Metal",
+    "stage": "exact low/high v168 source after v202 partition",
+    "lowTriangles": 1497,
+    "highTriangles": 3212,
+    "originalPositionNormalUV": "unchanged; original UV retained in uv1 on selected source triangles",
+    "collision": "unchanged"
+  },
+  "style": "fictional original curved satin-metal artwork; no engineering or source provenance claim"
+}
