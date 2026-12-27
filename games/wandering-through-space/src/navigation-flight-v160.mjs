@@ -26,6 +26,20 @@ export function release(f){f.route=null;f.lock=null;f.boost=false;f.phase='Manua
 // Previous centers stay out of saved slots, so reloads never sweep
 // through an entire offline interval.
 const samples=new WeakMap();
+
+// A native pilot takes over in metres/second, using the current world position.
+// Only the flight computer's own reverse manoeuvre uses a body-relative offset.
+export function takeStationControl(f){
+ release(f);
+ f.velocity=zero();
+ delete f.clearanceBody;
+ samples.delete(f);
+}
+export function publishStationPose(m,f,epoch=Date.now()){
+ if(!f?.position)return;
+ m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route};
+}
+
 const solid=BODIES.filter(b=>!b.region);
 const ease=t=>t*t*(3-2*t);
 function stopAtBoundary(f,hit,get){

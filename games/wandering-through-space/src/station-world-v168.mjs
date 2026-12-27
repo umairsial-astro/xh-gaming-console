@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
-import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
+import {validFlight,startFlight,heading,point,takeStationControl,publishStationPose} from './navigation-flight-v160.mjs';
 import {recordMotion} from './flight-plan-v166.mjs';
 import {firstEncounter} from './flight-clearance-v163.mjs';
 import {createSpaceView} from './space-view-v168.mjs';
@@ -18,7 +18,7 @@ export function finishStationStep(w,before,dt,input){
  const delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001).applyQuaternion(before.basis);
  const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
  if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];return;}
- if(delta.lengthSq()<1e-16&&!manual)return;if(f.lock||f.route)release(f);
+ if(delta.lengthSq()<1e-16&&!manual)return;if(f.lock||f.route||f.clearanceBody)takeStationControl(f);
  const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>positionKm(id,now),hit=firstEncounter(start,next,BODIES,get);
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';q.velocityGameMps=[0,0,0];q.cruiseHold=false;}
  else{f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
@@ -46,7 +46,7 @@ export function frameStationWorld(w){
  for(const view of [w._carrierView?.bg,w._astraPilotVisual?.space])if(view?.scene===scene&&view.sun){controller.lightDefaults??=new Map();if(!controller.lightDefaults.has(view))controller.lightDefaults.set(view,{position:view.sun.position.clone(),intensity:view.sun.intensity,sunPosition:view.sunPosition?.clone()});view.sun.position.copy(controller.sunDirection).multiplyScalar(300);view.sun.intensity=2.5;view.sunPosition?.copy(controller.sunDirection);}
  scene.userData.sunDirection=controller.sunDirection;if(scene.userData.sky)scene.userData.sky.direction=controller.sunDirection;
  // One heliocentric pose drives console and world; interiors use a floating origin.
- w.m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route};
+ publishStationPose(w.m,f,epoch);
  const host=w.stage?.host;if(host){host.dataset.stationWorldPosition=f.position.join(',');host.dataset.stationTarget=f.target;host.dataset.stationPhysicalView='true';host.dataset.stationVelocityKmS=String(Math.hypot(...f.velocity));host.dataset.stationCoursePhase=f.phase;host.dataset.stationDistanceKm=String(f.coveredKm||0);host.dataset.stationAutopilot=String(!!f.route);host.dataset.stationAsset=w._carrierView.deck.userData.stationV168?'v168':'loading';}
 }
 export function releaseStationWorld(w){for(const v of w._stationSkyViews?.values()||[]){for(const [o,visible]of v.hiddenObjects||[])o.visible=visible;for(const [view,p]of v.lightDefaults||[]){view.sun.position.copy(p.position);view.sun.intensity=p.intensity;if(p.sunPosition)view.sunPosition?.copy(p.sunPosition);}v.dispose();}w._stationSkyViews?.clear();}

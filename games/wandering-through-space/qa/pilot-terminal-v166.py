@@ -73,7 +73,7 @@ SurfaceWorld.prototype.bind = function (...args) {
         if os.environ.get("QA_ARTIFACTS"):
             destination = Path(os.environ["QA_ARTIFACTS"])
             destination.mkdir(parents=True, exist_ok=True)
-            page.screenshot(path=str(destination / f"pilot-{mode}-{name}.png"), timeout=10000)
+            page.screenshot(path=str(destination / f"pilot-{mode}-{name}.png"), timeout=60000)
 
     def act(selector):
         if touch:
@@ -158,6 +158,32 @@ SurfaceWorld.prototype.bind = function (...args) {
         shot("terminal")
         print("physical MAIN header opens pilot terminal", flush=True)
 
+    def reopen():
+        if not touch:
+            page.keyboard.press("n")
+            return
+        # Engagement turns the seated camera toward the window. Drag back
+        # to the panel and use its actual hit area, without a keyboard.
+        dx, dy = page.evaluate("""() => {
+            const w = globalThis.__astraQaWorld, q = w.m.astraFlight;
+            const k = .003 * w.settings.sensitivity;
+            return [q.lookYaw / k, -q.lookPitch / k];
+        }""")
+        if abs(dx) + abs(dy) > 2:
+            client = page.context.new_cdp_session(page)
+            try:
+                for kind, x, y in [("touchStart",710,275), ("touchMove",710+dx,275+dy)]:
+                    client.send("Input.dispatchTouchEvent", {"type":kind,"touchPoints":[{"x":x,"y":y}]})
+                client.send("Input.dispatchTouchEvent", {"type":"touchEnd","touchPoints":[]})
+            finally:
+                client.detach()
+            page.wait_for_function("""() => {
+                const q = globalThis.__astraQaWorld.m.astraFlight;
+                return Math.hypot(q.lookYaw, q.lookPitch) < .03;
+            }""")
+            page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        open_physical()
+
     def pause():
         act("#world-pause")
         page.locator("#save-mission").wait_for()
@@ -210,17 +236,22 @@ SurfaceWorld.prototype.bind = function (...args) {
         }""")
         print("mounted console changes throttle and resumes local cruise", flush=True)
 
-        page.keyboard.press("n")
+        reopen()
         page.locator("#astra-navigation").wait_for()
         assert page.locator("#scale").input_value() == "3"
         page.wait_for_function("() => !globalThis.__astraQaWorld.m.astraFlight.cruiseHold")
-        print("N opens seated terminal; entering console releases cruise", flush=True)
+        print("Reopened seated terminal; entering console releases cruise", flush=True)
         page.locator("#target").select_option("earth")
         page.locator("#speed").fill("10000")
         page.locator("#warp").fill("1")
         act("#go")
-        page.locator("#plotTitle").filter(has_text="Course").wait_for()
+        # The station owns the route, so engagement returns to the cockpit.
+        ready()
         page.wait_for_function("() => globalThis.__astraQaWorld.m.astraNavigation.coveredKm > 0")
+        reopen()
+        page.locator("#plotTitle").filter(has_text="Course").wait_for()
+        t = page.evaluate("() => globalThis.__astraQaWorld.m.astraNavigation.route.t")
+        page.wait_for_function("t => globalThis.__astraQaWorld.m.astraNavigation.route.t > t", arg=t)
         assert page.locator("#course").evaluate("c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x > 180)")
         act("#back")
         ready()
@@ -255,13 +286,51 @@ SurfaceWorld.prototype.bind = function (...args) {
         assert restored["nav"]["warp"] == route["warp"]
         assert restored["anchor"] == saved["spaceTravel"]["anchor"]
         assert restored["scale"] == 3
-        open_physical()
+        # The course turns the pilot toward the forward window.
+        reopen()
         page.locator("#plotTitle").filter(has_text="Course").wait_for()
         assert page.locator("#speed").input_value() == "10000"
+        # Local cruise takes over from a moving saved course.
+        act("#hold")
+        ready()
+        page.wait_for_function("""() => {
+            const {astraFlight:q,astraNavigation:f} = globalThis.__astraQaWorld.m;
+            return q.cruiseHold && !f.route && Math.hypot(...q.velocityGameMps) > 12 &&
+                   Math.hypot(...f.velocity) > 0 && Math.hypot(...f.velocity) <= .601;
+        }""")
+        assert page.locator("#world-interact").is_disabled()
+        reopen()
         act("#back")
         ready()
+        page.wait_for_function("() => Math.hypot(...globalThis.__astraQaWorld.m.astraFlight.velocityGameMps) <= 12")
+        if touch:
+            act("#world-interact")
+        else:
+            page.keyboard.press("e")
+        page.locator('#crash[data-bridge-view="walk"]').wait_for()
+
+        def parked():
+            return page.evaluate("""() => {
+                const {astraFlight:q,astraNavigation:f,astraWorldPose:pose} = globalThis.__astraQaWorld.m;
+                return {active:q.active,local:q.velocityGameMps,world:f.velocity,pose:pose.velocityKmS,
+                        position:f.position,km:f.coveredKm,phase:f.phase};
+            }""")
+        stopped = parked()
+        assert not stopped["active"] and stopped["phase"] == "Parked", stopped
+        assert stopped["local"] == stopped["world"] == stopped["pose"] == [0,0,0], stopped
+        page.wait_for_timeout(1200)
+        assert parked() == stopped, (parked(), stopped)
+        pause()
+        saved = save(3)
+        assert saved["astraNavigation"]["position"] == stopped["position"]
+        page.reload(wait_until="domcontentloaded")
+        act("#continue-latest")
+        page.locator('#crash[data-bridge-view="walk"]').wait_for()
+        page.wait_for_function('() => globalThis.__astraQaWorld?._carrierView?.deck && !globalThis.__astraQaWorld.overlay')
+        assert parked() == stopped, (parked(), stopped)
+        print("parked after cruise takeover, crew walk and reload", flush=True)
         assert not errors, errors
-        print("PASS", mode, "physical panel, throttle, cruise, N, active course pause/save/reload", flush=True)
+        print("PASS", mode, "physical panel, throttle, cruise, active course pause/save/reload, parking", flush=True)
     except Exception:
         traceback.print_exc()
         raise

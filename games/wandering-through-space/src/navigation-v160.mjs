@@ -2,7 +2,7 @@ import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
 import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
-import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
+import {validFlight,startFlight,step,engage,release,takeStationControl,publishStationPose,contacts,point,heading} from './navigation-flight-v160.mjs';
 import {loadAstraOriginalCarrier,disposeAstraCarrierDeck} from './astra-original-carrier-v116.mjs';
 import {installAstraSternVisual,frameAstraSternVisual,releaseAstraSternVisual} from './astra-stern-visual-v154.mjs';
 import {updateCatalogueSky,inertialCatalogueOrientation,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
@@ -66,7 +66,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
   $('scale').onchange=()=>pilot.scale(Number($('scale').value));
   const precision=()=>{const active=!!mission.astraFlight.precision;$('precision').textContent='Local precision: '+(active?'on':'off');$('precision').setAttribute('aria-pressed',String(active));};
   precision();$('precision').onclick=()=>{pilot.precision?.();precision();};
-  $('hold').onclick=()=>{release(f);close();pilot.cruise();};
+  $('hold').onclick=()=>{if(!worldOwned)release(f);close();pilot.cruise();};
   $('expedition').onclick=()=>{close();pilot.expedition();};
  }
  let hull,stern,raf,last=performance.now(),closed=false;
@@ -146,8 +146,8 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
   if(mission.astraFlight){mission.astraFlight.velocityGameMps=[0,0,0];mission.astraFlight.yawRate=0;mission.astraFlight.cruiseHold=false;}
   if(engage(f,body(target.value),positionKm(target.value),draft())&&worldOwned){close();onCourse?.(f);}
  };
- $('manual').onclick=()=>{release(f);f.velocity=[0,0,0];if(worldOwned)close();};
- $('aim').onclick=()=>{if(f.route&&worldOwned){$('error').textContent='Cancel the active course before changing heading.';return;}release(f);f.velocity=[0,0,0];f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]));if(worldOwned)close();};
+ $('manual').onclick=()=>{takeStationControl(f);if(worldOwned){publishStationPose(mission,f);close();}};
+ $('aim').onclick=()=>{if(f.route&&worldOwned){$('error').textContent='Cancel the active course before changing heading.';return;}takeStationControl(f);f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]));if(worldOwned){publishStationPose(mission,f);close();}};
  document.addEventListener('visibilitychange',()=>{
   last=performance.now();keys.clear();
  },{signal:abort.signal});
