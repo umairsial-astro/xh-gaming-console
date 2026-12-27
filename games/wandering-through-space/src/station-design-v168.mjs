@@ -1,3 +1,4 @@
+import {prepareCockpitPanelDetail,releaseCockpitPanelDetail} from './astra-cockpit-panel-material-v208.mjs';
 import {splitBow,releaseBowFinish} from './station-bow-finish-v204.mjs';
 import {splitHullArt,releaseStationHullArt} from './station-hull-art-v202.mjs';
 import {restoreAstraCargoMaterial} from './astra-source-cargo-material-v198.mjs';
@@ -33,6 +34,6 @@ export async function installStationDesign(deck){
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);
  const garage=state.loaded.get('garage');if(garage)garage.add(detail);else releaseModel(detail);
  let triangles=0;for(const group of state.loaded.values())group.traverse(o=>{if(o.isMesh)triangles+=(o.geometry?.index?.count||o.geometry?.attributes?.position?.count||0)/3;});state.triangles=triangles;
- deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';
+ deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);
 }
-export function releaseStationMaterials(deck){const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}
+export function releaseStationMaterials(deck){releaseCockpitPanelDetail(deck);const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}

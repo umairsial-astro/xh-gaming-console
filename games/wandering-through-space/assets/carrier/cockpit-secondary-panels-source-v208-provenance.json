@@ -1,0 +1,20 @@
+{
+  "source": "User-provided Spaceship_Cockpit__Seat.usdz",
+  "archiveSHA256": "f4743b631383c498acb5091b884176c103b55e1c6aa51e249af0ee8bd7ed526f",
+  "entry": "0/CockpitSecondaryPanels.001_baseColor.jpg",
+  "originalSHA256": "43dce8024545d738e53c8c076986258a7d5ac0e80f415fdba250f1191da6cbc5",
+  "originalDimensions": [
+    1024,
+    1024
+  ],
+  "derivative": "assets/carrier/cockpit-secondary-panels-source-v208.jpg",
+  "derivativeSHA256": "bb2b7c567aea5946c8dc272c0c615e3c4752879c1ec9506ec548091787878530",
+  "derivativeBytes": 59108,
+  "derivativeDimensions": [
+    512,
+    512
+  ],
+  "processing": "Original image resized to 512\u00d7512 Lanczos3, JPEG quality 92, 4:4:4; no invented imagery, colors or labels.",
+  "geometry": "Exact low source seat_CockpitSecondaryPanels_001, 232 vertices/146 triangles, position/normal/UV/index FNV32 1e31c818.",
+  "scope": "Compatibility standard/low only; lazy on actual native bridge approach. GPU and explicit High remain unchanged. Author not claimed beyond user-provided archive."
+}

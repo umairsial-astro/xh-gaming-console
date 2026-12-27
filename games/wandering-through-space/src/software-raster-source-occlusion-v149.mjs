@@ -1,3 +1,4 @@
+import {closedCrewSeatSubmission} from './astra-crew-seat-occlusion-v207.mjs';
 import {vehicleBeamContribution} from './vehicle-night-lights-v159.mjs';
 import {cpuHandoffMask,handoffViewMetres} from './mars-handoff-clip-v146.mjs';
 import {cabinExposureContext,cabinExposureMesh,cabinExposureMaterial,cabinExposureProfile,cabinReflectedGain,cabinPracticalLight,cabinPracticalGain} from './cabin-exposure-v144.mjs';
@@ -379,8 +380,8 @@ export class SoftwareRaster {
  const fog=[srgb(fogColor.r)*255,srgb(fogColor.g)*255,srgb(fogColor.b)*255],fogDensity=scene.fog?.density||0;let scanned=0;
   // Render opaque near-to-far to reject hidden fragments early; translucent
   // presentation slices are composited far-to-near after the opaque depth pass.
-  const entries=[],center=new T.Vector3(),cpuLamps=[],vehicleBeams=scene.userData.vehicleLightBeams||[];
-  scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
+  const entries=[],center=new T.Vector3(),cpuLamps=[],vehicleBeams=scene.userData.vehicleLightBeams||[],hiddenCrewSeats=closedCrewSeatSubmission(scene,camera);
+  scene.traverseVisible(o=>{if(hiddenCrewSeats?.has(o))return;if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
   const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;const crew=scene.userData.astraCrewFurnitureVisibility,crewAtlas=buf.depthTilesEnabled&&crew?.root&&crew.mode==='carrier'&&crew.firstPerson&&camera.parent===scene&&camera.position.x>=-17.35&&camera.position.x<=-7.05;const rasterTriangle=(crewAtlas?buf.crewAtlasCabinTriangle:buf.depthTilesEnabled?buf.cabinTriangle:buf.triangle).bind(buf);cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
