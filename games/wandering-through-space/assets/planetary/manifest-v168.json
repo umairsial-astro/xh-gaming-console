@@ -956,10 +956,18 @@
           "bytes": 143734
         },
         "ringTexture": {
-          "path": "games/wandering-through-space/assets/planetary/saturn/saturn-rings-radial-2k.png",
-          "bytes": 3647
+          "path": "games/wandering-through-space/assets/planetary/saturn/saturn-rings-cassini-pia11142-radial.png",
+          "bytes": 5375
         },
         "additional": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/saturn-rings-radial-2k.png",
+            "bytes": 3647
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/cassini-pia06193-portrait.webp",
+            "bytes": 35384
+          },
           {
             "path": "games/wandering-through-space/assets/planetary/saturn/moons.json",
             "bytes": 8089
@@ -972,6 +980,10 @@
           }
         ],
         "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/PROVENANCE-saturn-cassini.json",
+            "bytes": 5195
+          },
           {
             "path": "games/wandering-through-space/assets/planetary/saturn/SOURCES.md",
             "bytes": 5563
@@ -997,9 +1009,9 @@
       },
       "mapping": {
         "layout": "Unregistered supplied cylindrical cloud appearance; original radial ring texture and separate polar-wave model.",
-        "observationalCoverage": "Cloud epoch/longitude unverified; ring fine structure and polar wave are reconstructed.",
-        "registration": "No current hexagon polygon or registered storm map.",
-        "dataMeaning": "Ring dimensions follow reference tables; fine opacity pattern is illustrative. Twenty optional moons are not the total satellite population.",
+        "observationalCoverage": "Cloud epoch/longitude unverified; ring radial RGB samples historical Cassini PIA11142 with approximate landmark alignment and representative opacity. Polar wave reconstructed; separate PIA06193 historical fixed portrait.",
+        "registration": "No current hexagon polygon, registered storm map, calibrated ring photometry or unseen historical hemisphere.",
+        "dataMeaning": "Ring dimensions follow PDS tables; historical source appearance and illustrative opacity are distinct. D/G/E not covered in source. Twenty optional moons are not the total satellite population.",
         "catalogueProductsIntegrated": false
       },
       "weather": {
@@ -1028,6 +1040,16 @@
         }
       ],
       "primaryReferences": [
+        {
+          "title": "Cassini PIA11142 natural-color rings",
+          "url": "https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/",
+          "role": "Historical source RGB radial view, approximate radius registration; representative alpha."
+        },
+        {
+          "title": "Cassini PIA06193 fixed Saturn portrait",
+          "url": "https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/",
+          "role": "Historical natural-color mosaic, 6 October 2004. No global cloud reprojection."
+        },
         {
           "title": "NASA Saturn fact sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",

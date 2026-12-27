@@ -227,3 +227,9 @@ Mars local survey now uses the existing measured Gale Crater DEM and registered 
 Balanced and High use a tighter fitted view of the existing native Astra hull, including the original source-mounted visual exhaust envelope. Low retains its earlier camera fit and no new higher-detail model is loaded in compatibility mode. Camera angles and field of view remain unchanged. The physical transit corridor first-person eye and third-person close fallback stay inside the verified source wall geometry; actor collision, footsteps, doors and saved positions are unchanged.
 
 Gale's previously visual-only surrounding registered 12 m source now supports walking and collision on the *same rendered geometry*. The combined playable area is approximately 1,519 × 1,524 m. Inner detail and the interpolated transition are preserved; the context has coarser rendered spacing than the native source posts. No new assets are loaded and areas outside the registered crop remain blocked.
+
+### 0.10.55.12 · Saturn historical ring reference and final helmet camera correction
+
+Saturn's existing native ring mesh now uses an educational radial appearance derived from Cassini PIA11142, with documented approximate radial alignment and representative transparency. The original reconstructed cloud globe remains unchanged and explicitly distinguished from historical imagery. The 6 October 2004 NASA/JPL/SSI PIA06193 portrait is available separately in the Saturn navigation details and lazy-loaded when selected. No Saturn solid-surface deployment is offered. CPU and GPU ring materials use the source radial appearance, with original source fallback on failure.
+
+Astra's native animated Antropik helmet stage previously overwrote the transit eye correction after camera placement. The final render-only correction now keeps the original animated eye and visor aligned inside the source corridor. Gameplay position, collision and saved state are unchanged.

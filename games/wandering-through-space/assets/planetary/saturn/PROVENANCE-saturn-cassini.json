@@ -1,0 +1,170 @@
+{
+  "ringSource": {
+    "title": "A Full Sweep of Saturn\u2019s Rings",
+    "id": "PIA11142",
+    "url": "https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/",
+    "download": "https://images-assets.nasa.gov/image/PIA11142/PIA11142~orig.jpg",
+    "credit": "NASA/JPL/Space Science Institute",
+    "date": "2008-11-26",
+    "description": "Observed natural-color mosaic of 45 Cassini ISS images; illuminated ring side viewed from below at 10\u00b0, phase 28\u00b0. Image RGB is viewing-geometry-dependent appearance, not albedo, optical depth or globally uniform brightness.",
+    "reuse": "JPL Image Use Policy: educational use with source credit and no endorsement; source credited NASA/JPL/Space Science Institute. Commercial redistribution should be reevaluated if project scope changes."
+  },
+  "radialReference": "https://pds-rings.seti.org/saturn/saturn_rings_table.html",
+  "derivative": {
+    "file": "saturn-rings-cassini-pia11142-radial.png",
+    "size": [
+      4096,
+      4
+    ],
+    "minRadiusKm": 66900,
+    "maxRadiusKm": 140612,
+    "rowSample": [
+      716,
+      724
+    ],
+    "approximateLandmarkAnchorsRadiusKmPixel": [
+      [
+        74491,
+        1110
+      ],
+      [
+        91975,
+        3810
+      ],
+      [
+        117570,
+        8102
+      ],
+      [
+        122050,
+        8481
+      ],
+      [
+        133584,
+        10579
+      ],
+      [
+        136770,
+        11064
+      ],
+      [
+        140224,
+        11635
+      ]
+    ],
+    "alphaMeaning": "Representative 1-exp(-tau) using selected values inside PDS reported ranges; not measured per pixel or photometry. Missing D, G and E not invented. Encke and Keeler exact radial gap intervals separately represented.",
+    "bandReference": [
+      [
+        "C",
+        74491,
+        91975,
+        0.2,
+        [
+          0.05,
+          0.35
+        ]
+      ],
+      [
+        "B",
+        91975,
+        117570,
+        1.2,
+        [
+          0.4,
+          5
+        ]
+      ],
+      [
+        "Cassini Division",
+        117570,
+        122050,
+        0.08,
+        [
+          0,
+          0.2
+        ]
+      ],
+      [
+        "A",
+        122050,
+        136770,
+        0.65,
+        [
+          0.4,
+          1
+        ]
+      ],
+      [
+        "F",
+        139826,
+        140612,
+        0.08,
+        [
+          0.01,
+          0.2
+        ]
+      ]
+    ],
+    "sourceLimit": "No exact radius calibration per image pixel at this projection; approximate landmark alignment for visual education only, no ring particle, epoch, shadow, scattering simulation or albedo claim."
+  },
+  "cloudSource": {
+    "citation": "Li, Liming, Robert West, Xun Jiang, Benjamin Knowles (2023), Cassini ISS Global Maps of Jupiter and Saturn Bundle, NASA PDS; DOI 10.17189/rkkb-6y30",
+    "paper": "https://www.nature.com/articles/s41597-025-04392-3",
+    "observed": "2011-08-11",
+    "browse": "https://atmos.nmsu.edu/PDS/data/PDS4/co_iss_global-maps/browse/Browse_Cassini_ISS_RGB_Saturn_global_color_map_original.png",
+    "latitude": "Planetocentric",
+    "longitude": "West longitude 360\u00b0 left to 0\u00b0 right",
+    "coverage": "Actual full grid extent but black polar, equator and shadow mask bands; not complete. No filled gaps or model replacement proposed.",
+    "sourceMaskApproximateLatitudinalIntervals": [
+      {
+        "latitudeApproxNorthDeg": 90.0,
+        "latitudeApproxSouthDeg": 79.3
+      },
+      {
+        "latitudeApproxNorthDeg": 0.4,
+        "latitudeApproxSouthDeg": -0.4
+      },
+      {
+        "latitudeApproxNorthDeg": -5.0,
+        "latitudeApproxSouthDeg": -16.9
+      },
+      {
+        "latitudeApproxNorthDeg": -82.2,
+        "latitudeApproxSouthDeg": -90.0
+      }
+    ],
+    "rights": "PDS public archive and required citation verified, but derivative map rights not established. Associated 2025 Scientific Data paper CC BY-NC-ND 4.0 does not permit adapted article/figure redistribution. Retain unaltered browse for source analysis; no texture/globe use proposed.",
+    "used": false
+  },
+  "portraitSource": {
+    "id": "PIA06193",
+    "title": "The Greatest Saturn Portrait \u2026Yet",
+    "url": "https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/",
+    "download": "https://images-assets.nasa.gov/image/PIA06193/PIA06193~orig.jpg",
+    "credit": "NASA/JPL/Space Science Institute",
+    "observed": "2004-10-06",
+    "originalSize": [
+      8888,
+      4544
+    ],
+    "originalSha256": "1095bbfe968cbac1a5b905fac02a244ed4686ff04fb3d55ebc1a71a67b387b77",
+    "derivedSize": [
+      2048,
+      1047
+    ],
+    "derivedFile": "cassini-pia06193-portrait.webp",
+    "processing": "Uniform Lanczos thumbnail, WebP q86, no alteration to color or viewing orientation. Fixed historical photograph, not an unseen hemisphere or reconstructed global surface."
+  },
+  "files": [
+    {
+      "file": "saturn-rings-cassini-pia11142-radial.png",
+      "bytes": 5375,
+      "sha256": "8c591a80918d082feeeddea04a017998564c4e0c43bb8214af9ecf6d6270a0fa"
+    },
+    {
+      "file": "cassini-pia06193-portrait.webp",
+      "bytes": 35384,
+      "sha256": "09ae094850e89e2ef46ba5a8553f8fab29704342c66fb461fc9103c05e5745d6"
+    }
+  ]
+}

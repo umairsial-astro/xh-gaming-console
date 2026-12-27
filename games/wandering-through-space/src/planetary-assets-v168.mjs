@@ -26,9 +26,19 @@ export function makePlanetGlobe(id){
  g.ready=loadPlanetModule(id).then(async module=>{
   const root=await loadModel(module.profile.globeUrl);if(disposed){releaseModel(root);return null;}
   loaded=root;axis.add(root);g.userData.profile=module.profile;g.userData.sampleWeather=module.sampleWeather;visualUpdate=module.updateVisual;
+  if(id==='saturn'&&module.profile.rings?.historicalRadialSource==='PIA11142'){
+   let texture=null;
+   try{texture=await new T.TextureLoader().loadAsync(module.profile.ringTextureUrl);if(disposed){texture.dispose();return null;}
+    const ring=root.getObjectByName(module.profile.globeNodes.rings),pos=ring?.geometry?.attributes.position,uv=ring?.geometry?.attributes.uv;
+    if(!ring?.isMesh||!pos||!uv||uv.count!==pos.count||!ring.material?.map)throw Error('Native Saturn ring source missing');
+    for(let i=0;i<pos.count;i++){const r=Math.hypot(pos.getX(i),pos.getZ(i))*module.profile.equatorialRadiusKm,u=(r-66900)/(140612-66900);if(Math.abs(u-uv.getX(i))>1e-5||Math.abs(uv.getY(i)-.5)>1e-6)throw Error('Native Saturn radial UV mismatch');}
+    texture.colorSpace=T.SRGBColorSpace;texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;
+    const old=ring.material.map;ring.material.map=texture;ring.material.transparent=true;ring.material.depthWrite=false;ring.material.needsUpdate=true;ring.receiveShadow=false;old.dispose();g.userData.saturnRingSource='PIA11142 · historical radial reference';texture=null;
+   }catch(err){texture?.dispose();if(disposed)return null;g.userData.saturnRingSource='Reconstructed source fallback (Cassini radial reference unavailable)';}
+  }
   const historicalJupiter=id==='jupiter'&&new URL(module.profile.globeUrl).pathname.endsWith('/jupiter-cassini-rings.glb');
   if(historicalJupiter){g.name='Jupiter / historical Cassini cloud mosaic';root.traverse(o=>{if(!o.isMesh)return;if(o.name===module.profile.globeNodes?.surface&&o.material?.map?.flipY===false){o.material.map.userData.sourceTopUV=true;} });}
-  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=!(historicalJupiter&&o.name.startsWith('Jupiter_Ring_'));const name=o.name+' '+(o.material?.name||'');const opaque=o.name===module.profile.globeNodes?.surface||id==='venus'||module.profile.opaqueCloudBase&&/cloud[_ ]deck/i.test(name);if(/cloud|atmosphere|haze/i.test(name)&&!opaque){clouds.push(o);o.visible=weatherVisible;}for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){m.depthWrite=!m.transparent;m.needsUpdate=true;}}});
+  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=!(historicalJupiter&&o.name.startsWith('Jupiter_Ring_'))&&!(id==='saturn'&&o.name===module.profile.globeNodes?.rings);const name=o.name+' '+(o.material?.name||'');const opaque=o.name===module.profile.globeNodes?.surface||id==='venus'||module.profile.opaqueCloudBase&&/cloud[_ ]deck/i.test(name);if(/cloud|atmosphere|haze/i.test(name)&&!opaque){clouds.push(o);o.visible=weatherVisible;}for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){m.depthWrite=!m.transparent;m.needsUpdate=true;}}});
   g.userData.assetStatus='ready';return root;
  }).catch(error=>{if(!disposed){g.userData.assetStatus='unavailable';g.userData.assetError=error.message;}return null;});
  g.setWeather=visible=>{weatherVisible=!!visible;for(const cloud of clouds)cloud.visible=weatherVisible;};

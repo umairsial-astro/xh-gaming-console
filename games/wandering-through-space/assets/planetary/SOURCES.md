@@ -59,3 +59,9 @@ The original supplied [Jupiter model](jupiter/jupiter.glb) and [upload record](j
 
 The [machine-readable catalogue](manifest-v168.json) records exact repository paths, native scales, coverage, reference weather, declared credits and links for all ten bodies.
 
+
+### Saturn historical Cassini ring appearance and fixed portrait
+
+The supplied, unregistered Saturn cloud globe is still a reconstruction; it is not a current weather, calibrated global cloud or complete Cassini map. Its native ring geometry uses PDS radial boundaries. The optional actual Cassini ring source [PIA11142](https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/) (NASA/JPL/Space Science Institute, 26 November 2008) is the historical natural-color source for the sampled RGB radial appearance, with approximate landmark alignment and representative opacity from the [PDS ring tables](https://pds-rings.seti.org/saturn/saturn_rings_table.html). D/G/E source coverage is absent; exact azimuthal clumps, phase, measured optical depth and current appearance are not inferred. If the photo texture is unavailable, the original reconstruction remains distinct.
+
+The optional independently viewable [PIA06193 historical portrait](https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/) (NASA/JPL/Space Science Institute, 6 October 2004) is a browser-size thumbnail of the fixed natural-color mosaic, not a live feed or global mapped hemisphere. See [source provenance and hashes](saturn/PROVENANCE-saturn-cassini.json) and [JPL image use policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) for educational source credit and reuse constraints. No endorsement is claimed. No derivative from the masked 2011 PDS cloud map is used.

@@ -228,6 +228,18 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(globe.userData.cassiniSourceUV===active)return;globe.userData.cassiniSourceUV=active;
   for(let i=0;i<uv.count;i++)if(active){const lat=Math.atan2(pos.getY(i)*(oblate.jupiter||1),Math.hypot(pos.getX(i),pos.getZ(i)));uv.setXY(i,.5-base[i*2],.5+lat/Math.PI);}else uv.setXY(i,base[i*2],base[i*2+1]);uv.needsUpdate=true;
  }
+ // The current CPU fallback used flat-colour annuli even when the GPU
+ // consumed the radial texture. Use the same global radius UV range and
+ // source alpha; preserve all geometry, current body position and scale.
+ function applySaturnFallbackRings(r,texture){if(!r.fallback||!r.ringRows?.length)return;
+  const range=r.uniforms.uRingRange.value;
+  for(const ring of r.fallback.children){if(ring===r.fallback.userData.globe)continue;
+   const mat=ring.material,pos=ring.geometry.attributes.position,uv=ring.geometry.attributes.uv;
+   if(!texture){mat.map=null;mat.color.set(0xd8c7a8);mat.opacity=.65;mat.needsUpdate=true;continue;}
+   for(let i=0;i<pos.count;i++)uv.setXY(i,clamp((Math.hypot(pos.getX(i),pos.getY(i))-range.x)/(range.y-range.x),0,1),.5);
+   uv.needsUpdate=true;mat.map=texture;mat.color.set(0xffffff);mat.opacity=1;mat.transparent=true;mat.depthWrite=false;mat.needsUpdate=true;
+  }
+ }
  function setPlanetAssets(assets={}){
   const jobs=[];
   for(const [id,specInput] of Object.entries(assets)){
@@ -239,11 +251,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(spec.source)r.source=spec.source;
    if(spec.profile){const p=spec.profile,rows=planetRingRows(p);r.ringRows=rows;r.uniforms.uRingCount.value=rows.length;for(let i=0;i<32;i++)r.uniforms.uRingBands.value[i].set(...(rows[i]||[0,0,0]),0);if(rows.length)r.uniforms.uRingRange.value.set(Math.min(...rows.map(x=>x[0])),Math.max(...rows.map(x=>x[1])));if(r.fallback){for(const child of [...r.fallback.children])if(child!==r.fallback.userData.globe){child.removeFromParent();child.geometry?.dispose();child.material?.dispose();}for(const [a,b,opacity]of rows){const ring=new T.Mesh(new T.RingGeometry(a,b,64),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x302c28,transparent:true,opacity:Math.min(opacity,id==='saturn'?.65:1),side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;r.fallback.add(ring);}}}
    for(const [key,uniform,enabled] of [['map','uMap','uHasMap'],['cloudMap','uCloudMap','uHasClouds'],['ringMap','uRingMap','uHasRingMap']]){
-    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
+    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
     if(!spec[key])continue;
     jobs.push(loadTexture(spec[key]).then(texture=>{
      if(disposed||r.assetVersion!==version)return;
      r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;r.error=null;
+     if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
      if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
      if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
     }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return null;}));

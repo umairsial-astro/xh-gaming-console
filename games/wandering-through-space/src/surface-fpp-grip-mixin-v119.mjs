@@ -3,6 +3,7 @@ import {poseUserAstronaut} from './antropik-motion-v113.mjs';
 import {gripSourceScanner} from './astronaut-scanner-grip-v119.mjs';
 import {applyAstronautFPP,releaseAstronautFPP} from './astronaut-fpp-v117.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
+import {alignCarrierTransitSourceEye} from './carrier-transit-eye-v178.mjs';
 const angle=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
 // Connected walking controllers can supply their resolved gait while the
 // source rig, helmet, visor and scanner use the same native view path.
@@ -25,6 +26,7 @@ export function frameSourceHelmet(w,t=0,input=w.input(),carrierDistance=0,walkGa
  if(surfaceWalk&&!s.interior&&w.tpScanner&&gait.speed<.08&&m.player.stance==='stand'&&gait.gesture==='none'&&!root.userData.userRig.astraMotion?.pendingAction)gait.gesture='reach';
  poseUserAstronaut(root,gait);
  if(!applyAstronautFPP({root,camera:cam,enabled:true}))return false;
+ if(carrierWalk&&visit.mode==='carrier')alignCarrierTransitSourceEye(root,cam,visit);
  if(w.hand)w.hand.visible=false;
  if(w.nativeScanner)w.nativeScanner.visible=false;
  if(w.tpScanner){

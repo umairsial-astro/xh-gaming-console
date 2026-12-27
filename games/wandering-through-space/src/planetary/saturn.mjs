@@ -10,7 +10,7 @@ export const profile=Object.freeze({
  radiusKm:58232,equatorialRadiusKm:60268,polarRadiusKm:54364,gravityMps2:11.19,
  gravityReference:'Mean gravitational acceleration at the 1-bar reference level; not a solid surface.',
  effectiveEquatorialAccelerationMps2:8.96,axialTiltDeg:26.73,rotationPeriodHours:10.656,orbitalPeriodDays:10755.699,
- globeUrl:asset('saturn.glb'),globeTextureUrl:asset('saturn-clouds-2k.jpg'),ringTextureUrl:asset('saturn-rings-radial-2k.png'),
+ globeUrl:asset('saturn.glb'),globeTextureUrl:asset('saturn-clouds-2k.jpg'),ringTextureUrl:asset('saturn-rings-cassini-pia11142-radial.png'),retainedRingReconstructionUrl:asset('saturn-rings-radial-2k.png'),historicalPortraitUrl:asset('cassini-pia06193-portrait.webp'),
  globeNodes:{surface:'Saturn_Cloud_Deck',clouds:'Saturn_Polar_Atmosphere',rings:'Saturn_Rings'},
  globeGeometry:{equatorialRadius:1,polarRadius:54364/60268,upAxis:'Y',tiltBaked:false},
  atmosphere:{kind:'hydrogen-helium',hydrogenVolumePercent:96.3,heliumVolumePercent:3.25,compositionUncertaintyPercent:2.4,
@@ -35,7 +35,7 @@ export const profile=Object.freeze({
    {name:'B',innerRadiusKm:91975,outerRadiusKm:117570},{name:'Cassini Division',innerRadiusKm:117570,outerRadiusKm:122050},
    {name:'A',innerRadiusKm:122050,outerRadiusKm:136770},{name:'F',innerRadiusKm:139826,outerRadiusKm:140612}],
   gaps:[{name:'Encke',innerRadiusKm:133423,outerRadiusKm:133745},{name:'Keeler',innerRadiusKm:136487,outerRadiusKm:136522}],
-  rendering:'Thin reflective annuli; alpha approximates normal transmission from representative optical depths. Fine stripes are reconstructed. F ring eccentricity, changing clumps, vertical structure and scattering are not solved.',
+  historicalRadialSource:'PIA11142',rendering:'Thin annuli use Cassini PIA11142 historical RGB radial profile (approximate radius alignment) with representative PDS opacity. Not a calibrated albedo/optical depth map, current view or particle trajectory. Source does not cover D/G/E; F core is illustrative, and changing strands/scattering are not solved.',
   faintOuterRings:{includedInMainMesh:false,names:['G','E','Phoebe'],reason:'Their low optical depths and extended 3D geometry require a separate scattering model; they are not bright solid annuli.'}},
  moons:{manifestUrl:asset('moons.json'),optional:true,defaultEnabled:false,
   names:['Mimas','Enceladus','Tethys','Dione','Rhea','Titan','Iapetus','Hyperion','Phoebe','Janus','Epimetheus','Prometheus','Pandora','Atlas','Pan','Helene','Telesto','Calypso','Daphnis','Methone'],
@@ -43,6 +43,8 @@ export const profile=Object.freeze({
  mapSources:[
   {name:'Supplied Saturn cloud appearance',file:'saturn-clouds-2k.jpg',source:'saturn-20-major-moons-8k.zip/textures/8k_saturn..jpg',sourceSize:[4096,2048],outputSize:[2048,1024],type:'unregistered cylindrical appearance texture',observed:null},
   {name:'NASA Cassini polar hexagon reference',url:'https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion/',type:'polar atmospheric imagery',role:'Scientific feature reference; exported wave is an illustrative reconstruction, not a georeferenced map'},
+  {name:'Cassini PIA11142 historical illuminated ring mosaic',url:'https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/',type:'Observed natural-color RGB source, 26 November 2008',role:'Approximate radial source appearance; PDS band opacity representative, not observed current ring brightness'},
+  {name:'Cassini PIA06193 fixed historical portrait',url:'https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/',type:'6 October 2004 natural-color mosaic',role:'Separate fixed viewing direction; no full-sphere cloud texture inferred'},
   {name:'NASA PDS ring radial reference',url:'https://pds-rings.seti.org/saturn/saturn_tables.html',type:'radial bounds and optical-depth tables',role:'Ring geometry and plausible opacity; not an observed complete radial brightness map'}],
  sources:[
   {title:'NASA Saturn fact sheet',url:'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html',supports:'Radii, gravity conventions, rotation, tilt, composition, pressure-level temperatures and broad wind envelopes'},
