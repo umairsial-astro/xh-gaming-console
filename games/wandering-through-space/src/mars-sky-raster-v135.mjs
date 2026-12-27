@@ -1,3 +1,4 @@
+import {paintPlutoSky} from './pluto-survey-haze-v183.mjs';
 // CPU sky texture: same directional gradient and localized twilight blue
 // scatter as GPU, at fixed coarse angular grid. No measured radiance claim.
 import * as T from '../vendor/three/three.module.min.js';
@@ -16,6 +17,7 @@ export function renderMarsSkyPixels(camera,sky,w,h){
 }
 const contexts=new WeakMap();
 export function paintMarsSky(ctx,w,h,camera,sky){
+ if(sky?.plutoHaze&&paintPlutoSky(ctx,w,h,camera,sky))return;
  if(!sky?.marsOptics||typeof document==='undefined'||!ctx?.drawImage)return legacyPaintSky(ctx,w,h,camera,sky);
  let c=contexts.get(ctx);if(!c){const canvas=document.createElement('canvas');c={canvas,ctx:canvas.getContext('2d')};contexts.set(ctx,c);}
  if(!c.ctx)return legacyPaintSky(ctx,w,h,camera,sky);

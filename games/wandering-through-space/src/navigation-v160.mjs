@@ -12,6 +12,22 @@ import {installAstraSternVisual,frameAstraSternVisual,releaseAstraSternVisual} f
 import {updateCatalogueSky,inertialCatalogueOrientation,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const body=id=>BODIES.find(x=>x.id===id),vec=a=>new T.Vector3(...a);
 import {rangeLabel as dist,drawRadar,bearing} from './course-watch-v161.mjs';
+// Presentation only. The selected game reference already owns its centre;
+// never reinterpret a historic save or its route based on the label.
+function selectedDescription(b,source){
+ if(!b.parent||source.bodySource!=='dated-horizons')return b.description;
+ const parent=body(b.parent)?.name||b.parent;
+ const detail=/approximate orbit/i.test(b.description||'')?'Satellite of '+parent:b.description;
+ return [detail,'Dated geometric centre · fixed snapshot, not live orbital motion.','Apparent rotation is illustrative; rounded game range does not establish physical source accuracy.'].filter(Boolean).join('\n');
+}
+function selectedRangeLabel(b,range){
+ const short=dist(range);
+ // Long-distance rounding in AU hides distinct satellite centre ranges.
+ // This is the actual modeled game range, rounded to kilometres, not a
+ // measurement accuracy or an operational spacecraft ephemeris.
+ return b.parent&&short.endsWith(' AU')?short+' ('+Math.round(range).toLocaleString('en-US')+' km · rounded game range)':short;
+}
+
 const ui=`<style>
 *{box-sizing:border-box}section{position:absolute;inset:0;background:#08090a;color:#f2f6fa;font:13px/1.45 system-ui;overflow:hidden;user-select:none}
 #view{width:100%;height:100%}header,footer,aside,article{position:absolute;background:#17191bec;border:1px solid #ffffff32;border-radius:10px;padding:12px}
@@ -40,7 +56,7 @@ input:focus{outline:2px solid #eeeeef}
 <aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><label for="pace">Flight pace</label><select id="pace"><option value="scale">Game-scale speed · 1×</option><option value="demo">Accelerated demo</option></select><div id="inputs"><label>Game speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small id="source-reference"></small><br><a id="centre-credits" target="_blank" rel="noopener" hidden>Centre source provenance ↗</a><small id="pace-hint">Game-scale speed is used directly; no compressed trip. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><details id="saturn-reference" hidden><summary>Historical Cassini portrait</summary><img id="saturn-portrait" loading="lazy" alt="Actual Cassini natural-color Saturn and ring mosaic from 6 October 2004" style="width:100%;height:auto;display:block;margin:8px 0"><small>PIA06193 · 6 Oct 2004 · NASA/JPL/Space Science Institute · fixed past observation, not a live globe.</small><br><a href="https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/" target="_blank" rel="noopener">Original full portrait ↗</a> · <a href="https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/" target="_blank" rel="noopener">Ring source PIA11142 ↗</a></details><details id="webb-reference" hidden><summary id="webb-reference-title">Historical Webb observation</summary><img id="webb-portrait" loading="lazy" alt="" style="width:100%;height:auto;display:block;margin:8px 0"><small id="webb-credit"></small><br><a id="webb-source" target="_blank" rel="noopener">Original Webb observation ↗</a> · <a href="https://esawebb.org/copyright/" target="_blank" rel="noopener">CC BY 4.0 ↗</a></details><details id="opal-neptune-reference" hidden><summary>Historical OPAL visible map</summary><img id="opal-neptune-map" loading="lazy" alt="Neptune observed 2018 Hubble visible-filter map; dark slate north is excluded data" style="width:100%;height:auto;display:block;margin:8px 0"><small>NASA/ESA HST OPAL (PI: Simon, GO13937) · STScI / AURA · 5–6 Nov 2018 · observed −90° to +30° latitude · dark slate = excluded/no data. Approximate three-band visible display; no live weather. Rotate the source globe in Object Library → Neptune · OPAL atmospheric map.</small><br><a href="https://archive.stsci.edu/hlsp/opal/opal-neptune-cycle-25" target="_blank" rel="noopener">Original OPAL data ↗</a> · <a id="opal-neptune-credits" target="_blank" rel="noopener">Source provenance ↗</a></details><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
-export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservation,worldOwned=false,onCourse}){
+export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservation,worldOwned=false,onCourse,getSurfaceVisualSource}){
  const d=document.createElement('dialog');
  d.id='astra-navigation';
  d.setAttribute('aria-label',pilot?'Astra pilot station computer':'Astra navigation desk computer');
@@ -138,7 +154,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
    const load=()=>{if(!closed&&web&&target.value===web.bodyId&&wd.open&&wi&&wi.dataset.loaded!==web.bodyId){wi.src=webbImageUrl(web);wi.dataset.loaded=web.bodyId;}};wd.ontoggle=load;load();
   }
   const od=$('opal-neptune-reference'),oi=$('opal-neptune-map'),oc=$('opal-neptune-credits');if(od){od.hidden=b.id!=='neptune';if(b.id!=='neptune')od.open=false;if(oc)oc.href=OPAL_NEPTUNE_PROVENANCE_URL;const load=()=>{if(!closed&&target.value==='neptune'&&od.open&&oi&&!oi.dataset.loaded){oi.src=OPAL_NEPTUNE_MAP_URL;oi.dataset.loaded='true';}};od.ontoggle=load;load();}
-  $('source-reference').textContent=source.label;const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/'+(source.provenanceAsset||'horizons-centers-20261226-provenance.json'),import.meta.url).href;
+  $('source-reference').textContent=source.label+(b.id==='enceladus'?' · Outer view: '+(getSurfaceVisualSource?.(b.id)?.label||'No loaded historical Cassini map'):'');const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/'+(source.provenanceAsset||'horizons-centers-20261226-provenance.json'),import.meta.url).href;
   $('info').textContent=b.planet ? [
    b.description,
    'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',
@@ -149,7 +165,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
    'Orbit '+b.year+' Earth years',
    b.id==='mercury'?'No atmospheric weather':'Simulated weather',
    ['earth','mars','jupiter'].includes(b.id)?'Reference imagery':web?'Reconstructed globe; independent historical Webb observation':'Solar System Scope · CC BY 4.0 · reconstructed map'
-  ].join('\n') : b.description;
+  ].join('\n') : selectedDescription(b,source);
   if(PLANET_ASSET_IDS.includes(b.id))loadPlanetModule(b.id).then(({profile:p,sampleWeather})=>{
    if(closed||target.value!==b.id)return;const w=sampleWeather({timeSeconds:0,latitudeDeg:0,longitudeDeg:0});
    const surface=p.hasSolidSurface===false||p.landable===false?'Atmospheric observation · no solid landing surface':'Rock, ice or ocean surface';
@@ -212,7 +228,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
    :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
-  $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label;
+  $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(selected.body.id==='enceladus'?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical Cassini map'):'');
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
   drawRadar(ctx,rows,selected,f,now);
   raf=requestAnimationFrame(frame);

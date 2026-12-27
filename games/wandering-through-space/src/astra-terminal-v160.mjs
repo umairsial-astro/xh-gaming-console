@@ -34,7 +34,7 @@ export function bindTerminal(w){
   try{
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
-    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,onCourse:f=>{
+    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,getSurfaceVisualSource:id=>w._stationSkyViews?.get(w.activeScene())?.visualSource(id),onCourse:f=>{
       if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;
       // Course engagement must not turn the pilot's independent seated gaze
       // across the source shoulder. Keep the exterior chase framing only.

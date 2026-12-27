@@ -1,5 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {acquireEnceladusOuterMap,enceladusOuterVisualStatus,shouldLoadEnceladusOuter} from './enceladus-orbital-v186.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 
 // Camera-independent astronomy. Positions use the game's heliocentric J2000
@@ -169,7 +170,7 @@ const fragmentShader=`
  * accepts extracted/uploaded equirectangular maps or Three Texture objects.
  * GLB geometry is handled by the planet/station asset modules, not this sky.
  */
-export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true}={}){
+export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true,enceladusTextureLoader=null}={}){
  if(!scene?.isScene||!camera?.isCamera)throw new TypeError('Space view needs a Three scene and camera');
  const previous={background:scene.background,fog:scene.fog};
  const background=new T.Color(0x000000);scene.background=background;scene.fog=null;
@@ -209,7 +210,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    }
    fallback.visible=false;group.add(fallback);
   }
-  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null});
+  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0});
  }
  function loadTexture(value){
   if(value?.isTexture)return Promise.resolve(value);
@@ -269,7 +270,20 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82}={}){
+ function visualSource(id){const r=records.get(id);return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):null;}
+ function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
+  if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
+  const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
+  lease.promise.then(texture=>{
+   if(disposed||r.enceladusLease!==lease)return;
+   // Unlike Jupiter's alternate Cassini convention this map is north-up,
+   // east-increasing, with 0° at texture centre; ordinary sphere UV is exact.
+   r.uniforms.uMap.value=texture;r.uniforms.uHasMap.value=1;r.uniforms.uOffset.value=0;r.uniforms.uCassiniSourceUV.value=0;
+   if(r.fallback){const m=r.fallback.userData.globe.material;m.map=texture;m.color.set(0xffffff);m.needsUpdate=true;}
+   r.enceladusState='ready';
+  }).catch(()=>{if(r.enceladusLease===lease){lease.release();r.enceladusLease=null;if(!disposed){r.enceladusState='unavailable';r.enceladusRetryAt=Date.now()+30000;}}});
+ }
+ function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82,selectedBodyId=null}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -287,10 +301,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    s.visualEquatorialRadiusKm=eq;s.visualPolarRadiusKm=polar;s.visualEquatorialAngularRadiusUpperBoundRad=Math.asin(Math.min(1,ratio));
    s.visualInside=s.rangeKm===0||s.rangeKm**2*((unitCentre.x**2+unitCentre.z**2)/eq**2+unitCentre.y**2/polar**2)<=1;
    r.mesh.visible=!s.visualInside&&!software;if(r.fallback)r.fallback.visible=!s.visualInside;
+   if(s.id==='enceladus')s.visualSource=visualSource(s.id);
    if(s.visualInside)continue;
    const direction=vector.fromArray(s.direction).applyQuaternion(basisQ);u.uCentre.value.copy(direction);
    const outer=Math.max(1,...(r.ringRows||rings[s.id]||[]).map(x=>x[1]));
    const bounds=spaceDiskBounds(direction.clone().applyQuaternion(cameraInverse),ratio*outer,camera.projectionMatrix);
+   if(s.id==='enceladus'){maybeLoadEnceladus(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
    u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
@@ -327,12 +343,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   r.enceladusLease?.release();r.enceladusLease=null;r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;
   if(scene.fog===null)scene.fog=previous.fog;
   delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceViewSource;
  }
- return {group,update,setPlanetAssets,dispose,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
+ return {group,update,setPlanetAssets,dispose,visualSource,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
 }

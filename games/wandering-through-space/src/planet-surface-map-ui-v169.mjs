@@ -1,3 +1,4 @@
+import {mountGaleREMSReference} from './gale-rems-history-v183.mjs';
 const isOvdaObservation=v=>v?.active===true&&v.kind==='venus-ovda-regional-observation';
 // UI follows the actual active survey scene, not the preserved carrier mission.
 export function planetSurfaceMapContext(world){
@@ -18,6 +19,7 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
  set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+(v.measured?'measured crop':'source reconstruction')+(v.measured&&v.field.sourceEpoch?' · '+v.field.sourceEpoch:''));
  set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to Astra.':'Walk within 5 m of the beacon to return to Astra.')+' Local terrain map is read-only.');
  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const el=$(id);if(el)el.hidden=true;}
+ mountGaleREMSReference(world,doc);
  return true;
 }
 function ovdaMapContext(){return {localLabel:'Ovda Regio source region',description:'Read-only 38 km source relief crop; central cross marks dataset center, not player position. No landing or waypoints. Celestial atlas is a separate reference.'};}
