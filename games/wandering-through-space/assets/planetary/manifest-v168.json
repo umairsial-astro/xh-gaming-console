@@ -254,6 +254,50 @@
           }
         ]
       },
+      "regionalObservation": {
+        "title": "Ovda Regio — measured regional observation",
+        "mode": "read-only observation from simulated station keeping; not a landing or live weather",
+        "registered": true,
+        "centerLatDeg": -4.501016384,
+        "centerLonEastDeg": 83.502190453,
+        "localSizeKm": [
+          38.31,
+          38.43
+        ],
+        "nativePostingM": 600,
+        "effectiveHorizontalResolutionM": [
+          1000,
+          3000
+        ],
+        "approximateVerticalUncertaintyM": [
+          50,
+          100
+        ],
+        "sourceDOI": "10.17189/1519332",
+        "radarMeaning": "Magellan SAR backscatter, not optical color",
+        "assets": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/ovda-regio/height-grid.f32",
+            "bytes": 16900
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/ovda-regio/manifest.json",
+            "bytes": 5789
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/ovda-regio/radar-reference.png",
+            "bytes": 287538
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/ovda-regio/relief-high.glb",
+            "bytes": 185980
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/ovda-regio/relief-low.glb",
+            "bytes": 48760
+          }
+        ]
+      },
       "localSurface": {
         "available": true,
         "status": "original-reconstruction",

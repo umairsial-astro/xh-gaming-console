@@ -190,3 +190,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 
 - PASS: source archival image and derived texture SHA-256, native GLB loading, static UV, exact source globe latitude convention, five ring geometry ranges and separate display-alpha/optical-depth metadata; no accessible landing surface or geographical vortex forecast. Source-relative alignment in both rendering paths tested, not hardware GPU throughput.
 - PASS: focused native source console, prior route versus preview trajectory, surface HUD and owner restoration, source Earth and Mercury terrain/collision/return and static map cache regressions. Existing saved mission data and flight mechanisms unchanged. Live QA is separate from these controlled fixture tests.
+
+### 0.10.55.6 targeted checks
+
+- PASS actual PDS Ovda Regio 65² native heights, native GLB low/high geometry and UV validation, 38.31 × 38.43 km region, explicit coordinate and source limits. Magellan SAR reference is geographically matched, not optical imagery.
+- PASS actual navigation console distinguishes optional measured observation and existing illustrative Venus walking; stale station keeping denied. Camera only, lazy radar toggle, late-load disposal, exact existing Astra/Surveyor lock, anchors and mission state on return.
+- PASS native source CPU renders landscape 480×270 and portrait 320×560, low/high mesh, 22–26k actual source pixels differ for radar, identical depth, no clipped edge pixels. Existing map/auth/cache and Mercury source return suite passed. Controlled source render, not physical-device FPS or browser QA.

@@ -1,3 +1,4 @@
+import {isOvdaObservation,openOvdaObservation,stepOvdaObservation,lookOvdaObservation,frameOvdaObservation,ovdaInstrument,drawOvdaMap,clearOvdaObservation} from './venus-ovda-observation-v173.mjs';
 import {drawSurveyMap} from './planet-survey-map-raster-v172.mjs';
 import {arrivedSurveyBody,canSurveyBody} from './planet-survey-authorization-v171.mjs';
 import {applyPlanetSurfaceMapUI} from './planet-surface-map-ui-v169.mjs';
@@ -138,8 +139,9 @@ function moveSurface(v,x,z,stepHeight){
  const floor=v.field.heightAt(x,z),current=v.field.heightAt(v.position.x,v.position.z);
  if(Number.isFinite(floor)&&floor-current<stepHeight){v.position.x=x;v.position.z=z;return true;}return false;
 }
+export function deployOvdaObservation(w){return openOvdaObservation(w,{loadModel,releaseModel});}
 export function canSurveySurface(id){return canSurveyBody(id);}
-export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)return;const p=v.profile,q=v.weather,near=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5;
+export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)return;if(isOvdaObservation(v)){applyPlanetSurfaceMapUI(w);ovdaInstrument(w);return;}const p=v.profile,q=v.weather,near=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5;
  applyPlanetSurfaceMapUI(w);
  // The actual carrier remains parked with its original control owner.
  // Surface UI describes only the foreground survey, not preserved pilot state.
@@ -198,7 +200,7 @@ export async function deployPlanetSurface(w,id){
  }catch(error){if(scene){releaseCatalogueSky(scene);releaseModel(scene);}else if(root)releaseModel(root);if(w._surfaceLoadToken===token){w.overlay=null;w.updateHUD();w.onNotice('Surface survey unavailable: '+error.message);}return false;}
 }
 export function stepPlanetSurface(w,input,dt){
- const v=w.planetSurface;if(!v?.active||w.overlay||!(dt>0)||!Number.isFinite(dt))return;v.elapsed+=dt;
+ const v=w.planetSurface;if(!v?.active||w.overlay||!(dt>0)||!Number.isFinite(dt))return;if(isOvdaObservation(v)){if(!arrivedSurveyBody(w.m.astraNavigation,'venus')){closePlanetSurface(w);w.onNotice('Ovda observation closed because Venus station keeping changed.');return;}return stepOvdaObservation(v,input,dt);}v.elapsed+=dt;
  const p=v.position,speed=input.sprint?4.7:2.2,forward=Number(input.forward)||0,right=Number(input.right)||0,length=Math.max(1,Math.hypot(forward,right)),dx=(-Math.sin(v.yaw)*forward+Math.cos(v.yaw)*right)*speed*dt/length,dz=(-Math.cos(v.yaw)*forward-Math.sin(v.yaw)*right)*speed*dt/length;
  const maxStep=Math.max(.32,Math.hypot(dx,dz)*1.5);
  if((dx||dz)&&!moveSurface(v,p.x+dx,p.z+dz,maxStep)){moveSurface(v,p.x+dx,p.z,maxStep);moveSurface(v,p.x,p.z+dz,maxStep);}
@@ -210,11 +212,11 @@ export function stepPlanetSurface(w,input,dt){
  stepEarthMotion(v,dt);
  if(Math.floor(v.elapsed*2)!==v.lastHud){v.lastHud=Math.floor(v.elapsed*2);surfaceInstrument(w);}
 }
-export function lookPlanetSurface(w,dx,dy){const v=w.planetSurface;if(!v?.active)return;v.yaw-=dx*.0024*(w.settings.sensitivity||1);v.pitch=clamp(v.pitch-dy*.0024*(w.settings.sensitivity||1)*(w.settings.invertY?-1:1),-1.35,1.35);}
-export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;const c=w.camera;if(c.parent!==v.scene)v.scene.add(c);c.up.set(0,1,0);c.position.copy(v.position);c.position.y+=v.eyeHeight;c.lookAt(v.cameraTarget.set(c.position.x-Math.sin(v.yaw)*Math.cos(v.pitch),c.position.y+Math.sin(v.pitch),c.position.z-Math.cos(v.yaw)*Math.cos(v.pitch)));c.near=.08;c.far=Math.max(1000,v.field.size.length()*3);c.fov=69;c.updateProjectionMatrix();c.updateMatrixWorld(true);if(w.hand)w.hand.visible=false;if(w.dash)w.dash.visible=false;if(w.flightDash)w.flightDash.visible=false;
+export function lookPlanetSurface(w,dx,dy){const v=w.planetSurface;if(!v?.active)return;if(isOvdaObservation(v))return lookOvdaObservation(v,dx,dy,w.settings);v.yaw-=dx*.0024*(w.settings.sensitivity||1);v.pitch=clamp(v.pitch-dy*.0024*(w.settings.sensitivity||1)*(w.settings.invertY?-1:1),-1.35,1.35);}
+export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v))return frameOvdaObservation(w);const c=w.camera;if(c.parent!==v.scene)v.scene.add(c);c.up.set(0,1,0);c.position.copy(v.position);c.position.y+=v.eyeHeight;c.lookAt(v.cameraTarget.set(c.position.x-Math.sin(v.yaw)*Math.cos(v.pitch),c.position.y+Math.sin(v.pitch),c.position.z-Math.cos(v.yaw)*Math.cos(v.pitch)));c.near=.08;c.far=Math.max(1000,v.field.size.length()*3);c.fov=69;c.updateProjectionMatrix();c.updateMatrixWorld(true);if(w.hand)w.hand.visible=false;if(w.dash)w.dash.visible=false;if(w.flightDash)w.flightDash.visible=false;
  if(v.skyNeedsUpdate){updateCatalogueSky(v.scene,c,v.skyOptions);v.skyNeedsUpdate=false;}
  const stars=v.scene.userData.catalogueSky?.asset?.mesh;if(stars)stars.position.copy(c.position);
  if(w.stage?.host){w.stage.host.dataset.interior='planet-surface';w.stage.host.dataset.surfaceBody=v.id;w.stage.host.dataset.surfaceModel='v168';}return true;}
-export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
-export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
-export function surfaceMap(w,canvas){return drawSurveyMap(w.planetSurface,canvas);}
+export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v)){closePlanetSurface(w);return true;}if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
+export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;clearOvdaObservation(w,v);v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
+export function surfaceMap(w,canvas){return isOvdaObservation(w.planetSurface)?drawOvdaMap(w.planetSurface,canvas):drawSurveyMap(w.planetSurface,canvas);}

@@ -199,3 +199,7 @@ Earth Ruby Beach and Mercury Nathair Facula registered optical imagery is sample
 ### 0.10.55.5 · Historical Jupiter and correct survey context
 
 Jupiter’s active atmosphere view uses the historical Cassini PIA07782 optical mosaic, observed 11–12 December 2000 (NASA/JPL/Space Science Institute), on an independently authored reference ellipsoid. Five very faint source-proportioned planar rings use explicitly enhanced educational display opacity, not calibrated optical brightness; no solid landing surface, present-day storm longitude or live weather is claimed. Original supplied Jupiter assets remain retained but inactive. The survey HUD now identifies the active local planetary survey, not inherited pilot telemetry; a different destination preview excludes prior course history. Returning via the beacon restores the previous vehicle interface.
+
+### 0.10.55.6 · Measured Venus regional observation
+
+At Venus station keeping, the navigation computer offers **Observe measured Ovda relief** separately from the existing explicitly illustrative shielded ground survey. Manually rotate/zoom the measured 38.31 × 38.43 km Magellan-derived relief and optionally toggle the historical geographic SAR backscatter layer. The native 600 m elevation posting resolves regional features (effective ~1–3 km), not meter-scale landing or walking; radar is not visible color, and no weather or mission controls are altered. Press E or Interact to return to the original Astra position. See [source and credits](assets/planetary/venus/ovda-regio/manifest.json).

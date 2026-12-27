@@ -1,0 +1,153 @@
+{
+  "id": "ovda-regio",
+  "body": "Venus",
+  "use": "Regional scientific observation only. No measured metre-scale walking/landing/weather/visible optical scene claim.",
+  "center": {
+    "latPlanetocentricDeg": -4.501016384010571,
+    "lonEastDeg": 83.50219045272677,
+    "elevationMAbove6040000Datum": 15401.0322265625
+  },
+  "source": {
+    "doi": "https://doi.org/10.17189/1519332",
+    "paper": "https://doi.org/10.1029/2012EO120002",
+    "credit": "Robert R. Herrick, D.L. Stahlke, V.L. Sharpton / NASA Magellan and NASA PDS Geosciences Node",
+    "binaryUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.img",
+    "labelUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.xml",
+    "headerUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.hdr",
+    "descriptionUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/document/magellan_stereo_topography_description.pdf",
+    "nativeDimensions": [
+      34505,
+      21549
+    ],
+    "sourceRangeBytesInclusive": [
+      1978310596,
+      1987144135
+    ],
+    "sourceRangeSha256": "9f86a3a907dfc8118bf39c18407c64b33327ea414bcb5c1e171c48910b24ab0f",
+    "nativePostingM": 600,
+    "effectiveHorizontalMApprox": [
+      1000,
+      3000
+    ],
+    "verticalResolutionMApprox": [
+      50,
+      100
+    ],
+    "limits": "Combined stereo+GTDR altimetry product, gaps may be GTDR 5.65km. All crop samples valid and independently checked five exact rows; actual stereo percentage per crop not known from archive. Non-orthorectified source may contain cross-track errors/foreshortening."
+  },
+  "projection": {
+    "type": "Equirectangular planetocentric positive-east",
+    "radiusM": 6051800.0,
+    "datumRadiusM": 6040000.0,
+    "upperLeftXY": [
+      -1690078.35735304,
+      8143885.38509742
+    ],
+    "rowColCenter": [
+      14365,
+      17516
+    ],
+    "rowsInclusive": [
+      14333,
+      14397
+    ],
+    "colsInclusive": [
+      17484,
+      17548
+    ],
+    "gridN": 65,
+    "pixelConvention": "Pixel center = upper-left edge + half pixel, per source georeference area convention.",
+    "bboxPixelEdgesWestSouthEastNorthDeg": [
+      83.31757303303262,
+      -4.685633803704729,
+      83.68680787242093,
+      -4.316398964316414
+    ]
+  },
+  "heightGrid": {
+    "file": "height-grid.f32",
+    "encoding": "little-endian float32 row-major native elevation meters relative datum radius 6040000m",
+    "validFraction": 1.0,
+    "minM": 14771.0263671875,
+    "maxM": 16071.091796875,
+    "reliefM": 1300.0654296875
+  },
+  "frame": "Local true east/up/south tangent global radial frame, +X east, +Y up, +Z south, origin at center source elevation, no vertical exaggeration. UV 0 top, actual center offsets in raster area.",
+  "meshes": [
+    {
+      "file": "relief-high.glb",
+      "stride": 1,
+      "vertices": 4225,
+      "triangles": 8192,
+      "bytes": 185980,
+      "boundsM": [
+        [
+          -19155.283203125,
+          -690.7695922851562,
+          -19212.072265625
+        ],
+        [
+          19156.7890625,
+          635.5043334960938,
+          19215.095703125
+        ]
+      ],
+      "nominalSampleM": 600.0
+    },
+    {
+      "file": "relief-low.glb",
+      "stride": 2,
+      "vertices": 1089,
+      "triangles": 2048,
+      "bytes": 48760,
+      "boundsM": [
+        [
+          -19155.283203125,
+          -690.7695922851562,
+          -19212.072265625
+        ],
+        [
+          19156.7890625,
+          635.4799194335938,
+          19215.095703125
+        ]
+      ],
+      "nominalSampleM": 1200.0
+    }
+  ],
+  "radar": {
+    "file": "radar-reference.png",
+    "kind": "Registered Magellan SAR backscatter visual reference; not true visible surface color or optical albedo. WMS rendered grayscale, not a raw calibrated DN array.",
+    "source": "https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m",
+    "credit": "NASA Magellan / USGS Astrogeology Science Center; delivered via Lunaserv LROC mapping service",
+    "license": "USGS public-domain source metadata; exclude provider logos (none in returned crop).",
+    "wmsCapabilities": "https://wms.im-ldi.com/?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1",
+    "wmsUrl": "https://wms.im-ldi.com/?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=venus_magellan_leftlook_mosaic_global_75m&STYLES=&SRS=IAU2000%3A29900&FORMAT=image%2Fpng&BBOX=83.31757303303262%2C-4.685633803704729%2C83.68680787242093%2C-4.316398964316414&WIDTH=520&HEIGHT=520&TRANSPARENT=FALSE",
+    "layer": "venus_magellan_leftlook_mosaic_global_75m",
+    "srs": "IAU2000:29900",
+    "bboxWestSouthEastNorthDeg": [
+      83.31757303303262,
+      -4.685633803704729,
+      83.68680787242093,
+      -4.316398964316414
+    ],
+    "dimensions": [
+      520,
+      520
+    ],
+    "sourcePostingM": 75,
+    "intrinsicSARResolutionMApprox": [
+      100,
+      200
+    ],
+    "coverageVisible": 1,
+    "sourceVersion": "Left-looking cycles 1/3. DEM producer co-registered with Cycle1 FMAP; this composite may retain geolocation/foreshortening/seam differences. Geodetic bbox matches DEM exactly by coordinate reference; no guaranteed per-feature registration precision.",
+    "sha256": "45f7e3cb88af8a813747a5a4611a91fb2f73413ee9e2a9edc0e7f7a3d1e9eb08"
+  },
+  "files": {
+    "height-grid.f32": "346da971000f55f9786e7eace179dbe6a875b6b8d14e27595a0e3411b895e0a5",
+    "relief-high.glb": "d34886bb7b3dd518aadcdee41dcd144aef025caf09a2a91bd45d5e0dac1f7eb9",
+    "relief-low.glb": "356809b3dc484f9bcf3018c3de72e46846a93f25fcebd63a36981cf4bd973f87",
+    "radar-reference.png": "45f7e3cb88af8a813747a5a4611a91fb2f73413ee9e2a9edc0e7f7a3d1e9eb08"
+  }
+}

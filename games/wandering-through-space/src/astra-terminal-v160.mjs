@@ -1,5 +1,5 @@
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
-import {deployPlanetSurface} from './planet-surface-v168.mjs';
+import {deployPlanetSurface,deployOvdaObservation} from './planet-surface-v168.mjs';
 import {setAstraSpeedScale,setAstraCruiseHold,toggleAstraPrecision} from './astra-pilot-state-v127.mjs';
 import {pickAstraDisplay} from './astra-display-inspect-v155.mjs';
 
@@ -33,7 +33,7 @@ export function bindTerminal(w){
   try{
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
-    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),worldOwned:true,onCourse:f=>{
+    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,onCourse:f=>{
       if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;if(q?.active){q.lookYaw=-Math.PI/2;q.lookPitch=.58;q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
       publishStationPose(w.m,f);w.cameraFrame();w.updateHUD();w.onNotice('AUTOPILOT ENGAGED · '+(lookup(f.target)?.name||f.target)+' · Astra is now flying in the actual game world.');
      }});
