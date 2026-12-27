@@ -4,9 +4,9 @@ const control=w=>w?._astraPilotVisual?.groups.find(x=>x.id==='control')?.o;
 const ready=w=>!w?.disposed&&!w?.overlay&&w?.activeAstra?.()&&w.settings.camera==='first-person'&&!!control(w);
 const meshFor=(w,id)=>names.includes(id)?control(w)?.getObjectByName('Bridge live '+id):null;
 const shown=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true;};
-export function pickAstraDisplay(w,e){if(!ready(w)||e.button!==0)return null;const c=control(w),host=w.stage.host,r=host.getBoundingClientRect(),locked=document.pointerLockElement===host;if(!r.width||!r.height)return null;
+export function pickAstraDisplay(w,e,navOnly=false){if(!ready(w)||e.button!==0||navOnly&&w._astraDisplayFocus!=='MAIN')return null;const c=control(w),host=w.stage.host,r=host.getBoundingClientRect(),locked=document.pointerLockElement===host;if(!r.width||!r.height)return null;
  const ndc=new T.Vector2(locked?0:(e.clientX-r.left)*2/r.width-1,locked?0:1-(e.clientY-r.top)*2/r.height);if(!Number.isFinite(ndc.x+ndc.y)||Math.abs(ndc.x)>1||Math.abs(ndc.y)>1)return null;
- c.updateWorldMatrix(true,true);w.camera.updateWorldMatrix(true,false);const ray=new T.Raycaster();ray.setFromCamera(ndc,w.camera);const planes=names.map(id=>meshFor(w,id)).filter(o=>o&&shown(o)),hit=ray.intersectObjects(planes,false)[0];if(!hit)return null;
+ c.updateWorldMatrix(true,true);w.camera.updateWorldMatrix(true,false);const ray=new T.Raycaster();ray.setFromCamera(ndc,w.camera);const planes=names.map(id=>meshFor(w,id)).filter(o=>o&&shown(o)),hit=ray.intersectObjects(planes,false)[0];if(!hit||navOnly&&(hit.object.name!=='Bridge live MAIN'||hit.uv.y<.77))return null;
  const blocked=ray.intersectObject(c,true).find(h=>h.distance<hit.distance-1e-7&&h.object!==hit.object&&shown(h.object)&&!h.object.material?.transparent);if(blocked)return null;return hit.object.name.replace('Bridge live ','');
 }
 export function inspectAstraDisplay(w,id='MAIN'){if(!ready(w)||!meshFor(w,id))return false;w._astraDisplayFocus=w._astraDisplayFocus===id?null:id;w.cameraFrame();return true;}

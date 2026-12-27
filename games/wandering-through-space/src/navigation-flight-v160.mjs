@@ -1,21 +1,26 @@
+import {settings,arrivalOffset,flightDuration,recordMotion} from './flight-plan-v166.mjs';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {firstEncounter,bypass} from './flight-clearance-v163.mjs';
 // Kilometres. Slipstream and station keeping are fictional game mechanics.
 const add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]),sub=(a,b)=>add(a,b,-1),len=a=>Math.hypot(...a);
-const mul=(a,k)=>a.map(x=>x*k),zero=()=>[0,0,0],unit=a=>len(a)>0?mul(a,1/len(a)):[0,0,-1];
+const mul=(a,k)=>a.map(x=>x*k),zero=()=>[0,0,0];
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 export function heading(f){const c=Math.cos(f.pitch);return [Math.sin(f.yaw)*c,Math.sin(f.pitch),-Math.cos(f.yaw)*c];}
 export function point(f,v){if(len(v)<.01)return;f.yaw=Math.atan2(v[0],-v[2]);f.pitch=Math.atan2(v[1],Math.hypot(v[0],v[2]));}
 export function startFlight(body,p){
  const offset=[0,0,body.radiusKm*3.8];
- return {position:add(p,offset),velocity:zero(),target:body.id,yaw:0,pitch:0,lock:body.id,offset,phase:'Station keeping'};
+ return {position:add(p,offset),coveredKm:0,speed:0,warp:1,velocity:zero(),target:body.id,yaw:0,pitch:0,lock:body.id,offset,phase:'Station keeping'};
 }
-export function engage(f,body,p){
+export function engage(f,body,p,options={}){
+ const config=settings(options);
+ if(!config.valid)return false;
  samples.delete(f);
- const delta=sub(p,f.position),approach=mul(unit(delta),-body.radiusKm*3.8),dist=len(add(delta,approach));
+ const delta=sub(p,f.position),approach=arrivalOffset(f.position,p,body.radiusKm),dist=len(add(delta,approach));
  f.target=body.id;f.lock=null;
- f.route={start:f.position.slice(),approach,t:0,duration:clamp(4+2*Math.log10(1+dist/1000),4,32)};
- f.phase='Ignition';point(f,delta);
+ f.speed=config.speed;f.warp=config.warp;
+ f.coveredKm=0;f.track=[f.position.slice()];
+ f.route={start:f.position.slice(),approach,t:0,duration:Math.max(.001,flightDuration(dist,config))};
+ f.phase='Ignition';point(f,delta);return true;
 }
 export function release(f){f.route=null;f.lock=null;f.boost=false;f.phase='Manual';}
 // Previous centers stay out of saved slots, so reloads never sweep
@@ -60,6 +65,7 @@ export function step(f,dt,get,keys){
  }
  let next,arrival=false;
  if(r){
+  const limit=f.speed*f.warp;
   const t0=r.t/r.duration;
   r.t=Math.min(r.duration,r.t+dt);
   const t=r.t/r.duration,goal=get(f.target),end=add(goal,r.approach);
@@ -84,16 +90,25 @@ export function step(f,dt,get,keys){
     if(!obstruction)break;
    }
    const leg=sub(via,start),first=len(leg);
-   const budget=fraction*(first+len(sub(end,via)));
+   r.via=via;
+   const budget=limit?dt*limit:fraction*(first+len(sub(end,via)));
    next=add(start,leg,Math.min(1,budget/Math.max(first,1e-9)));
    // Do not skip a turn in one long frame.
-   if(t===1)r.t=r.duration-Math.min(.1,dt);
+   if(!limit&&t===1)r.t=r.duration-Math.min(.1,dt);
    f.phase='Avoiding '+b.name;point(f,leg);
   }else{
-   next=t===1?end:add(start,sub(end,start),fraction);
-   f.phase=t<.5?'Boost':'Retro burn';
-   arrival=t===1;
+   delete r.via;
+   const leg=sub(end,start),remaining=len(leg);
+   arrival=limit?remaining<=limit*dt:t===1;
+   next=arrival?end:add(start,leg,limit?limit*dt/remaining:fraction);
+   f.phase=limit?'Cruise':t<.5?'Boost':'Retro burn';
    point(f,sub(goal,next));
+  }
+  if(limit&&!arrival){
+   // Re-estimate against the current moving endpoint. A detour or a
+   // receding target must never trigger a final jump above the set speed.
+   const remaining=r.via?len(sub(next,r.via))+len(sub(end,r.via)):len(sub(end,next));
+   r.duration=r.t+Math.max(.001,remaining/limit);
   }
   f.velocity=mul(sub(next,start),1/dt);f.boost=true;
  }else{
@@ -116,7 +131,8 @@ export function step(f,dt,get,keys){
  // Check each proposed motion including diversions against moving centers.
  // Braking here is a fictional assist, not a physical impact model.
  const hit=firstEncounter(start,next,solid,now,before);
- if(hit){stopAtBoundary(f,hit,now);return;}
+ if(hit){stopAtBoundary(f,hit,now);recordMotion(f,start,f.position);return;}
+ recordMotion(f,start,next);
  f.position=next;
  if(arrival){
   f.lock=f.target;f.offset=r.approach;f.route=null;f.velocity=zero();
@@ -129,7 +145,11 @@ export function contacts(f,bodies,get){
 export function validFlight(f,lookup){
  const vector=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
  const r=f?.route;
+ if(!settings(f).valid||f?.speed!=null&&typeof f.speed!=='number'||f?.warp!=null&&typeof f.warp!=='number')return false;
+ if(f?.coveredKm!=null&&!(Number.isFinite(f.coveredKm)&&f.coveredKm>=0))return false;
+ if(f?.track!=null&&!(Array.isArray(f.track)&&f.track.length>=1&&f.track.length<=64&&f.track.every(vector)))return false;
+ if(r?.via!=null&&!vector(r.via))return false;
  return !!(f&&lookup(f.target)&&vector(f.position)&&vector(f.velocity)&&Number.isFinite(f.pitch)&&Number.isFinite(f.yaw)
  &&(!f.clearanceBody||(solid.some(b=>b.id===f.clearanceBody)&&vector(f.offset)))
- &&(!f.lock||(lookup(f.lock)&&vector(f.offset)))&&(!r||(!f.lock&&vector(r.start)&&vector(r.approach)&&Number.isFinite(r.duration)&&Number.isFinite(r.t)&&r.duration>=4&&r.duration<=32&&r.t>=0&&r.t<r.duration)));
+ &&(!f.lock||(lookup(f.lock)&&vector(f.offset)))&&(!r||(!f.lock&&vector(r.start)&&vector(r.approach)&&Number.isFinite(r.duration)&&Number.isFinite(r.t)&&r.duration>=(f.speed ? .001 : f.warp>1 ? .15 : 4)&&r.duration<=(f.speed?1e15:32)&&r.t>=0&&r.t<r.duration)));
 }

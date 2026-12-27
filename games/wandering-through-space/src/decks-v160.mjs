@@ -1,198 +1,150 @@
 import {advanceCourse} from './astra-terminal-v160.mjs';
-import {bindWatch} from './course-watch-v161.mjs';
 import {PerspectiveCamera} from '../vendor/three/three.module.min.js';
 import {deckScene,clearDeck} from './decks-art-v160.mjs';
-import {lifts,cabins,equip,transfer,canStep,rememberCrewLocation,readCrewLocation} from './decks-state-v160.mjs';
+import {lifts,deckMetric,doorApproach,doorway,equip,canStep,rememberCrewLocation,readCrewLocation,poseToShip,poseFromShip,createLiftState,advanceLift,liftEnd,liftLayout,BRIDGE_LIFT,CREW_RADIUS} from './decks-state-v160.mjs';
 import {carrierRestStatus} from './carrier-rest-v155.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
-
 export function bindDecks(world){
  const root=document.getElementById('crash');
- if(!root||!document.head?.append||!world.handlers?.signal||root.querySelector('#crew-lift'))return;
- const m=world.m,open=document.createElement('button'),ui=document.createElement('div'),css=document.createElement('style');
+ if(!root||!document.head?.append||!world.handlers?.signal||root.querySelector('#crew-decks'))return;
+ const m=world.m,ui=document.createElement('div'),css=document.createElement('style');
  css.textContent=`
- #crew-lift,#crew-decks button,#crew-decks output{padding:10px 14px;background:#0c121bee;color:#ffdf76;border:1px solid #b39e60;border-radius:7px;font:600 12px system-ui;min-height:42px;touch-action:none;cursor:pointer}
- #crew-lift{position:absolute;top:36%;left:12px;z-index:15}
  #crash.crew-active>:not(#world-host):not(#crew-decks){visibility:hidden!important;pointer-events:none!important}
  #crew-decks{position:absolute;inset:0;z-index:90;touch-action:none;user-select:none;outline:none}
- #crew-decks output{position:absolute;top:12px;left:12px;box-sizing:border-box;max-width:calc(100% - 252px);color:#fff;pointer-events:none;line-height:1.55}
- #crew-decks .watch{position:absolute;top:66px;right:12px;display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:2px 9px;padding:9px;width:218px;box-sizing:border-box;background:#080f18ee;border:1px solid #ffffff36;border-radius:8px;font:12px/1.35 system-ui;color:#e3ecf2;pointer-events:none}
- #crew-decks .watch[hidden]{display:none!important}
- #crew-decks .watch b{color:#ffdf76;line-height:1.15}
- #crew-decks .watch canvas{grid-row:1/4;width:60px;height:60px}
- #crew-decks .watch small{font:11px/1.25 system-ui;color:#c5d2e0}
- #crew-decks .watch progress{grid-column:1/-1;width:100%;height:5px;accent-color:#ffdf76}
- @media(max-height:460px),(max-width:720px){
-  #crew-decks .watch{top:62px;width:172px;padding:6px;grid-template-columns:42px minmax(0,1fr);font-size:11px;gap:2px 5px}
-  #crew-decks .watch canvas{width:42px;height:42px}
-  #crew-decks output{box-sizing:border-box;max-width:calc(100% - 204px)}
-  #crew-decks .hint{display:none}
- }
- #crew-decks .actions{position:absolute;top:12px;right:12px;display:flex;gap:6px}
- #crew-decks .actions button{padding-inline:10px;min-width:78px}
- @media(max-width:720px),(max-height:460px){
-  #crew-decks .actions button{padding-inline:6px;min-width:74px;font-size:11px}
-  #crew-decks .actions .shortcut{display:none}
- }
+ #crew-decks button,#crew-decks output{padding:9px 12px;background:#0c121bee;color:#ffdf76;border:1px solid #b39e60;border-radius:7px;font:600 12px system-ui;min-height:42px;touch-action:none}
+ #crew-decks output{position:absolute;top:12px;left:12px;box-sizing:border-box;max-width:calc(100% - 130px);color:#fff;pointer-events:none;line-height:1.4}
+ #crew-decks .actions{position:absolute;top:12px;right:12px}
  #crew-decks .use{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);max-width:50%;background:#ffdf76;color:#0c121b}
  #crew-decks .pad{position:absolute;left:24px;bottom:22px;width:102px;height:102px;border:2px solid #fff8;border-radius:50%;background:#0c121b77;touch-action:none}
  #crew-decks .pad i{position:absolute;left:31px;top:31px;width:36px;height:36px;border-radius:50%;background:#ffdf76;pointer-events:none}
- #crew-decks .hint{position:absolute;bottom:12px;right:12px;background:#0c121bd9;padding:7px 10px;border-radius:6px;color:#fff;font:12px system-ui;pointer-events:none}
- #crew-decks[hidden],#crew-decks button[hidden],#crew-lift[hidden]{display:none!important}
- @media(max-height:420px){#crew-lift{min-height:36px;padding:6px 10px;top:39%}#crew-decks output{font-size:11px;padding:5px 9px}}
- `;
- open.id='crew-lift';open.type='button';open.textContent='Crew hall · H';
- ui.id='crew-decks';ui.tabIndex=-1;ui.hidden=open.hidden=true;
- ui.innerHTML='<output></output><div class="watch" hidden><canvas width="180" height="180" aria-label="Simulated radar relative to Astra"></canvas><b></b><span></span><small></small><progress max="1" aria-label="Course progress"></progress></div><div class="actions"><button type="button" class="pause" aria-label="Pause and save mission">Pause<span class="shortcut"> · P</span></button><button type="button" class="back">Return<span class="shortcut"> · Esc</span></button></div><button type="button" class="use"></button><div class="pad"><i></i></div><span class="hint">WASD / stick to walk · Drag to look · E to use</span>';
- document.head.append(css);root.append(open,ui);
- const watch=bindWatch(ui.querySelector('.watch'));
+ @media(pointer:fine){#crew-decks .pad{display:none}}
+ @media(max-height:420px){#crew-decks output{font-size:11px;padding:5px 9px}}
+ #crew-decks[hidden],#crew-decks button[hidden]{display:none!important}`;
+ ui.id='crew-decks';ui.tabIndex=-1;ui.hidden=true;
+ ui.innerHTML='<output></output><div class="actions"><button type="button" class="pause" aria-label="Pause and save mission">Pause · P</button></div><button type="button" class="use"></button><div class="pad"><i></i></div>';
+ document.head.append(css);root.append(ui);
  const info=ui.querySelector('output'),use=ui.querySelector('.use'),pad=ui.querySelector('.pad');
  const camera=new PerspectiveCamera(72,1,.045,125),keys=new Set();
- let scene,area,index=0,room=0,x,z,yaw,pitch,last,raf,action,joy,drag,jx=0,jy=0,mutedUntil=0;
+ let scene,preview,previewKey,area,index=0,room=0,x,z,yaw,pitch,lift,last,raf,action,joy,drag,jx=0,jy=0,carry=null;
  const ready=()=>!world.disposed&&!world.overlay&&!root.hidden&&m.player?.healthPercent>0&&isCarrierVisit(m)&&m.carrierVisit.mode==='carrier'&&!m.astraFlight?.active&&!carrierRestStatus(m);
- function release(){keys.clear();joy=drag=null;jx=jy=0;pad.firstChild.style.transform='';}
- function refresh(){open.hidden=!ready();}
- const timer=setInterval(refresh,250);
- function checkpoint(){
-  rememberCrewLocation(m,{area,index,room,x,z,yaw,pitch});
- }
- function pauseDeck(){
-  if(!scene||world.disposed||world.overlay!=='decks')return;
-  checkpoint();release();
-  // Avoid taking a screenshot of the native bridge behind the deck scene.
-  world.onPause({capture:false,reason:'Crew deck paused. Resume here or save your position to a mission slot.'});
- }
- function close(destination,preserve=false){
-  if(!scene)return;
-  release();cancelAnimationFrame(raf);clearDeck(scene);scene=null;
-  ui.hidden=true;root.classList.remove('crew-active');
-  if(!preserve)rememberCrewLocation(m,null);
+ function release(){keys.clear();joy=drag=null;jx=jy=0;carry=null;pad.firstChild.style.transform='';}
+ function checkpoint(){rememberCrewLocation(m,{area,index,room,x,z,yaw,pitch,lift});}
+ function pauseDeck(){if(!scene||world.disposed||world.overlay!=='decks')return;checkpoint();release();world.onPause({capture:false,reason:'Crew position and lift motion saved.'});}
+ function clearPreview(){if(preview){preview.removeFromParent();clearDeck(preview);}preview=null;previewKey=null;}
+ function close(nativePose=null,preserve=false){
+  if(!scene)return;release();cancelAnimationFrame(raf);clearPreview();clearDeck(scene);scene=null;
+  ui.hidden=true;root.classList.remove('crew-active');if(!preserve)rememberCrewLocation(m,null);
   if(world.disposed||preserve)return;
-  if(destination)transfer(m,destination==='garage');
+  if(nativePose)world.returnCrewBridge(nativePose);
   if(world.overlay==='decks')world.toggle(null);
-  world.last=0;world.acc=0;refresh();world.updateHUD();
+  world.last=0;world.acc=0;world.cameraFrame?.();world.updateHUD();
  }
- function load(next,a,b,heading=0,elevation=0){
-  if(next==='hall')index=0;
-  if(next!=='suite')room=0;
-  const empty=Array.isArray(m.crewKits)&&m.crewKits.includes(room);
-  const fresh=deckScene(next,index,room,empty);clearDeck(scene);scene=fresh;
-  area=next;x=a;z=b;yaw=heading;pitch=elevation;checkpoint();
-  action=null;use.hidden=true;mutedUntil=performance.now()+330;
-  ui.focus({preventScroll:true});
+ function attachNative(fresh){
+  if(fresh?.userData.area!=='passage'||fresh.userData.borrowed)return;
+  const native=world._carrierView?.deck;if(!native)return;
+  world.ensureCrewPassage?.();
+  const hidden=native.getObjectByName('Astra pressure passage extension');
+  fresh.userData.borrowed=[{object:native,parent:native.parent,hidden,visible:hidden?.visible,alive:()=>!world._carrierView?.disposed&&!world.disposed}];
+  if(hidden)hidden.visible=false;fresh.add(native);
  }
- function start(saved=null){
-  if(!ready())return;
-  world.release();world.overlay='decks';
-  if(document.pointerLockElement)document.exitPointerLock?.();
-  root.classList.add('crew-active');open.hidden=true;ui.hidden=false;
-  if(saved){
-   index=saved.index;room=saved.room;
-   load(saved.area,saved.x,saved.z,saved.yaw,saved.pitch);
-  }else load('hall',0,5);
-  last=performance.now();raf=requestAnimationFrame(frame);
+ function makeScene(p){
+  const fresh=deckScene(p.area,p.index,p.room,Array.isArray(m.crewKits)&&m.crewKits.includes(p.room),p.lift);
+  fresh.userData.area=p.area;attachNative(fresh);return fresh;
+ }
+ function load(p,entry=null){
+  clearPreview();clearDeck(scene);scene=makeScene(p);
+  ({area,index,room,x,z,yaw,pitch}=p);lift=p.lift?{...p.lift}:null;
+  if(entry){const d=scene.userData.doors.find(d=>{const q=doorway(d,scene.userData.metric);return Math.hypot(q.x-entry.x,q.z-entry.z)<1e-5;});if(d)scene.userData.open(d,1);}
+  action=null;use.hidden=true;checkpoint();ui.focus({preventScroll:true});
+ }
+ function start(saved=null,pose=null,input={}){
+  if(!ready()||scene)return false;
+  if(!keys.size&&(input.forward||input.right))carry={f:input.forward||0,r:input.right||0};
+  world.release();world.overlay='decks';if(document.pointerLockElement)document.exitPointerLock?.();
+  root.classList.add('crew-active');ui.hidden=false;
+  load(saved||{area:'passage',index:0,room:0,...poseFromShip(deckMetric('passage'),pose||{x:3.2,z:-.85,yaw:0,pitch:0})});
+  last=performance.now();raf=requestAnimationFrame(frame);return true;
+ }
+ world.enterCrewDeck=(pose,input)=>start(null,pose,input);
+ function destination(d){
+  if(d.kind==='native')return null;
+  if(d.kind==='lift'||d.kind==='bridge')return {area:'lift',index:d.index,room:0,lift:createLiftState('upper')};
+  if(d.kind==='hall'||d.kind==='bridge-lift')return {area:'lift',index:d.kind==='bridge-lift'?BRIDGE_LIFT:index,room:0,lift:createLiftState('lower')};
+  if(d.kind==='lift-exit')return {area:d.area,index:d.index,room:0};
+  if(d.kind==='suite')return {area:'suite',index,room:d.room};
+  return {area:'corridor',index,room:0};
+ }
+ function showNeighbor(d){
+  const p=d&&destination(d),key=p?JSON.stringify([p.area,p.index,p.room,p.lift?.from]):null;
+  if(key===previewKey)return;
+  clearPreview();if(!p)return;
+  preview=makeScene(p);previewKey=key;
+  for(const child of [...preview.children])if(child.isLight)preview.remove(child);
+  const at=doorway(d,scene.userData.metric),opposite=preview.userData.doors.find(q=>{const pt=doorway(q,preview.userData.metric);return Math.hypot(pt.x-at.x,pt.z-at.z,pt.y-at.y)<1e-5;});
+  if(opposite)preview.userData.open(opposite,1);
+  scene.add(preview);
+ }
+ function pass(d,nx,nz){
+  const q=scene.userData.metric,position=poseToShip(q,{x:nx,z:nz,yaw,pitch}),entry=doorway(d,q),p=destination(d);
+  if(!p){close(position);return;}
+  load({...p,...poseFromShip(deckMetric(p.area,p.index,p.room,p.lift),position)},entry);
  }
  function prompt(){
-  let label='',detail='';
-  action=null;
-  const near=(u,v,r)=>Math.hypot(x-u,z-v)<r;
-  if(area==='hall'){
-   detail='CENTRAL HALL  /  Corner lifts A–D · Car bay ahead · Bridge aft';
-   for(const [i,l] of lifts.entries())if(near(l.x,l.z,3.2)){
-    label='Lift '+l.name+'  /  Rooms '+l.first+'–'+(l.first+24);
-    action=()=>{index=i;load('corridor',0,38.4);};
-   }
-   if(near(0,-10,3)){label='Open door to hovercar bay';action=()=>close('garage');}
-   if(near(0,10,3)){label='Bridge';action=()=>close('bridge');}
-  }else if(area==='corridor'){
-   const l=lifts[index];
-   detail='WING '+l.name+'  /  Rooms '+l.first+'–'+(l.first+24)+' · Lifts at both ends';
-   if(Math.abs(z)>37.5){
-    label='Lift to central hall';
-    action=()=>load('hall',l.x,l.z*.76,l.z<0?Math.PI:0);
-   }else for(const c of cabins(index))if(near(c.x,c.z,2.42)){
-    label='Enter suite '+c.room;action=()=>{room=c.room;load('suite',0,2.55);};
-   }
+  action=null;const used=Array.isArray(m.crewKits)&&m.crewKits.includes(room),l=lifts[index];
+  const message=area==='hall'?'CENTRAL HALL':area==='passage'?'BRIDGE PASSAGE':area==='lift'?'LIFT '+liftLayout(index).name:
+   area==='corridor'?'DECK 0'+l.level+' / '+l.name+'  '+l.first+'–'+(l.first+24):'SUITE '+room+(used?' / Kit issued':'');
+  if(area==='suite'&&!used&&Math.hypot(x*.33,z*.32+1.14)<.8){action=()=>{if(equip(m,room))load({area,index,room,x,z,yaw,pitch});};use.textContent='Wear suit + oxygen · E';}
+  if(info.textContent!==message)info.textContent=message;use.hidden=!action;
+ }
+ function walk(dt,f,r,run){
+  const q=scene.userData.metric,doors=scene.userData.doors;
+  let door;
+  if(area==='lift'){
+   advanceLift(index,lift,x,z,dt);scene.userData.setLift(lift);door=doors.find(d=>d.end===liftEnd(lift));
+   showNeighbor(lift.door>0?door:null);if(!['boarding','landed'].includes(lift.phase))return;
   }else{
-   const used=Array.isArray(m.crewKits)&&m.crewKits.includes(room);
-   detail='SUITE '+room+'  /  '+(used?'Kit issued':'EVA suit, helmet and oxygen at locker')+' · Exit behind berth';
-   if(near(0,-3.4,2.65)&&!used){
-    label='Wear suit + fit oxygen tank';
-    action=()=>{if(equip(m,room))load('suite',x,z,yaw,pitch);};
-   }
-   if(near(0,4,2.35)){
-    label='Return to corridor';
-    action=()=>load('corridor',0,cabins(index).find(c=>c.room===room).z,Math.PI);
-   }
+   door=doors.filter(d=>{const a=doorApproach(d,x,z,q);return a.gap<1.55&&a.cross<(d.halfWidth??.6)+.35;}).sort((a,b)=>doorApproach(a,x,z,q).gap-doorApproach(b,x,z,q).gap)[0];
+   scene.userData.slide(door,dt);showNeighbor(door);
   }
-  const message=detail+(m.player.crewSuit?'  ·  EVA #'+m.player.crewSuit+' equipped':'');
-  if(info.textContent!==message)info.textContent=message;
-  use.hidden=!action||performance.now()<mutedUntil;
-  if(label&&label+' · E'!==use.textContent)use.textContent=label+' · E';
+  const stride=dt*(run?3.7:2.05)/Math.max(1,Math.hypot(f,r));
+  const nx=x+stride*(r*Math.cos(yaw)-f*Math.sin(yaw))/q.sx,nz=z-stride*(f*Math.cos(yaw)+r*Math.sin(yaw))/q.sz;
+  const clearance=d=>d.kind==='native'?(world.crewPassageClearance??0):scene.userData.clearance(d);
+  if(door){const next=doorApproach(door,nx,nz,q),current=doorApproach(door,x,z,q);
+   if(next.gap<0&&next.gap<current.gap&&next.cross+CREW_RADIUS<clearance(door)){pass(door,nx,nz);return;}
+  }
+  function permitted(a,b){
+   if(!canStep(area,a,b,index,room,lift))return false;
+   return doors.every(d=>{const v=doorApproach(d,a,b,q);return v.gap>CREW_RADIUS+.045||v.cross>(d.halfWidth??.6)+CREW_RADIUS||v.cross+CREW_RADIUS<clearance(d);});
+  }
+  if(permitted(nx,z))x=nx;if(permitted(x,nz))z=nz;
  }
  function frame(t){
   if(world.disposed||root.hidden||world.overlay!=='decks'){close(null,world.disposed||root.hidden);return;}
   if(document.hidden){last=t;raf=requestAnimationFrame(frame);return;}
-  // The normal world update is suspended by the deck overlay. Walk input
-  // must never reach the pilot controls or cancel the selected course.
-  const elapsed=Math.max(0,Math.min(.25,(t-last)*.001));last=t;
-  advanceCourse(world,{},elapsed);
-  watch(m.astraNavigation,t);
-  const dt=Math.min(.08,elapsed);
-  const k=code=>Number(keys.has(code));
-  yaw+=dt*2*(k('ArrowLeft')-k('ArrowRight'));
-  const f=k('KeyW')-k('KeyS')+k('ArrowUp')-k('ArrowDown')-jy,r=k('KeyD')-k('KeyA')+jx;
-  const stride=dt*(keys.has('ShiftLeft')?8.5:5)/Math.max(1,Math.hypot(f,r));
-  const nx=x+stride*(r*Math.cos(yaw)-f*Math.sin(yaw)),nz=z-stride*(f*Math.cos(yaw)+r*Math.sin(yaw));
-  if(canStep(area,nx,z))x=nx;if(canStep(area,x,nz))z=nz;
-  const prev=m.crewLocation;
-  if(!prev||x!==prev.x||z!==prev.z||yaw!==prev.yaw||pitch!==prev.pitch)checkpoint();
-  const aspect=root.clientWidth/Math.max(1,root.clientHeight);
-  if(aspect!==camera.aspect){camera.aspect=aspect;camera.updateProjectionMatrix();}
-  camera.position.set(x,1.68,z);camera.rotation.set(pitch,yaw,0,'YXZ');
+  const elapsed=Math.max(0,Math.min(.25,(t-last)*.001));last=t;advanceCourse(world,{},elapsed);attachNative(scene);attachNative(preview);
+  const dt=Math.min(.08,elapsed),k=code=>Number(keys.has(code));yaw+=dt*2*(k('ArrowLeft')-k('ArrowRight'));
+  if(area==='passage')world.viewCrewPassage?.(x,z,dt);
+  walk(dt,k('KeyW')-k('KeyS')+k('ArrowUp')-k('ArrowDown')-jy+(carry?.f||0),k('KeyD')-k('KeyA')+jx+(carry?.r||0),keys.has('ShiftLeft'));
+  if(!scene)return;checkpoint();
+  const aspect=root.clientWidth/Math.max(1,root.clientHeight);if(aspect!==camera.aspect){camera.aspect=aspect;camera.updateProjectionMatrix();}
+  const p=poseToShip(scene.userData.metric,{x,z,yaw,pitch});camera.position.set(p.x,p.y+1.61,p.z);camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
   prompt();world.stage.draw(scene,camera,t);raf=requestAnimationFrame(frame);
  }
- ui.querySelector('.pause').onclick=pauseDeck;
- open.onclick=()=>start();ui.querySelector('.back').onclick=()=>close();use.onclick=()=>{if(!use.hidden)action?.();};
+ ui.querySelector('.pause').onclick=pauseDeck;use.onclick=()=>{if(!use.hidden)action?.();};
  world.listen(window,'keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
-  if(!scene&&(e.code!=='KeyH'||!ready()||e.target?.matches?.('input,select,textarea')))return;
+  if(!scene){if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code))keys.add(e.code);return;}
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
-  if(!scene)start();
-  else if(e.code==='Escape'||e.code==='KeyH')close();
-  else if(e.code==='KeyP')pauseDeck();
-  else if(e.code==='KeyE')use.click();
-  else keys.add(e.code);
+  if(e.code==='Escape'||e.code==='KeyP')pauseDeck();else if(e.code==='KeyE')use.click();else keys.add(e.code);
  },{capture:true});
- world.listen(window,'keyup',e=>keys.delete(e.code),{capture:true});
- world.listen(window,'blur',release);
- world.listen(document,'visibilitychange',()=>{if(scene){release();last=performance.now();}});
- ui.onpointerdown=e=>{
-  if(e.target.closest('button'))return;
-  ui.setPointerCapture(e.pointerId);
-  if(e.target===pad)joy=e.pointerId;
-  else drag={id:e.pointerId,x:e.clientX,y:e.clientY};
-  ui.onpointermove(e);
- };
+ world.listen(window,'keyup',e=>keys.delete(e.code),{capture:true});world.listen(window,'blur',release);
+ world.listen(window,'pointerup',()=>{carry=null;},{capture:true});world.listen(document,'visibilitychange',()=>{if(scene){release();last=performance.now();}});
+ ui.onpointerdown=e=>{if(e.target.closest('button'))return;carry=null;ui.setPointerCapture(e.pointerId);if(e.target===pad)joy=e.pointerId;else drag={id:e.pointerId,x:e.clientX,y:e.clientY};ui.onpointermove(e);};
  ui.onpointermove=e=>{
-  if(e.pointerId===joy){
-   const b=pad.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,d=Math.max(33,Math.hypot(dx,dy));
-   jx=dx/d;jy=dy/d;pad.firstChild.style.transform='translate('+jx*33+'px,'+jy*33+'px)';
-  }else if(e.pointerId===drag?.id){
-   yaw-=(e.clientX-drag.x)*.005;pitch=Math.min(1.28,Math.max(-1.28,pitch-(e.clientY-drag.y)*.005));
-   drag.x=e.clientX;drag.y=e.clientY;
-  }
+  if(e.pointerId===joy){const b=pad.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,d=Math.max(33,Math.hypot(dx,dy));jx=dx/d;jy=dy/d;pad.firstChild.style.transform='translate('+jx*33+'px,'+jy*33+'px)';}
+  else if(e.pointerId===drag?.id){yaw-=(e.clientX-drag.x)*.005;pitch=Math.min(1.28,Math.max(-1.28,pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;}
  };
- ui.onlostpointercapture=ui.onpointercancel=ui.onpointerup=e=>{
-  if(e.pointerId===joy){joy=null;jx=jy=0;pad.firstChild.style.transform='';}
-  if(e.pointerId===drag?.id)drag=null;
- };
- world.handlers.signal.addEventListener('abort',()=>{clearInterval(timer);close(null,true);open.remove();ui.remove();css.remove();},{once:true});
- // Restore after the world has finished binding and drawing its first frame.
- if(m.crewLocation)queueMicrotask(()=>{
-  if(world.disposed||world.handlers.signal.aborted||scene)return;
-  const saved=readCrewLocation(m);
-  if(saved&&ready())start(saved);
-  else if(!saved)rememberCrewLocation(m,null);
- });
+ ui.onlostpointercapture=ui.onpointercancel=ui.onpointerup=e=>{if(e.pointerId===joy){joy=null;jx=jy=0;pad.firstChild.style.transform='';}if(e.pointerId===drag?.id)drag=null;};
+ world.handlers.signal.addEventListener('abort',()=>{close(null,true);delete world.enterCrewDeck;ui.remove();css.remove();},{once:true});
+ if(m.crewLocation)queueMicrotask(()=>{if(world.disposed||world.handlers.signal.aborted||scene)return;const saved=readCrewLocation(m);if(saved&&ready())start(saved);else if(!saved)rememberCrewLocation(m,null);});
 }

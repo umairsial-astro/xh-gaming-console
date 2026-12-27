@@ -1,3 +1,4 @@
+import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
 import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
@@ -17,15 +18,28 @@ select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{backgrou
 #targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccd6de}progress{width:100%;accent-color:#ffd575}#info{white-space:pre-line;margin:7px 0}#layer{margin:6px 0}aside a{color:#ffdb7b}
 @media(max-height:530px),(max-width:850px){header,footer{left:4px;right:4px;gap:3px;padding:3px;justify-content:space-between}header{top:3px}footer{bottom:3px}section,#targets{font-size:10px}aside,article{top:51px;max-height:calc(100% - 102px);padding:7px}article{right:4px}aside{left:4px;width:28%}button,select{font-size:11px;padding:8px 6px}strong,b,label{font-size:10px}select,#go{margin:3px 0 5px}#scope{max-height:22vh}#help{display:none}}
 @media(max-width:520px){aside{width:42%}article{width:32%;top:auto;bottom:100px}footer{flex-wrap:wrap}strong{display:none}aside{max-height:calc(100% - 158px)}}
+section{border:clamp(4px,1.2vh,13px) solid #54636d;border-radius:12px;box-shadow:inset 0 0 0 2px #a5b1b8}
+header,aside,article,footer{background:#08151bf5;border-color:#49616c;border-radius:4px}
+#course{display:block;width:100%;height:clamp(55px,12vh,145px);margin:6px 0;background:#050f14}
+#summary,#error{display:block;white-space:pre-line;font:12px/1.55 monospace;color:#a7e5da}
+#error{color:#ffb28b}#error:empty{display:none}
+#inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#inputs label{min-width:0}input{width:100%;padding:8px 4px;color:#fff;background:#112731;border:1px solid #54636d;font:14px monospace;border-radius:4px}
+input:focus{outline:2px solid #ffd575}
+#scope{max-height:17vh}
+@media(max-height:530px),(max-width:850px){#summary,#error,#targets{font-size:10px}#inputs label{font-size:9px;letter-spacing:0}#scope{max-height:16vh}article{width:26%}#course{height:50px}input{font-size:12px}}
+@media(max-width:520px){article{width:35%}#inputs{display:block}}
+@media(pointer:coarse){button,select{min-height:40px}input{min-height:36px}footer{gap:4px}footer button{min-width:40px}}
 </style><section><canvas id="view"></canvas>
-<header><strong>ASTRA / NAV</strong><span id="state"></span><button id="panels">Hide panels</button><button id="back">Local bridge</button></header>
-<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
-<article><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
+<header><strong id="station">ASTRA · NAV 01</strong><span id="state" role="status"></span><button id="panels" aria-pressed="false">Hide panels</button><button id="back">Leave console</button></header>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><div id="inputs"><label>Speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small>Warp is fictional. Blank speed uses automatic slipstream. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
+<article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
-export function openNavigation({mission,onClose}){
+export function openNavigation({mission,onClose,pilot}){
  const d=document.createElement('dialog');
  d.id='astra-navigation';
- d.style.cssText='width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0';
+ d.setAttribute('aria-label',pilot?'Astra pilot station computer':'Astra navigation desk computer');
+ d.style.cssText='width:98%;height:97%;max-width:none;max-height:none;border:0;padding:0;margin:auto;background:#0b141b;border-radius:12px';
  const host=d.appendChild(document.createElement('div')),root=host.attachShadow({mode:'open'});
  root.innerHTML=ui;
  const $=id=>root.getElementById(id),canvas=$('view'),ctx=$('scope').getContext('2d');
@@ -36,6 +50,20 @@ export function openNavigation({mission,onClose}){
  const keys=new Set(),abort=new AbortController();
  if(!validFlight(mission.astraNavigation,body))mission.astraNavigation=startFlight(body('mars'),positionKm('mars'));
  const f=mission.astraNavigation;
+ const plot=$('course').getContext('2d');
+ $('speed').value=f.speed||'';$('warp').value=f.warp||1;
+ const draft=()=>({speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('warp').value});
+ if(pilot){
+  $('station').textContent='ASTRA · PILOT 02';
+  $('pilot').hidden=false;
+  for(let i=1;i<=10;i++)$('scale').add(new Option(i+'×',i));
+  $('scale').value=mission.astraFlight.speedScale||1;
+  $('scale').onchange=()=>pilot.scale(Number($('scale').value));
+  const precision=()=>{const active=!!mission.astraFlight.precision;$('precision').textContent='Local precision: '+(active?'on':'off');$('precision').setAttribute('aria-pressed',String(active));};
+  precision();$('precision').onclick=()=>{pilot.precision?.();precision();};
+  $('hold').onclick=()=>{release(f);close();pilot.cruise();};
+  $('expedition').onclick=()=>{close();pilot.expedition();};
+ }
  let hull,stern,raf,last=performance.now(),closed=false;
  const globes=new Map();
  function close(){
@@ -46,7 +74,7 @@ export function openNavigation({mission,onClose}){
   renderer?.dispose();renderer?.forceContextLoss();onClose?.();
  }
  d.oncancel=e=>{e.preventDefault();close()};$('back').onclick=close;
- $('panels').onclick=e=>{for(const p of root.querySelectorAll('aside,article'))p.hidden=!p.hidden;e.target.textContent=root.querySelector('aside').hidden?'Show panels':'Hide panels'};
+ $('panels').onclick=e=>{for(const p of root.querySelectorAll('aside,article'))p.hidden=!p.hidden;const hidden=root.querySelector('aside').hidden;e.target.textContent=hidden?'Show panels':'Hide panels';e.target.setAttribute('aria-pressed',String(hidden))};
  if(renderer)loadAstraOriginalCarrier({software:true,sections:['shell','garage']}).then(o=>{
   if(closed)return disposeAstraCarrierDeck(o);
   hull=o;camera.add(o);o.position.set(0,-1.44,-4.45);o.rotation.set(.26,Math.PI/2,0);o.scale.setScalar(.019);
@@ -55,6 +83,10 @@ export function openNavigation({mission,onClose}){
  for(const type of ['keydown','keyup'])window.addEventListener(type,e=>{
   e.stopImmediatePropagation();
   if(e.code==='Escape'){e.preventDefault();close();return}
+  if(root.activeElement?.tagName==='INPUT'&&type==='keydown'){
+   if(e.key==='Enter')$('go').click();
+   return;
+  }
   if(root.activeElement?.tagName==='SELECT'&&['Space','ArrowUp','ArrowDown'].includes(e.code)&&type==='keydown')return;
   if(root.querySelector('[data-code="'+e.code+'"]')){
    e.preventDefault();if(type==='keydown')keys.add(e.code);else keys.delete(e.code);
@@ -93,7 +125,15 @@ export function openNavigation({mission,onClose}){
   target.blur();
  };
  sys.onchange();target.value=f.target;target.onchange();
- $('go').onclick=()=>engage(f,body(target.value),positionKm(target.value));
+ $('go').onclick=()=>{
+  if(!settings(draft()).valid){
+   $('error').textContent='Speed 1–299792 km/s or Auto. Warp 1–10⁹.';
+   return;
+  }
+  $('error').textContent='';
+  root.activeElement?.blur();
+  engage(f,body(target.value),positionKm(target.value),draft());
+ };
  $('manual').onclick=()=>release(f);
  $('aim').onclick=()=>{release(f);f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]))};
  document.addEventListener('visibilitychange',()=>{
@@ -127,9 +167,13 @@ export function openNavigation({mission,onClose}){
   renderer.render(scene,camera);
   }else chart(canvas,rows,f);
   const b=body(f.target);
+  const plan=flightPlan(f,selected.body,get(selected.body.id),draft());
+  drawTrajectory(plot,plan);
+  $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
+  $('summary').textContent='ETA '+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\nFlown  '+dist(plan.coveredKm);
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
-   :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'');
+   :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
   root.querySelector('progress').value=f.route?f.route.t/f.route.duration:f.lock?1:0;
   $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
