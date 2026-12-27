@@ -178,3 +178,10 @@ Also listens for the native active canvas WebGL context-lost event once, releasi
 Interior-only conservative depth summary: 65 alternating paired source frames, exact image SHA256 and counts; median72.10 to53.20ms, mean75.25 to61.27ms, p90 103.88 to97.76ms. 469,330 proven hidden triangles skipped, 10/13 pose medians improved, some individual views slower/noisy. 500 mixed draw fixtures, 15 adversarial interior and five unchanged exterior frames passed. No quality reduction, gameplay change or actual device FPS guarantee.
 
 0.10.52.4 scope: suit breathing mix only; deterministic loop, mix, master volume and mute/pause/resume regression.
+
+### 0.10.55.4 targeted checks
+
+- PASS: registered north-up texture orientation (225 Earth source samples, mean absolute RGB error 38.837 to 0; Mercury independently tested against the same scoped sampling convention). No source mesh or texture bytes changed.
+- PASS: actual surface-authority and console tests, including cross-body preview, clearance hold, in-flight load authorization loss, retry, correct selected-world progress and sources.
+- PASS: Earth and Mercury native measured terrain collision, movement and beacon return, actual surface/atlas context, original carrier anchor; Mercury both source LODs.
+- PASS: 120 software pixel-buffer comparisons with moving markers in 256×256 and 540×360 map sizes. Static repaint excludes 1,050/3,482/14,162 rectangle operations for Earth, Mercury low/high after first paint. Resize/replacement, fallback and cache eviction tests pass. Live browser and separate physical-device FPS verification remain distinct from this controlled test.

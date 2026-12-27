@@ -1,0 +1,22 @@
+// Local game UI authorization only. Never changes flight, course or lock.
+const SOLID=new Set(['mercury','venus','earth','mars','moon','pluto']);
+export function canSurveyBody(id){return SOLID.has(id);}
+export function arrivedSurveyBody(f,id){
+ return canSurveyBody(id)&&!!f&&f.lock===id&&f.target===id&&f.phase==='Station keeping'&&!f.route;
+}
+export function surveyPanelState(f,selected,bodyName=id=>id){
+ const preview=selected!==f?.target,eligible=arrivedSurveyBody(f,selected);
+ // The progress bar belongs to the selected card, not a different prior arrival.
+ const route=f?.route;
+ const progress=preview?0:route&&Number.isFinite(route.t)&&Number.isFinite(route.duration)&&route.duration>0?Math.min(1,Math.max(0,route.t/route.duration)):f?.lock===f?.target&&f?.phase==='Station keeping'?1:0;
+ const current=f?.target,selectedName=bodyName(selected);
+ const hint=preview?(arrivedSurveyBody(f,current)?'Preview only. Select '+bodyName(current)+' to survey the current locked world, or engage a new course.':'Preview only. Surface survey requires arrival and station keeping at the selected world.'):eligible?'Station keeping confirmed at '+selectedName+'. Deploy its local survey.':!canSurveyBody(selected)?'No local solid-surface survey is available for '+selectedName+'.':'Surface survey becomes available after arrival and station keeping at '+selectedName+'.';
+ return {eligible,preview,progress,hint,label:'Deploy '+selectedName+' surface survey'};
+}
+export function registeredSurveyInfo(profile){
+ const t=profile?.terrain;
+ if(!(t?.registered===true||t?.measured===true&&t?.georeferenced===true))return '';
+ const name=t.sourceLabel||t.name;
+ const local=profile.surface?.localTerrain||profile.surface?.terrainProvenance||profile.provenance?.localTerrain;
+ return ['Registered local survey: '+(name||'measured local terrain'),local].filter(Boolean).join(' · ');
+}

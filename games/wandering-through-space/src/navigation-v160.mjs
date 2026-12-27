@@ -1,3 +1,4 @@
+import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo} from './planet-survey-authorization-v171.mjs';
 import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
 import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -54,8 +55,9 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
  const f=mission.astraNavigation;
  const plot=$('course').getContext('2d');
  const altitude=document.createElement('label');altitude.innerHTML='Arrival altitude km<input type="number" id="altitude" min="1.5" max="1000000000" step="any" placeholder="Automatic stand-off" inputmode="decimal">';$('inputs').after(altitude);
- const surface=document.createElement('button');surface.id='surface';surface.textContent='Deploy surface survey';surface.hidden=true;$('go').after(surface);
- surface.onclick=()=>{const id=f.target;close();onSurface?.(id);};
+ const surface=document.createElement('button');surface.id='surface';surface.textContent='Deploy surface survey';surface.hidden=true;const surveyHint=document.createElement('p');surveyHint.id='surface-hint';surveyHint.hidden=!onSurface;$('go').after(surface,surveyHint);
+ const syncSurvey=()=>{const p=surveyPanelState(f,$('target').value,id=>body(id)?.name||id);surface.hidden=!onSurface||!p.eligible;surface.disabled=!p.eligible;surface.textContent=p.label;if(surveyHint.textContent!==p.hint)surveyHint.textContent=p.hint;const progress=root.querySelector('progress');progress.value=p.progress;progress.setAttribute('aria-label',p.preview?'Selected destination preview; no course engaged':'Selected destination course progress');};
+ surface.onclick=()=>{const id=$('target').value;if(!onSurface||!arrivedSurveyBody(f,id)){syncSurvey();return;}close();onSurface(id);};
  $('speed').value=f.speed||'';$('warp').value=f.warp||1;$('altitude').value=f.arrivalAltitudeKm??'';
  const draft=()=>({speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('warp').value,arrivalAltitudeKm:$('altitude').validity.badInput?NaN:$('altitude').value});
  if(pilot){
@@ -130,10 +132,11 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
   if(PLANET_ASSET_IDS.includes(b.id))loadPlanetModule(b.id).then(({profile:p,sampleWeather})=>{
    if(closed||target.value!==b.id)return;const w=sampleWeather({timeSeconds:0,latitudeDeg:0,longitudeDeg:0});
    const surface=p.hasSolidSurface===false||p.landable===false?'Atmospheric observation · no solid landing surface':'Rock, ice or ocean surface';
-   $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',p.surface?.geography||p.surface?.kind||p.surface?.type||'',(w.temperatureKind||'Reference temperature')+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
+   const local=registeredSurveyInfo(p),global=p.surface?.geography||p.surface?.kind||p.surface?.type||'';
+   $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',local&&global?'Global reference: '+global:global,local,(w.temperatureKind||'Reference temperature')+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
    $('credits').href=new URL('../assets/planetary/SOURCES.md',import.meta.url).href;
   }).catch(()=>{});
-  target.blur();
+  syncSurvey();target.blur();
  };
  sys.onchange();target.value=f.target;target.onchange();
  $('go').onclick=()=>{
@@ -183,11 +186,10 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
   drawTrajectory(plot,plan);
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
   $('summary').textContent='ETA '+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\nFlown  '+dist(plan.coveredKm);
-  surface.hidden=!onSurface||!f.lock||!['mercury','venus','earth','mars','moon','pluto'].includes(f.target);
+  syncSurvey();
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
    :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
-  root.querySelector('progress').value=f.route?f.route.t/f.route.duration:f.lock?1:0;
   $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
   drawRadar(ctx,rows,selected,f,now);

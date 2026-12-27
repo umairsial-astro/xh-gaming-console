@@ -1,10 +1,11 @@
+import {drawSurveyMap} from './planet-survey-map-raster-v172.mjs';
+import {arrivedSurveyBody,canSurveyBody} from './planet-survey-authorization-v171.mjs';
 import {applyPlanetSurfaceMapUI} from './planet-surface-map-ui-v169.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {loadPlanetModule,loadModel,releaseModel} from './planetary-assets-v168.mjs';
 import {terrainHeightfield} from './planet-heightfield-v168.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),write=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s;};
-const SOLID=new Set(['mercury','venus','earth','mars','moon','pluto']);
 const SKY={mercury:0,moon:0,pluto:0x030508,mars:0x91735e,venus:0x9a824d,earth:0x7fadc5};
 const NIGHT={mercury:0,moon:0,pluto:0x010204,mars:0x050406,venus:0x080605,earth:0x030711};
 const TAU=Math.PI*2,RAD=Math.PI/180,WEATHER_INTERVAL=.25;
@@ -137,7 +138,7 @@ function moveSurface(v,x,z,stepHeight){
  const floor=v.field.heightAt(x,z),current=v.field.heightAt(v.position.x,v.position.z);
  if(Number.isFinite(floor)&&floor-current<stepHeight){v.position.x=x;v.position.z=z;return true;}return false;
 }
-export function canSurveySurface(id){return SOLID.has(id);}
+export function canSurveySurface(id){return canSurveyBody(id);}
 export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)return;const p=v.profile,q=v.weather,near=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5;
  applyPlanetSurfaceMapUI(w);
  const geo=v.measured?v.field.geoAt?.(v.position.x,v.position.z):null,loc=v.field.siteName||p.name,precision=Math.max(1,Math.min(5,Math.trunc(v.field.coordinatePrecision??4))),coord=geo&&Number.isFinite(geo.latitudeDeg)&&Number.isFinite(geo.longitudeDeg)?(v.field.coordinateText?.(v.position.x,v.position.z)||Math.abs(geo.latitudeDeg).toFixed(precision)+'°'+(geo.latitudeDeg<0?'S':'N')+' / '+Math.abs(geo.longitudeDeg).toFixed(precision)+'°'+(geo.longitudeDeg<0?'W':'E')):null;
@@ -153,7 +154,8 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
 function returnMarker(position){const g=new T.Group();g.name='Survey return beacon';g.position.copy(position);const metal=new T.MeshStandardMaterial({color:0xd9dde1,metalness:.6,roughness:.35}),light=new T.MeshBasicMaterial({color:0xf8fafc});
  const mast=new T.Mesh(new T.CylinderGeometry(.035,.055,2,8),metal);mast.position.y=1;g.add(mast);const lamp=new T.Mesh(new T.SphereGeometry(.12,12,8),light);lamp.position.y=2.1;g.add(lamp);const circle=new T.Mesh(new T.TorusGeometry(1.15,.025,5,48),light);circle.rotation.x=Math.PI/2;circle.position.y=.055;g.add(circle);return g;}
 export async function deployPlanetSurface(w,id){
- if(w.disposed||w.overlay||!canSurveySurface(id)||!w.m.astraNavigation?.lock)return false;
+ if(w.disposed||w.overlay||w.planetSurface?.active)return false;
+ if(!arrivedSurveyBody(w.m.astraNavigation,id)){w.onNotice('Surface survey requires arrival and station keeping at the requested world.');return false;}
  const token=Symbol(id);w._surfaceLoadToken=token;w.release();w.overlay='planet-loading';w.onNotice('Preparing '+id+' terrain and surface instruments…');let root,scene;
  try{const module=await loadPlanetModule(id),p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
   let field,measuredSource=false,sourceLabel=null;
@@ -163,6 +165,7 @@ export async function deployPlanetSurface(w,id){
    measuredSource=true;sourceLabel=prepared.sourceLabel||field.sourceLabel||null;
   }else{root=await loadModel(p.terrainUrl);if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3());root.position.sub(new T.Vector3(center.x,box.min.y,center.z));root.updateMatrixWorld(true);field=terrainHeightfield(root,w.software?112:176);}
   if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}
+  if(!arrivedSurveyBody(w.m.astraNavigation,id))throw Error('Station-keeping authorization changed while terrain was loading');
   const sky=new T.Color(SKY[id]);scene=new T.Scene();scene.background=sky;
   const direction=new T.Vector3(),sun=new T.DirectionalLight(id==='venus'?0xffe5b5:0xfff5e5,0),ambient=new T.HemisphereLight(id==='earth'?0xc0d9ec:0xe7d8ca,0x17191c,.1);
   scene.add(root,sun,ambient);scene.userData.sunDirection=direction;scene.userData.sky={zenith:sky,horizon:sky.clone(),ground:sky.clone().multiplyScalar(.5),day:1,direction};
@@ -203,4 +206,4 @@ export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)retu
  if(w.stage?.host){w.stage.host.dataset.interior='planet-surface';w.stage.host.dataset.surfaceBody=v.id;w.stage.host.dataset.surfaceModel='v168';}return true;}
 export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
 export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
-export function surfaceMap(w,canvas){const v=w.planetSurface;if(!v?.active||!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;const f=v.field,n=f.resolution,W=canvas.width,H=canvas.height;ctx.fillStyle='#111315';ctx.fillRect(0,0,W,H);let lo=Infinity,hi=-Infinity;for(const y of f.grid)if(Number.isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y);}for(let z=0;z<n;z+=2)for(let x=0;x<n;x+=2){const y=f.grid[z*n+x];if(!Number.isFinite(y))continue;const l=30+Math.round(145*(y-lo)/Math.max(1,hi-lo));ctx.fillStyle=`rgb(${l},${l},${l})`;ctx.fillRect(x/n*W,z/n*H,Math.ceil(W/n*2),Math.ceil(H/n*2));}const mark=(p,color,r)=>{const x=(p.x-f.bounds.min.x)/f.size.x*W,z=(p.z-f.bounds.min.z)/f.size.z*H;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);ctx.fill();};mark(v.anchor,'#aab2ba',5);mark(v.position,'#ffffff',3);}
+export function surfaceMap(w,canvas){return drawSurveyMap(w.planetSurface,canvas);}

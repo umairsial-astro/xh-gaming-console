@@ -42,12 +42,12 @@ export function chooseMip(tex,a,b,c,k=3){
  return tex.levelViews?tex.levelViews[level]:{...tex.levels[level],repeatS:tex.repeatS,repeatT:tex.repeatT};
 }
 function filteredChannel(tex,u,v,ch){
- const w=tex.width,h=tex.height,x=u*w-.5,y=(1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
+ const w=tex.width,h=tex.height,x=u*w-.5,y=(tex.sourceTopUV?v:1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
  const x0=wrap(ix,w,tex.repeatS),x1=wrap(ix+1,w,tex.repeatS),y0=wrap(iy,h,tex.repeatT),y1=wrap(iy+1,h,tex.repeatT),a=(y0*w+x0)*4+ch,b=(y0*w+x1)*4+ch,c=(y1*w+x0)*4+ch,e=(y1*w+x1)*4+ch;
  return (d[a]+(d[b]-d[a])*fx)*(1-fy)+(d[c]+(d[e]-d[c])*fx)*fy;
 }
 function filteredRGB(tex,u,v,out){
- const w=tex.width,h=tex.height,x=u*w-.5,y=(1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
+ const w=tex.width,h=tex.height,x=u*w-.5,y=(tex.sourceTopUV?v:1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
  const x0=wrap(ix,w,tex.repeatS),x1=wrap(ix+1,w,tex.repeatS),y0=wrap(iy,h,tex.repeatT),y1=wrap(iy+1,h,tex.repeatT),a=(y0*w+x0)*4,b=(y0*w+x1)*4,c=(y1*w+x0)*4,e=(y1*w+x1)*4;
  for(let j=0;j<3;j++)out[j]=(d[a+j]+(d[b+j]-d[a+j])*fx)*(1-fy)+(d[c+j]+(d[e+j]-d[c+j])*fx)*fy;
  return out;
@@ -100,7 +100,7 @@ export class DepthBuffer {
     if(u<-eps||v<-eps||u+v>1+eps||clip&&clipMode===1&&!clip[idx])continue;const q=q0+q1*u+q2*v,depthQ=clip&&clipMode===0&&clip[idx]?Math.min(q,1e-9):q;if(depthQ<=z[idx]||q<=0)continue;
     const d=1/q,atten=clamp((a[8]+f1*u+f2*v)*d,0,1),clear=1-atten;
     let pixelAlpha=alpha*(clip&&clipMode===1?clip[idx]/255:1),r=(a[5]+r1*u+r2*v)*d,g=(a[6]+g1*u+g2*v)*d,bv=(a[7]+b1*u+b2*v)*d;
-    if(td){const U=(a[3]+u1*u+u2*v)*d,V=(a[4]+v1*u+v2*v)*d,xx=wrap(Math.floor(U*tw),tw,s),yy=wrap(Math.floor((1-V)*th),th,t),k=(yy*tw+xx)*4;
+    if(td){const U=(a[3]+u1*u+u2*v)*d,V=(a[4]+v1*u+v2*v)*d,xx=wrap(Math.floor(U*tw),tw,s),yy=wrap(Math.floor((tex.sourceTopUV?V:1-V)*th),th,t),k=(yy*tw+xx)*4;
      // Last source layers can be exactly opaque. Read them first; do not
      // sample buried basemap/atlas texels that mathematically contribute zero.
      let localPixel=null,regionalPixel=null,localAlpha=0,regionalAlpha=0;
@@ -116,7 +116,7 @@ export class DepthBuffer {
      const nearFilter=receiver&&tex.cpuTerrainNear&&d<1.35&&tw>=128&&this.nearFilterBudget>0;if(tex.orbitalBilinear||nearFilter){if(nearFilter)this.nearFilterBudget--;const rgb=filteredRGB(tex,U,V,this.rgb0);cr=rgb[0];cg=rgb[1];cb=rgb[2];}
      }
      if(atlas){const a=atlas.mix;if(a>.005){const rgb=filteredRGB(t2,atlas.u,atlas.v,this.rgb1);cr+=(rgb[0]-cr)*a;cg+=(rgb[1]-cg)*a;cb+=(rgb[2]-cb)*a;}}
-     else if(td2&&(!t2.moonMicroDetail||d<28)){const weight=clamp((a[11]+m1*u+m2*v)*d,0,1);if(weight>.005){const U2=(a[9]+uu1*u+uu2*v)*d,V2=(a[10]+vv1*u+vv2*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;
+     else if(td2&&(!t2.moonMicroDetail||d<28)){const weight=clamp((a[11]+m1*u+m2*v)*d,0,1);if(weight>.005){const U2=(a[9]+uu1*u+uu2*v)*d,V2=(a[10]+vv1*u+vv2*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((t2.sourceTopUV?V2:1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;
       let sr=td2[j],sg=td2[j+1],sb=td2[j+2];if(t2.orbitalBilinear){const rgb=filteredRGB(t2,U2,V2,this.rgb1);sr=rgb[0];sg=rgb[1];sb=rgb[2];}
       if(t2.moonMicroDetail){const t=clamp((d-3)/25,0,1),detail=1-t*t*(3-2*t),factor=1+clamp((sr/255-.4862745)*1.25,-.37,.37)*detail;sr=cr*factor;sg=cg*factor;sb=cb*factor;}else if(t2.terrainOpticalDetail&&d<100){const t=clamp((d-12)*.011363636363636364,0,1),detail=1-t*t*(3-2*t);sr+=(cr*clamp(sr/153.7,.56,1.58)-sr)*detail;sg+=(cg*clamp(sg/125.8,.56,1.58)-sg)*detail;sb+=(cb*clamp(sb/94.5,.56,1.58)-sb)*detail;}
       cr+=(sr-cr)*weight;cg+=(sg-cg)*weight;cb+=(sb-cb)*weight;}}
@@ -170,7 +170,7 @@ export class SoftwareRaster {
  constructor(){this.maps=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
  texture(map){if(!map?.image)return null;let cached=this.maps.get(map);if(cached?.version===map.version)return cached;
   try{const img=map.image;let data,w,h;if(img.data){w=img.width;h=img.height;data=img.data;}else{const c=document.createElement('canvas');const cap=map.userData?.marsAtlas?2048:1024;w=c.width=Math.min(cap,img.width);h=c.height=Math.min(cap,img.height);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);data=ctx.getImageData(0,0,w,h).data;}
-   let opaque=true;for(let i=3;i<data.length;i+=4)if(data[i]!==255){opaque=false;break;}cached={data,width:w,height:h,opaque,marsAtlas:!!map.userData?.marsAtlas,orbitalBilinear:!!map.userData?.orbitalBilinear,cpuTerrainNear:!!map.userData?.cpuTerrainNear,terrainOpticalDetail:!!map.userData?.terrainOpticalDetail,moonMicroDetail:!!map.userData?.moonMicroDetail,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,opaque,orbitalBilinear:cached.orbitalBilinear,cpuTerrainNear:cached.cpuTerrainNear,terrainOpticalDetail:cached.terrainOpticalDetail,moonMicroDetail:cached.moonMicroDetail}));}this.maps.set(map,cached);return cached;
+   let opaque=true;for(let i=3;i<data.length;i+=4)if(data[i]!==255){opaque=false;break;}cached={data,width:w,height:h,opaque,marsAtlas:!!map.userData?.marsAtlas,orbitalBilinear:!!map.userData?.orbitalBilinear,cpuTerrainNear:!!map.userData?.cpuTerrainNear,terrainOpticalDetail:!!map.userData?.terrainOpticalDetail,moonMicroDetail:!!map.userData?.moonMicroDetail,sourceTopUV:!!map.userData?.sourceTopUV,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,opaque,orbitalBilinear:cached.orbitalBilinear,cpuTerrainNear:cached.cpuTerrainNear,terrainOpticalDetail:cached.terrainOpticalDetail,moonMicroDetail:cached.moonMicroDetail,sourceTopUV:cached.sourceTopUV}));}this.maps.set(map,cached);return cached;
   }catch{return null;}
  }
  activeTriangles(o,viewProjection){
