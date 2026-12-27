@@ -188,7 +188,9 @@ SurfaceWorld.prototype.bind = function (...args) {
                 print("keyboard aligned with lift door",pose,flush=True)
                 return
             page.keyboard.press("s" if error>0 else "w",delay=pulse)
-            moved=abs(page.evaluate("globalThis.__crewQaWorld.m.crewLocation.z")-pose["z"])
+            after=page.evaluate("globalThis.__crewQaWorld.m.crewLocation")
+            assert after and after["area"]=="passage",("keyboard alignment crossed native threshold",after)
+            moved=abs(after["z"]-pose["z"])
             if moved<.002:pulse=min(400,pulse*2)
             elif moved>.35:pulse=max(60,pulse//2)
         raise AssertionError(("real-key doorway alignment",pose))

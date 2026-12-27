@@ -173,4 +173,3 @@ test('a saved moving lift uses the native clock and freezes during overlays and 
   visible(true);
  }finally{w.destroy();rafs.clear();document.hidden=false;}
 });
-

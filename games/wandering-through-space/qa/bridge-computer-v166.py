@@ -108,6 +108,7 @@ SurfaceWorld.prototype.bind = function (...args) {
             key=('d' if error>0 else 'a') if axis=='x' else ('s' if error>0 else 'w')
             page.keyboard.press(key,delay=pulse)
             after=page.evaluate('globalThis.__crewQaWorld.m.crewLocation')
+            assert after and after['area']=='passage',('keyboard alignment crossed native threshold',after)
             moved=abs(after[axis]-pose[axis])
             if moved<.002:pulse=min(400,pulse*2)
             elif moved>.35:pulse=max(60,pulse//2)
