@@ -39,6 +39,6 @@ export function createMercurySurveyField(root,sourceGrid,lod='low'){
 }
 export async function loadNathairSurveyTerrain({software=false,quality='balanced',loadModel,releaseModel,fetchImpl=globalThis.fetch}={}){
  const lod=software||quality==='low'?'low':'high';let root=null;
- try{const response=await fetchImpl(asset('source-grid.f32'));if(!response.ok)throw Error('Nathair source grid unavailable');const grid=decodeNathairGrid(await response.arrayBuffer());root=await loadModel(asset('terrain-'+lod+'.glb'));const field=createMercurySurveyField(root,grid,lod);root.name='Nathair Facula · NASA PDS registered relief';root.traverse(o=>{if(o.isMesh&&o.material?.map)o.material.map.userData.sourceTopUV=true;});return {root,field,measured:true,sourceLabel:field.sourceLabel};}
+ try{const response=await fetchImpl(asset('source-grid.f32'));if(!response.ok)throw Error('Nathair source grid unavailable');const grid=decodeNathairGrid(await response.arrayBuffer());root=await loadModel(asset('terrain-'+lod+'.glb'));const field=createMercurySurveyField(root,grid,lod);root.name='Nathair Facula · NASA PDS registered relief';root.traverse(o=>{if(o.isMesh&&o.material?.map){o.material.map.userData.sourceTopUV=true;o.material.map.userData.orbitalBilinear=true;}});return {root,field,measured:true,sourceLabel:field.sourceLabel};}
  catch(error){if(root)releaseModel?.(root);throw error;}
 }

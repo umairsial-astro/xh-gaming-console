@@ -1,0 +1,431 @@
+{
+  "schema": "xh-horizons-small-bodies-v183",
+  "source": "NASA/JPL Horizons API v1.2; computed small-body solutions",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric Sun body center (10); Ecliptic of J2000.0 ICRF; km and km/s",
+  "startMs": 1798243200000,
+  "endMs": 1798848000000,
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 21600,
+  "count": 29,
+  "holdoutMetrics": {
+    "ceres": {
+      "count": 28,
+      "max3dKm": 0.00013495092233932146,
+      "rms3dKm": 2.5537099596558936e-05
+    },
+    "vesta": {
+      "count": 28,
+      "max3dKm": 0.00012768900256532732,
+      "rms3dKm": 2.4154308380597726e-05
+    },
+    "pallas": {
+      "count": 28,
+      "max3dKm": 0.00013685608050212876,
+      "rms3dKm": 2.591838492712463e-05
+    },
+    "eris": {
+      "count": 28,
+      "max3dKm": 1.7066507499860077e-05,
+      "rms3dKm": 5.1261974689345195e-06
+    },
+    "haumea": {
+      "count": 28,
+      "max3dKm": 2.6178316557523354e-05,
+      "rms3dKm": 5.113508841878704e-06
+    },
+    "makemake": {
+      "count": 28,
+      "max3dKm": 2.7426428163088837e-05,
+      "rms3dKm": 5.304095784570225e-06
+    }
+  },
+  "physical": {
+    "ceres": {
+      "object": {
+        "orbit_id": "48",
+        "des": "1",
+        "fullname": "1 Ceres (A801 AA)",
+        "orbit_class": {
+          "name": "Main-belt Asteroid",
+          "code": "MBA"
+        },
+        "pha": false,
+        "prefix": null,
+        "kind": "an",
+        "spkid": "20000001",
+        "shortname": "1 Ceres",
+        "neo": false
+      },
+      "orbit": {
+        "orbit_id": "48",
+        "epoch": "2461200.5",
+        "condition_code": "0",
+        "data_arc": "9520",
+        "first_obs": "1995-01-05",
+        "last_obs": "2021-01-28"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1&full-prec=1",
+      "diameter": {
+        "notes": null,
+        "title": "diameter",
+        "desc": "effective body diameter",
+        "units": "km",
+        "sigma": "0.2",
+        "ref": "Nature vol. 537, pp515-517 (22 September 2016)",
+        "value": "939.4",
+        "name": "diameter"
+      },
+      "extent": {
+        "value": "964.4 x 964.2 x 891.8",
+        "name": "extent",
+        "sigma": "0.2 x 0.2 x 0.2",
+        "units": "km",
+        "ref": "Nature vol. 537, pp515-517 (22 September 2016)",
+        "desc": "tri(or bi)-axial body dimensions",
+        "title": "extent",
+        "notes": "fit w.r.t. center of mass and in body-fixed frame"
+      },
+      "rotation": {
+        "desc": "body rotation period (synodic)",
+        "title": "rotation period",
+        "notes": "derived from published value: 952.1532 +/- 0.0001 deg./day",
+        "value": "9.074170",
+        "name": "rot_per",
+        "sigma": "0.000001",
+        "units": "h",
+        "ref": "Nature vol. 537, pp515-517 (22 September 2016)"
+      }
+    },
+    "vesta": {
+      "object": {
+        "pha": false,
+        "kind": "an",
+        "orbit_id": "36",
+        "fullname": "4 Vesta (A807 FA)",
+        "orbit_class": {
+          "code": "MBA",
+          "name": "Main-belt Asteroid"
+        },
+        "des": "4",
+        "shortname": "4 Vesta",
+        "spkid": "20000004",
+        "prefix": null,
+        "neo": false
+      },
+      "orbit": {
+        "orbit_id": "36",
+        "epoch": "2461200.5",
+        "condition_code": "0",
+        "data_arc": "25743",
+        "first_obs": "1950-09-23",
+        "last_obs": "2021-03-17"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&full-prec=1",
+      "diameter": {
+        "units": "km",
+        "value": "522.77",
+        "sigma": "0.1",
+        "notes": null,
+        "ref": "Park, R.S. et al. 2025, Nat Astron, DOI: 10.1038/s41550-025-02533-7",
+        "desc": "effective body diameter",
+        "name": "diameter",
+        "title": "diameter"
+      },
+      "extent": {
+        "title": "extent",
+        "name": "extent",
+        "ref": "Park, R.S. et al. 2025, Nat Astron, DOI: 10.1038/s41550-025-02533-7",
+        "desc": "tri(or bi)-axial body dimensions",
+        "notes": null,
+        "units": "km",
+        "sigma": "0.1 x 0.1 x 0.1",
+        "value": "569.24 x 554.48 x 452.66"
+      },
+      "rotation": {
+        "title": "rotation period",
+        "name": "rot_per",
+        "desc": "body rotation period (synodic)",
+        "ref": "Park, R.S. et al. 2025, Nat Astron, DOI: 10.1038/s41550-025-02533-7",
+        "notes": "Rotation rate (deg/day): 1617.33312922 +/- 0.00000013",
+        "value": "5.3421276322",
+        "sigma": "0.0000000004",
+        "units": "h"
+      }
+    },
+    "pallas": {
+      "object": {
+        "neo": false,
+        "kind": "an",
+        "des": "2",
+        "prefix": null,
+        "pha": false,
+        "orbit_class": {
+          "name": "Main-belt Asteroid",
+          "code": "MBA"
+        },
+        "spkid": "20000002",
+        "shortname": "2 Pallas",
+        "fullname": "2 Pallas (A802 FA)",
+        "orbit_id": "74"
+      },
+      "orbit": {
+        "orbit_id": "74",
+        "epoch": "2461200.5",
+        "condition_code": "0",
+        "data_arc": "80828",
+        "first_obs": "1804-08-27",
+        "last_obs": "2025-12-14"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2&phys-par=1&full-prec=1",
+      "diameter": {
+        "notes": null,
+        "sigma": "6",
+        "ref": "Marsset et al., Nature Astronomy 4, 569-576 (2020)",
+        "desc": "effective body diameter",
+        "units": "km",
+        "name": "diameter",
+        "title": "diameter",
+        "value": "513"
+      },
+      "extent": {
+        "desc": "tri(or bi)-axial body dimensions",
+        "ref": "Marsset et al., Nature Astronomy 4, 569-576 (2020)",
+        "notes": null,
+        "sigma": "12",
+        "title": "extent",
+        "name": "extent",
+        "value": "568x532x448",
+        "units": "km"
+      },
+      "rotation": {
+        "notes": null,
+        "sigma": "0.000002",
+        "ref": "Carry et al., Icarus 205, 460-472 (2010)",
+        "desc": "body rotation period (synodic)",
+        "units": "h",
+        "name": "rot_per",
+        "title": "rotation period",
+        "value": "7.8132214"
+      }
+    },
+    "eris": {
+      "object": {
+        "shortname": "136199 Eris",
+        "des": "136199",
+        "orbit_id": "103",
+        "fullname": "136199 Eris (2003 UB313)",
+        "prefix": null,
+        "spkid": "20136199",
+        "orbit_class": {
+          "name": "TransNeptunian Object",
+          "code": "TNO"
+        },
+        "pha": false,
+        "kind": "an",
+        "neo": false
+      },
+      "orbit": {
+        "orbit_id": "103",
+        "epoch": "2461200.5",
+        "condition_code": "3",
+        "data_arc": "26089",
+        "first_obs": "1954-09-03",
+        "last_obs": "2026-02-06"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1&full-prec=1",
+      "diameter": null,
+      "extent": null,
+      "rotation": {
+        "sigma": null,
+        "name": "rot_per",
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "value": "25.9",
+        "desc": "body rotation period (synodic)",
+        "title": "rotation period",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Roe, H. G.; Pike, R.E.; Brown, M.E. (2008) Icarus 198, 459-464.]",
+        "units": "h"
+      },
+      "occultation": {
+        "type": "spherical fit diameter",
+        "diameterKm": 2326,
+        "diameterSigmaKm": 12,
+        "sourceRef": "Sicardy et al. Nature 478, 493\u2013496 (2011); reported radius 1163 \u00b16 km, doubled for diameter",
+        "sourceURL": "https://doi.org/10.1038/nature10550"
+      }
+    },
+    "haumea": {
+      "object": {
+        "kind": "an",
+        "fullname": "136108 Haumea (2003 EL61)",
+        "des": "136108",
+        "prefix": null,
+        "neo": false,
+        "spkid": "20136108",
+        "orbit_id": "132",
+        "orbit_class": {
+          "name": "TransNeptunian Object",
+          "code": "TNO"
+        },
+        "pha": false,
+        "shortname": "136108 Haumea"
+      },
+      "orbit": {
+        "orbit_id": "132",
+        "epoch": "2461200.5",
+        "condition_code": "1",
+        "data_arc": "25956",
+        "first_obs": "1955-03-22",
+        "last_obs": "2026-04-14"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1&full-prec=1",
+      "diameter": null,
+      "extent": null,
+      "rotation": {
+        "title": "rotation period",
+        "value": "3.9154",
+        "desc": "body rotation period (synodic)",
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "name": "rot_per",
+        "notes": "REFERENCE LIST:[Rabinowitz, D.L.; Barkume, K.; Brown, M.E.; Roe, H.; et al. (2006) Astrophys. J. 639, 1238-1251.], [Rabinowitz, D.L.; Schaefer, B.E.; Tourtellotte, S.W. (2007) Astron. J. 133, 26-43.], [Lellouch, E.; Kiss, C.; Santos-Sanz, P.; Muller, T.G.; et al. (2010) Astron. Astrophys. 518, L147.], [Thirouin, A.; Ortiz, J.L.; Duffard, R.; Santos-Sanz, P.; et al. (2010) Astron. Astrophys. 522, A93.], [Behrend, R. (2011) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Behrend, R. (2014) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Lockwood, A.C.; Brown, M.E.; Stansberry, J. (2014) Earth, Moon, and Planets 111, 127-37.], [Clark, M. (2016) Minor Planet Bull. 43, 2-5.], [Behrend, R. (2017) Observatoire de Geneve web site, http://obswww.unige.ch/~behrend/page_cou.html], [Ortiz, J.L.; Santos-Sanz, P.; Sicardy, B.; Benedetti-Rossi, G.; et al. (2017) Nature 550, 219-223.]",
+        "units": "h"
+      },
+      "occultation": {
+        "type": "instantaneous projected limb at 2017 occultation",
+        "projectedAxesKm": [
+          1704,
+          1138
+        ],
+        "projectedAxesSigmaKm": [
+          4,
+          26
+        ],
+        "sourceRef": "Ortiz et al. Nature (2017), multi-chord stellar occultation; instantaneous elliptical projected limb, not full triaxial volume",
+        "sourceURL": "https://doi.org/10.1038/nature24051"
+      }
+    },
+    "makemake": {
+      "object": {
+        "orbit_id": "130",
+        "spkid": "20136472",
+        "orbit_class": {
+          "code": "TNO",
+          "name": "TransNeptunian Object"
+        },
+        "pha": false,
+        "shortname": "136472 Makemake",
+        "kind": "an",
+        "fullname": "136472 Makemake (2005 FY9)",
+        "des": "136472",
+        "prefix": null,
+        "neo": false
+      },
+      "orbit": {
+        "orbit_id": "130",
+        "epoch": "2461200.5",
+        "condition_code": "1",
+        "data_arc": "25999",
+        "first_obs": "1955-01-29",
+        "last_obs": "2026-04-05"
+      },
+      "sourceURL": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1&full-prec=1",
+      "diameter": null,
+      "extent": null,
+      "rotation": {
+        "title": "rotation period",
+        "value": "22.8266",
+        "desc": "body rotation period (synodic)",
+        "sigma": null,
+        "ref": "LCDB (Rev. 2023-October); Warner et al., 2009",
+        "name": "rot_per",
+        "notes": "[Result based on less than full coverage, so that the period may be wrong by 30 percent or so.]  REFERENCE LIST:[Hromakina, T.A.; Belskaya, I.N.; Krugly, Yu.N.; Shevchenko, V.G.; et al. (2019) Astron. Astrophys. 625, A46.]",
+        "units": "h"
+      },
+      "occultation": {
+        "type": "projected axes in preferred 2011 occultation fit",
+        "projectedAxesKm": [
+          1502,
+          1430
+        ],
+        "projectedAxesSigmaKm": [
+          45,
+          9
+        ],
+        "sourceRef": "Ortiz et al. Nature 491,566\u2013569 (2012); preferred projected occultation fit, not full volume",
+        "sourceURL": "https://doi.org/10.1038/nature11597"
+      }
+    }
+  },
+  "products": {
+    "ceres": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%271%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "1 Ceres (A801 AA)               {source: JPL#48}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "51d167a1dfa31786d2f8d842f0c1c987a0ed0233baef1ff41bb334799424fae1",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "edfc3d1046e7175ea124ec8fedd2653a21a78f7bb3c22079d6e645559a66e73f",
+      "nodeSha256": "da44a52cbfc5cedf8b1b842dfe7b95e8012f77a8d407d205bc96bfd221939f9b",
+      "holdoutSha256": "901f8537253e77849359880034d80d941b821cb4870db637dffffc62f3b3c112"
+    },
+    "vesta": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%274%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "4 Vesta (A807 FA)               {source: JPL#36}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "e9312a96923ee97c04e41b1160369e93cbbe393312176601619315d0a2a7c8c9",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=4&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "ee327a32355d734d809e13d073b710097b3e88354a1a2c6f318ad9b754f6a298",
+      "nodeSha256": "1a71d5f7348b0ad90112872d86c11d5bc5c1738add7f62ca29218fc600090af9",
+      "holdoutSha256": "62af1354a4a34195eb08a5c7ad6f7e69b45b5f85c62d2c32e45f7167f3f6d66b"
+    },
+    "pallas": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%272%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "2 Pallas (A802 FA)              {source: JPL#74}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "8d2461e1168f1e9e8f46fcf950dc7cf5147bb5d597efd13e024b7c65407d288d",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "5a0c8fb17d91260c0f58a7364d0be210377bb0b3a6a5cc3779199ea0a72ab971",
+      "nodeSha256": "4ae5e48155826e031fad0abb7de68be4293bab82b48e8822d5f08dd7fb1f539f",
+      "holdoutSha256": "7b6bff6dd93b5a7e8a4f4c96d6001f737dd773c27e43e304cf9277697db0cc70"
+    },
+    "eris": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27136199%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "136199 Eris (2003 UB313)        {source: JPL#103}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "bfccd021c1481820fbf188b6f18cb3b2293114581b08d515ef6dda9cded7b9d0",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136199&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "71333f0cb8a7064baf8fde6e15f63e8777cac84db737284badfdfaad91e3c27d",
+      "nodeSha256": "06ee6dfc3a39b0acb6cfd2542d4935a0c0e52a921338d8703f20a73827095adc",
+      "holdoutSha256": "f82862ad3d935c2a703e3e9e0c35b00f33fbab18c2e1a15096f168f5937b68d8"
+    },
+    "haumea": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27136108%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "136108 Haumea (2003 EL61)       {source: JPL#132}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "95a5e8b5fe10735648488a4e11c303e6ef04c258df7bfd2a89c1778d8c8bcc74",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136108&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "96d76d7ac2b5e5768fa3e3ae1ea9d3eecf2d1923150ef2bfe8fa389d2c75da3e",
+      "nodeSha256": "128a3899afb1ae8fbf1794c4d85b26e530a33173e7d84f0acfb7e7fa10f1b654",
+      "holdoutSha256": "9cf218145ec1ee89ac50f516b76275c70059a2ea931e312da68e04e03aac707a"
+    },
+    "makemake": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27136472%3B%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%273+h%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "136472 Makemake (2005 FY9)      {source: JPL#130}",
+      "sourceCenter": "Sun (10)                        {source: DE441}",
+      "rawSha256": "3b60b5e2da56c06772d29b8aa53e25065a49ec3ff88139918f645ed99ec93ffc",
+      "physicalQuery": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=136472&phys-par=1&full-prec=1",
+      "physicalRawSHA256": "93a24a1776abd223b7cee13e8dfe74384d4a698b42c1438bd14e02c23564bf5e",
+      "nodeSha256": "15ca35a229038391d241a3de0d8819cb7e0401536041ce0793715618beeeba2c",
+      "holdoutSha256": "2f1cf3d729c544e46913683271371a5c64d589bfa5e6bafb6ad3068b8768d107"
+    }
+  },
+  "assetSHA256": "66cf8af0b127108523dcc15752ef9ea867cfbf2568a5fb740e6af5b371fe5966",
+  "limitations": [
+    "Computed Sun-centred geometric named-body positions, not seen-live objects or apparent sky. No light-time/aberration.",
+    "UTC to TDB approximate +69.184s; periodic relativistic time variation not represented.",
+    "Three-hour withheld source midpoint deviations are numerical interpolation tests only, not absolute ephemeris/orbital uncertainty. SBDB condition codes are supplied source quality indicators, not uncertainty kilometres at the selected date.",
+    "Out-of-coverage positions unavailable; never use an arbitrary belt anchor or invented orbit.",
+    "Orbital physical values are separately sourced and distinct from vector source. Haumea and Makemake projected axes do not establish actual volumetric mean diameter; marker size is symbolic."
+  ]
+}

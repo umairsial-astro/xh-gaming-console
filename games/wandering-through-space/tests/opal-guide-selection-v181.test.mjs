@@ -16,10 +16,11 @@ const stage=Object.create(render.RenderStage.prototype);let pixels=null,puts=0;c
 Object.assign(stage,{host,canvas,quality:'low',mode:'software',renderer:null,width:0,height:0,disposed:false,last:0,lastDrawAt:0,drawMs:0,drawFps:0,mapCache:new WeakMap(),ctx:{clearRect(){pixels=new Uint8ClampedArray(canvas.width*canvas.height*4);},getImageData(){return {data:pixels.slice(),width:canvas.width,height:canvas.height};},putImageData(im){pixels=im.data.slice();puts++;}}});
 const w=Object.create(ModelGuide.prototype);Object.assign(w,{host,stage,scene:new T.Scene(),camera:new T.PerspectiveCamera(38,1,.01,300),quality:'low',dead:false,token:0,rows:new Map(),photoCredit:new El(),sources:new El(),stats:new El(),planets:{clear(){}},applyFilters(){},updateTools(){},setStatus(text){this.testStatus=text;}});
 const count=()=>{let n=0;for(let i=3;i<(pixels?.length||0);i+=4)if(pixels[i])n++;return n;};const flush=t=>{now=t;const todo=[...frames.values()];frames.clear();for(const f of todo)f(now);};
+const details={scrollTop:88};w.info={querySelector:s=>s==='.object-info'?details:null};
 let oldMap=null,previous=null;
 for(const variant of ['exterior','contrast','exterior']){
  const before=puts;let disposed=0;if(oldMap)oldMap.addEventListener('dispose',()=>disposed++);
- await w.select(opal.NEPTUNE_OPAL_GUIDE.id,variant);if(oldMap)assert.equal(disposed,1);
+ await w.select(opal.NEPTUNE_OPAL_GUIDE.id,variant);assert.equal(details.scrollTop,oldMap?55:0);details.scrollTop=55;if(oldMap)assert.equal(disposed,1);
  assert.equal(puts,before+1);assert.equal(count(),0);assert.equal(w.testStatus,'');assert.match(caption.textContent,/Drag to rotate/);assert.equal(frames.size,1);w.draw();flush(now+8);assert.equal(puts,before+2);assert(count()>10000);assert.equal(frames.size,0);assert.equal(w.model.userData.neptuneOpalSource.view,variant==='contrast'?'archive-contrast':'source-reflectance');assert(!w.photoCredit.hidden);assert(w.photoCredit.children.some(x=>String(x.textContent).includes('dark slate north')));
  if(previous){let changed=0;for(let i=0;i<pixels.length;i+=4)if(previous[i]!==pixels[i]||previous[i+1]!==pixels[i+1]||previous[i+2]!==pixels[i+2])changed++;assert(changed>5000);}
  previous=pixels.slice();oldMap=w.model.children[0].material.map;console.log(variant,'native selected first frame',count(),'pixels; exact old texture disposal');now+=50;

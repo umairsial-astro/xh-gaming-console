@@ -14,7 +14,7 @@ export const cosmicSelection=id=>{const o=COSMIC_OBJECTS.find(x=>x.id===id);retu
 export const atlasSelection=(id,layer,jd)=>layer==='cosmic'?cosmicSelection(id):sourceAtlasSelection(id,layer,jd);
 export function compareAtlas(selected,mark,layer,jd){if(!mark||mark===selected)return null;const a=atlasSelection(selected,layer,jd),b=atlasSelection(mark,layer,jd);if(!a||!b)return null;
  if(layer==='cosmic')return {label:'Source distance ratio',value:(a.distanceM/b.distanceM).toPrecision(3)+'×',note:'Selected ÷ marked radial distance; not a separation or travel distance.'};
- if(!a.xyz||!b.xyz)return {label:'Comparison unavailable',value:'—',note:'Moon lacks an independent position in this catalog.'};
+ if(!a.xyz||!b.xyz)return {label:'Comparison unavailable',value:'—',note:'One or both objects have no dated position at the selected epoch.'};
  if(layer==='sky'){const dot=a.xyz.reduce((s,x,i)=>s+x*b.xyz[i],0);return {label:'Sky angular separation',value:(Math.acos(Math.max(-1,Math.min(1,dot)))*180/Math.PI).toFixed(2)+'°',note:'Static catalog sightline directions, not travel heading.'};}
  return {label:'Reference separation',value:displayDistance(Math.hypot(...a.xyz.map((x,i)=>x-b.xyz[i]))),note:layer==='solar'?(a.ephemerisSource==='horizons-dated'&&b.ephemerisSource==='horizons-dated'?'Dated NASA/JPL Horizons geometric centres; interpolation tested at midpoints. Not route distance.':'Approximate catalogue at selected date, outside source cache. Not route distance.'):'Approximate archive Cartesian separation; not route distance.'};
 }

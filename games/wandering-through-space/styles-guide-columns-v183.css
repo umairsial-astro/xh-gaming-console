@@ -1,0 +1,40 @@
+/* Object Library: the desktop archive is one bounded row, never a shared
+   scroller. The model list and details each keep their own scroll position;
+   the source viewer fits its actual available space without camera changes.
+   The separate atmosphere iframe and mobile stacked layout are unchanged. */
+@media (min-width:901px) and (min-height:541px){
+ #guide .guide-scroll:has(>.archive-body:not([hidden])){
+   overflow:clip;
+   padding-bottom:12px;
+ }
+ #guide .guide-scroll>.archive-body:not([hidden]){
+   height:100%;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;
+ }
+ #guide .archive-body>.guide-navigation{
+   min-height:0;overflow:hidden;
+ }
+ #guide .guide-navigation>.guide-filter{flex:0 0 auto}
+ #guide .guide-navigation>.object-list{
+   flex:1 1 0;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;
+ }
+ #guide .archive-body>.object-view{
+   display:flex;flex-direction:column;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ }
+ #guide .object-view>.model-host{flex:0 1 auto;min-height:120px}
+ #guide .object-view>:not(.model-host){flex:0 0 auto}
+ #guide .archive-body>.object-info{
+   min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ }
+}
+/* At narrow desktop widths keep enough actual center width for the existing
+   tools; at short desktop heights reclaim empty outer stage padding only. */
+@media (min-width:901px) and (max-width:1100px) and (min-height:541px){
+ #guide .guide-scroll>.archive-body:not([hidden]){
+   grid-template-columns:minmax(130px,145px) minmax(0,1fr) minmax(180px,200px);
+ }
+}
+@media (min-width:901px) and (min-height:541px) and (max-height:700px){
+ body[data-screen="guide"] .stage:has(#guide .archive-body:not([hidden])){
+   padding-block:12px;
+ }
+}

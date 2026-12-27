@@ -1,4 +1,5 @@
 // Educational atlas only. Current flight positionKm is intentionally unchanged.
+import {hasSmallBodyReference,smallBodyCenterAU,smallBodySourceSelection} from './small-body-atlas-v183.mjs';
 import {AU_M,ID_MAP,physicalSelection} from './astro-catalog-v105.mjs';
 import {positionKm} from './cosmos-data-v160.mjs';
 import {horizonsEclipticCenterKm,horizonsReferenceInfo,isHorizonsDate,HORIZONS_REFERENCE} from './solar-ephemeris-v176.mjs';
@@ -6,14 +7,15 @@ export const PLUTO_REFERENCE=Object.freeze({id:'pluto',name:'Pluto',kind:'dwarf 
 const extras={sol:{massKg:1.9884e30},moon:{massKg:7.346e22,equatorialGravityMps2:1.62}};
 export const atlasSolarEpochMs=jd=>(jd-2440587.5)*86400000;
 export function atlasSolarPositionAU(id,jd){
- const ms=atlasSolarEpochMs(jd),p=horizonsEclipticCenterKm(id,ms);
+ const ms=atlasSolarEpochMs(jd);if(hasSmallBodyReference(id))return smallBodyCenterAU(id,ms);const p=horizonsEclipticCenterKm(id,ms);
  if(p)return p.map(v=>v*1000/AU_M);
  // Match existing game's labelled approximate catalogue when dated source not available.
  const [x,y,z]=positionKm(id,ms);return [x,-z,y].map(v=>v*1000/AU_M);
 }
-export function atlasSolarSourceLabel(jd){return isHorizonsDate(atlasSolarEpochMs(jd))?'NASA/JPL Horizons · dated computed centre vectors':'Approximate catalogue · outside Horizons cache dates';}
+export function atlasSolarSourceLabel(jd){return isHorizonsDate(atlasSolarEpochMs(jd))?'NASA/JPL Horizons · dated geometric centres':'Approximate planetary catalogue · dated small bodies unavailable';}
 export function sourceAtlasSelection(id,layer,jd){
  if(layer!=='solar')return physicalSelection(id,layer,jd);
+ if(hasSmallBodyReference(id))return smallBodySourceSelection(id,atlasSolarEpochMs(jd));
  let object=id==='pluto'?PLUTO_REFERENCE:ID_MAP[id];
  if(!object||!HORIZONS_REFERENCE.ids.includes(id))return null;
  if(extras[id])object=Object.freeze({...object,...extras[id]});
