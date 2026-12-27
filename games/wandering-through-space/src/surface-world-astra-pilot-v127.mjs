@@ -1,3 +1,4 @@
+import {releaseStationExteriorTracking} from './astra-target-view-v190.mjs';
 import {drawAstraLocalChart,astraChartDescription} from './astra-local-chart-v153.mjs';
 import {astraDockInfo} from './astra-freelight-collision-v143.mjs';
 import {SurfaceWorld as Base} from './surface-world-ownership-v127.mjs';
@@ -23,7 +24,7 @@ export class SurfaceWorld extends Base{
  travelCommand(){if(this.activeAstra()){this.onNotice('Astra manual carrier flight. C toggles precision; T is Surveyor Drive/Travel.');return;}return super.travelCommand();}
  precisionCommand(){if(this.activeAstra()){this.onNotice(toggleAstraPrecision(this.m)?'Astra precision selected.':'Astra cruise selected.');this.updateHUD();return true;}return super.precisionCommand();}
  setStance(wanted){if(this.activeAstra())return wanted==='crouch'?this.precisionCommand():false;return super.setStance(wanted);}
- look(dx,dy){if(this.activeAstra()){if(!this.overlay)lookAstra(this.m,-dx*.003*(this.settings.sensitivity||1),dy*.003*(this.settings.sensitivity||1)*(this.settings.invertY?-1:1),this.settings.camera==='third-person');return;}return super.look(dx,dy);}
+ look(dx,dy){if(this.activeAstra()){if(!this.overlay){if(dx||dy)releaseStationExteriorTracking(this);lookAstra(this.m,-dx*.003*(this.settings.sensitivity||1),dy*.003*(this.settings.sensitivity||1)*(this.settings.invertY?-1:1),this.settings.camera==='third-person');}return;}return super.look(dx,dy);}
  stepSimulation(input,dt){if(this.activeAstra()){if(!this.overlay&&this._carrierView)stepAstraPilot(this.m,input,dt);return null;}const e=super.stepSimulation(input,dt);if(e==='astra-undocked')placeAfterUndock(this.m);const contact=!!this.m.manualSpace?.astraContact&&!isCarrierVisit(this.m);if(contact&&!this._astraContactNotice){this.onNotice(this.m.manualSpace.astraRecovery?'Recovered from previous source hull overlap. Manual control retained.':'Astra hull clearance reached. Surveyor stopped; steer around to the aft docking approach.');}this._astraContactNotice=contact;return e;}
  frame(t){if(this.activeAstra()&&this._carrierView&&!this.overlay&&!document.hidden){let extra=extraManualSeconds(this.last,t),input=this.input();while(extra>1e-8){let dt=Math.min(extra,1/60);this.stepSimulation(input,dt);extra-=dt;}}return super.frame(t);}
  activeScene(){if(this.activeAstra()&&this._astraPilotVisual)return this._astraPilotVisual.space.scene;return super.activeScene();}

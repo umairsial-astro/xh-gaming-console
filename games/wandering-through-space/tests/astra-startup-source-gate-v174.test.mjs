@@ -28,7 +28,7 @@ if(typeof vm.SourceTextModule!=='function')test('VM exact-source startup tests',
 else{
 test('exact core/menu active gate wiring; real carrier class awaits current bridge after base sources, first frame only after native source',async()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),menu=readFileSync(new URL('../src/menu-v142.mjs',import.meta.url),'utf8'),core=readFileSync(new URL('../src/surface-world-core-mars-v125.mjs',import.meta.url),'utf8');
- assert.match(html,/<script type="module" src="src\/menu-v142.mjs"/);assert.match(menu,/created.sourceModelsReady/);assert.match(core,/this.sourceModelsReady=startWithSourceModels\(this,gate,required,start\)/);
+ assert.match(html,/<script type="module" src="src\/menu-v142\.mjs(?:\?rev=0\.10\.55\.\d+)?"/);assert.match(menu,/created.sourceModelsReady/);assert.match(core,/this.sourceModelsReady=startWithSourceModels\(this,gate,required,start\)/);
  const {World,calls}=await actualCarrierModule(),w=build(World,{carrierVisit:{mode:'carrier'},owner:'astra-walk',anchor:[1,2,3]});
  const before=JSON.stringify(w.m),base=deferred(),carrier=deferred();calls.next=carrier;
  const gate=showSourceGate(w);let frames=0;const startup=startWithSourceModels(w,gate,[base.promise],()=>{assert(w._carrierView.deck.userData.astra.loaded.has('control'));assert.equal(w.overlay,null);frames++;return true;});

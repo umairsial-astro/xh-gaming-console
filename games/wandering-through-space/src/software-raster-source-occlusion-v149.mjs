@@ -159,21 +159,39 @@ export function cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,interi
  out[2]=bb*diffuse+spec*(plastic+bb*metalSpec)+amount*(.20+bb*metal)+edgeSpec;
  return out;
 }
-// Source-only artistic exterior metal lighting: stronger directional
-// reflection, dark sky contribution and bounded low light (no texture).
+// Source-only exterior metal response: actual authored base/metal/roughness
+// with microfacet solar reflection and bounded artistic camera exposure.
+// No added textures, geometry, palette overrides or measured sky claim.
 export function cpuStationExteriorMetal(out,base,normal,view,sun,rough,metal,day,half,vcv){
  if(day<=.02)return cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,false,false,half,vcv);
  let br=0,bg=0,bb=0,blend=1;if(day<.25){cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,false,false,half,vcv);br=out[0];bg=out[1];bb=out[2];blend=clamp((day-.02)/.23,0,1);blend*=blend*(3-2*blend);}
  const nx=normal.x,ny=normal.y,nz=normal.z,vx=view.x,vy=view.y,vz=view.z;
  const nv=clamp(nx*vx+ny*vy+nz*vz,0,1),nl=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z);
- half.set(vx+sun.x,vy+sun.y,vz+sun.z).normalize();const nh=Math.max(0,nx*half.x+ny*half.y+nz*half.z);
- const rx=2*nv*nx-vx,ry=2*nv*ny-vy,rz=2*nv*nz-vz,
- reflection=Math.max(0,rx*sun.x+ry*sun.y+rz*sun.z),edge=1-nv,fres=edge*edge*edge;
- const diffuse=(.12+.08*day+.82*day*nl)*(1-.63*metal),
- spec=Math.pow(nh,Math.min(100,2/(rough*rough)))*(.18+1.3*metal)*day,
- broad=reflection*reflection*reflection*(.07+.22*day),sky=.035+.10*Math.max(0,ry),
- env=(sky+broad)*(.25+.62*metal)+.12*fres;
- for(let i=0;i<3;i++){const b=i===0?base.r*vcv.r:i===1?base.g*vcv.g:base.b*vcv.b;out[i]=b*(diffuse+metal*env)+spec*(.055*(1-metal)+b*metal)+env*.12;}
+ half.set(vx+sun.x,vy+sun.y,vz+sun.z).normalize();
+ const nh=Math.max(0,nx*half.x+ny*half.y+nz*half.z),vh=clamp(vx*half.x+vy*half.y+vz*half.z,0,1),alpha=rough*rough,a2=alpha*alpha,k=(rough+1)*(rough+1)/8,
+ den=nh*nh*(a2-1)+1,D=a2/(Math.PI*den*den),
+ Gv=nv/(nv*(1-k)+k),Gl=nl/(nl*(1-k)+k),
+ direct=Math.min(1.8,D*Gv*Gl/(4*Math.max(.04,nv)))*day*1.25;
+ const e=1-vh,fres=e*e*e*e*e,edge=1-nv,edgeF=edge*edge*edge;
+ const reflection=Math.max(0,((2*nv*nx-vx)*sun.x+(2*nv*ny-vy)*sun.y+(2*nv*nz-vz)*sun.z));
+ // Camera exposure compensation for the actual pale metal source in dark
+ // space. Neutral broad reflection is an artistic readability approximation,
+ // not a fabricated reflection map or physically measured environmental light.
+ const cameraShadow=clamp(.5-.5*(vx*sun.x+vy*sun.y+vz*sun.z),0,1),exposure=1.05+.50*cameraShadow*cameraShadow;
+ const diffuse=(.22+.85*day*nl)*(1-metal),
+ // Preserve distinct coated white and conductive silver source factors.
+ // Lambert diffuse goes to the non-metal fraction; broad reflection
+ // follows the true solar direction and low environment term.
+ ambient=.045+.045*day,wide=reflection*reflection*reflection*(.12+.55*day),env=ambient+wide,
+ glancing=.12*edgeF;
+ for(let i=0;i<3;i++){
+  const b=i===0?base.r*vcv.r:i===1?base.g*vcv.g:base.b*vcv.b,f0=.04*(1-metal)+b*metal,F=f0+(1-f0)*fres;
+  const baseValue=b*diffuse+direct*F+env*f0+glancing*(.10+.90*f0);
+  // Bounded view exposure of this actual material, not a replacement colour.
+  // Retain local contrast and prevent metallic peaks clipping flat white.
+  const exposed=baseValue*exposure/(1+.20*baseValue);
+  const excess=Math.max(0,exposed-.65);out[i]=exposed<=.65?exposed:.65+.35*excess/(.35+excess);
+ }
  if(blend<1){out[0]=br+(out[0]-br)*blend;out[1]=bg+(out[1]-bg)*blend;out[2]=bb+(out[2]-bb)*blend;}
  return out;
 }

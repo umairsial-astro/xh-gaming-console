@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {frameStationWorld} from '../src/station-world-v168.mjs';import * as T from '../vendor/three/three.module.min.js';
+test('actual inactive crew deck frame retires source textures once after existing grace, no navigation, camera or renderer changes',()=>{
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(69,1,.045,700),m={carrierVisit:{mode:'carrier'},astraNavigation:{position:[10,20,30],target:'mars'}},host={dataset:{vehicleControlOwner:'astra-walk'}},before=JSON.stringify(m);let retires=0,activeReads=0;const sky={lastActiveAt:1000,streamSuspended:false,releaseStreamTextures(){retires++;}};
+ const w={m,camera,settings:{quality:'balanced'},software:true,crewDeck:{active:true},_carrierView:{deck:new T.Group()},_stationSkyViews:new Map([[scene,sky]]),stage:{host},activeScene(){activeReads++;throw Error('inactive crew must not render a station sky');}};
+ const previous=Date.now;try{Date.now=()=>5000;frameStationWorld(w);assert.equal(retires,0);Date.now=()=>9001;frameStationWorld(w);assert.equal(retires,1);assert(sky.streamSuspended);Date.now=()=>30000;frameStationWorld(w);assert.equal(retires,1);assert.equal(activeReads,0);assert.equal(JSON.stringify(m),before);assert.equal(host.dataset.vehicleControlOwner,'astra-walk');assert.deepEqual(camera.position.toArray(),[0,0,0]);}finally{Date.now=previous;}
+});
+test('actual top crew frame invokes inactive-source retirement after crew and owner HUD, before early return',async()=>{
+ const source=await readFile(new URL('../src/surface-world-mobile-controls-v149.mjs',import.meta.url),'utf8'),start=source.indexOf('if(this.crewDeck?.active){'),end=source.indexOf('const result=super.cameraFrame(t,input);',start);assert(start>=0&&end>start);const body=source.slice(start,end);assert(body.includes('this.crewDeck.frame(t,input);this.writeOwnerHUD();'));assert.match(body,/this\.writeOwnerHUD\(\);\s*frameStationWorld\(this\);/);assert(body.includes('return;'));
+});

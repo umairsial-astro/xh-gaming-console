@@ -39,7 +39,7 @@ export function bindTerminal(w){
       if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;
       // Course engagement must not turn the pilot's independent seated gaze
       // across the source shoulder. Keep the exterior chase framing only.
-      if(q?.active){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
+      w._stationViewTarget=null;if(q?.active&&w._stationExteriorTracking!==false){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
       publishStationPose(w.m,f);w.cameraFrame();w.updateHUD();w.onNotice('AUTOPILOT ENGAGED · '+(lookup(f.target)?.name||f.target)+' · Astra is now flying in the actual game world.');
      }});
     if(typeof close==='function')w.handlers.signal.addEventListener('abort',close,{once:true});

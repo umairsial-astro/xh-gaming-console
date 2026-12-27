@@ -8,7 +8,7 @@ import {syncNativeMachineRoom} from './native-machine-room-v138.mjs';
 import {requestSurveyorGalley,updateSurveyorGalley} from './surveyor-galley-v132.mjs';
 import {requestSurveyorLocker,updateSurveyorLocker} from './surveyor-locker-v136.mjs';
 import * as T from '../vendor/three/three.module.min.js';
-import {makeLocalOrbitView,releaseLocalOrbit} from './local-space-art-v105.mjs';
+import {makeStationOrbitScene,releaseStationOrbitScene} from './station-orbit-scene-v191.mjs';
 import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor} from './astra-original-carrier-v116.mjs';
 import {loadLionsharpHovercar,poseLionsharpHovercar} from './lionsharp-hovercar-v102.mjs';
 import {setJazooneAccess} from './jazoone-access-v103.mjs';
@@ -80,7 +80,7 @@ export function requestCarrierHovercar(view,{force=false,clock=performance.now()
 export async function makeCarrierView({source,software,quality}){
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
- const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);const oldStars=bg.scene.getObjectByName('Fictional field stars');if(oldStars)oldStars.visible=false;bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
+ const bg=makeStationOrbitScene();
  const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both',hallSourceDetail:software===false||quality==='high'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
 
@@ -176,5 +176,5 @@ export function releaseCarrierView(view,camera,player){
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
  view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
  // normal deck geometry/materials are owned by this view
- view.deck.removeFromParent();clearScene(view.deck);releaseLocalOrbit(view.bg,camera);
+ view.deck.removeFromParent();clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
 }

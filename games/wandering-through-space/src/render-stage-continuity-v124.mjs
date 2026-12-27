@@ -8,7 +8,19 @@ export {clearScene};
 // Existing compatibility raster resolution bounds are unchanged. Prior 105ms
 // downshift threshold accepted ~9.5 rendered frames/sec. Early adaptation is
 // explicit in Options; source geometry, PBR maps and simulation are untouched.
-export function compatibilityBudget(width,quality,drawMs){const min=quality==='high'?600:quality==='low'?360:480,max=quality==='high'?1000:quality==='low'?560:760;if(drawMs>55)return Math.max(min,Math.round(width*.88));if(drawMs<27)return Math.min(max,width+24);return width;}
+const compatibilityBounds=quality=>({min:quality==='high'?600:quality==='low'?360:480,max:quality==='high'?1000:quality==='low'?560:760});
+export function compatibilityBudget(width,quality,drawMs){const {min,max}=compatibilityBounds(quality);if(drawMs>55)return Math.max(min,Math.round(width*.88));if(drawMs<27)return Math.min(max,width+24);return width;}
+// A cold CPU source-ready interior uses its existing preset's minimum as
+// the first sampling resolution, not the maximum before any device timing.
+// At most eight completed frames; two consecutive fast measured samples
+// permit a bounded width increase. A slow sample backs off immediately.
+// Thereafter the unchanged normal 750ms adaptation uses its full preset range.
+export function compatibilityWarmupBudget(width,quality,elapsedMs,previous){
+ const {min,max}=compatibilityBounds(quality),frames=(previous?.frames||0)+1;
+ const fast=elapsedMs<27?(previous?.fast||0)+1:0;
+ const next=elapsedMs>55?Math.max(min,Math.round(width*.88)):fast>=2?Math.min(max,width+Math.min(160,Math.ceil(width*.25))):width;
+ return {width:next,frames,fast:next===width?fast:0,done:frames>=8||next===max};
+}
 // A sustained slow software interior can otherwise occupy essentially
 // every animation callback. Rest only between completed heavy raster
 // frames; simulation, input, audio and HUD still run at their existing
@@ -35,7 +47,7 @@ export class RenderStage extends Base{
   let duty=this.cpuDutyState;
   if(!heavyEligible){
    if(duty){this.cpuDutyState=null;delete this.host.dataset.cpuDuty;delete this.host.dataset.cpuRestMs;delete this.host.dataset.cpuDutySkips;}
-   duty=null;
+   duty=null;if(this.cpuWarmup&&!this.cpuWarmup.done)this.cpuWarmup.done=true;
   }else{
    if(!duty||duty.scene!==scene)duty=this.cpuDutyState={scene,slow:0,until:0,skips:0,pendingYield:false};
    if(duty.pendingYield||performance.now()<duty.until){
@@ -53,12 +65,16 @@ export class RenderStage extends Base{
   // software throttle would not draw. Resize still runs in base so CSS/touch
   // layout remains exact; camera orientation is sampled on the next real draw.
   if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
+  if(heavyEligible&&!this.lastDrawAt&&!this.cpuWarmup){this.cpuWidth=compatibilityBounds(this.quality).min;this.cpuWarmup={frames:0,fast:0,done:false};}
   const started=duty?performance.now():0,priorDraw=this.lastDrawAt;
   scene?.userData?.terrainViewUpdate?.(camera);
   const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{if(this.renderer)withCabinExposure(scene,camera,()=>super.draw(scene,camera,now));else super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(duty&&this.lastDrawAt!==priorDraw){
    const finished=performance.now(),budget=compatibilityRestMs(duty.slow,finished-started);
    duty.slow=budget.slow;duty.until=finished+budget.rest;duty.pendingYield=budget.rest>0;duty.width=this.width;duty.height=this.height;duty.canvasW=this.canvas.width;duty.canvasH=this.canvas.height;
    this.host.dataset.cpuDuty=budget.rest?'rest':'normal';this.host.dataset.cpuRestMs=String(budget.rest);this.host.dataset.cpuDutySkips=String(duty.skips);
+   if(this.cpuWarmup&&!this.cpuWarmup.done){
+    const next=compatibilityWarmupBudget(this.cpuWidth,this.quality,finished-started,this.cpuWarmup);this.cpuWarmup=next;this.cpuWidth=next.width;this.lastAdapt=now;return;
+   }
   }if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
   this.lastAdapt??=now;if(now-this.lastAdapt<750)return;this.lastAdapt=now;
   this.cpuWidth=compatibilityBudget(this.cpuWidth,this.quality,this.drawMs);
