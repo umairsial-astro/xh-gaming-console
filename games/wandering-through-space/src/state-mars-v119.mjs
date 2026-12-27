@@ -1,3 +1,4 @@
+import {newGameCelestialReference} from './game-celestial-reference-mode-v177.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 /** Save/settings and story domain model. SI quantities and simulation state are kept separate from rendering. */
 export const VERSION=1;
@@ -23,7 +24,7 @@ export const STORY=Object.freeze([
  {id:'landing',chapter:'03 / Awakening',title:'No signal from home',text:'Emergency systems guide the damaged research ship toward Mars, near Gale crater. It comes to rest against a ridge. Your radio returns only static. Your first task is survival: inspect the hull, establish shelter, and ration your supplies while you work toward a way home.',telemetry:'Location · Mars / Gale region · Sol 1',art:'surface'}
 ]);
 export function makeMission(now=new Date().toISOString()){
- return {version:VERSION,id:'mission-'+now,createdAt:now,savedAt:null,phase:'prologue',chapter:0,worldId:'unknown-world-01',solIndex:1,elapsedSimulationSeconds:0,
+ return {version:VERSION,id:'mission-'+now,createdAt:now,celestialReference:newGameCelestialReference(now),savedAt:null,phase:'prologue',chapter:0,worldId:'unknown-world-01',solIndex:1,elapsedSimulationSeconds:0,
  player:{positionM:[0,0,0],yawRad:0,pitchRad:0,bodyYawRad:0,stance:'stand',healthPercent:100,suitPercent:100,helmetPercent:100,oxygenPercent:100},
  vehicle:{id:'surveyor',conditionPercent:37},hab:{deployed:false},inventory:[],markers:[],
  worldDisplayName:'Mars',dataModel:'mars-source-gale-game-start',simulationReady:false};

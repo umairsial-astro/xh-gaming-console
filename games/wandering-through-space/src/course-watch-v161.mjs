@@ -1,5 +1,6 @@
+import {gameBodyCenter,gameSourceShortLabel} from './game-celestial-reference-v177.mjs';
 import {etaLabel} from './flight-plan-v166.mjs';
-import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {BODIES} from './cosmos-data-v160.mjs';
 import {contacts,validFlight} from './navigation-flight-v160.mjs';
 import {AU_M,LY_M} from './astro-catalog-v105.mjs';
 
@@ -44,7 +45,7 @@ export function drawRadar(ctx,rows,selected,f,now){
 
 export function watchSnapshot(f,ms){
  if(!(f?.route||f?.lock)||!validFlight(f,id=>byId.get(id)))return null;
- const rows=contacts(f,BODIES,id=>positionKm(id,ms));
+ const rows=contacts(f,BODIES,id=>gameBodyCenter(f,id,ms));
  const selected=rows.find(row=>row.body.id===f.target);
  const detour=typeof f.phase==='string'&&f.phase.startsWith('Avoiding ');
  const phase=f.route?(detour?'Detour':f.speed?'Cruise':f.route.t<f.route.duration/2?'Boost':'Retro burn')
@@ -70,7 +71,7 @@ export function bindWatch(panel){
   const {rows,selected,phase,progress}=sample;
   name.textContent=selected.body.name;
   range.textContent=rangeLabel(selected.range);
-  status.textContent=phase;bar.value=progress;
+  status.textContent=phase+' · '+gameSourceShortLabel(f,selected.body.id);bar.value=progress;
   drawRadar(ctx,rows,selected,f,t);
  };
 }

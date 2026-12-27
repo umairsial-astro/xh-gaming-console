@@ -1,6 +1,6 @@
 /** Persist only finite, known celestial reference selections. No world waypoint/flight state. */
 export const ATLAS_IDS=Object.freeze({
- solar:Object.freeze(['sol','mercury','venus','earth','mars','jupiter','saturn','uranus','neptune','moon']),
+ solar:Object.freeze(['sol','mercury','venus','earth','mars','jupiter','saturn','uranus','neptune','moon','pluto']),
  neighbors:Object.freeze(['sol','proxima','alpha-cen','barnard','epsilon-eri','gj887','ross128','gj15a','gj1061','teegarden']),
  cosmic:Object.freeze(['proxima','lmc','smc','m31']),
  sky:Object.freeze(['proxima','alpha-cen','barnard','epsilon-eri','gj887','ross128','gj15a','gj1061','teegarden'])

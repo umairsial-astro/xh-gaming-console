@@ -1,5 +1,6 @@
+import {gameBodyCenter,gameSourceShortLabel} from './game-celestial-reference-v177.mjs';
 import {flightPlan,drawTrajectory,etaLabel,coursePaceLabel} from './flight-plan-v166.mjs';
-import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
@@ -27,7 +28,7 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
  const navKey=nav?[f.target,f.lock||'',f.phase,Math.floor((f.route?.t||0)*4),Math.round(f.coveredKm||0),f.speed||0,f.warp||1].join('/') : '';
  const key=[navKey,pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
  if(nav&&rec.screens.MAIN?.ctx?.drawImage){
-  const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,positionKm(body.id));
+  const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,gameBodyCenter(f,body.id));
   if(!rec.plot){
    const c=document.createElement('canvas');c.width=480;c.height=90;
    rec.plot=c.getContext('2d');
@@ -35,7 +36,7 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
   const d=rec.screens.MAIN,g=d.ctx;
   d.key='';g.fillStyle='#151719';g.fillRect(0,0,512,256);
   g.fillStyle='#e6e6e8';g.font='bold 22px monospace';
-  g.fillText(active?'NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',14,26,480);
+  g.fillText((active?'NAV 01 · N':'NAV 01 · E')+' / '+gameSourceShortLabel(f,body.id),14,26,480);
   g.fillStyle='#ffffff';g.font='bold 27px monospace';
   g.fillText(body.name.toUpperCase()+'   ETA '+etaLabel(plan.etaSeconds),14,58,480);
   if(rec.plot?.canvas){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}

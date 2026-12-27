@@ -2,10 +2,11 @@
  * This is NOT a current forecast or a climate solver. All SI quantities carry units.
  * Sources and distinction between measurements/reconstruction are in RESEARCH.md.
  */
+export {loadGaleSurveyTerrain as loadSurveyTerrain} from '../mars-gale-survey-v175.mjs';
 const asset = name => new URL('../../assets/planetary/mars/' + name, import.meta.url).href;
 export const profile = Object.freeze({
   id: 'mars', name: 'Mars', label: 'Mars', classification: 'terrestrial', hasSolidSurface: true,
-  globeUrl: asset('globe.glb'), globeTextureUrl: asset('mars-color-2k.jpg'), terrainUrl: asset('landscape.glb'),
+  globeUrl: asset('globe.glb'), globeTextureUrl: asset('mars-color-2k.jpg'), terrainUrl: new URL('../../assets/mars-gale-local/manifest.json', import.meta.url).href, retainedReconstructionUrl: asset('landscape.glb'),
   additionalTerrainUrls: { olympusExhibit: asset('olympus-mons.glb'), terrainPatch: asset('surface-terrain.glb') },
   radiusKm: 3389.5, gravityMps2: 3.73,
   meanRadiusKm: 3389.5, gravityMS2: 3.73, solarDayHours: 24.6597,
@@ -16,14 +17,14 @@ export const profile = Object.freeze({
     clearWindMS: [2, 7], stormWindMS: [17, 30], clearPressurePa: [400, 870],
     exampleSite: 'Jezero crater', historicalAirTemperatureC: [-83, -22],
     observationEpoch: 'MEDA sols 43–44, 2021-04-03/04', source: 'https://www.jpl.nasa.gov/news/nasas-first-weather-report-from-jezero-crater-on-mars/' },
-  surface: { solid: true, type: 'basaltic regolith', geography: 'Measured MOLA global elevation retained; uploaded local patch is artistic',
+  surface: { solid: true, type: 'basaltic regolith', geography: 'Measured MOLA global elevation retained; carrier survey uses registered USGS Gale representative 2m source; original artistic patch retained separately',
     measuredMapManifestUrl: new URL('../../assets/mars-global-16ppd/manifest.json', import.meta.url).href,
     liquidWater: false, vegetation: false, surfaceColor: '#87634b' },
-  terrain: { roughness: 0.94, metallic: 0, predominant: ['iron-oxide-bearing dust','basaltic rocks','impact ejecta','aeolian dunes','layered sedimentary outcrops'],
+  terrain: { name:'Gale Crater representative site (not exact rover landing point)', representation:'measured-registered-crop', measured:true, georeferenced:true, latitudeDeg:-4.600006603033128, longitudeDeg:137.40000945256153, footprintM:[251.2,252], sourceEpoch:'MSL Gale merged v3 historical orbital mosaics', climateScenario:{latitudeDeg:-4.600006603033128,longitudeDeg:137.40000945256153,coordinatesAreIllustrativeOnly:false}, roughness: 0.94, metallic: 0, predominant: ['iron-oxide-bearing dust','basaltic rocks','impact ejecta','aeolian dunes','layered sedimentary outcrops'],
     assets: ['landscape.glb','olympus-mons.glb','surface-terrain.glb'],
-    provenance: 'Uploaded artistic meshes, browser-optimized; not georeferenced DEMs.' },
+    provenance: 'USGS Gale DEM 1m and orthomosaic 0.25m v3, retained local 2m posts, representative 4.6°S/137.4°E; relative elevation datum −4497.832m. Credit Timothy Parker/Fred J. Calef III; NASA/JPL-Caltech/USGS Astrogeology/UArizona; 100m-class absolute registration. Grayscale optical texture; not exact rover landing location. Earlier artistic meshes remain separate.' },
   mapSources: [
-    { title: 'MOLA global shaded relief, 463 m/pixel', url: 'https://astrogeology.usgs.gov/search/map/mars_mgs_mola_global_shaded_relief_463m', kind: 'measured elevation / shaded relief', usedAs: 'reference; not sampled into local meshes' },
+    { title: 'MOLA global shaded relief, 463 m/pixel', url: 'https://astrogeology.usgs.gov/search/map/mars_mgs_mola_global_shaded_relief_463m', kind: 'measured elevation / shaded relief', usedAs: 'global reference; local carrier survey uses USGS Gale DEM/orthomosaic' },
     { title: 'Viking colorized global mosaic, 232 m/pixel', url: 'https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m', kind: 'controlled image mosaic', usedAs: 'reference; uploaded globe texture has unverified provenance' }
   ],
   sources: ['https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html','https://science.nasa.gov/mars/facts/','https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/']
@@ -89,3 +90,4 @@ export function sampleWeather({ timeSeconds = 0, latitudeDeg = 0, longitudeDeg =
     observationReference: 'MEDA historical Jezero sols 43–44 (2021); not current measurements' };
 }
 export default profile;
+

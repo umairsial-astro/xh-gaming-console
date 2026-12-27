@@ -1,0 +1,52 @@
+// A fictional game scene may use a fixed scientific reference snapshot. It
+// never requests live ephemerides, extrapolates a measured source, or migrates
+// an existing ship/route. Legacy saves remain in their previous game catalogue.
+import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {HORIZONS_REFERENCE,isHorizonsDate,horizonsGameCenterKm} from './solar-ephemeris-v176.mjs';
+import {DATED_SNAPSHOT as DATED,APPROX_SNAPSHOT as APPROX,SNAPSHOT_COVERAGE} from './game-celestial-reference-mode-v177.mjs';
+if(HORIZONS_REFERENCE.startMs!==SNAPSHOT_COVERAGE.startMs||HORIZONS_REFERENCE.endMs!==SNAPSHOT_COVERAGE.endMs)throw Error('Dated game snapshot coverage mismatch');
+const bodies=new Map(BODIES.map(b=>[b.id,b])),cache=new WeakMap;
+function reference(owner){
+ const r=owner?.celestialReference;
+ if(!r||!Number.isFinite(r.epochMs))return null;
+ if(r.mode===DATED&&isHorizonsDate(r.epochMs)||r.mode===APPROX)return r;
+ return null;
+}
+// Existing valid navigation objects are never passed through this initializer.
+export function createGameNavigation(mission,body,startFlight,now=Date.now()){
+ const ref=reference(mission),f=startFlight(body,gameBodyCenter(mission,body.id,now));
+ if(ref)f.celestialReference={mode:ref.mode,epochMs:ref.epochMs};
+ return f;
+}
+function snapshotCenter(r,id){
+ let record=cache.get(r);
+ if(!record||record.epochMs!==r.epochMs||record.mode!==r.mode){record={epochMs:r.epochMs,mode:r.mode,centers:new Map};cache.set(r,record);}
+ if(!record.centers.has(id)){
+  const measured=r.mode===DATED?horizonsGameCenterKm(id,r.epochMs):null;
+  let result=measured||positionKm(id,r.epochMs);
+  // For an unmeasured satellite preserve its old illustrative parent-relative
+  // placement at the selected epoch, not the displaced old parent position.
+  const b=bodies.get(id);
+  if(!measured&&r.mode===DATED&&b?.parent){
+   const oldParent=positionKm(b.parent,r.epochMs),chosenParent=snapshotCenter(r,b.parent);
+   result=result.map((x,i)=>x-oldParent[i]+chosenParent[i]);
+  }
+  record.centers.set(id,result);
+ }
+ return record.centers.get(id).slice();
+}
+export function gameBodyCenter(owner,id,now=Date.now()){
+ const ref=reference(owner);return ref?snapshotCenter(ref,id):positionKm(id,now);
+}
+export function gameCelestialSource(owner,id=null){
+ const r=reference(owner);
+ if(!r)return {mode:'legacy-approximate',epochUTC:null,bodySource:'approximate',label:'Legacy approximate catalogue'};
+ const day=new Date(r.epochMs).toISOString();
+ const measured=r.mode===DATED&&(id==null||HORIZONS_REFERENCE.ids.includes(id));
+ const label=r.mode===DATED?(id==null?'Dated NASA/JPL snapshot; other catalogue bodies approximate':measured?'Dated NASA/JPL snapshot centre':'Approximate catalogue body at snapshot epoch'):'Approximate catalogue snapshot (outside dated coverage)';
+ return {mode:r.mode,epochUTC:day,bodySource:measured?'dated-horizons':'approximate',label:label+' · '+day,referenceOnly:true};
+}
+export function gameSourceShortLabel(owner,id){
+ const source=gameCelestialSource(owner,id);
+ return source.bodySource==='dated-horizons'?'JPL SNAPSHOT':source.epochUTC?'APPROX SNAPSHOT':'LEGACY APPROX';
+}

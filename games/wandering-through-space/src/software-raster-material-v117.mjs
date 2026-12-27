@@ -63,7 +63,16 @@ export class DepthBuffer {
      let cr=td[k],cg=td[k+1],cb=td[k+2];if(td2){const weight=clamp((a[11]+delta1[11]*u+delta2[11]*v)*d,0,1);if(weight>.005){const U2=(a[9]+delta1[9]*u+delta2[9]*v)*d,V2=(a[10]+delta1[10]*u+delta2[10]*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((t2.sourceTopUV?V2:1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;cr+=(td2[j]-cr)*weight;cg+=(td2[j+1]-cg)*weight;cb+=(td2[j+2]-cb)*weight;}}r*=cr;g*=cg;bv*=cb;pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;
     }else{r*=255;g*=255;bv*=255;}
     const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
-    pixels[k]=r*pixelAlpha+pixels[k]*(1-pixelAlpha);pixels[k+1]=g*pixelAlpha+pixels[k+1]*(1-pixelAlpha);pixels[k+2]=bv*pixelAlpha+pixels[k+2]*(1-pixelAlpha);pixels[k+3]=255;
+    // The model guide uses a transparent canvas over a CSS background.
+    // Straight-alpha source-over keeps faint source rings translucent instead
+    // of turning their initially transparent footprint into opaque black.
+    if(pixelAlpha>=1||pixels[k+3]===255){
+     pixels[k]=r*pixelAlpha+pixels[k]*(1-pixelAlpha);pixels[k+1]=g*pixelAlpha+pixels[k+1]*(1-pixelAlpha);pixels[k+2]=bv*pixelAlpha+pixels[k+2]*(1-pixelAlpha);pixels[k+3]=255;
+    }else{
+     const hold=pixels[k+3]/255*(1-pixelAlpha),outAlpha=pixelAlpha+hold;
+     if(outAlpha<=0)continue;
+     pixels[k]=(r*pixelAlpha+pixels[k]*hold)/outAlpha;pixels[k+1]=(g*pixelAlpha+pixels[k+1]*hold)/outAlpha;pixels[k+2]=(bv*pixelAlpha+pixels[k+2]*hold)/outAlpha;pixels[k+3]=outAlpha*255;
+    }
     if(pixelAlpha>=.96&&depthWrite){z[idx]=q;this.receivers[idx]=receiver?1:0;}fragments++;
    }
   }

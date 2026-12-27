@@ -1,3 +1,4 @@
+import {gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
 import {deployPlanetSurface,deployOvdaObservation} from './planet-surface-v168.mjs';
 import {setAstraSpeedScale,setAstraCruiseHold,toggleAstraPrecision} from './astra-pilot-state-v127.mjs';
@@ -57,7 +58,7 @@ export function bindTerminal(w){
 // The local Mars save frame remains intact when the stellar map is closed.
 // The shared simulation loop advances a committed course during bridge and
 // crew walking. Actual menus suspend the same clock in both locations.
-import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight,step,release} from './navigation-flight-v160.mjs';
 const none=new Set(),lookup=id=>BODIES.find(b=>b.id===id);
 export function advanceCourse(w,input,dt){
@@ -71,7 +72,7 @@ export function advanceCourse(w,input,dt){
  if(!f.route&&!f.lock&&w.activeAstra?.())return;
  if((f.route||f.lock)&&w.m.astraFlight){w.m.astraFlight.velocityGameMps=[0,0,0];w.m.astraFlight.cruiseHold=false;}
  const now=Date.now();
- step(f,dt,id=>positionKm(id,now),none);
+ step(f,dt,id=>gameBodyCenter(f,id,now),none);
  publishStationPose(w.m,f,now);
  if(inTransit&&f.lock)w.onNotice('Flight computer · '+lookup(f.target).name+' · '+f.phase);
 }
@@ -79,7 +80,7 @@ export function advanceCourse(w,input,dt){
 // One live navigation clock, independent of the console and local walking ticks.
 export function publishStationPose(m,f,epoch=Date.now()){
  if(!f?.position)return;
- m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route};
+ m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route,...(f.celestialReference?{celestialReference:gameCelestialSource(f)}:{})};
 }
 export function tickStationCourse(w,t){
  if(!Number.isFinite(t))return;

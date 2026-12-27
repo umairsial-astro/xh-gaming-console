@@ -1,8 +1,9 @@
+import {createGameNavigation,gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
 import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo,selectedCoursePresentation} from './planet-survey-authorization-v171.mjs';
 import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
 import {flightPlan,etaLabel,drawTrajectory,settings,DEFAULT_GAME_SPEED_KMS,coursePaceLabel} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
-import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
+import {BODIES,makeGlobe} from './cosmos-v160.mjs';
 import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
 import {loadAstraOriginalCarrier,disposeAstraCarrierDeck} from './astra-original-carrier-v116.mjs';
 import {installAstraSternVisual,frameAstraSternVisual,releaseAstraSternVisual} from './astra-stern-visual-v154.mjs';
@@ -34,7 +35,7 @@ input:focus{outline:2px solid #eeeeef}
 @media(pointer:coarse){button,select{min-height:40px}input{min-height:36px}footer{gap:4px}footer button{min-width:40px}}
 </style><section><canvas id="view"></canvas>
 <header><strong id="station">ASTRA · NAV 01</strong><span id="state" role="status"></span><button id="panels" aria-pressed="false">Hide panels</button><button id="back">Leave console</button></header>
-<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><label for="pace">Flight pace</label><select id="pace"><option value="scale">Game-scale speed · 1×</option><option value="demo">Accelerated demo</option></select><div id="inputs"><label>Game speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small id="pace-hint">Game-scale speed is used directly; no compressed trip. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><label for="pace">Flight pace</label><select id="pace"><option value="scale">Game-scale speed · 1×</option><option value="demo">Accelerated demo</option></select><div id="inputs"><label>Game speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small id="source-reference"></small><br><a id="centre-credits" target="_blank" rel="noopener" hidden>Centre source provenance ↗</a><small id="pace-hint">Game-scale speed is used directly; no compressed trip. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
 export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservation,worldOwned=false,onCourse}){
@@ -51,7 +52,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  document.body.append(d);d.showModal();
  const sun=new T.DirectionalLight(0xfff3de,2.6);scene.add(camera,sun,new T.HemisphereLight(0xf6faff,0x8095be,1.15));
  const keys=new Set(),abort=new AbortController();
- if(!validFlight(mission.astraNavigation,body))mission.astraNavigation=startFlight(body('mars'),positionKm('mars'));
+ if(!validFlight(mission.astraNavigation,body))mission.astraNavigation=createGameNavigation(mission,body('mars'),startFlight);
  const f=mission.astraNavigation;
  const plot=$('course').getContext('2d');
  const altitude=document.createElement('label');altitude.innerHTML='Arrival altitude km<input type="number" id="altitude" min="1.5" max="1000000000" step="any" placeholder="Automatic stand-off" inputmode="decimal">';$('inputs').after(altitude);
@@ -121,7 +122,8 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  target.onchange=()=>{
   $('layer').hidden=!renderer||!((body(target.value).planet&&target.value!=='mercury')||target.value==='titan');
   showWeather=true;$('layer').textContent='Hide weather';
-  const b=body(target.value);
+  const b=body(target.value),source=gameCelestialSource(f,b.id);
+  $('source-reference').textContent=source.label;const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/horizons-centers-20261226-provenance.json',import.meta.url).href;
   $('info').textContent=b.planet ? [
    b.description,
    'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',
@@ -151,17 +153,17 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   $('error').textContent='';
   root.activeElement?.blur();
   if(mission.astraFlight){mission.astraFlight.velocityGameMps=[0,0,0];mission.astraFlight.yawRate=0;mission.astraFlight.cruiseHold=false;}
-  if(engage(f,body(target.value),positionKm(target.value),draft())&&worldOwned){close();onCourse?.(f);}
+  if(engage(f,body(target.value),gameBodyCenter(f,target.value),draft())&&worldOwned){close();onCourse?.(f);}
  };
  $('manual').onclick=()=>{release(f);f.velocity=[0,0,0];if(worldOwned)close();};
- $('aim').onclick=()=>{if(f.route&&worldOwned){$('error').textContent='Cancel the active course before changing heading.';return;}release(f);f.velocity=[0,0,0];f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]));if(worldOwned)close();};
+ $('aim').onclick=()=>{if(f.route&&worldOwned){$('error').textContent='Cancel the active course before changing heading.';return;}release(f);f.velocity=[0,0,0];f.target=target.value;point(f,gameBodyCenter(f,f.target).map((x,i)=>x-f.position[i]));if(worldOwned)close();};
  document.addEventListener('visibilitychange',()=>{
   last=performance.now();keys.clear();
  },{signal:abort.signal});
  function frame(now){
   if(document.hidden){last=now;raf=requestAnimationFrame(frame);return;}
   const dt=Math.min(.15,Math.max(.001,(now-last)/1000));last=now;
-  const ms=Date.now(),get=id=>positionKm(id,ms);
+  const ms=Date.now(),get=id=>gameBodyCenter(f,id,ms);
   if(!worldOwned)step(f,dt,get,keys);
   const rows=contacts(f,BODIES,get),selected=rows.find(x=>x.body.id===target.value);
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -195,7 +197,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
    :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
-  $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
+  $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label;
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
   drawRadar(ctx,rows,selected,f,now);
   raf=requestAnimationFrame(frame);

@@ -211,3 +211,16 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - PASS: exact equatorial/polar radius ratios and actual CPU Mars foreground occlusion regression; common-direction near/far celestial occlusion and no camera change.
 - PASS: actual current native low hull raycast five cosmetic emitter contacts, transformed pilot scale, boost/opacity/reset/disposal, original mesh triangles unchanged. No new propulsion hardware/physics; high source variant uses actual fit or suppresses effect.
 - PASS: actual source low hovercar, new station exterior and interior geometry collision tests, park/straight launch/turn/ascent/boost/return, valid saves unchanged and invalid old clearance explicitly recovered. Existing startup and survey regression cases passed. Source fixtures do not establish physical phone FPS.
+
+### 0.10.55.9 targeted checks
+
+- PASS: exact merged source regression on actual current low Astra hull, native pilot camera and ordinary sun-direction lighting. Daylight color response differs on the two authored hull metals; nighttime and unmarked source pixels/geometry/PBR/lighting/triangle and fragment counts are unchanged. Render-cache transition tested. Compatibility mode timing controlled sample is not a physical phone FPS measurement.
+- PASS: representative mean solar clocks, measured coordinate resampling, temperature phase, Venus atmosphere and actual Mercury/Earth/Venus survey regressions; total 16 targeted tests including prior flight pace, scale, camera, native hover clearance, stern effects and startup gates.
+- Live GitHub Pages: build 0.10.55.9 fresh native bridge loaded, explicit E to pilot, X exterior and return cockpit, N navigation, Mars station-keeping survey and E return passed. Mars HUD 24h 39m 35s and explicitly simulated weather observed. Existing three save slots were not written. Existing Mars terrain visual fidelity remains poor and measured Gale survey work is pending. The field guide, actual phone GPU performance and physical hovercar path remain separate verification tasks.
+
+### 0.10.55.10 targeted checks (pre-deploy)
+
+- PASS 290 exact JPL source sample nodes and 280 withheld midpoint comparisons (maximum interpolation deviation 34.624 m, Jupiter; not absolute ephemeris uncertainty). Native reference atlas desktop/mobile frames and Earth–Moon separation, correct axis transform and fallback date handling.
+- PASS new game immutable celestial reference, identical world camera/radar centers, expired cache does not shift saved positions, old valid active route byte-identical, unsupported moon approximation anchored to body; existing pace, manual override, arrival guard and startup cases.
+- PASS measured Gale Crater source low/high visual/collision geometry, 252/504 shared boundary vertices, native walking and beacon return preserving Astra state. No new terrain download shipped; existing source assets reused. Approximate seam and MARDI near-detail analogue disclosed.
+- PASS Jupiter native guide test reproduced 57,859 opaque ring-only pixels on prior renderer; repaired source-over yields zero opaque ring-only pixels (maximum alpha 5/255), preserves opaque globe and opaque backdrop. Combined targeted 30 tests passed. Live browser checks follow Pages deployment.
