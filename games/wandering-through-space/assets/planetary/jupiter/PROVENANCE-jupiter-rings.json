@@ -1,0 +1,53 @@
+{
+  "id": "PIA07782",
+  "title": "Cassini\u2019s Best Maps of Jupiter (Cylindrical Map)",
+  "credit": "NASA/JPL/Space Science Institute",
+  "publication": "2006-03-27",
+  "observation_epoch": "2000-12-11/2000-12-12",
+  "official_caption": "https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/",
+  "official_jpl": "https://www.jpl.nasa.gov/images/pia07782-cassinis-best-maps-of-jupiter-cylindrical-map/",
+  "source": "https://images-assets.nasa.gov/image/PIA07782/PIA07782~orig.jpg",
+  "reuse_policy": "https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  "reuse_note": "JPL authorizes use under its posted terms; third-party materials are available for educational/personal/journalistic use but commercial rights may require permission. Credit exactly; no endorsement/logos. No claim of unrestricted CC0.",
+  "projection": "equal longitude and planetocentric latitude increments, 360\u00b0 \u00d7 180\u00b0; north at top in delivered map; retain source seam; exact prime meridian/orientation not established by no-grid image. Texture only, not a georegistered live navigation map.",
+  "instrument": "Cassini ISS narrow-angle imaging, 750 nm and 451 nm, near-natural color reconstructed from 36 images; not RGB direct camera data.",
+  "limitations": "Atmospheric cloud-top snapshot mosaic over nine hours, polar haze/oblique view less resolved, original mission imagery not real-time December 2026 conditions; no solid surface, no measured elevation or local weather.",
+  "transformation": "Entire original raster Lanczos resample to power-of-two 2:1, encoded WebP; no synthetic clouds, polar cloning, recoloring or sharpening.",
+  "files": [
+    {
+      "file": "PIA07782.jpg",
+      "size": [
+        3601,
+        1801
+      ],
+      "bytes": 446531,
+      "sha256": "337781c2ca209f62b209b34b9a6646f7d3cf30d3d1c8e8a3f9ed13e3554d389f"
+    },
+    {
+      "file": "jupiter-cassini-pia07782.webp",
+      "size": [
+        2048,
+        1024
+      ],
+      "bytes": 202972,
+      "sha256": "867e5d7dec428ddb80bdef9c0146037ee61e1eee3fec8c3b770b44daa1fecbf1"
+    },
+    {
+      "file": "jupiter-cassini-pia07782-low.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 55774,
+      "sha256": "d4dc7f086325a70432df79fa4b27320cf93a89629c1fb7372e40c10d3834f262"
+    }
+  ],
+  "ringModel": {
+    "reference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupringfact.html",
+    "additional_reference": "https://pds-rings.seti.org/jupiter/jupiter_tables.html",
+    "geometry": "Original five disjoint normalized annuli, correct radial placement relative to 71492-km equatorial reference; halo and gossamer are planar display proxies, reference physical thickness only. No measured dust volumetric phase function. Optical depths remain facts; display alpha intentionally enhanced in the viewport, max .018, not actual Jovian ring radiance.",
+    "file": "jupiter-cassini-rings.glb",
+    "bytes": 1008180,
+    "sha256": "58d84a0eb7e4934bfbdc8b20ddc31ece95ae1ad76d493a8fb44f36196b3fc6a8"
+  }
+}

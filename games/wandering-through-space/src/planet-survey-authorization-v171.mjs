@@ -20,3 +20,9 @@ export function registeredSurveyInfo(profile){
  const local=profile.surface?.localTerrain||profile.surface?.terrainProvenance||profile.provenance?.localTerrain;
  return ['Registered local survey: '+(name||'measured local terrain'),local].filter(Boolean).join(' · ');
 }
+// The flight record belongs to its actual course. A preview has only the
+// current ship position and proposed leg, never the prior course's path.
+export function selectedCoursePresentation(plan,actualTarget,selectedTarget){
+ if(actualTarget===selectedTarget)return plan;
+ return {...plan,coveredKm:0,track:[plan.position],via:undefined};
+}

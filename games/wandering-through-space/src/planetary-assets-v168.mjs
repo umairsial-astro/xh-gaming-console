@@ -26,7 +26,9 @@ export function makePlanetGlobe(id){
  g.ready=loadPlanetModule(id).then(async module=>{
   const root=await loadModel(module.profile.globeUrl);if(disposed){releaseModel(root);return null;}
   loaded=root;axis.add(root);g.userData.profile=module.profile;g.userData.sampleWeather=module.sampleWeather;visualUpdate=module.updateVisual;
-  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=true;const name=o.name+' '+(o.material?.name||'');const opaque=o.name===module.profile.globeNodes?.surface||id==='venus'||module.profile.opaqueCloudBase&&/cloud[_ ]deck/i.test(name);if(/cloud|atmosphere|haze/i.test(name)&&!opaque){clouds.push(o);o.visible=weatherVisible;}for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){m.depthWrite=!m.transparent;m.needsUpdate=true;}}});
+  const historicalJupiter=id==='jupiter'&&new URL(module.profile.globeUrl).pathname.endsWith('/jupiter-cassini-rings.glb');
+  if(historicalJupiter){g.name='Jupiter / historical Cassini cloud mosaic';root.traverse(o=>{if(!o.isMesh)return;if(o.name===module.profile.globeNodes?.surface&&o.material?.map?.flipY===false){o.material.map.userData.sourceTopUV=true;} });}
+  root.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=!(historicalJupiter&&o.name.startsWith('Jupiter_Ring_'));const name=o.name+' '+(o.material?.name||'');const opaque=o.name===module.profile.globeNodes?.surface||id==='venus'||module.profile.opaqueCloudBase&&/cloud[_ ]deck/i.test(name);if(/cloud|atmosphere|haze/i.test(name)&&!opaque){clouds.push(o);o.visible=weatherVisible;}for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[]){m.depthWrite=!m.transparent;m.needsUpdate=true;}}});
   g.userData.assetStatus='ready';return root;
  }).catch(error=>{if(!disposed){g.userData.assetStatus='unavailable';g.userData.assetError=error.message;}return null;});
  g.setWeather=visible=>{weatherVisible=!!visible;for(const cloud of clouds)cloud.visible=weatherVisible;};

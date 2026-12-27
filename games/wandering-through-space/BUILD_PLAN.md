@@ -185,3 +185,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - PASS: actual surface-authority and console tests, including cross-body preview, clearance hold, in-flight load authorization loss, retry, correct selected-world progress and sources.
 - PASS: Earth and Mercury native measured terrain collision, movement and beacon return, actual surface/atlas context, original carrier anchor; Mercury both source LODs.
 - PASS: 120 software pixel-buffer comparisons with moving markers in 256×256 and 540×360 map sizes. Static repaint excludes 1,050/3,482/14,162 rectangle operations for Earth, Mercury low/high after first paint. Resize/replacement, fallback and cache eviction tests pass. Live browser and separate physical-device FPS verification remain distinct from this controlled test.
+
+### 0.10.55.5 targeted checks
+
+- PASS: source archival image and derived texture SHA-256, native GLB loading, static UV, exact source globe latitude convention, five ring geometry ranges and separate display-alpha/optical-depth metadata; no accessible landing surface or geographical vortex forecast. Source-relative alignment in both rendering paths tested, not hardware GPU throughput.
+- PASS: focused native source console, prior route versus preview trajectory, surface HUD and owner restoration, source Earth and Mercury terrain/collision/return and static map cache regressions. Existing saved mission data and flight mechanisms unchanged. Live QA is separate from these controlled fixture tests.

@@ -737,33 +737,67 @@
       },
       "assets": {
         "globe": {
-          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.glb",
-          "bytes": 869180
+          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-cassini-rings.glb",
+          "bytes": 1008180
         },
         "orbitalTexture": {
-          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-clouds-2k.jpg",
-          "bytes": 478698
+          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-cassini-pia07782.webp",
+          "bytes": 202972
         },
-        "opticalBumpTexture": {
-          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-optical-bump-2k.jpg",
-          "bytes": 565547
-        },
+        "opticalBumpTexture": null,
         "editableSources": [
           {
-            "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.blend",
-            "bytes": 4275145
+            "path": "games/wandering-through-space/assets/planetary/jupiter/build_jupiter_glb.py",
+            "bytes": 4515
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/add_jupiter_rings.py",
+            "bytes": 3261
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/PIA07782.jpg",
+            "bytes": 446531
           }
         ],
         "records": [
           {
-            "path": "games/wandering-through-space/assets/planetary/jupiter/README.md",
-            "bytes": 4280
-          },
-          {
-            "path": "games/wandering-through-space/assets/planetary/jupiter/manifest.json",
-            "bytes": 857
+            "path": "games/wandering-through-space/assets/planetary/jupiter/PROVENANCE-jupiter-rings.json",
+            "bytes": 3033
           }
         ]
+      },
+      "retainedUploadedAssets": {
+        "status": "Retained supplied assets; inactive prior reference; original rights not declared",
+        "assets": {
+          "globe": {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.glb",
+            "bytes": 869180
+          },
+          "orbitalTexture": {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-clouds-2k.jpg",
+            "bytes": 478698
+          },
+          "opticalBumpTexture": {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-optical-bump-2k.jpg",
+            "bytes": 565547
+          },
+          "editableSources": [
+            {
+              "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.blend",
+              "bytes": 4275145
+            }
+          ],
+          "records": [
+            {
+              "path": "games/wandering-through-space/assets/planetary/jupiter/README.md",
+              "bytes": 4280
+            },
+            {
+              "path": "games/wandering-through-space/assets/planetary/jupiter/manifest.json",
+              "bytes": 857
+            }
+          ]
+        }
       },
       "localSurface": {
         "available": false,
@@ -775,38 +809,50 @@
         "terrainAsset": null
       },
       "mapping": {
-        "layout": "Supplied cylindrical atmospheric colour composite; broad bands and a Great Red Spot feature.",
-        "observationalCoverage": "Source acquisition epoch and System III longitude registration unverified.",
-        "registration": "Storm placement is texture-relative, not current planetary coordinates.",
-        "dataMeaning": "Cloud optical bump is not rocky relief; the separate existing Hubble OPAL derivative keeps its own credit.",
-        "catalogueProductsIntegrated": false
+        "layout": "Historical Cassini PIA07782 color cylindrical mosaic 360 degrees longitude by 180 degrees planetocentric latitude.",
+        "observationalCoverage": "2000-12-11 to 2000-12-12 historical cloud layer; polar haze limits detail.",
+        "registration": "No calibrated prime meridian or current storm coordinates.",
+        "dataMeaning": "Observed static cloud optical map, no bump or solid relief; original five planar source-proportioned annuli use explicit visibility alpha separate from normal optical depth.",
+        "catalogueProductsIntegrated": true
       },
       "weather": {
         "live": false,
         "type": "representative-simulation",
         "sampler": "sampleWeather",
         "referenceLevel": "atmosphere at selected 10000–100000 Pa reference level",
-        "description": "Bounded synthetic zonal jets and vortices at 0.1–1 bar; deep precipitation is not modeled as ground rain.",
+        "description": "Representative zonal jets, no geographic GRS forecast or ground rainfall.",
         "noLiveFeed": true
       },
       "credits": [
         {
-          "component": "uploaded globe and texture",
+          "component": "Historical optical imagery (PIA07782)",
+          "author": "NASA/JPL/Space Science Institute",
+          "license": "JPL Image Use Policy for educational reuse; separate commercial permission may be required for third-party rights.",
+          "status": "official-source",
+          "note": "https://www.jpl.nasa.gov/jpl-image-use-policy/"
+        },
+        {
+          "component": "Original oblate globe and five planar annuli",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Ring dimensions and tau from NASA and PDS tables, display alpha not calibrated brightness. No uploaded artwork in active candidate."
+        },
+        {
+          "component": "Previous supplied mesh and texture (inactive candidate)",
           "upload": "realistic-jupiter.zip",
           "author": null,
           "license": null,
           "status": "not-declared-in-upload",
-          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
-        },
-        {
-          "component": "Reference ring annuli and atmospheric visualization",
-          "author": "X HORIZON project",
-          "status": "original-project-work",
-          "license": null,
-          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+          "note": "Unknown source rights; not used by candidate."
         }
       ],
       "primaryReferences": [
+        {
+          "title": "NASA Cassini PIA07782 global mosaic",
+          "url": "https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/",
+          "role": "Actual historical globe image NASA/JPL/Space Science Institute."
+        },
         {
           "title": "NASA Jupiter fact sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
@@ -831,6 +877,11 @@
           "title": "NASA Jovian rings fact sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupringfact.html",
           "role": "Ring radial ranges and optical-depth reference."
+        },
+        {
+          "title": "PDS Ring-Moon Systems Node Jupiter ring table",
+          "url": "https://pds-rings.seti.org/jupiter/jupiter_tables.html",
+          "role": "Reference ring optical depths and dimensions, not radiometric brightness."
         }
       ],
       "equatorialRadiusKm": 71492,

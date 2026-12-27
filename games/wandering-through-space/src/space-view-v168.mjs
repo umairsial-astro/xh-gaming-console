@@ -9,7 +9,7 @@ const DEG=Math.PI/180, TAU=2*Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const SPACE_BODY_IDS=Object.freeze(['sol','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto']);
 const byId=new Map(BODIES.map(b=>[b.id,b]));
-const oblate={earth:.99665,mars:.9941,jupiter:.935,saturn:.902,uranus:.977,neptune:.983};
+const oblate={earth:.99665,mars:.9941,jupiter:66854/71492,saturn:.902,uranus:.977,neptune:.983};
 const defaultMaps={
  sol:'astronomy/sun-v164.webp',mercury:'astronomy/2k_mercury.jpg',
  venus:'astronomy/2k_venus_atmosphere.jpg',moon:'planets/Moon-high.webp',
@@ -23,7 +23,7 @@ const rings={
  uranus:[[1.64,1.65,.28],[1.78,1.79,.34],[1.87,1.88,.26],[2,2.016,.5]],
  jupiter:[[1.75,1.84,.055]],neptune:[[2.15,2.17,.11],[2.55,2.57,.14]]
 };
-export function planetRingRows(profile){const radius=profile.equatorialRadiusKm||profile.radiusKm,rows=[];for(const b of profile.rings?.bands||[]){let spans=[[b.innerRadiusKm,b.outerRadiusKm]];for(const gap of profile.rings?.gaps||[])spans=spans.flatMap(([lo,hi])=>gap.outerRadiusKm<=lo||gap.innerRadiusKm>=hi?[[lo,hi]]:[[lo,Math.max(lo,gap.innerRadiusKm)],[Math.min(hi,gap.outerRadiusKm),hi]].filter(([a,z])=>z>a));for(const [lo,hi]of spans)rows.push([lo/radius,hi/radius,profile.ringTextureUrl?1:1-Math.exp(-(b.normalOpticalDepth||0))]);}return rows.slice(0,32);}
+export function planetRingRows(profile){const radius=profile.equatorialRadiusKm||profile.radiusKm,rows=[];for(const b of profile.rings?.bands||[]){let spans=[[b.innerRadiusKm,b.outerRadiusKm]];for(const gap of profile.rings?.gaps||[])spans=spans.flatMap(([lo,hi])=>gap.outerRadiusKm<=lo||gap.innerRadiusKm>=hi?[[lo,hi]]:[[lo,Math.max(lo,gap.innerRadiusKm)],[Math.min(hi,gap.outerRadiusKm),hi]].filter(([a,z])=>z>a));for(const [lo,hi]of spans)rows.push([lo/radius,hi/radius,profile.ringTextureUrl?1:profile.id==='jupiter'&&Number.isFinite(b.displayAlpha)?Math.max(0,Math.min(.018,b.displayAlpha)):1-Math.exp(-(b.normalOpticalDepth||0))]);}return rows.slice(0,32);}
 
 export const SPACE_VIEW_SOURCES=Object.freeze({
  positions:'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
@@ -86,7 +86,7 @@ const fragmentShader=`
  uniform mat3 uBodyFromScene;
  uniform vec3 uCentre,uSun,uColour,uRadii,uRingColour;
  uniform sampler2D uMap,uCloudMap;
- uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset;
+ uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset,uCassiniSourceUV;
  uniform vec4 uRingBands[32];
  uniform sampler2D uRingMap;
  uniform float uHasRingMap;
@@ -115,6 +115,7 @@ const fragmentShader=`
    vec3 normal=normalize(p/(uRadii*uRadii));
    vec3 unit=normalize(p/uRadii);
    vec2 uv=sphereUV(unit);
+   if(uCassiniSourceUV>.5){vec3 c=normalize(p);uv=vec2(fract(atan(c.z,c.x)/TAU+uOffset),acos(clamp(c.y,-1.0,1.0))/3.141592653589793);}
    // Most supplied maps follow north-at-top equirectangular convention.
    uv.y=1.0-uv.y;
    vec3 surface=uHasMap>.5?texture2D(uMap,uv).rgb:uColour;
@@ -184,7 +185,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const uniforms={uRect:{value:new T.Vector4(-1,-1,1,1)},uInverseProjection:{value:new T.Matrix4()},uCameraRotation:{value:new T.Matrix3()},
    uBodyFromScene:{value:new T.Matrix3()},uCentre:{value:new T.Vector3()},uSun:{value:new T.Vector3()},uRadii:{value:new T.Vector3()},
    uColour:{value:new T.Color(body.color||0xb6aca1)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
-   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uStar:{value:id==='sol'?1:0},
+   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uStar:{value:id==='sol'?1:0},
    uRingCount:{value:count},uRingBands:{value:bands},uRingColour:{value:new T.Color(id==='saturn'?0xd8c7a8:0x302c28)},uRingMap:{value:white},uHasRingMap:{value:0},uRingRange:{value:new T.Vector2(1,3)}};
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false});
   const mesh=new T.Mesh(geometry,material);mesh.name=body.name+' / real angular disk';mesh.frustumCulled=false;mesh.visible=false;group.add(mesh);
@@ -216,6 +217,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    },undefined,()=>{texture.dispose();textureCache.delete(value);reject(new Error('Planet map unavailable: '+value));});
   });textureCache.set(value,p);return p;
  }
+ function applyCassiniFallbackUV(r,active){
+  const globe=r.fallback?.userData.globe,uv=globe?.geometry.attributes.uv,pos=globe?.geometry.attributes.position;if(!uv||!pos)return;
+  const base=globe.userData.cassiniBaseUV??=(Float32Array.from(uv.array));
+  if(globe.userData.cassiniSourceUV===active)return;globe.userData.cassiniSourceUV=active;
+  for(let i=0;i<uv.count;i++)if(active){const lat=Math.atan2(pos.getY(i)*(oblate.jupiter||1),Math.hypot(pos.getX(i),pos.getZ(i)));uv.setXY(i,.5-base[i*2],.5+lat/Math.PI);}else uv.setXY(i,base[i*2],base[i*2+1]);uv.needsUpdate=true;
+ }
  function setPlanetAssets(assets={}){
   const jobs=[];
   for(const [id,specInput] of Object.entries(assets)){
@@ -227,11 +234,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(spec.source)r.source=spec.source;
    if(spec.profile){const p=spec.profile,rows=planetRingRows(p);r.ringRows=rows;r.uniforms.uRingCount.value=rows.length;for(let i=0;i<32;i++)r.uniforms.uRingBands.value[i].set(...(rows[i]||[0,0,0]),0);if(rows.length)r.uniforms.uRingRange.value.set(Math.min(...rows.map(x=>x[0])),Math.max(...rows.map(x=>x[1])));if(r.fallback){for(const child of [...r.fallback.children])if(child!==r.fallback.userData.globe){child.removeFromParent();child.geometry?.dispose();child.material?.dispose();}for(const [a,b,opacity]of rows){const ring=new T.Mesh(new T.RingGeometry(a,b,64),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x302c28,transparent:true,opacity:Math.min(opacity,id==='saturn'?.65:1),side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;r.fallback.add(ring);}}}
    for(const [key,uniform,enabled] of [['map','uMap','uHasMap'],['cloudMap','uCloudMap','uHasClouds'],['ringMap','uRingMap','uHasRingMap']]){
-    if(spec[key]===null){r.uniforms[enabled].value=0;continue;}
+    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
     if(!spec[key])continue;
     jobs.push(loadTexture(spec[key]).then(texture=>{
      if(disposed||r.assetVersion!==version)return;
      r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;r.error=null;
+     if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
      if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
     }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return null;}));
    }

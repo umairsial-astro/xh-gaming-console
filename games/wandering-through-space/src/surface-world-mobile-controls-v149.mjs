@@ -80,7 +80,7 @@ export class SurfaceWorld extends Base{
  }
  updateHUD(){resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncAstraGameControls();this.syncMobileCommands();
   const v=this.m.carrierVisit;
-  const aboard=!this.overlay&&isCarrierVisit(this.m)&&v.mode==='carrier'&&!isPlanetExpedition(this.m)&&!moonSortieActive(this.m);
+  const aboard=!this.planetSurface?.active&&!this.overlay&&isCarrierVisit(this.m)&&v.mode==='carrier'&&!isPlanetExpedition(this.m)&&!moonSortieActive(this.m);
   if(this.root?.dataset)this.root.dataset.bridgeView=aboard?(this.activeAstra?.()?'pilot':'walk'):'';
   const nav=this.m.astraNavigation;if(aboard&&!this.planetSurface?.active&&!this.crewDeck?.active&&nav?.route){const s=$('flight-speed'),mode=$('flight-mode'),d=$('objective-distance'),tele=$('flight-telemetry');if(tele)tele.hidden=false;if(s){s.textContent=Math.hypot(...nav.velocity).toLocaleString('en',{maximumFractionDigits:2})+' km/s';s.title='Actual heliocentric game-world velocity';}if(mode)mode.textContent='AUTOPILOT · '+nav.phase;if(d){const seconds=Math.max(0,nav.route.duration-nav.route.t);d.textContent='Actual ship course → '+nav.target.toUpperCase()+' · '+Math.round(nav.coveredKm||0).toLocaleString('en')+' km travelled · ETA '+(seconds<60?Math.ceil(seconds)+' s':Math.ceil(seconds/60)+' min');}}
   if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();

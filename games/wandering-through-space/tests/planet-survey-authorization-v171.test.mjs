@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import {readFileSync} from 'node:fs';import vm from 'node:vm';import {basename} from 'node:path';
-import {arrivedSurveyBody,surveyPanelState} from '../src/planet-survey-authorization-v171.mjs';
-const arrived={lock:'earth',target:'earth',phase:'Station keeping',route:null,velocity:[0,0,0],speed:0,warp:1};
+import {arrivedSurveyBody,surveyPanelState,selectedCoursePresentation} from '../src/planet-survey-authorization-v171.mjs';
+const arrived={position:[10,0,0],coveredKm:142000000,track:[[0,0,0],[10,0,0]],lock:'earth',target:'earth',phase:'Station keeping',route:null,velocity:[0,0,0],speed:0,warp:1};
 test('arrival-only authorization: route, preview, clearance hold, malformed locks, and truthful selected progress',()=>{
  assert(arrivedSurveyBody(arrived,'earth'));for(const id of ['mercury','jupiter',null])assert(!arrivedSurveyBody(arrived,id));
  for(const f of [{...arrived,lock:true},{...arrived,lock:'mars'},{...arrived,phase:'Clearance hold'},{...arrived,route:{t:4,duration:10}},{...arrived,phase:'Manual'},{...arrived,lock:null}]) assert(!arrivedSurveyBody(f,'earth'));
@@ -9,9 +9,11 @@ test('arrival-only authorization: route, preview, clearance hold, malformed lock
  const route={...arrived,lock:null,phase:'Cruise',route:{t:4,duration:10}};
  assert.equal(surveyPanelState(route,'earth').progress,.4);assert.equal(surveyPanelState(route,'mars').progress,0);
  assert(!surveyPanelState(route,'earth').eligible);
+ const plan={position:[10,0,0],track:[[0,0,0],[10,0,0]],coveredKm:142000000,via:[5,0,0],remainingKm:20};const copy=JSON.stringify(plan);
+ const preview=selectedCoursePresentation(plan,'earth','mercury');assert.deepEqual(preview.track,[[10,0,0]]);assert.equal(preview.coveredKm,0);assert.equal(preview.via,undefined);assert.equal(JSON.stringify(plan),copy);assert.equal(selectedCoursePresentation(plan,'earth','earth'),plan);
 });
 class El{
- constructor(tag='div',root=null){this.tag=tag;this.root=root;this.children=[];this.attrs={};this.style={};this.textContent='';this.hidden=false;this.disabled=false;this.validity={badInput:false};this.value='';}
+ constructor(tag='div',root=null){this.tag=tag;this.root=root;this.children=[];this.attrs={};this.style={};this.textContent='';this.hidden=false;this.disabled=false;this.validity={badInput:false};this.value='';this.width=400;this.height=140;this.clientWidth=400;this.clientHeight=140;}
  setAttribute(k,v){this.attrs[k]=v;}
  appendChild(n){this.children.push(n);return n;}
  append(n){this.appendChild(n);}
@@ -23,32 +25,34 @@ class El{
  querySelector(q){return q==='progress'?this.progress:null;}querySelectorAll(){return [];}
  add(o){this.children.push(o);if(!this.value)this.value=o.value;}
  replaceChildren(){this.children=[];this.value='';}
- addEventListener(){}getContext(){return{};}blur(){}showModal(){}close(){}remove(){}
+ addEventListener(){}getContext(){if(!this._ctx){this._ctx={canvas:this,paths:[],path:[],save(){},restore(){},translate(){},clearRect(){this.paths=[];},beginPath(){this.path=[];},moveTo(){this.path.push('M');},lineTo(){this.path.push('L');},arc(){},stroke(){this.paths.push({color:this.strokeStyle,path:[...this.path]});},fill(){},fillText(){},setLineDash(){}};}return this._ctx;}blur(){}showModal(){}close(){}remove(){}
 }
 const profiles={earth:await import('../src/planetary/earth.mjs'),mercury:await import('../src/planetary/mercury.mjs')};
-const BODIES=[{id:'earth',name:'Earth',system:'Solar',description:'Earth'},{id:'mercury',name:'Mercury',system:'Solar',description:'Mercury'}];
+const BODIES=[{id:'earth',name:'Earth',radiusKm:6,system:'Solar',description:'Earth'},{id:'mercury',name:'Mercury',radiusKm:2,system:'Solar',description:'Mercury'}];
 test('actual navigation console source: dropdown change hides prior-body action synchronously, correct label, stale click blocked',async()=>{
  const made=[],doc={body:new El(),createElement(tag){const el=new El(tag);made.push(el);return el;},addEventListener(){}};
- const ctx=vm.createContext({document:doc,window:{addEventListener(){}},Option:class{constructor(text,value){Object.assign(this,{text,value});}},AbortController,performance,URL,console,requestAnimationFrame:()=>1,cancelAnimationFrame(){}});
+ let nextFrame;const ctx=vm.createContext({document:doc,window:{addEventListener(){}},Option:class{constructor(text,value){Object.assign(this,{text,value});}},AbortController,performance,URL,console,requestAnimationFrame:fn=>{nextFrame=fn;return 1;},cancelAnimationFrame(){}});
  const source=readFileSync(new URL('../src/navigation-v160.mjs',import.meta.url),'utf8');
  const mod=new vm.SourceTextModule(source,{context:ctx,identifier:'navigation-v160.mjs',initializeImportMeta(meta){meta.url=new URL('../src/navigation-v160.mjs',import.meta.url).href;}});
  const actual=readFileSync(new URL('../src/planet-survey-authorization-v171.mjs',import.meta.url),'utf8');
- class Scene{add(){}}
+ class Scene{add(){}lookAt(){}rotateX(){}updateProjectionMatrix(){}}
  const cache=new Map;
  await mod.link(dep=>{
   if(cache.has(dep))return cache.get(dep);
   let m;if(dep.includes('planet-survey-authorization'))m=new vm.SourceTextModule(actual,{context:ctx,identifier:basename(dep)});
+  else if(dep.includes('flight-plan-v166'))m=new vm.SourceTextModule(readFileSync(new URL('../src/flight-plan-v166.mjs',import.meta.url),'utf8'),{context:ctx,identifier:basename(dep)});
   else{let names=[];for(const [,list,path] of source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g))if(path===dep)names.push(...list.split(',').map(s=>s.trim().split(/\s+as\s+/)[0]));
-   const three=dep.includes('three.module');if(three)names=['Scene','PerspectiveCamera','DirectionalLight','HemisphereLight'];
-   m=new vm.SyntheticModule(names,function(){for(const name of names)this.setExport(name,three?Scene:name==='BODIES'?BODIES:name==='PLANET_ASSET_IDS'?['earth','mercury']:name==='loadPlanetModule'?id=>Promise.resolve(profiles[id]):name==='validFlight'?()=>true:()=>{});},{context:ctx,identifier:dep});
+   const three=dep.includes('three.module');if(three)names=['Scene','PerspectiveCamera','DirectionalLight','HemisphereLight','Vector3'];
+   m=new vm.SyntheticModule(names,function(){for(const name of names)this.setExport(name,three?Scene:name==='BODIES'?BODIES:name==='PLANET_ASSET_IDS'?['earth','mercury']:name==='loadPlanetModule'?id=>Promise.resolve(profiles[id]):name==='validFlight'?()=>true:name==='positionKm'?id=>id==='earth'?[0,0,0]:[30,0,0]:name==='contacts'?()=>BODIES.map(body=>({body,range:20,delta:[20,0,0]})):name==='heading'?()=>[0,0,-1]:name==='bearing'?()=>[0,0]:name==='rangeLabel'?x=>String(x):()=>{});},{context:ctx,identifier:dep});
   }cache.set(dep,m);return m;
  });await mod.evaluate();
  const f={...arrived},calls=[];mod.namespace.openNavigation({mission:{astraNavigation:f},worldOwned:true,onSurface:id=>calls.push(id)});
  const root=made[0].children[0].shadowRoot,surface=root.ids.surface,target=root.ids.target,progress=root.progress,hint=root.ids['surface-hint'];
  await Promise.resolve();await Promise.resolve();assert.match(root.ids.info.textContent,/Global reference: Supplied equirectangular/);assert.match(root.ids.info.textContent,/Registered local survey: Ruby Beach/);assert.match(root.ids.info.textContent,/not live weather|no live weather/);
  assert.equal(surface.hidden,false);assert.equal(surface.textContent,'Deploy Earth surface survey');assert.equal(progress.value,1);assert.match(hint.textContent,/confirmed at Earth/);
- target.value='mercury';target.onchange();assert.equal(surface.hidden,true);assert.equal(surface.disabled,true);assert.equal(progress.value,0);assert.match(hint.textContent,/Select Earth/);await Promise.resolve();await Promise.resolve();assert.match(root.ids.info.textContent,/Registered local survey: Nathair Facula/);assert.doesNotMatch(root.ids.info.textContent,/Ruby Beach/);surface.onclick();assert.deepEqual(calls,[]);
- target.value='earth';target.onchange();assert.equal(surface.hidden,false);
+ const original=JSON.stringify(f);nextFrame(performance.now()+16);assert.match(root.ids.summary.textContent,/Flown  142000000/);assert(root.ids.course._ctx.paths.some(p=>p.color==='#77d6ff'&&p.path.includes('L')));
+ target.value='mercury';target.onchange();assert.equal(surface.hidden,true);assert.equal(surface.disabled,true);assert.equal(progress.value,0);assert.match(hint.textContent,/Select Earth/);await Promise.resolve();await Promise.resolve();assert.match(root.ids.info.textContent,/Registered local survey: Nathair Facula/);assert.doesNotMatch(root.ids.info.textContent,/Ruby Beach/);nextFrame(performance.now()+16);assert.match(root.ids.summary.textContent,/Preview not engaged/);assert.doesNotMatch(root.ids.summary.textContent,/Flown|142000000/);assert(!root.ids.course._ctx.paths.some(p=>p.color==='#77d6ff'&&p.path.includes('L')));assert.match(root.ids.course.attrs['aria-label'],/previous course history excluded/);assert.equal(JSON.stringify(f),original);surface.onclick();assert.deepEqual(calls,[]);
+ target.value='earth';target.onchange();nextFrame(performance.now()+16);assert.equal(surface.hidden,false);assert.match(root.ids.summary.textContent,/Flown  142000000/);assert(root.ids.course._ctx.paths.some(p=>p.color==='#77d6ff'&&p.path.includes('L')));
  f.phase='Clearance hold';surface.onclick();assert.deepEqual(calls,[]);assert.equal(surface.hidden,true);
  f.phase='Station keeping';target.onchange();surface.onclick();assert.deepEqual(calls,['earth']);
 });

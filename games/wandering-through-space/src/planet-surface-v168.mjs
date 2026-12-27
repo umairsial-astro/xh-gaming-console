@@ -141,6 +141,17 @@ function moveSurface(v,x,z,stepHeight){
 export function canSurveySurface(id){return canSurveyBody(id);}
 export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)return;const p=v.profile,q=v.weather,near=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5;
  applyPlanetSurfaceMapUI(w);
+ // The actual carrier remains parked with its original control owner.
+ // Surface UI describes only the foreground survey, not preserved pilot state.
+ const root=w.root,host=document.getElementById('world-host'),hud=document.getElementById('world-hud');
+ if(root?.dataset){root.dataset.bridgeView='';root.dataset.bridgeDisplay='';}
+ if(host){host.setAttribute('aria-label','Interactive '+p.name+' local surface survey; WASD or touch to move, drag to look, E at return beacon to return to Astra.');host.removeAttribute?.('aria-description');}
+ if(hud?.dataset)for(const key of ['flight','driving','interior','localSpace'])hud.dataset[key]='false';
+ for(const id of ['flight-telemetry','cabin-telemetry','rover-telemetry','precision-mode-button','expedition-retry','solar-light']){const e=document.getElementById(id);if(e)e.hidden=true;}
+ write('sol','LOCAL SURVEY');
+ // The legacy carrier equipment card is not a held instrument in this scene.
+ const eq=document.getElementById('equipped-card');
+ if(eq){if(v._surveyEquipmentHidden===undefined)v._surveyEquipmentHidden=!!eq.hidden;eq.hidden=true;}
  const geo=v.measured?v.field.geoAt?.(v.position.x,v.position.z):null,loc=v.field.siteName||p.name,precision=Math.max(1,Math.min(5,Math.trunc(v.field.coordinatePrecision??4))),coord=geo&&Number.isFinite(geo.latitudeDeg)&&Number.isFinite(geo.longitudeDeg)?(v.field.coordinateText?.(v.position.x,v.position.z)||Math.abs(geo.latitudeDeg).toFixed(precision)+'°'+(geo.latitudeDeg<0?'S':'N')+' / '+Math.abs(geo.longitudeDeg).toFixed(precision)+'°'+(geo.longitudeDeg<0?'W':'E')):null;
  write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');write('sol-clock','REP. SOLAR '+v.clock.localSolarHours24.toFixed(1)+' / 24 h · SURVEY '+Math.floor(v.elapsed)+' s');
  write('weather-reading',(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');
@@ -148,7 +159,7 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
  write('objective-distance',v.measured?(v.sourceLabel||'Measured local height data')+' · '+(v.field.environmentLabel||'representative thermal/weather scenario'):'Source-based local reconstruction · geography not registered · simulated weather');
  write('world-controls','WASD / touch: move · Mouse / drag: look · Shift: run · Space: hop · E at beacon: return');
  write('interaction-text',near?'E · Return to Astra':'Return beacon '+Math.round(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z))+' m');
- const action=document.getElementById('world-interact');if(action){action.hidden=false;action.disabled=!near;action.setAttribute('aria-label','Return to Astra at survey beacon');}
+ const action=document.getElementById('world-interact');if(action){action.hidden=false;action.disabled=!near;action.setAttribute('aria-label','Return to Astra at survey beacon');action.removeAttribute?.('title');}
  for(const id of ['expedition-open','expedition-survey','expedition-site','moon-sortie-start','travel-mode-button','local-space-button','astra-speed-control','astra-cruise-hold']){const e=document.getElementById(id);if(e)e.hidden=true;}
 }
 function returnMarker(position){const g=new T.Group();g.name='Survey return beacon';g.position.copy(position);const metal=new T.MeshStandardMaterial({color:0xd9dde1,metalness:.6,roughness:.35}),light=new T.MeshBasicMaterial({color:0xf8fafc});
@@ -205,5 +216,5 @@ export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)retu
  const stars=v.scene.userData.catalogueSky?.asset?.mesh;if(stars)stars.position.copy(c.position);
  if(w.stage?.host){w.stage.host.dataset.interior='planet-surface';w.stage.host.dataset.surfaceBody=v.id;w.stage.host.dataset.surfaceModel='v168';}return true;}
 export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
-export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
+export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
 export function surfaceMap(w,canvas){return drawSurveyMap(w.planetSurface,canvas);}

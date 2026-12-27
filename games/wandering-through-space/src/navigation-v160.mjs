@@ -1,4 +1,4 @@
-import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo} from './planet-survey-authorization-v171.mjs';
+import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo,selectedCoursePresentation} from './planet-survey-authorization-v171.mjs';
 import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
 import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -133,7 +133,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
    if(closed||target.value!==b.id)return;const w=sampleWeather({timeSeconds:0,latitudeDeg:0,longitudeDeg:0});
    const surface=p.hasSolidSurface===false||p.landable===false?'Atmospheric observation · no solid landing surface':'Rock, ice or ocean surface';
    const local=registeredSurveyInfo(p),global=p.surface?.geography||p.surface?.kind||p.surface?.type||'';
-   $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',local&&global?'Global reference: '+global:global,local,(w.temperatureKind||'Reference temperature')+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
+   $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',local&&global?'Global reference: '+global:global,local,p.id==='jupiter'?'Historical Cassini optical mosaic · NASA/JPL/Space Science Institute · 11–12 December 2000. Five ring bands use illustrative visibility; no current storm coordinates.':'',(w.temperatureKind||'Reference temperature')+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
    $('credits').href=new URL('../assets/planetary/SOURCES.md',import.meta.url).href;
   }).catch(()=>{});
   syncSurvey();target.blur();
@@ -182,10 +182,11 @@ export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false
   renderer.render(scene,camera);
   }else chart(canvas,rows,f);
   const b=body(f.target);
-  const plan=flightPlan(f,selected.body,get(selected.body.id),draft());
+  const preview=selected.body.id!==f.target,plan=selectedCoursePresentation(flightPlan(f,selected.body,get(selected.body.id),draft()),f.target,selected.body.id);
   drawTrajectory(plot,plan);
+  $('course').setAttribute('aria-label',preview?'Proposed path in gold from current ship position; previous course history excluded':'Recorded path in cyan and projected path in gold');
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
-  $('summary').textContent='ETA '+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\nFlown  '+dist(plan.coveredKm);
+  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
   syncSurvey();
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
