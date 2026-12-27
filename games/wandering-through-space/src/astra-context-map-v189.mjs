@@ -1,3 +1,4 @@
+import {syncCloseBodyMapUI,hideCloseBodyMapUI} from './station-close-body-map-v202.mjs';
 import {marsGameMapEpoch} from './mars-game-datum-v199.mjs';
 import {validateAstraPointToLocal,marsLocalValidationText} from './mars-local-link-validation-v199.mjs';
 import {smallBodyMapLayer,smallBodyMapDetail,syncSmallBodyMapUI,hideSmallBodyMapUI} from './small-body-context-map-v200.mjs';
@@ -57,12 +58,12 @@ export function drawStationMap(canvas,model){
  ctx.font='10px system-ui';ctx.fillStyle='#adbac0';ctx.fillText('RADIAL COMPRESSED · '+model.unitLabel.toUpperCase()+' · X/Z',8,4);ctx.fillText('Outer ring '+fmt(l.max)+' '+model.unitLabel,8,h-14);return true;
 }
 export function applyStationMapUI(w,model,doc=document){
- if(!model||w.atlasBridge?.active){hideSmallBodyMapUI(doc);return false;}
+ if(!model||w.atlasBridge?.active){hideSmallBodyMapUI(doc);hideCloseBodyMapUI(doc);return false;}
  const get=id=>doc.getElementById(id),title=get('map-title'),sub=get('map-subtitle'),detail=get('waypoint-label'),canvas=get('large-map');
  if(title)title.textContent=model.label;if(sub)sub.textContent='ASTRA GAME POSITION / COMPRESSED X-Z PROJECTION';if(detail)detail.textContent=stationMapDetail(model);
- syncSmallBodyMapUI(w,model,doc);
+ syncSmallBodyMapUI(w,model,doc);syncCloseBodyMapUI(w,model,doc);
  if(canvas){if(!canvas.dataset.stationMapManaged){canvas.dataset.stationMapManaged='true';canvas.dataset.stationMapOriginalAria=canvas.getAttribute('aria-label')??'';}canvas.setAttribute('aria-label',model.label+' map. '+stationMapDetail(model));}
  return true;
 }
 
-export function clearStationMapUI(doc=document){hideSmallBodyMapUI(doc);const c=doc.getElementById('large-map');if(!c?.dataset.stationMapManaged)return;const a=c.dataset.stationMapOriginalAria;if(a)c.setAttribute('aria-label',a);else c.removeAttribute('aria-label');delete c.dataset.stationMapManaged;delete c.dataset.stationMapOriginalAria;}
+export function clearStationMapUI(doc=document){hideSmallBodyMapUI(doc);hideCloseBodyMapUI(doc);const c=doc.getElementById('large-map');if(!c?.dataset.stationMapManaged)return;const a=c.dataset.stationMapOriginalAria;if(a)c.setAttribute('aria-label',a);else c.removeAttribute('aria-label');delete c.dataset.stationMapManaged;delete c.dataset.stationMapOriginalAria;}

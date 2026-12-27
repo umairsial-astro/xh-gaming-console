@@ -34,6 +34,28 @@ export function compatibilityRestMs(slowFrames,durationMs){
  return {slow,rest:slow===3?Math.max(18,Math.min(48,Math.ceil(durationMs*.25))):0};
 }
 export class RenderStage extends Base{
+ // In-memory continuation hint only from a completed Balanced software
+ // frame; never retain renderer/scene/context, adaptive timing, or settings.
+ captureCompatibilityResume(){
+  if(this.disposed||this.renderer||this.quality!=='balanced'||!this.ctx?.getImageData||!this.ctx?.putImageData||!(this.lastDrawAt>0)||!(this.drawMs>0)||!Number.isFinite(this.lastAdapt)||this.cpuWarmup&&!this.cpuWarmup.done)return null;
+  const {min,max}=compatibilityBounds(this.quality),width=Math.max(min,Math.min(max,this.canvas.width));
+  if(!Number.isFinite(width)||!Number.isFinite(this.width)||!Number.isFinite(this.height)||width>=max||this.width<1||this.height<1)return null;
+  const scale=Math.min(1,width/this.width,530/this.height);
+  if(this.canvas.width!==Math.max(1,Math.round(this.width*scale))||this.canvas.height!==Math.max(1,Math.round(this.height*scale)))return null;
+  return {width,viewportW:this.width,viewportH:this.height};
+ }
+ prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
+ destroy(){delete this.host.dataset.cpuResumeBudget;this.resumeCompatibilityHint=null;super.destroy();}
+ useCompatibilityResume(heavyEligible,now){
+  const hint=this.resumeCompatibilityHint;this.resumeCompatibilityHint=null;
+  if(!hint||this.renderer||this.quality!=='balanced'||!this.ctx?.getImageData||!this.ctx?.putImageData||this.lastDrawAt)return false;
+  const {width,viewportW,viewportH}=hint,{min,max}=compatibilityBounds(this.quality),r=this.host.getBoundingClientRect();
+  if(!Number.isInteger(width)||width<min||width>=max||viewportW!==Math.max(1,Math.floor(r.width))||viewportH!==Math.max(1,Math.floor(r.height)))return false;
+  this.cpuWidth=width;this.lastAdapt=now;
+  if(heavyEligible)this.cpuWarmup={width,frames:0,fast:0,done:true};
+  this.host.dataset.cpuResumeBudget='retained '+width;
+  return true;
+ }
  resize(){
   super.resize();if(this.renderer||!this.ctx)return;
   const high=this.quality==='high',low=this.quality==='low',maxW=high?1000:low?560:760,minW=high?600:low?360:480;
@@ -68,6 +90,7 @@ export class RenderStage extends Base{
   // software throttle would not draw. Resize still runs in base so CSS/touch
   // layout remains exact; camera orientation is sampled on the next real draw.
   if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
+  if(!this.lastDrawAt&&this.resumeCompatibilityHint)this.useCompatibilityResume(heavyEligible,now);
   if(heavyEligible&&!this.lastDrawAt&&!this.cpuWarmup){this.cpuWidth=compatibilityBounds(this.quality).min;this.cpuWarmup={frames:0,fast:0,done:false};}
   const started=duty?performance.now():0,priorDraw=this.lastDrawAt;
   scene?.userData?.terrainViewUpdate?.(camera);

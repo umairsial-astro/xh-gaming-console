@@ -204,8 +204,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    // Existing CPU rasterizer deliberately skips shader materials. Keep an
    // actual low-poly globe with catalogue texture and solar-phase vertex
    // colours there; no invented replacement background or enlarged planet.
-   const geo=new T.SphereGeometry(1,24,16),colours=new Float32Array(geo.attributes.position.count*3);
-   geo.setAttribute('color',new T.BufferAttribute(colours,3));
+   const geo=cpuGlobeGeometry(24,16);
    const globe=new T.Mesh(geo,new T.MeshBasicMaterial({color:body.color||0xb6aca1,vertexColors:true}));
    fallback=new T.Group();fallback.name=body.name+' / CPU orbital view';fallback.add(globe);fallback.userData.globe=globe;
    for(const [a,b,opacity] of rings[id]||[]){
@@ -226,6 +225,23 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.RepeatWrapping;texture.anisotropy=mobile?1:4;ownedTextures.add(texture);resolve(texture);
    },undefined,()=>{texture.dispose();if(textureCache.get(value)===p)textureCache.delete(value);reject(new Error('Planet map unavailable: '+value));});
   });textureCache.set(value,p);return p;
+ }
+ // Existing source-backed Mars only: refine when the true angular disk is
+ // large enough that coarse CPU facets stretch the registered optical map.
+ // One mesh/material/texture; no change to radius, position, camera or GPU.
+ function cpuGlobeGeometry(w,h){const g=new T.SphereGeometry(1,w,h);g.setAttribute('color',new T.BufferAttribute(new Float32Array(g.attributes.position.count*3),3));return g;}
+ function updateMarsCpuLOD(r,ratio){
+  const globe=r.fallback?.userData.globe;if(!globe||r.body.id!=='mars')return;
+  const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,fine=!!r.marsFineGeometry&&globe.geometry===r.marsFineGeometry;
+  const wants=ready&&ratio>=(fine?.38:.45);if(wants===fine)return;
+  if(wants){r.marsCoarseGeometry??=globe.geometry;r.marsFineGeometry??=cpuGlobeGeometry(48,32);globe.geometry=r.marsFineGeometry;}
+  else if(r.marsCoarseGeometry)globe.geometry=r.marsCoarseGeometry;
+  applyMdimFallbackUV(globe,ready);
+ }
+ function releaseMarsCpuLOD(r){
+  const globe=r.fallback?.userData.globe;if(!r.marsFineGeometry)return;
+  if(globe&&r.marsCoarseGeometry)globe.geometry=r.marsCoarseGeometry;
+  r.marsFineGeometry.dispose();r.marsFineGeometry=null;r.marsCoarseGeometry=null;
  }
  function applyCassiniFallbackUV(r,active){
   const globe=r.fallback?.userData.globe,uv=globe?.geometry.attributes.uv,pos=globe?.geometry.attributes.position;if(!uv||!pos)return;
@@ -251,7 +267,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function textureJobs(id,r,spec,version){
   const jobs=[];
    for(const [key,uniform,enabled] of textureFields){
-    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;applyMdimFallbackUV(r.fallback?.userData.globe,false);}if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
+    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;releaseMarsCpuLOD(r);applyMdimFallbackUV(r.fallback?.userData.globe,false);}if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
     if(!spec[key])continue;
     jobs.push(loadTexture(spec[key]).then(texture=>{
      if(disposed||r.assetVersion!==version)return false;
@@ -259,7 +275,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
      if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
      if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
      if(id==='mars'&&key==='map'){
-      const mdim=spec.marsMdimSource===true;r.uniforms.uMarsMdimSourceUV.value=mdim?1:0;
+      const mdim=spec.marsMdimSource===true;r.uniforms.uMarsMdimSourceUV.value=mdim?1:0;if(!mdim)releaseMarsCpuLOD(r);
       if(mdim)texture.userData.orbitalBilinear=true;
       applyMdimFallbackUV(r.fallback?.userData.globe,mdim);
      }
@@ -281,7 +297,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function clearTextureLayers(id,r){
   for(const [key,uniform,enabled]of textureFields){r.uniforms[uniform].value=white;r.uniforms[enabled].value=0;
    if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=null;mat.color.set(r.body.color||0xb6aca1);mat.needsUpdate=true;}
-   if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;applyMdimFallbackUV(r.fallback?.userData.globe,false);}
+   if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;releaseMarsCpuLOD(r);applyMdimFallbackUV(r.fallback?.userData.globe,false);}
    if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);
    if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}
   }
@@ -425,7 +441,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     r.fallback.traverse(o=>{if(o.isMesh)o.userData.cpuCelestialRangeKm=s.rangeKm;});
     r.fallback.position.copy(u.uCentre.value).multiplyScalar(distance).add(worldEye);
     r.fallback.quaternion.copy(bodyQ);r.fallback.scale.setScalar(distance*ratio);
-    const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
+    if(s.id==='mars')updateMarsCpuLOD(r,ratio);const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
     const normals=globe.geometry.attributes.normal,colours=globe.geometry.attributes.color;
     for(let i=0;i<normals.count;i++){
      vector.fromBufferAttribute(normals,i);vector.y/=(oblate[s.id]||1);vector.normalize();
@@ -447,7 +463,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;

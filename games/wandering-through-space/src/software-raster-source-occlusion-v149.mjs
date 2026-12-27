@@ -18,6 +18,23 @@ export function clipDepth(vertices,limit,keepGreater){
   if(next)result.push(b);a=b;inside=next;
  }return result;
 }
+// Celestial proxy polygons can cross the eye plane with kilometre-sized
+// coordinates. Clip their source attributes before perspective projection;
+// otherwise enormous projected values lose the small scanline differences.
+// A two-pixel guard keeps the real viewport coverage untouched.
+export function clipCelestialViewport(vertices,fx,fy,W,H){
+ const horizontal=(W*.5+2)/fx,vertical=(H*.5+2)/fy;
+ let result=vertices;
+ for(const [axis,slope,sign] of [[0,horizontal,1],[0,horizontal,-1],[1,vertical,1],[1,vertical,-1]]){
+  if(!result.length)return result;
+  const next=[];let a=result.at(-1),da=slope*a[2]+sign*a[axis],inside=da>=0;
+  for(const b of result){const db=slope*b[2]+sign*b[axis],there=db>=0;
+   if(inside!==there){const t=da/(da-db),v=a.map((x,k)=>x+(b[k]-x)*t);v[axis]=-sign*slope*v[2];next.push(v);}
+   if(there)next.push(b);a=b;da=db;inside=there;
+  }result=next;
+ }
+ return result;
+}
 export function projectVertex(v,fx,fy,W,H){
  const q=1/v[2],p=[W*.5+v[0]*fx*q,H*.5-v[1]*fy*q,q,v[3]*q,v[4]*q,v[5]*q,v[6]*q,v[7]*q,v[8]*q];if(v.length>9)p.push(v[9]*q,v[10]*q,v[11]*q);return p;
 }
@@ -363,7 +380,8 @@ export class SoftwareRaster {
    const remember=sameTransform&&!reused,candidates=reused?cache.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
    for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
     let A=projected[ai],B=projected[bi],C=projected[ci];
-    if(A&&B&&C){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;
+    const celestialClip=celestial!==null&&(!A||!B||!C||Math.max(Math.abs(A[0]),Math.abs(B[0]),Math.abs(C[0]))>8*W||Math.max(Math.abs(A[1]),Math.abs(B[1]),Math.abs(C[1]))>8*H);
+    if(A&&B&&C&&!celestialClip){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;
      const l=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0])-.5)),r=Math.min(W-1,Math.floor(Math.max(A[0],B[0],C[0])-.5)),t=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1])-.5)),b=Math.min(H-1,Math.floor(Math.max(A[1],B[1],C[1])-.5));if(l>r||t>b)continue;if(remember)candidates.push(i);
      // Reciprocal depth is affine across the triangle. If the entire tiny
      // bounding box is already closer than its nearest vertex, no fragment
@@ -376,6 +394,7 @@ export class SoftwareRaster {
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
      shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
+    if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
     poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);}
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}

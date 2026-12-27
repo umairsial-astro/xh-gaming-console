@@ -11,10 +11,12 @@ export function nearCrewServices(s){return s?.mode==='carrier'&&Number.isFinite(
 export const crewEntryDoor=id=>id==='Hatch_1'||id==='Hatch_2';
 const defaultDoors=()=>({galley:false,tools:false});
 export function restoreServiceDoors(s,old){const v=old?.crewServices,flags=defaultDoors(),progress={galley:0,tools:0};for(const id of Object.keys(flags)){flags[id]=v?.wanted?.[id]===true;progress[id]=clamp(v?.progress?.[id]??(flags[id]?1:0));}
- // Legacy saved position within a previously open room stays in that room. Doorway saves reopen the affected leaf, never trap an avatar in new art.
- if(s.mode==='carrier'){for(const q of Object.values(SERVICE_ROOMS)){if(!v&&roomAt(s.x,s.z)?.id===q.id||Math.abs(s.x-q.doorX)<q.doorWidth/2+.29&&Math.abs(s.z-q.doorZ)<.36){flags[q.id]=true;progress[q.id]=1;}}}
+ // Preserve legacy saves inside formerly open rooms, or a saved capsule actually intersecting a restored leaf. A legal corridor position alone never opens a closed door.
+ if(s.mode==='carrier'){for(const q of Object.values(SERVICE_ROOMS)){if((!v&&roomAt(s.x,s.z)?.id===q.id)||savedCapsuleIntersectsLeaf(s,q.id,progress)){flags[q.id]=true;progress[q.id]=1;}}}
  s.crewServices={wanted:flags,progress};return s.crewServices;}
-export function tickServiceDoors(s,dt){const q=s.crewServices??restoreServiceDoors(s,null);for(const id of Object.keys(q.wanted)){if(!q.wanted[id]&&s.mode==='carrier'&&doorOccupied(s,id))q.wanted[id]=true;q.progress[id]=clamp(q.progress[id]+(q.wanted[id]?1:-1)*dt/.64);}return q;}
+export function tickServiceDoors(s,dt){const q=s.crewServices??restoreServiceDoors(s,null);for(const id of Object.keys(q.wanted)){if(!q.wanted[id]&&q.progress[id]>0&&s.mode==='carrier'&&doorOccupied(s,id))q.wanted[id]=true;q.progress[id]=clamp(q.progress[id]+(q.wanted[id]?1:-1)*dt/.64);}return q;}
+// Use precisely the same horizontal capsule/leaf AABB overlap as canWalkAstra. This is recovery, not an automatic proximity trigger.
+function savedCapsuleIntersectsLeaf(s,id,progress){for(const d of LEAVES){if(d.id!==id)continue;const cx=d.x+d.shift*smooth(progress[id]),dx=Math.max(0,Math.abs(s.x-cx)-d.width/2),dz=Math.max(0,Math.abs(s.z-d.z)-.16/2);if(dx*dx+dz*dz<.27*.27)return true;}return false;}
 function doorOccupied(s,id){const room=SERVICE_ROOMS[id];return Math.abs(s.z-room.doorZ)<.39&&Math.abs(s.x-room.doorX)<room.doorWidth/2+.31;}
 export function serviceTarget(s){if(!s||s.mode!=='carrier')return null;for(const q of Object.values(SERVICE_ROOMS)){if(Math.hypot(s.x-q.inspect[0],s.z-q.inspect[1])<.39)return 'service-inspect-'+q.id;const approach=Math.abs(s.x-q.doorX)<q.doorWidth/2+.19&&Math.abs(s.z-q.doorZ)<.65;if(approach)return 'service-door-'+q.id;}return null;}
 export function serviceTargetLabel(s,id){if(id?.startsWith('service-inspect-'))return id.endsWith('galley')?'Inspect galley stores':'Inspect secured equipment';if(!id?.startsWith('service-door-'))return '';const room=id.slice(13);return (s.crewServices?.wanted?.[room]?'Close ':'Open ')+SERVICE_ROOMS[room]?.name.toLowerCase()+' door';}

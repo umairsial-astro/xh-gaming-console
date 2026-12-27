@@ -18,8 +18,8 @@ export function marsMdimBodyUV(v){
 }
 export function applyMdimFallbackUV(globe,active){
  const g=globe?.geometry,uv=g?.attributes?.uv,p=g?.attributes?.position;if(!p||!uv)return;
- const base=globe.userData.mdimBaseUV??=Float32Array.from(uv.array);
- if(globe.userData.mdimUVActive===active)return;globe.userData.mdimUVActive=active;
+ const base=g.userData.mdimBaseUV??=Float32Array.from(uv.array);
+ if(g.userData.mdimUVActive===active)return;g.userData.mdimUVActive=active;
  const flatten=MARS_MDIM.radialAxesKm[1]/MARS_MDIM.radialAxesKm[0];
  for(let i=0;i<uv.count;i++)uv.setXY(i,active?base[i*2]+.25:base[i*2],active?.5+Math.atan2(p.getY(i)*flatten,Math.hypot(p.getX(i),p.getZ(i)))/Math.PI:base[i*2+1]);
  uv.needsUpdate=true;
