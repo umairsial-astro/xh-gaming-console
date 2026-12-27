@@ -1,3 +1,4 @@
+import {MARS_MDIM,marsVisualRotation,applyMdimFallbackUV} from './mars-mdim-render-v198.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {acquireEnceladusOuterMap,enceladusOuterVisualStatus,shouldLoadEnceladusOuter} from './enceladus-orbital-v186.mjs';
@@ -93,7 +94,7 @@ const fragmentShader=`
  uniform mat3 uBodyFromScene;
  uniform vec3 uCentre,uSun,uColour,uRadii,uRingColour;
  uniform sampler2D uMap,uCloudMap;
- uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset,uCassiniSourceUV;
+ uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset,uCassiniSourceUV,uMarsMdimSourceUV;
  uniform vec4 uRingBands[32];
  uniform sampler2D uRingMap;
  uniform float uHasRingMap;
@@ -123,6 +124,7 @@ const fragmentShader=`
    vec3 unit=normalize(p/uRadii);
    vec2 uv=sphereUV(unit);
    if(uCassiniSourceUV>.5){vec3 c=normalize(p);uv=vec2(fract(atan(c.z,c.x)/TAU+uOffset),acos(clamp(c.y,-1.0,1.0))/3.141592653589793);}
+   if(uMarsMdimSourceUV>.5){vec3 c=normalize(p);uv=vec2(fract(atan(c.x,c.z)/TAU+.5),acos(clamp(c.y,-1.0,1.0))/3.141592653589793);}
    // Most supplied maps follow north-at-top equirectangular convention.
    uv.y=1.0-uv.y;
    vec3 surface=uHasMap>.5?texture2D(uMap,uv).rgb:uColour;
@@ -193,7 +195,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const uniforms={uRect:{value:new T.Vector4(-1,-1,1,1)},uInverseProjection:{value:new T.Matrix4()},uCameraRotation:{value:new T.Matrix3()},
    uBodyFromScene:{value:new T.Matrix3()},uCentre:{value:new T.Vector3()},uSun:{value:new T.Vector3()},uRadii:{value:new T.Vector3()},
    uColour:{value:new T.Color(body.color||0xb6aca1)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
-   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uStar:{value:id==='sol'?1:0},
+   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uMarsMdimSourceUV:{value:0},uStar:{value:id==='sol'?1:0},
    uRingCount:{value:count},uRingBands:{value:bands},uRingColour:{value:new T.Color(id==='saturn'?0xd8c7a8:0x302c28)},uRingMap:{value:white},uHasRingMap:{value:0},uRingRange:{value:new T.Vector2(1,3)}};
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false});
   const mesh=new T.Mesh(geometry,material);mesh.name=body.name+' / real angular disk';mesh.frustumCulled=false;mesh.visible=false;group.add(mesh);
@@ -249,13 +251,18 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function textureJobs(id,r,spec,version){
   const jobs=[];
    for(const [key,uniform,enabled] of textureFields){
-    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
+    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;applyMdimFallbackUV(r.fallback?.userData.globe,false);}if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
     if(!spec[key])continue;
     jobs.push(loadTexture(spec[key]).then(texture=>{
      if(disposed||r.assetVersion!==version)return false;
      r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;if(!streamingAssets)r.error=null;
      if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
      if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
+     if(id==='mars'&&key==='map'){
+      const mdim=spec.marsMdimSource===true;r.uniforms.uMarsMdimSourceUV.value=mdim?1:0;
+      if(mdim)texture.userData.orbitalBilinear=true;
+      applyMdimFallbackUV(r.fallback?.userData.globe,mdim);
+     }
      if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
      return streamingAssets?true:undefined;
     }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return streamingAssets?false:null;}));
@@ -274,6 +281,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function clearTextureLayers(id,r){
   for(const [key,uniform,enabled]of textureFields){r.uniforms[uniform].value=white;r.uniforms[enabled].value=0;
    if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=null;mat.color.set(r.body.color||0xb6aca1);mat.needsUpdate=true;}
+   if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;applyMdimFallbackUV(r.fallback?.userData.globe,false);}
    if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);
    if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}
   }
@@ -345,7 +353,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -382,9 +390,10 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const [order,s] of samples.entries()){
    const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
    const period=Math.abs(s.body.siderealHours||24)*3600000;
-   bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
-   spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));
-   bodyQ.multiply(spinQ).premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
+   if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,unixMs,bodyQ,spinQ);
+   else{bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
+   spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));bodyQ.multiply(spinQ);}
+   bodyQ.premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
    const unitCentre=vector.fromArray(s.direction).applyQuaternion(basisQ).applyQuaternion(inverseBodyQ);
    s.visualEquatorialRadiusKm=eq;s.visualPolarRadiusKm=polar;s.visualEquatorialAngularRadiusUpperBoundRad=Math.asin(Math.min(1,ratio));
    s.visualInside=s.rangeKm===0||s.rangeKm**2*((unitCentre.x**2+unitCentre.z**2)/eq**2+unitCentre.y**2/polar**2)<=1;

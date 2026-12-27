@@ -205,8 +205,22 @@ export function sampleMaterialMap(tex,u,v,channel=0){
 export class SoftwareRaster {
  constructor(){this.maps=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
  texture(map){if(!map?.image)return null;let cached=this.maps.get(map);if(cached?.version===map.version)return cached;
-  try{const img=map.image;let data,w,h;if(img.data){w=img.width;h=img.height;data=img.data;}else{const c=document.createElement('canvas');const cap=map.userData?.marsAtlas?2048:1024;w=c.width=Math.min(cap,img.width);h=c.height=Math.min(cap,img.height);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);data=ctx.getImageData(0,0,w,h).data;}
-   let opaque=true;for(let i=3;i<data.length;i+=4)if(data[i]!==255){opaque=false;break;}cached={data,width:w,height:h,opaque,marsAtlas:!!map.userData?.marsAtlas,orbitalBilinear:!!map.userData?.orbitalBilinear,cpuTerrainNear:!!map.userData?.cpuTerrainNear,terrainOpticalDetail:!!map.userData?.terrainOpticalDetail,moonMicroDetail:!!map.userData?.moonMicroDetail,sourceTopUV:!!map.userData?.sourceTopUV,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,opaque,orbitalBilinear:cached.orbitalBilinear,cpuTerrainNear:cached.cpuTerrainNear,terrainOpticalDetail:cached.terrainOpticalDetail,moonMicroDetail:cached.moonMicroDetail,sourceTopUV:cached.sourceTopUV}));}this.maps.set(map,cached);return cached;
+  try{const img=map.image;let data,w,h,directOpaque=false;if(img.data){w=img.width;h=img.height;data=img.data;}else{
+    const cap=map.userData?.marsAtlas?2048:1024;w=Math.min(cap,img.width);h=Math.min(cap,img.height);
+    // Same-size, previously opaque native CanvasTexture: read its original
+    // sRGB 2D pixels directly once per source version. This removes an
+    // intermediate full canvas allocation and draw/copy. Any changed alpha,
+    // scale, color space or unsupported context uses the exact old route.
+    if(map.isCanvasTexture&&cached?.opaque&&w===img.width&&h===img.height&&typeof img.getContext==='function')try{
+     const src=img.getContext('2d'),attrs=src?.getContextAttributes?.();
+     if(attrs?.colorSpace==='srgb'&&(!attrs.colorType||attrs.colorType==='unorm8')){
+      const direct=src.getImageData(0,0,w,h).data;let opaque=direct instanceof Uint8ClampedArray&&direct.length===w*h*4;for(let i=3;opaque&&i<direct.length;i+=4)if(direct[i]!==255){opaque=false;break;}
+      if(opaque){data=direct;directOpaque=true;}
+     }
+    }catch{/* Original copy/readback remains available. */}
+    if(!data){const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);data=ctx.getImageData(0,0,w,h).data;}
+   }
+   let opaque=true;if(!directOpaque)for(let i=3;i<data.length;i+=4)if(data[i]!==255){opaque=false;break;}cached={data,width:w,height:h,opaque,marsAtlas:!!map.userData?.marsAtlas,orbitalBilinear:!!map.userData?.orbitalBilinear,cpuTerrainNear:!!map.userData?.cpuTerrainNear,terrainOpticalDetail:!!map.userData?.terrainOpticalDetail,moonMicroDetail:!!map.userData?.moonMicroDetail,sourceTopUV:!!map.userData?.sourceTopUV,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,opaque,orbitalBilinear:cached.orbitalBilinear,cpuTerrainNear:cached.cpuTerrainNear,terrainOpticalDetail:cached.terrainOpticalDetail,moonMicroDetail:cached.moonMicroDetail,sourceTopUV:cached.sourceTopUV}));}this.maps.set(map,cached);return cached;
   }catch{return null;}
  }
  activeTriangles(o,viewProjection){

@@ -64,7 +64,7 @@ test('actual station frame routes selected preview demand and suspends inactive 
   const frame=async()=>{frameStationWorld(w);await tick();await q.settle();};
   // Profile module imports and request gate cross real asynchronous promises.
   for(let i=0;i<15;i++){time+=100;await frame();}
-  const av=w._stationSkyViews.get(a);assert(av.streamInventory().resident.includes('mars'));assert(q.requested.includes('planetary/mars/mars-color-2k.jpg'));assert(!q.requested.includes('mars-globe/Mars-optical-high.webp'));
+  const av=w._stationSkyViews.get(a);assert(av.streamInventory().resident.includes('mars'));assert(q.requested.includes('mars-globe/Mars-MDIM21-low.webp'));assert(!q.requested.includes('mars-globe/Mars-optical-high.webp'));
   w._stationViewTarget='venus';for(let i=0;i<6;i++){time+=100;await frame();}assert(av.streamInventory().resident.includes('venus'));assert.equal(JSON.stringify(f),plan);assert.deepEqual(camera.quaternion.toArray(),pose);
   active=b;for(let i=0;i<15;i++){time+=100;await frame();}const bv=w._stationSkyViews.get(b);assert(bv.streamInventory().resident.includes('venus'));assert(av.streamInventory().ownedDecodedBytes>0,'short transition preserves source');
   time+=9000;await frame();assert.equal(av.streamInventory().ownedDecodedBytes,0);assert.equal(av.streamSuspended,true);assert(bv.streamInventory().ownedDecodedBytes>0);

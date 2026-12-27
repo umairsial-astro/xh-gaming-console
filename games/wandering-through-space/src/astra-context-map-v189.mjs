@@ -1,3 +1,4 @@
+import {marsStationMapPoint,marsStationMapText} from './mars-station-map-v198.mjs';
 // Display-only game-world context map. No flight planning, automatic control,
 // location initialization, or mission mutation. Use the same registered game
 // reference positions as the station world and console, not target preview.
@@ -21,12 +22,13 @@ export function stationMapContext(w,now=Date.now()){
  const pos=delta(position,origin),range=Math.hypot(...pos)/unit,source=gameCelestialSource(f);
  const unitLabel=kind==='galaxy'?'ly':'AU',sourceText=kind==='stellar'||kind==='galaxy'?'Registered nearby-star catalogue; exoplanet phase positions approximate.':source.label;
  const regionText=kind==='galaxy'?'Registered nearby systems only; not a mapped full Milky Way.':kind==='stellar'?'2 AU game display neighborhood, not a measured system boundary.':'100,000 AU outer Oort reference is a game display boundary, not a measured edge.';
+ const mars=BODIES.find(b=>b.id==='mars'),marsReference=kind==='solar'?marsStationMapPoint(mars,position,centerOf('mars'),now):null;
  const description=kind==='galaxy'?'Interstellar game position and registered nearby systems; independent celestial atlas is reference only.':label+' game chart uses actual simulated station position and the scene’s registered source centres; celestial atlas is separate.';
- return {kind,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
+ return {kind,marsReference,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
 }
 const fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:4});
 export function stationMapDetail(model){
- return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.';
+ return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.'+(model.marsReference?' '+marsStationMapText(model.marsReference):'');
 }
 export function stationMapLayout(model,w,h){
  const cx=w/2,cy=h/2,r=Math.max(1,Math.min(w,h)*.42-8),raw=[...model.points.map(b=>({id:b.id,label:b.label,xyz:delta(b.position,model.origin),source:b.source})),{id:'ownship',label:'ASTRA',xyz:model.pos,source:'simulated game position'}];
