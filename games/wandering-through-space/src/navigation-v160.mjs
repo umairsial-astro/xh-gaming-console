@@ -36,15 +36,16 @@ input:focus{outline:2px solid #eeeeef}
 <aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><div id="inputs"><label>Speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small>Warp is fictional. Blank speed uses automatic slipstream. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
-export function openNavigation({mission,onClose,pilot,onSurface}){
+export function openNavigation({mission,onClose,pilot,onSurface,worldOwned=false,onCourse}){
  const d=document.createElement('dialog');
  d.id='astra-navigation';
  d.setAttribute('aria-label',pilot?'Astra pilot station computer':'Astra navigation desk computer');
  d.style.cssText='width:94%;height:92%;max-width:none;max-height:none;border:0;padding:0;margin:auto;background:#151719;border-radius:12px';
  const host=d.appendChild(document.createElement('div')),root=host.attachShadow({mode:'open'});
  root.innerHTML=ui;
+ if(worldOwned){root.querySelectorAll('[data-code]').forEach(b=>b.remove());root.getElementById('go').textContent='Engage autopilot & return to ship';root.getElementById('manual').textContent='Cancel autopilot / return';root.getElementById('help').textContent='The actual ship simulation owns flight. This console is a navigation instrument, not a second spacecraft.';root.getElementById('panels').hidden=true;}
  const $=id=>root.getElementById(id),canvas=$('view'),ctx=$('scope').getContext('2d');
- const gl=canvas.getContext("webgl2",{antialias:true});
+ const gl=worldOwned?null:canvas.getContext("webgl2",{antialias:true});
  const renderer=gl?new T.WebGLRenderer({canvas,context:gl}):null,scene=new T.Scene(),camera=new T.PerspectiveCamera(65,1,.01,500);
  document.body.append(d);d.showModal();
  const sun=new T.DirectionalLight(0xfff3de,2.6);scene.add(camera,sun,new T.HemisphereLight(0xf6faff,0x8095be,1.15));
@@ -143,10 +144,10 @@ export function openNavigation({mission,onClose,pilot,onSurface}){
   $('error').textContent='';
   root.activeElement?.blur();
   if(mission.astraFlight){mission.astraFlight.velocityGameMps=[0,0,0];mission.astraFlight.yawRate=0;mission.astraFlight.cruiseHold=false;}
-  engage(f,body(target.value),positionKm(target.value),draft());
+  if(engage(f,body(target.value),positionKm(target.value),draft())&&worldOwned){close();onCourse?.(f);}
  };
- $('manual').onclick=()=>release(f);
- $('aim').onclick=()=>{release(f);f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]))};
+ $('manual').onclick=()=>{release(f);f.velocity=[0,0,0];if(worldOwned)close();};
+ $('aim').onclick=()=>{if(f.route&&worldOwned){$('error').textContent='Cancel the active course before changing heading.';return;}release(f);f.velocity=[0,0,0];f.target=target.value;point(f,positionKm(f.target).map((x,i)=>x-f.position[i]));if(worldOwned)close();};
  document.addEventListener('visibilitychange',()=>{
   last=performance.now();keys.clear();
  },{signal:abort.signal});
@@ -154,7 +155,7 @@ export function openNavigation({mission,onClose,pilot,onSurface}){
   if(document.hidden){last=now;raf=requestAnimationFrame(frame);return;}
   const dt=Math.min(.15,Math.max(.001,(now-last)/1000));last=now;
   const ms=Date.now(),get=id=>positionKm(id,ms);
-  step(f,dt,get,keys);
+  if(!worldOwned)step(f,dt,get,keys);
   const rows=contacts(f,BODIES,get),selected=rows.find(x=>x.body.id===target.value);
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(w&&h&&(w!==canvas.width||h!==canvas.height)){if(renderer)renderer.setSize(w,h,false);else{canvas.width=w;canvas.height=h}camera.aspect=w/h;camera.updateProjectionMatrix()}

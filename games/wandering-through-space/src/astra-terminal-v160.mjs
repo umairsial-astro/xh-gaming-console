@@ -33,7 +33,10 @@ export function bindTerminal(w){
   try{
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
-    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id)});
+    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),worldOwned:true,onCourse:f=>{
+      if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;if(q?.active){q.lookYaw=-Math.PI/2;q.lookPitch=.58;q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
+      publishStationPose(w.m,f);w.cameraFrame();w.updateHUD();w.onNotice('AUTOPILOT ENGAGED · '+(lookup(f.target)?.name||f.target)+' · Astra is now flying in the actual game world.');
+     }});
     if(typeof close==='function')w.handlers.signal.addEventListener('abort',close,{once:true});
    }
   }catch(err){console.error(err);resume();w.onNotice('Flight computer unavailable. Retry from the pilot seat.');}
@@ -60,14 +63,31 @@ const none=new Set(),lookup=id=>BODIES.find(b=>b.id===id);
 export function advanceCourse(w,input,dt){
  const f=w.m.astraNavigation;
  if(!f||w.disposed||w.root?.hidden||globalThis.document?.hidden)return;
- if(w.overlay||!Number.isFinite(dt)||dt<=0||!validFlight(f,lookup))return;
+ if((w.overlay&&w.overlay!=='navigation')||!Number.isFinite(dt)||dt<=0||!validFlight(f,lookup))return;
  const inTransit=!!f.route;
- if(inTransit&&w.activeAstra?.()&&(input.forward||input.right||input.jump||input.down||input.sprint)){
-  release(f);f.velocity=[0,0,0];w.onNotice('Stellar course cancelled by manual controls.');return;
+ if(inTransit&&!w.overlay&&w.activeAstra?.()&&(Math.abs(input.forward||0)>.08||Math.abs(input.right||0)>.08||input.jump||input.down||input.sprint)){
+  release(f);f.velocity=[0,0,0];publishStationPose(w.m,f);w.onNotice('Stellar course cancelled by manual controls.');return;
  }
  if(!f.route&&!f.lock&&w.activeAstra?.())return;
  if((f.route||f.lock)&&w.m.astraFlight){w.m.astraFlight.velocityGameMps=[0,0,0];w.m.astraFlight.cruiseHold=false;}
  const now=Date.now();
  step(f,dt,id=>positionKm(id,now),none);
+ publishStationPose(w.m,f,now);
  if(inTransit&&f.lock)w.onNotice('Flight computer · '+lookup(f.target).name+' · '+f.phase);
+}
+
+// One live navigation clock, independent of the console and local walking ticks.
+export function publishStationPose(m,f,epoch=Date.now()){
+ if(!f?.position)return;
+ m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route};
+}
+export function tickStationCourse(w,t){
+ if(!Number.isFinite(t))return;
+ const blocked=w.disposed||w.root?.hidden||globalThis.document?.hidden||(w.overlay&&w.overlay!=='navigation');
+ if(blocked){w._astraCourseClock=null;return;}
+ const prior=w._astraCourseClock;w._astraCourseClock=t;
+ if(!Number.isFinite(prior)||t<=prior||!w.m.astraNavigation)return;
+ let remaining=Math.min(5,(t-prior)/1000);
+ const input=w.overlay?{}:w.input();
+ while(remaining>1e-8){const dt=Math.min(.1,remaining);advanceCourse(w,input,dt);remaining-=dt;if(!w.m.astraNavigation?.route&&!w.m.astraNavigation?.lock&&w.activeAstra?.())break;}
 }

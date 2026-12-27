@@ -1,7 +1,7 @@
 import {stationFlight,stationStepSnapshot,finishStationStep,frameStationWorld,releaseStationWorld} from './station-world-v168.mjs';
 import {stepPlanetSurface,framePlanetSurface,lookPlanetSurface,usePlanetSurface,closePlanetSurface,surfaceInstrument,surfaceMap} from './planet-surface-v168.mjs';
 import {bindPassage} from './bridge-passage-v166.mjs';
-import {bindTerminal,advanceCourse,atNavDesk} from './astra-terminal-v160.mjs';
+import {bindTerminal,tickStationCourse,atNavDesk} from './astra-terminal-v160.mjs';
 import {bindDecks} from './decks-v160.mjs';
 import {setAstraSpeedScale,setAstraCruiseHold} from './astra-pilot-state-v127.mjs';
 import {gameAtmosphereWarning} from './astra-game-warning-v157.mjs';
@@ -27,10 +27,10 @@ export class SurfaceWorld extends Base{
  spaceCommand(){return this.planetSurface?.active?usePlanetSurface(this):super.spaceCommand();}
  setStance(wanted){if(!this.planetSurface?.active)return super.setStance(wanted);}
  openExpeditionDialog(){if(!this.planetSurface?.active)return super.openExpeditionDialog();}
- frame(t){if(!this.planetSurface?.active)return super.frame(t);const update=this.audio.update;this.audio.update=(dt,opts)=>update.call(this.audio,dt,{...opts,paused:true});try{return super.frame(t);}finally{this.audio.update=update;}}
+ frame(t){tickStationCourse(this,t);if(!this.planetSurface?.active)return super.frame(t);const update=this.audio.update;this.audio.update=(dt,opts)=>update.call(this.audio,dt,{...opts,paused:true});try{return super.frame(t);}finally{this.audio.update=update;}}
  stepSimulation(input,dt){
-  if(this.planetSurface?.active){advanceCourse(this,{},dt);return stepPlanetSurface(this,input,dt);}
-  stationFlight(this.m);advanceCourse(this,input,dt);
+  if(this.planetSurface?.active)return stepPlanetSurface(this,input,dt);
+  stationFlight(this.m);
   if(this.crewDeck?.active){
    // Crew compartments share the native fixed simulation tick and controls.
    // Keep the bridge anchor still while its doors and mission clock advance.
@@ -79,6 +79,7 @@ export class SurfaceWorld extends Base{
   const v=this.m.carrierVisit;
   const aboard=!this.overlay&&isCarrierVisit(this.m)&&v.mode==='carrier'&&!isPlanetExpedition(this.m)&&!moonSortieActive(this.m);
   if(this.root?.dataset)this.root.dataset.bridgeView=aboard?(this.activeAstra?.()?'pilot':'walk'):'';
+  const nav=this.m.astraNavigation;if(aboard&&!this.planetSurface?.active&&!this.crewDeck?.active&&nav?.route){const s=$('flight-speed'),mode=$('flight-mode'),d=$('objective-distance'),tele=$('flight-telemetry');if(tele)tele.hidden=false;if(s){s.textContent=Math.hypot(...nav.velocity).toLocaleString('en',{maximumFractionDigits:2})+' km/s';s.title='Actual heliocentric game-world velocity';}if(mode)mode.textContent='AUTOPILOT · '+nav.phase;if(d){const seconds=Math.max(0,nav.route.duration-nav.route.t);d.textContent='Actual ship course → '+nav.target.toUpperCase()+' · '+Math.round(nav.coveredKm||0).toLocaleString('en')+' km travelled · ETA '+(seconds<60?Math.ceil(seconds)+' s':Math.ceil(seconds/60)+' min');}}
   if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();
  }
  syncAstraGameControls(){const pilot=!!this.activeAstra?.()&&!!this._carrierView?.deck,active=pilot&&!this.overlay,select=$('astra-speed-select'),label=$('astra-speed-control'),hold=$('astra-cruise-hold'),weather=$('weather-reading'),mode=$('flight-mode'),q=this.m.astraFlight;if(label)label.hidden=!active;if(select){select.disabled=!active;if(active&&select.value!==String(q.speedScale||1))select.value=String(q.speedScale||1);}if(hold){hold.hidden=!active;hold.disabled=!active||!(q?.energyPercent>0);hold.textContent=q?.cruiseHold?'CRUISE HOLD · ON · V':'CRUISE HOLD · OFF · V';hold.setAttribute('title','V toggles forward game cruise hold. Any manual movement input cancels.');hold.setAttribute('aria-pressed',String(!!q?.cruiseHold));hold.setAttribute('aria-label',q?.cruiseHold?'Release Astra game cruise hold':'Maintain Astra forward game cruise; manual input cancels');}if(active&&q?.cruiseHold&&mode)mode.textContent='ASTRA · CRUISE HOLD';const actualWarning=pilot&&gameAtmosphereWarning(this.m),warning=active&&actualWarning,live=$('astra-warning-live');if(live){const state=actualWarning?'edge':pilot&&this._astraWarningAnnounced==='edge'?'cleared':pilot?this._astraWarningAnnounced||'':'';if(state!==this._astraWarningAnnounced){this._astraWarningAnnounced=state;live.textContent=state==='edge'?actualWarning.message:state==='cleared'?'Astra game atmosphere edge warning cleared.':'';}}if(weather){if(warning){weather.textContent=warning.label+' · fictional scene guard';weather.setAttribute('title',warning.message);weather.dataset.astraGameWarning='true';}else if(weather.dataset.astraGameWarning){delete weather.dataset.astraGameWarning;weather.removeAttribute('title');}}}
