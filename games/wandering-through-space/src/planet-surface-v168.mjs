@@ -174,13 +174,20 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
 }
 function returnMarker(position){const g=new T.Group();g.name='Survey return beacon';g.position.copy(position);const metal=new T.MeshStandardMaterial({color:0xd9dde1,metalness:.6,roughness:.35}),light=new T.MeshBasicMaterial({color:0xf8fafc});
  const mast=new T.Mesh(new T.CylinderGeometry(.035,.055,2,8),metal);mast.position.y=1;g.add(mast);const lamp=new T.Mesh(new T.SphereGeometry(.12,12,8),light);lamp.position.y=2.1;g.add(lamp);const circle=new T.Mesh(new T.TorusGeometry(1.15,.025,5,48),light);circle.rotation.x=Math.PI/2;circle.position.y=.055;g.add(circle);return g;}
-export async function deployPlanetSurface(w,id){
+export async function deployPlanetSurface(w,id,{site=null}={}){
+ if(site!==null&&(id!=='moon'||site!=='tycho-west-flank'))return false;
  if(w.disposed||w.overlay||w.planetSurface?.active)return false;
  if(!arrivedSurveyBody(w.m.astraNavigation,id)){w.onNotice('Surface survey requires arrival and station keeping at the requested world.');return false;}
  const token=Symbol(id);w._surfaceLoadToken=token;w.release();w.overlay='planet-loading';w.onNotice('Preparing '+id+' terrain and surface instruments…');let root,scene;
- try{const module=await loadPlanetModule(id),p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
+ try{const module=await loadPlanetModule(id);let p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
   let field,measuredSource=false,sourceLabel=null;
-  if(typeof module.loadSurveyTerrain==='function'){
+  if(site==='tycho-west-flank'){
+   const {TYCHO,loadTychoSurveyTerrain}=await import('./moon-tycho-survey-v194.mjs');
+   const prepared=await loadTychoSurveyTerrain({software:w.software,quality:w.settings.quality});root=prepared.root;field=prepared.field;measuredSource=prepared.measured;sourceLabel=prepared.sourceLabel;
+   // Use this selected crop's representative local clock, not Apollo's latitude.
+   const at=field.geoAt(field.start.x,field.start.z+2.3)||TYCHO;
+   p={...p,surface:{...p.surface,terrainLatitudeDeg:at.latitudeDeg,terrainLongitudeDeg:at.longitudeDeg}};
+  }else if(typeof module.loadSurveyTerrain==='function'){
    const prepared=await module.loadSurveyTerrain({software:w.software,quality:w.settings.quality,loadModel,releaseModel});root=prepared?.root;field=prepared?.field;
    if(!root||!field||prepared.measured!==true||field.measuredSourceValidated!==true||!Number.isFinite(field.start?.y)||typeof field.heightAt!=='function')throw Error('Registered survey source validation failed');
    measuredSource=true;sourceLabel=prepared.sourceLabel||field.sourceLabel||null;

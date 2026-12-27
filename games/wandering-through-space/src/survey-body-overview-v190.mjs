@@ -14,7 +14,7 @@ export function overviewPoint(g){if(!valid(g))return null;const lon=((g.longitud
 export function surveyBodyOverview(v){
  if(!registered(v)||!sources[v.id])return null;
  const a=v.anchor,p=v.position,beacon=overviewPoint(v.field.geoAt(a.x,a.z)),player=overviewPoint(v.field.geoAt(p.x,p.z));
- if(!player||!beacon)return null;return {source:sources[v.id],player,beacon};
+ if(!player||!beacon)return null;return {source:v.field.registeredUncertainty?{...sources[v.id],uncertainty:v.field.registeredUncertainty+' Global image is coarse visual context.'}:sources[v.id],player,beacon};
 }
 const records=new WeakMap();
 const el=(doc,tag,text)=>{const n=doc.createElement(tag);if(text)n.textContent=text;return n;};

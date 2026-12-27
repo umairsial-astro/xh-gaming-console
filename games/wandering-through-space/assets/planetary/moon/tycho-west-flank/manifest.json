@@ -1,0 +1,169 @@
+{
+  "id": "moon-tycho-west-flank-nac-v1",
+  "siteName": "Tycho central peak \u00b7 western flank",
+  "sourceGroup": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_TYCHOPK",
+  "credit": "NASA/GSFC/Arizona State University, LROC PDS archive; historical NAC mosaics",
+  "license": "Public domain PDS products, https://lroc.im-ldi.com/about/terms",
+  "sourceEpoch": "2010\u20132017 NAC source, DEM 2022-12-12 / orthomosaic 2023-03-07",
+  "grid": [
+    257,
+    257
+  ],
+  "sourcePostingM": 2,
+  "extentM": 512,
+  "sourceWindowZeroBased": [
+    5420,
+    15974,
+    257,
+    257
+  ],
+  "sourceValidFraction": 1,
+  "radiusM": 1737400,
+  "projection": "Equirectangular planetocentric east-positive; standard parallel -43.3\u00b0, central meridian 348.6\u00b0E; y referenced to equator; pixel centre indices zero based",
+  "sourceProjectionParameters": {
+    "standardParallelDeg": -43.3,
+    "centralMeridianDeg": 348.6,
+    "lineProjectionOffset": -642353.5,
+    "sampleProjectionOffset": 5919.5
+  },
+  "centerProjectedM": [
+    -743.0,
+    -1316911.0
+  ],
+  "centerLatitudeDeg": -43.42894111566292,
+  "centerLongitudeDeg": 348.56633211507125,
+  "localEastScale": 0.9978767555552773,
+  "datumElevationM": -2001.3885498046875,
+  "sourceElevationRangeM": [
+    -2132.98486328125,
+    -1822.1829833984375
+  ],
+  "relativeHeightRangeM": [
+    -131.5963134765625,
+    179.20556640625
+  ],
+  "relativeVerticalLEM": 2.38,
+  "lolaRMSM": 2.11,
+  "orthophoto": {
+    "linearIOFStretch": [
+      0,
+      0.23
+    ],
+    "scale": 1.538698261e-05,
+    "offset": -0.0001538698261,
+    "sourceDNMin": 7,
+    "sourceDNMax": 14070,
+    "clippedSourcePixels": 1,
+    "interpretation": "historical grayscale observed illumination, not current reflectance or albedo; 8-bit rendering derivative"
+  },
+  "sources": {
+    "dtm": {
+      "product": "NAC_DTM_TYCHOPK_E434S3486",
+      "version": "v1.9",
+      "archiveURL": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/TYCHOPK/NAC_DTM_TYCHOPK_E434S3486.IMG",
+      "productPage": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_TYCHOPK_E434S3486",
+      "fullBytes": 1512521280,
+      "rowBytes": 48960,
+      "rangeBytes": [
+        776652480,
+        801719999
+      ],
+      "rangeSHA256": "9fb0aed5ec5b04880cc0196a2125851fd8f7f3562e5267326324695653693fe2",
+      "etag": "5f667a7a6c46bb1ac99715c1c3adca4d",
+      "labelSHA256": "82fd04a809157b346e9665b86ab711146a1e76e2daa070f8521edd545da2bb58",
+      "nativeGrid": [
+        12240,
+        30892
+      ],
+      "labelRecords": 1
+    },
+    "ortho": {
+      "product": "NAC_DTM_TYCHOPK_MOSAIC_2M",
+      "version": "v1.9",
+      "archiveURL": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/TYCHOPK/NAC_DTM_TYCHOPK_MOSAIC_2M.IMG",
+      "productPage": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_TYCHOPK_MOSAIC_2M",
+      "fullBytes": 756260640,
+      "rowBytes": 24480,
+      "rangeBytes": [
+        388326240,
+        400859999
+      ],
+      "rangeSHA256": "11211e00785482c4774042c4b928a08ea9df93cf970a980a07dd8284c2f17566",
+      "etag": "4cfdc4fb35918945c819f01131af5617",
+      "labelSHA256": "29b06b95d4e54557d56d907900c6c280d054d227d41f16c73ca93d7362fa132c",
+      "nativeGrid": [
+        12240,
+        30892
+      ],
+      "labelRecords": 1
+    },
+    "orthoHigh": {
+      "product": "NAC_DTM_TYCHOPK_MOSAIC_80CM",
+      "version": "v1.9",
+      "archiveURL": "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds4/lroc/lro-l-lroc-5-rdr/LROLRC_2001/DATA/SDP/NAC_DTM/TYCHOPK/NAC_DTM_TYCHOPK_MOSAIC_80CM.IMG",
+      "productPage": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_TYCHOPK_MOSAIC_80CM",
+      "fullBytes": 4726382738,
+      "rowBytes": 61198,
+      "rangeBytes": [
+        2444064526,
+        2483353641
+      ],
+      "rangeSHA256": "fd7eb9000aac3e9e56c8ea7df65efe954dfa4272f5ff597ec726fd4c300fb756",
+      "etag": "dbb82f4c3dffcb14d669df346ed4a8b7",
+      "labelSHA256": "fe73a568d726ad55d6cd919267e539fedd17117ab21a10a14a9461d3650804c4",
+      "nativeGrid": [
+        30599,
+        77230
+      ],
+      "labelRecords": 1
+    }
+  },
+  "files": {
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "102c05f7e04918049a645cc283c8154c5028403cee23be3c876fefaf89378e13"
+    },
+    "ortho.webp": {
+      "bytes": 36986,
+      "sha256": "3d75d5497b3e67d140cf8cdb1e81d5b252f276edf5e2507c5101581264b96de5"
+    },
+    "ortho-high.webp": {
+      "bytes": 202658,
+      "sha256": "1e07308362393fe030e7295fd7b783b9cf24f960153a98e51dad3844c17b40f2"
+    }
+  },
+  "orthophotoHigh": {
+    "postingM": 0.8,
+    "grid": [
+      642,
+      642
+    ],
+    "sourceWindowZeroBased": [
+      13551,
+      39936,
+      642,
+      642
+    ],
+    "sourceProjectionOffsets": [
+      14800.5,
+      -1605882.5
+    ],
+    "cropCenterIndicesAtMeshNW": [
+      0.75,
+      0.25
+    ],
+    "sourcePixelCentersAtMeshSE": [
+      640.75,
+      640.25
+    ],
+    "sourceValidFraction": 1,
+    "linearIOFStretch": [
+      0,
+      0.23
+    ],
+    "sourceDNMin": 612,
+    "sourceDNMax": 16184,
+    "clippedSourcePixels": 12,
+    "interpretation": "same-source 0.8m historical grayscale observation; independently registered native pixels; not current albedo"
+  }
+}

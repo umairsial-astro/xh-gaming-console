@@ -1,3 +1,4 @@
+import {smallBodyMapLayer,smallBodyMapDetail,syncSmallBodyMapUI,hideSmallBodyMapUI} from './small-body-context-map-v200.mjs';
 import {marsStationMapPoint,marsStationMapText} from './mars-station-map-v198.mjs';
 // Display-only game-world context map. No flight planning, automatic control,
 // location initialization, or mission mutation. Use the same registered game
@@ -19,19 +20,20 @@ export function stationMapContext(w,now=Date.now()){
  const origin=(nearby||sun).position.slice(),kind=nearby?'stellar':system?'solar':'galaxy',unit=kind==='galaxy'?LY:AU,label=kind==='solar'?'Solar System':kind==='stellar'?system:'Milky Way · nearby systems';
  const bodies=kind==='galaxy'?hosts:kind==='solar'?BODIES.filter(b=>b.system==='Solar System'&&(b.star||b.planet||b.id==='pluto')):BODIES.filter(b=>b.system===system&&!b.region);
  const points=bodies.map(body=>({id:body.id,label:body.name,position:centerOf(body.id),source:gameCelestialSource(f,body.id).bodySource})).filter(b=>valid(b.position));
+ const smallBodyLayer=smallBodyMapLayer(w,kind);if(smallBodyLayer)points.push(...smallBodyLayer.points);
  const pos=delta(position,origin),range=Math.hypot(...pos)/unit,source=gameCelestialSource(f);
  const unitLabel=kind==='galaxy'?'ly':'AU',sourceText=kind==='stellar'||kind==='galaxy'?'Registered nearby-star catalogue; exoplanet phase positions approximate.':source.label;
  const regionText=kind==='galaxy'?'Registered nearby systems only; not a mapped full Milky Way.':kind==='stellar'?'2 AU game display neighborhood, not a measured system boundary.':'100,000 AU outer Oort reference is a game display boundary, not a measured edge.';
  const mars=BODIES.find(b=>b.id==='mars'),marsReference=kind==='solar'?marsStationMapPoint(mars,position,centerOf('mars'),now):null;
  const description=kind==='galaxy'?'Interstellar game position and registered nearby systems; independent celestial atlas is reference only.':label+' game chart uses actual simulated station position and the scene’s registered source centres; celestial atlas is separate.';
- return {kind,marsReference,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
+ return {kind,marsReference,smallBodyLayer,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
 }
 const fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:4});
 export function stationMapDetail(model){
- return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.'+(model.marsReference?' '+marsStationMapText(model.marsReference):'');
+ return 'White diamond: actual Astra game position. X/Z projection, radial compression shown; not scale-linear. Simulated 3D distance from '+(model.kind==='stellar'?model.label+' host':'Sun')+' '+fmt(model.range)+' '+model.unitLabel+'. '+model.sourceText+' '+model.regionText+' No course is changed by this map.'+(model.marsReference?' '+marsStationMapText(model.marsReference):'')+smallBodyMapDetail(model.smallBodyLayer);
 }
 export function stationMapLayout(model,w,h){
- const cx=w/2,cy=h/2,r=Math.max(1,Math.min(w,h)*.42-8),raw=[...model.points.map(b=>({id:b.id,label:b.label,xyz:delta(b.position,model.origin),source:b.source})),{id:'ownship',label:'ASTRA',xyz:model.pos,source:'simulated game position'}];
+ const cx=w/2,cy=h/2,r=Math.max(1,Math.min(w,h)*.42-8),raw=[...model.points.map(b=>({id:b.id,label:b.label,xyz:delta(b.position,model.origin),source:b.source,referenceOnly:b.referenceOnly===true})),{id:'ownship',label:'ASTRA',xyz:model.pos,source:'simulated game position'}];
  const values=raw.map(b=>Math.hypot(b.xyz[0],b.xyz[2])/model.unit),max=Math.max(model.kind==='solar'?40:model.kind==='stellar'?.1:5,...values)*1.1;
  const core=model.kind==='solar'?.1:model.kind==='stellar'?.001:.1,warp=n=>Math.log1p(n/core)/Math.log1p(max/core);
  const points=raw.map((b,i)=>{const [x,,z]=b.xyz.map(n=>n/model.unit),d=values[i],s=d>0?r*warp(d)/d:0;return {...b,x:cx+x*s,y:cy+z*s};});
@@ -46,16 +48,17 @@ export function drawStationMap(canvas,model){
  ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.lineTo(cx+r,cy);ctx.moveTo(cx,cy-r);ctx.lineTo(cx,cy+r);ctx.stroke();
  const own=l.points.find(b=>b.id==='ownship'),ordered=[own,...l.points.filter(b=>b!==own)],font=w<400?11:13,boxes=[];
  ctx.font='600 '+font+'px system-ui';ctx.textBaseline='top';
- for(const p of [...ordered.slice(1),own]){const own=p.id==='ownship';ctx.fillStyle=own?'#fff':p.source==='dated-horizons'?'#72c7d8':'#d4b078';ctx.beginPath();if(own){ctx.moveTo(p.x,p.y-6);ctx.lineTo(p.x+6,p.y);ctx.lineTo(p.x,p.y+6);ctx.lineTo(p.x-6,p.y);ctx.closePath();}else ctx.arc(p.x,p.y,3.2,0,Math.PI*2);ctx.fill();}
- for(const p of ordered){const tw=ctx.measureText(p.label).width,offsets=[[8,-16],[-tw-8,-16],[9,8],[-tw-8,8],[8,-33],[-tw-8,24]];for(const [dx,dy]of offsets){const x=Math.max(4,Math.min(w-tw-4,p.x+dx)),y=Math.max(18,Math.min(h-font-18,p.y+dy)),b=[x,y,x+tw,y+font];if(boxes.some(q=>q[0]<b[2]+3&&q[2]>b[0]-3&&q[1]<b[3]+3&&q[3]>b[1]-3))continue;boxes.push(b);ctx.fillStyle=p===own?'#fff':'#c7d4db';ctx.fillText(p.label,x,y);break;}}
+ for(const p of [...ordered.slice(1),own]){const own=p.id==='ownship';ctx.fillStyle=own?'#fff':p.source==='dated-horizons'?'#72c7d8':'#d4b078';ctx.beginPath();if(own){ctx.moveTo(p.x,p.y-6);ctx.lineTo(p.x+6,p.y);ctx.lineTo(p.x,p.y+6);ctx.lineTo(p.x-6,p.y);ctx.closePath();}else if(p.referenceOnly){ctx.strokeStyle='#9fbfc9';ctx.strokeRect(p.x-3,p.y-3,6,6);continue;}else ctx.arc(p.x,p.y,3.2,0,Math.PI*2);ctx.fill();}
+ for(const p of ordered){const tw=ctx.measureText(p.label).width,offsets=[[8,-16],[-tw-8,-16],[9,8],[-tw-8,8],[8,-33],[-tw-8,24]];for(const [dx,dy]of offsets){const x=Math.max(4,Math.min(w-tw-4,p.x+dx)),y=Math.max(18,Math.min(h-font-18,p.y+dy)),b=[x,y,x+tw,y+font];if(boxes.some(q=>q[0]<b[2]+3&&q[2]>b[0]-3&&q[1]<b[3]+3&&q[3]>b[1]-3))continue;boxes.push(b);ctx.fillStyle=p===own?'#fff':p.referenceOnly?'#9fbfc9':'#c7d4db';ctx.fillText(p.label,x,y);break;}}
  ctx.font='10px system-ui';ctx.fillStyle='#adbac0';ctx.fillText('RADIAL COMPRESSED · '+model.unitLabel.toUpperCase()+' · X/Z',8,4);ctx.fillText('Outer ring '+fmt(l.max)+' '+model.unitLabel,8,h-14);return true;
 }
 export function applyStationMapUI(w,model,doc=document){
- if(!model||w.atlasBridge?.active)return false;
+ if(!model||w.atlasBridge?.active){hideSmallBodyMapUI(doc);return false;}
  const get=id=>doc.getElementById(id),title=get('map-title'),sub=get('map-subtitle'),detail=get('waypoint-label'),canvas=get('large-map');
  if(title)title.textContent=model.label;if(sub)sub.textContent='ASTRA GAME POSITION / COMPRESSED X-Z PROJECTION';if(detail)detail.textContent=stationMapDetail(model);
+ syncSmallBodyMapUI(w,model,doc);
  if(canvas){if(!canvas.dataset.stationMapManaged){canvas.dataset.stationMapManaged='true';canvas.dataset.stationMapOriginalAria=canvas.getAttribute('aria-label')??'';}canvas.setAttribute('aria-label',model.label+' map. '+stationMapDetail(model));}
  return true;
 }
 
-export function clearStationMapUI(doc=document){const c=doc.getElementById('large-map');if(!c?.dataset.stationMapManaged)return;const a=c.dataset.stationMapOriginalAria;if(a)c.setAttribute('aria-label',a);else c.removeAttribute('aria-label');delete c.dataset.stationMapManaged;delete c.dataset.stationMapOriginalAria;}
+export function clearStationMapUI(doc=document){hideSmallBodyMapUI(doc);const c=doc.getElementById('large-map');if(!c?.dataset.stationMapManaged)return;const a=c.dataset.stationMapOriginalAria;if(a)c.setAttribute('aria-label',a);else c.removeAttribute('aria-label');delete c.dataset.stationMapManaged;delete c.dataset.stationMapOriginalAria;}
