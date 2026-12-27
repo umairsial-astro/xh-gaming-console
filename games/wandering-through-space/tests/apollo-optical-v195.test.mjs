@@ -22,8 +22,8 @@ for(const [software,quality,expected] of [[true,'high',2],[false,'low',2],[false
  w.software=software;w.settings.quality=quality;const startReads=counts();assert(await deployPlanetSurface(w,'moon'),notices.at(-1));const v=w.planetSurface,f=v.field,mesh=v.root.getObjectByName('Moon_Apollo11_Measured_Terrain'),map=mesh.material.map;
  assert(f.geographicSourceValidated);assert.equal(f.opticalPostingM,expected);assert.equal(map.image.width,expected===.5?1024:256);assert.equal(map.flipY,false);assert(map.userData.sourceTopUV&&map.userData.orbitalBilinear);assert.equal(counts()-startReads,expected===.5?2:0);
  const g=geometrySnapshot(mesh.geometry);if(reference)assert.deepEqual(g,reference);else reference=g;
- const prior=terrainHeightfield(v.root,f.resolution);assert.deepEqual(prior.grid,f.grid);assert.deepEqual(prior.start,f.start);
- assert.deepEqual(v.anchor.toArray(),[prior.start.x,prior.start.y,prior.start.z]);if(!software){if(anchor)assert.deepEqual(v.anchor.toArray(),anchor);else anchor=v.anchor.toArray();}
+ const prior=terrainHeightfield(v.root,f.resolution);assert.deepEqual(prior.grid,f.grid);assert.equal(prior.start.x,f.start.x);assert.equal(prior.start.z,f.start.z);assert(f.sourceTriangleCollisionValidated);
+ assert.deepEqual(v.anchor.toArray(),[f.start.x,f.start.y,f.start.z]);if(!software){if(anchor)assert.deepEqual(v.anchor.toArray(),anchor);else anchor=v.anchor.toArray();}
  assert.match(elem('objective-distance').textContent,new RegExp(expected===.5?'0\\.5 m historical grayscale optical':'2 m historical grayscale optical'));
  // Correctly north-up original texture UV; independent high map shares exact
  // pixel boundaries, no texture transform nor geometry attribute edits.

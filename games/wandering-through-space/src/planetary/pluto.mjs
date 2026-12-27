@@ -13,7 +13,7 @@ export const profile=Object.freeze({
   cloudLayers:[],opaqueFromOrbit:false,haze:'Thin suspended organic particles; most visible in backlit limb observations',scatteringColor:[.30,.46,.72],soundPropagation:'Extremely weak atmospheric coupling; no added wind audio'},
  palette:{ground:'#cbc1aa',waterIce:'#8e8276',organicResidue:'#6e4e42',sky:'#030508',haze:'#6685ad'},
  surface:{solid:true,type:'nitrogen/methane/carbon-monoxide frost over water-ice terrain',liquidWater:false,vegetation:false,
-  geography:'Supplied New-Horizons-style partial mosaic; no invented image coverage. Local ice terrain is not georeferenced.',
+  geography:'Astra outer view uses official NASA/JHUAPL/SwRI PIA11707 historical processed MVIC colour with conservative charcoal no-data. Separate Guide globe retains supplied partial mosaic; local ice terrain is not georeferenced.',
   features:['nitrogen ice plains','water-ice mountains and fragments','sublimation pits','convection-cell margins','methane frost','reddish organic residues'],
   missingCoverage:'Charcoal regions are no-data masks, not intrinsically black terrain. The original supplied black coverage gaps are preserved in a separate mask.',
   cellularScale:'Observed convection cells are roughly 16–40 km wide; the 240 m walking patch represents a small margin fragment, not miniature cells.',
@@ -27,6 +27,7 @@ export const profile=Object.freeze({
   waterRain:false,waterSnow:false,lightning:false,dustStorms:false,ordinaryClouds:false,
   volatileCycle:'N2 sublimation/condensation is represented as a thermal diagnostic; no invented precipitation animation.'},
  mapSources:[
+  {title:'NASA New Horizons Pluto Color Map PIA11707',url:'https://science.nasa.gov/photojournal/pluto-color-map/',kind:'historical processed MVIC colour, uneven coverage',usedAs:'Astra outer source map, 1024×512 or 2048×1024, conservative ~78–79% sphere source-coverage estimate; charcoal gaps are not actual terrain, illustrative spin, no elevation or live data'}, 
   {title:'USGS Pluto New Horizons LORRI–MVIC global mosaic 300 m',url:'https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m',dataUrl:'https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif',referenceRadiusKm:1188.3,pixelResolutionM:300,projection:'equirectangular',role:'Map catalogue reference; not downloaded or substituted for supplied image'},
   {title:'USGS foundational data products: Pluto and Charon',url:'https://fdp.astrogeology.usgs.gov/fdp/pluto/',role:'Measured terrain coverage and map inventory; global DEM does not resolve this invented 240 m patch'}
  ],

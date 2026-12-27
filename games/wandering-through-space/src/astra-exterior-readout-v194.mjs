@@ -35,6 +35,7 @@ export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementBy
  write(mode,(travel&&!f.route?travel+' · ':'')+phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
  write(coords,'Game XYZ '+m.xyz.map(n=>num(n)).join(' / ')+' km');
  write(distance,phase+' · '+num(m.covered)+' km travelled · '+body.name+' centre '+num(m.range)+' km'+(f.route?' · ETA '+Math.ceil(Math.max(0,f.route.duration-f.route.t))+' s':''));
- if(w.settings?.camera==='third-person'&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';const panel=get('flight-telemetry');if(panel)panel.hidden=false;const map=get('world-map');if(map){(w._astraExteriorAria??=new Map()).set(map,map.getAttribute('aria-label'));map.setAttribute('aria-label','Open current astronomical game chart');}write(get('radar-caption'),'SPACE CHART');}
+ if(exterior&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';const panel=get('flight-telemetry');if(panel)panel.hidden=false;}
+ if(w.root?.dataset&&(exterior||globalThis.document?.documentElement?.dataset?.mobileLandscape==='true')){const map=get('world-map');if(map){(w._astraExteriorAria??=new Map()).set(map,map.getAttribute('aria-label'));map.setAttribute('aria-label','Open current astronomical game chart');}write(get('radar-caption'),'SPACE CHART');}
  return true;
 }

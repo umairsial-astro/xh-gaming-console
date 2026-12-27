@@ -1,0 +1,62 @@
+{
+  "id": "pluto-new-horizons-pia11707-v1",
+  "source": "https://science.nasa.gov/photojournal/pluto-color-map/",
+  "originalURL": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia11/pia11707/PIA11707.jpg",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "sourceEpoch": "New Horizons MVIC 2015 July; NASA Photojournal 2017-01-19",
+  "originalSize": [
+    5926,
+    2963
+  ],
+  "originalSha256": "e36f3daa1b3b0e911418ff830ddccf8b63e10a082c6ccc96eb7d8170991962d6",
+  "projection": "North-up 2:1 equirectangular 0\u2013360\u00b0 east, nominal 180\u00b0 central meridian. Alignment from same mission primary colour map labeled grid and landmark checks; illustrative spin, not epoch orientation or position accuracy.",
+  "orientationEvidence": [
+    "https://doi.org/10.3847/1538-3881/aa965b (Olkin et al. 2017, Figure 3 east-longitude map)",
+    "https://planetarynames.wr.usgs.gov/Feature/15669 (Sputnik Planitia)",
+    "https://planetarynames.wr.usgs.gov/Feature/15680 (Burney)",
+    "https://docs.planetary-coverage.org/stable/maps/index.html (independent exact PIA11707 orientation/dimensions corroboration)"
+  ],
+  "colourMeaning": "Processed MVIC multi-filter historical color. Not calibrated natural human-eye color, live conditions or local material assignments. Resolution varies strongly; no claim uniform 1.26 km resolved detail.",
+  "noData": "Black source region interpreted conservatively: max RGB <=8 threshold, only target pixels with at least 99.9% source-observed support retained; unknown rendered charcoal [35,39,43]. No geographic content invented; approximate visible source coverage, not authoritative geospatial mask.",
+  "reuse": "NASA published imagery for educational use with exact credit; NASA media guidelines https://www.nasa.gov/nasa-brand-center/images-and-media/ and JPL image policy https://www.jpl.nasa.gov/jpl-image-use-policy/. No agency affiliation or endorsement.",
+  "originalSourceCoverageEstimate": {
+    "raster": 0.6974136182224485,
+    "sphereArea": 0.7869967361191232
+  },
+  "priorSourceCoverageMaskEstimate": {
+    "raster": 0.3251509666442871,
+    "sphereArea": 0.3025522075029545
+  },
+  "files": {
+    "high": {
+      "image": "pluto-mvic-high.webp",
+      "size": [
+        2048,
+        1024
+      ],
+      "bytes": 1250882,
+      "sha256": "93ac334a89e3062fc327d3ce4e4aead4fee6ea376ddeba15c8931ef54fce63af",
+      "coverageMask": "coverage-high.png",
+      "maskSHA256": "8727ab45cb7b9a24a3214c3af1cb58318f0d77ce60eaeabf597705427caaec5b",
+      "estimatedCoverage": {
+        "raster": 0.696627140045166,
+        "sphereArea": 0.7859869346904956
+      }
+    },
+    "low": {
+      "image": "pluto-mvic-low.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "bytes": 375848,
+      "sha256": "fe9610ab077ea57a65e709cbc2e320651e9096b3f43eff864ff32067fe58b224",
+      "coverageMask": "coverage-low.png",
+      "maskSHA256": "0f4dc9b8130c346caf400030e3677d50c2c3ecea72260e69543bbdb78df9db21",
+      "estimatedCoverage": {
+        "raster": 0.6955814361572266,
+        "sphereArea": 0.7846245346262838
+      }
+    }
+  }
+}

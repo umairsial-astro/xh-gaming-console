@@ -1,3 +1,4 @@
+import {plutoMvicVisualStatus} from './pluto-mvic-render-v203.mjs';
 import {MARS_MDIM,marsVisualRotation,applyMdimFallbackUV} from './mars-mdim-render-v198.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
@@ -271,6 +272,10 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     if(!spec[key])continue;
     jobs.push(loadTexture(spec[key]).then(texture=>{
      if(disposed||r.assetVersion!==version)return false;
+     if(id==='pluto'&&key==='map'&&spec.plutoMvicSource){
+      const [W,H]=spec.plutoMvicSize||[];if(!texture.image||texture.image.width!==W||texture.image.height!==H){releaseURL(spec[key],r);throw Error('Pluto MVIC source map dimensions mismatch');}
+      texture.userData.orbitalBilinear=true;texture.needsUpdate=true;
+     }
      r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;if(!streamingAssets)r.error=null;
      if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
      if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
@@ -369,7 +374,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';

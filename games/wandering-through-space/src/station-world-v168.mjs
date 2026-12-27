@@ -1,3 +1,4 @@
+import {plutoMvicAsset} from './pluto-mvic-render-v203.mjs';
 import {ensureMarsGameDatum} from './mars-game-datum-v199.mjs';
 import {updateCeresReference,clearCeresReference} from './ceres-contact-v199.mjs';
 import {marsMdimAsset} from './mars-mdim-render-v198.mjs';
@@ -77,7 +78,7 @@ export function frameStationWorld(w){
  // legacy first frame. Preserve that actual tier without constructing it.
  if(!controller){controller=createSpaceView({scene,camera:w.camera,mobile:w.software||w.settings.quality==='low',software:w.software,loadDefaults:false,streamingAssets:true,bodyIds:[...SPACE_BODY_IDS,...(gameHasDatedMarsMoons(f)?['phobos','deimos']:[]),...(gameHasDatedGalileanMoons(f)?['io','europa','ganymede','callisto']:[]),...(gameHasDatedOuterMoons(f)?['titan','enceladus','triton']:[]),...(gameHasDatedUranianMoons(f)?['ariel','umbriel','titania','oberon','miranda']:[])],lookup:(id,ms)=>gameBodyCenter(w.m.astraNavigation,id,ms)});w._stationSkyViews.set(scene,controller);
   controller.setPlanetAssets({sol:{map:new URL('../assets/astronomy/sun-v164.webp',import.meta.url).href}});
-  for(const id of PLANET_ASSET_IDS)loadPlanetModule(id).then(({profile:p})=>{if(controller.disposed)return;return controller.setPlanetAssets({[id]:{map:p.globeTextureUrl,cloudMap:id==='venus'?undefined:p.cloudTextureUrl,ringMap:p.ringTextureUrl,profile:p,cloudOpacity:.65,cloudWindMps:id==='earth'?12:id==='mars'?20:0,source:p.provenance||p.sources,...(id==='mars'?marsMdimAsset(w.settings.quality):{})}});}).catch(e=>{scene.userData.planetAssetError=String(e.message);});
+  for(const id of PLANET_ASSET_IDS)loadPlanetModule(id).then(({profile:p})=>{if(controller.disposed)return;return controller.setPlanetAssets({[id]:{map:p.globeTextureUrl,cloudMap:id==='venus'?undefined:p.cloudTextureUrl,ringMap:p.ringTextureUrl,profile:p,cloudOpacity:.65,cloudWindMps:id==='earth'?12:id==='mars'?20:0,source:p.provenance||p.sources,...(id==='mars'?marsMdimAsset(w.settings.quality):{}),...(id==='pluto'?plutoMvicAsset(w.software,w.settings.quality):{})}});}).catch(e=>{scene.userData.planetAssetError=String(e.message);});
  }
  clearBackdrops(w,scene,controller);const rotation=attitude(f).invert();if(w.activeAstra?.()&&w._astraPilotVisual?.root)rotation.premultiply(w._astraPilotVisual.root.quaternion);
  const epoch=Date.now();controller.lastActiveAt=epoch;suspendOtherSkyViews(w,controller,epoch);controller.streamSuspended=false;controller.update({observerKm:f.position,unixMs:epoch,marsMapEpochMs:ensureMarsGameDatum(w.m,epoch),orientation:rotation,starVisibility:.82,selectedBodyId:w._stationViewTarget||f.target});updateCeresReference(w,rotation);

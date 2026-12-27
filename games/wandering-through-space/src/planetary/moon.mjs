@@ -1,3 +1,4 @@
+import {apolloExactFloor} from '../moon-apollo-exact-floor-v204.mjs';
 /** Moon assets: source UV atlas globe and measured Apollo 11 NAC terrain derivative. */
 const asset=name=>new URL('../../assets/planetary/moon/'+name,import.meta.url).href;
 const source=name=>new URL('../../assets/moon-apollo11-local/'+name,import.meta.url).href;
@@ -65,8 +66,8 @@ export async function loadTerrainSampler({fetchImpl=globalThis.fetch}={}){
  const read=async url=>{const r=await fetchImpl(url);if(!r.ok)throw new Error('Moon terrain source unavailable: '+r.status);return r;};
  const [m,h]=await Promise.all([read(profile.terrainSourceManifestUrl).then(r=>r.json()),read(profile.terrainHeightUrl).then(r=>r.arrayBuffer())]);return createTerrainSampler(m,h);
 }
-/** Register the existing geometry without replacing collision, recenter,
- * terrain rendering or representative solar context. */
+/** Register existing geometry; exact source triangle floor without recenter,
+ * terrain rendering or representative solar context changes. */
 export function registerApolloGrid(field,root,meta,exportMeta){
  const dem=meta?.sourceDEM,opt=meta?.sourceOptical,center=meta?.centerProjected,grid=meta?.grid;
  const close=(a,b,t=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
@@ -88,9 +89,10 @@ export function registerApolloGrid(field,root,meta,exportMeta){
  const geoAt=(x,z)=>{if(!Number.isFinite(x)||!Number.isFinite(z)||x<field.bounds.min.x||x>field.bounds.max.x||z<field.bounds.min.z||z>field.bounds.max.z)return null;return {latitudeDeg:(center[1]-(z-oz))/R*deg,longitudeDeg:180+(center[0]+x-ox)/(R*cos)*deg};};
  const origin=geoAt(ox,oz);if(!same([origin.longitudeDeg,origin.latitudeDeg],dem.centerLonLat,1e-9)||!same([origin.longitudeDeg,origin.latitudeDeg],opt.centerLonLat,1e-9))throw Error('Apollo source center mismatch');
  const coordinateText=(x,z)=>{const q=geoAt(x,z);return q?Math.abs(q.latitudeDeg).toFixed(4)+'°'+(q.latitudeDeg<0?'S':'N')+' / '+Math.abs(q.longitudeDeg).toFixed(4)+'°'+(q.longitudeDeg<0?'W':'E'):null;};
- // measuredSourceValidated activates a different source-clock path; do not
- // set it on this unchanged legacy collision field.
- Object.assign(field,{geographicSourceValidated:true,geoAt,coordinateText,coordinatePrecision:4,siteName:'Apollo 11 source region',sourceEpoch:'2011 NAC source',sourceLabel:'LROC Apollo 11 · 2 m source / 4 m visible mesh',mapSourceLabel:'2 m source posting · 4 m visible mesh',coordinateTitle:'LROC registered game grid, four decimals (about 3 m display increment), not real position accuracy. Published relative vertical LE 0.77 m; LOLA RMS 1.81 m. Not exact hardware or current conditions.',environmentLabel:'vacuum approximation; representative regolith thermal scenario'});
+ // measuredSourceValidated activates a different source-clock path: retain
+ // the existing representative clock. Only replace generic floor interpolation.
+ const floor=apolloExactFloor(mesh,field);
+ Object.assign(field,floor,{geographicSourceValidated:true,geoAt,coordinateText,coordinatePrecision:4,siteName:'Apollo 11 source region',sourceEpoch:'2011 NAC source',sourceLabel:'LROC Apollo 11 · 2 m source / 4 m visible mesh',mapSourceLabel:'2 m source posting · 4 m visible mesh',coordinateTitle:'LROC registered game grid, four decimals (about 3 m display increment), not real position accuracy. Published relative vertical LE 0.77 m; LOLA RMS 1.81 m. Not exact hardware or current conditions.',environmentLabel:'vacuum approximation; representative regolith thermal scenario'});
  return true;
 }
 export async function registerSurveyField({root,field,fetchImpl=globalThis.fetch}={}){
