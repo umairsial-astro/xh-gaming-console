@@ -7,7 +7,7 @@ export const ROTATION_SOURCE='https://nssdc.gsfc.nasa.gov/planetary/factsheet/';
 export const ROTATION_NOTES='https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_notes.html';
 const ref=(siderealHours,tiltDeg,mode,note)=>Object.freeze({siderealHours,tiltDeg,mode,note});
 export const DAY_REFERENCE=Object.freeze({
- mercury:ref(1407.6,.034,'reference','Slow 3:2 spin-orbit resonance; one mean solar day is about two Mercury years. No playable Mercury surface or staged observation.'),
+ mercury:ref(1407.6,.034,'reference','Slow 3:2 spin-orbit resonance; one mean solar day is about two Mercury years. The registered Nathair Facula local survey uses an illustrative regolith solar cycle; no live weather or seamless whole-Mercury landing.'),
  venus:ref(-5832.5,177.4,'fixed','Retrograde rotation: rotation relative to stars runs opposite Earth. Mean solar day and rotation period differ. Fixed Magellan radar reference is not a day/night image.'),
  earth:ref(23.9,23.4,'mapped','A mean solar day is 24 Earth hours; sidereal rotation is slightly shorter. The dated Blue Marble source map can be lit illustratively, not a live Earth view or current local sunrise.'),
  jupiter:ref(9.9,3.1,'mapped','Conventional planetary reference period; atmosphere rotates differentially and has no accessible solid surface. Dated OPAL map is static; illustrative moving day/night lighting is not cloud motion.'),

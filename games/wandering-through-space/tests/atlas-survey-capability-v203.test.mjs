@@ -1,3 +1,4 @@
+import {planetDayReference} from '../src/planet-day-reference-v148.mjs';
 import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {capability,atlasSelection} from '../src/astro-cosmic-v139.mjs';import {canSurveyBody,arrivedSurveyBody} from '../src/planet-survey-authorization-v171.mjs';import {profile as earth} from '../src/planetary/earth.mjs';import {profile as mercury} from '../src/planetary/mercury.mjs';import {TYCHO} from '../src/moon-tycho-survey-v194.mjs';import {dateToJd} from '../src/astro-catalog-v105.mjs';
 assert.equal(earth.terrain.measured,true);assert.equal(earth.terrain.georeferenced,true);assert.deepEqual(earth.terrain.footprintM,[320,320]);assert.match(earth.terrain.sourceEpoch,/2017-08-26/);assert.equal(mercury.terrain.registered,true);assert.equal(mercury.terrain.sourceSpacingM,60);assert.match(mercury.surface.terrainProvenance,/14\.44 km crop/);assert.equal(TYCHO.sourcePostingM,2);assert.match(TYCHO.siteName,/western flank/);
@@ -6,3 +7,5 @@ assert.match(capability('earth').note,/320 × 320 m Ruby Beach/);assert.match(ca
 assert.match(capability('earth').note,/NASA Earth Observatory’s December 2004 MODIS Blue Marble composite \(not live\)/);assert.match(readFileSync(new URL('../src/astro-atlas-v109.mjs',import.meta.url),'utf8'),/Blue Marble · Dec 2004 MODIS composite/);
 for(const id of ['jupiter','saturn','uranus','neptune'])assert(!canSurveyBody(id));assert.equal(capability('ceres').label,'Reference only');assert.equal(capability('ross128').label,'Reference only');assert.match(readFileSync(new URL('../src/navigation-v160.mjs',import.meta.url),'utf8'),/Deploy Tycho western flank · measured survey/);
 console.log('PASS current actual source survey labels, authority and date/cutoff contexts, no flight mutation.');
+
+const mercuryDay=planetDayReference('mercury');assert.equal(mercuryDay.solarText,'~175.9 Earth days');assert.equal(mercuryDay.mode,'reference');assert.match(mercuryDay.note,/Nathair Facula.*no live weather or seamless whole-Mercury landing/);assert.doesNotMatch(mercuryDay.note,/No playable Mercury/);

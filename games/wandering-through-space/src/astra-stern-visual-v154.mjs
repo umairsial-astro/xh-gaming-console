@@ -1,3 +1,4 @@
+import {verifiedHullArtCameraSignature} from './station-hull-art-v202.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 // Purely illustrated vacuum light, attached to the original fictional hull's
 // aft recessed visual panels. No hardware, propulsion, guidance or physical
@@ -62,7 +63,7 @@ function cameraStationSource(root){
  const original=root.getObjectByName('XH_Supplied_Hull_White_Metal');let count=0;
  if(original)original.traverse(o=>{if(o.isMesh)count+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});
  const m=original?.getObjectByName('Mesh'),n=original?.getObjectByName('Mesh_1');
- if(!((count===22982||count===106072)&&m?.isMesh&&n?.isMesh&&hullFingerprints.has(cameraGeometryFingerprint(m.geometry)+'/'+cameraGeometryFingerprint(n.geometry)))){if(original)stationCameraSource.set(root,{original,invalid:true});return null;}
+ if(!((count===22982||count===106072)&&m?.isMesh&&n?.isMesh&&hullFingerprints.has(verifiedHullArtCameraSignature(original)||cameraGeometryFingerprint(m.geometry)+'/'+cameraGeometryFingerprint(n.geometry)))){if(original)stationCameraSource.set(root,{original,invalid:true});return null;}
  const record={source:original.parent,original};stationCameraSource.set(root,record);return record;
 }
 function frameStationSourceCamera(root,camera,az,el,{source,original}){

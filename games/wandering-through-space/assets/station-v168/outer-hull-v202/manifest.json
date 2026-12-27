@@ -1,0 +1,39 @@
+{
+  "title": "XH outer hull 02 original visual finish",
+  "scope": "Original artistic schematic finish on verified existing game hull faces only",
+  "source_art": "Project-authored original X HORIZON game artwork; no external bitmap or model included",
+  "source_mesh": "Existing station-v168 published model; no mesh redistributed or source license assertion",
+  "dimensions": [
+    1024,
+    512
+  ],
+  "asset": "outer-hull-02.png",
+  "bytes": 10235,
+  "sha256": "096147c2e79c269ac76162caa9e180cb3c3d2147561adb2247d5024afd21acc4",
+  "world_art_metres": {
+    "x": [
+      15.6,
+      24.2
+    ],
+    "z": [
+      -24.65,
+      -21.8
+    ]
+  },
+  "native_source_patch": {
+    "low": {
+      "white_fingerprint": "14a2b603",
+      "silver_fingerprint": "3adfe6bb",
+      "triangles": 12,
+      "vertices": 13
+    },
+    "high": {
+      "white_fingerprint": "5a7df09d",
+      "silver_fingerprint": "4967a0b7",
+      "triangles": 61,
+      "vertices": 81
+    }
+  },
+  "geometry": "Original triangle partition only. Same source positions, normals, original UVs and silhouette. No collision change. Original mapped UV additionally assigned on partition.",
+  "load": "Exterior-only shared lazy texture; no initial crew/cockpit request; fail-closed retry and owner disposal."
+}

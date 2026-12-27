@@ -125,6 +125,9 @@ export class SurfaceWorld extends Base{
   if(s.mode==='carrier'){// Describe the real on-foot sector, never the inherited generic orbit return.
    $('world-host').setAttribute('aria-label','Walkable Astra · '+visibleRoom+'; WASD or joystick moves, drag to look, E for nearby interactions, M opens carrier plan.');
    if(!inter.hidden&&txt.textContent)inter.setAttribute('aria-label',txt.textContent.replace(/^E\s*·\s*/,''));
+  }else if(s.mode==='ship-cabin'){// Docked crew are inside Surveyor, not in the inherited orbit-return view.
+   $('world-host').setAttribute('aria-label',seated?'Docked Surveyor · Pilot seat; E or movement leaves the seat, drag to look, Escape pauses.':'Walkable docked Surveyor · '+visibleRoom+'; WASD or joystick moves, drag to look, E for nearby doors and hatch, M opens carrier plan.');
+   if(!inter.hidden&&txt.textContent)inter.setAttribute('aria-label',txt.textContent.replace(/^E\s*·\s*/,''));
   }
   this.stage.host.dataset.carrierVerticalSpeed=String(hover?vertical.toFixed(2):'');this.stage.host.dataset.carrierDistance=String(hover?dist.toFixed(2):'');
   this.stage.host.dataset.carrierMode=s.mode;this.stage.host.dataset.carrierDoor=target||'';this.map($('mini-map'),false);

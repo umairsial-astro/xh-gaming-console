@@ -1,3 +1,4 @@
+import {requestStationHullArt,releaseStationHullArt} from './station-hull-art-v202.mjs';
 import {requestStationCladding,releaseStationCladding} from './station-cladding-v193.mjs';
 import {setAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {catalogueOrientation,updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
@@ -113,7 +114,7 @@ function makeCabin(view,software,shipPose){
 const vec=(yaw,pitch)=>new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
 export function frameCarrierView(view,w,t,input){
  const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
- if(!walk)requestStationCladding(view.deck);
+ if(!walk)requestStationHullArt(view.deck);if(!walk)requestStationCladding(view.deck);
  view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(0,pose.yaw,0);view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=true;
  // In the independent cabin, keep actual exterior access pieces but not
  // the source solid hull enclosing camera. External view keeps full source.
@@ -194,5 +195,5 @@ export function releaseCarrierView(view,camera,player){
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
  view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
  // normal deck geometry/materials are owned by this view
- delete view.scene.userData.astraCrewFurnitureVisibility;releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
+ delete view.scene.userData.astraCrewFurnitureVisibility;releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
 }

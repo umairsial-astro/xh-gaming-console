@@ -13,6 +13,11 @@ export function initializeAstraStart(m){
  const fresh=structuredClone(m);ensureSurface(fresh);
  fresh.vehicle.conditionPercent=100;
  Object.assign(fresh.surface.flight,{piloting:true,preparing:false,landing:false,altitudeM:MANUAL.sceneHandoffM,x:0,z:0,heading:0,energyPercent:100,vx:0,vz:0,climbMps:0});
+ // The synthetic local departure anchor is an occupied Surveyor pilot seat,
+ // not the default standing astronaut. Match the normal pilot acquisition
+ // convention (heading + PI) before capturing the return view. Otherwise an
+ // explicit return faces aft through the seat and cabin bulkhead.
+ fresh.player.yawRad=fresh.player.bodyYawRad=-Math.PI;fresh.player.pitchRad=0;
  if(!beginManualSpace(fresh,{terrainHeight,extentM:ENV.extentM,ceilingM:MANUAL.sceneHandoffM,accessStowed:true}).ok)throw Error('Could not establish initial dock reference');
  fresh.manualSpace.positionM=astraApproach(fresh);fresh.spaceTravel.phase='orbit';fresh.spaceTravel.altitudeM=fresh.manualSpace.positionM[1];
  if(!beginCarrierDock(fresh).ok)throw Error('Could not initialize native carrier dock');
