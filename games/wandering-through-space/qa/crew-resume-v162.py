@@ -36,6 +36,17 @@ def verify(p, base, mode):
     page.on('pageerror',lambda e:errs.append(str(e)))
     page.on('console',lambda m:print('console',m.text[:130]) if m.type=='error' else None)
     page.set_default_timeout(110000)
+    def observe_world(route):
+        response=route.fetch()
+        hook='''
+const qaBind = SurfaceWorld.prototype.bind;
+SurfaceWorld.prototype.bind = function (...args) {
+    globalThis.__crewQaWorld = this;
+    return qaBind.apply(this, args);
+};
+'''
+        route.fulfill(response=response,body=response.text()+hook)
+    page.route('**/src/surface-world-mobile-controls-v149.mjs*',observe_world)
     page.goto(base+'src/')
     pose=page.evaluate("""async()=>{
     const {makeMission,saveSlot}=await import('./state-mars-v119.mjs');
@@ -57,15 +68,18 @@ def verify(p, base, mode):
         if touch:page.locator(selector).tap()
         elif key:page.keyboard.press(key)
         else:page.locator(selector).click()
-    def check(label):
-        page.locator('#crew-decks output').filter(has_text=label).wait_for()
-        print(page.locator('#crew-decks output').inner_text())
-        assert page.locator('#crew-decks').count()==1
-        assert page.evaluate("""()=>{const [a,b]=['output','.actions'].map(s=>document.querySelector('#crew-decks '+s).getBoundingClientRect());return a.right<b.left&&b.right<=innerWidth&&b.bottom<=innerHeight}""")
+    def check(area,issued=False):
+        page.wait_for_function('area=>{const w=globalThis.__crewQaWorld;return w&&!w.disposed&&!w.overlay&&w.crewDeck?.active&&w.m.crewLocation?.area===area}',arg=area)
+        if issued:page.wait_for_function('()=>globalThis.__crewQaWorld.m.crewKits?.includes(100)')
+        print('crew',page.evaluate('globalThis.__crewQaWorld.m.crewLocation'),flush=True)
+        assert page.locator('#crew-decks,#crew-lift').count()==0
+        assert page.locator('#world-pause').is_visible()
+        assert page.locator('#world-pack').is_visible()
+        if touch:assert page.locator('#joystick').is_visible()
     def pause():
-        act('#crew-decks .pause','p')
+        act('#world-pause','Escape')
         page.locator('#save-mission').wait_for()
-        assert page.locator('#crew-decks').count()==0
+        assert page.evaluate('()=>globalThis.__crewQaWorld.disposed')
     def save(slot):
         act('#save-mission');act(f'[aria-label="Save to slot {slot}"]')
         if page.locator('#overwrite').is_visible():act('#overwrite-yes')
@@ -73,10 +87,10 @@ def verify(p, base, mode):
         return page.evaluate('i=>JSON.parse(localStorage.getItem("xh.wandering-through-space.v1.slot."+i))',slot)
     try:
         act('#continue-latest')
-        check('SUITE 100')
-        page.locator('#crew-decks .use').wait_for()
-        act('#crew-decks .use','e')
-        check('Kit issued')
+        check('suite')
+        page.locator('#interaction-text').filter(has_text='suit').wait_for()
+        act('#world-interact','e')
+        check('suite',issued=True)
         pause()
         slot=save(2)
         print('saved',slot.get('crewLocation'),slot.get('crewKits'))
@@ -87,16 +101,16 @@ def verify(p, base, mode):
         still_paused=save(3)
         assert still_paused['astraNavigation']['route']['t']==route['route']['t']
         act('#resume')
-        check('Kit issued')
-        assert page.locator('#crew-decks .use').is_hidden()
+        check('suite',issued=True)
+        assert page.locator('#world-interact').is_hidden()
         pause()
         page.reload(wait_until='domcontentloaded')
         act('#continue-latest')
-        check('Kit issued')
+        check('suite',issued=True)
         # Back out through the suite doorway. Esc is now pause everywhere.
-        assert not page.locator('#crew-lift,#crew-decks .back').count()
+        assert not page.locator('#crew-lift,#crew-decks').count()
         if touch:
-            rect=page.locator('#crew-decks .pad').bounding_box()
+            rect=page.locator('#joystick').bounding_box()
             px=rect['x']+rect['width']/2
             py=rect['y']+rect['height']/2
             client=page.context.new_cdp_session(page)
@@ -104,7 +118,7 @@ def verify(p, base, mode):
             client.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':px,'y':py+36}]})
         else:
             page.keyboard.down('s')
-        check('DECK 02')
+        check('corridor',issued=True)
         if touch:
             client.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
         else:

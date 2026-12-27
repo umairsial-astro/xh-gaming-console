@@ -76,7 +76,7 @@ test('an unsafe arrival point produces a single crew warning instead of a false 
  const f=startFlight(mars,positionKm('mars'));
  engage(f,mars,positionKm('mars'));
  f.route.approach=[0,0,0];
- const notices=[],w={overlay:'decks',m:{astraNavigation:f},onNotice:m=>notices.push(m)};
+ const notices=[],w={overlay:null,crewDeck:{active:true},m:{astraNavigation:f},onNotice:m=>notices.push(m)};
  for(let i=0;i<100;i++)advanceCourse(w,{},.1);
  assert.equal(f.phase,'Clearance hold');
  assert.deepEqual(notices,['Flight computer · Mars · Clearance hold']);

@@ -13,7 +13,7 @@ function crew(){
  const f=m.astraNavigation=startFlight(mars,positionKm(mars.id));
  engage(f,BODIES[0],positionKm(BODIES[0].id));
  const notices=[];
- return {m,notices,root:{hidden:false},overlay:'decks',activeAstra:()=>false,onNotice:msg=>notices.push(msg)};
+ return {m,notices,root:{hidden:false},overlay:null,crewDeck:{active:true},activeAstra:()=>false,onNotice:msg=>notices.push(msg)};
 }
 
 test('crew walking advances autopilot without taking control, pilot thrust cancels it',()=>{
@@ -21,7 +21,7 @@ test('crew walking advances autopilot without taking control, pilot thrust cance
  advanceCourse(w,walk,.05);
  assert.equal(f.route?.t,.05);
  assert.equal(f.boost,true);
- w.overlay=null;
+ w.crewDeck.active=false;
  advanceCourse(w,walk,.05);
  assert.equal(f.route?.t,.10);
  w.activeAstra=()=>true;
@@ -42,7 +42,7 @@ test('pause, other screens and the computer do not double-step a course',()=>{
  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'document');
  try{
   Object.defineProperty(globalThis,'document',{configurable:true,value:{hidden:true}});
-  for(const overlay of [null,'decks'])advanceCourse({...w,overlay},walk,.05);
+  for(const active of [false,true])advanceCourse({...w,crewDeck:{active}},walk,.05);
  }finally{
   if(descriptor)Object.defineProperty(globalThis,'document',descriptor);
   else delete globalThis.document;

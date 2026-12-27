@@ -9,7 +9,7 @@ import {bindPassage,HALL_PORT} from '../src/bridge-passage-v166.mjs';
 function system(){
  const m=initializeAstraStart({...makeMission(),pendingAstraStart:true});
  const deck=new Group();
- const w={m,_carrierView:{deck},visits:0,enterCrewDeck(){this.overlay='decks';this.visits++;}};
+ const w={m,_carrierView:{deck},overlay:null,crewDeck:{active:false},visits:0,enterCrewDeck(){this.crewDeck.active=true;this.visits++;}};
  bindPassage(w);
  const s=m.carrierVisit;
  function tick(input={}){
@@ -41,11 +41,14 @@ test('walk from native pilot spawn via the actual Hatch_3 into the central hall 
  assert.equal(w.visits,0);
  assert.ok(left.position.x<HALL_PORT.x-1.28);
  s.yaw=0;
- for(let i=0;i<90&&!w.overlay;i++)tick({forward:1});
+ for(let i=0;i<90&&!w.crewDeck.active;i++)tick({forward:1});
  assert.equal(w.visits,1);
- assert.equal(w.overlay,'decks');
- w.returnCrewBridge();w.overlay=null;
+ assert.equal(w.crewDeck.active,true);assert.equal(w.overlay,null);
+ w.stepPassage(1/60,{forward:1});assert.equal(w.visits,1);
+ Object.assign(m.player,{stance:'crouch',bodyYawRad:.62});
+ w.returnCrewBridge();w.crewDeck.active=false;
  assert.equal(s.x,HALL_PORT.x);assert.equal(s.yaw,Math.PI);
+ assert.equal(m.player.stance,'crouch');assert.equal(m.player.bodyYawRad,.62);
  assert.ok(canWalkCarrier(s,s.x,s.z));
  walk(s.x,0);walk(8.2,0);
  assert.equal(left.position.x,HALL_PORT.x-HALL_PORT.halfWidth/2);

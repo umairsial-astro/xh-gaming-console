@@ -40,7 +40,7 @@ def verify(p, base, mode):
         if output:
             destination = Path(output)
             destination.mkdir(parents=True, exist_ok=True)
-            page.screenshot(path=str(destination / f'bridge-{mode}-{name}.png'))
+            page.screenshot(path=str(destination / f'bridge-{mode}-{name}.png'),timeout=10000)
     def observe_world(route):
         response = route.fetch()
         hook = '''
@@ -71,13 +71,19 @@ SurfaceWorld.prototype.bind = function (...args) {
         act('#continue-latest')
         page.locator('#crash[data-bridge-view=walk]').wait_for()
         page.wait_for_function('() => {const w=globalThis.__crewQaWorld;return w&&!w.disposed&&!w.overlay&&!!w._carrierView?.deck}')
-    def walk(code,condition,native=False):
+    def normal_controls():
+        assert page.locator('#crew-decks,#crew-lift').count()==0
+        assert page.locator('#world-pause').is_visible()
+        assert page.locator('#world-pack').is_visible()
+        if touch:assert page.locator('#joystick').is_visible()
+        assert page.evaluate('() => !globalThis.__crewQaWorld.overlay')
+    def walk(code,condition,strength=36):
         if touch:
-            rect=page.locator('#joystick' if native else '#crew-decks .pad').bounding_box()
+            rect=page.locator('#joystick').bounding_box()
             x=rect['x']+rect['width']/2
             y=rect['y']+rect['height']/2
             client=page.context.new_cdp_session(page)
-            dx,dy={'w':(0,-36),'s':(0,36),'a':(-36,0),'d':(36,0)}[code]
+            dx,dy={'w':(0,-strength),'s':(0,strength),'a':(-strength,0),'d':(strength,0)}[code]
             for kind,px,py in [('touchStart',x,y),('touchMove',x+dx,y+dy)]:
                 client.send('Input.dispatchTouchEvent',{'type':kind,'touchPoints':[{'x':px,'y':py}]})
         else:page.keyboard.down(code)
@@ -90,6 +96,22 @@ SurfaceWorld.prototype.bind = function (...args) {
             else:page.keyboard.up(code)
     def landed():
         page.wait_for_function("() => globalThis.__crewQaWorld.m.crewLocation?.lift?.phase==='landed'")
+    def align_passage(axis,target):
+        pulse=120
+        for attempt in range(20):
+            pose=page.evaluate('globalThis.__crewQaWorld.m.crewLocation')
+            assert pose['area']=='passage',pose
+            error=target-pose[axis]
+            if abs(error)<.22:
+                print('keyboard aligned with doorway',axis,pose[axis],flush=True)
+                return
+            key=('d' if error>0 else 'a') if axis=='x' else ('s' if error>0 else 'w')
+            page.keyboard.press(key,delay=pulse)
+            after=page.evaluate('globalThis.__crewQaWorld.m.crewLocation')
+            moved=abs(after[axis]-pose[axis])
+            if moved<.002:pulse=min(400,pulse*2)
+            elif moved>.35:pulse=max(60,pulse//2)
+        raise AssertionError(('real-key doorway alignment',axis,pose))
     try:
         seed(12,1.1,3.14159)
         assert not page.locator('#crew-lift,#astra-nav').count()
@@ -116,22 +138,33 @@ SurfaceWorld.prototype.bind = function (...args) {
         page.goto(base+'src/')
         seed(3.2,0,0)
         page.keyboard.press('h')
-        assert page.locator('#crew-decks').is_hidden()
-        walk('w',"p?.area==='passage'",native=True)
-        walk('w',"p?.area==='passage' && p.z < -2.86")
+        assert page.evaluate('() => !globalThis.__crewQaWorld.m.crewLocation')
+        normal_controls()
+        if not touch:
+            # Use the native posture control for deliberate keyboard steering
+            # through the narrow passage; collision boundaries remain active.
+            page.keyboard.press('c')
+            page.wait_for_function("() => {const w=globalThis.__crewQaWorld;return w.m.player.stance==='crouch'&&w.camera.position.y<1.4}")
+        walk('w',"p?.area==='passage'")
+        normal_controls()
+        walk('w',"p?.area==='passage' && p.z < "+('-2.86' if touch else '-2.65'),strength=12)
+        if not touch:align_passage('z',-2.92)
         print('pressure passage reached',flush=True)
         snapshot('passage')
         walk('a',"p?.area==='lift'")
         walk('a',"p?.area==='lift' && p.lift.phase!=='boarding'")
         page.wait_for_function("() => {const p=globalThis.__crewQaWorld.m.crewLocation;return p?.lift?.phase==='moving'&&p.lift.progress>.08}")
-        act('#crew-decks .pause')
+        normal_controls()
+        act('#world-pause')
         act('#save-mission')
         act('[aria-label="Save to slot 2"]')
-        saved=page.evaluate("JSON.parse(localStorage.getItem('xh.wandering-through-space.v1.slot.2')).crewLocation")
+        saved_slot=page.evaluate("JSON.parse(localStorage.getItem('xh.wandering-through-space.v1.slot.2'))")
+        saved=saved_slot['crewLocation']
         assert saved['area']=='lift' and saved['lift']['phase']=='moving',saved
+        if not touch:assert saved_slot['player']['stance']=='crouch',saved_slot['player']
         page.reload(wait_until='domcontentloaded')
         act('#continue-latest')
-        page.wait_for_function("() => globalThis.__crewQaWorld?.m.crewLocation?.area==='lift'")
+        page.wait_for_function("() => globalThis.__crewQaWorld?.crewDeck?.active&&globalThis.__crewQaWorld.m.crewLocation?.area==='lift'")
         restored=page.evaluate('globalThis.__crewQaWorld.m.crewLocation')
         assert restored['index']==4 and restored['lift']['from']=='lower',restored
         assert restored['lift']['progress']>=saved['lift']['progress'],(saved,restored)
@@ -139,14 +172,18 @@ SurfaceWorld.prototype.bind = function (...args) {
         walk('a',"p?.area==='hall'")
         print('walked passage, resumed vertical lift, entered hall',flush=True)
         snapshot('hall')
-        assert not page.locator('#crew-decks .watch').count()
+        normal_controls()
         walk('d',"p?.area==='lift'")
         walk('d',"p?.area==='lift' && p.lift.phase!=='boarding'")
         landed()
         walk('d',"p?.area==='passage'")
         walk('d',"p?.area==='passage' && p.x > 3.15")
+        if not touch:align_passage('x',3.2)
         walk('s',"!p && !globalThis.__crewQaWorld.overlay")
-        assert page.locator('#crew-decks').is_hidden()
+        normal_controls()
+        if not touch:
+            page.keyboard.press('c')
+            page.wait_for_function("() => globalThis.__crewQaWorld.m.player.stance==='stand'")
         assert not errs,errs
         print('PASS',mode)
     except BaseException:
