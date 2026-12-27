@@ -249,3 +249,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - PASS inclusive date window boundaries ±1ms, new post-window and pre-window choose nearest valid source epoch with explicit historical date and requested-date metadata, shared radar/camera/world centres match, existing saved dated and approximate/legacy active routes unchanged.
 - PASS reproduced fast source-ready first-frame throttle defect, actual native CPU selected Uranus (73,140) and Neptune (67,416) visible pixels without extra user action or continuous render. Normal throttle and non-fixed view instructions retained.
 - PASS actual active manual Travel presentation matches W continuous climb, R emergency return after handoff. Below 12 m objective, landing and Drive retained, mission bytes unchanged. Earlier actual browser .55.12 manual source flight climbed to 120.54 km with gradual atmosphere-to-space view and unchanged Surveyor ownership; no real-world operation claimed.
+
+### 0.10.55.15 targeted qualification
+- 1,682 exact Mars-moon sample nodes, 1,680 independently withheld reference nodes; maximum interpolation residual 20.003 m (Phobos), 0.182 m (Deimos). Source fit residual is not measurement uncertainty.
+- Same reference centres in actual game station sky and radar. Old dated, approximate and legacy active saves unchanged.
+- Terminal callback retains independent seated look when engaging fictional game course; native real-source jacket rays identified prior forced gaze obstruction.

@@ -1,0 +1,50 @@
+{
+  "schema": "xh-horizons-mars-moons-v180",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 mar099",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric Mars (499) body center; Ecliptic of J2000.0 ICRF; km and km/s",
+  "startMs": 1798243200000,
+  "endMs": 1798848000000,
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 720,
+  "count": 841,
+  "holdoutMetrics": {
+    "phobos": {
+      "count": 840,
+      "max3dKm": 0.020002663391385327,
+      "rms3dKm": 0.017859705879877633
+    },
+    "deimos": {
+      "count": 840,
+      "max3dKm": 0.0001812516671346293,
+      "rms3dKm": 0.00018073704086887265
+    }
+  },
+  "products": {
+    "phobos": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27401%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40499%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%276+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Phobos (401)                    {source: mar099}",
+      "sourceCenter": "Mars (499)                      {source: mar099}",
+      "rawSha256": "e10b8c885e81fd763ebcff46501e3f1681672d94e7094ea1bad73fab20574ae3",
+      "nodeSha256": "f9f9a7f54598e9616f9d7da7711f16f11a13afac45225feb9a60258ca952120a",
+      "holdoutSha256": "682d4f395144e6f6b22d21f240ebb498036e5219cb19e11ca1b80740967ddccd"
+    },
+    "deimos": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27402%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40499%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%276+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Deimos (402)                    {source: mar099}",
+      "sourceCenter": "Mars (499)                      {source: mar099}",
+      "rawSha256": "91c46421876836dea5e2a77da2b232f1eb2698a5c527e2cf81d995f09b66b61c",
+      "nodeSha256": "e2b06bc1cc1a305302bb35685059af3db09b9d759765a2fa28187ca4065b05e2",
+      "holdoutSha256": "0af8131f2c903a2206215a46c218c797af04d523f999eed1f55e462d5fa152e7"
+    }
+  },
+  "assetSHA256": "4ad90f906ac421b28832f24ad5348f5cfaf99183d4c4293190d89c722553cd93",
+  "limitations": [
+    "Relative Mars-centered modeled geometric Cartesian positions, not instantaneous observed images or apparent sky (no light-time/aberration).",
+    "UTC-to-TDB +69.184 s approximation; periodic TDB-TT variation not represented.",
+    "Six-minute source values at withheld nodes independent of fitted 12-minute interpolation; worst tested relative midpoint deviation only, not absolute modeled orbit uncertainty or all-times bound.",
+    "Outside declared date coverage return null, not extrapolation. Existing game saved source modes remain unchanged.",
+    "For heliocentric reference combine with independently dated Mars center from existing v176 asset; moon relative errors and Mars separately tested center interpolation deviation have different meaning."
+  ]
+}

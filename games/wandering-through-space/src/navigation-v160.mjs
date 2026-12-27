@@ -136,7 +136,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
    if(web){$('webb-reference-title').textContent=web.name+' · historical IR';$('webb-credit').textContent=web.credit+' · '+web.observed+' · assigned near-infrared colors, fixed past observation. Image processing: '+web.processed+'.';$('webb-source').href=web.nasa;if(wi)wi.alt=web.name+' · historical near-infrared image (representative colors)';}
    const load=()=>{if(!closed&&web&&target.value===web.bodyId&&wd.open&&wi&&wi.dataset.loaded!==web.bodyId){wi.src=webbImageUrl(web);wi.dataset.loaded=web.bodyId;}};wd.ontoggle=load;load();
   }
-  $('source-reference').textContent=source.label;const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/horizons-centers-20261226-provenance.json',import.meta.url).href;
+  $('source-reference').textContent=source.label;const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/'+(source.provenanceAsset||'horizons-centers-20261226-provenance.json'),import.meta.url).href;
   $('info').textContent=b.planet ? [
    b.description,
    'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',

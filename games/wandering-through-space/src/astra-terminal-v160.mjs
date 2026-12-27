@@ -35,7 +35,10 @@ export function bindTerminal(w){
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
     close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,onCourse:f=>{
-      if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;if(q?.active){q.lookYaw=-Math.PI/2;q.lookPitch=.58;q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
+      if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;
+      // Course engagement must not turn the pilot's independent seated gaze
+      // across the source shoulder. Keep the exterior chase framing only.
+      if(q?.active){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
       publishStationPose(w.m,f);w.cameraFrame();w.updateHUD();w.onNotice('AUTOPILOT ENGAGED · '+(lookup(f.target)?.name||f.target)+' · Astra is now flying in the actual game world.');
      }});
     if(typeof close==='function')w.handlers.signal.addEventListener('abort',close,{once:true});

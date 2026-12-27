@@ -3,18 +3,19 @@
 // an existing ship/route. Legacy saves remain in their previous game catalogue.
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {HORIZONS_REFERENCE,isHorizonsDate,horizonsGameCenterKm} from './solar-ephemeris-v176.mjs';
-import {DATED_SNAPSHOT as DATED,APPROX_SNAPSHOT as APPROX,SNAPSHOT_COVERAGE} from './game-celestial-reference-mode-v177.mjs';
+import {marsMoonRelativeGameKm,MARS_MOON_REFERENCE} from './mars-moon-ephemeris-v180.mjs';
+import {DATED_MARS_MOONS_SNAPSHOT as MARS_MOONS,APPROX_SNAPSHOT as APPROX,SNAPSHOT_COVERAGE,isDatedGameSnapshotMode} from './game-celestial-reference-mode-v177.mjs';
 if(HORIZONS_REFERENCE.startMs!==SNAPSHOT_COVERAGE.startMs||HORIZONS_REFERENCE.endMs!==SNAPSHOT_COVERAGE.endMs)throw Error('Dated game snapshot coverage mismatch');
 const bodies=new Map(BODIES.map(b=>[b.id,b])),cache=new WeakMap;
 function reference(owner){
  const r=owner?.celestialReference;
  if(!r||!Number.isFinite(r.epochMs))return null;
- if(r.mode===DATED&&isHorizonsDate(r.epochMs)||r.mode===APPROX)return r;
+ if(isDatedGameSnapshotMode(r.mode)&&isHorizonsDate(r.epochMs)||r.mode===APPROX)return r;
  return null;
 }
 function clampedRequest(r){
  const request=r?.requestedEpochMs;
- if(r?.mode!==DATED||r.coverageClamped!==true||!Number.isFinite(request)||Math.abs(request)>8640000000000000||isHorizonsDate(request))return null;
+ if(!isDatedGameSnapshotMode(r?.mode)||r.coverageClamped!==true||!Number.isFinite(request)||Math.abs(request)>8640000000000000||isHorizonsDate(request))return null;
  const nearest=Math.max(SNAPSHOT_COVERAGE.startMs,Math.min(SNAPSHOT_COVERAGE.endMs,request));
  return r.epochMs===nearest?request:null;
 }
@@ -28,12 +29,15 @@ function snapshotCenter(r,id){
  let record=cache.get(r);
  if(!record||record.epochMs!==r.epochMs||record.mode!==r.mode){record={epochMs:r.epochMs,mode:r.mode,centers:new Map};cache.set(r,record);}
  if(!record.centers.has(id)){
-  const measured=r.mode===DATED?horizonsGameCenterKm(id,r.epochMs):null;
+  let measured=isDatedGameSnapshotMode(r.mode)?horizonsGameCenterKm(id,r.epochMs):null;
+  // Only the new version interprets Phobos/Deimos using the second dataset.
+  // v176-era saves retain the old approximate moon offset exactly.
+  if(!measured&&r.mode===MARS_MOONS&&MARS_MOON_REFERENCE.ids.includes(id)){const moon=marsMoonRelativeGameKm(id,r.epochMs),mars=snapshotCenter(r,'mars');if(!moon)throw Error('Mars moon dated reference missing');measured=moon.map((x,i)=>x+mars[i]);}
   let result=measured||positionKm(id,r.epochMs);
   // For an unmeasured satellite preserve its old illustrative parent-relative
   // placement at the selected epoch, not the displaced old parent position.
   const b=bodies.get(id);
-  if(!measured&&r.mode===DATED&&b?.parent){
+  if(!measured&&isDatedGameSnapshotMode(r.mode)&&b?.parent){
    const oldParent=positionKm(b.parent,r.epochMs),chosenParent=snapshotCenter(r,b.parent);
    result=result.map((x,i)=>x-oldParent[i]+chosenParent[i]);
   }
@@ -48,13 +52,17 @@ export function gameCelestialSource(owner,id=null){
  const r=reference(owner);
  if(!r)return {mode:'legacy-approximate',epochUTC:null,bodySource:'approximate',label:'Legacy approximate catalogue'};
  const day=new Date(r.epochMs).toISOString();
- const measured=r.mode===DATED&&(id==null||HORIZONS_REFERENCE.ids.includes(id));
+ const moonSource=r.mode===MARS_MOONS&&MARS_MOON_REFERENCE.ids.includes(id);
+ const measured=isDatedGameSnapshotMode(r.mode)&&(id==null||HORIZONS_REFERENCE.ids.includes(id)||moonSource);
  const request=clampedRequest(r),clamped=request!==null,requestedUTC=clamped?new Date(request).toISOString():null;
- const label=r.mode===DATED?(id==null?(clamped?'Historical NASA/JPL snapshot; other catalogue bodies approximate':'Dated NASA/JPL snapshot; other catalogue bodies approximate'):measured?(clamped?'Historical NASA/JPL snapshot centre':'Dated NASA/JPL snapshot centre'):(clamped?'Approximate catalogue body at nearest NASA/JPL reference date':'Approximate catalogue body at snapshot epoch')):'Approximate catalogue snapshot (outside dated coverage)';
+ const label=isDatedGameSnapshotMode(r.mode)?(id==null?(clamped?'Historical NASA/JPL snapshot; other catalogue bodies approximate':'Dated NASA/JPL snapshot; other catalogue bodies approximate'):measured?(clamped?'Historical NASA/JPL snapshot centre':'Dated NASA/JPL snapshot centre'):(clamped?'Approximate catalogue body at nearest NASA/JPL reference date':'Approximate catalogue body at snapshot epoch')):'Approximate catalogue snapshot (outside dated coverage)';
+ const moonLabel=moonSource?' · NASA/JPL Horizons mar099 Mars-relative centre':r.mode===MARS_MOONS&&id==null?' · Phobos/Deimos source included':'';
  const note=clamped?' · nearest supported epoch; requested date '+requestedUTC+' outside source coverage':'';
- return {mode:r.mode,epochUTC:day,bodySource:measured?'dated-horizons':'approximate',label:label+' · '+day+note,referenceOnly:true,...(clamped?{coverageClamped:true,requestedEpochUTC:requestedUTC}:{})};
+ return {mode:r.mode,epochUTC:day,bodySource:measured?'dated-horizons':'approximate',label:label+moonLabel+' · '+day+note,referenceOnly:true,...(moonSource?{provenanceAsset:'horizons-mars-moons-20261226-provenance.json'}:{}),...(clamped?{coverageClamped:true,requestedEpochUTC:requestedUTC}:{})};
 }
 export function gameSourceShortLabel(owner,id){
  const source=gameCelestialSource(owner,id);
  return source.bodySource==='dated-horizons'?(source.coverageClamped?'JPL HISTORICAL':'JPL SNAPSHOT'):source.epochUTC?(source.coverageClamped?'APPROX AT JPL DATE':'APPROX SNAPSHOT'):'LEGACY APPROX';
 }
+
+export function gameHasDatedMarsMoons(owner){return reference(owner)?.mode===MARS_MOONS;}

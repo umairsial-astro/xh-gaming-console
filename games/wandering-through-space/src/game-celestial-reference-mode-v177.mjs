@@ -1,6 +1,8 @@
 // Versioned cache coverage metadata only: menu/save creation need not fetch
 // the full scientific snapshot catalogue. Runtime verifies this against data.
 export const DATED_SNAPSHOT='horizons-snapshot-v176',APPROX_SNAPSHOT='approximate-snapshot-v177';
+export const DATED_MARS_MOONS_SNAPSHOT='horizons-snapshot-v180-mars-moons';
+export const isDatedGameSnapshotMode=mode=>mode===DATED_SNAPSHOT||mode===DATED_MARS_MOONS_SNAPSHOT;
 export const SNAPSHOT_COVERAGE=Object.freeze({startMs:1798243200000,endMs:1798848000000});
 export function newGameCelestialReference(createdAt){
  const requestedEpochMs=typeof createdAt==='number'?createdAt:Date.parse(createdAt);
@@ -9,5 +11,5 @@ export function newGameCelestialReference(createdAt){
  // Fresh missions use the nearest verified dated reference. Preserve the
  // actual requested/creation time separately. Already-saved approximate and
  // dated references are not reselected or migrated through this initializer.
- return epochMs===requestedEpochMs?{mode:DATED_SNAPSHOT,epochMs}:{mode:DATED_SNAPSHOT,epochMs,requestedEpochMs,coverageClamped:true};
+ return epochMs===requestedEpochMs?{mode:DATED_MARS_MOONS_SNAPSHOT,epochMs}:{mode:DATED_MARS_MOONS_SNAPSHOT,epochMs,requestedEpochMs,coverageClamped:true};
 }
