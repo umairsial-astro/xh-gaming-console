@@ -17,7 +17,10 @@ export function bindTerminal(w){
   const pilot=w.activeAstra?.()?{
    scale:value=>setAstraSpeedScale(w.m,value),
    precision:()=>toggleAstraPrecision(w.m),
-   cruise:()=>{setAstraCruiseHold(w.m,true);w.updateHUD();},
+   cruise:()=>{
+    if(!setAstraCruiseHold(w.m,true))w.onNotice('Local cruise unavailable. Check pilot controls and battery.');
+    w.updateHUD();
+   },
    expedition:()=>document.getElementById('expedition-open')?.click()
   }:null;
   w.release();w.overlay='navigation';w.audio?.update(0,{paused:true});
@@ -58,7 +61,7 @@ export function bindTerminal(w){
 // The shared simulation loop advances a committed course during bridge and
 // crew walking. Actual menus suspend the same clock in both locations.
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
-import {validFlight,step,release} from './navigation-flight-v160.mjs';
+import {validFlight,step,takeStationControl,publishStationPose} from './navigation-flight-v160.mjs';
 const none=new Set(),lookup=id=>BODIES.find(b=>b.id===id);
 export function advanceCourse(w,input,dt){
  const f=w.m.astraNavigation;
@@ -66,26 +69,28 @@ export function advanceCourse(w,input,dt){
  if((w.overlay&&w.overlay!=='navigation')||!Number.isFinite(dt)||dt<=0||!validFlight(f,lookup))return;
  const inTransit=!!f.route;
  if(inTransit&&!w.overlay&&w.activeAstra?.()&&(Math.abs(input.forward||0)>.08||Math.abs(input.right||0)>.08||input.jump||input.down||input.sprint)){
-  release(f);f.velocity=[0,0,0];publishStationPose(w.m,f);w.onNotice('Stellar course cancelled by manual controls.');return;
+  takeStationControl(f);publishStationPose(w.m,f);w.onNotice('Stellar course cancelled by manual controls.');return;
  }
  if(!f.route&&!f.lock&&w.activeAstra?.())return;
  if((f.route||f.lock)&&w.m.astraFlight){w.m.astraFlight.velocityGameMps=[0,0,0];w.m.astraFlight.cruiseHold=false;}
  const now=Date.now();
  step(f,dt,id=>positionKm(id,now),none);
+ if(!f.route&&!f.lock&&w.m.astraFlight&&!f.velocity.some(Boolean))f.phase='Parked';
  publishStationPose(w.m,f,now);
  if(inTransit&&f.lock)w.onNotice('Flight computer · '+lookup(f.target).name+' · '+f.phase);
 }
 
 // One live navigation clock, independent of the console and local walking ticks.
-export function publishStationPose(m,f,epoch=Date.now()){
- if(!f?.position)return;
- m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),velocityKmS:f.velocity.slice(),target:f.target,phase:f.phase,coveredKm:f.coveredKm||0,epochMs:epoch,autopilot:!!f.route};
-}
+export {publishStationPose};
 export function tickStationCourse(w,t){
  if(!Number.isFinite(t))return;
  const blocked=w.disposed||w.root?.hidden||globalThis.document?.hidden||(w.overlay&&w.overlay!=='navigation');
  if(blocked){w._astraCourseClock=null;return;}
- const prior=w._astraCourseClock;w._astraCourseClock=t;
+ // On the first crew frame share the native simulation baseline. An explicit
+ // reset (engagement, pause or tab suspension) must never replay hidden time.
+ const clock=w._astraCourseClock;
+ const prior=w.last===0?null:clock===undefined?w.last:clock;
+ w._astraCourseClock=t;
  if(!Number.isFinite(prior)||t<=prior||!w.m.astraNavigation)return;
  let remaining=Math.min(5,(t-prior)/1000);
  const input=w.overlay?{}:w.input();

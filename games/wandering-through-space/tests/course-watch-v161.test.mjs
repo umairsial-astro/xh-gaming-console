@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {advanceCourse} from '../src/astra-terminal-v160.mjs';
+import {advanceCourse,tickStationCourse} from '../src/astra-terminal-v160.mjs';
 import {startFlight,engage} from '../src/navigation-flight-v160.mjs';
 import {BODIES,positionKm} from '../src/cosmos-data-v160.mjs';
 import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
@@ -33,7 +33,7 @@ test('crew walking advances autopilot without taking control, pilot thrust cance
 
 test('pause, other screens and the computer do not double-step a course',()=>{
  const w=crew(),original=structuredClone(w.m.astraNavigation);
- for(const overlay of ['inventory','map','navigation','pause']){
+ for(const overlay of ['inventory','map','pause']){
   advanceCourse({...w,overlay},walk,.05);
   assert.deepEqual(w.m.astraNavigation,original,overlay);
  }
@@ -51,6 +51,16 @@ test('pause, other screens and the computer do not double-step a course',()=>{
  assert.equal(w.notices.length,0);
  advanceCourse(w,walk,.05);
  assert.equal(w.m.astraNavigation.route.t,.05);
+ // The ship now owns the clock even when the navigation instrument is open.
+ w.overlay='navigation';
+ w.activeAstra=()=>true;
+ w.input=()=>walk;
+ tickStationCourse(w,1000);
+ tickStationCourse(w,1050);
+ tickStationCourse(w,1050);
+ assert.equal(w.m.astraNavigation.route.t,.10);
+ tickStationCourse({...w,overlay:'pause'},1100);
+ assert.equal(w.m.astraNavigation.route.t,.10);
 });
 
 test('each catalog route survives a mid-flight save and arrives once during a crew walk',()=>{

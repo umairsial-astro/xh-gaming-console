@@ -2,7 +2,7 @@ import {normalizeMoonSortie} from './moon-sortie-state-v139.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
 import {isCarrierVisit,canWalkCarrier} from './carrier-state-v124-dock.mjs';
 import {MANUAL,isManualSpace,canManualDock} from './manual-space-state-v127.mjs';
-import {astraApproach,isAstraPilot,restoreAstraFlight} from './astra-pilot-state-v127.mjs';
+import {astraApproach,isAstraPilot,restoreAstraFlight,parkAstraPilot} from './astra-pilot-state-v127.mjs';
 import {ASTRA_LAYOUT} from './astra-original-carrier-v116.mjs';
 import {expeditionAtBridge} from './planet-expedition-state-v125.mjs';
 // Explicit in-game control ownership only. Source rendering and navigation reference do not grant control.
@@ -16,7 +16,7 @@ export function syncVehicleOwner(m,{allowLegacy=false,restore=false}={}){if(!m)r
  // A loaded preview is never automatically reopened; keep the actual bridge location, then require explicit user selection again.
  if(restore){const genuineSortie=authorized&&record.bridgeAuthorized&&bridgePilotAt(m)&&m.planetExpedition?.bodyId==='moon'&&m.planetExpedition.phase==='observing'&&normalizeMoonSortie(m.planetExpedition.moonSortie);if(!genuineSortie){delete m.planetExpedition;record.bridgeAuthorized=false;}restoreAstraFlight(m,{park:true});}
  if(record.bridgeAuthorized&&!bridgePilotAt(m)){record.bridgeAuthorized=false;delete m.planetExpedition;}
- if(!record.bridgeAuthorized&&m.planetExpedition)delete m.planetExpedition;if(!record.bridgeAuthorized&&isAstraPilot(m)){m.astraFlight.active=false;m.astraFlight.velocityGameMps=[0,0,0];}
+ if(!record.bridgeAuthorized&&m.planetExpedition)delete m.planetExpedition;if(!record.bridgeAuthorized&&isAstraPilot(m))parkAstraPilot(m);
  const c=m.carrierVisit,f=m.surface?.flight;
  if(record.docked&&isCarrierVisit(m)){if(c.mode==='carrier')record.owner=record.bridgeAuthorized?(isAstraPilot(m)?'astra-pilot':'astra-bridge'):'astra-walk';else if(c.mode.startsWith('hover'))record.owner='hovercar';else if(c.mode==='ship-cabin')record.owner=c.seated?'surveyor-docked':'surveyor-cabin';else record.owner='surveyor-docking';}
  else if(isLocalSpace(m)||f?.piloting||f?.preparing)record.owner='surveyor';else if(m.surface?.rover?.driving)record.owner='rover';else record.owner='crew';return record;
