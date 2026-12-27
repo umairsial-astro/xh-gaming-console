@@ -2,7 +2,7 @@ import {advanceCourse} from './astra-terminal-v160.mjs';
 import {bindWatch} from './course-watch-v161.mjs';
 import {PerspectiveCamera} from '../vendor/three/three.module.min.js';
 import {deckScene,clearDeck} from './decks-art-v160.mjs';
-import {lifts,cabins,equip,transfer,canStep} from './decks-state-v160.mjs';
+import {lifts,cabins,equip,transfer,canStep,rememberCrewLocation,readCrewLocation} from './decks-state-v160.mjs';
 import {carrierRestStatus} from './carrier-rest-v155.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
 
@@ -15,7 +15,7 @@ export function bindDecks(world){
  #crew-lift{position:absolute;top:36%;left:12px;z-index:15}
  #crash.crew-active>:not(#world-host):not(#crew-decks){visibility:hidden!important;pointer-events:none!important}
  #crew-decks{position:absolute;inset:0;z-index:90;touch-action:none;user-select:none;outline:none}
- #crew-decks output{position:absolute;top:12px;left:12px;max-width:calc(100% - 138px);color:#fff;pointer-events:none;line-height:1.55}
+ #crew-decks output{position:absolute;top:12px;left:12px;box-sizing:border-box;max-width:calc(100% - 252px);color:#fff;pointer-events:none;line-height:1.55}
  #crew-decks .watch{position:absolute;top:66px;right:12px;display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:2px 9px;padding:9px;width:218px;box-sizing:border-box;background:#080f18ee;border:1px solid #ffffff36;border-radius:8px;font:12px/1.35 system-ui;color:#e3ecf2;pointer-events:none}
  #crew-decks .watch[hidden]{display:none!important}
  #crew-decks .watch b{color:#ffdf76;line-height:1.15}
@@ -28,7 +28,12 @@ export function bindDecks(world){
   #crew-decks output{box-sizing:border-box;max-width:calc(100% - 204px)}
   #crew-decks .hint{display:none}
  }
- #crew-decks .back{position:absolute;top:12px;right:12px}
+ #crew-decks .actions{position:absolute;top:12px;right:12px;display:flex;gap:6px}
+ #crew-decks .actions button{padding-inline:10px;min-width:78px}
+ @media(max-width:720px),(max-height:460px){
+  #crew-decks .actions button{padding-inline:6px;min-width:74px;font-size:11px}
+  #crew-decks .actions .shortcut{display:none}
+ }
  #crew-decks .use{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);max-width:50%;background:#ffdf76;color:#0c121b}
  #crew-decks .pad{position:absolute;left:24px;bottom:22px;width:102px;height:102px;border:2px solid #fff8;border-radius:50%;background:#0c121b77;touch-action:none}
  #crew-decks .pad i{position:absolute;left:31px;top:31px;width:36px;height:36px;border-radius:50%;background:#ffdf76;pointer-events:none}
@@ -38,7 +43,7 @@ export function bindDecks(world){
  `;
  open.id='crew-lift';open.type='button';open.textContent='Crew hall · H';
  ui.id='crew-decks';ui.tabIndex=-1;ui.hidden=open.hidden=true;
- ui.innerHTML='<output></output><div class="watch" hidden><canvas width="180" height="180" aria-label="Simulated radar relative to Astra"></canvas><b></b><span></span><small></small><progress max="1" aria-label="Course progress"></progress></div><button type="button" class="back">Return · Esc</button><button type="button" class="use"></button><div class="pad"><i></i></div><span class="hint">WASD / stick to walk · Drag to look · E to use</span>';
+ ui.innerHTML='<output></output><div class="watch" hidden><canvas width="180" height="180" aria-label="Simulated radar relative to Astra"></canvas><b></b><span></span><small></small><progress max="1" aria-label="Course progress"></progress></div><div class="actions"><button type="button" class="pause" aria-label="Pause and save mission">Pause<span class="shortcut"> · P</span></button><button type="button" class="back">Return<span class="shortcut"> · Esc</span></button></div><button type="button" class="use"></button><div class="pad"><i></i></div><span class="hint">WASD / stick to walk · Drag to look · E to use</span>';
  document.head.append(css);root.append(open,ui);
  const watch=bindWatch(ui.querySelector('.watch'));
  const info=ui.querySelector('output'),use=ui.querySelector('.use'),pad=ui.querySelector('.pad');
@@ -48,28 +53,44 @@ export function bindDecks(world){
  function release(){keys.clear();joy=drag=null;jx=jy=0;pad.firstChild.style.transform='';}
  function refresh(){open.hidden=!ready();}
  const timer=setInterval(refresh,250);
- function close(destination){
+ function checkpoint(){
+  rememberCrewLocation(m,{area,index,room,x,z,yaw,pitch});
+ }
+ function pauseDeck(){
+  if(!scene||world.disposed||world.overlay!=='decks')return;
+  checkpoint();release();
+  // Avoid taking a screenshot of the native bridge behind the deck scene.
+  world.onPause({capture:false,reason:'Crew deck paused. Resume here or save your position to a mission slot.'});
+ }
+ function close(destination,preserve=false){
   if(!scene)return;
   release();cancelAnimationFrame(raf);clearDeck(scene);scene=null;
   ui.hidden=true;root.classList.remove('crew-active');
-  if(world.disposed)return;
+  if(!preserve)rememberCrewLocation(m,null);
+  if(world.disposed||preserve)return;
   if(destination)transfer(m,destination==='garage');
   if(world.overlay==='decks')world.toggle(null);
   world.last=0;world.acc=0;refresh();world.updateHUD();
  }
- function load(next,a,b,heading=0){
+ function load(next,a,b,heading=0,elevation=0){
+  if(next==='hall')index=0;
+  if(next!=='suite')room=0;
   const empty=Array.isArray(m.crewKits)&&m.crewKits.includes(room);
   const fresh=deckScene(next,index,room,empty);clearDeck(scene);scene=fresh;
-  area=next;x=a;z=b;yaw=heading;pitch=0;
+  area=next;x=a;z=b;yaw=heading;pitch=elevation;checkpoint();
   action=null;use.hidden=true;mutedUntil=performance.now()+330;
   ui.focus({preventScroll:true});
  }
- function start(){
+ function start(saved=null){
   if(!ready())return;
   world.release();world.overlay='decks';
   if(document.pointerLockElement)document.exitPointerLock?.();
   root.classList.add('crew-active');open.hidden=true;ui.hidden=false;
-  load('hall',0,5);last=performance.now();raf=requestAnimationFrame(frame);
+  if(saved){
+   index=saved.index;room=saved.room;
+   load(saved.area,saved.x,saved.z,saved.yaw,saved.pitch);
+  }else load('hall',0,5);
+  last=performance.now();raf=requestAnimationFrame(frame);
  }
  function prompt(){
   let label='',detail='';
@@ -97,7 +118,7 @@ export function bindDecks(world){
    detail='SUITE '+room+'  /  '+(used?'Kit issued':'EVA suit, helmet and oxygen at locker')+' · Exit behind berth';
    if(near(0,-3.4,2.65)&&!used){
     label='Wear suit + fit oxygen tank';
-    action=()=>{if(equip(m,room))load('suite',x,z,yaw);};
+    action=()=>{if(equip(m,room))load('suite',x,z,yaw,pitch);};
    }
    if(near(0,4,2.35)){
     label='Return to corridor';
@@ -110,7 +131,7 @@ export function bindDecks(world){
   if(label&&label+' · E'!==use.textContent)use.textContent=label+' · E';
  }
  function frame(t){
-  if(world.disposed||root.hidden||world.overlay!=='decks'){close();return;}
+  if(world.disposed||root.hidden||world.overlay!=='decks'){close(null,world.disposed||root.hidden);return;}
   if(document.hidden){last=t;raf=requestAnimationFrame(frame);return;}
   // The normal world update is suspended by the deck overlay. Walk input
   // must never reach the pilot controls or cancel the selected course.
@@ -124,18 +145,22 @@ export function bindDecks(world){
   const stride=dt*(keys.has('ShiftLeft')?8.5:5)/Math.max(1,Math.hypot(f,r));
   const nx=x+stride*(r*Math.cos(yaw)-f*Math.sin(yaw)),nz=z-stride*(f*Math.cos(yaw)+r*Math.sin(yaw));
   if(canStep(area,nx,z))x=nx;if(canStep(area,x,nz))z=nz;
+  const prev=m.crewLocation;
+  if(!prev||x!==prev.x||z!==prev.z||yaw!==prev.yaw||pitch!==prev.pitch)checkpoint();
   const aspect=root.clientWidth/Math.max(1,root.clientHeight);
   if(aspect!==camera.aspect){camera.aspect=aspect;camera.updateProjectionMatrix();}
   camera.position.set(x,1.68,z);camera.rotation.set(pitch,yaw,0,'YXZ');
   prompt();world.stage.draw(scene,camera,t);raf=requestAnimationFrame(frame);
  }
- open.onclick=start;ui.querySelector('.back').onclick=()=>close();use.onclick=()=>{if(!use.hidden)action?.();};
+ ui.querySelector('.pause').onclick=pauseDeck;
+ open.onclick=()=>start();ui.querySelector('.back').onclick=()=>close();use.onclick=()=>{if(!use.hidden)action?.();};
  world.listen(window,'keydown',e=>{
   if(e.altKey||e.metaKey||e.ctrlKey)return;
   if(!scene&&(e.code!=='KeyH'||!ready()||e.target?.matches?.('input,select,textarea')))return;
   e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
   if(!scene)start();
   else if(e.code==='Escape'||e.code==='KeyH')close();
+  else if(e.code==='KeyP')pauseDeck();
   else if(e.code==='KeyE')use.click();
   else keys.add(e.code);
  },{capture:true});
@@ -162,5 +187,12 @@ export function bindDecks(world){
   if(e.pointerId===joy){joy=null;jx=jy=0;pad.firstChild.style.transform='';}
   if(e.pointerId===drag?.id)drag=null;
  };
- world.handlers.signal.addEventListener('abort',()=>{clearInterval(timer);close();open.remove();ui.remove();css.remove();},{once:true});
+ world.handlers.signal.addEventListener('abort',()=>{clearInterval(timer);close(null,true);open.remove();ui.remove();css.remove();},{once:true});
+ // Restore after the world has finished binding and drawing its first frame.
+ if(m.crewLocation)queueMicrotask(()=>{
+  if(world.disposed||world.handlers.signal.aborted||scene)return;
+  const saved=readCrewLocation(m);
+  if(saved&&ready())start(saved);
+  else if(!saved)rememberCrewLocation(m,null);
+ });
 }

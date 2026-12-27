@@ -1,4 +1,4 @@
-# Astra expansion · 0.10.53.1
+# Astra expansion · 0.10.53.2
 
 ## Playing this build
 
@@ -6,7 +6,7 @@ New Game starts beside the pilot station. Press E or tap Activate Astra pilot. U
 
 Local bridge returns to the Mars scene. A committed course keeps advancing on the bridge and throughout the crew hall, corridors and suites. Leave the pilot seat when local motion has stopped, then use Crew hall or H. Walking and looking around leave autopilot engaged. The corner radar tracks simulated bearings relative to the ship. The gold point marks the destination. Distance, burn phase and remaining time update alongside it. On arrival the display changes to Station keeping. The target and ship move together until manual release. Manual carrier thrust cancels a course. Mission pause, maps, inventory and hidden tabs suspend route advancement. The local Mars position and deep space position use separate frames. Save slots retain the flight computer's state. Arrival provides a close orbital view, with no new surface landings.
 
-While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 rooms each. Approach a door and use E or the highlighted action. Move to the locker to equip a suit, helmet and oxygen. Each room has one kit per mission. Return through the door or use Esc to leave the deck. Follow the center line to the front bay door to reach the existing hovercar. Boarding, launch and return use the native garage controls. The game streams one room at a time and returns saved players to their original ship location.
+While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 rooms each. Approach a door and use E or the highlighted action. Move to the locker to equip a suit, helmet and oxygen. Each room has one kit per mission. Return through the door or use Esc to leave the deck. Follow the center line to the front bay door to reach the existing hovercar. Boarding, launch and return use the native garage controls. The game streams one room at a time. To pause in place, press P or tap Pause. Resume returns you to the same spot and viewing direction. Choose Save mission and a slot before closing the game to keep that location for another session. Return and Esc still leave the crew deck and clear the saved deck position from the current mission. Previously written slots stay unchanged until overwritten.
 
 ## Scientific and artistic limits
 
@@ -25,7 +25,7 @@ While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 roo
 ## Remaining work in priority order
 
 1. Unify the carrier, survey craft and hovercar across local and deep-space frames. Preserve return anchors, active flight, moving radar contacts and saves while unifying power budgets. The crew clock now advances navigation independently of the suspended local world. Add continuous spatial transitions at destination and checks against high-speed intersections.
-2. Connect the streamed rooms through animated lift cabins and sliding doors. Persist deck location, model wearable gear on the avatar, add functional equipment, improve lighting and validate traversal through all 100 rooms. Preserve the existing hovercar launch sequence.
+2. Connect the streamed rooms through animated lift cabins and sliding doors. Model wearable gear on the avatar, add functional equipment, improve lighting and validate traversal through all 100 rooms. Preserve the existing hovercar launch sequence.
 3. Replace illustrative maps with licensed measured data where available. Expand named small bodies, satellites, dwarf planets and other known systems with dated sources. Separate real coordinates from sampled populations. Add terrain and location-dependent atmospheric weather to individual worlds where supported, and distinct gas giant flight limits.
 4. Expand impact response across vehicles and debris with contact normals, energy-dependent damage, angular momentum, breakup, lighting and vacuum-safe audio. Benchmark mobile memory, loading and frame time at each stage.
 
@@ -38,3 +38,12 @@ While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 roo
 - In desktop keyboard and 844 × 390 touch emulation using the compatibility renderer, flew from Mars toward Proxima Centauri, left the computer, exited the pilot seat, walked in the hall, reached station keeping, reopened the computer and released autopilot. The readout disappeared on manual release.
 - An initial full WebGL desktop keyboard attempt timed out entering the pilot seat under concurrent load. The full WebGL retest using the interaction button and keyboard passed from launch through return and manual release. A separate WebGL hall test reached Earth and confirmed cleanup. No physical phone performance claims.
 - Full regression run on this revision passed 532 of 532 tests with no skips. Staged for PR #1 only.
+
+
+## 0.10.53.2 verification record · 27 December 2026
+
+- The previous crew renderer stored room and camera coordinates in local variables only. A versioned mission field now records the active hall, corridor or suite, wing, position, yaw and pitch. This uses the existing browser save slots and recovery mechanism. No separate autosave or server storage was introduced.
+- Pause retains the pose through renderer teardown. Explicit deck exits clear it. Older saves use the native ship position. Invalid rooms, mismatched wings, blocked coordinates and incompatible vehicle ownership cannot restore a deck over an active pilot or hovercar.
+- The slot and interrupted-session tests round-trip all 100 suites, four corridors and the hall. They check the flight computer route, return anchor and issued gear. The browser test uses a seeded Suite 100 save to check both pause and a fresh page load, taking a kit once, and a subsequent save after leaving the deck.
+- To repeat the browser checks with Python Playwright and Chromium, run `python qa/crew-resume-v162.py keys`, `python qa/crew-resume-v162.py touch` and `python qa/crew-resume-v162.py gl` in the game directory. Each run uses a temporary browser profile and a loopback server.
+- Desktop WebGL, desktop compatibility mode and 844 × 390 touch emulation passed the Suite 100 scenario. A physical phone was not tested. Full regression run passed 535 of 535 tests with zero skips. Staged on PR #1 only.
