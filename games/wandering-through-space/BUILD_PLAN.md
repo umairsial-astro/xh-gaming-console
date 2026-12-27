@@ -254,3 +254,7 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - 1,682 exact Mars-moon sample nodes, 1,680 independently withheld reference nodes; maximum interpolation residual 20.003 m (Phobos), 0.182 m (Deimos). Source fit residual is not measurement uncertainty.
 - Same reference centres in actual game station sky and radar. Old dated, approximate and legacy active saves unchanged.
 - Terminal callback retains independent seated look when engaging fictional game course; native real-source jacket rays identified prior forced gaze obstruction.
+
+### 0.10.55.16 qualification
+- Galilean source: 2,020 retained exact nodes, 2,016 independently withheld midpoint checks. Largest interpolation residuals: Io 6.725 m, Europa 0.686 m, Ganymede 0.099 m, Callisto 0.059 m (not absolute ephemeris accuracy).
+- Fresh source snapshot and radar/sky use same centers; original game catalogue approximated orbital phase with large positional discrepancy. All previous saved modes and valid active route bytes preserved.

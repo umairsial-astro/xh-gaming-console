@@ -255,3 +255,6 @@ The Options historical Webb image now displays on first source-ready selection w
 ### 0.10.55.15 · Dated Mars moon centres and independent bridge gaze
 
 Fresh missions use NASA/JPL Horizons dated snapshots for Phobos and Deimos, in addition to the existing planet centres. Mars-relative mar099 vectors share the same chosen epoch as the planet snapshot (2026-12-26 through 2027-01-02 UTC); existing mission sources and routes are not migrated. Radar and external camera use the same centres. The source pack includes exact samples and provenance; game pacing remains fictional. On enrolment of a fictional game course, cockpit gaze is preserved rather than snapping through the astronaut's shoulder. Exterior chase framing is unchanged.
+
+### 0.10.55.16 · Dated Galilean moon positions
+Fresh missions now include dated NASA/JPL Horizons geometric centre snapshots for Io, Europa, Ganymede and Callisto, relative to Jupiter (2026-12-26 to 2027-01-02 UTC). Exact source centres are shared by reference radar and sky render, with physical angular radii. Earlier modes, existing routes and Mars-moon sources remain unchanged. Data are dated reference geometry, not contemporary weather, optical texture, or operational navigation. The source link identifies the actual underlying pack.

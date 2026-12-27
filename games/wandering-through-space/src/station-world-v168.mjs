@@ -1,4 +1,4 @@
-import {createGameNavigation,gameBodyCenter,gameCelestialSource,gameHasDatedMarsMoons} from './game-celestial-reference-v177.mjs';
+import {createGameNavigation,gameBodyCenter,gameCelestialSource,gameHasDatedMarsMoons,gameHasDatedGalileanMoons} from './game-celestial-reference-v177.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
@@ -37,7 +37,7 @@ export function frameStationWorld(w){
  if(!w.m?.carrierVisit&&w._stationSkyViews?.size){releaseStationWorld(w);return;}
  if(w.disposed||!w.m?.carrierVisit||!w._carrierView?.deck||w.crewDeck?.active||w.planetSurface?.active||w.m.planetExpedition)return;
  const scene=w.activeScene();if(!scene||!w.camera)return;const f=stationFlight(w.m);w._stationSkyViews??=new Map();let controller=w._stationSkyViews.get(scene);
- if(!controller){controller=createSpaceView({scene,camera:w.camera,mobile:w.settings.quality==='low',software:w.software,...(gameHasDatedMarsMoons(f)?{bodyIds:[...SPACE_BODY_IDS,'phobos','deimos']}:{ }),lookup:(id,ms)=>gameBodyCenter(w.m.astraNavigation,id,ms)});w._stationSkyViews.set(scene,controller);
+ if(!controller){controller=createSpaceView({scene,camera:w.camera,mobile:w.settings.quality==='low',software:w.software,bodyIds:[...SPACE_BODY_IDS,...(gameHasDatedMarsMoons(f)?['phobos','deimos']:[]),...(gameHasDatedGalileanMoons(f)?['io','europa','ganymede','callisto']:[])],lookup:(id,ms)=>gameBodyCenter(w.m.astraNavigation,id,ms)});w._stationSkyViews.set(scene,controller);
   for(const id of PLANET_ASSET_IDS)loadPlanetModule(id).then(({profile:p})=>{if(controller.disposed)return;return controller.setPlanetAssets({[id]:{map:p.globeTextureUrl,cloudMap:id==='venus'?undefined:p.cloudTextureUrl,ringMap:p.ringTextureUrl,profile:p,cloudOpacity:.65,cloudWindMps:id==='earth'?12:id==='mars'?20:0,source:p.provenance||p.sources}});}).catch(e=>{scene.userData.planetAssetError=String(e.message);});
  }
  clearBackdrops(w,scene,controller);const rotation=attitude(f).invert();if(w.activeAstra?.()&&w._astraPilotVisual?.root)rotation.premultiply(w._astraPilotVisual.root.quaternion);
