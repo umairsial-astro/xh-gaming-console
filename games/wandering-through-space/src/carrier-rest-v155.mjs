@@ -1,9 +1,10 @@
+import {SERVICE_ROOMS} from './astra-crew-services-v196.mjs';
 import {SLEEP_LAYOUT} from './astra-sleep-chamber-v153.mjs';
 // A bounded fictional-game rest, not medical treatment. Uses same existing
 // 12 vitality points/hour abstraction as HAB rest. No invented supply refill.
 export const CARRIER_REST=Object.freeze({simulationSeconds:1800,realSeconds:8,healthGain:6,approachRadiusM:.46});
 const map=new WeakMap(),anchor=SLEEP_LAYOUT.anchors.ANCHOR_sleep_berth01_approach;
-export const CREW_ROOMS=Object.freeze({sleep:{id:'sleep',name:'Sleeping chamber',label:'SLEEP',minX:-16.64,maxX:-10.56,minZ:-2.92,maxZ:-.88,doorX:-13.975,doorZ:-.80},dressing:{id:'dressing',name:'Suit preparation room',label:'DRESS',minX:-16.64,maxX:-10.56,minZ:.88,maxZ:2.92,doorX:-11.675,doorZ:.80}});
+export const CREW_ROOMS=Object.freeze({...SERVICE_ROOMS,sleep:{id:'sleep',name:'Sleeping chamber',label:'SLEEP',minX:-16.64,maxX:-10.56,minZ:-2.92,maxZ:-.88,doorX:-13.975,doorZ:-.80},dressing:{id:'dressing',name:'Suit preparation room',label:'DRESS',minX:-16.64,maxX:-10.56,minZ:.88,maxZ:2.92,doorX:-11.675,doorZ:.80}});
 export function carrierCrewRoom(x,z){return Object.values(CREW_ROOMS).find(q=>x>=q.minX&&x<=q.maxX&&z>=q.minZ&&z<=q.maxZ)||null;}
 export function carrierRestAtBerth(m){const s=m?.carrierVisit;return !!s&&s.mode==='carrier'&&m.player?.stance==='stand'&&m.player.healthPercent>0&&carrierCrewRoom(s.x,s.z)?.id==='sleep'&&Math.hypot(s.x-anchor[0],s.z-anchor[2])<=CARRIER_REST.approachRadiusM;}
 export function carrierRestStatus(m){const s=map.get(m);return s?{...s,progress:Math.max(0,Math.min(1,s.elapsed/CARRIER_REST.realSeconds))}:null;}

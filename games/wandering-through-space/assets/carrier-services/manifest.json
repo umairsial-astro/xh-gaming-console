@@ -1,0 +1,393 @@
+{
+  "version": 200,
+  "author": "X HORIZON original game artwork (authored for this project)",
+  "scope": "Original civilian fictional game prop architecture; not measured spacecraft design or operational engineering. Existing supplied hull and independently sourced carrier deck remain unchanged.",
+  "sourceFit": {
+    "sourceDeckLowGitBlob": "25234e114f9750b6f7b5e3294903b2cfbe5a3079",
+    "sourceDeckHighGitBlob": "6bc5747fbeb3437aa1fedd432ffcd523b2c0c25c",
+    "sourceTransitLowGitBlob": "890fcaaa9142c9bce1715f94db543a3891e73e80",
+    "sourceTransitHighGitBlob": "b8f91669db12eea3134d6b2783a48c28c56d1d3a",
+    "sourceCoordinates": "Three Y-up game metres, Blender X,-Z,Y",
+    "existingCrewBounds": {
+      "x": [
+        -17,
+        -7.4
+      ],
+      "z": [
+        -3,
+        3
+      ],
+      "y": [
+        0,
+        3
+      ]
+    },
+    "cargoPreserved": "Existing Cargo collision centre [-9.26,.45,-1.72], size [1.48,.93,1.72]. Actual original cargo mesh belongs to transit, not crew. Complete source low/high verified, 482 original low transit faces in reserved box; no new mesh vertices in occupied cargo core; no duplicate cargo or mat beneath source cargo. Original cargo shape/UV/material assignment and collision untouched. Existing source cargo material restoration v198 is a separate already present source-only runtime patch, not included in new geometry.",
+    "nativeHatch2Clearance": "Original legal x\u22127.4,z\u2212.625..+.625 all preserved open; native closed Hatch 2 blocks; old carrier-transit-eye-v178 unchanged 2/2 pass; actual new source room, door and through path 7/7 pass."
+  },
+  "assets": [
+    {
+      "file": "astra-crew-services-low.glb",
+      "bytes": 417384,
+      "sha256": "c7689c81a16d5c78eb68cf18f1e4870f7eeb39647a3f1b106c99fdae5013b3ae",
+      "gitBlob": "71e86abb8df08d94445f14354336ade4881250d7",
+      "triangles": 5506,
+      "meshes": 43,
+      "materials": 11,
+      "embeddedImages": 1
+    },
+    {
+      "file": "astra-crew-services-high.glb",
+      "bytes": 1228368,
+      "sha256": "a58b2ecb532ba16952788a0ca8152fe551570a436d50c93fdc02f9e096045804",
+      "gitBlob": "43f333e636cae016127c0c5add450a8ab4b32933",
+      "triangles": 23586,
+      "meshes": 43,
+      "materials": 11,
+      "embeddedImages": 1
+    },
+    {
+      "file": "astra-crew-services.blend",
+      "bytes": 3412260,
+      "sha256": "07f6a8586ca855025debf4566fa6b25ba8cd10523a3231ad36feb5e706200d98",
+      "gitBlob": "2fdac383dfc83f9c1628177d9b84c20928c50358"
+    },
+    {
+      "file": "crew-surface-atlas-v196.png",
+      "bytes": 52646,
+      "sha256": "872cdb40160882798aee491d1dc0bcb3474de7d71e98d7de3ac6b8e052266866",
+      "gitBlob": "0d9aa080cf35737f771d80e97995669b6f9ee2e3"
+    }
+  ],
+  "anchors": {
+    "ANCHOR_galley_entry": [
+      -9.21,
+      0,
+      1.14
+    ],
+    "ANCHOR_galley_counter": [
+      -9.21,
+      0,
+      1.8
+    ],
+    "ANCHOR_tool_store_entry": [
+      -8.18,
+      0,
+      -1.15
+    ],
+    "ANCHOR_tool_store_inspect": [
+      -8.1,
+      0,
+      -1.8
+    ]
+  },
+  "collision": [
+    {
+      "id": "GALLEY 03 / Bulkhead 0",
+      "center": [
+        -10.135,
+        1.5,
+        0.8
+      ],
+      "size": [
+        0.5300000000000011,
+        3,
+        0.14
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Bulkhead 1",
+      "center": [
+        -8.165000000000001,
+        1.5,
+        0.8
+      ],
+      "size": [
+        0.7700000000000005,
+        3,
+        0.14
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Forward offset return",
+      "center": [
+        -7.745,
+        1.5,
+        0.9
+      ],
+      "size": [
+        0.07,
+        3,
+        0.34
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Native hatch pocket return",
+      "center": [
+        -7.625,
+        1.5,
+        1.0
+      ],
+      "size": [
+        0.17,
+        3,
+        0.14
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Header",
+      "center": [
+        -9.21,
+        2.675,
+        0.8
+      ],
+      "size": [
+        1.3199999999999985,
+        0.65,
+        0.14
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Frame jamb",
+      "center": [
+        -9.905,
+        1.15,
+        0.8
+      ],
+      "size": [
+        0.07,
+        2.3,
+        0.21
+      ]
+    },
+    {
+      "id": "GALLEY 03 / Frame jamb",
+      "center": [
+        -8.515,
+        1.15,
+        0.8
+      ],
+      "size": [
+        0.07,
+        2.3,
+        0.21
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Bulkhead 0",
+      "center": [
+        -9.49,
+        1.5,
+        -0.8
+      ],
+      "size": [
+        1.8200000000000003,
+        3,
+        0.14
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Forward offset return",
+      "center": [
+        -7.745,
+        1.5,
+        -0.9
+      ],
+      "size": [
+        0.07,
+        3,
+        0.34
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Native hatch pocket return",
+      "center": [
+        -7.625,
+        1.5,
+        -1.0
+      ],
+      "size": [
+        0.17,
+        3,
+        0.14
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Header",
+      "center": [
+        -8.18,
+        2.675,
+        -0.8
+      ],
+      "size": [
+        0.7999999999999998,
+        0.65,
+        0.14
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Frame jamb",
+      "center": [
+        -8.615,
+        1.15,
+        -0.8
+      ],
+      "size": [
+        0.07,
+        2.3,
+        0.21
+      ]
+    },
+    {
+      "id": "TOOL STORE 04 / Frame jamb",
+      "center": [
+        -7.745,
+        1.15,
+        -0.8
+      ],
+      "size": [
+        0.07,
+        2.3,
+        0.21
+      ]
+    },
+    {
+      "id": "Galley / cabinet carcass",
+      "center": [
+        -9.13,
+        0.45,
+        2.58
+      ],
+      "size": [
+        2.1,
+        0.9,
+        0.56
+      ]
+    },
+    {
+      "id": "Galley / worktop",
+      "center": [
+        -9.13,
+        0.94,
+        2.56
+      ],
+      "size": [
+        2.16,
+        0.08,
+        0.65
+      ]
+    },
+    {
+      "id": "Galley / upper wall cabinet",
+      "center": [
+        -9.17,
+        2.16,
+        2.67
+      ],
+      "size": [
+        2.12,
+        0.64,
+        0.4
+      ]
+    },
+    {
+      "id": "Tool store / vertical rack back",
+      "center": [
+        -9.27,
+        1.8,
+        -2.7
+      ],
+      "size": [
+        1.45,
+        1.66,
+        0.16
+      ]
+    },
+    {
+      "id": "Tool store / rack shelf",
+      "center": [
+        -9.27,
+        1.13,
+        -2.5
+      ],
+      "size": [
+        1.42,
+        0.055,
+        0.33
+      ]
+    },
+    {
+      "id": "Tool store / rack shelf",
+      "center": [
+        -9.27,
+        1.67,
+        -2.5
+      ],
+      "size": [
+        1.42,
+        0.055,
+        0.33
+      ]
+    },
+    {
+      "id": "Tool store / rack shelf",
+      "center": [
+        -9.27,
+        2.24,
+        -2.5
+      ],
+      "size": [
+        1.42,
+        0.055,
+        0.33
+      ]
+    }
+  ],
+  "doors": {
+    "galley": {
+      "clearX": [
+        -9.87,
+        -8.55
+      ],
+      "z": 0.8,
+      "leaves": [
+        "DOOR_Galley_L",
+        "DOOR_Galley_R"
+      ],
+      "travelX": [
+        -0.59,
+        0.66
+      ]
+    },
+    "tools": {
+      "clearX": [
+        -8.58,
+        -7.78
+      ],
+      "z": -0.8,
+      "leaves": [
+        "DOOR_Tool_Leaf"
+      ],
+      "travelX": [
+        -0.9
+      ]
+    },
+    "durationGameSeconds": 0.64,
+    "interlock": "No closing through occupant; existing native crew-entry hatches stay closed until actual new room source ready; explicit E after readiness; saved open gates/inside avatars require source before first frame.",
+    "jambSeals": "Original physical complete closed-jamb seals and matching moving collision. Galley left centerX -9.537 width .694, right centerX -8.86675 width .6615, tools centerX -8.18 width .828. Tool doorway shifted 0.08m aft, same .80m clear gap; actual offset forward return physically joins source Hatch 2 side pocket. Native Hatch 2 entire capsule aperture x\u22127.4 and z\u00b1.625 retained when open."
+  },
+  "materials": "Original authored silver steel, pearl ceramic, dark graphite, rubber, yellow caution, warm emissive tubes, one original 1024\u00d7512 embedded faceplate atlas. No external images or imported new models. Original PNG included for native editable source and generator; browser loads only embedded atlas in chosen GLB.",
+  "loading": {
+    "freshBridgeOrExterior": "No crew services GLB request",
+    "approach": "Carrier walk x\u221223..\u22122.5 native prefetch only; no extra atlas request",
+    "saved": "Source before first frame if avatar inside Crew or old Hatch_1/Hatch_2 open/progress >.001",
+    "retry": "5s retry backoff, explicit E may retry; completion never acts on player behalf",
+    "disposal": "Late parsed source disposed, no attach after deck release"
+  },
+  "visibility": {
+    "scope": "Only original new far-wall furniture groups, software renderer final actual first-person camera parented to source scene, x\u221210.20..\u22127.90,z\u00b1.35,y .25..1.80 and respective physical door progress exactly zero; all fixed walls/doors/lighting/cargo/source art always remain. GPU/TPP/room/other view restore all.",
+    "proof": "15,552 source low/high closed barrier rays, 293 exact pixel/depth frames with current physically offset return and actual v198 cargo source active. Runtime actual final FPP guard conservative.",
+    "performance": "Same source scene v196 vs v199, 88 paired native samples each: median 320 15.63\u219215.38ms, 480 26.51\u219225.48ms, 640 43.57\u219241.01ms; 480 mean 27.55\u219225.54ms. Actual native renderer fixture only, not device FPS."
+  },
+  "revision": "native Hatch 2 full aperture clearance correction"
+}

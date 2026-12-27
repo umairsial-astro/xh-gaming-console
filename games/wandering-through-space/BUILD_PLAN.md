@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: verified development build 0.10.49; 0.10.50 Astra game speed/hold warning and Mars historical assets under integration. Do not register a game card until release gates are met.
+Status: verified public development build 0.10.55.32; 0.10.55.33 fitted crew services in qualification. Do not register a game card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -359,3 +359,13 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual original existing transit cargo source exact subset, genuine authored preexisting 512px source image only; wrong-source fail closed, no new network, native image difference limited exclusively to original cargo pixels, exact all other source/depth; GPU/High and hull/collision/owner untouched.
 - [x] Actual Ross128 stellar context conditional source facts + illustrative phase marker at 540×360,320×230,667×375 exact existing modeled center, actual Astra marker and mission bytes unaltered; preview alone doesn't change chart, other source contexts remain.
 - [ ] Live public .55.32 source Apollo and existing cargo appearance/return plus Ross chart context if safely reached through explicit game mode; no physical hardware FPS claim.
+
+
+- [x] Exact public .55.32 fresh independent Apollo and Tycho source survey views, walk/map/blocked distant E and actual return to identical carrier coordinates and owner. Ross 128 actual fictional route and local source chart, independent atlas return with identical game-state bytes. Original transit cargo visibly textured; walking into collision and retreat passed. Existing suit-prep corner exit passed by ordinary movement. No user saves or settings modified.
+
+### 0.10.55.33 qualification
+- [x] Physically fitted original crew galley and tool store, animated source doors and real clearance, inspection of current carried game supplies and equipment wear only. Existing source cargo and sleeping/dressing rooms preserved; no invented refill or new consumable claim.
+- [x] Native source demand only near actual Crew approach or saved inside/open-hatch context. Keep entry hatches closed while source pending; require explicit subsequent interaction. Existing startup/hover/door/map/owner and legal transit approach regression tests must pass.
+- [ ] Verify exact deployed physical room entry, inspection, exit and return and prior flight/hover flow; no physical phone/GPU performance claim.
+- [x] Corrected actual existing open Hatch 2 aperture regression across full legal x−7.4, z±0.625 approach; original eye and cladding release contracts retained. Real game slot serializer in isolated memory preserves new door state and refuses unconfirmed overwrite.
+- [x] Final combined qualification: 195 tests pass, no failures, plus independent actual saved-slot regression (8/8 new-room subset including additional saved-slot case). Existing software visibility 293 native frames and 15,552 source barrier rays exact with restored cargo; physical phone and actual deployment tests remain pending.

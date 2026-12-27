@@ -1,3 +1,4 @@
+import {syncServiceFurnitureVisibility} from './astra-crew-services-v196.mjs';
 import {withCabinExposure} from './cabin-exposure-v144.mjs';
 import {RenderStage as Base,clearScene} from './render-stage-v051.mjs';
 import {paintMarsSky as paintSky} from './mars-sky-raster-v135.mjs';
@@ -42,6 +43,8 @@ export class RenderStage extends Base{
   this.host.dataset.cpuResolution=w+'x'+h;
  }
  draw(scene,camera,now=performance.now()){
+  // Final camera after source helmet/TPP pose. Only software carrier interior uses proven closed-room furniture occlusion.
+  const furniture=scene?.userData?.astraCrewFurnitureVisibility;if(furniture)syncServiceFurnitureVisibility(furniture.root,furniture.progress,camera,{mode:furniture.mode,firstPerson:!this.renderer&&furniture.firstPerson,scene});
   if(this.disposed)return;
   const heavyEligible=!this.renderer&&!!this.ctx?.getImageData&&!!this.ctx?.putImageData&&scene?.userData?.interiorActive===true;
   let duty=this.cpuDutyState;
