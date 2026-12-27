@@ -18,6 +18,12 @@ export function createMercurySurveyField(root,sourceGrid,lod='low'){
  if(!pos||pos.count!==expected||!idx||idx.count!==(n-1)*(n-1)*6)throw Error('Nathair source mesh LOD topology mismatch');
  const positions=new Float64Array(expected*3),v=new T.Vector3();let maxCoordinateDeltaM=0;
  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i,s=(j*stride*N+i*stride)*3,xyz=fromSource(sourceGrid[s],sourceGrid[s+1],sourceGrid[s+2]);v.fromBufferAttribute(pos,k).applyMatrix4(mesh.matrixWorld);const delta=Math.max(...xyz.map((q,a)=>Math.abs(q-v.getComponent(a))));if(!finite(delta)||delta>.02)throw Error('Nathair model/source coordinate mismatch');maxCoordinateDeltaM=Math.max(maxCoordinateDeltaM,delta);positions.set(v.toArray(),k*3);}
+ // Original GLB corner-normalized UVs touch pixel edges. Register every
+ // displayed source-grid vertex to the corresponding optical pixel centre.
+ // Both GPU texture filtering and the compatibility renderer use u*N-.5.
+ const uv=geometry.attributes.uv;
+ if(!uv||uv.count!==expected||uv.itemSize!==2||mesh.material?.map?.image?.width!==N||mesh.material.map.image.height!==N||mesh.material.map.flipY!==false)throw Error('Nathair registered optical topology mismatch');
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const k=j*n+i;if(!finite(uv.getX(k))||!finite(uv.getY(k))||Math.abs(uv.getX(k)-i/(n-1))>1e-6||Math.abs(uv.getY(k)-j/(n-1))>1e-6)throw Error('Nathair registered source UV mismatch');}
  const bounds=new T.Box3().setFromObject(root),size=bounds.getSize(new T.Vector3());if(size.x<14300||size.x>14600||size.z<14300||size.z>14600)throw Error('Nathair region scale mismatch');
  // Validate native grid triangulation, then create fixed bounded bucket index.
  const spacing=60*stride,bucketSize=spacing*2,countX=Math.ceil(size.x/bucketSize)+1,countZ=Math.ceil(size.z/bucketSize)+1,buckets=Array.from({length:countX*countZ},()=>[]),triangles=new Uint32Array(idx.count);
@@ -34,6 +40,9 @@ export function createMercurySurveyField(root,sourceGrid,lod='low'){
  if(!start)throw Error('No verified stable beacon footprint in Nathair source crop');
  // The radar uses this sampled grid only for relief visualization. Movement uses exact triangles above.
  const grid=new Float32Array(n*n);for(let j=0;j<n;j++)for(let i=0;i<n;i++)grid[j*n+i]=heightAt(bounds.min.x+i/(n-1)*size.x,bounds.min.z+j/(n-1)*size.z);
+ // Final mutation only after source/mesh/footprint validation succeeds.
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++)uv.setXY(j*n+i,(i*stride+.5)/N,(j*stride+.5)/N);
+ uv.needsUpdate=true;
  const sourceLabel='Nathair Facula · NASA MESSENGER/PDS · '+spacing+' m '+(stride===1?'native':'decimated')+' mesh';
  return {bounds,size,resolution:n,grid,heightAt,geoAt,coordinateText,start,sourceLabel,sourceSpacingM:60,displaySpacingM:spacing,siteName:'Nathair Facula',sourceEpoch:'PDS publication 2023 · '+spacing+' m mesh',environmentLabel:'Representative regolith thermal cycle · no atmospheric weather',measuredSourceValidated:true,maxCoordinateDeltaM};
 }

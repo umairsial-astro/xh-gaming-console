@@ -20,5 +20,28 @@ const click=()=>events.get('mobile-view-controlclick')[0]();const key=()=>{for(c
 const owner=JSON.stringify(w.m.vehicleControl),anchor=JSON.stringify(w.m.spaceTravel),pilot=JSON.stringify(w.m.astraFlight);
 for(let i=0;i<4;i++){const before=JSON.stringify(f),route=f.route;if(i===0||i===2)key();else click();assert.equal(w.settings.camera,i%2?'first-person':'third-person');assert.equal(w.cameraRendered,w.settings.camera);assert.equal(f.route,route);assert.equal(JSON.stringify(f),before);assert.equal(JSON.stringify(w.m.vehicleControl),owner);assert.equal(JSON.stringify(w.m.spaceTravel),anchor);assert.equal(JSON.stringify(w.m.astraFlight),pilot);const t=f.route.t,p=f.position.slice();step(f,.2,loc,new Set());assert(f.route.t>t);assert.notDeepEqual(f.position,p);}
 document.documentElement.dataset.mobileLandscape='true';w.syncMobileCommands();assert.equal(view.parentElement,rail);assert.match(view.textContent,/OUTER VIEW/);click();assert.equal(w.settings.camera,'third-person');assert(f.route);
-const before=JSON.stringify(f);w.overlay='map';key();click();assert.equal(w.settings.camera,'third-person');assert.equal(JSON.stringify(f),before);w.overlay=null;w.seated=false;document.documentElement.dataset.mobileLandscape='false';w.syncMobileCommands();key();assert.equal(view.parentElement,rail);assert.equal(w.settings.camera,'third-person');assert(!view.attrs['aria-keyshortcuts']);assert.equal(JSON.stringify(f),before);
-console.log('PASS exact active top X/listener and desktop/mobile shared button, actual in-game route advances across independent camera changes, no owner/anchor/pilot/route mutation, blocked overlays/nonpilot, DOM restore.');
+const before=JSON.stringify(f);w.overlay='map';key();click();assert.equal(w.settings.camera,'third-person');assert.equal(JSON.stringify(f),before);w.overlay=null;w.seated=false;document.documentElement.dataset.mobileLandscape='false';w.syncMobileCommands();key();assert.equal(view.parentElement,rail);assert.equal(w.settings.camera,'first-person');assert.equal(view.attrs['aria-keyshortcuts'],'X');assert.equal(JSON.stringify(f),before);
+const localBase=structuredClone(w.m);
+for(const setup of [
+ m=>{m.surface.flight.piloting=true;},
+ m=>{m.surface.rover.driving=true;},
+ m=>{m.carrierVisit.mode='ship-cabin';m.carrierVisit.seated=true;},
+ m=>{w.crewDeck={active:true};}
+]){
+ w.m=structuredClone(localBase);delete w.crewDeck;setup(w.m);const state=JSON.stringify(w.m);key();assert.equal(w.settings.camera,'third-person');key();assert.equal(w.settings.camera,'first-person');assert.equal(JSON.stringify(w.m),state);
+}
+w.m=structuredClone(localBase);delete w.crewDeck;
+for(const [setup,reset]of [
+ [()=>w.overlay='map',()=>w.overlay=null],
+ [()=>document.hidden=true,()=>document.hidden=false],
+ [()=>w._inputLoading=true,()=>w._inputLoading=false],
+ [()=>w.planetSurface={active:true},()=>delete w.planetSurface],
+ [()=>w.m.carrierVisit.mode='hover-flight',()=>w.m.carrierVisit.mode='carrier'],
+ [()=>{w.m.roverCabinVisit={mode:'walk'};w.m.surface.rover.driving=true;},()=>{delete w.m.roverCabinVisit;delete w.m.surface.rover.driving;}],
+ [()=>w._carrierView=null,()=>w._carrierView={deck:{}}]
+]){setup();const state=JSON.stringify(w.m);key();assert.equal(w.settings.camera,'first-person');assert.equal(JSON.stringify(w.m),state);reset();}
+for(const event of [{repeat:true},{ctrlKey:true},{altKey:true},{metaKey:true},{target:{isContentEditable:true,matches(){return false}}},{target:{matches(){return true}}}]){
+ for(const fn of events.get('documentkeydown'))fn({code:'KeyX',preventDefault(){},stopImmediatePropagation(){},target:{matches(){return false}},...event});assert.equal(w.settings.camera,'first-person');
+}
+const original=w.requireDeferredHoverSource;w.requireDeferredHoverSource=()=>false;key();assert.equal(w.settings.camera,'first-person');w.requireDeferredHoverSource=original;
+console.log('PASS exact active top X/listener and desktop/mobile shared button, actual in-game route advances across independent camera changes, no owner/anchor/pilot/route mutation, blocked unsupported/overlay modes, supported local camera and DOM restore.');
