@@ -1,3 +1,4 @@
+import {deferFreshBridgeHovercar} from './carrier-hover-source-demand-v199.mjs';
 import {prepareInitialCarrierSource} from './source-model-readiness-v134.mjs';
 import {isPlanetExpedition} from './planet-expedition-state-v125.mjs';
 import {cancelCarrierRest,carrierRestStatus} from './carrier-rest-v155.mjs';
@@ -29,7 +30,7 @@ export class SurfaceWorld extends Base{
  prepareInitialScene(gate){if(!isCarrierVisit(this.m)||isPlanetExpedition(this.m))return true;return prepareInitialCarrierSource(this,gate);}
  initCarrier(){if(this._carrierReady)return;this._carrierReady=true;this._carrierView=null;this._carrierLoad=null;this._carrierError='';restoreCarrierVisit(this.m);}
  async loadCarrier(){this.initCarrier();if(this._carrierView)return this._carrierView;if(this._carrierLoad)return this._carrierLoad;
-  this._carrierError='';this._carrierLoad=makeCarrierView({source:this.ship,software:this.software,quality:this.settings.quality}).then(view=>{if(this.disposed){releaseCarrierView(view,null,null);return null;}this._carrierView=view;const notice=this.m.carrierVisit?.hoverClearanceRecovery;if(notice){delete this.m.carrierVisit.hoverClearanceRecovery;this.onNotice(notice);}return view;}).catch(e=>{this._carrierError=e.message||'Carrier assets unavailable';return null;}).finally(()=>{this._carrierLoad=null;});
+  this._carrierError='';this._carrierLoad=makeCarrierView({source:this.ship,software:this.software,quality:this.settings.quality,deferHovercar:deferFreshBridgeHovercar(this.m,this.settings,{resumeInMemory:this._resumeInMemory})}).then(view=>{if(this.disposed){releaseCarrierView(view,null,null);return null;}this._carrierView=view;const notice=this.m.carrierVisit?.hoverClearanceRecovery;if(notice){delete this.m.carrierVisit.hoverClearanceRecovery;this.onNotice(notice);}return view;}).catch(e=>{this._carrierError=e.message||'Carrier assets unavailable';return null;}).finally(()=>{this._carrierLoad=null;});
   return this._carrierLoad;
  }
  async startCarrier(){this.initCarrier();if(this._carrierLoad){this.onNotice('Loading Astra assets…');return;}
@@ -40,8 +41,22 @@ export class SurfaceWorld extends Base{
   const result=beginCarrierDock(this.m);this.onNotice(result.message);if(result.ok){this.release();this.cameraFrame();this.updateHUD();}else{releaseCarrierView(this._carrierView,null,null);this._carrierView=null;}
  }
  releaseCarrier(){if(!this._carrierView)return;releaseCarrierView(this._carrierView,this.camera,this.player);this._carrierView=null;this.scene.add(this.camera,this.player);this.camera.up.set(0,1,0);this.stage.host.dataset.carrierMode='';this.stage.host.dataset.carrierVerticalSpeed='';this.stage.host.dataset.carrierDistance='';}
+ // The deferred craft must be real and ready before its garage is exposed
+ // or a pilot clone is built. A completed load never performs a pending
+ // action or changes owner: the player explicitly interacts again.
+ requireDeferredHoverSource(action){
+  const v=this._carrierView;if(!v?.hoverDeferred||v.hover)return true;
+  const p=requestCarrierHovercar(v,{force:true});this.onNotice('Loading original hovercar source · '+action+' remains unchanged.');
+  if(v.hoverActionPending!==p){v.hoverActionPending=p;p.then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar ready · interact again.':'Original hovercar unavailable · interact to retry.');this.cameraFrame();this.updateHUD();}});}
+  return false;
+ }
+ requestDeferredHoverMap(){
+  const v=this._carrierView;if(!v?.hoverDeferred||v.hover)return;
+  const p=requestCarrierHovercar(v);if(v.hoverMapPending===p)return;v.hoverMapPending=p;
+  p.then(()=>{if(!this.disposed&&this._carrierView===v&&this.overlay==='map')this.map($('large-map'),true);});
+ }
  use(){this.initCarrier();if(this.overlay||!this.m.player.healthPercent)return;
-  if(isCarrierVisit(this.m)){if(!this._carrierView){if(this._carrierError){delete this.m.carrierVisit;this.onNotice('Carrier view unavailable; returning to the saved orbital view.');this.cameraFrame();this.updateHUD();}else this.onNotice('Astra assets loading…');return;}const id=carrierTarget(this.m);if((id==='board-hovercar'||this.m.carrierVisit.mode.startsWith('hover'))&&!this._carrierView.hover){const v=this._carrierView;this.onNotice('Loading original Hovercar model; no vehicle movement until ready.');requestCarrierHovercar(v,{force:true}).then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar model restored. Interact when ready.':'Original hovercar unavailable; use E to retry.');this.cameraFrame();this.updateHUD();}});this.updateHUD();return;}const result=carrierAction(this.m,id);this.onNotice(result.message);if(result.ok){this.release();this.cameraFrame();this.updateHUD();}return;}
+  if(isCarrierVisit(this.m)){if(!this._carrierView){if(this._carrierError){delete this.m.carrierVisit;this.onNotice('Carrier view unavailable; returning to the saved orbital view.');this.cameraFrame();this.updateHUD();}else this.onNotice('Astra assets loading…');return;}const id=carrierTarget(this.m);if(id==='Garage_Hatch'&&!this.m.carrierVisit.doors[id]&&!this.requireDeferredHoverSource('garage hatch'))return;if((id==='board-hovercar'||this.m.carrierVisit.mode.startsWith('hover'))&&!this._carrierView.hover){const v=this._carrierView;this.onNotice('Loading original Hovercar model; no vehicle movement until ready.');requestCarrierHovercar(v,{force:true}).then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar model restored. Interact when ready.':'Original hovercar unavailable; use E to retry.');this.cameraFrame();this.updateHUD();}});this.updateHUD();return;}const result=carrierAction(this.m,id);this.onNotice(result.message);if(result.ok){this.release();this.cameraFrame();this.updateHUD();}return;}
   if(isLocalSpace(this.m)&&this.m.spaceTravel.phase==='orbit'){this.startCarrier();return;}super.use();
  }
  spaceCommand(){if(cancelCarrierRest(this.m)){this.onNotice('Rest cancelled.');this.updateHUD();return;}this.initCarrier();if(isCarrierVisit(this.m)){if(this.m.carrierVisit.seated){this.use();return;}if(this.m.carrierVisit.mode.startsWith('hover')&&!this._carrierView?.hover){if(returnHovercarToGarage(this.m)){this._carrierSpeed=this._carrierVertSpeed=0;this.onNotice('Returned to reserved garage because source hovercar was unavailable.');this.release();this.cameraFrame();this.updateHUD();}return;}if(this.m.carrierVisit.mode==='hover-flight'){const r=carrierAction(this.m,'return-hovercar');this._carrierSpeed=this._carrierVertSpeed=0;this.onNotice(r.message);this.updateHUD();return;}if(this.m.carrierVisit.mode.startsWith('hover')){this.onNotice('Wait for the garage transit to complete.');return;}if(carrierTarget(this.m)==='undock'){this.use();return;}this.onNotice('Return to Surveyor’s pilot station and undock before returning to terrain.');return;}super.spaceCommand();}
@@ -103,6 +118,6 @@ export class SurfaceWorld extends Base{
  updateWaypoint(){if(isCarrierVisit(this.m)){const tab=$('surface-map')?.querySelector?.('[data-astro-tabs] button');if(tab)tab.textContent='Carrier plan';$('map-title').textContent='Astra carrier';$('map-subtitle').textContent='LOCAL CARRIER PLAN / METRES';for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])$(id).hidden=true;$('waypoint-label').textContent='White arrow: you and facing direction. Garage route: Bridge → Transit → Crew → Dock → Garage hatch. Green doors open; amber doors closed or moving.';return;}super.updateWaypoint();}
  map(c,large){if(isCarrierVisit(this.m)){drawCarrierMap(c,this.m,large,!!this._carrierView?.hover);return;}super.map(c,large);}
  updateCarrierRestVeil(){const r=carrierRestStatus(this.m),host=$('world-host');if(r?.phase!=='active'||!host){this._carrierRestVeil?.remove();this._carrierRestVeil=null;return;}if(!this._carrierRestVeil){const veil=document.createElement('div');veil.setAttribute('aria-label','Rest progress');veil.style.cssText='position:absolute;inset:0;z-index:5;display:grid;place-content:center;text-align:center;pointer-events:none;background:rgba(3,6,9,.94);color:#eee;letter-spacing:.07em;font:600 17px system-ui;';host.append(veil);this._carrierRestVeil=veil;}this._carrierRestVeil.textContent='BERTH 01 · RESTING  '+Math.round(r.progress*100)+'%  ·  E OR MOVE TO WAKE';}
- toggle(id){if(cancelCarrierRest(this.m)){this.onNotice('Rest cancelled.');this.updateCarrierRestVeil();}return super.toggle(id);}
+ toggle(id){if(id==='map'&&this.overlay!=='map')this.requestDeferredHoverMap();if(cancelCarrierRest(this.m)){this.onNotice('Rest cancelled.');this.updateCarrierRestVeil();}return super.toggle(id);}
  destroy(){cancelCarrierRest(this.m);this._carrierRestVeil?.remove();this._carrierRestVeil=null;if(this._carrierView)this.releaseCarrier();super.destroy();}
 }

@@ -378,7 +378,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    r.ganymedeState='ready';
   }).catch(()=>{if(r.ganymedeLease===lease){lease.release();r.ganymedeLease=null;if(!disposed){r.ganymedeState='unavailable';r.ganymedeRetryAt=Date.now()+30000;}}});
  }
- function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
+ function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -390,7 +390,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const [order,s] of samples.entries()){
    const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
    const period=Math.abs(s.body.siderealHours||24)*3600000;
-   if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,unixMs,bodyQ,spinQ);
+   if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,Number.isFinite(marsMapEpochMs)?marsMapEpochMs:unixMs,bodyQ,spinQ);
    else{bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
    spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));bodyQ.multiply(spinQ);}
    bodyQ.premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
@@ -440,7 +440,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const catalogue=updateCatalogueSky(scene,camera,{visibility:clamp(Number(starVisibility)||0,0,1),upperOnly:false,mobile,orientation:starsQ,sceneRadius:camera.far*.97,fetchImpl});
   if(catalogue?.asset)catalogue.asset.mesh.renderOrder=-2000;
   scene.background=background;scene.fog=null;
-  scene.userData.spaceObserverKm=observerKm.slice();scene.userData.spaceEpochMs=unixMs;
+  scene.userData.spaceObserverKm=observerKm.slice();scene.userData.spaceEpochMs=unixMs;scene.userData.spaceMarsMapEpochMs=marsMapEpochMs;
   scene.userData.spaceViewSource=SPACE_VIEW_SOURCES;
   lastSamples=samples;return samples;
  }
@@ -452,7 +452,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;
   if(scene.fog===null)scene.fog=previous.fog;
-  delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceViewSource;
+  delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceMarsMapEpochMs;delete scene.userData.spaceViewSource;
  }
  return {group,update,setPlanetAssets,releaseStreamTextures,streamInventory,dispose,visualSource,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
 }

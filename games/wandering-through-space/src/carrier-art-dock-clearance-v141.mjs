@@ -66,6 +66,7 @@ function cloneSurveyor(source){
 // produce an invisible craft or a silent ghost; retain independent deck.
 export function requestCarrierHovercar(view,{force=false,clock=performance.now(),load=loadLionsharpHovercar}={}){
  if(!view||view.disposed)return Promise.resolve(false);
+ cancelDeferredCarrierHovercar(view);
  if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);return Promise.resolve(true);}
  if(view.hoverPending)return view.hoverPending;
  if(!force&&clock<(view.hoverRetryAt||0))return Promise.resolve(false);
@@ -78,7 +79,18 @@ export function requestCarrierHovercar(view,{force=false,clock=performance.now()
  }).catch(e=>{if(!view.disposed){view.hoverError=String(e?.message||e);view.hoverStatus='unavailable';view.hoverRetryAt=performance.now()+5000;}return false;}).finally(()=>{view.hoverPending=null;});
  view.hoverPending=p;return p;
 }
-export async function makeCarrierView({source,software,quality}){
+// First complete bridge frame may request an idle native prefetch; no
+// eager hovercar decode on the source-ready critical path. Explicit player
+// demand takes precedence and deduplicates the same existing source loader.
+export function cancelDeferredCarrierHovercar(view){
+ const pending=view?.hoverIdle;if(!pending)return;view.hoverIdle=null;try{pending.cancel?.call(globalThis,pending.handle);}catch{}
+}
+export function scheduleDeferredCarrierHovercar(view,{schedule=globalThis.requestIdleCallback,cancel=globalThis.cancelIdleCallback,load=loadLionsharpHovercar}={}){
+ if(!view?.hoverDeferred||view.disposed||view.hover||view.hoverPending||view.hoverIdleScheduled||typeof schedule!=='function')return false;
+ view.hoverIdleScheduled=true;const pending={handle:null,cancel};view.hoverIdle=pending;
+ try{pending.handle=schedule.call(globalThis,()=>{if(view.hoverIdle!==pending)return;view.hoverIdle=null;if(!view.disposed&&!view.hover)requestCarrierHovercar(view,{load});});return true;}catch{view.hoverIdle=null;return false;}
+}
+export async function makeCarrierView({source,software,quality,deferHovercar=false}){
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
  const bg=makeStationOrbitScene();
@@ -91,7 +103,7 @@ export async function makeCarrierView({source,software,quality}){
   for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xd5e9fa,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
  }
  const ambient=new T.AmbientLight(0xdfe5e8,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
- const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);const view={bg,scene:bg.scene,deck,survey,hover:null,hoverSoftware:software||quality==='low',hoverAttempts:0,hoverStatus:'not loaded',hoverError:null,hoverPending:null,hoverRetryAt:0,cabin:null,lights,reflections,shadow,disposed:false};await requestCarrierHovercar(view);return view;
+ const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);const view={bg,scene:bg.scene,deck,survey,hover:null,hoverSoftware:software||quality==='low',hoverAttempts:0,hoverDeferred:deferHovercar===true,hoverStatus:deferHovercar?'deferred · parked bay closed':'not loaded',hoverError:null,hoverPending:null,hoverRetryAt:0,cabin:null,lights,reflections,shadow,disposed:false};if(!deferHovercar)await requestCarrierHovercar(view);return view;
 }
 function makeCabin(view,software,shipPose){
  if(!view.cabin){view.cabin=makeInterior('ship',software);view.scene.add(view.cabin);}
@@ -112,7 +124,10 @@ export function frameCarrierView(view,w,t,input){
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);setAstraOuterDoors(view.deck,s);w.stage.host.dataset.astraOuterDock=(s.outerDoorProgress?.dock||0).toFixed(3);w.stage.host.dataset.astraOuterGarage=(s.outerDoorProgress?.garage||0).toFixed(3);
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
- if(!view.hover&&(hover||s.mode==='carrier'&&s.x>=-36&&s.x<=-25&&s.z>4))requestCarrierHovercar(view);
+ if(!view.hover){
+  if(hover||s.mode==='carrier'&&(s.x>=-36&&s.x<=-25&&s.z>4||view.hoverDeferred&&(s.doors?.Hatch_3===true||s.x<7.4)))requestCarrierHovercar(view);
+  else if(view.hoverDeferred&&w.stage.lastDrawAt>0&&w.stage.host.dataset.sourceModels==='ready')scheduleDeferredCarrierHovercar(view);
+ }
  if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001,boost:s.mode==='hover-flight'&&s.hover.boost===true&&!w.overlay&&!w.disposed});}
  if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
  // Same original source cabinetry while docked; carrier's preexisting
@@ -172,7 +187,7 @@ export function frameCarrierView(view,w,t,input){
  return true;
 }
 export function releaseCarrierView(view,camera,player){
- if(!view||view.disposed)return;view.disposed=true;releaseCatalogueSky(view.scene);camera?.removeFromParent();player?.removeFromParent();
+ if(!view||view.disposed)return;view.disposed=true;cancelDeferredCarrierHovercar(view);releaseCatalogueSky(view.scene);camera?.removeFromParent();player?.removeFromParent();
  // Detach the shared Surveyor clone before normal scene disposal.
  releaseDockAccessClearance(view.survey);view.survey.removeFromParent();view.survey.clear();view.scene.environment=null;view.reflections?.dispose();view.shadow.removeFromParent();view.shadow.geometry.dispose();view.shadow.material.map.dispose();view.shadow.material.dispose();
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
