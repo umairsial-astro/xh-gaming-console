@@ -149,12 +149,12 @@ export function bindPassage(world){
  world.returnCrewBridge=(pose={x:centre,z:threshold+.015,yaw:Math.PI,pitch:0})=>{
   const m=world.m,s=m.carrierVisit;if(!isCarrierVisit(m)||s.mode!=='carrier')return;
   Object.assign(s,{x:pose.x,z:pose.z,yaw:pose.yaw,pitch:pose.pitch});
-  Object.assign(m.player,{yawRad:pose.yaw,bodyYawRad:pose.yaw,pitchRad:pose.pitch,stance:'stand'});
+  Object.assign(m.player,{yawRad:pose.yaw,pitchRad:pose.pitch});
   progress=1;slide?.(progress);world.crewPassageClearance=halfWidth-.014;
  };
  world.stepPassage=(dt,input={})=>{
   const m=world.m,deck=world._carrierView?.deck;
-  if(world.disposed||world.overlay||!deck?.add||!isCarrierVisit(m)||!(dt>0&&Number.isFinite(dt)))return;
+  if(world.disposed||world.overlay||world.crewDeck?.active||!deck?.add||!isCarrierVisit(m)||!(dt>0&&Number.isFinite(dt)))return;
   const s=m.carrierVisit;if(s.mode!=='carrier'||m.astraFlight?.active||!world.enterCrewDeck)return;
   ensure();
   animate(s.x,s.z,dt);const dx=Math.abs(s.x-centre);

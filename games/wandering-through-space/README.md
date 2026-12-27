@@ -182,3 +182,7 @@ Original suit breath audible gain reduced by about 10 dB, including movement-dep
 Walk to the Navigation 01 desk and press E, or use the nearby touch interaction. At the pilot seat, press N or focus the physical MAIN screen and tap its upper strip. The computer accepts a catalog destination, cruise speed and simulated warp; its trajectory, ETA and distance flown remain available after arrival. Local throttle, precision and cruise are available inside the pilot computer.
 
 Follow the bridge signs through Hatch 03 to reach the crew access doors. The hall shortcut button and H shortcut have been removed. Crew cabins preserve their saved location and issued equipment. See the [interior route, controls, simulation limits and verification record](docs/ASTRA-EXPANSION.md).
+
+### 0.10.54.1 · Normal exploration throughout the crew decks
+
+The bridge, pressure passage, lifts, hall, galleries and suites now share the original gameplay loop, mouse look, captured touch joystick, walking pace and stance controls. Crossing a doorway preserves pointer lock and held inputs. First- and third-person views use the same camera, source astronaut, helmet and obstruction handling. Pause, backpack, map and normal deck footsteps remain available throughout the interior. Crew saves, equipment and the committed flight-computer course continue through the same native simulation clock.

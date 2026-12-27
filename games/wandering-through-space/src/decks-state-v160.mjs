@@ -76,7 +76,7 @@ export function readCrewLocation(m){
  const {area,index,room,x,z,yaw,pitch}=p;
  if(!['hall','corridor','suite','passage','lift'].includes(area)||!Number.isInteger(index)||index<0||index>(area==='lift'?4:3)||(['hall','passage'].includes(area)&&index!==0))return null;
  const first=lifts[index]?.first;if(!Number.isInteger(room)||(area==='suite'?room<first||room>=first+25:room!==0))return null;
- if(![x,z,yaw,pitch].every(Number.isFinite)||Math.abs(pitch)>1.28||(area==='lift'&&!validLiftState(p.lift)))return null;
+ if(![x,z,yaw,pitch].every(Number.isFinite)||Math.abs(pitch)>1.3||(area==='lift'&&!validLiftState(p.lift)))return null;
  return recoverCrewPose({area,index,room,x,z,yaw,pitch,...(area==='lift'?{lift:{...p.lift}}:{})});
 }
 export function rememberCrewLocation(m,pose){if(!pose){delete m.crewLocation;return;}const {area,index,room,x,z,yaw,pitch,lift}=pose;m.crewLocation={version:1,area,index,room,x,z,yaw,pitch,...(area==='lift'?{lift:{...lift}}:{})};}

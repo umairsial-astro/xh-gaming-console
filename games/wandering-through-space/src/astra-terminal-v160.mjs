@@ -5,7 +5,7 @@ import {pickAstraDisplay} from './astra-display-inspect-v155.mjs';
 // The native bench sits opposite the pilot seat at (12, 2.3).
 export function atNavDesk(w){
  const m=w.m,c=m.carrierVisit;
- return !!(c?.mode==='carrier'&&isCarrierVisit(m)&&!m.astraFlight?.active&&
+ return !!(!w.crewDeck?.active&&c?.mode==='carrier'&&isCarrierVisit(m)&&!m.astraFlight?.active&&
   w._carrierView?.deck&&c.z>=.55&&c.z<=1.65&&Math.abs(c.x-12)<=1.32);
 }
 export function bindTerminal(w){
@@ -51,18 +51,17 @@ export function bindTerminal(w){
 }
 
 // The local Mars save frame remains intact when the stellar map is closed.
-// Advance a committed course in simulation time, including during a deck walk
-// on the native bridge. The crew renderer owns the clock while inside decks.
+// The shared simulation loop advances a committed course during bridge and
+// crew walking. Actual menus suspend the same clock in both locations.
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {validFlight,step,release} from './navigation-flight-v160.mjs';
 const none=new Set(),lookup=id=>BODIES.find(b=>b.id===id);
 export function advanceCourse(w,input,dt){
  const f=w.m.astraNavigation;
  if(!(f?.route||f?.lock)||w.disposed||w.root?.hidden||globalThis.document?.hidden)return;
- const walking=w.overlay==='decks';
- if((w.overlay&&!walking)||!Number.isFinite(dt)||dt<=0||!validFlight(f,lookup))return;
+ if(w.overlay||!Number.isFinite(dt)||dt<=0||!validFlight(f,lookup))return;
  const inTransit=!!f.route;
- if(!walking&&inTransit&&w.activeAstra?.()&&(input.forward||input.right||input.jump||input.down||input.sprint)){
+ if(inTransit&&w.activeAstra?.()&&(input.forward||input.right||input.jump||input.down||input.sprint)){
   release(f);w.onNotice('Stellar course cancelled by manual controls.');return;
  }
  const now=Date.now();

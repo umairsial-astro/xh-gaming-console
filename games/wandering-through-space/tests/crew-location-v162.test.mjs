@@ -51,7 +51,7 @@ test('older saves and damaged crew positions fall back without entering blocked 
  for(const patch of [
   {area:'hangar'},{version:2},{index:-1},{index:4},{index:2.5},{index:0},
   {room:0},{room:101},{room:99.5},{room:75},{x:'1'},{z:null},{x:Infinity},
-  {x:-2,z:.1},{x:2.9,z:.3},{z:-3},{yaw:NaN},{yaw:Infinity},{pitch:-1.281},{pitch:1.281},
+  {x:-2,z:.1},{x:2.9,z:.3},{z:-3},{yaw:NaN},{yaw:Infinity},{pitch:-1.301},{pitch:1.301},
   {...hall,x:13},{...hall,z:-10},{...hall,area:'corridor',x:2.1},
   {...hall,area:'corridor',x:1,z:40}
  ]){

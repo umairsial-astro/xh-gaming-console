@@ -20,6 +20,7 @@ test('walking to the navigation desk requires a loaded deck and reach from the c
  v.x=12;
  assert.ok(canWalkCarrier(v,v.x,v.z));
  assert.ok(atNavDesk(w));
+ assert.ok(!atNavDesk({...w,crewDeck:{active:true}}),'saved bridge pose cannot operate a remote desk from the crew hall');
  assert.ok(!atNavDesk({m}));
  v.z=2.8;
  assert.ok(!atNavDesk(w));
@@ -55,13 +56,13 @@ test('N reaches only a live physical desk or seated pilot and ignores text entry
   for(const e of [{repeat:true},{ctrlKey:true},{metaKey:true},{altKey:true},{target:{matches:()=>true}},{target:{isContentEditable:true}}]){
    press(e);assert.equal(w.releases,undefined,'typing and modified shortcuts remain untouched');
   }
-  for(const state of ['overlay','disposed','hidden','background','unloaded']){
-   w.overlay=state==='overlay'?'decks':null;w.disposed=state==='disposed';
+  for(const state of ['overlay','disposed','hidden','background','unloaded','crew']){
+   w.overlay=state==='overlay'?'inventory':null;w.disposed=state==='disposed';w.crewDeck={active:state==='crew'};
    w.root.hidden=state==='hidden';document.hidden=state==='background';
    w._carrierView.deck=state==='unloaded'?null:{};
    press();assert.equal(w.releases,undefined,state+' cannot open a terminal');
   }
-  w.overlay=null;w.disposed=false;w.root.hidden=false;document.hidden=false;w._carrierView.deck={};
+  w.overlay=null;w.disposed=false;w.root.hidden=false;document.hidden=false;w._carrierView.deck={};w.crewDeck.active=false;
   let prevented=false,stopped=false;
   const opening=press({preventDefault(){prevented=true;},stopImmediatePropagation(){stopped=true;}});
   assert.equal(w.overlay,'navigation');assert.equal(w.releases,1);assert.ok(prevented&&stopped);

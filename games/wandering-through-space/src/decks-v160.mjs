@@ -1,71 +1,59 @@
-import {advanceCourse} from './astra-terminal-v160.mjs';
-import {PerspectiveCamera} from '../vendor/three/three.module.min.js';
 import {deckScene,clearDeck} from './decks-art-v160.mjs';
-import {lifts,deckMetric,doorApproach,doorway,equip,canStep,rememberCrewLocation,readCrewLocation,poseToShip,poseFromShip,createLiftState,advanceLift,liftEnd,liftLayout,BRIDGE_LIFT,CREW_RADIUS} from './decks-state-v160.mjs';
+import {frameCrewWalk} from './crew-walk-view-v167.mjs';
+import {lifts,deckMetric,doorApproach,doorway,equip,canStep,rememberCrewLocation,readCrewLocation,poseToShip,poseFromShip,createLiftState,advanceLift,liftEnd,liftLayout,BRIDGE_LIFT,CREW_RADIUS,PASSAGE_OUTLINE} from './decks-state-v160.mjs';
 import {carrierRestStatus} from './carrier-rest-v155.mjs';
-import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
+import {isCarrierVisit,carrierLook,canWalkCarrier} from './carrier-state-v124-dock.mjs';
+import {STANCES,normalizeStance,wrapYaw} from './stance-v096.mjs';
+
+// Physical compartments share the native input, clock, camera and render loop.
 export function bindDecks(world){
- const root=document.getElementById('crash');
- if(!root||!document.head?.append||!world.handlers?.signal||root.querySelector('#crew-decks'))return;
- const m=world.m,ui=document.createElement('div'),css=document.createElement('style');
- css.textContent=`
- #crash.crew-active>:not(#world-host):not(#crew-decks){visibility:hidden!important;pointer-events:none!important}
- #crew-decks{position:absolute;inset:0;z-index:90;touch-action:none;user-select:none;outline:none}
- #crew-decks button,#crew-decks output{padding:9px 12px;background:#0c121bee;color:#ffdf76;border:1px solid #b39e60;border-radius:7px;font:600 12px system-ui;min-height:42px;touch-action:none}
- #crew-decks output{position:absolute;top:12px;left:12px;box-sizing:border-box;max-width:calc(100% - 130px);color:#fff;pointer-events:none;line-height:1.4}
- #crew-decks .actions{position:absolute;top:12px;right:12px}
- #crew-decks .use{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);max-width:50%;background:#ffdf76;color:#0c121b}
- #crew-decks .pad{position:absolute;left:24px;bottom:22px;width:102px;height:102px;border:2px solid #fff8;border-radius:50%;background:#0c121b77;touch-action:none}
- #crew-decks .pad i{position:absolute;left:31px;top:31px;width:36px;height:36px;border-radius:50%;background:#ffdf76;pointer-events:none}
- @media(pointer:fine){#crew-decks .pad{display:none}}
- @media(max-height:420px){#crew-decks output{font-size:11px;padding:5px 9px}}
- #crew-decks[hidden],#crew-decks button[hidden]{display:none!important}`;
- ui.id='crew-decks';ui.tabIndex=-1;ui.hidden=true;
- ui.innerHTML='<output></output><div class="actions"><button type="button" class="pause" aria-label="Pause and save mission">Pause · P</button></div><button type="button" class="use"></button><div class="pad"><i></i></div>';
- document.head.append(css);root.append(ui);
- const info=ui.querySelector('output'),use=ui.querySelector('.use'),pad=ui.querySelector('.pad');
- const camera=new PerspectiveCamera(72,1,.045,125),keys=new Set();
- let scene,preview,previewKey,area,index=0,room=0,x,z,yaw,pitch,lift,last,raf,action,joy,drag,jx=0,jy=0,carry=null;
- const ready=()=>!world.disposed&&!world.overlay&&!root.hidden&&m.player?.healthPercent>0&&isCarrierVisit(m)&&m.carrierVisit.mode==='carrier'&&!m.astraFlight?.active&&!carrierRestStatus(m);
- function release(){keys.clear();joy=drag=null;jx=jy=0;carry=null;pad.firstChild.style.transform='';}
- function checkpoint(){rememberCrewLocation(m,{area,index,room,x,z,yaw,pitch,lift});}
- function pauseDeck(){if(!scene||world.disposed||world.overlay!=='decks')return;checkpoint();release();world.onPause({capture:false,reason:'Crew position and lift motion saved.'});}
- function clearPreview(){if(preview){preview.removeFromParent();clearDeck(preview);}preview=null;previewKey=null;}
+ if(world.crewDeck||!world.handlers?.signal)return world.crewDeck;
+ const root=world.root||document.getElementById('crash'),m=world.m;
+ let scene=null,preview=null,previewKey=null,area,index=0,room=0,x=0,z=0,yaw=0,pitch=0,lift=null;
+ let distanceM=0,speedMps=0,verticalMps=0;
+ const ready=()=>!world.disposed&&!world.overlay&&!root?.hidden&&m.player?.healthPercent>0&&isCarrierVisit(m)&&m.carrierVisit.mode==='carrier'&&!m.astraFlight?.active&&!carrierRestStatus(m);
+ const position=()=>scene?poseToShip(scene.userData.metric,{x,z,yaw,pitch}):null;
+ const checkpoint=()=>{if(scene)rememberCrewLocation(m,{area,index,room,x,z,yaw,pitch,lift});};
+ function syncLook(){const p=position();if(p)Object.assign(m.player,{yawRad:p.yaw,pitchRad:p.pitch});}
+ function detachShared(from){
+  if(!from)return;
+  const home=world._carrierView?.scene||world.scene;
+  for(const object of [world.camera,world.player,world._carrierView?.shadow]){
+   if(!object)continue;let parent=object.parent;while(parent&&parent!==from)parent=parent.parent;
+   if(parent){object.removeFromParent();home?.add(object);}
+  }
+ }
+ function clearPreview(){if(preview){detachShared(preview);preview.removeFromParent();clearDeck(preview);}preview=null;previewKey=null;}
  function close(nativePose=null,preserve=false){
-  if(!scene)return;release();cancelAnimationFrame(raf);clearPreview();clearDeck(scene);scene=null;
-  ui.hidden=true;root.classList.remove('crew-active');if(!preserve)rememberCrewLocation(m,null);
-  if(world.disposed||preserve)return;
-  if(nativePose)world.returnCrewBridge(nativePose);
-  if(world.overlay==='decks')world.toggle(null);
-  world.last=0;world.acc=0;world.cameraFrame?.();world.updateHUD();
+  if(!scene)return;checkpoint();detachShared(scene);clearPreview();clearDeck(scene);scene=null;
+  if(nativePose&&!preserve)world._carrierDistance=(world._carrierDistance||0)+distanceM;
+  distanceM=speedMps=verticalMps=0;if(!preserve)rememberCrewLocation(m,null);
+  if(world.disposed||preserve)return;if(nativePose)world.returnCrewBridge?.(nativePose);world.updateHUD?.();
  }
  function attachNative(fresh){
   if(fresh?.userData.area!=='passage'||fresh.userData.borrowed)return;
-  const native=world._carrierView?.deck;if(!native)return;
-  world.ensureCrewPassage?.();
+  const native=world._carrierView?.deck;if(!native)return;world.ensureCrewPassage?.();
   const hidden=native.getObjectByName('Astra pressure passage extension');
   fresh.userData.borrowed=[{object:native,parent:native.parent,hidden,visible:hidden?.visible,alive:()=>!world._carrierView?.disposed&&!world.disposed}];
   if(hidden)hidden.visible=false;fresh.add(native);
  }
+ function ensureNative(){if(!world._carrierView&&!world._carrierLoad&&!world._carrierError)world.loadCarrier?.();attachNative(scene);attachNative(preview);}
  function makeScene(p){
   const fresh=deckScene(p.area,p.index,p.room,Array.isArray(m.crewKits)&&m.crewKits.includes(p.room),p.lift);
-  fresh.userData.area=p.area;attachNative(fresh);return fresh;
+  fresh.userData.area=p.area;fresh.userData.crew={area:p.area,index:p.index,room:p.room,lift:p.lift};attachNative(fresh);return fresh;
  }
  function load(p,entry=null){
-  clearPreview();clearDeck(scene);scene=makeScene(p);
-  ({area,index,room,x,z,yaw,pitch}=p);lift=p.lift?{...p.lift}:null;
+  detachShared(scene);clearPreview();clearDeck(scene);({area,index,room,x,z,yaw,pitch}=p);lift=p.lift?{...p.lift}:null;scene=makeScene({...p,lift});
   if(entry){const d=scene.userData.doors.find(d=>{const q=doorway(d,scene.userData.metric);return Math.hypot(q.x-entry.x,q.z-entry.z)<1e-5;});if(d)scene.userData.open(d,1);}
-  action=null;use.hidden=true;checkpoint();ui.focus({preventScroll:true});
+  syncLook();checkpoint();
  }
- function start(saved=null,pose=null,input={}){
+ function start(saved=null,pose=null){
   if(!ready()||scene)return false;
-  if(!keys.size&&(input.forward||input.right))carry={f:input.forward||0,r:input.right||0};
-  world.release();world.overlay='decks';if(document.pointerLockElement)document.exitPointerLock?.();
-  root.classList.add('crew-active');ui.hidden=false;
+  distanceM=world._carrierDistance||0;speedMps=world._carrierSpeed||0;verticalMps=world._carrierVertSpeed||0;world._carrierDistance=0;
   load(saved||{area:'passage',index:0,room:0,...poseFromShip(deckMetric('passage'),pose||{x:3.2,z:-.85,yaw:0,pitch:0})});
-  last=performance.now();raf=requestAnimationFrame(frame);return true;
+  // Native keys, pointer lock and captured joystick fingers survive entry.
+  ensureNative();world.updateHUD?.();return true;
  }
- world.enterCrewDeck=(pose,input)=>start(null,pose,input);
  function destination(d){
   if(d.kind==='native')return null;
   if(d.kind==='lift'||d.kind==='bridge')return {area:'lift',index:d.index,room:0,lift:createLiftState('upper')};
@@ -76,75 +64,106 @@ export function bindDecks(world){
  }
  function showNeighbor(d){
   const p=d&&destination(d),key=p?JSON.stringify([p.area,p.index,p.room,p.lift?.from]):null;
-  if(key===previewKey)return;
-  clearPreview();if(!p)return;
-  preview=makeScene(p);previewKey=key;
-  for(const child of [...preview.children])if(child.isLight)preview.remove(child);
+  if(key===previewKey)return;clearPreview();if(!p)return;
+  preview=makeScene(p);previewKey=key;for(const child of [...preview.children])if(child.isLight)preview.remove(child);
   const at=doorway(d,scene.userData.metric),opposite=preview.userData.doors.find(q=>{const pt=doorway(q,preview.userData.metric);return Math.hypot(pt.x-at.x,pt.z-at.z,pt.y-at.y)<1e-5;});
-  if(opposite)preview.userData.open(opposite,1);
-  scene.add(preview);
+  if(opposite)preview.userData.open(opposite,1);scene.add(preview);
  }
  function pass(d,nx,nz){
-  const q=scene.userData.metric,position=poseToShip(q,{x:nx,z:nz,yaw,pitch}),entry=doorway(d,q),p=destination(d);
-  if(!p){close(position);return;}
-  load({...p,...poseFromShip(deckMetric(p.area,p.index,p.room,p.lift),position)},entry);
+  const q=scene.userData.metric,p=poseToShip(q,{x:nx,z:nz,yaw,pitch}),entry=doorway(d,q),next=destination(d);
+  if(!next){close(p);return;}
+  load({...next,...poseFromShip(deckMetric(next.area,next.index,next.room,next.lift),p)},entry);
  }
- function prompt(){
-  action=null;const used=Array.isArray(m.crewKits)&&m.crewKits.includes(room),l=lifts[index];
-  const message=area==='hall'?'CENTRAL HALL':area==='passage'?'BRIDGE PASSAGE':area==='lift'?'LIFT '+liftLayout(index).name:
-   area==='corridor'?'DECK 0'+l.level+' / '+l.name+'  '+l.first+'–'+(l.first+24):'SUITE '+room+(used?' / Kit issued':'');
-  if(area==='suite'&&!used&&Math.hypot(x*.33,z*.32+1.14)<.8){action=()=>{if(equip(m,room))load({area,index,room,x,z,yaw,pitch});};use.textContent='Wear suit + oxygen · E';}
-  if(info.textContent!==message)info.textContent=message;use.hidden=!action;
+ const clearance=(s,d)=>d.kind==='native'?(world.crewPassageClearance??0):s.userData.clearance(d);
+ function permitted(s,a,b){
+  const p=s.userData.crew,q=s.userData.metric;
+  if(!canStep(p.area,a,b,p.index,p.room,p.lift))return false;
+  return s.userData.doors.every(d=>{const v=doorApproach(d,a,b,q);return v.gap>CREW_RADIUS+.045||v.cross>(d.halfWidth??.6)+CREW_RADIUS||v.cross+CREW_RADIUS<clearance(s,d);});
  }
- function walk(dt,f,r,run){
-  const q=scene.userData.metric,doors=scene.userData.doors;
-  let door;
+ function canWalk(shipX,shipZ){
+  if(!scene)return false;
+  for(const s of [scene,preview]){
+   if(!s||Math.abs(s.userData.metric.y-scene.userData.metric.y)>.1)continue;
+   const p=poseFromShip(s.userData.metric,{x:shipX,z:shipZ});if(permitted(s,p.x,p.z))return true;
+  }
+  return !!((scene.userData.area==='passage'||preview?.userData.area==='passage')&&shipZ>=-.85&&canWalkCarrier(m.carrierVisit,shipX,shipZ));
+ }
+ function walk(input,dt){
+  const q=scene.userData.metric,doors=scene.userData.doors;let door;
   if(area==='lift'){
-   advanceLift(index,lift,x,z,dt);scene.userData.setLift(lift);door=doors.find(d=>d.end===liftEnd(lift));
-   showNeighbor(lift.door>0?door:null);if(!['boarding','landed'].includes(lift.phase))return;
+   advanceLift(index,lift,x,z,dt);scene.userData.setLift(lift);door=doors.find(d=>d.end===liftEnd(lift));showNeighbor(lift.door>0?door:null);
   }else{
    door=doors.filter(d=>{const a=doorApproach(d,x,z,q);return a.gap<1.55&&a.cross<(d.halfWidth??.6)+.35;}).sort((a,b)=>doorApproach(a,x,z,q).gap-doorApproach(b,x,z,q).gap)[0];
    scene.userData.slide(door,dt);showNeighbor(door);
   }
-  const stride=dt*(run?3.7:2.05)/Math.max(1,Math.hypot(f,r));
+  const clamp=v=>Number.isFinite(v)?Math.max(-1,Math.min(1,v)):0,f=clamp(input.forward),r=clamp(input.right);
+  const stride=1.45*STANCES[normalizeStance(m.player.stance)].speed*dt/Math.max(1,Math.hypot(f,r));
   const nx=x+stride*(r*Math.cos(yaw)-f*Math.sin(yaw))/q.sx,nz=z-stride*(f*Math.cos(yaw)+r*Math.sin(yaw))/q.sz;
-  const clearance=d=>d.kind==='native'?(world.crewPassageClearance??0):scene.userData.clearance(d);
+  if(f||r){const from=position(),to=poseToShip(q,{x:nx,z:nz});m.player.bodyYawRad=wrapYaw(Math.atan2(from.x-to.x,from.z-to.z));}
   if(door){const next=doorApproach(door,nx,nz,q),current=doorApproach(door,x,z,q);
-   if(next.gap<0&&next.gap<current.gap&&next.cross+CREW_RADIUS<clearance(door)){pass(door,nx,nz);return;}
+   if(next.gap<0&&next.gap<current.gap&&next.cross+CREW_RADIUS<clearance(scene,door)){pass(door,nx,nz);return;}
   }
-  function permitted(a,b){
-   if(!canStep(area,a,b,index,room,lift))return false;
-   return doors.every(d=>{const v=doorApproach(d,a,b,q);return v.gap>CREW_RADIUS+.045||v.cross>(d.halfWidth??.6)+CREW_RADIUS||v.cross+CREW_RADIUS<clearance(d);});
+  // Closed lift doors constrain crossing; the passenger can still walk/look.
+  if(permitted(scene,nx,z))x=nx;if(permitted(scene,x,nz))z=nz;
+ }
+ function step(input={},dt){
+  if(!scene||!ready()||document.hidden||!(dt>0&&dt<=.1&&Number.isFinite(dt)))return {distanceM:0,speedMps:0,verticalMps:0};
+  ensureNative();const before=position();if(area==='passage')world.viewCrewPassage?.(x,z,dt);walk(input,dt);
+  const after=position()||{x:m.carrierVisit.x,y:0,z:m.carrierVisit.z},moved=Math.hypot(after.x-before.x,after.z-before.z);
+  speedMps=moved/dt;verticalMps=(after.y-before.y)/dt;
+  if(scene)distanceM+=moved;
+  else{world._carrierDistance=(world._carrierDistance||0)+moved;world._carrierSpeed=speedMps;world._carrierVertSpeed=verticalMps;}
+  syncLook();checkpoint();return {distanceM:moved,speedMps,verticalMps};
+ }
+ function look(dx,dy){
+  if(!scene||world.overlay)return;
+  const p=position(),proxy={carrierVisit:{yaw:p.yaw,pitch:p.pitch},player:m.player};carrierLook(proxy,dx,dy,world.settings);
+  ({yaw,pitch}=poseFromShip(scene.userData.metric,{...p,yaw:proxy.carrierVisit.yaw,pitch:proxy.carrierVisit.pitch}));checkpoint();
+ }
+ function view(){return scene?{scene,pose:position(),distanceM,speedMps,canWalk,floorAt:()=>scene.userData.metric.y,collisionRoots:[scene]}:null;}
+ function frame(t=0,input=world.input?.()||{}){if(scene){ensureNative();syncLook();frameCrewWalk(world,view(),t,input);distanceM=0;}}
+ function description(){
+  const used=Array.isArray(m.crewKits)&&m.crewKits.includes(room),l=lifts[index];
+  const name=area==='hall'?'Central hall':area==='passage'?'Bridge passage':area==='lift'?'Lift '+liftLayout(index).name:area==='corridor'?'Deck '+l.level+' / '+l.name+' · Suites '+l.first+'–'+(l.first+24):'Suite '+room;
+  const available=area==='suite'&&!used&&Math.hypot(x*.33,z*.32+1.14)<.8;
+  return {name,available,detail:area==='lift'?(lift.phase==='moving'?'Lift moving · ':lift.phase==='closing'?'Doors closing · ':lift.phase==='opening'?'Doors opening · ':'')+'Walk through the open door at your landing':area==='hall'?'Lifts A–D lead to crew suites; Bridge lift returns to transit':area==='passage'?'Follow the passage to the crew lift or return through the bridge hatch':area==='suite'?(used?'Crew suit and oxygen issued':'Crew suit and oxygen at the wall locker'):'Suite doors open as you approach'};
+ }
+ function use(){
+  if(!scene||!ready()||!description().available||!equip(m,room))return false;
+  load({area,index,room,x,z,yaw,pitch});world.updateHUD?.();return true;
+ }
+ function hud(){
+  if(!scene)return false;
+  const d=description(),get=id=>document.getElementById(id),set=(id,text)=>{const node=get(id);if(node)node.textContent=text;};
+  set('objective',d.name+' · Explore Astra');set('objective-distance',d.detail);set('coordinates','ASTRA / '+d.name);
+  set('world-controls','WASD walk · Mouse look · E use · C crouch · Z prone · M map · Esc pause');set('interaction-text',d.available?'E · Wear suit + oxygen':'');
+  const button=get('world-interact');if(button){button.hidden=!d.available;button.disabled=!d.available;button.setAttribute('aria-label','Wear crew suit and oxygen');}
+  set('map-title','Astra / '+d.name);set('map-subtitle','CREW DECK PLAN / METRES');set('radar-caption','CREW DECK PLAN');
+  set('waypoint-label','White arrow: you and facing direction. Doors open as you approach; lifts connect the bridge, hall and crew decks.');get('world-map')?.setAttribute('aria-label','Expand current Astra crew deck plan');
+  return true;
+ }
+ function map(canvas,large=false){
+  if(!scene)return false;const ctx=canvas?.getContext('2d');if(!ctx)return false;
+  const q=scene.userData.metric,l=area==='lift'?liftLayout(index):null;
+  const [hx,hz]=area==='hall'?[13,10]:area==='corridor'?[2.5,40]:area==='suite'?[4,4]:l?[l.w/2,l.d/2]:[0,0];
+  const polygon=(area==='passage'?PASSAGE_OUTLINE:[[-hx,-hz],[hx,-hz],[hx,hz],[-hx,hz]]).map(([x,z])=>poseToShip(q,{x,z}));
+  const minX=Math.min(...polygon.map(p=>p.x)),maxX=Math.max(...polygon.map(p=>p.x)),minZ=Math.min(...polygon.map(p=>p.z)),maxZ=Math.max(...polygon.map(p=>p.z));
+  const W=canvas.width,H=canvas.height,pad=large?36:10,top=large?42:10,scale=Math.min((W-pad*2)/(maxX-minX),(H-pad-top)/(maxZ-minZ));
+  const ox=W/2-(minX+maxX)*scale/2,oz=(H+top-pad)/2-(minZ+maxZ)*scale/2,point=p=>[ox+p.x*scale,oz+p.z*scale];
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#10191e';ctx.fillRect(0,0,W,H);ctx.beginPath();
+  polygon.forEach((p,i)=>{const [x,z]=point(p);if(i)ctx.lineTo(x,z);else ctx.moveTo(x,z);});ctx.closePath();ctx.fillStyle='#385564';ctx.fill();ctx.strokeStyle='#9aaab0';ctx.lineWidth=1;ctx.stroke();
+  for(const door of scene.userData.doors){
+   const p=doorway(door,q),[a,b]=point(p);ctx.fillStyle=clearance(scene,door)>CREW_RADIUS?'#8ec8a1':'#cda56c';ctx.beginPath();ctx.arc(a,b,large?4:2,0,Math.PI*2);ctx.fill();
+   if(large){ctx.font='11px system-ui';ctx.textAlign=p.normal[0]>.2?'right':p.normal[0]<-.2?'left':'center';ctx.fillStyle='#e1e8e9';ctx.fillText(door.label,a-p.normal[0]*9,b-p.normal[1]*13+4);}
   }
-  if(permitted(nx,z))x=nx;if(permitted(x,nz))z=nz;
+  const p=position(),[a,b]=point(p),dx=-Math.sin(p.yaw),dz=-Math.cos(p.yaw),size=large?7:4;
+  ctx.beginPath();ctx.moveTo(a+dx*size,b+dz*size);ctx.lineTo(a-dx*size*.6-dz*size*.55,b-dz*size*.6+dx*size*.55);ctx.lineTo(a-dx*size*.6+dz*size*.55,b-dz*size*.6-dx*size*.55);ctx.closePath();ctx.fillStyle='#f3f6f5';ctx.fill();
+  if(large){ctx.font='13px system-ui';ctx.textAlign='left';ctx.fillStyle='#d3d9d9';ctx.fillText(description().name+' / '+q.y.toFixed(2)+' m deck elevation',12,21);}
+  return true;
  }
- function frame(t){
-  if(world.disposed||root.hidden||world.overlay!=='decks'){close(null,world.disposed||root.hidden);return;}
-  if(document.hidden){last=t;raf=requestAnimationFrame(frame);return;}
-  const elapsed=Math.max(0,Math.min(.25,(t-last)*.001));last=t;advanceCourse(world,{},elapsed);attachNative(scene);attachNative(preview);
-  const dt=Math.min(.08,elapsed),k=code=>Number(keys.has(code));yaw+=dt*2*(k('ArrowLeft')-k('ArrowRight'));
-  if(area==='passage')world.viewCrewPassage?.(x,z,dt);
-  walk(dt,k('KeyW')-k('KeyS')+k('ArrowUp')-k('ArrowDown')-jy+(carry?.f||0),k('KeyD')-k('KeyA')+jx+(carry?.r||0),keys.has('ShiftLeft'));
-  if(!scene)return;checkpoint();
-  const aspect=root.clientWidth/Math.max(1,root.clientHeight);if(aspect!==camera.aspect){camera.aspect=aspect;camera.updateProjectionMatrix();}
-  const p=poseToShip(scene.userData.metric,{x,z,yaw,pitch});camera.position.set(p.x,p.y+1.61,p.z);camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
-  prompt();world.stage.draw(scene,camera,t);raf=requestAnimationFrame(frame);
- }
- ui.querySelector('.pause').onclick=pauseDeck;use.onclick=()=>{if(!use.hidden)action?.();};
- world.listen(window,'keydown',e=>{
-  if(e.altKey||e.metaKey||e.ctrlKey)return;
-  if(!scene){if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft'].includes(e.code))keys.add(e.code);return;}
-  e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
-  if(e.code==='Escape'||e.code==='KeyP')pauseDeck();else if(e.code==='KeyE')use.click();else keys.add(e.code);
- },{capture:true});
- world.listen(window,'keyup',e=>keys.delete(e.code),{capture:true});world.listen(window,'blur',release);
- world.listen(window,'pointerup',()=>{carry=null;},{capture:true});world.listen(document,'visibilitychange',()=>{if(scene){release();last=performance.now();}});
- ui.onpointerdown=e=>{if(e.target.closest('button'))return;carry=null;ui.setPointerCapture(e.pointerId);if(e.target===pad)joy=e.pointerId;else drag={id:e.pointerId,x:e.clientX,y:e.clientY};ui.onpointermove(e);};
- ui.onpointermove=e=>{
-  if(e.pointerId===joy){const b=pad.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2,d=Math.max(33,Math.hypot(dx,dy));jx=dx/d;jy=dy/d;pad.firstChild.style.transform='translate('+jx*33+'px,'+jy*33+'px)';}
-  else if(e.pointerId===drag?.id){yaw-=(e.clientX-drag.x)*.005;pitch=Math.min(1.28,Math.max(-1.28,pitch-(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;}
- };
- ui.onlostpointercapture=ui.onpointercancel=ui.onpointerup=e=>{if(e.pointerId===joy){joy=null;jx=jy=0;pad.firstChild.style.transform='';}if(e.pointerId===drag?.id)drag=null;};
- world.handlers.signal.addEventListener('abort',()=>{close(null,true);delete world.enterCrewDeck;ui.remove();css.remove();},{once:true});
+ const controller={get active(){return !!scene;},get scene(){return scene;},get view(){return view();},step,frame,use,hud,look,close,map,checkpoint};
+ world.crewDeck=controller;world.enterCrewDeck=pose=>start(null,pose);
+ world.handlers.signal.addEventListener('abort',()=>{close(null,true);delete world.enterCrewDeck;if(world.crewDeck===controller)delete world.crewDeck;},{once:true});
  if(m.crewLocation)queueMicrotask(()=>{if(world.disposed||world.handlers.signal.aborted||scene)return;const saved=readCrewLocation(m);if(saved&&ready())start(saved);else if(!saved)rememberCrewLocation(m,null);});
+ return controller;
 }
