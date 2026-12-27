@@ -104,8 +104,8 @@ export class SurfaceWorld{
   this.listen($('clear-waypoint'),'click',()=>{if(this.m.surface.interior||isLocalSpace(this.m))return;clearWaypoint(this.m);this.updateWaypoint();this.map($('large-map'),true);});
   for(const b of root.querySelectorAll('[data-close-overlay]'))this.listen(b,'click',()=>this.toggle(null));
   const joystick=$('joystick');
-  const joy=e=>{const rect=joystick.getBoundingClientRect(),radius=Math.min(rect.width,rect.height)*.32;let x=(e.clientX-rect.left-rect.width/2)/radius,y=(e.clientY-rect.top-rect.height/2)/radius,n=Math.max(1,Math.hypot(x,y));x/=n;y/=n;this.touch.forward=-y;this.touch.right=x;$('stick').style.transform='translate('+x*radius+'px,'+y*radius+'px)';};
-  this.listen(joystick,'pointerdown',e=>{if(this.overlay)return;e.preventDefault();this.joystick=e.pointerId;joystick.setPointerCapture(e.pointerId);joy(e);});
+  const joy=e=>{const rect=joystick.getBoundingClientRect(),radius=Math.min(rect.width,rect.height)*.32;if(!(radius>0)||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return false;let x=(e.clientX-rect.left-rect.width/2)/radius,y=(e.clientY-rect.top-rect.height/2)/radius,n=Math.max(1,Math.hypot(x,y));x/=n;y/=n;this.touch.forward=-y;this.touch.right=x;$('stick').style.transform='translate('+x*radius+'px,'+y*radius+'px)';return true;};
+  this.listen(joystick,'pointerdown',e=>{if(this.overlay||document.hidden||this.joystick!==null)return;e.preventDefault();if(!joy(e))return;this.joystick=e.pointerId;try{joystick.setPointerCapture(e.pointerId);}catch{this.joystick=null;this.touch.forward=this.touch.right=0;$('stick').style.transform='';}});
   this.listen(joystick,'pointermove',e=>{if(e.pointerId===this.joystick)joy(e);});
   for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(joystick,event,e=>{if(e.pointerId===this.joystick){this.joystick=null;this.touch.forward=this.touch.right=0;$('stick').style.transform='';}});
   for(const b of root.querySelectorAll('[data-hold]')){

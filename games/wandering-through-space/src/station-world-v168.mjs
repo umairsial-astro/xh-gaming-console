@@ -1,7 +1,7 @@
 import {createGameNavigation,gameBodyCenter,gameCelestialSource,gameHasDatedMarsMoons,gameHasDatedGalileanMoons,gameHasDatedOuterMoons,gameHasDatedUranianMoons} from './game-celestial-reference-v177.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
-import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
+import {validFlight,startFlight,heading,release} from './navigation-flight-v160.mjs';
 import {recordMotion} from './flight-plan-v166.mjs';
 import {astraApproach,astraManualTravelFactor,clearAstraManualTravel} from './astra-pilot-state-v127.mjs';
 import {firstEncounter} from './flight-clearance-v163.mjs';
@@ -10,10 +10,18 @@ import {PLANET_ASSET_IDS,loadPlanetModule} from './planetary-assets-v168.mjs';
 const byId=id=>BODIES.find(b=>b.id===id),axis=new T.Vector3(1,0,0);
 export function stationFlight(m){if(!validFlight(m.astraNavigation,byId))m.astraNavigation=createGameNavigation(m,byId('mars'),startFlight);return m.astraNavigation;}
 const attitude=f=>new T.Quaternion().setFromUnitVectors(axis,new T.Vector3(...heading(f)).normalize());
-const localRotation=m=>new T.Quaternion().setFromEuler(new T.Euler(m.astraFlight?.bank||0,m.astraFlight?.yaw||0,m.astraFlight?.pitch||0,'YXZ'));
+// Manual game movement uses local azimuth only; decorative banking and
+// nose inclination on the native mesh/camera do not rotate translation.
+const localRotation=m=>new T.Quaternion().setFromEuler(new T.Euler(0,m.astraFlight?.yaw||0,0,'YXZ'));
+const wrapAngle=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function applyManualAngles(f,q,before){
+ const turn=wrapAngle(q.yaw-before.yaw),tilt=q.pitch-before.pitch;
+ if(Math.abs(turn)>1e-12)f.yaw=wrapAngle(f.yaw-turn);
+ if(Math.abs(tilt)>1e-12)f.pitch=T.MathUtils.clamp(f.pitch+tilt,-Math.PI/2,Math.PI/2);
+}
 export function stationStepSnapshot(w){
  if(!w.activeAstra?.()||w.overlay)return null;const f=stationFlight(w.m);if(f.route)return null;
- return {position:w.m.astraFlight.positionM.slice(),basis:attitude(f).multiply(localRotation(w.m).invert()),locked:!!f.lock};
+ return {position:w.m.astraFlight.positionM.slice(),basis:attitude(f).multiply(localRotation(w.m).invert()),locked:!!f.lock,yaw:w.m.astraFlight.yaw,pitch:w.m.astraFlight.pitch};
 }
 // Restore the accepted game-local displacement and attached docked craft
 // together. The original Surveyor surface-return anchor never changes.
@@ -36,10 +44,10 @@ export function finishStationStep(w,before,dt,input){
  if(contact&&(delta.lengthSq()<1e-16||delta.dot(new T.Vector3(...f.offset).normalize())< -1e-9)){
   acceptLocalStop(m,before,[0,0,0]);clearAstraManualTravel(m);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
   if(manual)recordMotion(f,f.position,f.position,dt,'manual');
-  point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());return;
+  applyManualAngles(f,q,before);return;
  }
- if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];return;}
- if(delta.lengthSq()<1e-16&&!manual)return;if(f.lock||f.route)release(f);
+ if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];applyManualAngles(f,q,before);return;}
+ if(delta.lengthSq()<1e-16&&!manual){applyManualAngles(f,q,before);return;}if(f.lock||f.route)release(f);
  const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>gameBodyCenter(f,id,now),hit=firstEncounter(start,next,BODIES,get);
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';const accepted=f.position.map((n,i)=>n-start[i]);
   // Legacy source overlap recovery can exceed the requested local step.
@@ -47,7 +55,7 @@ export function finishStationStep(w,before,dt,input){
   acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0],factor);clearAstraManualTravel(m);}
  else{if(contact)delete f.clearanceBody;f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
  recordMotion(f,start,f.position,dt,'manual');
- point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());
+ applyManualAngles(f,q,before);
 }
 function clearBackdrops(w,scene,controller){
  const v=w._carrierView,space=w._astraPilotVisual?.space,keep=new Set([controller.group,w.camera,w.player,v?.deck,v?.cabin,v?.shadow,w._astraPilotVisual?.root,scene.userData.catalogueSky?.asset?.mesh]);
