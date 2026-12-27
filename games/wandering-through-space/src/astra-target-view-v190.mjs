@@ -20,7 +20,7 @@ export function faceStationTarget(world,epoch=Date.now(),targetId=world?.m?.astr
  const f=world.m.astraNavigation,q=world.m.astraFlight,look=selectedStationDirection(f,world._astraPilotVisual.root,epoch,targetId);
  if(!look)return null;
  aimExterior(q,look,targetId);
- world.settings.camera='third-person';world._stationViewTarget=targetId;world._stationLocalViewId=null;world._stationExteriorTracking=true;
+ world.settings.camera='third-person';world._stationViewTarget=targetId;world._stationLocalViewId=null;world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;
  // Neither seated look angle nor any navigation/course data is changed.
  return {rangeKm:look.rangeKm,target:targetId,yaw:q.cameraYaw,elevation:q.cameraElevation};
 }
@@ -40,10 +40,60 @@ function aimExterior(q,look,id){
  const offset=Math.max(0,Math.min(.22,EXTERIOR_FOV_HALF-angular-.035));
  q.cameraYaw=yaw;q.cameraElevation=T.MathUtils.clamp(pitch+offset,-1.45,1.45);
 }
+// Native chase orbit angles are relative to the ship, while the target
+// camera uses scene-space angles. Convert only on an explicit user orbit.
+const orbitVector=(a,e)=>new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
+const orbitAngles=v=>({yaw:Math.atan2(v.x,v.z),elevation:Math.asin(T.MathUtils.clamp(v.y,-1,1))});
+const clampElevation=e=>T.MathUtils.clamp(e,-1.45,1.45);
 export function releaseStationExteriorTracking(world){
- if(world?.settings?.camera==='third-person')world._stationExteriorTracking=false;
+ if(world?.settings?.camera!=='third-person')return false;
+ const q=world.m?.astraFlight,root=world._astraPilotVisual?.root;
+ if(!q)return false;
+ // Preserve the current orbit on drag. For target mode this is a scene
+ // vector; convert to ship-local before applying the existing drag deltas.
+ if(!world._stationCameraRelative&&root){
+  const local=orbitAngles(orbitVector(q.cameraYaw,q.cameraElevation).applyQuaternion(root.quaternion.clone().invert()));
+  q.cameraYaw=local.yaw;q.cameraElevation=clampElevation(local.elevation);
+ }
+ world._stationExteriorTracking=false;world._stationExteriorMode='orbit';world._stationCameraRelative=!!root;world._stationViewTarget=null;world._stationLocalViewId=null;return true;
 }
-
+export function beginStationManualChase(world,input={}){
+ const f=world?.m?.astraNavigation,q=world?.m?.astraFlight;
+ if(!world?.activeAstra?.()||!f||!q||world.overlay||f.route)return false;
+ const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
+ // Resume an old free-pilot position predictably, but leave station keeping
+ // and explicit chosen tracking alone when the player has not moved.
+ const manualResume=world._stationExteriorTracking===undefined&&!f.lock;
+ if(!manual&&!manualResume)return false;
+ // Explicit user orbital offsets remain independent and ship-relative.
+ if(world._stationExteriorMode==='orbit')return false;
+ if(world._stationExteriorMode==='chase')return false;
+ const root=world._astraPilotVisual?.root;
+ // When leaving a visible target view, preserve the exact scene-space
+ // orbit at the switch. Subsequent local rotation makes it ship-relative.
+ // A first seated/restored manual view has no prior exterior frame, so a
+ // normal rear quarter is the predictable default.
+ if(world.settings?.camera==='third-person'&&root&&!world._stationCameraRelative&&!manualResume){
+  const local=orbitAngles(orbitVector(q.cameraYaw,q.cameraElevation).applyQuaternion(root.quaternion.clone().invert()));
+  q.cameraYaw=local.yaw;q.cameraElevation=clampElevation(local.elevation);
+ }else if(!world._stationCameraRelative){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
+ world._stationExteriorTracking=false;world._stationExteriorMode='chase';world._stationCameraRelative=true;world._stationViewTarget=null;world._stationLocalViewId=null;return true;
+}
+export function startStationCourseTracking(world){
+ world._stationViewTarget=null;world._stationLocalViewId=null;
+ if(world._stationExteriorMode==='orbit')return false;
+ world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;
+ return true;
+}
+export function stationExteriorOrbitAngles(world,root){
+ const q=world.m.astraFlight;
+ if(!world._stationCameraRelative||!root)return {yaw:q.cameraYaw,elevation:q.cameraElevation};
+ // The native scene rotates ship art by R and sky by R·A(actual heading)^-1.
+ // Rotate the chase orbit by R too; camera-relative sky then responds to the
+ // true heading A while the ship remains properly framed.
+ const angles=orbitAngles(orbitVector(q.cameraYaw,q.cameraElevation).applyQuaternion(root.quaternion));
+ return {yaw:angles.yaw,elevation:clampElevation(angles.elevation)};
+}
 function availableSamples(world){return world?._stationSkyViews?.get(world.activeScene?.())?.samples||[];}
 // Candidate set is the actual rendered sky contact list of this save, not
 // an invented fallback catalogue, proxy location or nearest-body route.
@@ -77,14 +127,14 @@ export function frameNearbyStationBody(world,epoch=Date.now()){
  if(world?.overlay||!world?.activeAstra?.()||!world._carrierView?.deck||!world._astraPilotVisual?.root)return null;
  const look=automaticContact(world,world._astraPilotVisual.root,epoch);
  if(!look)return null;
- world._stationViewTarget=null;world._stationExteriorTracking=true;world._stationLocalViewId=look.id;world.settings.camera='third-person';
+ world._stationViewTarget=null;world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;world._stationLocalViewId=look.id;world.settings.camera='third-person';
  aimExterior(world.m.astraFlight,look,look.id);
  return {id:look.id,rangeKm:look.rangeKm,selected:!look.nearby};
 }
 export function stationTrackingSummary(world){
  const f=world?.m?.astraNavigation,host=world?.stage?.host?.dataset,id=host?.stationViewContact;
  const name=x=>BODIES.find(b=>b.id===x)?.name||x||'none';
- if(world?._stationExteriorTracking===false)return 'Manual exterior orbit · route '+name(f?.target)+' unchanged. Frame nearby body to restore auto tracking.';
+ if(world?._stationExteriorTracking===false){const local=nearbyStationCameraTarget(world),near=local?' Nearby '+name(local.id)+' · '+Math.round(local.rangeKm).toLocaleString('en')+' km (game range).':'';return (world._stationExteriorMode==='chase'?'Manual ship-following view · steering turns the sky.':'Manual exterior orbit · route '+name(f?.target)+' unchanged.')+near+' Frame nearby body to restore auto tracking.';}
  if(host?.stationTargetTracking?.startsWith('automatic nearby'))return 'Camera follows nearby '+name(id)+' · route target '+name(f?.target)+' unchanged.';
  if(host?.stationTargetTracking?.startsWith('automatic'))return 'Camera tracks '+name(id||f?.target)+' · drag to orbit freely.';
  const nearest=availableSamples(world).filter(s=>!s.visualInside&&bodyRadius(s.id)&&Number.isFinite(s.rangeKm)).reduce((a,b)=>!a||b.rangeKm<a.rangeKm?b:a,null);const nearestText=nearest?' Nearest contact: '+name(nearest.id)+' · '+Math.round(nearest.rangeKm).toLocaleString('en')+' km (game range).':'';
@@ -93,7 +143,7 @@ export function stationTrackingSummary(world){
 export function trackStationExterior(world,root,epoch=Date.now()){
  if(world?.settings?.camera!=='third-person'||!world?.activeAstra?.()||!root)return false;
  const host=world.stage?.host?.dataset;
- if(world._stationExteriorTracking===false){if(host){host.stationTargetTracking='manual orbit';delete host.stationViewContact;}return false;}
+ if(world._stationExteriorTracking===false){if(host){host.stationTargetTracking=world._stationExteriorMode==='chase'?'manual chase':'manual orbit';delete host.stationViewContact;}return false;}
  const f=world.m.astraNavigation,q=world.m.astraFlight;if(!f||!q)return false;
  let look=null;
  // Explicit camera-only selected preview can point toward a real tiny

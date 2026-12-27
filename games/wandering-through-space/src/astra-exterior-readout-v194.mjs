@@ -1,3 +1,4 @@
+import {astraManualPace,astraManualTravelFactor} from './astra-pilot-state-v127.mjs';
 // Existing Astra exterior telemetry only. Reads accepted in-game motion and
 // the same selected body centre as the scene. No route, camera or input writes.
 import {BODIES} from './cosmos-data-v160.mjs';
@@ -25,11 +26,13 @@ export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementBy
  if(!m.xyz||m.range===null||m.speed===null)return false;
  const saveTitle=(e,s)=>{if(e){(w._astraExteriorTitles??=new Map()).set(e,e.getAttribute('title'));title(e,s);}};
  const sourceShort=source.bodySource==='dated-horizons'?'JPL SNAPSHOT':'CATALOGUE EST.';
+ const pace=astraManualPace(w.m),travel=pace.startsWith('travel')?(astraManualTravelFactor(w.m)>1?'TRAVEL ×'+astraManualTravelFactor(w.m).toLocaleString('en-US'):'PRECISION · TRAVEL SUSPENDED'):null;
  const phase=f.route?'AUTOPILOT':f.lock?'STATION KEEPING':w.m.astraFlight?.boost?'MANUAL BOOST':w.m.astraFlight?.cruiseHold?'MANUAL HOLD':'MANUAL';
  const tag=get('flight-tag'),range=get('flight-alt'),speed=get('flight-speed'),mode=get('flight-mode'),coords=get('coordinates'),distance=get('objective-distance');
- write(tag,'ASTRA · '+sourceShort);write(range,body.name+' centre '+num(m.range)+' km');saveTitle(range,(contact?'Camera contact':'Selected')+' game range to '+body.name+' centre (not terrain altitude). '+source.label);
+ const viewName=exterior?(host?.stationTargetTracking==='manual chase'?'CHASE':host?.stationTargetTracking==='manual orbit'?'FREE ORBIT':automatic?'TRACKING':null):null;
+ write(tag,'ASTRA · '+(viewName?viewName+' · ':'')+sourceShort);write(range,body.name+' centre '+num(m.range)+' km');saveTitle(range,(contact?'Camera contact':'Selected')+' game range to '+body.name+' centre (not terrain altitude). '+source.label);
  write(speed,num(m.speed,4)+' km/s');saveTitle(speed,'Actual game velocity magnitude: '+num(m.speed*1000,3)+' m/s. Last accepted movement step: '+num(m.accepted,6)+' km/s average. Simulated craft speed.');
- write(mode,phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
+ write(mode,(travel&&!f.route?travel+' · ':'')+phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
  write(coords,'Game XYZ '+m.xyz.map(n=>num(n)).join(' / ')+' km');
  write(distance,phase+' · '+num(m.covered)+' km travelled · '+body.name+' centre '+num(m.range)+' km'+(f.route?' · ETA '+Math.ceil(Math.max(0,f.route.duration-f.route.t))+' s':''));
  if(w.settings?.camera==='third-person'&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';const panel=get('flight-telemetry');if(panel)panel.hidden=false;const map=get('world-map');if(map){(w._astraExteriorAria??=new Map()).set(map,map.getAttribute('aria-label'));map.setAttribute('aria-label','Open current astronomical game chart');}write(get('radar-caption'),'SPACE CHART');}

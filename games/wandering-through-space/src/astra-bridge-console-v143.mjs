@@ -5,7 +5,7 @@ import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
-import {astraPosition,astraStatus} from './astra-pilot-state-v127.mjs';
+import {astraPosition,astraStatus,astraManualTravelFactor} from './astra-pilot-state-v127.mjs';
 const url=new URL('../assets/astra-bridge/astra-status-console.glb',import.meta.url),ROOT_NAME='Astra native bridge status console',SIGN_NAME='Astra bridge source availability';let bytesPromise;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n)?n:d;
 function panel(parent,name,w,h,{horizontal=false}={}){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d');if(!ctx)return null;const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const material=new T.MeshBasicMaterial({name:'Live bridge display / '+name,map,color:0xffffff,side:T.FrontSide,toneMapped:false});const mesh=new T.Mesh(new T.PlaneGeometry(w,h),material);mesh.name=name;mesh.position.z=.002;if(horizontal){mesh.rotation.x=-Math.PI/2;mesh.position.z=0;mesh.position.y=.002;}parent.add(mesh);return{mesh,ctx,map,key:''};}
@@ -26,11 +26,12 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
  // Keep the completed course on the physical display while station keeping.
  // Phase and distance also invalidate a frozen route clock on arrival or restore.
  const valid=validFlight(f,id=>BODIES.find(b=>b.id===id)),nav=!!(f?.route||f?.lock)&&valid;
- const measured=valid?gameFlightMeasurements(f):null,worldSpeed=measured?.speed??null;
+ const measured=valid?gameFlightMeasurements(f):null,worldSpeed=measured?.speed??null,travel=active&&!f?.route?astraManualTravelFactor(m):1;
  const fmtKm=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:3});
  const navKey=nav?[f.target,f.lock||'',f.phase,Math.floor((f.route?.t||0)*4),Math.round(f.coveredKm||0),f.speed||0,f.warp||1].join('/') : '';
- const key=[navKey,measured?.xyz?.map(n=>n.toFixed(3)).join('/'),worldSpeed?.toFixed(6),pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
- if(nav&&rec.screens.MAIN?.ctx?.drawImage){
+ const key=[navKey,travel,measured?.xyz?.map(n=>n.toFixed(3)).join('/'),worldSpeed?.toFixed(6),pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
+ if(travel>1&&measured?.xyz)draw(rec.screens.MAIN,'FICTIONAL GAME TRAVEL ×'+travel.toLocaleString('en-US'),fmtKm(worldSpeed)+' KM/S',['FLOWN '+fmtKm(measured.covered)+' KM','SPACE / SHIFT / V · MOVE','C · LOCAL PRECISION']);
+ else if(nav&&rec.screens.MAIN?.ctx?.drawImage){
   const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,gameBodyCenter(f,body.id));
   if(!rec.plot){
    const c=document.createElement('canvas');c.width=480;c.height=90;

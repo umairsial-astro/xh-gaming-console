@@ -3,7 +3,7 @@ import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
 import {recordMotion} from './flight-plan-v166.mjs';
-import {astraApproach} from './astra-pilot-state-v127.mjs';
+import {astraApproach,astraManualTravelFactor,clearAstraManualTravel} from './astra-pilot-state-v127.mjs';
 import {firstEncounter} from './flight-clearance-v163.mjs';
 import {createSpaceView,SPACE_BODY_IDS} from './space-view-v168.mjs';
 import {PLANET_ASSET_IDS,loadPlanetModule} from './planetary-assets-v168.mjs';
@@ -17,14 +17,16 @@ export function stationStepSnapshot(w){
 }
 // Restore the accepted game-local displacement and attached docked craft
 // together. The original Surveyor surface-return anchor never changes.
-function acceptLocalStop(m,before,acceptedKm){
+function acceptLocalStop(m,before,acceptedKm,factor=1){
  const q=m.astraFlight,local=new T.Vector3(...acceptedKm).applyQuaternion(before.basis.clone().invert()).multiplyScalar(1000);
+ local.x/=factor;local.z/=factor;
  q.positionM=before.position.map((n,i)=>n+local.getComponent(i));q.velocityGameMps=[0,0,0];q.cruiseHold=false;
  if(m.manualSpace){m.manualSpace.positionM=astraApproach(m);m.manualSpace.velocityGameMps=[0,0,0];m.spaceTravel.altitudeM=m.manualSpace.positionM[1];}
 }
 export function finishStationStep(w,before,dt,input){
  if(!before||!(dt>0))return;const m=w.m,f=stationFlight(m),q=m.astraFlight;
- const delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001).applyQuaternion(before.basis);
+ const factor=astraManualTravelFactor(m),delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001);
+ delta.x*=factor;delta.z*=factor;delta.applyQuaternion(before.basis);
  const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
  // Hold the existing fictional contact boundary until actual game displacement
  // is outward or tangent. Steering continues even while translation is blocked.
@@ -32,7 +34,7 @@ export function finishStationStep(w,before,dt,input){
   f.phase==='Clearance hold'&&f.clearanceBody===f.lock||
   f.phase==='Manual'&&!f.lock&&q.cruiseHold);
  if(contact&&(delta.lengthSq()<1e-16||delta.dot(new T.Vector3(...f.offset).normalize())< -1e-9)){
-  acceptLocalStop(m,before,[0,0,0]);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
+  acceptLocalStop(m,before,[0,0,0]);clearAstraManualTravel(m);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
   if(manual)recordMotion(f,f.position,f.position,dt,'manual');
   point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());return;
  }
@@ -42,7 +44,7 @@ export function finishStationStep(w,before,dt,input){
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';const accepted=f.position.map((n,i)=>n-start[i]);
   // Legacy source overlap recovery can exceed the requested local step.
   // Never propagate that existing world-space correction into dock geometry.
-  acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0]);}
+  acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0],factor);clearAstraManualTravel(m);}
  else{if(contact)delete f.clearanceBody;f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
  recordMotion(f,start,f.position,dt,'manual');
  point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());

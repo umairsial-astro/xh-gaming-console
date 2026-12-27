@@ -320,3 +320,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 
 - [x] Native module diagnostics preserve cause/phase and existing recovery; no forced reload or new network fetch. Fresh .55.25 retry succeeded, subsequent cold mission passed; cause still unconfirmed.
 - [ ] Manual chase camera turning visual and optional manual long-range game pace: user latest reports static view under A/D; investigate end-to-end, not addressed by this polish release.
+
+### 0.10.55.27 qualification
+- [x] Prior exact live .55.25 manual A/D left/right model rotates but real celestial source remains camera-locked. Candidate manual ship-relative chase physically changes camera-relative true body direction/pixels under identical actual heading and position; manual movement does not silently re-lock. Independent orbit, explicit nearby recenter, autopilot/manual handoff and FPP gaze preserved. Native normal and compressed travel support scoped.
+- [x] Opt-in actual game-coordinate manual travel compression, measured 2-second accepted displacement, preserved local craft transforms/owner/return anchor, unchanged existing normal flight and pause/local/precision/autopilot cancel behaviors. Swept high-pace collision stops at existing fictional boundary, preventing penetration. UI and in-world console explicitly distinguish simulated pace, no real-world vehicle/entry guidance.
+- [ ] Actual live .55.27 manual steer visual, normal/compressed travel and independent orbit/FPP, contact and existing HUD plus gameplay performance. Do not claim complete before actual verification. User requests autonomous quality work with no more prompting; continue previous game roadmap only after core motion and travel are verified.

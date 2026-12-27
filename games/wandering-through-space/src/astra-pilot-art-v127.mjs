@@ -1,5 +1,5 @@
 import {requestStationCladding} from './station-cladding-v193.mjs';
-import {trackStationExterior} from './astra-target-view-v190.mjs';
+import {trackStationExterior,beginStationManualChase,stationExteriorOrbitAngles} from './astra-target-view-v190.mjs';
 import {setAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {displayAim,frameDisplayAim} from './astra-display-inspect-v155.mjs';
 import {installAstraSternVisual,frameAstraSternVisual,resetAstraSternVisual,releaseAstraSternVisual,frameAstraExteriorCamera} from './astra-stern-visual-v154.mjs';
@@ -41,7 +41,7 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
  setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt,{updateMatrices:!exterior});const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
- if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);trackStationExterior(world,root);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation,world.settings.quality);}else{
+ if(beginStationManualChase(world,input))world.onNotice?.('MANUAL CHASE · camera follows Astra heading. N → Frame nearby body to track again.');if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);trackStationExterior(world,root);const orbit=stationExteriorOrbitAngles(world,root);frameAstraExteriorCamera(root,cam,orbit.yaw,orbit.elevation,world.settings.quality);}else{
   // Same native chair orientation (+Z), actual source pilot eye and independent look.
   const control=pilotControl,actor=world.player,aim=displayAim(world,root),lookPitch=aim?aim.pitch:Math.max(-1.13,Math.min(.83,q.lookPitch-.58)),lookYaw=aim?aim.yaw:q.lookYaw;
   if(actor?.userData.userRig?.astraMotion&&control){if(!rec.actor){rec.actor=actor;rec.actorParent=actor.parent;}actual=poseAstraBridgeActor(actor,root,control,t*.001,lookYaw,lookPitch);}
