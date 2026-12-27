@@ -25,7 +25,7 @@ const solar=(id,name,radiusKm,description,extras)=>({
  id,name,radiusKm,description,system:SOL,hostId:'sol',...extras
 });
 const planets=PLANETS.map(p=>solar(p.id,p.id==='earth'?'Earth':p.name,p.radiusM/1000,profiles[p.id],
- {color:p.color,planet:true,...(DAY_REFERENCE[p.id]||{siderealHours:24.623,tiltDeg:25.19})}));
+ {color:p.color,planet:true,gravity:p.equatorialGravityMps2,year:p.periodYr,...(DAY_REFERENCE[p.id]||{siderealHours:24.623,tiltDeg:25.19})}));
 const satellites=moons.map(([parent,name,radiusKm,...orbit])=>{
  const id=name.toLowerCase();
  return solar(id,name,radiusKm,(profiles[id]||'Satellite of '+parent)+' • approximate orbit',
@@ -38,7 +38,7 @@ const regions=[
  ['trojans-l5','Jupiter Trojans L5',5.2,'Trailing swarm near −60°'],
  ['kuiper','Kuiper belt',43,'Icy objects beyond Neptune'],
  ['oort','Oort cloud',10000,'Hypothetical distant shell of icy bodies']
-].map(([id,name,au,note])=>solar(id,name,50000,note+' • illustrative sample, density exaggerated',{region:true,au}));
+].map(([id,name,au,note])=>solar(id,name,50000,note+' • sample at '+au+' AU • illustrative sample, density exaggerated',{region:true,au}));
 // NASA Exoplanet Catalog, detail tables, https://science.nasa.gov/exoplanet-catalog/{slug}/
 // Semi-major axis in AU, period in days, estimated radius in Earth radii.
 // Host sphere radii are rounded visual estimates. No measured spin, orbital

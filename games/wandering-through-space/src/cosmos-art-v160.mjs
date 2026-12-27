@@ -1,13 +1,20 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 const TAU=Math.PI*2, rad=Math.PI/180;
-const maps={mars:'mars-globe/Mars-optical-high.webp',moon:'planets/Moon-high.webp',jupiter:'astronomy/jupiter.webp'};
+// Planet maps and licenses in assets/astronomy/ORBITAL-MAPS.md
+const maps={mercury:'astronomy/2k_mercury.jpg',venus:'astronomy/2k_venus_surface.jpg',
+ saturn:'astronomy/2k_saturn.jpg',uranus:'astronomy/2k_uranus.jpg',neptune:'astronomy/2k_neptune.jpg',
+ mars:'mars-globe/Mars-optical-high.webp',moon:'planets/Moon-high.webp',jupiter:'astronomy/jupiter.webp'};
 const decks={
  earth:[['earth-low-cumulus',.76,1.008],['earth-high-cirrus',.52,1.017]],
- venus:[['venus-opaque-deck',.8,1.012]],mars:[['mars-thin-ice',.54,1.005]],
+ venus:[['venus_atmosphere',1,1.012]],mars:[['mars-thin-ice',.54,1.005],['dust',.22,1.003]],
  titan:[['titan-methane-cloud',.68,1.012]],
- ...Object.fromEntries(['saturn','jupiter','neptune','uranus'].map(id=>[id,[['giant-banded-cloud',id==='jupiter'?.12:.24,1.004]]]))
+ ...Object.fromEntries(['saturn','jupiter','neptune','uranus'].map(id=>[id,[['giant-banded-cloud',({jupiter:.12,saturn:.17,uranus:.045,neptune:.16})[id],1.004]]]))
 };
+// Illustrative zonal wind speeds (m/s) relative to each rotating globe.
+// Eastward in local spin coordinates. Wind phases are simulated, not forecasts.
+const wind={earth:[12,48],venus:[100],mars:[22,14],jupiter:[115],saturn:[380],uranus:[85],neptune:[-460],titan:[34]};
+const jets={jupiter:12,saturn:9,uranus:4,neptune:5};
 const colours={
  titan:'#db872c',io:'#d5a548',europa:'#d6c6b5',ganymede:'#a39a88',callisto:'#605957',
  enceladus:'#ebf5ff',triton:'#cea59a',pluto:'#c29a82',charon:'#958f87',phobos:'#736058',deimos:'#988773',
@@ -139,7 +146,7 @@ export function makeGlobe(id){
  const mat=body.star?new T.MeshBasicMaterial():new T.MeshStandardMaterial({roughness:1});
  const globe=sphere(1,mat),layers=[];
  if(body.parent&&body.radiusKm<200)globe.scale.set(1,.74+.18*random(),.87+.11*random());
- if(id==='saturn'||id==='jupiter')pivot.scale.y=id==='saturn'?.91:.94;
+ pivot.scale.y=({saturn:.902,jupiter:.935,uranus:.977,neptune:.983,earth:.99665,mars:.9941})[id]||1;
  rings(id,pivot,random);
  if(typeof document!=='undefined'){
   const loader=new T.TextureLoader();
@@ -149,7 +156,7 @@ export function makeGlobe(id){
    else m.visible=false;
    const tex=loader.load(url,()=>{
     if(released){tex.dispose();return;}
-    m.map=tex;m.color.set(0xffffff);m.visible=true;m.needsUpdate=true;
+    m.map=tex;m.color.set(m.name==="dust"?0xba6533:0xffffff);m.visible=true;m.needsUpdate=true;
    },undefined,()=>{
     if(!released){m.map=null;m.color.set(colours[id]||body.color||0xbcb5ad);m.needsUpdate=true;}
     tex.dispose();
@@ -166,9 +173,14 @@ export function makeGlobe(id){
   }else mat.map=paint(body,random);
   for(const [key,opacity,r] of decks[id]||[]){
    const m=new T.MeshStandardMaterial({transparent:true,opacity,depthWrite:false});
-   const tex=load(m,path('atmosphere/layers/'+key+'-mobile.webp'));
-   tex.wrapS=T.RepeatWrapping;tex.repeat.x=2;
-   layers.push(sphere(r,m));
+   m.name=key;
+   const venus=key==='venus_atmosphere';
+   const file=venus?'astronomy/2k_venus_atmosphere.jpg':'atmosphere/layers/'+(key==='dust'?'mars-thin-ice':key)+'-mobile.webp';
+   const tex=load(m,path(file));
+   tex.wrapS=T.RepeatWrapping;tex.repeat.x=venus?1:2;
+   const layer=sphere(r,m);
+   layer.name=key;
+   layers.push(layer);
   }
  }
  if(decks[id]||body.star){
@@ -184,7 +196,25 @@ export function makeGlobe(id){
   const period=Math.abs(body.siderealHours||24)*3600000;
   // Obliquities >90° already encode retrograde rotation.
   globe.rotation.y=(ms%period)/period*TAU;
-  layers.forEach((m,i)=>m.rotation.y=globe.rotation.y+(ms%((i+3)*90000))/((i+3)*90000)*TAU);
+  layers.forEach((m,i)=>{
+   const seconds=ms/1000;
+   const drift=wind[id][i]/(body.radiusKm*1000);
+   m.rotation.y=globe.rotation.y+(seconds*drift)%TAU;
+   if(m.name==='dust')m.material.opacity=.06+.23*Math.pow(.5+.5*Math.sin(seconds/17500),4);
+   // Differential shear across the cloud layer only. UVs derive from
+   // immutable sphere latitudes so a suspended frame never adds drift.
+   if(jets[id]){
+    const uv=m.geometry.attributes.uv,tick=Math.floor(seconds/5);
+    if(m.userData.tick===tick)return;
+    m.userData.tick=tick;
+    for(let row=0;row<=36;row++){
+     const lat=(row/36-.5)*Math.PI;
+     const offset=.012*Math.sin(jets[id]*lat)*Math.cos(lat)*Math.sin(tick*5*drift*18);
+     for(let col=0;col<=64;col++)uv.setX(row*65+col,col/64+offset);
+    }
+    uv.needsUpdate=true;
+   }
+  });
  };
  return g;
 }

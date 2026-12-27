@@ -69,7 +69,20 @@ export function openNavigation({mission,onClose}){
  for(const s of new Set(BODIES.map(x=>x.system)))sys.add(new Option(s,s));
  sys.value=body(f.target).system;
  sys.onchange=()=>{target.replaceChildren();for(const b of BODIES.filter(x=>x.system===sys.value))target.add(new Option(b.name,b.id));target.onchange()};
- target.onchange=()=>{$('info').textContent=body(target.value).description;target.blur()};
+ target.onchange=()=>{
+  const b=body(target.value);
+  $('info').textContent=b.planet ? [
+   b.description,
+   'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',
+   'Equatorial gravity '+b.gravity+' m/s²',
+   'Spin '+Math.abs(b.siderealHours)+' h'+(b.siderealHours<0?' retrograde':''),
+   'Tilt '+b.tiltDeg+'°',
+   'Orbit '+b.year+' Earth years',
+   b.id==='mercury'?'No atmospheric weather':'Simulated weather',
+   ['earth','mars','jupiter'].includes(b.id)?'Reference imagery':'Solar System Scope · CC BY 4.0 · reconstructed map'
+  ].join(' · ') : b.description;
+  target.blur();
+ };
  sys.onchange();target.value=f.target;target.onchange();
  $('go').onclick=()=>engage(f,body(target.value),positionKm(target.value));
  $('manual').onclick=()=>release(f);
