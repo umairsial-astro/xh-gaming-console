@@ -1,3 +1,4 @@
+import {planetSurfaceMapContext,applyPlanetSurfaceMapUI} from './planet-surface-map-ui-v169.mjs';
 import {stationFlight,stationStepSnapshot,finishStationStep,frameStationWorld,releaseStationWorld} from './station-world-v168.mjs';
 import {stepPlanetSurface,framePlanetSurface,lookPlanetSurface,usePlanetSurface,closePlanetSurface,surfaceInstrument,surfaceMap} from './planet-surface-v168.mjs';
 import {bindPassage} from './bridge-passage-v166.mjs';
@@ -42,7 +43,9 @@ export class SurfaceWorld extends Base{
   const before=stationStepSnapshot(this);const result=super.stepSimulation(input,dt);finishStationStep(this,before,dt,input);this.stepPassage?.(dt,input);return result;
  }
  activeScene(){return this.planetSurface?.active?this.planetSurface.scene:this.crewDeck?.active?this.crewDeck.scene:super.activeScene();}
- map(canvas,large){if(this.planetSurface?.active)return surfaceMap(this,canvas);if(this.crewDeck?.active)return this.crewDeck.map(canvas,large);return super.map(canvas,large);}
+ specialAtlasContext(){return planetSurfaceMapContext(this)||super.specialAtlasContext?.()||null;}
+ updateWaypoint(){if(!applyPlanetSurfaceMapUI(this,{local:true}))return super.updateWaypoint();this.atlasBridge?.refreshContext?.();}
+ map(canvas,large){if(this.planetSurface?.active){if(large)applyPlanetSurfaceMapUI(this,{local:true});return surfaceMap(this,canvas);}if(this.crewDeck?.active)return this.crewDeck.map(canvas,large);return super.map(canvas,large);}
  input(){const base=super.input();const active=this.m.carrierVisit?.mode==='hover-flight'&&!this.overlay&&!document.hidden&&!!this._carrierView?.hover;return {...base,hoverBoost:!!active&&this.keys.has('KeyB')};}
  cameraFrame(t=0,input=this.input()){
   if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);return;}
