@@ -15,12 +15,15 @@ export function neutralStationMaterial(source,{hallSourceDetail=false}={}){
  if(hallSourceDetail&&name==='hall__1___Default'&&source.map){m.map=source.map;m.color?.set(0xffffff);}
  m.needsUpdate=true;m.userData={...m.userData,xhNeutral:true};return m;
 }
+export function markStationExteriorMetal(hull){hull?.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.isMeshStandardMaterial&&(m.name==='XH_Pearl_White_Metal'||m.name==='XH_Brushed_Silver'))m.userData.stationExteriorMetal=true;});}
 export async function installStationDesign(deck){
  const state=deck?.userData?.astra;if(!state||deck.userData.stationV168)return;
  const assets=await Promise.allSettled([loadModel(asset(state.software?'station-shell-low.glb':'station-shell.glb')),loadModel(asset('station-interior-detail.glb'))]);
  if(state.disposed){for(const r of assets)if(r.status==='fulfilled')releaseModel(r.value);return;}
  const failed=assets.find(r=>r.status==='rejected');if(failed){for(const r of assets)if(r.status==='fulfilled')releaseModel(r.value);throw failed.reason;}
  const [hull,detail]=assets.map(r=>r.value),owned=new Map();
+ // Only existing exterior metals; GPU keeps authored GLB PBR unchanged.
+ markStationExteriorMetal(hull);
  for(const [id,group] of state.loaded){if(id==='shell')continue;group.traverse(o=>{if(!o.isMesh)return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);

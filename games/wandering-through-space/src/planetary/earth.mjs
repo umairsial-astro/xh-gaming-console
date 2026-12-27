@@ -137,7 +137,8 @@ export function sampleTerrainWeather(options = {}) {
   // values are not a climatological station record or a measured temperature.
   const time = finite(options.timeSeconds);
   const season = Math.sin(TAU * time / (365.242 * 86400) - Math.PI / 2);
-  const diurnal = Math.cos(TAU * time / 86400 - Math.PI);
+  const longitude=finite(options.longitudeDeg,scenario.longitudeDeg);
+  const diurnal = Math.cos(TAU * (time / 86400 + longitude/360) - Math.PI);
   const synoptic = Math.sin(TAU * time / (5.2 * 86400) + 1.73);
   const temperatureK = 283.5 + 4.7 * season + 1.1 * diurnal + 1.4 * synoptic;
   return { ...weather, temperatureK,

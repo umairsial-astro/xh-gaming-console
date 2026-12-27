@@ -159,6 +159,24 @@ export function cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,interi
  out[2]=bb*diffuse+spec*(plastic+bb*metalSpec)+amount*(.20+bb*metal)+edgeSpec;
  return out;
 }
+// Source-only artistic exterior metal lighting: stronger directional
+// reflection, dark sky contribution and bounded low light (no texture).
+export function cpuStationExteriorMetal(out,base,normal,view,sun,rough,metal,day,half,vcv){
+ if(day<=.02)return cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,false,false,half,vcv);
+ let br=0,bg=0,bb=0,blend=1;if(day<.25){cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,false,false,half,vcv);br=out[0];bg=out[1];bb=out[2];blend=clamp((day-.02)/.23,0,1);blend*=blend*(3-2*blend);}
+ const nx=normal.x,ny=normal.y,nz=normal.z,vx=view.x,vy=view.y,vz=view.z;
+ const nv=clamp(nx*vx+ny*vy+nz*vz,0,1),nl=Math.max(0,nx*sun.x+ny*sun.y+nz*sun.z);
+ half.set(vx+sun.x,vy+sun.y,vz+sun.z).normalize();const nh=Math.max(0,nx*half.x+ny*half.y+nz*half.z);
+ const rx=2*nv*nx-vx,ry=2*nv*ny-vy,rz=2*nv*nz-vz,
+ reflection=Math.max(0,rx*sun.x+ry*sun.y+rz*sun.z),edge=1-nv,fres=edge*edge*edge;
+ const diffuse=(.12+.08*day+.82*day*nl)*(1-.63*metal),
+ spec=Math.pow(nh,Math.min(100,2/(rough*rough)))*(.18+1.3*metal)*day,
+ broad=reflection*reflection*reflection*(.07+.22*day),sky=.035+.10*Math.max(0,ry),
+ env=(sky+broad)*(.25+.62*metal)+.12*fres;
+ for(let i=0;i<3;i++){const b=i===0?base.r*vcv.r:i===1?base.g*vcv.g:base.b*vcv.b;out[i]=b*(diffuse+metal*env)+spec*(.055*(1-metal)+b*metal)+env*.12;}
+ if(blend<1){out[0]=br+(out[0]-br)*blend;out[1]=bg+(out[1]-bg)*blend;out[2]=bb+(out[2]-bb)*blend;}
+ return out;
+}
 // Optional existing source PBR texture sampling in the CPU vertex path. No fabricated normal maps.
 // Bounded to nearby indexed meshes; fall back to authored vertex normals when tangents/data are unavailable.
 export function sampleMaterialMap(tex,u,v,channel=0){
@@ -230,6 +248,7 @@ export class SoftwareRaster {
    if(!material?.visible||material.isShaderMaterial)continue;
    const cabinMesh=cabinExposureMesh(o,exposure),cabinTone=cabinMesh&&cabinExposureMaterial(material)?cabinExposureProfile(material):0,cabinPractical=cabinMesh&&cabinPracticalLight(material);const localInterior=exposure.active?cabinMesh:interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
    const go=material.userData.marsGlobeComposite,globeOptics=go?{regional:go.regionalOpacity>.001?this.texture(go.regional):null,local:go.localOpacity>.001?this.texture(go.local):null,regionalOpacity:go.regionalOpacity,localOpacity:go.localOpacity}:null;
+   const stationMetal=material.userData.stationExteriorMetal===true&&!localInterior;
    const receive=material.userData.receiverTerrain,pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    cache.lastUsed=revision;
@@ -249,7 +268,7 @@ export class SoftwareRaster {
    const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
    if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
    const tang=nTex?g.attributes.tangent:null;
-   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone,cabinPractical]:null;
+   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,stationMetal,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone,cabinPractical]:null;
    const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&!beamContacts?.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
    if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length||beamContacts?.length)cache.shadeSignature=null;}
    const shadeRevision=cache.shadeRevision;
@@ -294,7 +313,8 @@ export class SoftwareRaster {
     vcv.setRGB(1,1,1);if(vc&&material.vertexColors)vcv.setRGB(vc.getX(i),vc.getY(i),vc.getZ(i));
     const em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
     let local=0;if(pbr&&localInterior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz,radius=localInterior&&exposure.active?8*lamp.scale:8;if(dist<radius*radius){const attenuation=1-dist/(radius*radius);local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04*(localInterior&&exposure.active?lamp.scale**2:1),dist)));}}}
-    if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,localInterior,glass,half,vcv,local,localInterior&&cpuLamps.length>0);
+    if(pbr&&stationMetal)cpuStationExteriorMetal(lit,base,normal,view,sun,rough,metal,day,half,vcv);
+    else if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,localInterior,glass,half,vcv,local,localInterior&&cpuLamps.length>0);
     else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert)+(beamContacts?.length?vehicleBeamContribution(beamContacts,world.x,world.y,world.z,normal.x,normal.y,normal.z):0);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
     const contact=rockContacts?.length?geologyVertexContact(rockContacts,world.x,world.z,sun,day):1;
     if(cabinTone){const gain=cabinReflectedGain(lit[0],lit[1],lit[2],cabinTone);lit[0]*=gain;lit[1]*=gain;lit[2]*=gain;}if(cabinPractical&&unlit){const gain=cabinPracticalGain(lit[0],lit[1],lit[2]);lit[0]*=gain;lit[1]*=gain;lit[2]*=gain;}

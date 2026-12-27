@@ -1,3 +1,4 @@
+import {surveyDaySeconds,updateSurveySourceLocation,solarSurveyPresentation} from './survey-solar-clock-v175.mjs';
 import {isOvdaObservation,openOvdaObservation,stepOvdaObservation,lookOvdaObservation,frameOvdaObservation,ovdaInstrument,drawOvdaMap,clearOvdaObservation} from './venus-ovda-observation-v173.mjs';
 import {drawSurveyMap} from './planet-survey-map-raster-v172.mjs';
 import {arrivedSurveyBody,canSurveyBody} from './planet-survey-authorization-v171.mjs';
@@ -13,7 +14,7 @@ const TAU=Math.PI*2,RAD=Math.PI/180,WEATHER_INTERVAL=.25;
 const wrap=(value,period)=>((value%period)+period)%period;
 const smooth=(low,high,value)=>{const t=clamp((value-low)/(high-low),0,1);return t*t*(3-2*t);};
 
-function surveyClock(id,profile,module){
+export function surveyClock(id,profile,module){
  const terrain=profile.terrain||{},surface=profile.surface||{},scenario=terrain.climateScenario;
  const latitude=Number.isFinite(terrain.latitudeDeg)?terrain.latitudeDeg:surface.terrainLatitudeDeg;
  const longitude=Number.isFinite(terrain.longitudeDeg)?terrain.longitudeDeg:surface.terrainLongitudeDeg;
@@ -25,7 +26,7 @@ function surveyClock(id,profile,module){
  const localEarth=id==='earth'&&typeof module.sampleTerrainWeather==='function';
  const lat=Number.isFinite(latitude)?latitude:scenario?.latitudeDeg??0;
  const lon=Number.isFinite(longitude)?longitude:scenario?.longitudeDeg??0;
- const period=id==='earth'?86400:Math.max(1,(profile.solarDayHours||24)*3600);
+ const period=surveyDaySeconds(id,profile);if(!Number.isFinite(period)||period<=0)throw Error('No verified solar period for this surface profile');
  // Earth/Mars/Venus count from midnight; Mercury/Moon/Pluto thermal samplers
  // count from noon. Mars retains its existing afternoon thermal lag.
  const noonPhase=id==='earth'||id==='mars'||id==='venus'?Math.PI:0;
@@ -36,7 +37,7 @@ function surveyClock(id,profile,module){
    latitudeDeg:lat,longitudeDeg:lon,coordinatesAreIllustrative:!Number.isFinite(latitude)||!Number.isFinite(longitude),
    noonPhaseRad:noonPhase,rotationSign:Math.sign(profile.siderealHours||1),
    elapsedSeconds:0,sampleTimeSeconds:offset,localSolarHours24:startHour,
-   note:'Representative 24-hour solar-phase dial, starting at 10:30; elapsed survey seconds advance the reference solar day. This is not a dated ephemeris or live weather.'}};
+   note:'Representative solar phase starts at 43.75% of the mean solar day; true Earth-unit elapsed time advances the reference solar day. The equinoctial sky is not a dated ephemeris or live weather.'}};
 }
 
 function updateWind(v){
@@ -76,7 +77,8 @@ function updateEnvironment(v){
  if(v.earth){v.earth.wetTarget=clamp((Number(q.precipitation)||0)/3.5,0,1);v.earth.cloudTransmission=1-cloudOpacity;}
 }
 
-function sampleSurfaceWeather(v){
+export function sampleSurfaceWeather(v){
+ updateSurveySourceLocation(v);
  v.clock.elapsedSeconds=v.elapsed;v.clock.sampleTimeSeconds=v.clock.timeOffsetSeconds+v.elapsed;
  v.weatherArgs.timeSeconds=v.clock.sampleTimeSeconds;v.weather=v.weatherSampler(v.weatherArgs);
  updateWind(v);updateEnvironment(v);v.nextWeather=v.elapsed+WEATHER_INTERVAL;
@@ -155,8 +157,10 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
  const eq=document.getElementById('equipped-card');
  if(eq){if(v._surveyEquipmentHidden===undefined)v._surveyEquipmentHidden=!!eq.hidden;eq.hidden=true;}
  const geo=v.measured?v.field.geoAt?.(v.position.x,v.position.z):null,loc=v.field.siteName||p.name,precision=Math.max(1,Math.min(5,Math.trunc(v.field.coordinatePrecision??4))),coord=geo&&Number.isFinite(geo.latitudeDeg)&&Number.isFinite(geo.longitudeDeg)?(v.field.coordinateText?.(v.position.x,v.position.z)||Math.abs(geo.latitudeDeg).toFixed(precision)+'°'+(geo.latitudeDeg<0?'S':'N')+' / '+Math.abs(geo.longitudeDeg).toFixed(precision)+'°'+(geo.longitudeDeg<0?'W':'E')):null;
- write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');write('sol-clock','REP. SOLAR '+v.clock.localSolarHours24.toFixed(1)+' / 24 h · SURVEY '+Math.floor(v.elapsed)+' s');
- write('weather-reading',(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');
+ write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');const time=solarSurveyPresentation(v);write('sol-clock',time.text);document.getElementById('sol-clock')?.setAttribute('title',time.title);
+ const mercury=v.id==='mercury',venus=v.id==='venus';
+ write('weather-reading',mercury?'REP. REGOLITH '+q.temperatureK.toFixed(1)+' K · effectively airless · no wind':venus?'REP. CO₂ '+q.temperatureK.toFixed(1)+' K · '+(q.pressurePa/100000).toFixed(0)+' bar · surface wind '+q.windMps.toFixed(1)+' m/s':'REP. '+(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');const we=document.getElementById('weather-reading');if(we)we.setAttribute('title',mercury?'Illustrative solid-surface thermal cycle. Mercury exosphere pressure upper bound 5×10⁻¹⁰ Pa; no air temperature or weather wind.':venus?'Representative surface CO₂, 737 K and 92 bar; upper cloud wind is separate, not applied at ground. No rain at surface; not live weather.':'Representative physics-based scenario; not a measured current forecast or observed local weather.');
+
  write('objective',v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
  write('objective-distance',v.measured?(v.sourceLabel||'Measured local height data')+' · '+(v.field.environmentLabel||'representative thermal/weather scenario'):'Source-based local reconstruction · geography not registered · simulated weather');
  write('world-controls','WASD / touch: move · Mouse / drag: look · Shift: run · Space: hop · E at beacon: return');
@@ -218,5 +222,5 @@ export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)retu
  const stars=v.scene.userData.catalogueSky?.asset?.mesh;if(stars)stars.position.copy(c.position);
  if(w.stage?.host){w.stage.host.dataset.interior='planet-surface';w.stage.host.dataset.surfaceBody=v.id;w.stage.host.dataset.surfaceModel='v168';}return true;}
 export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v)){closePlanetSurface(w);return true;}if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
-export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;clearOvdaObservation(w,v);v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
+export function closePlanetSurface(w,silent=false){const v=w.planetSurface;if(!v)return false;clearOvdaObservation(w,v);globalThis.document?.getElementById?.('sol-clock')?.removeAttribute?.('title');globalThis.document?.getElementById?.('weather-reading')?.removeAttribute?.('title');v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
 export function surfaceMap(w,canvas){return isOvdaObservation(w.planetSurface)?drawOvdaMap(w.planetSurface,canvas):drawSurveyMap(w.planetSurface,canvas);}
