@@ -421,3 +421,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Original Astra leading rim native source finish, bounded material-only authored change; paired source depth and source geometry unchanged. Agent source/lifecycle 10/10 passed; root integrated source test 3/3 and exact combined qualification pass.
 - [x] Strict original compatibility cabin raster branch, exact native 300/300 source frames; actual CPU fixture timing improved 8–30%, exterior unchanged. Portable 2100-triangle edge test (553 actual fast path calls) passed; exact root combined 245/245 passed.
 - [ ] Wait for actual .55.38 gameplay qualification and final full combined checks before .55.39 publication.
+
+### 0.10.55.40 qualification (held)
+- [x] Actual source-ready camera message and requested-mode diagnostic correction, exact native source snippet regression 2/2, existing genuine source gate, E behavior and clipped physical camera unchanged. Root exact combined 257/257 passed; prior .55.39 actual bridge/cockpit/crew, exterior and Tycho survey returned unchanged native station state.
+- [x] Optional default-off original Gale game reference in current dated Mars close-body map, pure native source projection, 320/540 dense layout/exact overlap, actual game vector and source labels, no route or dispatch; root combined source and map subset 11/11 pass. Exact combined suite 257/257 after integration.
+- [x] Previous .55.39 full actual local chapter test: manual descent from 120.28km to 7.8m regional terrain handoff, same Surveyor owner, S to 1.5m then explicit E assisted final settle, source cabin walk. No R, debug, saves or native heliocentric link.

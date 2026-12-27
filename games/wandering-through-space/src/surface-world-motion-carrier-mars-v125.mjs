@@ -54,7 +54,8 @@ export class SurfaceWorld extends Base{
  requireDeferredHoverSource(action){
   const v=this._carrierView;if(!v?.hoverDeferred||v.hover)return true;
   const p=requestCarrierHovercar(v,{force:true});this.onNotice('Loading original hovercar source · '+action+' remains unchanged.');
-  if(v.hoverActionPending!==p){v.hoverActionPending=p;p.then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar ready · interact again.':'Original hovercar unavailable · interact to retry.');this.cameraFrame();this.updateHUD();}});}
+  const camera=action==='camera view'||action==='exterior view';
+  if(v.hoverActionPending!==p){v.hoverActionPending=p;p.then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(camera?(ok?'Original hovercar source ready · press X / VIEW again.':'Original hovercar source unavailable · press X / VIEW to retry.'):ok?'Original hovercar ready · interact again.':'Original hovercar unavailable · interact to retry.');this.cameraFrame();this.updateHUD();}});}
   return false;
  }
  requireCrewServicesSource(){
