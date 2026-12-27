@@ -14,6 +14,7 @@ export async function setSmallBodyMapLayer(w,enabled,{load=()=>import('./small-b
  s.loading=true;refresh();
  try{const api=await load();if(w.disposed||token!==s.token||s.epoch!==smallBodyMapEpoch(w.m?.astraNavigation))return false;
   if(!api.isSmallBodyDate(s.epoch))throw Error('Dated small body coverage unavailable');
+  await api.prepareSmallBodySource?.(s.epoch,{stillCurrent:()=>!w.disposed&&token===s.token&&s.epoch===smallBodyMapEpoch(w.m?.astraNavigation)});if(w.disposed||token!==s.token||s.epoch!==smallBodyMapEpoch(w.m?.astraNavigation))return false;
   const points=SMALL_BODY_MAP_IDS.map(id=>{const o=api.smallBodyObject(id),p=api.smallBodyCenterKm(id,s.epoch);if(!o||!valid(p))throw Error('Missing '+id);return Object.freeze({id,label:o.name,position:Object.freeze(p.slice()),source:'dated-horizons',referenceOnly:true,diameterKm:o.diameterKm});});
   s.points=Object.freeze(points);s.loading=false;refresh();return true;
  }catch{if(token===s.token&&!w.disposed){s.enabled=false;s.loading=false;s.error=true;refresh();}return false;}

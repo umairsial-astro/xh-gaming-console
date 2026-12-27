@@ -1,0 +1,13 @@
+// Offline, read-only celestial reference samples; never real vehicle navigation.
+export const EXT_START=Date.parse('2027-01-02T00:00:00Z'),EXT_END=Date.parse('2027-01-16T00:00:00Z');
+export function createExtensionReader(pack,group,expectedIds,{startMs=EXT_START,endMs=EXT_END}={}){
+ const ids=Object.freeze([...expectedIds]),own=id=>ids.includes(id),bad=()=>{throw Error('Incomplete Horizons '+group+' source segment');};
+ if(pack.startMs!==startMs||pack.endMs!==endMs||pack.utcToTdbApproxSec!==69.184||Object.keys(pack.bodies).length!==ids.length||!ids.every(id=>Object.hasOwn(pack.bodies,id)))bad();
+ const specs=new Map(),cache=new Map();for(const id of ids){const b=pack.bodies[id],dt=b.nodeSeconds??pack.nodeSeconds,N=b.count??pack.count,metric=pack.holdoutMetrics?.[id];if(!Number.isInteger(dt)||dt<=0||!Number.isInteger(N)||N<2||pack.endMs-pack.startMs!==(N-1)*dt*1000||!metric||metric.count!==N-1||!Number.isFinite(metric.max3dKm)||metric.max3dKm<0)bad();if(b.nodes){if(b.nodes.length!==N||b.nodes.some(r=>r.length!==6||r.some(x=>!Number.isFinite(x))))bad();}else if(typeof b.nodesB64!=='string'||b.bytes!==N*6*8)bad();specs.set(id,{b,dt,N});}
+ const valid=ms=>Number.isFinite(ms)&&ms>=startMs&&ms<=endMs;
+ function nodes(id){if(cache.has(id))return cache.get(id);const {b,N}=specs.get(id);let a;if(b.nodes)a=Float64Array.from(b.nodes.flat());else{const s=atob(b.nodesB64),bytes=Uint8Array.from(s,c=>c.charCodeAt(0));if(bytes.length!==N*6*8)bad();const dv=new DataView(bytes.buffer);a=new Float64Array(N*6);for(let i=0;i<a.length;i++){a[i]=dv.getFloat64(i*8,true);if(!Number.isFinite(a[i]))bad();}}cache.set(id,a);return a;}
+ function positionKm(id,ms){if(!own(id)||!valid(ms))return null;const {dt,N}=specs.get(id),a=nodes(id),q=(ms-startMs)/(dt*1000),i=Math.min(N-2,Math.floor(q)),u=q-i,k=i*6,j=k+6;if(u===0)return [a[k],a[k+1],a[k+2]];if(u===1)return [a[j],a[j+1],a[j+2]];const u2=u*u,u3=u2*u,h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;return [0,1,2].map(n=>h00*a[k+n]+h10*dt*a[k+n+3]+h01*a[j+n]+h11*dt*a[j+n+3]);}
+ function info(id,ms){if(!own(id)||!valid(ms))return null;return {id,positionKm:positionKm(id,ms),epochUTC:new Date(ms).toISOString(),source:pack.source,frame:pack.frame,retrievedKernel:specs.get(id).b.kernel,maxTestedMidpointDeviationKm:pack.holdoutMetrics[id].max3dKm,validFrom:new Date(startMs).toISOString(),validUntil:new Date(endMs).toISOString(),referenceOnly:true,live:false,provenanceAsset:'horizons-'+group+'-20270102-v207-provenance.json',accuracyStatement:'Tested numerical midpoint interpolation deviation, not absolute uncertainty.'};}
+ return Object.freeze({ids,valid,positionKm,info});
+}
+export const eclipticToGame=v=>v?[v[0],v[2],-v[1]]:null;

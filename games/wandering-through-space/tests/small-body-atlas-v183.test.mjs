@@ -1,13 +1,14 @@
+import {prepareExtensionAtlas} from '../src/horizons-extension-cache-v207.mjs';import {EXT_END} from '../src/horizons-extension-decoder-v207.mjs';
 import assert from 'node:assert/strict';import {readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {createRequire} from 'node:module';
 import {SMALL_BODY_SOURCE,SMALL_BODY_REFERENCES,smallBodyCenterKm,smallBodySourceSelection} from '../src/small-body-atlas-v183.mjs';import data from '../assets/astronomy/horizons-small-bodies-20261226-v183.mjs';import {drawAtlasFrame} from '../src/astro-atlas-v109.mjs';import {sourceAtlasSelection,atlasSolarPositionAU} from '../src/astro-source-reference-v176.mjs';import {compareAtlas} from '../src/astro-cosmic-v139.mjs';import {normalizeAtlasState,writeAtlasReference} from '../src/astro-atlas-state-v109.mjs';import {dateToJd,AU_M} from '../src/astro-catalog-v105.mjs';import {horizonsEclipticCenterKm,HORIZONS_REFERENCE} from '../src/solar-ephemeris-v176.mjs';import {BODIES,positionKm} from '../src/cosmos-data-v160.mjs';
 const h=JSON.parse(await readFile(new URL('./holdouts-small-bodies-v183.json',import.meta.url))),start=SMALL_BODY_SOURCE.startMs,dt=SMALL_BODY_SOURCE.nodeSeconds*1000,errors={};let exact=0,tested=0;
 for(const id of SMALL_BODY_SOURCE.ids){const b=Buffer.from(data.bodies[id].nodesB64,'base64'),mid=Buffer.from(h.bodies[id].b64,'base64');assert.equal(createHash('sha256').update(b).digest('hex'),data.bodies[id].sha256);assert.equal(createHash('sha256').update(mid).digest('hex'),h.bodies[id].sha256);let max=0;
  for(let i=0;i<data.count;i++){const expected=[0,1,2].map(k=>b.readDoubleLE((i*6+k)*8));assert.deepEqual(smallBodyCenterKm(id,start+i*dt),expected);exact++;}
  for(let i=0;i<h.bodies[id].count;i++){const expected=[0,1,2].map(k=>mid.readDoubleLE((i*3+k)*8)),q=smallBodyCenterKm(id,start+(i+.5)*dt);max=Math.max(max,Math.hypot(...q.map((x,k)=>x-expected[k])));tested++;}
- assert(max<=data.holdoutMetrics[id].max3dKm+1e-9);errors[id]=max;assert.equal(smallBodyCenterKm(id,start-1),null);assert.equal(smallBodyCenterKm(id,SMALL_BODY_SOURCE.endMs+1),null);assert(!BODIES.some(b=>b.id===id),'no change to flight catalogue');
+ assert(max<=data.holdoutMetrics[id].max3dKm+1e-9);errors[id]=max;assert.equal(smallBodyCenterKm(id,start-1),null);assert.equal(smallBodyCenterKm(id,EXT_END+1),null);assert(!BODIES.some(b=>b.id===id),'no change to flight catalogue');
 }
 assert.equal(exact,174);assert.equal(tested,168);
-const date='2026-12-27',jd=dateToJd(date),ms=Date.parse(date+'T12:00:00Z'),outside=dateToJd('2027-01-05'),require=createRequire(import.meta.url),{createCanvas}=require('@napi-rs/canvas');
+const date='2026-12-27',jd=dateToJd(date),ms=Date.parse(date+'T12:00:00Z'),outside=dateToJd('2027-01-17'),require=createRequire(import.meta.url),{createCanvas}=require('@napi-rs/canvas');
 for(const [w,h]of [[1366,768],[390,430]])for(const compressed of [true,false]){
  const c=createCanvas(w,h),ctx=c.getContext('2d'),frame=drawAtlasFrame(ctx,w,h,{layer:'solar',jd,compressed,selected:'eris'});assert.equal(frame.count,17);assert.equal(frame.span,100);assert.match(frame.source,/Horizons/);
  for(const p of frame.points){const expected=SMALL_BODY_SOURCE.ids.includes(p.o.id)?smallBodyCenterKm(p.o.id,ms):horizonsEclipticCenterKm(p.o.id,ms);assert(expected);assert(p.vec.every((q,k)=>Math.abs(q*AU_M/1000-expected[k])<.000003));}
@@ -24,4 +25,4 @@ console.log(JSON.stringify({exact,tested,errors,sourceSpan:100},null,2));console
 // Date-only atlas selector resolves midday UTC, not midnight; cutoff must not extrapolate.
 assert.equal(new Date((dateToJd('2027-01-02')-2440587.5)*86400000).toISOString(),'2027-01-02T12:00:00.000Z');
 assert.equal(smallBodyCenterKm('eris',Date.parse('2027-01-02T00:00:00Z'))!==null,true);
-assert.equal(atlasSolarPositionAU('eris',dateToJd('2027-01-02')),null);
+const priorFetch=globalThis.fetch;globalThis.fetch=async url=>new Response(await readFile(new URL(url)));try{await prepareExtensionAtlas(Date.parse('2027-01-02T12:00:00Z'));}finally{globalThis.fetch=priorFetch;}assert(atlasSolarPositionAU('eris',dateToJd('2027-01-02')));assert.match(sourceAtlasSelection('eris','solar',dateToJd('2027-01-02')).sourceInfo.provenanceAsset,/20270102/);

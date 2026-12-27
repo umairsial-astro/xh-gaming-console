@@ -1,0 +1,194 @@
+{
+  "schema": "xh-horizons-v1",
+  "source": "NASA/JPL Solar System Dynamics Horizons API v1.2",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain (JPL SSD FAQ); no NASA/JPL endorsement",
+  "nodeSeconds": 21600,
+  "frame": "Geometric Sun body center; J2000 ecliptic ICRF, km and km/s",
+  "utcToTdbApproxSec": 69.184,
+  "startUTC": "2027-01-02T00:00:00+00:00",
+  "endUTC": "2027-01-16T00:00:00+00:00",
+  "startMs": 1798848000000,
+  "endMs": 1800057600000,
+  "holdoutMetrics": {
+    "mercury": {
+      "count": 56,
+      "max3dKm": 0.01687004172341371,
+      "rms3dKm": 0.009815634471888076
+    },
+    "venus": {
+      "count": 56,
+      "max3dKm": 0.0007411099073868461,
+      "rms3dKm": 0.0007077025170421669
+    },
+    "earth": {
+      "count": 56,
+      "max3dKm": 0.0002434118433544345,
+      "rms3dKm": 0.00023896968934357892
+    },
+    "moon": {
+      "count": 56,
+      "max3dKm": 0.011473684740146345,
+      "rms3dKm": 0.007937219912190938
+    },
+    "mars": {
+      "count": 56,
+      "max3dKm": 0.00023157502986335311,
+      "rms3dKm": 0.00015772645387986814
+    },
+    "jupiter": {
+      "count": 56,
+      "max3dKm": 0.034363173080486156,
+      "rms3dKm": 0.031592688676887234
+    },
+    "saturn": {
+      "count": 56,
+      "max3dKm": 0.0010251994580733437,
+      "rms3dKm": 0.0005654779529382162
+    },
+    "uranus": {
+      "count": 56,
+      "max3dKm": 0.00867734383521881,
+      "rms3dKm": 0.002618163552210081
+    },
+    "neptune": {
+      "count": 56,
+      "max3dKm": 0.0032391742985667946,
+      "rms3dKm": 0.0013954718398850098
+    },
+    "pluto": {
+      "count": 56,
+      "max3dKm": 0.020310647873384005,
+      "rms3dKm": 0.02028167392622473
+    }
+  },
+  "count": 57,
+  "products": {
+    "mercury": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27199%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Mercury (199) {source: DE441}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "2a6ff4f6ab470b37b3f003793adf9143160af7e9672c70e47fbbcbe7ec2fc237",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.00056685036182419,
+      "seamVelocityKmS": 4.040378195424314e-10,
+      "seamToleranceKm": 0.0800169206433834,
+      "midpointLimitKm": 0.0800169206433834,
+      "sampleCount": 57
+    },
+    "venus": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27299%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Venus (299) {source: DE441}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "ccd0586b771ee4d21cdb702c059594a8b9c4a56baa7dd25024a38475e7d04ab8",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.0005000916151420635,
+      "seamVelocityKmS": 1.629384664555459e-10,
+      "seamToleranceKm": 0.07060527304057775,
+      "midpointLimitKm": 0.07060527304057775,
+      "sampleCount": 57
+    },
+    "earth": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27399%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Earth (399) {source: DE441}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "11f0b2fe4e9f5e48d6434b2d7eac38408764ee5148e51d69819d48f7d1c9c746",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.0004297169500975405,
+      "seamVelocityKmS": 8.719368576403414e-11,
+      "seamToleranceKm": 0.06068116091392313,
+      "midpointLimitKm": 0.06068116091392313,
+      "sampleCount": 57
+    },
+    "moon": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27301%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Moon (301) {source: DE441}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "5f10e78fae88b31663ebdb841fc2289ab8f94d98e25837b65ebe3da6930b2689",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.0004244057010073758,
+      "seamVelocityKmS": 7.870156766364627e-11,
+      "seamToleranceKm": 0.059933275135431154,
+      "midpointLimitKm": 0.059933275135431154,
+      "sampleCount": 57
+    },
+    "mars": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27499%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Mars (499) {source: mar099}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "d922365619f77b7343a412e938a72fdcd2748192d7d964e474946ad0ada91f05",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.00031554723608121627,
+      "seamVelocityKmS": 3.099903886139168e-11,
+      "seamToleranceKm": 0.044592550448101224,
+      "midpointLimitKm": 0.044592550448101224,
+      "sampleCount": 57
+    },
+    "jupiter": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27599%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Jupiter (599) {source: jup365_merged}",
+      "sourceCenter": "Sun (10) {source: jup365_merged}",
+      "rawSHA256": "1b7d55da1ca12194532e7f6d1e20003591535519e6b318b58f946f40e4a2c28d",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.00018062661989129712,
+      "seamVelocityKmS": 3.484616653931066e-12,
+      "seamToleranceKm": 0.025569506336753006,
+      "midpointLimitKm": 0.10387062101600619,
+      "sampleCount": 57
+    },
+    "saturn": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27699%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Saturn (699) {source: sat441l}",
+      "sourceCenter": "Sun (10) {source: DE441}",
+      "rawSHA256": "92d9a5a1c11d78ff260a327787bd2da26d0d757b4251847ee7900488e2bb5c32",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 0.00013876052375398377,
+      "seamVelocityKmS": 9.024439097212488e-13,
+      "seamToleranceKm": 0.019654798718542477,
+      "midpointLimitKm": 0.019654798718542477,
+      "sampleCount": 57
+    },
+    "uranus": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27799%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Uranus (799) {source: ura184_merged}",
+      "sourceCenter": "Sun (10) {source: ura184_merged}",
+      "rawSHA256": "03bfcc3603524b155deb50c1ff991da64b72ed8cd4bd8dc3ec2983b216b74a3d",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 9.541249700553895e-05,
+      "seamVelocityKmS": 2.2815566678712604e-13,
+      "seamToleranceKm": 0.01355679300826981,
+      "midpointLimitKm": 0.023487015152083044,
+      "sampleCount": 57
+    },
+    "neptune": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27899%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Neptune (899) {source: nep098_merged}",
+      "sourceCenter": "Sun (10) {source: nep098_merged}",
+      "rawSHA256": "4d3cee2b782a3343b2945fefb7a597fb4abc7f276c869597e6b12a4c2f173f0a",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 7.74687638307239e-05,
+      "seamVelocityKmS": 1.4462410688904525e-13,
+      "seamToleranceKm": 0.011030964012612884,
+      "midpointLimitKm": 0.011030964012612884,
+      "sampleCount": 57
+    },
+    "pluto": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27999%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%4010%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%27180+m%27",
+      "sourceTarget": "Pluto (999) {source: plu060_merged}",
+      "sourceCenter": "Sun (10) {source: plu060_merged}",
+      "rawSHA256": "6afcc142eb6c302bb9a0ec2e99c6b2a03a66c1caf5605003765d7fde8caeb19f",
+      "oldAssetSHA256": "d9fb54689ca16a1874225aba94751d80565467a4d1f3f31b965686c799e4a70b",
+      "seamPositionKm": 7.40235936398738e-05,
+      "seamVelocityKmS": 3.902426357396979e-12,
+      "seamToleranceKm": 0.010551976352656305,
+      "midpointLimitKm": 0.06093016884137206,
+      "sampleCount": 57
+    }
+  },
+  "assetSHA256": "f4a8b5871b89cf86e74774239d40a70b201ffca8a01f3c187c87cf5cc2c41d73",
+  "limitations": [
+    "Jan 2 through Jan 16 2027 inclusive, UTC labels approximate TDB +69.184s; no extrapolation.",
+    "Independent Horizons half-node midpoint rows excluded from retained nodes; tested deviations are not absolute uncertainty.",
+    "Same source targets, centers, frame and kernels verified at seam. Existing prior cache unchanged; no real navigation or browser API access."
+  ]
+}

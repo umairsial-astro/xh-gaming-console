@@ -1,0 +1,92 @@
+{
+  "schema": "xh-horizons-galilean-v181",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 jup365_merged",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric Jupiter (599) body center; Ecliptic of J2000.0 ICRF; km and km/s",
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 1200,
+  "startUTC": "2027-01-02T00:00:00+00:00",
+  "endUTC": "2027-01-16T00:00:00+00:00",
+  "startMs": 1798848000000,
+  "endMs": 1800057600000,
+  "holdoutMetrics": {
+    "io": {
+      "count": 1008,
+      "max3dKm": 0.006725126374715127,
+      "rms3dKm": 0.006504576198288824
+    },
+    "europa": {
+      "count": 1008,
+      "max3dKm": 0.0006865217647000847,
+      "rms3dKm": 0.0006393722321714574
+    },
+    "ganymede": {
+      "count": 1008,
+      "max3dKm": 9.900508695894692e-05,
+      "rms3dKm": 6.176114413023545e-05
+    },
+    "callisto": {
+      "count": 1008,
+      "max3dKm": 5.90649607643708e-05,
+      "rms3dKm": 4.09920645532198e-06
+    }
+  },
+  "count": 1009,
+  "products": {
+    "io": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27501%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40599%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Io (501) {source: jup365_merged}",
+      "sourceCenter": "Jupiter (599) {source: jup365_merged}",
+      "rawSHA256": "2f61094d1cbe2f8bbd3a8915d7c3fd584e1e2fcbf1f97d575429f3f435ff29c3",
+      "oldAssetSHA256": "09b787918dc2dfefa98ebbcddc341432c3babf5f529b93b7f73c9956ad4e5153",
+      "seamPositionKm": 0.0002468701521829047,
+      "seamVelocityKmS": 1.0185687401663026e-08,
+      "seamToleranceKm": 0.034904986508094545,
+      "midpointLimitKm": 0.034904986508094545,
+      "sampleCount": 1009
+    },
+    "europa": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27502%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40599%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Europa (502) {source: jup365_merged}",
+      "sourceCenter": "Jupiter (599) {source: jup365_merged}",
+      "rawSHA256": "e526466ae9e864ca2e09620129c509a6c6809dd007a49b70895654176c9be2ba",
+      "oldAssetSHA256": "09b787918dc2dfefa98ebbcddc341432c3babf5f529b93b7f73c9956ad4e5153",
+      "seamPositionKm": 0.00019320471508087685,
+      "seamVelocityKmS": 3.922520819525995e-09,
+      "seamToleranceKm": 0.027338997652940584,
+      "midpointLimitKm": 0.027338997652940584,
+      "sampleCount": 1009
+    },
+    "ganymede": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27503%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40599%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Ganymede (503) {source: jup365_merged}",
+      "sourceCenter": "Jupiter (599) {source: jup365_merged}",
+      "rawSHA256": "db6144696c16e803f0a826b4e87e2df66d6c6fae768bb4d5daea42e3db38a8b4",
+      "oldAssetSHA256": "09b787918dc2dfefa98ebbcddc341432c3babf5f529b93b7f73c9956ad4e5153",
+      "seamPositionKm": 0.00015453848803896042,
+      "seamVelocityKmS": 1.5725591017897923e-09,
+      "seamToleranceKm": 0.021887631270911537,
+      "midpointLimitKm": 0.021887631270911537,
+      "sampleCount": 1009
+    },
+    "callisto": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27504%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40599%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Callisto (504) {source: jup365_merged}",
+      "sourceCenter": "Jupiter (599) {source: jup365_merged}",
+      "rawSHA256": "0453761dfac3342078a7bbc776da53cd18c56672ad72adc77928d517b2e6fefe",
+      "oldAssetSHA256": "09b787918dc2dfefa98ebbcddc341432c3babf5f529b93b7f73c9956ad4e5153",
+      "seamPositionKm": 0.0001168685004844213,
+      "seamVelocityKmS": 5.111521692556678e-10,
+      "seamToleranceKm": 0.01657673862020925,
+      "midpointLimitKm": 0.01657673862020925,
+      "sampleCount": 1009
+    }
+  },
+  "assetSHA256": "80f5d049d018cc46e9b45d3ef79e413a5e55cef0c857bef7310f848ab651a46e",
+  "limitations": [
+    "Jan 2 through Jan 16 2027 inclusive, UTC labels approximate TDB +69.184s; no extrapolation.",
+    "Independent Horizons half-node midpoint rows excluded from retained nodes; tested deviations are not absolute uncertainty.",
+    "Same source targets, centers, frame and kernels verified at seam. Existing prior cache unchanged; no real navigation or browser API access."
+  ]
+}

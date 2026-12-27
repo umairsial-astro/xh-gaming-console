@@ -1,6 +1,6 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';
+import {test} from 'node:test';import {readFile} from 'node:fs/promises';import {prepareExtensionWorld,extendedMajorGame} from '../src/horizons-extension-cache-v207.mjs';import assert from 'node:assert/strict';
 import {makeMission,saveSlot,loadSlot} from '../src/state-mars-v119.mjs';
-import {newGameCelestialReference,SNAPSHOT_COVERAGE} from '../src/game-celestial-reference-mode-v177.mjs';
+import {newGameCelestialReference,SNAPSHOT_COVERAGE,EXTENSION_COVERAGE,DATED_EXTENSION_SNAPSHOT} from '../src/game-celestial-reference-mode-v177.mjs';
 import {gameBodyCenter,gameCelestialSource,gameSourceShortLabel,createGameNavigation} from '../src/game-celestial-reference-v177.mjs';
 import {HORIZONS_REFERENCE,horizonsGameCenterKm} from '../src/solar-ephemeris-v176.mjs';
 import {BODIES,positionKm} from '../src/cosmos-data-v160.mjs';
@@ -10,6 +10,7 @@ import {watchSnapshot} from '../src/course-watch-v161.mjs';
 import {spaceBodySample,createSpaceView} from '../src/space-view-v168.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 const body=id=>BODIES.find(b=>b.id===id),epoch=Date.parse('2026-12-27T12:00:00Z'),later=HORIZONS_REFERENCE.endMs+90*864e5;
+const priorFetch=globalThis.fetch;globalThis.fetch=async url=>new Response(await readFile(new URL(url)));try{await prepareExtensionWorld();}finally{globalThis.fetch=priorFetch;}
 const storage={m:new Map,setItem(k,v){this.m.set(k,v);},getItem(k){return this.m.get(k)??null;}};
 function near(a,b,tol=1e-7){assert.equal(a.length,b.length);for(let i=0;i<a.length;i++)assert(Math.abs(a[i]-b[i])<tol,`${a[i]} ≠ ${b[i]}`);}
 test('new dated game snapshot matches exact source; unsupported moons use approximate parent-relative offset; cache expiry cannot jump centre',()=>{
@@ -35,7 +36,7 @@ test('old save valid active course and legacy dynamic game catalogue remain byte
  legacy.celestialReference=newGameCelestialReference(epoch);assert.equal(stationFlight(legacy),f);assert.equal(JSON.stringify(f),before);
  // An already-saved approximate game must not change modes or centres.
  const oldApprox=makeMission(new Date(later).toISOString());oldApprox.celestialReference={mode:'approximate-snapshot-v177',epochMs:later};const saved=stationFlight(oldApprox),savedJson=JSON.stringify(saved);assert.equal(saved.celestialReference.mode,'approximate-snapshot-v177');assert.deepEqual(gameBodyCenter(saved,'mars',epoch),positionKm('mars',later));assert.match(gameCelestialSource(saved,'mars').label,/outside dated coverage/);assert.equal(stationFlight(oldApprox),saved);assert.equal(JSON.stringify(saved),savedJson);
- const outside=makeMission(new Date(later).toISOString()),fallback=stationFlight(outside);assert.equal(fallback.celestialReference.mode,'horizons-snapshot-v184-uranian');assert.equal(fallback.celestialReference.epochMs,HORIZONS_REFERENCE.endMs);assert.equal(fallback.celestialReference.requestedEpochMs,later);assert.equal(outside.createdAt,new Date(later).toISOString());assert.deepEqual(gameBodyCenter(fallback,'mars',epoch),horizonsGameCenterKm('mars',HORIZONS_REFERENCE.endMs));assert.match(gameCelestialSource(fallback,'mars').label,/Historical.*outside source coverage/);
+ const outside=makeMission(new Date(later).toISOString()),fallback=stationFlight(outside);assert.equal(fallback.celestialReference.mode,DATED_EXTENSION_SNAPSHOT);assert.equal(fallback.celestialReference.epochMs,EXTENSION_COVERAGE.endMs);assert.equal(fallback.celestialReference.requestedEpochMs,later);assert.equal(outside.createdAt,new Date(later).toISOString());assert.deepEqual(gameBodyCenter(fallback,'mars',epoch),extendedMajorGame('mars',EXTENSION_COVERAGE.endMs));assert.match(gameCelestialSource(fallback,'mars').label,/Historical.*outside source coverage/);
 });
 test('real camera angular samples and radar use identical chosen perceived game centres and preserve distances across camera changes',()=>{
  const m=makeMission(new Date(later).toISOString()),f=stationFlight(m),lookup=(id,ms)=>gameBodyCenter(f,id,ms);
@@ -52,11 +53,11 @@ test('real camera angular samples and radar use identical chosen perceived game 
 test('exact inclusive coverage bounds and nearest outside epoch; no source jump across future time, metadata preserved on save',()=>{
  const {startMs,endMs}=SNAPSHOT_COVERAGE;
  for(const requested of [startMs-1,startMs,startMs+1,endMs-1,endMs,endMs+1,later]){
-  const clamped=requested<startMs||requested>endMs,selected=Math.max(startMs,Math.min(endMs,requested)),ref=newGameCelestialReference(requested);
-  assert.equal(ref.mode,'horizons-snapshot-v184-uranian');assert.equal(ref.epochMs,selected);assert.equal(ref.coverageClamped===true,clamped);assert.equal(ref.requestedEpochMs,clamped?requested:undefined);
+  const ext=requested>endMs,coverage=ext?EXTENSION_COVERAGE:SNAPSHOT_COVERAGE,clamped=requested<coverage.startMs||requested>coverage.endMs,selected=Math.max(coverage.startMs,Math.min(coverage.endMs,requested)),ref=newGameCelestialReference(requested);
+  assert.equal(ref.mode,ext?DATED_EXTENSION_SNAPSHOT:'horizons-snapshot-v184-uranian');assert.equal(ref.epochMs,selected);assert.equal(ref.coverageClamped===true,clamped);assert.equal(ref.requestedEpochMs,clamped?requested:undefined);
   const m=makeMission(new Date(requested).toISOString()),f=stationFlight(m),source=gameCelestialSource(f,'mars');
   assert.equal(m.createdAt,new Date(requested).toISOString());assert.equal(source.epochUTC,new Date(selected).toISOString());assert.equal(source.requestedEpochUTC,clamped?m.createdAt:undefined);assert.equal(gameSourceShortLabel(f,'mars'),clamped?'JPL HISTORICAL':'JPL SNAPSHOT');
-  for(const id of HORIZONS_REFERENCE.ids)assert.deepEqual(gameBodyCenter(f,id,later+864e5),horizonsGameCenterKm(id,selected));
+  for(const id of HORIZONS_REFERENCE.ids)assert.deepEqual(gameBodyCenter(f,id,later+864e5),ext?extendedMajorGame(id,selected):horizonsGameCenterKm(id,selected));
   assert.equal(gameCelestialSource(f,'mimas').bodySource,'approximate');assert.match(gameCelestialSource(f,'mimas').label,/Approximate/);
   m.phase='space';const raw=JSON.stringify(f);assert(saveSlot(storage,2,m,{overwrite:true}).ok);const restored=loadSlot(storage,2).mission;assert.equal(JSON.stringify(restored.astraNavigation),raw);assert.equal(stationFlight(restored),restored.astraNavigation);
  }

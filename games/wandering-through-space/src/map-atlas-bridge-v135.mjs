@@ -36,8 +36,8 @@ export function installMapAtlasBridge({mission,overlay,context=defaultContext,re
  async function open(){
   if(disposed||active)return false;active=true;const token=++generation;priorTitle=title.textContent;priorSubtitle=subtitle.textContent;savedLocalScroll=local.scrollTop||0;title.textContent='Celestial reference atlas';subtitle.textContent='SOLAR SYSTEM / NEARBY STARS / EQUATORIAL SKY / COSMIC DISTANCES';dialog.setAttribute('aria-label','Celestial reference atlas and local map');dialog.setAttribute('data-astro-open','');local.hidden=true;content.hidden=false;content.scrollTop=0;dialog.scrollTop=0;
   const c=refreshContext();status.textContent=(c.description||defaultContext().description)+' · Loading atlas…';
-  try{const mod=await importAtlas();if(disposed||!active||token!==generation)return false;
-   instance=mod.mountAstronomyAtlas(mount,{initialState:readAtlasReference(mission),onState:value=>{if(!disposed&&active&&token===generation)writeAtlasReference(mission,value);}});presentContext();return true;
+  try{const mod=await importAtlas();if(disposed||!active||token!==generation)return false;const initialState=readAtlasReference(mission);await mod.prepareAtlasInitialState?.(initialState,{stillCurrent:()=>!disposed&&active&&token===generation});if(disposed||!active||token!==generation)return false;
+   instance=mod.mountAstronomyAtlas(mount,{initialState,onState:value=>{if(!disposed&&active&&token===generation)writeAtlasReference(mission,value);}});presentContext();return true;
   }catch(err){if(disposed||!active||token!==generation)return false;status.textContent=(ctx().description||defaultContext().description)+' · Atlas could not load. Your local map and mission are unchanged.';
    const retry=make('button');retry.type='button';retry.className='map-clear';retry.textContent='Retry atlas';retry.addEventListener('click',()=>{close();open();},{once:true});status.append(retry);return false;}
  }

@@ -1,0 +1,75 @@
+{
+  "schema": "xh-horizons-outer-moons-v182",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 sat441l and nep098_merged",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric parent body centre (Saturn 699 / Neptune 899); Ecliptic of J2000.0 ICRF; km and km/s",
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 1200,
+  "startUTC": "2027-01-02T00:00:00+00:00",
+  "endUTC": "2027-01-16T00:00:00+00:00",
+  "startMs": 1798848000000,
+  "endMs": 1800057600000,
+  "holdoutMetrics": {
+    "titan": {
+      "count": 1008,
+      "max3dKm": 4.060255944646696e-05,
+      "rms3dKm": 3.1390197003673334e-06
+    },
+    "enceladus": {
+      "count": 1008,
+      "max3dKm": 0.010590981889465908,
+      "rms3dKm": 0.010200211440943019
+    },
+    "triton": {
+      "count": 1008,
+      "max3dKm": 5.307481306385995e-05,
+      "rms3dKm": 4.4901822723407334e-05
+    }
+  },
+  "count": 1009,
+  "products": {
+    "titan": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27606%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40699%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Titan (606) {source: sat441l}",
+      "sourceCenter": "Saturn (699) {source: sat441l}",
+      "rawSHA256": "e6bf206427c1a9b690141ef3593cae9f342305ac8970a090078e218a4cfd16ab",
+      "oldAssetSHA256": "83a8bab45c06d90cb3f9e1e5a5c0f7b5a7c6a67d080f13bc86587fd4e0c78733",
+      "seamPositionKm": 8.112294243049471e-05,
+      "seamVelocityKmS": 3.7991778574269613e-10,
+      "seamToleranceKm": 0.01153710101874737,
+      "midpointLimitKm": 0.01153710101874737,
+      "sampleCount": 1009
+    },
+    "enceladus": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27602%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40699%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Enceladus (602) {source: sat441l}",
+      "sourceCenter": "Saturn (699) {source: sat441l}",
+      "rawSHA256": "532fb6592ce5df3f51e4d754ee7377578be5575562f3c7990dde6490c1875695",
+      "oldAssetSHA256": "83a8bab45c06d90cb3f9e1e5a5c0f7b5a7c6a67d080f13bc86587fd4e0c78733",
+      "seamPositionKm": 0.0001783953385178613,
+      "seamVelocityKmS": 9.424826258176037e-09,
+      "seamToleranceKm": 0.025251069236766226,
+      "midpointLimitKm": 0.0317652459693194,
+      "sampleCount": 1009
+    },
+    "triton": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27801%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40899%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Triton (801) {source: nep098_merged}",
+      "sourceCenter": "Neptune (899) {source: nep098_merged}",
+      "rawSHA256": "9f2f8e827f9fa94e27752a9a073756b7b96aba7eda2a0bef82e3b730ae471b52",
+      "oldAssetSHA256": "83a8bab45c06d90cb3f9e1e5a5c0f7b5a7c6a67d080f13bc86587fd4e0c78733",
+      "seamPositionKm": 6.22808457003564e-05,
+      "seamVelocityKmS": 7.707595953264491e-10,
+      "seamToleranceKm": 0.00888066935953134,
+      "midpointLimitKm": 0.00888066935953134,
+      "sampleCount": 1009
+    }
+  },
+  "assetSHA256": "12f948948836c708ed8332061ac32660903deea76e55373daa36a392b905f35a",
+  "limitations": [
+    "Jan 2 through Jan 16 2027 inclusive, UTC labels approximate TDB +69.184s; no extrapolation.",
+    "Independent Horizons half-node midpoint rows excluded from retained nodes; tested deviations are not absolute uncertainty.",
+    "Same source targets, centers, frame and kernels verified at seam. Existing prior cache unchanged; no real navigation or browser API access."
+  ]
+}

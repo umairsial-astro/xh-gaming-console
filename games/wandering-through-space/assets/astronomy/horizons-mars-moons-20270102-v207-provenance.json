@@ -1,0 +1,58 @@
+{
+  "schema": "xh-horizons-mars-moons-v180",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 mar099",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric Mars (499) body center; Ecliptic of J2000.0 ICRF; km and km/s",
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 720,
+  "startUTC": "2027-01-02T00:00:00+00:00",
+  "endUTC": "2027-01-16T00:00:00+00:00",
+  "startMs": 1798848000000,
+  "endMs": 1800057600000,
+  "holdoutMetrics": {
+    "phobos": {
+      "count": 1680,
+      "max3dKm": 0.020001381414972014,
+      "rms3dKm": 0.017856585751449067
+    },
+    "deimos": {
+      "count": 1680,
+      "max3dKm": 0.00018126461361322595,
+      "rms3dKm": 0.0001807550653110526
+    }
+  },
+  "count": 1681,
+  "products": {
+    "phobos": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27401%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40499%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%276+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Phobos (401) {source: mar099}",
+      "sourceCenter": "Mars (499) {source: mar099}",
+      "rawSHA256": "6d6e3c09bd2450535eb1500fc00df459eb706631b08522520d65a8f1744e8287",
+      "oldAssetSHA256": "4ad90f906ac421b28832f24ad5348f5cfaf99183d4c4293190d89c722553cd93",
+      "seamPositionKm": 3.031600984922254e-05,
+      "seamVelocityKmS": 6.910630587539788e-09,
+      "seamToleranceKm": 0.004374102889637532,
+      "midpointLimitKm": 0.06000799017415598,
+      "sampleCount": 1681
+    },
+    "deimos": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27402%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40499%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%276+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Deimos (402) {source: mar099}",
+      "sourceCenter": "Mars (499) {source: mar099}",
+      "rawSHA256": "500f605f0131f64d989c317f6f1228680cf49562e1749e1210f2ec2d8d9502bf",
+      "oldAssetSHA256": "4ad90f906ac421b28832f24ad5348f5cfaf99183d4c4293190d89c722553cd93",
+      "seamPositionKm": 1.91678244420497e-05,
+      "seamVelocityKmS": 1.1040545509707212e-09,
+      "seamToleranceKm": 0.002802375746216486,
+      "midpointLimitKm": 0.002802375746216486,
+      "sampleCount": 1681
+    }
+  },
+  "assetSHA256": "6818eb061ac41ce4c6bda661a4d28dded6bbc46a2084300da11934f143d50aaf",
+  "limitations": [
+    "Jan 2 through Jan 16 2027 inclusive, UTC labels approximate TDB +69.184s; no extrapolation.",
+    "Independent Horizons half-node midpoint rows excluded from retained nodes; tested deviations are not absolute uncertainty.",
+    "Same source targets, centers, frame and kernels verified at seam. Existing prior cache unchanged; no real navigation or browser API access."
+  ]
+}

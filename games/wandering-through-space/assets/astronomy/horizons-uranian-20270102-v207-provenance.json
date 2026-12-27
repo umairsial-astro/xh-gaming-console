@@ -1,0 +1,107 @@
+{
+  "schema": "xh-horizons-uranian-v184",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 ura184_merged",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric parent body centre (Uranus 799); Ecliptic of J2000.0 ICRF; km and km/s",
+  "utcToTdbApproxSec": 69.184,
+  "startUTC": "2027-01-02T00:00:00+00:00",
+  "endUTC": "2027-01-16T00:00:00+00:00",
+  "startMs": 1798848000000,
+  "endMs": 1800057600000,
+  "holdoutMetrics": {
+    "ariel": {
+      "count": 504,
+      "max3dKm": 0.011489188694264267,
+      "rms3dKm": 0.011433337278462193
+    },
+    "umbriel": {
+      "count": 504,
+      "max3dKm": 0.002243386680931378,
+      "rms3dKm": 0.0021749783688259764
+    },
+    "titania": {
+      "count": 504,
+      "max3dKm": 0.00019293992621143921,
+      "rms3dKm": 0.0001836277533025598
+    },
+    "oberon": {
+      "count": 504,
+      "max3dKm": 4.9108800118824526e-05,
+      "rms3dKm": 4.280888290573611e-05
+    },
+    "miranda": {
+      "count": 1008,
+      "max3dKm": 0.004975496093450542,
+      "rms3dKm": 0.004912543412126603
+    }
+  },
+  "products": {
+    "ariel": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27701%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Ariel (701) {source: ura184_merged}",
+      "sourceCenter": "Uranus (799) {source: ura184_merged}",
+      "rawSHA256": "cb659b86f4cb2873f0dea64d1da23888402ff389999c5eac7d7f034c92f375b3",
+      "oldAssetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+      "seamPositionKm": 7.817750808462131e-05,
+      "seamVelocityKmS": 2.2564969327401433e-09,
+      "seamToleranceKm": 0.01112186353586426,
+      "midpointLimitKm": 0.03449900770348619,
+      "sampleCount": 505
+    },
+    "umbriel": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27702%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Umbriel (702) {source: ura184_merged}",
+      "sourceCenter": "Uranus (799) {source: ura184_merged}",
+      "rawSHA256": "cfea8a5a5af29e960772d1744453004d20faed45f44cc29b1847e66f25368093",
+      "oldAssetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+      "seamPositionKm": 6.607815562814965e-05,
+      "seamVelocityKmS": 1.1571225496381135e-09,
+      "seamToleranceKm": 0.00941602193493466,
+      "midpointLimitKm": 0.00941602193493466,
+      "sampleCount": 505
+    },
+    "titania": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27703%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Titania (703) {source: ura184_merged}",
+      "sourceCenter": "Uranus (799) {source: ura184_merged}",
+      "rawSHA256": "8a56ba38746dd33ebf592daa18be3774c608e70032d689558b9a2a7229086565",
+      "oldAssetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+      "seamPositionKm": 5.173692805413981e-05,
+      "seamVelocityKmS": 4.325385205474567e-10,
+      "seamToleranceKm": 0.007394123858950607,
+      "midpointLimitKm": 0.007394123858950607,
+      "sampleCount": 505
+    },
+    "oberon": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27704%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Oberon (704) {source: ura184_merged}",
+      "sourceCenter": "Uranus (799) {source: ura184_merged}",
+      "rawSHA256": "768dacf6508116e97896272fb72d86dcf828132d2664afb46d38e396a5f584f1",
+      "oldAssetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+      "seamPositionKm": 4.478185064187069e-05,
+      "seamVelocityKmS": 2.422995917116891e-10,
+      "seamToleranceKm": 0.006413570085497304,
+      "midpointLimitKm": 0.006413570085497304,
+      "sampleCount": 505
+    },
+    "miranda": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27705%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461407.500800740905%27&STOP_TIME=%27JD2461421.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Miranda (705) {source: ura184_merged}",
+      "sourceCenter": "Uranus (799) {source: ura184_merged}",
+      "rawSHA256": "d0356f764b9a7fefcdb1299240657895e5b066adbb424763d70469ffb3bc30fb",
+      "oldAssetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+      "seamPositionKm": 9.484700399930307e-05,
+      "seamVelocityKmS": 4.883927719625533e-09,
+      "seamToleranceKm": 0.013472002571786839,
+      "midpointLimitKm": 0.014943797686028541,
+      "sampleCount": 1009
+    }
+  },
+  "assetSHA256": "f9ba4328493c4ad6b561123485627eb508f3fa56ae538bf3ff59dbd7afb7d9ed",
+  "limitations": [
+    "Jan 2 through Jan 16 2027 inclusive, UTC labels approximate TDB +69.184s; no extrapolation.",
+    "Independent Horizons half-node midpoint rows excluded from retained nodes; tested deviations are not absolute uncertainty.",
+    "Same source targets, centers, frame and kernels verified at seam. Existing prior cache unchanged; no real navigation or browser API access."
+  ]
+}

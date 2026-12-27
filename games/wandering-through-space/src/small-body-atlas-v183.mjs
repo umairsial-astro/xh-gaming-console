@@ -1,3 +1,5 @@
+import {extensionDate,extendedSmallPosition,extendedSmallInfo,prepareExtensionSmallBody} from './horizons-extension-cache-v207.mjs';
+export const prepareSmallBodySource=prepareExtensionSmallBody;
 // Educative on-demand catalogue only. No flight BODIES membership or route
 // selection; this module is loaded via the existing dynamic atlas import.
 import pack from '../assets/astronomy/horizons-small-bodies-20261226-v183.mjs';
@@ -8,8 +10,8 @@ if(N!==29||dt!==21600||pack.endMs-pack.startMs!==(N-1)*dt*1000)throw Error('Smal
 const decoded=new Map();
 function nodes(id){if(decoded.has(id))return decoded.get(id);const meta=pack.bodies[id],s=atob(meta.nodesB64),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);if(b.length!==N*6*8||b.length!==meta.bytes)throw Error('Small body source length mismatch');const view=new DataView(b.buffer),a=new Float64Array(N*6);for(let i=0;i<a.length;i++){a[i]=view.getFloat64(i*8,true);if(!Number.isFinite(a[i]))throw Error('Small body source invalid value');}decoded.set(id,a);return a;}
 export const hasSmallBodyReference=id=>ids.includes(id);
-export const isSmallBodyDate=ms=>Number.isFinite(ms)&&ms>=pack.startMs&&ms<=pack.endMs;
-export function smallBodyCenterKm(id,ms){if(!hasSmallBodyReference(id)||!isSmallBodyDate(ms))return null;const a=nodes(id),q=(ms-pack.startMs)/(dt*1000),i=Math.min(N-2,Math.floor(q)),u=q-i,u2=u*u,u3=u2*u,k=i*6,j=k+6;if(u===0)return [a[k],a[k+1],a[k+2]];if(u===1)return [a[j],a[j+1],a[j+2]];const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;return [0,1,2].map(n=>h00*a[k+n]+h10*dt*a[k+n+3]+h01*a[j+n]+h11*dt*a[j+n+3]);}
+export const isSmallBodyDate=ms=>Number.isFinite(ms)&&(ms>=pack.startMs&&ms<=pack.endMs||extensionDate(ms));
+export function smallBodyCenterKm(id,ms){if(!hasSmallBodyReference(id)||!isSmallBodyDate(ms))return null;if(ms>pack.endMs)return extendedSmallPosition(id,ms);const a=nodes(id),q=(ms-pack.startMs)/(dt*1000),i=Math.min(N-2,Math.floor(q)),u=q-i,u2=u*u,u3=u2*u,k=i*6,j=k+6;if(u===0)return [a[k],a[k+1],a[k+2]];if(u===1)return [a[j],a[j+1],a[j+2]];const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;return [0,1,2].map(n=>h00*a[k+n]+h10*dt*a[k+n+3]+h01*a[j+n]+h11*dt*a[j+n+3]);}
 export function smallBodyCenterAU(id,ms){const v=smallBodyCenterKm(id,ms);return v?v.map(x=>x*1000/AU_M):null;}
 const appearance={ceres:['Ceres','dwarf planet','Main asteroid belt','#c0b5a2'],vesta:['Vesta','asteroid','Main asteroid belt','#d2b59b'],pallas:['Pallas','asteroid','Main asteroid belt','#a6b9c1'],haumea:['Haumea','dwarf planet','Kuiper Belt','#dae0e3'],makemake:['Makemake','dwarf planet','Kuiper Belt','#ddac8e'],eris:['Eris','dwarf planet','Trans-Neptunian region','#d7dde2']};
 const numeric=x=>x!==null&&x!==''&&Number.isFinite(Number(x))?Number(x):null;
@@ -25,6 +27,7 @@ function facts(id){
 }
 export const SMALL_BODY_REFERENCES=Object.freeze(ids.map(facts));const byId=new Map(SMALL_BODY_REFERENCES.map(o=>[o.id,o]));
 export const smallBodyObject=id=>byId.get(id)||null;
-export function smallBodySourceSelection(id,ms){const object=smallBodyObject(id);if(!object||!Number.isFinite(ms)||Math.abs(ms)>8640000000000000)return null;const v=smallBodyCenterKm(id,ms),source=pack.bodies[id],xyz=v?v.map(x=>x*1000):null,info=v?{source:pack.source,retrievedKernel:source.kernel,maxTestedMidpointDeviationKm:pack.holdoutMetrics[id].max3dKm,validFrom:SMALL_BODY_SOURCE.startUTC,validUntil:SMALL_BODY_SOURCE.endUTC,referenceOnly:true,live:false,accuracyStatement:'Tested numerical midpoint interpolation deviation; absolute position uncertainty not supplied by this vector table.'}:null;
+export function smallBodySourceSelection(id,ms){const object=smallBodyObject(id);if(!object||!Number.isFinite(ms)||Math.abs(ms)>8640000000000000)return null;const v=smallBodyCenterKm(id,ms),source=pack.bodies[id],xyz=v?v.map(x=>x*1000):null,oldInfo=v?{source:pack.source,retrievedKernel:source.kernel,maxTestedMidpointDeviationKm:pack.holdoutMetrics[id].max3dKm,validFrom:SMALL_BODY_SOURCE.startUTC,validUntil:SMALL_BODY_SOURCE.endUTC,referenceOnly:true,live:false,provenanceAsset:'horizons-small-bodies-20261226-provenance.json',accuracyStatement:'Tested numerical midpoint interpolation deviation; absolute position uncertainty not supplied by this vector table.'}:null;
+ const info=v&&ms>pack.endMs?extendedSmallInfo(id,ms):oldInfo;
  return {id,object,layer:'solar',xyz,distanceM:xyz?Math.hypot(...xyz):null,unit:'AU',frame:pack.frame,epoch:new Date(ms).toISOString(),referenceOnly:true,ephemerisSource:v?'horizons-dated':'unavailable-dated',sourceInfo:info};
 }

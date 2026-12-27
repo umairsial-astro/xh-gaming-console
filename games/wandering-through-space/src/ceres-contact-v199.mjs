@@ -8,7 +8,8 @@ const fmt=n=>finite(n)?n.toLocaleString('en-US',{maximumFractionDigits:6}):'—'
 export function ceresReferenceEpoch(f){const s=gameCelestialSource(f,'mars');return s.bodySource==='dated-horizons'&&s.epochUTC?Date.parse(s.epochUTC):null;}
 export async function readCeresReference(f){
  const epoch=ceresReferenceEpoch(f);if(!finite(epoch))return null;
- const {smallBodySourceSelection,SMALL_BODY_SOURCE}=await import('./small-body-atlas-v183.mjs');
+ const {smallBodySourceSelection,SMALL_BODY_SOURCE,prepareSmallBodySource}=await import('./small-body-atlas-v183.mjs');
+ await prepareSmallBodySource(epoch);if(ceresReferenceEpoch(f)!==epoch)return null;
  const r=smallBodySourceSelection('ceres',epoch);if(!r?.xyz||r.ephemerisSource!=='horizons-dated'||!finite(r.object.diameterKm))return null;
  return Object.freeze({id:'ceres',name:r.object.name,epochMs:epoch,centreKm:Object.freeze(r.xyz.map(n=>n/1000)),diameterKm:r.object.diameterKm,diameterSigmaKm:r.object.diameterSigmaKm,sizeRef:r.object.sizeRef,source:SMALL_BODY_SOURCE.source,sourceURL:SMALL_BODY_SOURCE.sourceURL,sourceInfo:r.sourceInfo,frame:SMALL_BODY_SOURCE.frame,sourceLicense:SMALL_BODY_SOURCE.license});
 }
