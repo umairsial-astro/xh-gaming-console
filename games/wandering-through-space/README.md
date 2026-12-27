@@ -177,6 +177,8 @@ The CPU renderer also conservatively rejects interior triangles only when all co
 ### 0.10.52.4 quieter suit breathing
 Original suit breath audible gain reduced by about 10 dB, including movement-dependent and initial playback. Same original waveform, gait-linked cadence, master volume, sound mute, pause and resume behavior. Actual device listening remains subjective.
 
-### 0.10.53.0 · Astra flight computer and crew decks
+### 0.10.54.0 · Astra bridge computers and connected crew access
 
-Open the flight computer with N at the pilot seat or the crew hall with H while walking on Astra. Touch controls are also available. See the [controls, simulation limits and release checklist](docs/ASTRA-EXPANSION.md).
+Walk to the Navigation 01 desk and press E, or use the nearby touch interaction. At the pilot seat, press N or focus the physical MAIN screen and tap its upper strip. The computer accepts a catalog destination, cruise speed and simulated warp; its trajectory, ETA and distance flown remain available after arrival. Local throttle, precision and cruise are available inside the pilot computer.
+
+Follow the bridge signs through Hatch 03 to reach the crew access doors. The hall shortcut button and H shortcut have been removed. Crew cabins preserve their saved location and issued equipment. See the [interior route, controls, simulation limits and verification record](docs/ASTRA-EXPANSION.md).

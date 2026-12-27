@@ -1,8 +1,24 @@
+import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
+import {setAstraSpeedScale,setAstraCruiseHold,toggleAstraPrecision} from './astra-pilot-state-v127.mjs';
+import {pickAstraDisplay} from './astra-display-inspect-v155.mjs';
+
+// The native bench sits opposite the pilot seat at (12, 2.3).
+export function atNavDesk(w){
+ const m=w.m,c=m.carrierVisit;
+ return !!(c?.mode==='carrier'&&isCarrierVisit(m)&&!m.astraFlight?.active&&
+  w._carrierView?.deck&&c.z>=.55&&c.z<=1.65&&Math.abs(c.x-12)<=1.32);
+}
 export function bindTerminal(w){
- const button=document.getElementById('astra-nav');
- if(!button)return;
+ const available=()=>!w.disposed&&!w.overlay&&!w.root?.hidden&&!document.hidden&&
+  !!w._carrierView?.deck&&(w.activeAstra?.()||atNavDesk(w));
  async function open(){
-  if(w.disposed||w.overlay||!w.activeAstra?.()||!w._carrierView?.deck)return;
+  if(!available())return;
+  const pilot=w.activeAstra?.()?{
+   scale:value=>setAstraSpeedScale(w.m,value),
+   precision:()=>toggleAstraPrecision(w.m),
+   cruise:()=>{setAstraCruiseHold(w.m,true);w.updateHUD();},
+   expedition:()=>document.getElementById('expedition-open')?.click()
+  }:null;
   w.release();w.overlay='navigation';w.audio?.update(0,{paused:true});
   if(document.pointerLockElement)document.exitPointerLock?.();
   w.updateHUD();
@@ -16,14 +32,20 @@ export function bindTerminal(w){
   try{
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
-    close=await openNavigation({mission:w.m,onClose:resume});
+    close=await openNavigation({mission:w.m,onClose:resume,pilot});
     if(typeof close==='function')w.handlers.signal.addEventListener('abort',close,{once:true});
    }
   }catch(err){console.error(err);resume();w.onNotice('Flight computer unavailable. Retry from the pilot seat.');}
  }
- w.listen(button,'click',open);
+ w.openFlightDesk=open;
+ if(w.stage?.host)w.listen(w.stage.host,'pointerdown',e=>{
+  if(w._astraDisplayFocus==='MAIN'&&pickAstraDisplay(w,e,true)==='MAIN'){
+   e.preventDefault();e.stopImmediatePropagation();open();
+  }
+ },{capture:true});
  w.listen(window,'keydown',e=>{
-  if(e.code==='KeyN'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target?.matches?.('select,input,textarea'))open();
+  if(e.code!=='KeyN'||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target?.isContentEditable||e.target?.matches?.('select,input,textarea')||!available())return;
+  e.preventDefault();e.stopImmediatePropagation();return open();
  });
 
 }

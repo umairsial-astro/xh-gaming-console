@@ -1,3 +1,6 @@
+import {flightPlan,drawTrajectory,etaLabel} from './flight-plan-v166.mjs';
+import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
 import {astraPosition,astraStatus} from './astra-pilot-state-v127.mjs';
@@ -6,7 +9,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n
 function panel(parent,name,w,h,{horizontal=false}={}){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d');if(!ctx)return null;const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const material=new T.MeshBasicMaterial({name:'Live bridge display / '+name,map,color:0xffffff,side:T.FrontSide,toneMapped:false});const mesh=new T.Mesh(new T.PlaneGeometry(w,h),material);mesh.name=name;mesh.position.z=.002;if(horizontal){mesh.rotation.x=-Math.PI/2;mesh.position.z=0;mesh.position.y=.002;}parent.add(mesh);return{mesh,ctx,map,key:''};}
 export async function loadAstraBridgeConsole({fetchImpl=globalThis.fetch}={}){if(!bytesPromise)bytesPromise=fetchImpl(url.href).then(r=>{if(!r.ok)throw Error('Native bridge console unavailable');return r.arrayBuffer();}).catch(e=>{bytesPromise=null;throw e;});const gltf=await new GLTFLoader().parseAsync(await bytesPromise,''),root=gltf.scene.getObjectByName('ASTRA_BRIDGE_CONSOLE');if(!root)throw Error('Missing original bridge console');root.name=ROOT_NAME;let tris=0;root.traverse(o=>{if(o.isMesh){tris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;o.castShadow=o.receiveShadow=true;}});
  const specs=[['MAIN',.91,.405],['DOCK',.52,.312],['CREW',.52,.312]],screens={};for(const [id,w,h] of specs){const a=root.getObjectByName('DISPLAY_'+id);if(!a)throw Error('Missing bridge display anchor '+id);screens[id]=panel(a,'Bridge live '+id,w,h);}
- const plaque=root.getObjectByName('LABEL_STATUS');if(plaque){const d=panel(plaque,'Bridge read-only information plaque',.53,.045,{horizontal:true});if(d){d.ctx.fillStyle='#182426';d.ctx.fillRect(0,0,512,256);d.ctx.fillStyle='#e8efe8';d.ctx.font='bold 44px system-ui';d.ctx.textAlign='center';d.ctx.fillText('STATUS ONLY · PILOT SEAT OPPOSITE',256,151,500);d.map.needsUpdate=true;}}
+ const plaque=root.getObjectByName('LABEL_STATUS');if(plaque){const d=panel(plaque,'Navigation desk identification',.53,.045,{horizontal:true});if(d){d.ctx.fillStyle='#182426';d.ctx.fillRect(0,0,512,256);d.ctx.fillStyle='#e8efe8';d.ctx.font='bold 44px system-ui';d.ctx.textAlign='center';d.ctx.fillText('NAV 01   /   FLIGHT COMPUTER   ·   E',256,151,500);d.map.needsUpdate=true;}}
  const lamps={};for(const id of ['DOCK','AUTH','ACTIVE']){const a=root.getObjectByName('LAMP_'+id);if(!a)throw Error('Missing source annunciator '+id);let lens;a.traverse(o=>{if(o.isMesh&&/status trim teal|signal amber/i.test(o.material?.name))lens=o;});if(lens){lens.material=lens.material.clone();lamps[id]=lens;}}
  return {root,screens,lamps,tris,last:''};}
 function statusSign(control,failed=false){let rec=control.userData.bridgeSign;if(!rec){if(typeof document==='undefined')return;const g=new T.Group();g.name=SIGN_NAME;g.position.set(12,1.38,2.86);g.rotation.y=Math.PI;control.add(g);const d=panel(g,'Native source availability only',.80,.25);if(!d){g.removeFromParent();return;}rec={group:g,...d};control.userData.bridgeSign=rec;}
@@ -17,10 +20,32 @@ export function attachAstraBridgeConsole(deck,rec){const s=deck?.userData.astra,
 function draw(d,header,main,lines,{accent='#9dd8ce'}={}){if(!d?.ctx)return;const key=[header,main,...lines,accent].join('|');if(d.key===key)return;d.key=key;const g=d.ctx;g.fillStyle='#101d22';g.fillRect(0,0,512,256);g.strokeStyle='#45696e';g.lineWidth=2;g.strokeRect(6,6,500,244);g.fillStyle=accent;g.font='bold 29px system-ui';g.fillText(header,16,39,480);g.fillStyle='#e7f1ee';g.font='bold 45px monospace';g.fillText(main,16,101,480);g.font='bold 26px monospace';for(let i=0;i<Math.min(3,lines.length);i++){g.fillStyle=i===2?'#92b4b4':'#ccdeda';g.fillText(lines[i],16,144+i*41,480);}d.map.needsUpdate=true;}
 function lamp(o,active,tint){if(!o)return;o.material.color.set(active?tint:0x34464a);o.material.emissive.set(active?tint:0);o.material.emissiveIntensity=active?.70:0;}
 export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridgeConsole;if(!rec||!m)return false;const q=astraStatus(m),pos=astraPosition(m),v=m.carrierVisit,auth=m.vehicleControl?.bridgeAuthorized===true,docked=m.vehicleControl?.docked===true,active=q?.active===true,speed=q?Math.round(q.speedGameMps*3.6):0,mode=active?(q.boost?'BOOST':q.precision?'PRECISION':'CRUISE'):auth?'AUTHORIZED':'CREW MODE',energy=q?Math.round(q.energyPercent):null;
- const key=[pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
- draw(rec.screens.MAIN,'ASTRA / LOCAL GAME FRAME',speed+' KM/H GAME',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
+ const f=m.astraNavigation;
+ // Keep the completed course on the physical display while station keeping.
+ // Phase and distance also invalidate a frozen route clock on arrival or restore.
+ const nav=!!(f?.route||f?.lock)&&validFlight(f,id=>BODIES.find(b=>b.id===id));
+ const navKey=nav?[f.target,f.lock||'',f.phase,Math.floor((f.route?.t||0)*4),Math.round(f.coveredKm||0),f.speed||0,f.warp||1].join('/') : '';
+ const key=[navKey,pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
+ if(nav&&rec.screens.MAIN?.ctx?.drawImage){
+  const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,positionKm(body.id));
+  if(!rec.plot){
+   const c=document.createElement('canvas');c.width=480;c.height=90;
+   rec.plot=c.getContext('2d');
+  }
+  const d=rec.screens.MAIN,g=d.ctx;
+  d.key='';g.fillStyle='#091a23';g.fillRect(0,0,512,256);
+  g.fillStyle='#9dd8ce';g.font='bold 22px monospace';
+  g.fillText(active?'NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',14,26,480);
+  g.fillStyle='#ffd76f';g.font='bold 27px monospace';
+  g.fillText(body.name.toUpperCase()+'   ETA '+etaLabel(plan.etaSeconds),14,58,480);
+  if(rec.plot){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
+  g.fillStyle='#bcf1ee';g.font='bold 27px monospace';
+  g.fillText('FLOWN '+Math.round(plan.coveredKm).toLocaleString('en')+' KM',14,196,480);
+  g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  WARP ×'+(f.warp||1),14,235,480);
+  d.map.needsUpdate=true;
+ }else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
  draw(rec.screens.DOCK,'SURVEYOR / DOCK',docked?'DOCKED':'NOT DOCKED',['HATCH '+Math.round((v?.hatch||0)*100)+'%','STEPS '+Math.round((v?.stairs||0)*100)+'%','RETURN ANCHOR PRESERVED']);
- draw(rec.screens.CREW,'BRIDGE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S · A/D · SPACE/SHIFT':auth?'PILOT STATION ACTIVE':'PILOT SEAT OPPOSITE','STATUS DESK / READ ONLY'],{accent:auth?'#a9dcd0':'#e8b47c'});
+ draw(rec.screens.CREW,'BRIDGE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S · A/D · SPACE/SHIFT':auth?'PILOT STATION ACTIVE':'PILOT SEAT OPPOSITE',active?'N · FLIGHT COMPUTER':'E · OPEN NAVIGATION'],{accent:auth?'#a9dcd0':'#e8b47c'});
  lamp(rec.lamps.DOCK,docked,0x6ecdb7);lamp(rec.lamps.AUTH,auth,0xe6b56e);lamp(rec.lamps.ACTIVE,active,0x79e0d1);
  deck.userData.bridgeTelemetry={positionM:pos.map(Math.round),speedGameKmh:speed,energyPercent:energy,mode,docked,authorized:auth,active};return true;}
 export function syncAstraBridgeConsole(deck,m,{near=false,fetchImpl=globalThis.fetch,clock=performance.now(),isDisposed=()=>false}={}){const s=deck?.userData.astra,control=s?.loaded.get('control');if(!control||s.disposed||isDisposed())return null;if(deck.userData.bridgeConsole){updateAstraBridgeConsole(deck,m);return deck.userData.bridgeConsole;}if(!near||deck.userData.bridgePending||clock<(deck.userData.bridgeRetryAt||0))return null;

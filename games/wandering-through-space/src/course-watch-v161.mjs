@@ -1,3 +1,4 @@
+import {etaLabel} from './flight-plan-v166.mjs';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {contacts,validFlight} from './navigation-flight-v160.mjs';
 import {AU_M,LY_M} from './astro-catalog-v105.mjs';
@@ -46,9 +47,9 @@ export function watchSnapshot(f,ms){
  const rows=contacts(f,BODIES,id=>positionKm(id,ms));
  const selected=rows.find(row=>row.body.id===f.target);
  const detour=typeof f.phase==='string'&&f.phase.startsWith('Avoiding ');
- const phase=f.route?(detour?'Detour':f.route.t<f.route.duration/2?'Boost':'Retro burn')
+ const phase=f.route?(detour?'Detour':f.speed?'Cruise':f.route.t<f.route.duration/2?'Boost':'Retro burn')
                      :(f.phase==='Clearance hold'?'Clearance hold':'Station keeping');
- const eta=f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'';
+ const eta=f.route?' · '+etaLabel(f.route.duration-f.route.t):'';
  return {rows,selected,phase:phase+eta,progress:f.route?f.route.t/f.route.duration:1};
 }
 
