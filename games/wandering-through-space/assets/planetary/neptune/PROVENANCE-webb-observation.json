@@ -1,0 +1,26 @@
+{
+  "id": "weic2214a",
+  "file": "webb-weic2214a.webp",
+  "observed": "2022-07-12",
+  "release": "2022-09-21",
+  "dimensions": [
+    1680,
+    1120
+  ],
+  "source": "https://esawebb.org/images/weic2214a/",
+  "download": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/09/STScI-01GCVNDSA55PFHD0JP3JSEKAZ1.png?fit=clip&h=1120&w=1680",
+  "nasa": "https://science.nasa.gov/asset/webb/neptune-close-up-nircam/",
+  "credit": "NASA, ESA, CSA, and STScI",
+  "processing": "Joseph DePasquale (STScI), Naomi Rowe-Gurney (NASA-GSFC)",
+  "imageProcessing": "Official NASA 1680\u00d71120 RGB PNG (SHA256 712e4176fe26cd9fb9ed4ef02f16ce918437ebe17a7e84e13db39c9258a8d1d0), WebP quality90 compression only, no crop, orientation or color alteration. ESA download links returned a different 1059\u00d71059 wide image; rejected during validation and not used.",
+  "filterColor": {
+    "F140M": "blue",
+    "F210M": "green",
+    "F300M": "orange",
+    "F460M": "red"
+  },
+  "sha256": "a9106b107f8cc7b970f8a32b1d442ac20311a9844ae61433dbd43dbf76406661",
+  "bytes": 60530,
+  "license": "CC BY 4.0 ESA/Webb image reuse terms https://esawebb.org/copyright/ ; exact caption credit and source link; NASA source processing credit retained. No endorsement.",
+  "meaning": "Fixed historical assigned-color near-infrared image, not visible-light color, live weather, observed unseen hemisphere, globally mapped texture, true scale display or landable surface."
+}

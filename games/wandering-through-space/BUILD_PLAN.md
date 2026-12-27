@@ -235,3 +235,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 
 - PASS actual native Saturn ring geometry and radial source texture transparency, CPU orbit background blend and GPU uniform setup, lazy historical portrait and no landing affordance. Source policy, date, opacity approximations and attribution recorded; no live weather or planet-wide measured cloud map claimed.
 - PASS actual original 71-joint Antropik final camera wrapper: old eye behind measured corridor surfaces in 302 tested source frames; new minimum observed clearance 0.369m in these tests, local helmet/eye transform and camera orientation preserved. Center passage, other carrier modes and third-person unaffected; original save and controller bytes unchanged. Live .55.11 still reproduced wall clipping, so .55.12 requires a fresh real browser re-test.
+
+### 0.10.55.13 targeted checks (pre-deploy)
+
+- PASS actual native Three.js visual handoff: old source eligibility/transform/geometry defect reproduced at 701→699 m. Live source clone synchronization retains terrain identity, never disposes source-owned resources; fade, reentry and unavailable-source fallback pass.
+- PASS fresh and legacy local Mars scene warning and shared game warning context: active route, Saturn arrival and remote manual return suppressed, local manual scene retained; state byte-identical. Audio and HUD use the same helper. This is a presentation boundary, not an actual atmosphere or trajectory model.
+- PASS actual native navigation fixture restores recorded explicitly accelerated active course (blank Auto or speed+multiplier), direct active pace and safe 1× inactive default; no mission state mutation.
+- PASS exact Uranus and Neptune historical Webb image data, native source-fit CPU preview across desktop and portrait dimensions, fixed orientation, zoom, missing-source handling and no fabricated substitute. Actual field guide registry/dispatch and optional lazy console references checked; no solid-surface affordance or live weather.

@@ -1,0 +1,26 @@
+{
+  "id": "weic2332a",
+  "file": "webb-weic2332a.jpg",
+  "observed": "2023-09-04",
+  "release": "2023-12-18",
+  "dimensions": [
+    566,
+    409
+  ],
+  "source": "https://esawebb.org/images/weic2332a/",
+  "download": "https://cdn.esawebb.org/archives/images/large/weic2332a.jpg",
+  "nasa": "https://science.nasa.gov/asset/webb/uranus-close-up-nircam-image/",
+  "credit": "NASA, ESA, CSA, STScI",
+  "processing": "Alyssa Pagan, Macarena Garcia Marin (STScI)",
+  "imageProcessing": "Official ESA/Webb Large JPEG retained byte-identical.",
+  "filterColor": {
+    "F140M": "blue",
+    "F210M": "cyan",
+    "F300M": "yellow",
+    "F460M": "orange"
+  },
+  "sha256": "dd05943d8e1c98c7606b1a941154986c481fe6309f73608aa2a3d53b22e016c6",
+  "bytes": 66753,
+  "license": "CC BY 4.0 ESA/Webb image reuse terms https://esawebb.org/copyright/ ; exact caption credit and source link; NASA source processing credit retained. No endorsement.",
+  "meaning": "Fixed historical assigned-color near-infrared image, not visible-light color, live weather, observed unseen hemisphere, globally mapped texture, true scale display or landable surface."
+}

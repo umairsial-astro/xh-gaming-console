@@ -233,3 +233,13 @@ Gale's previously visual-only surrounding registered 12 m source now supports wa
 Saturn's existing native ring mesh now uses an educational radial appearance derived from Cassini PIA11142, with documented approximate radial alignment and representative transparency. The original reconstructed cloud globe remains unchanged and explicitly distinguished from historical imagery. The 6 October 2004 NASA/JPL/SSI PIA06193 portrait is available separately in the Saturn navigation details and lazy-loaded when selected. No Saturn solid-surface deployment is offered. CPU and GPU ring materials use the source radial appearance, with original source fallback on failure.
 
 Astra's native animated Antropik helmet stage previously overwrote the transit eye correction after camera placement. The final render-only correction now keeps the original animated eye and visor aligned inside the source corridor. Gameplay position, collision and saved state are unchanged.
+
+### 0.10.55.13 · Source handoff continuity and local warning context
+
+The low-altitude Mars visual handoff now tracks current nearby visible source assets when eligibility, position or source geometry changes without requiring a terrain LOD rebuild. Borrowed assets are released when the handoff fades, and the current sources are reacquired on return. Render meshes only; collision, vehicle controls, settings and saved mission state are unchanged.
+
+The old Mars-local fictional Astra guard warning is no longer presented while an autopilot course is active, at another destination, or away from the local staging scene. It remains available for the original local Mars game controls; it is not an atmospheric prediction.
+
+The active navigation computer now restores the selected recorded demo speed and multiplier when reopened during a course; fresh or completed courses continue to default to explicit game-scale 1× rather than silently compressing future travel.
+
+Uranus and Neptune have separate authentic historical NASA/ESA/CSA/STScI Webb near-infrared observations in Options → Object & Equipment Library and optional navigation details. The original fixed source image is zoomable, not falsely rotatable or mapped over unobserved hemispheres. The assigned-color infrared observations, dates, credits, and CC BY 4.0 source reuse are documented. Existing reconstructed orbital models are unchanged; neither planet is offered as solid landable terrain or described as live weather.

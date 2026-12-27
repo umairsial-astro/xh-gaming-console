@@ -1108,6 +1108,11 @@
           "path": "games/wandering-through-space/assets/planetary/uranus/uranus-clouds-2k.jpg",
           "bytes": 96990
         },
+        "historicalObservation": {
+          "path": "games/wandering-through-space/assets/planetary/uranus/webb-weic2332a.jpg",
+          "bytes": 66753,
+          "meaning": "Fixed historical Webb assigned-color near-infrared photograph; no global texture or live weather"
+        },
         "editableSources": [
           {
             "path": "games/wandering-through-space/assets/planetary/uranus/uranus.blend",
@@ -1115,6 +1120,10 @@
           }
         ],
         "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/uranus/PROVENANCE-webb-observation.json",
+            "bytes": 1128
+          },
           {
             "path": "games/wandering-through-space/assets/planetary/uranus/README.md",
             "bytes": 6281
@@ -1172,6 +1181,11 @@
       ],
       "primaryReferences": [
         {
+          "title": "Historical Webb NIRCam fixed observation",
+          "url": "https://science.nasa.gov/asset/webb/uranus-close-up-nircam-image/",
+          "role": "Separate source photograph, assigned infrared colors and dated exposure; not mapped atmospheric texture."
+        },
+        {
           "title": "NASA Uranus fact sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
           "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
@@ -1223,6 +1237,11 @@
           "path": "games/wandering-through-space/assets/planetary/neptune/neptune-clouds-2k.jpg",
           "bytes": 244115
         },
+        "historicalObservation": {
+          "path": "games/wandering-through-space/assets/planetary/neptune/webb-weic2214a.webp",
+          "bytes": 60530,
+          "meaning": "Fixed historical Webb assigned-color near-infrared photograph; no global texture or live weather"
+        },
         "editableSources": [
           {
             "path": "games/wandering-through-space/assets/planetary/neptune/neptune.blend",
@@ -1230,6 +1249,10 @@
           }
         ],
         "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/PROVENANCE-webb-observation.json",
+            "bytes": 1472
+          },
           {
             "path": "games/wandering-through-space/assets/planetary/neptune/ATTRIBUTION.md",
             "bytes": 1376
@@ -1284,6 +1307,11 @@
         }
       ],
       "primaryReferences": [
+        {
+          "title": "Historical Webb NIRCam fixed observation",
+          "url": "https://science.nasa.gov/asset/webb/neptune-close-up-nircam/",
+          "role": "Separate source photograph, assigned infrared colors and dated exposure; not mapped atmospheric texture."
+        },
         {
           "title": "NASA Neptune fact sheet",
           "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",

@@ -16,6 +16,7 @@ import {earthTexture} from './render-stage-v051.mjs';
 import {decodeGeology} from './astra-geology-art-v117.mjs';
 import GEOLOGY from '../assets/geology/catalog.mjs';
 import {JUPITER_GUIDE,loadJupiterGuideGlobe,disposeGuideNativeGlobe} from './field-guide-jupiter-v174.mjs';
+import {WEBB_GUIDE_OBJECTS,webbGuideReference,loadWebbIceGiantPlate,disposeWebbIceGiantPlate,frameWebbIceGiantPlate} from './ice-giant-webb-v179.mjs';
 
 const machineCopy={
  electrical:['Reads current cabin electrical reserve. A fictional diagnostic cycle consumes 0.2 percentage points of the existing power resource; no real circuit parameters are claimed.',['Power rack and switches','Sliding service drawer','Diagnostic handle and display']],
@@ -53,7 +54,7 @@ export const OBJECTS=Object.freeze(previous.map(p=>{
   copy.links=[['CC BY 4.0 license','https://creativecommons.org/licenses/by/4.0/']];
  }
  return copy;
-}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE));
+}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE,WEBB_GUIDE_OBJECTS));
 export const modelGroup=grouping;
 export function filterObjects(query='',group='all'){const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return OBJECTS.filter(o=>(group==='all'||grouping(o)===group)&&terms.every(t=>[o.name,o.category,o.text,o.source].join(' ').toLowerCase().includes(t)));}
 async function loadRock(id,software,quality){const def=GEOLOGY[id],lod=software||quality==='low'?'low':'high',g=decodeGeology((await import('../assets/geology/'+id+'-'+lod+'.mjs')).default),m=new T.MeshStandardMaterial({color:def.texture==='oxide'?0xbfa68e:def.texture==='crust'?0xdbc1a4:0xbdb1a1,roughness:.94});if(typeof Image!=='undefined'){const tex=async(kind)=>{const {default:src}=await import('../assets/geology/'+def.texture+'-'+kind+'.mjs');const t=await new T.TextureLoader().loadAsync(src);t.colorSpace=kind==='color'?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;};try{const [color,normal,rough]=await Promise.allSettled([tex('color'),tex('normal'),tex('rough')]);if(color.status==='fulfilled'){m.map=color.value;m.color.set(0xffffff);}if(normal.status==='fulfilled'){m.normalMap=normal.value;m.normalScale.set(.64,.64);}if(rough.status==='fulfilled')m.roughnessMap=rough.value;m.needsUpdate=true;}catch{}}const mesh=new T.Mesh(g,m);mesh.name=names[id];return mesh;}
@@ -68,6 +69,7 @@ function openDeckPreview(root){
 export async function loadGuideModel(spec,{software=false,quality='balanced',variant='exterior',planets}={}){
  const low=software||quality==='low';
  if(spec.id===JUPITER_GUIDE.id)return loadJupiterGuideGlobe();
+ if(spec.fixedPlate)return loadWebbIceGiantPlate(spec);
  if(spec.id==='astronaut')return loadUserAstronaut({software:low});
  if(spec.id==='ship')return loadJazooneShip(low);
  if(spec.id==='rover')return loadSEV({software:low});
@@ -89,7 +91,7 @@ export async function loadGuideModel(spec,{software=false,quality='balanced',var
  if(spec.id==='blackhole')return makeBlackHole();
  return null;
 }
-function disposeModel(model){if(!model)return;if(disposeGuideNativeGlobe(model))return;if(model.userData.astra){disposeAstraCarrierDeck(model);model.removeFromParent();}else{model.removeFromParent();clearScene(model);}}
+function disposeModel(model){if(!model)return;if(disposeGuideNativeGlobe(model)||disposeWebbIceGiantPlate(model))return;if(model.userData.astra){disposeAstraCarrierDeck(model);model.removeFromParent();}else{model.removeFromParent();clearScene(model);}}
 function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
 const $=id=>document.getElementById(id);
 function link(label,url){const a=node('a','provenance',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
@@ -104,7 +106,7 @@ function studioEnvironment(renderer){
  }catch{return null;}
 }
 function modelInfo(spec,model){
- if(['planet','mars-observed','moon-observed','blackhole',JUPITER_GUIDE.id].includes(spec.id))return null;
+ if(spec.fixedPlate||['planet','mars-observed','moon-observed','blackhole',JUPITER_GUIDE.id].includes(spec.id))return null;
  const b=new T.Box3().setFromObject(model),q=b.getSize(new T.Vector3());
  if(!q.toArray().every(v=>Number.isFinite(v)&&v>=0))return null;
  let tris=0;(spec.id==='hab'?model.traverseVisible.bind(model):model.traverse.bind(model))(o=>{if(o.isMesh&&o.geometry){tris+=Math.round((o.geometry.index?.count||o.geometry.attributes.position?.count||0)/3);}});
@@ -119,6 +121,7 @@ export class ModelGuide{
   this.lights=new T.Group();this.lights.name='neutral studio lighting';this.lights.add(new T.HemisphereLight(0xf1f5ff,0x4d4b47,1.4));
   for(const [x,y,z,c,intensity] of [[-6,9,5,0xfff4de,2.7],[4,5,7,0xe6f0ff,1.3],[3,4,-7,0xdbe7ff,2.0]]){const l=new T.DirectionalLight(c,intensity);l.position.set(x,y,z);this.lights.add(l);}this.scene.add(this.lights);
   this.status=node('div','guide-loading','Loading actual model…');this.status.setAttribute('role','status');host.append(this.status);
+  this.photoCredit=node('div','guide-photo-credit');this.photoCredit.hidden=true;Object.assign(this.photoCredit.style,{position:'absolute',left:'4px',right:'4px',bottom:'4px',zIndex:'3',background:'#111d',color:'#fff',padding:'5px 7px',font:'11px/1.3 system-ui',textAlign:'center'});host.append(this.photoCredit);
   this.nav=node('aside','guide-navigation');this.nav.setAttribute('aria-label','Model library navigation');buttons.parentNode.insertBefore(this.nav,buttons);this.nav.append(buttons);
   const toolbar=node('div','guide-filter');const lab=node('label','guide-filter-label','Find a model');this.search=node('input','guide-search');this.search.type='search';this.search.placeholder='Search models';this.search.setAttribute('aria-label','Search models');lab.append(this.search);toolbar.append(lab);
   const glab=node('label','guide-filter-label','Category');this.category=node('select','guide-category');this.category.setAttribute('aria-label','Model category');for(const [value,label] of [['all','All models'],...Array.from(new Set(OBJECTS.map(grouping))).map(x=>[x,x])]){const o=node('option','',label);o.value=value;this.category.append(o);}glab.append(this.category);toolbar.append(glab);this.count=node('div','guide-count');this.count.setAttribute('aria-live','polite');toolbar.append(this.count);this.nav.insertBefore(toolbar,buttons);
@@ -128,11 +131,11 @@ export class ModelGuide{
   this.extra=node('div','guide-extra-tools');const tools=info.querySelector('.model-tools');tools.insertAdjacentElement('afterend',this.extra);
   this.bind(this.search,'input',()=>this.applyFilters());this.bind(this.category,'change',()=>this.applyFilters());
   this.bind(buttons,'keydown',e=>{if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;const list=this.visible.map(o=>this.rows.get(o.id));if(!list.length)return;e.preventDefault();let i=list.indexOf(document.activeElement);i=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;list[i].focus();});
-  this.pointers=new Map();this.bind(host,'pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;if(e.target===this.status||this.status.contains(e.target))return;this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});host.setPointerCapture?.(e.pointerId);});
-  this.bind(host,'pointermove',e=>{if(!this.pointers.has(e.pointerId))return;const old=this.pointers.get(e.pointerId);if(this.pointers.size===2){const other=[...this.pointers.entries()].find(([k])=>k!==e.pointerId)?.[1];const a=Math.hypot(old.x-other.x,old.y-other.y),b=Math.hypot(e.clientX-other.x,e.clientY-other.y);if(a>10&&b>10)this.zoom=clamp(this.zoom*a/b,.42,2.2);}else{this.yaw+=(e.clientX-old.x)*.009;this.pitch=clamp(this.pitch+(e.clientY-old.y)*.008,-1.30,1.30);}this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});this.draw();});
+  this.pointers=new Map();this.bind(host,'pointerdown',e=>{if(e.button!==0&&e.pointerType==='mouse')return;if(e.target===this.status||this.status.contains(e.target)||this.photoCredit.contains(e.target))return;this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});host.setPointerCapture?.(e.pointerId);});
+  this.bind(host,'pointermove',e=>{if(!this.pointers.has(e.pointerId))return;const old=this.pointers.get(e.pointerId);if(this.pointers.size===2){const other=[...this.pointers.entries()].find(([k])=>k!==e.pointerId)?.[1];const a=Math.hypot(old.x-other.x,old.y-other.y),b=Math.hypot(e.clientX-other.x,e.clientY-other.y);if(a>10&&b>10)this.zoom=clamp(this.zoom*a/b,.42,2.2);}else if(!this.fixedPlate){this.yaw+=(e.clientX-old.x)*.009;this.pitch=clamp(this.pitch+(e.clientY-old.y)*.008,-1.30,1.30);}this.pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});this.draw();});
   const release=e=>this.pointers.delete(e.pointerId);this.bind(host,'pointerup',release);this.bind(host,'pointercancel',release);this.bind(host,'lostpointercapture',release);
   this.bind(host,'wheel',e=>{e.preventDefault();this.zoom=clamp(this.zoom*Math.exp(e.deltaY*.001),.42,2.2);this.draw();},{passive:false});
-  this.bind(host,'keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')this.turn(-.2);if(e.key==='ArrowRight')this.turn(.2);if(e.key==='ArrowUp')this.pitch=clamp(this.pitch+.15,-1.3,1.3);if(e.key==='ArrowDown')this.pitch=clamp(this.pitch-.15,-1.3,1.3);if(e.key==='+'||e.key==='=')this.zoom=clamp(this.zoom-.15,.42,2.2);if(e.key==='-')this.zoom=clamp(this.zoom+.15,.42,2.2);this.draw();});
+  this.bind(host,'keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','='].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')this.turn(-.2);if(e.key==='ArrowRight')this.turn(.2);if(e.key==='ArrowUp'&&!this.fixedPlate)this.pitch=clamp(this.pitch+.15,-1.3,1.3);if(e.key==='ArrowDown'&&!this.fixedPlate)this.pitch=clamp(this.pitch-.15,-1.3,1.3);if(e.key==='+'||e.key==='=')this.zoom=clamp(this.zoom-.15,.42,2.2);if(e.key==='-')this.zoom=clamp(this.zoom+.15,.42,2.2);this.draw();});
   this.ro=new ResizeObserver(()=>{if(this.model){this.fitDistance();this.draw();}});this.ro.observe(host);this.search.value=String(initial.query||'');this.category.value=[...this.category.options].some(o=>o.value===initial.category)?initial.category:'all';const selected=OBJECTS.find(o=>o.id===initial.id)||OBJECTS[0];this.id=selected.id;this.applyFilters();this.select(selected.id,initial.variant||'exterior');
  }
  bind(el,type,fn,opts){el.addEventListener(type,fn,opts);this.handlers.push([el,type,fn,opts]);}
@@ -141,7 +144,7 @@ export class ModelGuide{
  setStatus(text,retry=false){this.status.replaceChildren(node('p','',text||''));this.status.hidden=!text;if(retry){const b=node('button','action','Retry source model');b.type='button';b.addEventListener('click',()=>this.select(this.id,this.variant));this.status.append(b);if(this.pendingToolFocus&&(!document.activeElement||document.activeElement===document.body)){this.pendingToolFocus=null;b.focus({preventScroll:true});}}}
  removeModel(){if(this.model){if(this.planets.active?.mesh===this.model){this.model.removeFromParent();this.planets.clear();}else disposeModel(this.model);}else this.planets.clear();this.model=null;}
  async select(id,variant='exterior'){
-  const spec=OBJECTS.find(o=>o.id===id);if(!spec||this.dead)return;const token=++this.token;this.id=id;this.variant=variant;this.applyFilters();this.motion='idle';this.opened=false;cancelAnimationFrame(this.raf);
+  const spec=OBJECTS.find(o=>o.id===id);if(!spec||this.dead)return;const token=++this.token;this.id=id;this.variant=variant;this.fixedPlate=!!spec.fixedPlate;this.photoCredit.hidden=true;this.photoCredit.replaceChildren();this.applyFilters();this.motion='idle';this.opened=false;cancelAnimationFrame(this.raf);
   for(const [key,b] of this.rows){b.classList.toggle('selected',key===id);b.setAttribute('aria-pressed',String(key===id));}
   $('model-name').textContent=spec.name;$('model-category').textContent=spec.category;$('model-fact').textContent=spec.fact;$('model-description').textContent=spec.text;$('model-note').textContent=spec.note;
   if(spec.id==='hab'&&variant==='original'){
@@ -153,6 +156,7 @@ export class ModelGuide{
   $('model-parts').replaceChildren(...(spec.id==='hab'&&variant==='original'?['Original source scan geometry','Original source color photos / material map','Browser-native reduced LOD (no repaired shell)','Missing and irregular scan surfaces intentionally retained']:spec.parts).map(v=>node('li','',v)));this.stats.replaceChildren();this.removeModel();this.updateTools(spec);this.setStatus('Loading actual '+spec.name+'…');this.stage.draw(this.scene,this.camera,performance.now()+100);
   try{const model=await loadGuideModel(spec,{software:this.stage.mode!=='webgl2',quality:this.quality,variant,planets:this.planets});if(this.dead||token!==this.token){if(model&&model!==this.planets.active?.mesh)disposeModel(model);return;}
    if(!model)throw Error('missing source model');this.model=model;this.scene.add(model);this.frameModel(model);this.setStatus('');
+   if(spec.fixedPlate){const a=link(spec.credit+' ↗',spec.url);a.style.color='#fff';this.photoCredit.append(a,node('span','',' · '+spec.observed+' · assigned infrared colors · fixed observation · Image processing: '+spec.processed));this.photoCredit.hidden=false;}
    const data=modelInfo(spec,model);if(data){this.stats.append(node('span','guide-stat',data.size+' · model X/Y/Z bounds'),node('span','guide-stat',data.tris.toLocaleString()+' rendered mesh triangles'));}
    if(variant==='interior')this.stats.append(node('span','guide-stat',spec.id==='hab'?'Six fictional wing hatches open':'Viewer-only source cutaway / top deck'));
    if(spec.id==='hab')this.stats.append(node('span','guide-stat',variant==='original'?'ARCHIVE · Source-only scan, no reconstruction':'GAMEPLAY · Source-derived tower + fictional wing'));
@@ -160,6 +164,7 @@ export class ModelGuide{
   }catch(e){if(!this.dead&&token===this.token){this.setStatus('Source model could not load. No substitute is shown.',true);this.updateTools(spec);}}
  }
  updateTools(spec){
+  for(const id of ['model-left','model-right']){const e=$(id);if(e){e.disabled=!!spec.fixedPlate;if(spec.fixedPlate)e.setAttribute('title','Fixed historical photograph; no unseen hemisphere');else e.removeAttribute('title');}}
   const active=document.activeElement;if(this.extra.contains(active)&&active?.dataset.guideAction)this.pendingToolFocus=active.dataset.guideAction;else if(this.pendingToolFocus&&active&&active!==document.body&&!this.extra.contains(active))this.pendingToolFocus=null;this.extra.replaceChildren();const button=(key,n,fn,disabled=false)=>{const b=node('button','guide-tool',n);b.type='button';b.dataset.guideAction=key;b.disabled=disabled;b.addEventListener('click',fn);this.extra.append(b);};
   button('zoom-out','− Zoom out',()=>{this.zoom=clamp(this.zoom+.16,.42,2.2);this.draw();},!this.model);button('zoom-in','+ Zoom in',()=>{this.zoom=clamp(this.zoom-.16,.42,2.2);this.draw();},!this.model);
   if(spec.id===JUPITER_GUIDE.id)button('jupiter-frame',this.jupiterFullRings?'Focus cloud belts':'Show full faint ring system',()=>{if(!this.model)return;this.jupiterFullRings=!this.jupiterFullRings;const bounds=new T.Box3().setFromObject(this.model).getSize(new T.Vector3());this.radius=this.jupiterFullRings?Math.max(bounds.x,bounds.y,bounds.z)/2:2.0;this.zoom=1;this.pitch=this.jupiterFullRings?.43:-.14;this.fitDistance();this.updateTools(spec);this.draw();},!this.model);
@@ -174,9 +179,9 @@ export class ModelGuide{
  }
  frameModel(model){const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3());this.center=box.getCenter(new T.Vector3());this.jupiterFullRings=false;this.radius=Math.max(.01,this.id===JUPITER_GUIDE.id?2.0:size.length()/2);this.zoom=1;this.yaw=this.id===JUPITER_GUIDE.id?-.73:(this.id==='carrier'||this.id==='hab')?.7:.75;this.pitch=this.id===JUPITER_GUIDE.id?-.14:this.variant==='interior'?(this.id==='carrier'?1.06:.48):.22;this.fitDistance();}
  fitDistance(){const r=this.host.getBoundingClientRect(),aspect=Math.max(.25,r.width/Math.max(1,r.height)),halfV=T.MathUtils.degToRad(this.camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect),fit=Math.min(halfV,halfH);this.distance=this.radius/Math.sin(fit)*1.10;this.camera.near=Math.max(.001,this.radius*.005);this.camera.far=Math.max(30,this.distance*6,this.radius*25);this.camera.updateProjectionMatrix();}
- turn(amount){this.yaw+=amount;this.draw();}
+ turn(amount){if(!this.fixedPlate)this.yaw+=amount;this.draw();}
  reset(){if(this.model){this.frameModel(this.model);if(this.id===JUPITER_GUIDE.id)this.updateTools(JUPITER_GUIDE);}this.draw();}
- draw(){if(this.dead||!this.model)return;cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(now=>{if(this.dead||!this.model)return;let d=this.distance*this.zoom;this.camera.position.set(this.center.x+d*Math.sin(this.yaw)*Math.cos(this.pitch),this.center.y+d*Math.sin(this.pitch),this.center.z+d*Math.cos(this.yaw)*Math.cos(this.pitch));this.camera.lookAt(this.center);this.stage.draw(this.scene,this.camera,now);});}
- destroy(){if(this.dead)return;this.dead=true;++this.token;cancelAnimationFrame(this.raf);this.ro.disconnect();for(const [t,e,fn,o] of this.handlers)t.removeEventListener(e,fn,o);this.removeModel();this.environment?.dispose?.();this.scene.environment=null;clearScene(this.scene);this.stage.destroy();this.buttons.replaceChildren();this.nav.parentNode?.insertBefore(this.buttons,this.nav);this.nav.remove();this.sources.remove();this.stats.remove();this.extra.remove();}
+ draw(){if(this.dead||!this.model)return;cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(now=>{if(this.dead||!this.model)return;if(this.fixedPlate&&frameWebbIceGiantPlate(this.model,this.camera,this.host.getBoundingClientRect().width/Math.max(1,this.host.getBoundingClientRect().height),this.zoom)){this.stage.draw(this.scene,this.camera,now);return;}let d=this.distance*this.zoom;this.camera.position.set(this.center.x+d*Math.sin(this.yaw)*Math.cos(this.pitch),this.center.y+d*Math.sin(this.pitch),this.center.z+d*Math.cos(this.yaw)*Math.cos(this.pitch));this.camera.lookAt(this.center);this.stage.draw(this.scene,this.camera,now);});}
+ destroy(){if(this.dead)return;this.dead=true;++this.token;cancelAnimationFrame(this.raf);this.ro.disconnect();for(const [t,e,fn,o] of this.handlers)t.removeEventListener(e,fn,o);this.removeModel();this.environment?.dispose?.();this.scene.environment=null;clearScene(this.scene);this.stage.destroy();this.buttons.replaceChildren();this.nav.parentNode?.insertBefore(this.buttons,this.nav);this.nav.remove();this.sources.remove();this.stats.remove();this.extra.remove();this.photoCredit.remove();for(const id of ['model-left','model-right']){const e=$(id);if(e){e.disabled=false;e.removeAttribute('title');}}}
 }
 function clamp(x,l,h){return Math.min(h,Math.max(l,x));}

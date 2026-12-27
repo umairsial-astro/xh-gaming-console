@@ -14,7 +14,7 @@ test('arrival-only authorization: route, preview, clearance hold, malformed lock
  const preview=selectedCoursePresentation(plan,'earth','mercury');assert.deepEqual(preview.track,[[10,0,0]]);assert.equal(preview.coveredKm,0);assert.equal(preview.via,undefined);assert.equal(JSON.stringify(plan),copy);assert.equal(selectedCoursePresentation(plan,'earth','earth'),plan);
 });
 class El{
- constructor(tag='div',root=null){this.tag=tag;this.root=root;this.children=[];this.attrs={};this.style={};this.textContent='';this.hidden=false;this.disabled=false;this.validity={badInput:false};this.value='';this.width=400;this.height=140;this.clientWidth=400;this.clientHeight=140;}
+ constructor(tag='div',root=null){this.tag=tag;this.root=root;this.children=[];this.attrs={};this.style={};this.dataset={};this.textContent='';this.hidden=false;this.disabled=false;this.validity={badInput:false};this.value='';this.width=400;this.height=140;this.clientWidth=400;this.clientHeight=140;}
  setAttribute(k,v){this.attrs[k]=v;}
  appendChild(n){this.children.push(n);return n;}
  append(n){this.appendChild(n);}
