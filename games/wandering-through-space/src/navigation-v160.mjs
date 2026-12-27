@@ -14,12 +14,12 @@ aside,article{top:76px;max-height:calc(100% - 152px);overflow:auto}aside{left:12
 b,label{color:#ffdb7b;letter-spacing:.1em;text-transform:uppercase;font:600 11px monospace}strong{font-size:14px;letter-spacing:.08em}#state{flex:1;text-align:center}
 button,select{background:#192632;border:1px solid #ffffff35;border-radius:6px;color:white;padding:10px;cursor:pointer;font:600 13px system-ui;touch-action:none}
 select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{background:#ffd575;color:#13191c}button:hover{border-color:#ffe097}
-#targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccd6de}progress{width:100%;accent-color:#ffd575}#info{max-height:23vh;overflow:auto}
+#targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccd6de}progress{width:100%;accent-color:#ffd575}#info{white-space:pre-line;margin:7px 0}#layer{margin:6px 0}aside a{color:#ffdb7b}
 @media(max-height:530px),(max-width:850px){header,footer{left:4px;right:4px;gap:3px;padding:3px;justify-content:space-between}header{top:3px}footer{bottom:3px}section,#targets{font-size:10px}aside,article{top:51px;max-height:calc(100% - 102px);padding:7px}article{right:4px}aside{left:4px;width:28%}button,select{font-size:11px;padding:8px 6px}strong,b,label{font-size:10px}select,#go{margin:3px 0 5px}#scope{max-height:22vh}#help{display:none}}
 @media(max-width:520px){aside{width:42%}article{width:32%;top:auto;bottom:100px}footer{flex-wrap:wrap}strong{display:none}aside{max-height:calc(100% - 158px)}}
 </style><section><canvas id="view"></canvas>
 <header><strong>ASTRA / NAV</strong><span id="state"></span><button id="panels">Hide panels</button><button id="back">Local bridge</button></header>
-<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><p id="info"></p><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
 export function openNavigation({mission,onClose}){
@@ -69,18 +69,27 @@ export function openNavigation({mission,onClose}){
  for(const s of new Set(BODIES.map(x=>x.system)))sys.add(new Option(s,s));
  sys.value=body(f.target).system;
  sys.onchange=()=>{target.replaceChildren();for(const b of BODIES.filter(x=>x.system===sys.value))target.add(new Option(b.name,b.id));target.onchange()};
+ let showWeather=true;
+ $('credits').href=new URL('../assets/astronomy/ORBITAL-MAPS.md',import.meta.url).href;
+ $('layer').onclick=()=>{
+  showWeather=!showWeather;
+  $('layer').textContent=showWeather?'Hide weather':'Show weather';
+ };
  target.onchange=()=>{
+  $('layer').hidden=!renderer||!((body(target.value).planet&&target.value!=='mercury')||target.value==='titan');
+  showWeather=true;$('layer').textContent='Hide weather';
   const b=body(target.value);
   $('info').textContent=b.planet ? [
    b.description,
    'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',
+   'Mass '+(b.massKg/1e24).toFixed(3)+' × 10²⁴ kg',
    'Equatorial gravity '+b.gravity+' m/s²',
    'Spin '+Math.abs(b.siderealHours)+' h'+(b.siderealHours<0?' retrograde':''),
    'Tilt '+b.tiltDeg+'°',
    'Orbit '+b.year+' Earth years',
    b.id==='mercury'?'No atmospheric weather':'Simulated weather',
    ['earth','mars','jupiter'].includes(b.id)?'Reference imagery':'Solar System Scope · CC BY 4.0 · reconstructed map'
-  ].join(' · ') : b.description;
+  ].join('\n') : b.description;
   target.blur();
  };
  sys.onchange();target.value=f.target;target.onchange();
@@ -110,6 +119,7 @@ export function openNavigation({mission,onClose}){
    const g=globes.get(b.id),z=60+i*30;
    g.position.copy(vec(x.delta).normalize().multiplyScalar(z));
    g.scale.setScalar(z*Math.min(.85,Math.max(b.id===f.target?.006:0,b.radiusKm/Math.max(.001,x.range))));
+   g.setWeather?.(x.body.id!==target.value||showWeather);
    g.update(ms);
   }
   const host=body(f.target);

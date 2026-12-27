@@ -1,8 +1,10 @@
-# Astra expansion · 0.10.53.3
+# Astra expansion · 0.10.53.5
 
 ## Playing this build
 
 New Game starts beside the pilot station. Press E or tap Activate Astra pilot. Use Flight Computer or N to select a star system and a destination. Engage autopilot turns the carrier, lights its boosters and approaches the target. The radar recomputes bearings and range from simulated positions. Select Manual, steer with A/D or pitch with the arrows to cancel the course. Use W/S for thrust and Space to brake. Touch controls are on the bottom rail. The flight computer uses a bearing chart when WebGL2 is unavailable.
+
+Choose a planet in the flight computer to inspect its gravity, mass, orbital period, rotation and axial tilt. In WebGL, select Hide weather to inspect its base map when in sight. Show weather restores the animated layers. The Venus surface is a reconstruction. The giant planets show atmospheric bands even with overlays hidden. The fallback chart retains the data and radar. Map credits opens the source list.
 
 When the straight path crosses a catalog body, the flight computer shows Avoiding and the crew watch shows Detour. If a proposed step would still cross the boundary, Astra cuts thrust and displays Clearance hold. Hold S or the S Rev button to back away, or choose a destination and engage again.
 
@@ -16,7 +18,7 @@ While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 roo
 - The flight computer treats each star, planet and moon as a reference sphere, including estimated radii. It checks straight segments relative to the body’s sampled motion. The extra 1 km guard, 1.25 km hold altitude and body-relative controls during the first 100 km of escape are fictional. Survey volumes remain traversable. These checks cover manual and automatic flight in the computer, including background routes. They do not model terrain, atmospheres, rings, individual swarm particles, impacts or landings.
 - Planet positions use the existing NASA/JPL mean element model for 1800–2050. Satellite positions use fixed mean orbital elements. Reported radii and ranges use km. Rendering compresses depth and imposes a minimum angular size on the target. The game uses fictional slipstream speeds, simplified station keeping and a simulated radar.
 - See [planet and star sources](../assets/astronomy/CREDITS.md), [JPL satellite elements](https://ssd.jpl.nasa.gov/sats/elem/) and [satellite physical parameters](https://ssd.jpl.nasa.gov/sats/phys_par/). Nearby planet entries include links to the NASA Exoplanet Catalog in the data module. Their phases, surface art, climates and some radii are illustrative. Tidal locking is approximated for satellites. Unsupported spin periods default to an illustrative day.
-- Existing Earth, Mars, Moon, Jupiter and atmospheric assets retain their credits. Other globes use original procedural art. Cloud drift is a visual effect. This build has no real-time weather feed.
+- Existing Earth, Mars, Moon, Jupiter and atmospheric assets retain their credits. The Sun, Mercury, Venus, Saturn, Uranus and Neptune use [licensed Solar System Scope reconstructions](../assets/astronomy/ORBITAL-MAPS.md) with enhanced colors and artistic fills. Pluto, other moons and distant systems use procedural art. Cloud drift, shear and dust are illustrative. This build has no real-time weather feed.
 - The wing and solar retrofit is original indexed geometry in both hull detail levels. Roof power follows the positive vertical component of the simulated Mars sunlight during local piloting. Fictional game masses and a normal inelastic impulse transfer momentum during Surveyor contact. Carrier damping resumes after impact. Brief vacuum debris flashes represent energetic contacts. The ship does not break apart.
 
 ## Release instructions for continuing work
@@ -60,3 +62,13 @@ While walking on Astra, press H or tap Crew hall. Four corner lifts serve 25 roo
 - Run `node qa/flight-routes-v163.mjs` and repeat with `--moving`. Starting at 00:00 UTC on 27 December 2026, all 4,900 ordered pairs including same-body commands reached station keeping in both passes. At 0.25 s per step, 437 fixed-position routes and 440 moving routes needed a diversion. This check covers a single starting epoch.
 - `python qa/flight-clearance-v163.py` opens the flight computer directly with a seeded manual approach. Desktop Chromium WebGL at 960 × 540 and touch emulation with the fallback chart at 844 × 390 both stopped at Mars, reversed via keyboard or touch, coasted, boosted to Earth, reached station keeping and closed without page errors. The first software WebGL run timed out waiting for Earth during a concurrent test run. The repeat passed with a longer wall-clock allowance and the same flight simulation. No physical phone or full launch performance was measured.
 - Full `npm test` passed 545 of 545 tests with zero skips. Staged for PR #1 only.
+
+
+## 0.10.53.5 verification record · 27 December 2026
+
+- PR #1 merged with approval at 45b4403. Pages served the 0.10.53.3 entry and flight clearance module. During preparation of the planetary update, main advanced to 3a3d36d (0.10.53.4). Integration restarted from that exact tree to retain its six 2K maps, drift model, credits, data and tests. The earlier parallel prototype was set aside.
+- The eight planet profiles add mass from the existing JPL catalog. A weather switch reveals the underlying map without removing the planet's rings or stopping its rotation. Mars now uses a separate dust density mask instead of reusing the ice-cloud image. Mercury remains airless. The licensed solar illustration does not show current solar activity.
+- Main belt rocks occupy separated annuli. The two Jupiter Trojan groups form curved swarms. Kuiper groups include inclined icy bands. The hypothetical Oort sample spans a sphere. These are deterministic, exaggerated illustrations with three instanced meshes each. No particle represents a specific measured orbit.
+- The views remain orbital. This increment does not add landable terrain, measured weather time series or a census of every Solar System body.
+- With Playwright and Chromium, `python qa/planet-views-v164.py` checked WebGL rendering for all eight planet maps, Sun, Moon and all five regions on desktop and 844 × 390 touch emulation. Both exercised the Venus weather switch, Mercury and Kuiper controls and exit. A separate WebGL-disabled mobile check selected all planets and regions, engaged Oort and returned to manual. No physical phone performance claim.
+- The integrated regression run passed 549/549 tests with no skips. After refining the NASA-sourced region descriptions, 25 focused tests and the mobile chart check passed. Named Trojan members are examples only, not tracked individual objects.

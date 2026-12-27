@@ -25,7 +25,7 @@ const solar=(id,name,radiusKm,description,extras)=>({
  id,name,radiusKm,description,system:SOL,hostId:'sol',...extras
 });
 const planets=PLANETS.map(p=>solar(p.id,p.id==='earth'?'Earth':p.name,p.radiusM/1000,profiles[p.id],
- {color:p.color,planet:true,gravity:p.equatorialGravityMps2,year:p.periodYr,...(DAY_REFERENCE[p.id]||{siderealHours:24.623,tiltDeg:25.19})}));
+ {color:p.color,planet:true,massKg:p.massKg,gravity:p.equatorialGravityMps2,year:p.periodYr,...(DAY_REFERENCE[p.id]||{siderealHours:24.623,tiltDeg:25.19})}));
 const satellites=moons.map(([parent,name,radiusKm,...orbit])=>{
  const id=name.toLowerCase();
  return solar(id,name,radiusKm,(profiles[id]||'Satellite of '+parent)+' • approximate orbit',
@@ -33,12 +33,12 @@ const satellites=moons.map(([parent,name,radiusKm,...orbit])=>{
 });
 // Synthetic survey volumes and sample densities. No asteroid locations inferred.
 const regions=[
- ['main-belt','Main asteroid belt',2.7,'Rocky objects between Mars and Jupiter'],
- ['trojans-l4','Jupiter Trojans L4',5.2,'Leading swarm near +60°'],
- ['trojans-l5','Jupiter Trojans L5',5.2,'Trailing swarm near −60°'],
- ['kuiper','Kuiper belt',43,'Icy objects beyond Neptune'],
- ['oort','Oort cloud',10000,'Hypothetical distant shell of icy bodies']
-].map(([id,name,au,note])=>solar(id,name,50000,note+' • sample at '+au+' AU • illustrative sample, density exaggerated',{region:true,au}));
+ ['main-belt','Main asteroid belt',2.7,'Between Mars and Jupiter · Includes rocky and carbon-rich asteroids. Jupiter’s orbital resonances leave gaps in the belt.'],
+ ['trojans-l4','Jupiter Trojans L4',5.2,'About 60° ahead of Jupiter · Eurybates and its moon Queta belong to this leading swarm.'],
+ ['trojans-l5','Jupiter Trojans L5',5.2,'About 60° behind Jupiter · The binary pair Patroclus and Menoetius belong to this trailing swarm.'],
+ ['kuiper','Kuiper belt',43,'Icy disk beyond Neptune · Classical objects orbit at about 40–50 AU. Some stay near the planetary plane and others follow tilted orbits.'],
+ ['oort','Oort cloud',10000,'Hypothetical reservoir of long-period comets · Estimated inner edge 2,000–5,000 AU and outer edge 10,000–100,000 AU.']
+].map(([id,name,au,note])=>solar(id,name,50000,note+'\nSurvey anchor ≈ '+au.toLocaleString('en-US')+' AU from the Sun.\nParticles are illustrative, with exaggerated density and size.',{region:true,au}));
 // NASA Exoplanet Catalog, detail tables, https://science.nasa.gov/exoplanet-catalog/{slug}/
 // Semi-major axis in AU, period in days, estimated radius in Earth radii.
 // Host sphere radii are rounded visual estimates. No measured spin, orbital
@@ -57,7 +57,7 @@ const systems=[
  description:days+' d orbit • size estimated, surface and orbital phase imagined'}))];
 });
 export const BODIES=[
- solar('sol','Sun',695700,'Solar photosphere • stylized granulation',{star:true,siderealHours:609,tiltDeg:7.25}),
+ solar('sol','Sun',695700,'Solar photosphere • Solar System Scope illustration · CC BY 4.0',{star:true,siderealHours:609,tiltDeg:7.25}),
  ...planets,solar('pluto','Pluto',1188.3,'Nitrogen ice plains • tenuous atmosphere',{siderealHours:-153.29,tiltDeg:122.5}),
  ...regions,...satellites,...systems
 ];
