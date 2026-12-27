@@ -23,6 +23,7 @@ export function describeCeresReference(f,ref){const m=ceresContactMeasurement(f,
 export function frameCeresReference(world,ref){
  if(world?.overlay||world?.disposed||!world?.activeAstra?.()||!world._carrierView?.deck||!world._astraPilotVisual?.root)return false;
  const f=world.m.astraNavigation,q=world.m.astraFlight,m=ceresContactMeasurement(f,ref);if(!q||!m?.unit)return false;
+ if(world.requireDeferredHoverSource&&!world.requireDeferredHoverSource('navigation camera view'))return false;
  // Camera orbit is in ship-local axes; actual celestial frame depends on
  // current heading, as in the source station sky. Only camera fields change.
  const behind=new T.Vector3(...m.unit).applyQuaternion(new T.Quaternion().setFromUnitVectors(X,new T.Vector3(...heading(f)).normalize()).invert()).negate();

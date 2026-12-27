@@ -19,6 +19,7 @@ export function faceStationTarget(world,epoch=Date.now(),targetId=world?.m?.astr
  if(world?.overlay||!world?.activeAstra?.()||!world._carrierView?.deck||!world._astraPilotVisual?.root)return null;
  const f=world.m.astraNavigation,q=world.m.astraFlight,look=selectedStationDirection(f,world._astraPilotVisual.root,epoch,targetId);
  if(!look)return null;
+ if(world.requireDeferredHoverSource&&!world.requireDeferredHoverSource('navigation camera view'))return null;
  aimExterior(q,look,targetId);
  world.settings.camera='third-person';world._stationViewTarget=targetId;world._stationLocalViewId=null;world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;
  // Neither seated look angle nor any navigation/course data is changed.
@@ -127,6 +128,7 @@ export function frameNearbyStationBody(world,epoch=Date.now()){
  if(world?.overlay||!world?.activeAstra?.()||!world._carrierView?.deck||!world._astraPilotVisual?.root)return null;
  const look=automaticContact(world,world._astraPilotVisual.root,epoch);
  if(!look)return null;
+ if(world.requireDeferredHoverSource&&!world.requireDeferredHoverSource('navigation camera view'))return null;
  world._stationViewTarget=null;world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;world._stationLocalViewId=look.id;world.settings.camera='third-person';
  aimExterior(world.m.astraFlight,look,look.id);
  return {id:look.id,rangeKm:look.rangeKm,selected:!look.nearby};

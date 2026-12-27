@@ -7,6 +7,10 @@ import * as hoverModel from '../src/lionsharp-hovercar-v102.mjs';
 import * as orbit from '../src/station-orbit-scene-v191.mjs';
 import {loadAstraCarrierDeck} from '../src/astra-original-carrier-v116.mjs';
 import {clearScene} from '../src/render-stage-v051.mjs';
+import {SoftwareRaster} from '../src/software-raster-source-occlusion-v149.mjs';
+import {stationFlight} from '../src/station-world-v168.mjs';
+import {faceStationTarget,frameNearbyStationBody} from '../src/astra-target-view-v190.mjs';
+import {frameCeresReference,readCeresReference} from '../src/ceres-contact-v199.mjs';
 import {makeMission,DEFAULT_SETTINGS} from '../src/state-mars-v119.mjs';
 import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
 import {deferFreshBridgeHovercar} from '../src/carrier-hover-source-demand-v199.mjs';
@@ -69,18 +73,39 @@ test('exact native hover demand and idle are deduplicated; actual source texture
  assert(await art.requestCarrierHovercar(retry,{load:retryLoad,force:true}));assert.equal(attempts,2);assert.equal(retry.hover,retryRoot);
  clearScene(deck);clearScene(idleReady.deck);clearScene(retry.deck);
 });
-test('actual game owner, E pilot and garage use methods hold source; no automatic transfer, next explicit E creates real first exterior clone',async()=>{
+test('FPP E pilots immediately without hovercar; exact late exterior clone; other E guards retain atomic demand',async()=>{
  const baseDeck=await loadAstraCarrierDeck({software:true,sections:['control','transit','Hatch_3']}),m=fresh(),root=await nativeHover(),wait=deferred();let loads=0;
  const request=(v,o={})=>art.requestCarrierHovercar(v,{...o,load:()=>{loads++;return wait.promise;}});
  const Base=class{toggle(id){this.overlay=this.overlay===id?null:id;return this.overlay;}};
  const worldMod=await exact('surface-world-motion-carrier-mars-v125.mjs',{'./surface-world-machinery-mars-v125.mjs':{SurfaceWorld:Base},'./carrier-state-v124-dock.mjs':state,'./carrier-art-dock-clearance-v141.mjs':{requestCarrierHovercar:request},'./carrier-hover-source-demand-v199.mjs':{deferFreshBridgeHovercar},'./carrier-rest-v155.mjs':{cancelCarrierRest:()=>false}});
  const pilotMod=await exact('surface-world-astra-pilot-v127.mjs',{'./surface-world-ownership-v127.mjs':{SurfaceWorld:worldMod.SurfaceWorld},'./vehicle-control-owner-v127.mjs':owners,'./astra-pilot-state-v127.mjs':pilotState});
  const w=new pilotMod.SurfaceWorld();Object.assign(w,{m,settings:{...DEFAULT_SETTINGS},_carrierReady:true,_carrierView:makeView(baseDeck),notices:[],onNotice(s){this.notices.push(s);},release(){},cameraFrame(){},updateHUD(){},software:true,disposed:false});
- const before=JSON.stringify(m);assert.equal(w.activateBridge(),false);assert.equal(w.activateBridge(),false);assert.equal(loads,1);assert.equal(JSON.stringify(m),before);assert.equal(m.vehicleControl.owner,'astra-walk');assert(!m.astraFlight?.active);
- wait.resolve(root);await w._carrierView.hoverPending;await turn();assert.equal(JSON.stringify(m),before);assert.equal(m.vehicleControl.owner,'astra-walk');
- assert(w.activateBridge());assert.equal(m.astraFlight.active,true);assert.equal(owners.syncVehicleOwner(m).owner,'astra-pilot');
+ const before=JSON.stringify(m);assert(w.activateBridge());assert.equal(loads,0);assert.equal(m.astraFlight.active,true);assert.equal(owners.syncVehicleOwner(m).owner,'astra-pilot');
  const pilotArt=await exact('astra-pilot-art-v127.mjs',{'./station-orbit-scene-v191.mjs':orbit,'./astra-stern-visual-v154.mjs':{installAstraSternVisual:()=>null}});
- const first=pilotArt.createAstraPilotVisual(w),clone=first.groups.find(q=>q.id==='docked-hovercar')?.o;assert(clone);assert.equal(clone.children[0].geometry,root.children[0].geometry);assert.equal(clone.children[0].material,root.children[0].material);
+ const first=pilotArt.createAstraPilotVisual(w);pilotArt.showPilotSections(first,false);assert(!first.groups.some(q=>q.id==='docked-hovercar'));assert.deepEqual(first.root.children.map(q=>q.name),Array.from(first.groups.filter(x=>['control','Hatch_3'].includes(x.id)),x=>x.o.name));
+ // Compare actual native FPP source rendered without versus with deferred craft
+ // now resident but detached by the same production section selection.
+ const W=480,H=330,cam=new T.PerspectiveCamera(85,W/H,.000016,18000);
+ first.space.scene.add(cam);cam.position.set(.0127,.00148,-.00172);cam.lookAt(.0127,.00065,-.00035);
+ const draw=()=>{first.space.scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);const raster=new SoftwareRaster(),image={data:new Uint8ClampedArray(W*H*4),width:W,height:H};raster.draw(first.space.scene,cam,image,W,H);return{pixels:image.data,depth:raster.buffer.depth.slice()};};
+ const cold=draw();assert(cold.depth.some(x=>x>0),'actual opaque source visible');
+ const mobile=await exact('surface-world-mobile-controls-v149.mjs',{'./surface-world-deck-audio-v145.mjs':{SurfaceWorld:Base}});w.activeAstra=()=>true;w._astraPilotVisual=first;w.activeScene=()=>first.space.scene;w._stationSkyViews=new Map([[first.space.scene,{samples:[{id:'mars',angularRadiusRad:.25,visualInside:false}]}]]);const navigation=stationFlight(m),epoch=Date.parse(m.createdAt||'2026-12-27T00:00:00Z'),ref=await readCeresReference(navigation);assert(ref);
+ const views=[()=>mobile.toggleAstraView(w),()=>faceStationTarget(w,epoch,'mars'),()=>frameNearbyStationBody(w,epoch),()=>frameCeresReference(w,ref)],pilotBefore=JSON.stringify(m);
+ for(let i=0;i<10;i++)for(const action of views){assert(!action());assert.equal(w.settings.camera,'first-person');assert.equal(JSON.stringify(m),pilotBefore);}
+ assert.equal(loads,1);assert(!first.groups.some(g=>g.id==='docked-hovercar'));
+ wait.resolve(root);await w._carrierView.hoverPending;await turn();assert.equal(JSON.stringify(m),pilotBefore);assert.equal(w.settings.camera,'first-person');
+ const navBefore=JSON.stringify(navigation);let clone=null;
+ // Each direct camera route actually enters the same late-loaded source
+ // scene once; repeated calls cannot create ghost children or alter navigation.
+ for(let i=0;i<4;i++)for(const action of views){assert(action());assert.equal(w.settings.camera,'third-person');
+  const added=pilotArt.syncPilotHoverSource(first,w._carrierView);assert.equal(added,!clone);clone=first.groups.find(q=>q.id==='docked-hovercar')?.o;assert(clone);assert.equal(clone.children[0].geometry,root.children[0].geometry);assert.equal(clone.children[0].material,root.children[0].material);
+  pilotArt.showPilotSections(first,true);assert.equal(clone.parent,first.root);assert(clone.visible);assert.equal(first.groups.filter(g=>g.id==='docked-hovercar').length,1);assert(!pilotArt.syncPilotHoverSource(first,w._carrierView));assert(mobile.toggleAstraView(w));assert.equal(w.settings.camera,'first-person');pilotArt.showPilotSections(first,false);assert.equal(clone.parent,null);assert(!clone.visible);assert.equal(JSON.stringify(navigation),navBefore);
+ }
+ const warm=draw();assert.deepEqual(warm.pixels,cold.pixels);assert.deepEqual(warm.depth,cold.depth);assert.equal(loads,1);
+ // Third-person/direct pilot entry must still wait if source is missing.
+ const tm=fresh(),twait=deferred(),tv=makeView(baseDeck);let tloads=0;
+ const tw=new pilotMod.SurfaceWorld();Object.assign(tw,{...w,m:tm,settings:{...DEFAULT_SETTINGS,camera:'third-person'},_carrierView:tv,requireDeferredHoverSource(){tloads++;return false;}});
+ const tb=JSON.stringify(tm);assert(!tw.activateBridge());assert.equal(tloads,1);assert.equal(JSON.stringify(tm),tb);assert.equal(tm.vehicleControl.owner,'astra-walk');
  // Separate actual garage demand before opening the physically sealed hatch.
  const g=fresh(),v=makeView(new T.Group()),load2=deferred();let garageLoads=0;
  g.carrierVisit.x=-29.3;g.carrierVisit.z=5.3;assert.equal(state.carrierTarget(g),'Garage_Hatch');
@@ -98,4 +123,30 @@ test('actual game owner, E pilot and garage use methods hold source; no automati
  const mw=new mapMod.SurfaceWorld();Object.assign(mw,{m:mapMission,_carrierReady:true,_carrierView:mapView,settings:{...DEFAULT_SETTINGS},map(){mapRefresh++;},disposed:false,overlay:null});
  const mapBefore=JSON.stringify(mapMission);mw.toggle('map');assert.equal(mw.overlay,'map');assert.equal(mapLoads,1);assert.equal(mapView.hover,null);assert.equal(JSON.stringify(mapMission),mapBefore);
  const mapRoot=await nativeHover();mapWait.resolve(mapRoot);await mapView.hoverPending;await turn();assert.equal(mapRefresh,1);assert.equal(mapView.hover,mapRoot);assert.equal(JSON.stringify(mapMission),mapBefore);
+});
+
+test('actual pending source survives disposal as an abandoned view only; active mission resumes eagerly and attaches only its own native craft',async()=>{
+ const prior=await loadAstraCarrierDeck({software:true,sections:['control','transit','Hatch_3']}),m=fresh(),wait=deferred(),nextWait=deferred();
+ const staleRoot=await nativeHover(),nextRoot=await nativeHover();let staleLoads=0,nextLoads=0,staleDisposals=0;
+ const staleGeometry=staleRoot.children[0].geometry;staleGeometry.addEventListener('dispose',()=>staleDisposals++);
+ function physicalView(deck){const v=makeView(deck),bg=orbit.makeStationOrbitScene(),survey=new T.Group(),shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.Texture()}));bg.scene.add(deck,survey,shadow);return Object.assign(v,{bg,scene:bg.scene,survey,shadow,lights:[]});}
+ const beforeView=physicalView(prior),afterDeck=await loadAstraCarrierDeck({software:true,sections:['control','transit','Hatch_3']}),afterView=physicalView(afterDeck);
+ const request=(v,o={})=>art.requestCarrierHovercar(v,{...o,load:()=>{if(v===beforeView){staleLoads++;return wait.promise;}nextLoads++;return nextWait.promise;}});
+ const Base=class{destroy(){this.disposed=true;}};
+ const wm=await exact('surface-world-motion-carrier-mars-v125.mjs',{'./surface-world-machinery-mars-v125.mjs':{SurfaceWorld:Base},'./carrier-state-v124-dock.mjs':state,'./carrier-art-dock-clearance-v141.mjs':{requestCarrierHovercar:request,releaseCarrierView:art.releaseCarrierView,makeCarrierView:async(opts)=>{assert.equal(opts.deferHovercar,false);afterView.hoverDeferred=false;await request(afterView);return afterView;}},'./carrier-hover-source-demand-v199.mjs':{deferFreshBridgeHovercar},'./carrier-rest-v155.mjs':{cancelCarrierRest:()=>false}});
+ const pa=await exact('astra-pilot-art-v127.mjs',{'./station-orbit-scene-v191.mjs':orbit,'./astra-stern-visual-v154.mjs':{installAstraSternVisual:()=>null}});
+ const pm=await exact('surface-world-astra-pilot-v127.mjs',{'./surface-world-ownership-v127.mjs':{SurfaceWorld:wm.SurfaceWorld},'./vehicle-control-owner-v127.mjs':owners,'./astra-pilot-state-v127.mjs':pilotState,'./astra-pilot-art-v127.mjs':pa});
+ const settings={...DEFAULT_SETTINGS};const init=(w,v)=>Object.assign(w,{m,settings,_carrierReady:true,_carrierView:v,software:true,disposed:false,scene:new T.Scene(),camera:new T.PerspectiveCamera(),player:new T.Group(),stage:{host:{dataset:{}}},notices:[],onNotice(s){this.notices.push(s);},release(){},cameraFrame(){},updateHUD(){}});
+ const old=init(new pm.SurfaceWorld(),beforeView);assert(old.activateBridge());assert.equal(staleLoads,0);let oldVisual=old._astraPilotVisual=pa.createAstraPilotVisual(old);pa.showPilotSections(oldVisual,false);assert(!oldVisual.groups.some(g=>g.id==='docked-hovercar'));
+ const snapshot=JSON.stringify(m);assert(!old.requireDeferredHoverSource('navigation camera view'));assert(!old.requireDeferredHoverSource('exterior view'));assert.equal(staleLoads,1);const stalePending=beforeView.hoverPending,notices=old.notices.length;
+ // Actual source release/destroy while decode still pending (as menu pause does).
+ old.destroy();assert(old.disposed&&beforeView.disposed);assert.equal(oldVisual.root.children.length,0);assert.equal(old._astraPilotVisual,null);assert.equal(old._carrierView,null);assert.equal(JSON.stringify(m),snapshot);
+ const next=init(new pm.SurfaceWorld(),null);next._resumeInMemory=true;assert(!deferFreshBridgeHovercar(m,settings,{resumeInMemory:true}));const pending=next.loadCarrier();assert.equal(nextLoads,1);assert(!next._carrierView);assert.equal(JSON.stringify(m),snapshot);
+ // New mission identity is retained, new source can resolve before old request.
+ nextWait.resolve(nextRoot);assert.equal(await pending,afterView);assert.equal(afterView.hover,nextRoot);assert.equal(afterView.hover.parent,afterDeck);assert.equal(JSON.stringify(m),snapshot);
+ wait.resolve(staleRoot);assert.equal(await stalePending,false);await turn();assert(staleDisposals>0);assert.equal(beforeView.hover,null);assert.equal(staleRoot.parent,null);assert.equal(old.notices.length,notices);assert.equal(next._carrierView,afterView);assert.equal(afterView.hover,nextRoot);assert.equal(JSON.stringify(m),snapshot);
+ const rec=next._astraPilotVisual=pa.createAstraPilotVisual(next);pa.showPilotSections(rec,false);assert.equal(rec.groups.filter(g=>g.id==='docked-hovercar').length,1);const clone=rec.groups.find(g=>g.id==='docked-hovercar').o;assert.equal(clone.parent,null);assert.equal(clone.children[0].geometry,nextRoot.children[0].geometry);assert.notEqual(clone.children[0].geometry,staleGeometry);
+ for(let i=0;i<12;i++){assert(!pa.syncPilotHoverSource(rec,afterView));pa.showPilotSections(rec,true);assert.equal(clone.parent,rec.root);assert.equal(rec.groups.filter(g=>g.id==='docked-hovercar').length,1);pa.showPilotSections(rec,false);assert.equal(clone.parent,null);}
+ assert.equal(JSON.stringify(m),snapshot);assert.equal(owners.syncVehicleOwner(m).owner,'astra-pilot');assert.equal(m.savedAt,null);assert.equal(settings.camera,'first-person');assert.equal(nextLoads,1);
+ next.destroy();assert(afterView.disposed);assert.equal(rec.root.children.length,0);assert.equal(next._carrierView,null);
 });

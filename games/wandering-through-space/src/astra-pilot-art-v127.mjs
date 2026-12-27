@@ -22,7 +22,15 @@ export function createAstraPilotVisual(world){const v=world._carrierView;if(!v?.
 // Keep inactive source clones ready but detached. Three updates every
 // descendant's world matrix even if its ancestor is invisible. Reattach the
 // exact same nodes, in source order, before drawing a different view.
-function showPilotSections(rec,exterior){
+// A fresh FPP pilot never draws the garage or parked hovercar. The real
+// source may finish later; retain its exact shared geometry/material before
+// the first exterior frame, without creating a second load or ghost craft.
+export function syncPilotHoverSource(rec,view){
+ if(!view?.hover||rec.groups.some(g=>g.id==='docked-hovercar'))return false;
+ const o=cloneShared(view.hover);rec.groups.push({id:'docked-hovercar',o});
+ rec.sectionMode=null;return true;
+}
+export function showPilotSections(rec,exterior){
  const mode=exterior?'exterior':'cockpit';if(rec.sectionMode===mode)return;
  for(const {id,o}of rec.groups){
   o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';
@@ -41,7 +49,7 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  // console clone refresh until the first actual cockpit frame. Flight state
  // remains authoritative and is never paused or modified.
  const source=world._carrierView?.deck;if(source&&exterior){requestBowFinish(source);requestStationHullArt(source);}if(source&&exterior)requestStationCladding(source);if(source&&!exterior){requestCockpitPanelWhenVisible(world,source,{near:true});syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}}if(source)world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';
- const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
+ const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);if(exterior)syncPilotHoverSource(rec,world._carrierView);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
  setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt,{updateMatrices:!exterior});const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
  if(beginStationManualChase(world,input))world.onNotice?.('MANUAL CHASE · camera follows Astra heading. N → Frame nearby body to track again.');if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);trackStationExterior(world,root);const orbit=stationExteriorOrbitAngles(world,root);frameAstraExteriorCamera(root,cam,orbit.yaw,orbit.elevation,world.settings.quality);}else{

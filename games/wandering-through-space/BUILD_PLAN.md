@@ -446,3 +446,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Existing exact seven-day source unchanged; complete NASA/JPL 30-body January 2–16 extension acquired sequentially from official public source, old endpoint and independently held-out14,336 values, exact new source SHA and source frames, six separate source packs. No browser API or approximate source replacement.
 - [x] Lazy same-origin SHA verified source cache, five world packs only future valid mission mode, optional Atlas centre/small source only; native actual 30-body/holdout and old-save exact 3/3 plus focused prior source tests 21/21. Actual public current game old date and new Atlas date still to be checked; future fresh game seed tested natively only.
 - [x] Exact integrated full 271/271 pass; prior .55.43 live cabin source and crew corridor verification required before release. Native menu explicit failed source/retry same mission/no saves, old startup zero preflight, Atlas Jan3 dated and Jan17 fallback.
+
+### 0.10.55.45 qualification (held)
+- [x] First actual source-ready FPP seat E no longer waits for invisible garage craft; original exterior source required at all camera entrances, single native shared clone, unchanged owner and control authorization.
+- [x] Independent 8/8 stress and integrated focused 12/12 pass; actual selected cockpit native pixels and depth identical; no user save/settings changes.
+- [ ] Public exact first E / X exterior source readiness and return still require ordinary-input browser qualification.
+- [x] Exact integrated broad suite 273/273; .55.45 remains held until prior public .55.44 source-date checks pass.
