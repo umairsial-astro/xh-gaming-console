@@ -1,8 +1,9 @@
+import {field} from './region-fields-v164.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 const TAU=Math.PI*2, rad=Math.PI/180;
 // Planet maps and licenses in assets/astronomy/ORBITAL-MAPS.md
-const maps={mercury:'astronomy/2k_mercury.jpg',venus:'astronomy/2k_venus_surface.jpg',
+const maps={sol:'astronomy/sun-v164.webp',mercury:'astronomy/2k_mercury.jpg',venus:'astronomy/2k_venus_surface.jpg',
  saturn:'astronomy/2k_saturn.jpg',uranus:'astronomy/2k_uranus.jpg',neptune:'astronomy/2k_neptune.jpg',
  mars:'mars-globe/Mars-optical-high.webp',moon:'planets/Moon-high.webp',jupiter:'astronomy/jupiter.webp'};
 const decks={
@@ -97,20 +98,6 @@ function paint(body,random){
  }
  return tex;
 }
-function field(body,root,random){
- const cloud=body.id==='oort',trojan=body.id.startsWith('trojans');
- const mesh=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),new T.MeshStandardMaterial({flatShading:true}),cloud?850:460);
- const rock=new T.Object3D(),tint=new T.Color();
- for(let i=0;i<mesh.count;i++){
-  const a=random()*TAU,r=.25+.68*random(),s=.003+.024*random()**6;
-  if(cloud)rock.position.randomDirection().multiplyScalar(r);
-  else rock.position.set(Math.cos(a)*r,(random()-.5)*.21,Math.sin(a)*r*(trojan?.47:1));
-  rock.scale.set(s,s*(.4+.5*random()),s*(.55+.6*random()));rock.rotation.set(a,random()*TAU,random()*TAU);
-  rock.updateMatrix();mesh.setMatrixAt(i,rock.matrix);mesh.setColorAt(i,tint.setHSL(cloud?.55:.08,.18,.33+.45*random()));
- }
- root.add(mesh);
- root.update=ms=>{mesh.rotation.y=(ms%180000)/180000*TAU;mesh.rotation.x=.27;};
-}
 function rings(id,g,random){
  const sat=id==='saturn';
  const intervals=sat?[[1.28,1.58,.3],[1.59,2.02,.91],[2.1,2.28,.58],[2.29,2.35,.53],[2.4,2.407,.45]]:
@@ -135,7 +122,7 @@ export function makeGlobe(id){
   if(released)return;
   released=true;
   g.removeFromParent();
-  g.traverse(m=>{m.geometry?.dispose();m.material?.map?.dispose();m.material?.dispose();if(m.isInstancedMesh)m.dispose();});
+  g.traverse(m=>{m.geometry?.dispose();m.material?.map?.dispose();m.material?.alphaMap?.dispose();m.material?.dispose();if(m.isInstancedMesh)m.dispose();});
  };
  if(body.region){field(body,g,random);return g;}
  const pivot=new T.Group();
@@ -145,6 +132,7 @@ export function makeGlobe(id){
  };
  const mat=body.star?new T.MeshBasicMaterial():new T.MeshStandardMaterial({roughness:1});
  const globe=sphere(1,mat),layers=[];
+ g.setWeather=visible=>{for(const layer of layers)layer.visible=visible;};
  if(body.parent&&body.radiusKm<200)globe.scale.set(1,.74+.18*random(),.87+.11*random());
  pivot.scale.y=({saturn:.902,jupiter:.935,uranus:.977,neptune:.983,earth:.99665,mars:.9941})[id]||1;
  rings(id,pivot,random);
@@ -174,10 +162,16 @@ export function makeGlobe(id){
   for(const [key,opacity,r] of decks[id]||[]){
    const m=new T.MeshStandardMaterial({transparent:true,opacity,depthWrite:false});
    m.name=key;
-   const venus=key==='venus_atmosphere';
-   const file=venus?'astronomy/2k_venus_atmosphere.jpg':'atmosphere/layers/'+(key==='dust'?'mars-thin-ice':key)+'-mobile.webp';
-   const tex=load(m,path(file));
-   tex.wrapS=T.RepeatWrapping;tex.repeat.x=venus?1:2;
+   if(key==='dust'){
+    m.alphaMap=loader.load(path('atmosphere/particles/dust-soft-density.webp'));
+    m.alphaMap.wrapS=T.RepeatWrapping;
+    m.color.set(0xcf8251);
+   }else{
+    const venus=key==='venus_atmosphere';
+    const file=venus?'astronomy/2k_venus_atmosphere.jpg':'atmosphere/layers/'+key+'-mobile.webp';
+    const tex=load(m,path(file));
+    tex.wrapS=T.RepeatWrapping;tex.repeat.x=venus?1:2;
+   }
    const layer=sphere(r,m);
    layer.name=key;
    layers.push(layer);
