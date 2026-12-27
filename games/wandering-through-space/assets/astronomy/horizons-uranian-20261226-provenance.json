@@ -1,0 +1,87 @@
+{
+  "schema": "xh-horizons-uranian-v184",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 ura184_merged",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric parent body centre (Uranus 799); Ecliptic of J2000.0 ICRF; km and km/s",
+  "startMs": 1798243200000,
+  "endMs": 1798848000000,
+  "utcToTdbApproxSec": 69.184,
+  "holdoutMetrics": {
+    "ariel": {
+      "count": 252,
+      "max3dKm": 0.011499669234495398,
+      "rms3dKm": 0.011429327033433238
+    },
+    "umbriel": {
+      "count": 252,
+      "max3dKm": 0.002240865972387883,
+      "rms3dKm": 0.0021891218034093946
+    },
+    "titania": {
+      "count": 252,
+      "max3dKm": 0.00018679855562179058,
+      "rms3dKm": 0.0001828341999118098
+    },
+    "oberon": {
+      "count": 252,
+      "max3dKm": 4.92533573205611e-05,
+      "rms3dKm": 4.271849296300366e-05
+    },
+    "miranda": {
+      "count": 504,
+      "max3dKm": 0.004981265895342847,
+      "rms3dKm": 0.004912925339463541
+    }
+  },
+  "products": {
+    "ariel": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27701%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Ariel (701)                     {source: ura184_merged}",
+      "sourceCenter": "Uranus (799)                    {source: ura184_merged}",
+      "rawSha256": "d17b846e9d6f004fc04e0017f92f49f88c67b16b5d677d513119aa58570e4523",
+      "nodeSha256": "7a4c8c0f483b3033786a0bb0097f6d877d345a35acffa33ad5b12efb08157ac7",
+      "holdoutSha256": "2cc24cd436987238b8534db09ebedca9607c29ca8258ec2767f0a8304ec6c394"
+    },
+    "umbriel": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27702%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Umbriel (702)                   {source: ura184_merged}",
+      "sourceCenter": "Uranus (799)                    {source: ura184_merged}",
+      "rawSha256": "f780e882dd5526e668f1f15f66f3dc9e907e3779d0a3812b651779f544ee5f64",
+      "nodeSha256": "e389e03065f24cb12db9143bc651b86d6bd6a5748ee208ad20e78e473980748f",
+      "holdoutSha256": "70459c130bca24ee4cdc2358091790fae9464545047c34a5a3ad88b29a6b8846"
+    },
+    "titania": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27703%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Titania (703)                   {source: ura184_merged}",
+      "sourceCenter": "Uranus (799)                    {source: ura184_merged}",
+      "rawSha256": "d01659e8a45fb6ac97b60e0771a41678fc750993e1d52dc805a074f0b9d9c7bd",
+      "nodeSha256": "ac12cce4b4cff3f2049cf959545404d08cfeb6a7f61c39053922aa8023b5344b",
+      "holdoutSha256": "ca1b86d4489170d2bc41d6eafa90f27a772509908cacc1b4cc5cb2a96fde378c"
+    },
+    "oberon": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27704%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2720+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Oberon (704)                    {source: ura184_merged}",
+      "sourceCenter": "Uranus (799)                    {source: ura184_merged}",
+      "rawSha256": "0e97fa59e74784ad66ebcbbd7166dfef184104d5dfdd4ea6d634c7acde5ba82a",
+      "nodeSha256": "59d5a4ee1242180ace9ab60397c91dff090ef0a4190ee501fea25707cf203f0f",
+      "holdoutSha256": "22a837f07ce6d314d291e42ed6125a117ac71a5dfb7b3821f62b3af843a03abd"
+    },
+    "miranda": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27705%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40799%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Miranda (705)                   {source: ura184_merged}",
+      "sourceCenter": "Uranus (799)                    {source: ura184_merged}",
+      "rawSha256": "fbc0a094bb8973cff642675818ad3119aee32ea89165d3c33fa7f808d1c15eec",
+      "nodeSha256": "5bbafa90bf101ddd99cff02ec6ca3e2c1beaddb683726c5a5ca798daaf31b130",
+      "holdoutSha256": "430d4f8047cfe4660b06b3a3d96a9c6ee4f4f797db79b4a83acd186a024b349b"
+    }
+  },
+  "assetSHA256": "ca64451ab1dd24227636032f08e56b37f10f0e2d9d9400614f8e54590b1d3a40",
+  "limitations": [
+    "Relative parent-centred modeled geometric Cartesian positions, not instantaneous observed images or apparent sky (no light-time/aberration).",
+    "UTC-to-TDB +69.184 s approximation; periodic TDB-TT variation not represented.",
+    "Ten- or twenty-minute source values at withheld nodes independent of fitted 20- or 40-minute interpolation; worst tested relative midpoint deviation only, not absolute modeled orbit uncertainty or all-times bound.",
+    "Outside declared date coverage return null, not extrapolation. Existing game saved source modes remain unchanged.",
+    "For heliocentric reference combine with independently dated Uranus center from existing v176 asset; moon relative errors and parent separately tested center interpolation deviation have different meaning."
+  ]
+}

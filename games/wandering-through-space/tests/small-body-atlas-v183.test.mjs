@@ -20,3 +20,8 @@ for(const id of SMALL_BODY_SOURCE.ids){const p=sourceAtlasSelection(id,'solar',o
 assert.match(compareAtlas('ceres','vesta','solar',jd).note,/Horizons/);assert.match(compareAtlas('eris','earth','solar',outside).note,/no dated position/);
 const m={astraNavigation:{target:'mars',position:[1,2,3],route:{t:1,duration:99}},inventory:['x']},before=JSON.stringify(m.astraNavigation),world=positionKm('mars',ms);writeAtlasReference(m,{layer:'solar',date,selected:{solar:'eris'},marks:{solar:'ceres'}});assert.equal(normalizeAtlasState(m.astronomyReference).selected.solar,'eris');assert.equal(JSON.stringify(m.astraNavigation),before);assert.deepEqual(positionKm('mars',ms),world);
 console.log(JSON.stringify({exact,tested,errors,sourceSpan:100},null,2));console.log('PASS actual native canvas desktop/mobile linear/log, 17 dated reference centres, source cutoff no fabricated position, physical metadata and route/state invariance.');
+
+// Date-only atlas selector resolves midday UTC, not midnight; cutoff must not extrapolate.
+assert.equal(new Date((dateToJd('2027-01-02')-2440587.5)*86400000).toISOString(),'2027-01-02T12:00:00.000Z');
+assert.equal(smallBodyCenterKm('eris',Date.parse('2027-01-02T00:00:00Z'))!==null,true);
+assert.equal(atlasSolarPositionAU('eris',dateToJd('2027-01-02')),null);

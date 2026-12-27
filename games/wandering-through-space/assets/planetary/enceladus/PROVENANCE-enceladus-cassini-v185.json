@@ -1,0 +1,122 @@
+{
+  "schema": "xh-enceladus-cassini-v185",
+  "referenceOnly": true,
+  "live": false,
+  "measuredTerrain": false,
+  "geometry": "Normalized sphere with no elevation, reference mean radius 252.1km. Actual body is not a perfect sphere. No terrain relief inferred from image brightness.",
+  "sourceOrientation": {
+    "longitude": "east-positive -180\u00b0 at left, 0\u00b0 at centre, +180\u00b0 at right; top labels west-positive 180,150W,...0,330W,...180 (IR bottom labels confirm east-positive)",
+    "latitude": "north +90 at top, south -90 bottom, equator centered",
+    "visibleAnnotatedSource": "https://science.nasa.gov/resource/map-of-enceladus-december-2011-annotated/",
+    "visibleAnnotatedSHA256": "128d1b179311799eebeb1f4b9ee470c2da4e71601d353ddc4f294291feee2e35",
+    "irAnnotatedSource": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia24/pia24027/figures/PIA24027_fig1.jpg?w=1400&fit=clip",
+    "irAnnotatedSHA256": "fa8687e26817024d23b2a1b0f23a71dc85706b9d27f4b1fa5726399dbb4741b0",
+    "uv": "u=(eastLongitude+180)/360; v=(latitude+90)/180; ordinary sphere UV; all source image borders removed (visible crop), no mirroring or painted fill"
+  },
+  "license": "JPL Image Use Policy educational/personal/journalistic reuse, source full credits and no endorsement, third-party commercial use may need rights holder approval. https://www.jpl.nasa.gov/jpl-image-use-policy/",
+  "limitations": [
+    "Historical mosaics, not live weather and not current apparent solar illumination.",
+    "Visible ISS grayscale source contains illumination, seams, and variable effective acquisition resolution; no photometric/albedo correction or painted coverage.",
+    "IR colors are explicitly scientific assigned wavelengths/ratios, not naked-eye color or temperature. Red relates to fresh crystalline ice in source.",
+    "Whole published image map shown; not uniform native observations or proof every pixel independently observed; no unsupported gap filling added.",
+    "No walkable terrain, no measured topography, no current plume or underground-ocean view."
+  ],
+  "products": [
+    {
+      "variant": "visible",
+      "product": "PIA14937",
+      "date": "2013-04-11; incorporates Dec 2011 Cassini flyby imagery",
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/map-of-enceladus-december-2011/",
+      "nativeJPEG": {
+        "file": "visible.jpg",
+        "dimensions": [
+          7480,
+          3930
+        ],
+        "sha256": "8c2829a5351035393bd3abcaecd7cf0a2be0bde844c71aed6d3ce4b67c884919",
+        "bytes": 5040461,
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14937/PIA14937.jpg"
+      },
+      "cropPixels": [
+        164,
+        140,
+        7364,
+        3740
+      ],
+      "publishedMapPostingM": 110,
+      "outputFiles": [
+        {
+          "file": "cassini-visible-low.webp",
+          "dimensions": [
+            1024,
+            512
+          ],
+          "bytes": 185444,
+          "sha256": "867d03dbe30d241d7210a5d469c82a55642e1a707543cb6e03bd61aced7ba20c",
+          "compressionRMSE8bit": 2.473079056671764,
+          "derivedEquatorialPostingM": 1546.8662265038806
+        },
+        {
+          "file": "cassini-visible-high.webp",
+          "dimensions": [
+            2048,
+            1024
+          ],
+          "bytes": 796500,
+          "sha256": "5516ba5d5ec7cc0572a89b0d28775e544585955bfda3ad919072794c307fb064",
+          "compressionRMSE8bit": 2.412362628774523,
+          "derivedEquatorialPostingM": 773.4331132519403
+        }
+      ]
+    },
+    {
+      "variant": "infrared",
+      "product": "PIA24027",
+      "date": "2020-09-29, historical Cassini VIMS and ISS composite",
+      "credit": "NASA/JPL-Caltech/University of Arizona/LPG/CNRS/University of Nantes/Space Science Institute",
+      "source": "https://science.nasa.gov/photojournal/enceladus-in-the-infrared-map-view/",
+      "nativeJPEG": {
+        "file": "ir.jpg",
+        "dimensions": [
+          8192,
+          4096
+        ],
+        "sha256": "10cd354f440cf7f4dd9f9ee8ca002a3edca419b590e118146e63647170ba4697",
+        "bytes": 2551557,
+        "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia24/pia24027/PIA24027.jpg"
+      },
+      "cropPixels": [
+        0,
+        0,
+        8192,
+        4096
+      ],
+      "publishedMapPostingM": 200,
+      "outputFiles": [
+        {
+          "file": "cassini-infrared-low.webp",
+          "dimensions": [
+            1024,
+            512
+          ],
+          "bytes": 73490,
+          "sha256": "a1dd9bb337d70ff3da34ae6edf7a318074efd4776c91841fb4d361bfd3726e91",
+          "compressionRMSE8bit": 3.2044048946665926,
+          "derivedEquatorialPostingM": 1546.8662265038806
+        },
+        {
+          "file": "cassini-infrared-high.webp",
+          "dimensions": [
+            2048,
+            1024
+          ],
+          "bytes": 276766,
+          "sha256": "273ea9420cbdcbb9ce00206dddd1aebdd59200914441a207f50efb662c77886b",
+          "compressionRMSE8bit": 2.934072266692196,
+          "derivedEquatorialPostingM": 773.4331132519403
+        }
+      ]
+    }
+  ]
+}

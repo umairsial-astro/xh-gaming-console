@@ -19,6 +19,8 @@ import {JUPITER_GUIDE,loadJupiterGuideGlobe,disposeGuideNativeGlobe} from './fie
 import {WEBB_GUIDE_OBJECTS,webbGuideReference,loadWebbIceGiantPlate,disposeWebbIceGiantPlate,frameWebbIceGiantPlate} from './ice-giant-webb-v179.mjs';
 import {NEPTUNE_OPAL_GUIDE,loadNeptuneOpalGuideGlobe,disposeNeptuneOpalGuideGlobe} from './field-guide-neptune-opal-v181.mjs';
 
+import {ENCELADUS_CASSINI_GUIDE,ENCELADUS_SOURCE_VIEWS,loadEnceladusCassiniGuideGlobe,disposeEnceladusCassiniGuideGlobe} from './field-guide-enceladus-v185.mjs';
+
 const machineCopy={
  electrical:['Reads current cabin electrical reserve. A fictional diagnostic cycle consumes 0.2 percentage points of the existing power resource; no real circuit parameters are claimed.',['Power rack and switches','Sliding service drawer','Diagnostic handle and display']],
  life_support:['Provides a status display for remaining cabin air and suit oxygen. Refill draws from the same finite reserve used by the cabin. A filter service consumes a cartridge and power; it does not create oxygen.',['Dedicated filter bays and air-loop cabinet','Interacting handle and hinged guard','Finite suit oxygen reserve']],
@@ -55,7 +57,7 @@ export const OBJECTS=Object.freeze(previous.map(p=>{
   copy.links=[['CC BY 4.0 license','https://creativecommons.org/licenses/by/4.0/']];
  }
  return copy;
-}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE,WEBB_GUIDE_OBJECTS,NEPTUNE_OPAL_GUIDE));
+}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE,WEBB_GUIDE_OBJECTS,NEPTUNE_OPAL_GUIDE,ENCELADUS_CASSINI_GUIDE));
 export const modelGroup=grouping;
 export function filterObjects(query='',group='all'){const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return OBJECTS.filter(o=>(group==='all'||grouping(o)===group)&&terms.every(t=>[o.name,o.category,o.text,o.source].join(' ').toLowerCase().includes(t)));}
 async function loadRock(id,software,quality){const def=GEOLOGY[id],lod=software||quality==='low'?'low':'high',g=decodeGeology((await import('../assets/geology/'+id+'-'+lod+'.mjs')).default),m=new T.MeshStandardMaterial({color:def.texture==='oxide'?0xbfa68e:def.texture==='crust'?0xdbc1a4:0xbdb1a1,roughness:.94});if(typeof Image!=='undefined'){const tex=async(kind)=>{const {default:src}=await import('../assets/geology/'+def.texture+'-'+kind+'.mjs');const t=await new T.TextureLoader().loadAsync(src);t.colorSpace=kind==='color'?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;};try{const [color,normal,rough]=await Promise.allSettled([tex('color'),tex('normal'),tex('rough')]);if(color.status==='fulfilled'){m.map=color.value;m.color.set(0xffffff);}if(normal.status==='fulfilled'){m.normalMap=normal.value;m.normalScale.set(.64,.64);}if(rough.status==='fulfilled')m.roughnessMap=rough.value;m.needsUpdate=true;}catch{}}const mesh=new T.Mesh(g,m);mesh.name=names[id];return mesh;}
@@ -72,6 +74,7 @@ export async function loadGuideModel(spec,{software=false,quality='balanced',var
  if(spec.id===JUPITER_GUIDE.id)return loadJupiterGuideGlobe();
  if(spec.fixedPlate)return loadWebbIceGiantPlate(spec);
  if(spec.id===NEPTUNE_OPAL_GUIDE.id)return loadNeptuneOpalGuideGlobe({software,quality,contrast:variant==='contrast'});
+ if(spec.id===ENCELADUS_CASSINI_GUIDE.id)return loadEnceladusCassiniGuideGlobe({software,quality,infrared:variant==='infrared'});
  if(spec.id==='astronaut')return loadUserAstronaut({software:low});
  if(spec.id==='ship')return loadJazooneShip(low);
  if(spec.id==='rover')return loadSEV({software:low});
@@ -93,7 +96,7 @@ export async function loadGuideModel(spec,{software=false,quality='balanced',var
  if(spec.id==='blackhole')return makeBlackHole();
  return null;
 }
-function disposeModel(model){if(!model)return;if(disposeGuideNativeGlobe(model)||disposeWebbIceGiantPlate(model)||disposeNeptuneOpalGuideGlobe(model))return;if(model.userData.astra){disposeAstraCarrierDeck(model);model.removeFromParent();}else{model.removeFromParent();clearScene(model);}}
+function disposeModel(model){if(!model)return;if(disposeGuideNativeGlobe(model)||disposeWebbIceGiantPlate(model)||disposeNeptuneOpalGuideGlobe(model)||disposeEnceladusCassiniGuideGlobe(model))return;if(model.userData.astra){disposeAstraCarrierDeck(model);model.removeFromParent();}else{model.removeFromParent();clearScene(model);}}
 function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
 const $=id=>document.getElementById(id);
 function link(label,url){const a=node('a','provenance',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
@@ -162,6 +165,7 @@ export class ModelGuide{
    if(!model)throw Error('missing source model');this.model=model;this.scene.add(model);this.frameModel(model);this.setStatus('');
    if(spec.fixedPlate){const a=link(spec.credit+' ↗',spec.url);a.style.color='#fff';this.photoCredit.append(a,node('span','',' · '+spec.observed+' · assigned infrared colors · fixed observation · Image processing: '+spec.processed));this.photoCredit.hidden=false;}
    if(spec.id===NEPTUNE_OPAL_GUIDE.id){const a=link(spec.source+' ↗',spec.url);a.style.color='#fff';this.photoCredit.append(a,node('span','',' · 5–6 Nov 2018 · '+(variant==='contrast'?'archive contrast (not naked-eye color)':'approx. source I/F color')+' · dark slate north = no retained source · not current weather'));this.photoCredit.hidden=false;}
+   if(spec.id===ENCELADUS_CASSINI_GUIDE.id){const view=ENCELADUS_SOURCE_VIEWS[variant==='infrared'?'infrared':'visible'],a=link(view.credit+' ↗',view.url);a.style.color='#fff';this.photoCredit.append(a,node('span','',' · '+view.label+' · not live'));this.photoCredit.hidden=false;}
    const data=modelInfo(spec,model);if(data){this.stats.append(node('span','guide-stat',data.size+' · model X/Y/Z bounds'),node('span','guide-stat',data.tris.toLocaleString()+' rendered mesh triangles'));}
    if(variant==='interior')this.stats.append(node('span','guide-stat',spec.id==='hab'?'Six fictional wing hatches open':'Viewer-only source cutaway / top deck'));
    if(spec.id==='hab')this.stats.append(node('span','guide-stat',variant==='original'?'ARCHIVE · Source-only scan, no reconstruction':'GAMEPLAY · Source-derived tower + fictional wing'));
@@ -173,6 +177,7 @@ export class ModelGuide{
   const active=document.activeElement;if(this.extra.contains(active)&&active?.dataset.guideAction)this.pendingToolFocus=active.dataset.guideAction;else if(this.pendingToolFocus&&active&&active!==document.body&&!this.extra.contains(active))this.pendingToolFocus=null;this.extra.replaceChildren();const button=(key,n,fn,disabled=false)=>{const b=node('button','guide-tool',n);b.type='button';b.dataset.guideAction=key;b.disabled=disabled;b.addEventListener('click',fn);this.extra.append(b);};
   button('zoom-out','− Zoom out',()=>{this.zoom=clamp(this.zoom+.16,.42,2.2);this.draw();},!this.model);button('zoom-in','+ Zoom in',()=>{this.zoom=clamp(this.zoom-.16,.42,2.2);this.draw();},!this.model);
   if(spec.id===NEPTUNE_OPAL_GUIDE.id)button('opal-view',this.variant==='contrast'?'Show source reflectance color':'Show archive contrast',()=>this.select(spec.id,this.variant==='contrast'?'exterior':'contrast'),!this.model);
+  if(spec.id===ENCELADUS_CASSINI_GUIDE.id)button('enceladus-view',this.variant==='infrared'?'Show visible grayscale':'Show assigned infrared colors',()=>this.select(spec.id,this.variant==='infrared'?'exterior':'infrared'),!this.model);
   if(spec.id===JUPITER_GUIDE.id)button('jupiter-frame',this.jupiterFullRings?'Focus cloud belts':'Show full faint ring system',()=>{if(!this.model)return;this.jupiterFullRings=!this.jupiterFullRings;const bounds=new T.Box3().setFromObject(this.model).getSize(new T.Vector3());this.radius=this.jupiterFullRings?Math.max(bounds.x,bounds.y,bounds.z)/2:2.0;this.zoom=1;this.pitch=this.jupiterFullRings?.43:-.14;this.fitDistance();this.updateTools(spec);this.draw();},!this.model);
   if(spec.id==='hab'){
    button('compare-scan',this.variant==='original'?'Show repaired gameplay habitat':'Compare original MDRS scan',()=>this.select(spec.id,this.variant==='original'?'exterior':'original'),!this.model);
@@ -183,7 +188,7 @@ export class ModelGuide{
   if(modeName(spec)==='motion'&&this.model?.userData.userRig?.astraMotion){button('seating',this.motion==='idle'?'Preview seating pose':'Standing pose',async()=>{const {poseAstraClip}=await import('./antropik-motion-v113.mjs');if(!this.model||this.id!=='astronaut')return;this.motion=this.motion==='idle'?'seated':'idle';poseAstraClip(this.model,this.motion,this.motion==='idle'?0:.5);this.frameModel(this.model);this.updateTools(spec);this.draw();});}
   if(this.pendingToolFocus){const focus=this.extra.querySelector(`[data-guide-action="${this.pendingToolFocus}"]`);if(focus&&!focus.disabled){this.pendingToolFocus=null;focus.focus({preventScroll:true});}else if(this.model&&!focus)this.pendingToolFocus=null;}
  }
- frameModel(model){const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3());this.center=box.getCenter(new T.Vector3());this.jupiterFullRings=false;this.radius=Math.max(.01,this.id===JUPITER_GUIDE.id?2.0:this.id===NEPTUNE_OPAL_GUIDE.id?1.0:size.length()/2);this.zoom=1;this.yaw=this.id===JUPITER_GUIDE.id?-.73:(this.id==='carrier'||this.id==='hab')?.7:.75;this.pitch=this.id===JUPITER_GUIDE.id?-.14:this.id===NEPTUNE_OPAL_GUIDE.id?-.18:this.variant==='interior'?(this.id==='carrier'?1.06:.48):.22;this.fitDistance();}
+ frameModel(model){const box=new T.Box3().setFromObject(model),size=box.getSize(new T.Vector3());this.center=box.getCenter(new T.Vector3());this.jupiterFullRings=false;this.radius=Math.max(.01,this.id===JUPITER_GUIDE.id?2.0:(this.id===NEPTUNE_OPAL_GUIDE.id||this.id===ENCELADUS_CASSINI_GUIDE.id)?1.0:size.length()/2);this.zoom=1;this.yaw=this.id===JUPITER_GUIDE.id?-.73:(this.id==='carrier'||this.id==='hab')?.7:.75;this.pitch=this.id===JUPITER_GUIDE.id?-.14:this.id===NEPTUNE_OPAL_GUIDE.id?-.18:this.variant==='interior'?(this.id==='carrier'?1.06:.48):.22;this.fitDistance();}
  fitDistance(){const r=this.host.getBoundingClientRect(),aspect=Math.max(.25,r.width/Math.max(1,r.height)),halfV=T.MathUtils.degToRad(this.camera.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect),fit=Math.min(halfV,halfH);this.distance=this.radius/Math.sin(fit)*1.10;this.camera.near=Math.max(.001,this.radius*.005);this.camera.far=Math.max(30,this.distance*6,this.radius*25);this.camera.updateProjectionMatrix();}
  turn(amount){if(!this.fixedPlate)this.yaw+=amount;this.draw();}
  reset(){if(this.model){this.frameModel(this.model);if(this.id===JUPITER_GUIDE.id)this.updateTools(JUPITER_GUIDE);}this.draw();}

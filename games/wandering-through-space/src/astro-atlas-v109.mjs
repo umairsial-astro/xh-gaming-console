@@ -124,7 +124,7 @@ export function mountAstronomyAtlas(host,{onSelect=()=>{},onMark=()=>{},onState=
   if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
   const frame=drawAtlasFrame(ctx,w,h,{layer,jd,yaw,pitch,zoom,compressed,selected,mark});
   points=frame.points;const legend=frame.legend;const visual={length:frame.count};
-  $('.readout').innerHTML=`<strong>${esc(legend)}</strong>${layer==='cosmic'?'Rounded reference distances':layer==='solar'?esc(atlasSolarSourceLabel(jd))+' · '+esc(day)+' · extent '+frame.span+' AU':layer==='neighbors'?'Galactic frame · Sun at centre':'Equatorial RA / Dec · static source directions'}${layer==='cosmic'?'':' · '+zoom.toFixed(1)+'×'}`;$('.count').textContent=`${visual.length} ${layer==='cosmic'?'benchmarks':'markers'}`;
+  $('.readout').innerHTML=`<strong>${esc(legend)}</strong>${layer==='cosmic'?'Rounded reference distances':layer==='solar'?esc(atlasSolarSourceLabel(jd))+' · '+esc(day)+' 12:00 UTC · extent '+frame.span+' AU':layer==='neighbors'?'Galactic frame · Sun at centre':'Equatorial RA / Dec · static source directions'}${layer==='cosmic'?'':' · '+zoom.toFixed(1)+'×'}`;$('.count').textContent=`${visual.length} ${layer==='cosmic'?'benchmarks':'markers'}`;
  }
  function hit(ev){const r=canvas.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;let best=null,d=Infinity;for(const p of points){const dd=Math.hypot(p.pos[0]-x,p.pos[1]-y);if(dd<d&&dd<19){d=dd;best=p.o.id;}}if(best)choose(best);}
  root.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>changeLayer(b.dataset.layer),opts));
