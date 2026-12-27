@@ -6,3 +6,19 @@ Actual 320 × 320 m terrain crop near Ruby Beach, Olympic National Park, Washing
 - [NPS Ruby Beach](https://www.nps.gov/places/000/ruby-beach.htm) confirms actual geographic environment; does not establish current physical shoreline or imagery date.
 
 Open US government data, public domain. Derived from exact locked source IDs, crop and reproject to WGS84 UTM10N, 1 m output posting; native 4 m browser mesh interpolated from source (no vertical exaggeration); original orthophoto geometrically paired and JPEG95 exported for browser. Blender editable source, source evidence URLs/checksums, geometry grid and raw crop retained. No invented bathymetry or 3D vegetation: trees, cars, waves and other above-ground appearance in aerial texture are historic photographed detail, not physical scene objects. No extrapolation beyond 320m. The gameplay dry-land guard is conservative hand interpretation; not measured tide/hydrographic boundary. Weather remains representative, non-live.
+
+## Optional hardware High source refinement
+
+The same bundled 1 m historical USGS 3DEP elevation binary (410 kB,
+SHA-256 4d6678322a7951ea7315e025187777a697592ff0ddc9698f1cf3c4d69ee5a762;
+registered UTM bounds and original archive IDs in manifest) is read only
+after an authorized Hardware High Earth survey. Its pixel-centre values
+are sampled to a 2 m display mesh over exactly the existing 320 × 320 m
+ROI; every common 4 m lattice sample is cross-checked with the original
+validated source. This increases 12,800 to 51,200 triangles, not finer source
+acquisition or 3D forest objects, water/bathymetry, live imagery, or expanded
+coverage. The original historical 1 m NAIP colour and conservative dry guard
+are unchanged, with exact native collision for whichever mesh is selected.
+Compatibility, hardware Low and Balanced retain the original 4 m GLB and
+never request the optional elevation binary; a failed optional source retains
+the actual lower-tier source and its correct label.

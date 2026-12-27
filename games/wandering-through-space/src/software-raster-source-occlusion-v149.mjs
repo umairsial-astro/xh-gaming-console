@@ -8,6 +8,22 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Quantized sRGB lookup with linear interpolation; full hardware pipeline unchanged.
 const SRGB_LUT=Float32Array.from({length:4097},(_,i)=>{const v=i/4096;return v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;});
 const srgb=v=>{let x=clamp(v,0,1)*4096,i=Math.min(4095,x|0);return SRGB_LUT[i]+(SRGB_LUT[i+1]-SRGB_LUT[i])*(x-i);};
+// Existing white-RGB Earth cloud source: lazily compose only visible
+// base texels at the selected source mips, retain sub-texel relative phase.
+// The cache alpha byte is a validity marker, not a new transparency layer.
+const LINEAR_U8=Float64Array.from({length:256},(_,i)=>{const v=i/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});
+const cloudChannel=(channel,alpha)=>{const c=LINEAR_U8[channel];return 255*srgb(c+(1-c)*alpha);};
+function cloudMip(base,cloud,state){
+ let entries=state.cache.levels.get(base);if(!entries){entries=new WeakMap();state.cache.levels.set(base,entries);}let out=entries.get(cloud);if(!out){out={base,cloud,data:new Uint8ClampedArray(base.data.length),phase:state.phase,opacity:state.opacity};entries.set(cloud,out);state.cache.allocatedBytes+=out.data.byteLength;}return out;
+}
+function sourceCloudAlpha(tex,u,v){const w=tex.width,h=tex.height,x=u*w-.5,y=(1-v)*h-.5,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,d=tex.data;
+ const x0=wrap(ix,w,true),x1=wrap(ix+1,w,true),y0=Math.max(0,Math.min(h-1,iy)),y1=Math.max(0,Math.min(h-1,iy+1)),a=y0*w+x0,b=y0*w+x1,c=y1*w+x0,e=y1*w+x1;
+ return (d[a]+(d[b]-d[a])*fx)*(1-fy)+(d[c]+(d[e]-d[c])*fx)*fy;
+}
+function fillCloudTexel(cache,x,y,k){
+ const {base,cloud,data,phase,opacity}=cache,a=sourceCloudAlpha(cloud,(x+.5)/base.width+phase,1-(y+.5)/base.height)*opacity/255,s=base.data;
+ if(a>0){data[k]=cloudChannel(s[k],a);data[k+1]=cloudChannel(s[k+1],a);data[k+2]=cloudChannel(s[k+2],a);}else{data[k]=s[k];data[k+1]=s[k+1];data[k+2]=s[k+2];}data[k+3]=255;
+}
 const wrap=(v,n,repeat)=>{if(!repeat)return v<0?0:v>=n?n-1:v;const m=v%n;return m<0?m+n:m;};
 // Interpolating projective attributes in reciprocal depth eliminates affine UV seams.
 // Vertex: [viewX, viewY, positiveDepth, uvX, uvY, litR,litG,litB,fog].
@@ -90,7 +106,7 @@ export class DepthBuffer {
    if(dirty[j]){let m=Infinity;const y1=Math.min(H,(ty+1)*8),x1=Math.min(W,(tx+1)*8);for(let y=ty*8;y<y1;y++){const row=y*W;for(let x=tx*8;x<x1;x++){if(depth[row+x]<m)m=depth[row+x];}}min[j]=m;dirty[j]=0;}if(min[j]<q)return false;}
   this.depthTileRejects++;return true;
  }
- triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null){
+ triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null){
   if(typeof globeOptics==='number'&&clipMode===null){clipMode=globeOptics;globeOptics=null;}const clip=clipMode!==null?this.marsHandoffMask:null;
   const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
   if(Math.abs(det)<.00005||!Number.isFinite(det))return false;
@@ -99,7 +115,8 @@ export class DepthBuffer {
   const inv=1/det,du=(cy-ay)*inv,dv=-(by-ay)*inv,eu=-(cx-ax)*inv,ev=(bx-ax)*inv;
   const q0=a[2],q1=b[2]-q0,q2=c[2]-q0,pixels=this.pixels,z=this.depth;
   const u1=b[3]-a[3],u2=c[3]-a[3],v1=b[4]-a[4],v2=c[4]-a[4],r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7],f1=b[8]-a[8],f2=c[8]-a[8];
-  tex=chooseMip(tex,a,b,c);const tw=tex?.width,th=tex?.height,td=tex?.data,s=tex?.repeatS,t=tex?.repeatT,opaqueTex=tex?.opaque===true;
+  tex=chooseMip(tex,a,b,c);const cloud=tex&&earthCloud?cloudMip(tex,chooseMip(earthCloud.tex,a,b,c),earthCloud):null,cloudData=cloud?.data;
+  const tw=tex?.width,th=tex?.height,td=tex?.data,s=tex?.repeatS,t=tex?.repeatT,opaqueTex=tex?.opaque===true;
   const t2=second&&a.length>9?(second.marsAtlas?second:chooseMip(second,a,b,c,9)):null,td2=t2?.data,uu1=td2?b[9]-a[9]:0,uu2=td2?c[9]-a[9]:0,vv1=td2?b[10]-a[10]:0,vv2=td2?c[10]-a[10]:0,m1=td2?b[11]-a[11]:0,m2=td2?c[11]-a[11]:0;
   const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;
   const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0,trackDepthTiles=this.depthTilesEnabled;let fragments=0,wroteDepth=false;
@@ -140,6 +157,7 @@ export class DepthBuffer {
      }
      if(regionalPixel){cr+=(regionalPixel[0]-cr)*regionalAlpha;cg+=(regionalPixel[1]-cg)*regionalAlpha;cb+=(regionalPixel[2]-cb)*regionalAlpha;}
      if(localPixel){cr+=(localPixel[0]-cr)*localAlpha;cg+=(localPixel[1]-cg)*localAlpha;cb+=(localPixel[2]-cb)*localAlpha;}
+     if(cloudData){if(!cloudData[k+3])fillCloudTexel(cloud,xx,yy,k);cr=cloudData[k];cg=cloudData[k+1];cb=cloudData[k+2];}
      r*=cr;g*=cg;bv*=cb;if(!opaqueTex){pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;}
     }else{r*=255;g*=255;bv*=255;}
     if(clip&&clipMode===1&&pixelAlpha<.028)continue;const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
@@ -220,7 +238,16 @@ export function sampleMaterialMap(tex,u,v,channel=0){
  return tex.data[(y*tex.width+x)*4+channel]/255;
 }
 export class SoftwareRaster {
- constructor(){this.maps=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
+ constructor(){this.maps=new WeakMap();this.earthCloudCache=new WeakMap();this.earthCloudSources=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
+ earthCloudSource(map){if(!map?.image)return null;let cache=this.earthCloudSources.get(map);if(cache?.version===map.version)return cache;
+  try{const img=map.image,w=Math.min(1024,img.width),h=Math.max(1,Math.round(img.height*w/img.width));let mask=new Uint8Array(w*h);
+   if(img.data){const src=img.data,sw=img.width,sh=img.height;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const l=Math.floor(x*sw/w),r=Math.max(l+1,Math.floor((x+1)*sw/w)),t=Math.floor(y*sh/h),b=Math.max(t+1,Math.floor((y+1)*sh/h));let sum=0,n=0;for(let j=t;j<b;j++)for(let i=l;i<r;i++){sum+=src[(j*sw+i)*4+3];n++;}mask[y*w+x]=Math.round(sum/n);}}
+   else{const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);const rgba=ctx.getImageData(0,0,w,h).data;for(let i=0;i<mask.length;i++)mask[i]=rgba[i*4+3];}
+   const levels=[{data:mask,width:w,height:h}];let mw=w,mh=h;
+   while(mw>8&&mh>8&&levels.length<7){const nw=Math.max(1,Math.floor(mw/2)),nh=Math.max(1,Math.floor(mh/2)),next=new Uint8Array(nw*nh);for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){const i=y*2*mw+x*2;next[y*nw+x]=Math.round((mask[i]+mask[i+1]+mask[i+mw]+mask[i+mw+1])*.25);}levels.push({data:next,width:nw,height:nh});mask=next;mw=nw;mh=nh;}
+   cache={...levels[0],levels,levelViews:levels,version:map.version};this.earthCloudSources.set(map,cache);return cache;
+  }catch{return null;}
+ }
  texture(map){if(!map?.image)return null;let cached=this.maps.get(map);if(cached?.version===map.version)return cached;
   try{const img=map.image;let data,w,h,directOpaque=false;if(img.data){w=img.width;h=img.height;data=img.data;}else{
     const cap=map.userData?.marsAtlas?2048:1024;w=Math.min(cap,img.width);h=Math.min(cap,img.height);
@@ -297,6 +324,8 @@ export class SoftwareRaster {
    if(!material?.visible||material.isShaderMaterial)continue;
    const cabinMesh=cabinExposureMesh(o,exposure),cabinTone=cabinMesh&&cabinExposureMaterial(material)?cabinExposureProfile(material):0,cabinPractical=cabinMesh&&cabinPracticalLight(material);const localInterior=exposure.active?cabinMesh:interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
    const go=material.userData.marsGlobeComposite,globeOptics=go?{regional:go.regionalOpacity>.001?this.texture(go.regional):null,local:go.localOpacity>.001?this.texture(go.local):null,regionalOpacity:go.regionalOpacity,localOpacity:go.localOpacity}:null;
+   const ec=material.userData.earthOrbitalCloud,ct=ec&&tex&&ec.opacity>0?this.earthCloudSource(ec.map):null;
+   let earthCloud=null;if(ct){const step=ct.width*2,phase=Math.round(ec.phase*step)/step;let cache=this.earthCloudCache.get(ec.map);if(!cache||cache.base!==tex||cache.cloud!==ct||cache.phase!==phase||cache.opacity!==ec.opacity){cache={base:tex,cloud:ct,phase,opacity:ec.opacity,levels:new WeakMap(),allocatedBytes:0};this.earthCloudCache.set(ec.map,cache);}earthCloud={tex:ct,phase,opacity:ec.opacity,cache};}
    const stationMetal=material.userData.stationExteriorMetal===true&&!localInterior;
    const receive=material.userData.receiverTerrain,pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
@@ -392,10 +421,10 @@ export class SoftwareRaster {
       // depth above that extrapolation and Float32 comparison roundoff.
       const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
-     shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);continue;}
+     shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
-    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);}
+    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud);}
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}
   }

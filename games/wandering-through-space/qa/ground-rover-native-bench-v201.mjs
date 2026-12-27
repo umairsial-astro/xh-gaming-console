@@ -1,0 +1,7 @@
+import {createRequire} from 'node:module';import * as T from '../vendor/three/three.module.min.js';import {loadSEV,poseSEV} from '../src/lezalit-rover-v099.mjs';
+const sharp=createRequire(import.meta.url)('sharp');globalThis.Image=class{};let textures=[];
+T.TextureLoader.prototype.load=function(url,ok,_progress,fail){const start=performance.now(),bytes=Buffer.from(url.split(',')[1],'base64');sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}).then(({data,info})=>{const tex=new T.DataTexture(new Uint8Array(data),info.width,info.height,T.RGBAFormat);textures.push({bytes:bytes.length,w:info.width,h:info.height,ms:performance.now()-start});ok(tex);},fail);return new T.Texture();};
+const begin=performance.now(),root=await loadSEV({software:true}),ms=performance.now()-begin;poseSEV(root,{x:0,z:0,yawRad:0,steerRad:0,wheelTravelM:0},()=>0);
+let geoBytes=0;root.traverse(o=>{if(o.isMesh){for(const a of Object.values(o.geometry.attributes))geoBytes+=a.array.byteLength;geoBytes+=o.geometry.index.array.byteLength;}});
+const linkage=root.userData.lezalit.linkage,linkageBytes=['rest','normals','weights','derivatives','indices'].reduce((n,k)=>n+linkage[k].byteLength,0);
+console.log(JSON.stringify({ms,triangles:root.userData.sev.triangles,material:root.userData.sev.material,meshes:root.children.length,geoBytes,linkageBytes,textures,decodedTextureBytes:textures.reduce((n,t)=>n+t.w*t.h*4,0)}));

@@ -22,7 +22,7 @@ test('fresh actual Astra initialized mission uses explicit carrier-only dormant 
  assert.equal(m.startMode,'astra-bridge');assert(isLocalSpace(m));assert(m.carrierVisit);const saved=JSON.parse(JSON.stringify(m));assert(isLocalSpace(saved));assert(saved.carrierVisit);const savedBefore=JSON.stringify(saved);
  assert.equal(isLocalSpace(makeMission()),false);
  const core=readFileSync(new URL('../src/surface-world-core-mars-v125.mjs',import.meta.url),'utf8');assert.match(core,/deferUntilGround:isLocalSpace\(this\.m\)&&!!this\.m\.carrierVisit/);
- assert.match(core,/required.push\(ship.userData.materialsReady/);assert.match(core,/required.push\(loadSEV/);
+ assert.match(core,/required.push\(ship.userData.materialsReady/);assert.match(core,/if\(browser&&!this._deferredMarsRover\)required.push\(this.loadCurrentMarsRover\(\)\)/);
  const scene=new T.Scene(),land=buildLandscape(scene,'medium',true,{deferUntilGround:true});assert.equal(land.ground.parent,scene);assert.equal(land.tiles.size,0);assert.equal(land.ground.children.length,0);assert.equal(scene.children.length,1);assert.equal(scene.userData.terrainViewUpdate,undefined);
  const camera=new T.PerspectiveCamera();assert.equal(land.updateView(camera),false);assert.equal(land.tiles.size,0);land.dispose();land.updateLOD(0,0);assert.equal(land.tiles.size,0);assert.equal(JSON.stringify(saved),savedBefore);
 });

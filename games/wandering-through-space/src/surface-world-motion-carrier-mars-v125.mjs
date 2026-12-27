@@ -12,7 +12,7 @@ import {poseUserAstronaut} from './antropik-motion-v113.mjs';
 import {enrichAstraMotionInput} from './astra-motion-input-v113.mjs';
 import {poseCrew} from './crew-art-v051.mjs';
 import {normalizeStance,nextStance} from './stance-v096.mjs';
-import {isCarrierVisit,restoreCarrierVisit,beginCarrierDock,carrierAction,carrierTarget,carrierTargetLabel,carrierStatus,carrierLook,carrierPosition,stepCarrierVisit,returnHovercarToGarage} from './carrier-state-v124-dock.mjs';
+import {isCarrierVisit,restoreCarrierVisit,beginCarrierDock,carrierAction,carrierTarget,carrierTargetLabel,carrierStatus,carrierLook,carrierPosition,stepCarrierVisit,returnHovercarToGarage,surveyorDispatchScope} from './carrier-state-v124-dock.mjs';
 import {crewServicesRequiredForVisit,crewEntryDoor} from './astra-crew-services-v196.mjs';
 import {makeCarrierView,frameCarrierView,releaseCarrierView,requestCarrierHovercar} from './carrier-art-dock-clearance-v141.mjs';
 const $=id=>document.getElementById(id);
@@ -45,6 +45,12 @@ export class SurfaceWorld extends Base{
  // The deferred craft must be real and ready before its garage is exposed
  // or a pilot clone is built. A completed load never performs a pending
  // action or changes owner: the player explicitly interacts again.
+ requireDeferredMarsRoverSource(action){
+  if(!this._deferredMarsRover||this._marsRoverReady)return true;
+  const pending=this.loadCurrentMarsRover(),visit=this.m.carrierVisit;this.onNotice('Loading original Mars rover · '+action+' remains unchanged.');
+  if(this._marsRoverDemand!==pending){this._marsRoverDemand=pending;const report=ok=>{if(!this.disposed&&this.m.carrierVisit===visit){const target=carrierTarget(this.m);if(target==='undock'||(!this._carrierView&&this._carrierError))this.onNotice(ok?'Original Mars rover ready · interact again.':'Original Mars rover unavailable · interact to retry.');this.updateHUD();}};pending.then(report,()=>report(false));}
+  return false;
+ }
  requireDeferredHoverSource(action){
   const v=this._carrierView;if(!v?.hoverDeferred||v.hover)return true;
   const p=requestCarrierHovercar(v,{force:true});this.onNotice('Loading original hovercar source · '+action+' remains unchanged.');
@@ -63,7 +69,7 @@ export class SurfaceWorld extends Base{
   p.then(()=>{if(!this.disposed&&this._carrierView===v&&this.overlay==='map')this.map($('large-map'),true);});
  }
  use(){this.initCarrier();if(this.overlay||!this.m.player.healthPercent)return;
-  if(isCarrierVisit(this.m)){if(!this._carrierView){if(this._carrierError){delete this.m.carrierVisit;this.onNotice('Carrier view unavailable; returning to the saved orbital view.');this.cameraFrame();this.updateHUD();}else this.onNotice('Astra assets loading…');return;}const id=carrierTarget(this.m);if(crewEntryDoor(id)&&!this.m.carrierVisit.doors[id]&&!this.requireCrewServicesSource())return;if(id==='Garage_Hatch'&&!this.m.carrierVisit.doors[id]&&!this.requireDeferredHoverSource('garage hatch'))return;if((id==='board-hovercar'||this.m.carrierVisit.mode.startsWith('hover'))&&!this._carrierView.hover){const v=this._carrierView;this.onNotice('Loading original Hovercar model; no vehicle movement until ready.');requestCarrierHovercar(v,{force:true}).then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar model restored. Interact when ready.':'Original hovercar unavailable; use E to retry.');this.cameraFrame();this.updateHUD();}});this.updateHUD();return;}const result=carrierAction(this.m,id);this.onNotice(result.message);if(result.ok){this.release();this.cameraFrame();this.updateHUD();}return;}
+  if(isCarrierVisit(this.m)){if(!this._carrierView){if(this._carrierError){if(!this.requireDeferredMarsRoverSource('orbital recovery'))return;delete this.m.carrierVisit;this.onNotice('Carrier view unavailable; returning to the saved orbital view.');this.cameraFrame();this.updateHUD();}else this.onNotice('Astra assets loading…');return;}const id=carrierTarget(this.m);if(id==='undock'&&!surveyorDispatchScope(this.m).blocked&&!this.requireDeferredMarsRoverSource('Surveyor docking'))return;if(crewEntryDoor(id)&&!this.m.carrierVisit.doors[id]&&!this.requireCrewServicesSource())return;if(id==='Garage_Hatch'&&!this.m.carrierVisit.doors[id]&&!this.requireDeferredHoverSource('garage hatch'))return;if((id==='board-hovercar'||this.m.carrierVisit.mode.startsWith('hover'))&&!this._carrierView.hover){const v=this._carrierView;this.onNotice('Loading original Hovercar model; no vehicle movement until ready.');requestCarrierHovercar(v,{force:true}).then(ok=>{if(!this.disposed&&this._carrierView===v){this.onNotice(ok?'Original hovercar model restored. Interact when ready.':'Original hovercar unavailable; use E to retry.');this.cameraFrame();this.updateHUD();}});this.updateHUD();return;}const result=carrierAction(this.m,id);this.onNotice(result.message);if(result.ok){if(this._deferredMarsRover&&!this._marsRoverReady&&['open-surveyor','enter-surveyor'].includes(id)&&!surveyorDispatchScope(this.m).blocked)this.loadCurrentMarsRover().catch(()=>{});this.release();this.cameraFrame();this.updateHUD();}return;}
   if(isLocalSpace(this.m)&&this.m.spaceTravel.phase==='orbit'){this.startCarrier();return;}super.use();
  }
  spaceCommand(){if(cancelCarrierRest(this.m)){this.onNotice('Rest cancelled.');this.updateHUD();return;}this.initCarrier();if(isCarrierVisit(this.m)){if(this.m.carrierVisit.seated){this.use();return;}if(this.m.carrierVisit.mode.startsWith('hover')&&!this._carrierView?.hover){if(returnHovercarToGarage(this.m)){this._carrierSpeed=this._carrierVertSpeed=0;this.onNotice('Returned to reserved garage because source hovercar was unavailable.');this.release();this.cameraFrame();this.updateHUD();}return;}if(this.m.carrierVisit.mode==='hover-flight'){const r=carrierAction(this.m,'return-hovercar');this._carrierSpeed=this._carrierVertSpeed=0;this.onNotice(r.message);this.updateHUD();return;}if(this.m.carrierVisit.mode.startsWith('hover')){this.onNotice('Wait for the garage transit to complete.');return;}if(carrierTarget(this.m)==='undock'){this.use();return;}this.onNotice('Return to Surveyor’s pilot station and undock before returning to terrain.');return;}super.spaceCommand();}
@@ -71,11 +77,12 @@ export class SurfaceWorld extends Base{
  setStance(wanted){if(cancelCarrierRest(this.m))this.onNotice('Rest cancelled.');this.initCarrier();if(isCarrierVisit(this.m)){if(!this.m.carrierVisit.seated&&['carrier','ship-cabin'].includes(this.m.carrierVisit.mode)){this.m.player.stance=normalizeStance(wanted);this.updateHUD();}return;}super.setStance(wanted);}
  nextGesture(){if(isCarrierVisit(this.m)&&!this.m.carrierVisit.seated&&['carrier','ship-cabin'].includes(this.m.carrierVisit.mode)&&this.m.player.stance!=='prone'&&this.settings.camera!=='first-person'){const q=['none','raise','side','reach'];this.gesture=q[(q.indexOf(this.gesture)+1)%q.length];this.gestureUntil=performance.now()+2600;return;}super.nextGesture();}
  stepSimulation(input,dt){
-  this.initCarrier();if(!isCarrierVisit(this.m))return super.stepSimulation(input,dt);
+  this.initCarrier();this._carrierStairDeltaZ=0;if(!isCarrierVisit(this.m))return super.stepSimulation(input,dt);
   if(!this._carrierView)return null;
+  if(this._deferredMarsRover&&!this._marsRoverReady&&['securing','departing'].includes(this.m.carrierVisit.mode))return null;
   if(this.m.carrierVisit.mode.startsWith('hover')&&!this._carrierView.hover){this.m.carrierVisit.hover.boost=false;requestCarrierHovercar(this._carrierView);return null;}
   const a=carrierPosition(this.m.carrierVisit),mode=this.m.carrierVisit.mode;const event=stepCarrierVisit(this.m,input,dt);
-  if(isCarrierVisit(this.m)&&this.m.carrierVisit.mode===mode){const b=carrierPosition(this.m.carrierVisit);this._carrierDistance=(this._carrierDistance||0)+Math.hypot(a[0]-b[0],a[2]-b[2]);this._carrierSpeed=dt>0?Math.hypot(a[0]-b[0],a[2]-b[2])/dt:0;this._carrierVertSpeed=dt>0?(b[1]-a[1])/dt:0;}
+  if(isCarrierVisit(this.m)&&this.m.carrierVisit.mode===mode){const b=carrierPosition(this.m.carrierVisit);if(mode==='carrier')this._carrierStairDeltaZ=b[2]-a[2];this._carrierDistance=(this._carrierDistance||0)+Math.hypot(a[0]-b[0],a[2]-b[2]);this._carrierSpeed=dt>0?Math.hypot(a[0]-b[0],a[2]-b[2])/dt:0;this._carrierVertSpeed=dt>0?(b[1]-a[1])/dt:0;}
   else{this._carrierDistance=0;this._carrierSpeed=0;this._carrierVertSpeed=0;}
   if(event&&notices[event]){this.onNotice(notices[event]);if(!event.startsWith('rest-'))this.release();if(event==='astra-undocked')this.releaseCarrier();}
   return event;
