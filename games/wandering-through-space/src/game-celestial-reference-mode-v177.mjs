@@ -3,8 +3,11 @@
 export const DATED_SNAPSHOT='horizons-snapshot-v176',APPROX_SNAPSHOT='approximate-snapshot-v177';
 export const SNAPSHOT_COVERAGE=Object.freeze({startMs:1798243200000,endMs:1798848000000});
 export function newGameCelestialReference(createdAt){
- const epochMs=typeof createdAt==='number'?createdAt:Date.parse(createdAt);
- if(!Number.isFinite(epochMs))return null;
- const within=epochMs>=SNAPSHOT_COVERAGE.startMs&&epochMs<=SNAPSHOT_COVERAGE.endMs;
- return {mode:within?DATED_SNAPSHOT:APPROX_SNAPSHOT,epochMs};
+ const requestedEpochMs=typeof createdAt==='number'?createdAt:Date.parse(createdAt);
+ if(!Number.isFinite(requestedEpochMs)||Math.abs(requestedEpochMs)>8640000000000000)return null;
+ const epochMs=Math.max(SNAPSHOT_COVERAGE.startMs,Math.min(SNAPSHOT_COVERAGE.endMs,requestedEpochMs));
+ // Fresh missions use the nearest verified dated reference. Preserve the
+ // actual requested/creation time separately. Already-saved approximate and
+ // dated references are not reselected or migrated through this initializer.
+ return epochMs===requestedEpochMs?{mode:DATED_SNAPSHOT,epochMs}:{mode:DATED_SNAPSHOT,epochMs,requestedEpochMs,coverageClamped:true};
 }

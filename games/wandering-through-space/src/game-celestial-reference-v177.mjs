@@ -12,10 +12,16 @@ function reference(owner){
  if(r.mode===DATED&&isHorizonsDate(r.epochMs)||r.mode===APPROX)return r;
  return null;
 }
+function clampedRequest(r){
+ const request=r?.requestedEpochMs;
+ if(r?.mode!==DATED||r.coverageClamped!==true||!Number.isFinite(request)||Math.abs(request)>8640000000000000||isHorizonsDate(request))return null;
+ const nearest=Math.max(SNAPSHOT_COVERAGE.startMs,Math.min(SNAPSHOT_COVERAGE.endMs,request));
+ return r.epochMs===nearest?request:null;
+}
 // Existing valid navigation objects are never passed through this initializer.
 export function createGameNavigation(mission,body,startFlight,now=Date.now()){
  const ref=reference(mission),f=startFlight(body,gameBodyCenter(mission,body.id,now));
- if(ref)f.celestialReference={mode:ref.mode,epochMs:ref.epochMs};
+ if(ref){const request=clampedRequest(ref);f.celestialReference={mode:ref.mode,epochMs:ref.epochMs,...(request!==null?{requestedEpochMs:request,coverageClamped:true}:{})};}
  return f;
 }
 function snapshotCenter(r,id){
@@ -43,10 +49,12 @@ export function gameCelestialSource(owner,id=null){
  if(!r)return {mode:'legacy-approximate',epochUTC:null,bodySource:'approximate',label:'Legacy approximate catalogue'};
  const day=new Date(r.epochMs).toISOString();
  const measured=r.mode===DATED&&(id==null||HORIZONS_REFERENCE.ids.includes(id));
- const label=r.mode===DATED?(id==null?'Dated NASA/JPL snapshot; other catalogue bodies approximate':measured?'Dated NASA/JPL snapshot centre':'Approximate catalogue body at snapshot epoch'):'Approximate catalogue snapshot (outside dated coverage)';
- return {mode:r.mode,epochUTC:day,bodySource:measured?'dated-horizons':'approximate',label:label+' · '+day,referenceOnly:true};
+ const request=clampedRequest(r),clamped=request!==null,requestedUTC=clamped?new Date(request).toISOString():null;
+ const label=r.mode===DATED?(id==null?(clamped?'Historical NASA/JPL snapshot; other catalogue bodies approximate':'Dated NASA/JPL snapshot; other catalogue bodies approximate'):measured?(clamped?'Historical NASA/JPL snapshot centre':'Dated NASA/JPL snapshot centre'):(clamped?'Approximate catalogue body at nearest NASA/JPL reference date':'Approximate catalogue body at snapshot epoch')):'Approximate catalogue snapshot (outside dated coverage)';
+ const note=clamped?' · nearest supported epoch; requested date '+requestedUTC+' outside source coverage':'';
+ return {mode:r.mode,epochUTC:day,bodySource:measured?'dated-horizons':'approximate',label:label+' · '+day+note,referenceOnly:true,...(clamped?{coverageClamped:true,requestedEpochUTC:requestedUTC}:{})};
 }
 export function gameSourceShortLabel(owner,id){
  const source=gameCelestialSource(owner,id);
- return source.bodySource==='dated-horizons'?'JPL SNAPSHOT':source.epochUTC?'APPROX SNAPSHOT':'LEGACY APPROX';
+ return source.bodySource==='dated-horizons'?(source.coverageClamped?'JPL HISTORICAL':'JPL SNAPSHOT'):source.epochUTC?(source.coverageClamped?'APPROX AT JPL DATE':'APPROX SNAPSHOT'):'LEGACY APPROX';
 }

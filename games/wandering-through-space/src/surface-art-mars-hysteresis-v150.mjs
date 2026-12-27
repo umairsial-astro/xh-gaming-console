@@ -56,6 +56,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false}={}){
  heightAt:terrainHeight,distantHeightAt:rawTerrain,
  coordinateAt:activeGroundCoordinates,revision:groundFrameRevision,
  remote:()=>!!activeGroundFrame(),extent:ENV.extentM,quality,software,
+ seamMaterialFor(bounds){const mapped=selectMappedTerrainSource(bounds);if(mapped==='ctx')requestMapped();else if(mapped==='atlas')requestAtlas();else if(mapped==='global')requestGlobal();return {mapped,material:mapped==='ctx'?mappedMat:mapped==='atlas'?atlasMat:mapped==='global'?globalMat:mat};},
  materialFor(bounds){
    if(!activeGroundFrame()&&Math.max(...bounds.map(Math.abs))<=CTX_EDGE){requestMapped();return {material:mappedMat,mapped:'ctx'};}
    const [l,t,r,b]=bounds,points=[[l,t],[l,b],[r,t],[r,b],[(l+r)/2,(t+b)/2]];

@@ -1,0 +1,8 @@
+import * as T from '../vendor/three/three.module.min.js';import assert from 'node:assert/strict';import {buildLandscape} from '../src/surface-art-mars-hysteresis-v150.mjs';
+const key=(x,z)=>x.toFixed(3)+':'+z.toFixed(3),A=(g,n,i)=>[g.attributes[n].getX(i),g.attributes[n].getY(i),g.attributes[n].getZ(i)];
+for(const [x,z,alt]of [[0,0,0],[600,0,0],[11100,0,160],[11800,0,0],[20000,-22000,0]]){const scene=new T.Scene(),land=buildLandscape(scene,'low',true);land.updateLOD(x,z,alt);const gs=land.horizon.group.children.filter(m=>m.userData.horizonBand===0),next=land.horizon.group.children.find(m=>m.userData.horizonBand===1),b=next.userData.innerRing,p=next.geometry.attributes.position;
+const edge=(x,z)=>Math.abs(x-b[0])<.002||Math.abs(x-b[2])<.002||Math.abs(z-b[1])<.002||Math.abs(z-b[3])<.002;const map=new Map();
+for(const m of gs){const g=m.geometry,q=g.attributes.position;for(let i=0;i<q.count;i++){const X=q.getX(i)+m.position.x,Z=q.getZ(i)+m.position.z;if(edge(X,Z))map.set(key(X,Z),{y:q.getY(i)+m.position.y,color:A(g,'color',i),mix:g.attributes.terrainMix.getX(i)});}}
+let maxC=0,maxM=0,maxY=0,count=0;
+for(let i=0;i<p.count;i++){const X=p.getX(i)+next.position.x,Z=p.getZ(i)+next.position.z;if(!edge(X,Z))continue;const q=map.get(key(X,Z));assert(q);maxY=Math.max(maxY,Math.abs(q.y-p.getY(i)-next.position.y));maxC=Math.max(maxC,Math.hypot(...A(next.geometry,'color',i).map((a,j)=>a-q.color[j])));maxM=Math.max(maxM,Math.abs(next.geometry.attributes.terrainMix.getX(i)-q.mix));count++;}
+console.log({x,z,alt,count,maxC,maxM,maxY});assert(maxC<1e-6&&maxM<1e-6&&maxY<.0001);land.dispose();}

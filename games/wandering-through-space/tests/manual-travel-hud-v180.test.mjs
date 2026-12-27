@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
+if(typeof vm.SourceTextModule!=='function')test('exact manual Travel HUD VM test',()=>{const p=spawnSync(process.execPath,['--experimental-vm-modules','--test',fileURLToPath(import.meta.url)],{encoding:'utf8'});assert.equal(p.status,0,p.stdout+'\n'+p.stderr);});
+else test('actual active manual continuity overrides legacy departure text only; no controls or mission mutation',async()=>{
+ const ids=['objective','objective-distance','world-host','world-controls','local-space-button'];
+ const elements=Object.fromEntries(ids.map(id=>[id,{textContent:'',hidden:false,attrs:{},setAttribute(k,v){this.attrs[k]=v;}}]));
+ const doc={getElementById:id=>elements[id]||null};
+ class Base{updateHUD(){elements.objective.textContent=this.m.surface.travel.mode==='travel'?'Travel · Up to 540 km/h game cruise · R depart':'Drive · Local hover';elements['objective-distance'].textContent='base';elements['world-controls'].textContent='base';elements['world-host'].setAttribute('aria-label',this.m.surface.travel.mode==='travel'?'Fictional Travel mode: R depart':'Local Drive controls');elements['local-space-button'].hidden=false;}}
+ const src=readFileSync(new URL('../src/surface-world-manual-continuity-v124.mjs',import.meta.url),'utf8'),ctx=vm.createContext({document:doc,console});
+ const mod=new vm.SourceTextModule(src,{context:ctx,identifier:'surface-world-manual-continuity-v124.mjs'});
+ await mod.link(dep=>{const names=([...src.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g)].find(x=>x[2]===dep)?.[1]||'').split(',').map(x=>x.trim().split(/\s+as\s+/)[0]).filter(Boolean);return new vm.SyntheticModule(names,function(){for(const x of names)this.setExport(x,x==='SurfaceWorld'?Base:x==='ENV'?{extentM:1000}:x==='manualStatus'?m=>m.fixtureManual||null:x==='isCarrierVisit'?m=>!!m.carrierVisit:()=>false);},{context:ctx,identifier:dep});});await mod.evaluate();
+ const w=new mod.namespace.SurfaceWorld();w.m={surface:{flight:{piloting:true,altitudeM:8,landing:false},travel:{mode:'travel'}},owner:'surveyor',anchor:[1,2,3]};
+ let before=JSON.stringify(w.m);w.updateHUD();assert.match(elements.objective.textContent,/Climb above 12 m/);assert.match(elements['world-host'].attrs['aria-label'],/R is emergency return only/);assert(!/R depart/.test(elements['world-host'].attrs['aria-label']));assert.equal(JSON.stringify(w.m),before);
+ w.m.surface.flight.altitudeM=73.6;before=JSON.stringify(w.m);w.updateHUD();assert.match(elements.objective.textContent,/W manual climb/);assert.match(elements['objective-distance'].textContent,/R is emergency return only/);assert(!/R depart/.test(elements.objective.textContent));assert.equal(elements['local-space-button'].hidden,true);assert.equal(JSON.stringify(w.m),before);
+ w.m.surface.flight.landing=true;before=JSON.stringify(w.m);w.updateHUD();assert.equal(elements.objective.textContent,'Surveyor landing');assert.match(elements['world-host'].attrs['aria-label'],/landing in progress/);assert.equal(JSON.stringify(w.m),before);
+ w.m.surface.travel.mode='drive';w.updateHUD();assert.equal(elements.objective.textContent,'Drive · Local hover');assert.equal(elements['world-host'].attrs['aria-label'],'Local Drive controls');
+ w.m.surface.flight.piloting=false;w.m.surface.travel.mode='travel';w.updateHUD();assert.equal(elements['objective-distance'].textContent,'base');
+});

@@ -243,3 +243,11 @@ The old Mars-local fictional Astra guard warning is no longer presented while an
 The active navigation computer now restores the selected recorded demo speed and multiplier when reopened during a course; fresh or completed courses continue to default to explicit game-scale 1× rather than silently compressing future travel.
 
 Uranus and Neptune have separate authentic historical NASA/ESA/CSA/STScI Webb near-infrared observations in Options → Object & Equipment Library and optional navigation details. The original fixed source image is zoomable, not falsely rotatable or mapped over unobserved hemispheres. The assigned-color infrared observations, dates, credits, and CC BY 4.0 source reuse are documented. Existing reconstructed orbital models are unchanged; neither planet is offered as solid landable terrain or described as live weather.
+
+### 0.10.55.14 · Source optical transition and durable dated reference
+
+Original Mars story's low-altitude near/horizon terrain now preserves the same registered source optical material and blend along the shared inner edge. A narrow visual transition band blends back to the outer source without altering landable collision geometry. Existing measured source and approximate resolution boundaries remain disclosed.
+
+For new missions whose requested creation date falls outside the bundled JPL reference interval, use the nearest supported dated historical snapshot rather than silently reverting measured planets to the approximate catalogue. The actual mission creation time, selected reference epoch and out-of-coverage status are separate and clearly labeled. Existing dated, approximate and legacy save slots retain the original chosen coordinate source and actual active course; no live data or real spacecraft trajectory prediction is provided.
+
+The Options historical Webb image now displays on first source-ready selection without requiring Zoom, and the fixed-image instructions no longer offer rotation. Surveyor Travel controls and accessible instructions now match continuous manual W climb; R is reserved for emergency return after the already-existing manual handoff. No bindings or flight state were changed.
