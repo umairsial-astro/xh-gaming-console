@@ -196,3 +196,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - PASS actual PDS Ovda Regio 65² native heights, native GLB low/high geometry and UV validation, 38.31 × 38.43 km region, explicit coordinate and source limits. Magellan SAR reference is geographically matched, not optical imagery.
 - PASS actual navigation console distinguishes optional measured observation and existing illustrative Venus walking; stale station keeping denied. Camera only, lazy radar toggle, late-load disposal, exact existing Astra/Surveyor lock, anchors and mission state on return.
 - PASS native source CPU renders landscape 480×270 and portrait 320×560, low/high mesh, 22–26k actual source pixels differ for radar, identical depth, no clipped edge pixels. Existing map/auth/cache and Mercury source return suite passed. Controlled source render, not physical-device FPS or browser QA.
+
+### 0.10.55.7 targeted checks
+
+- PASS: existing startup gate with actual carrier class, genuine bridge source checks, one deferred load, no frames before source readiness, retry/menu failure and cancelled-view disposal; ordinary/alternate scenes and saved mission unchanged. Actual load duration is distinct from presentation.
+- PASS: six material quality/renderer combinations, original hall map identity, other source material channels and defaults unchanged; simulated High-to-Low options/resume path. Explicit High software source fixture incurs additional sampling cost, not a phone FPS claim.
+- PASS: real native historical Jupiter in legacy CPU guide raster (desktop 760×480, portrait 350×420 and full rings), marked texture orientation, owner disposal, original 37 item registry plus one card and filter behavior.
+- PASS: actual native Ovda source observation marker hides only irrelevant local HUD controls and clears on return; actual responsive browser layouts remain separately verified.

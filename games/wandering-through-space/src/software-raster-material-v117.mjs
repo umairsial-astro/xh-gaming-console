@@ -59,8 +59,8 @@ export class DepthBuffer {
     const d=1/q,atten=clamp((a[8]+delta1[8]*u+delta2[8]*v)*d,0,1),clear=1-atten;
     let pixelAlpha=alpha,r=(a[5]+delta1[5]*u+delta2[5]*v)*d,g=(a[6]+delta1[6]*u+delta2[6]*v)*d,bv=(a[7]+delta1[7]*u+delta2[7]*v)*d;
     if(td){const U=(a[3]+delta1[3]*u+delta2[3]*v)*d,V=(a[4]+delta1[4]*u+delta2[4]*v)*d;
-     const xx=wrap(Math.floor(U*tw),tw,s),yy=wrap(Math.floor((1-V)*th),th,t),k=(yy*tw+xx)*4;
-     let cr=td[k],cg=td[k+1],cb=td[k+2];if(td2){const weight=clamp((a[11]+delta1[11]*u+delta2[11]*v)*d,0,1);if(weight>.005){const U2=(a[9]+delta1[9]*u+delta2[9]*v)*d,V2=(a[10]+delta1[10]*u+delta2[10]*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;cr+=(td2[j]-cr)*weight;cg+=(td2[j+1]-cg)*weight;cb+=(td2[j+2]-cb)*weight;}}r*=cr;g*=cg;bv*=cb;pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;
+     const xx=wrap(Math.floor(U*tw),tw,s),yy=wrap(Math.floor((tex.sourceTopUV?V:1-V)*th),th,t),k=(yy*tw+xx)*4;
+     let cr=td[k],cg=td[k+1],cb=td[k+2];if(td2){const weight=clamp((a[11]+delta1[11]*u+delta2[11]*v)*d,0,1);if(weight>.005){const U2=(a[9]+delta1[9]*u+delta2[9]*v)*d,V2=(a[10]+delta1[10]*u+delta2[10]*v)*d,xx2=wrap(Math.floor(U2*t2.width),t2.width,t2.repeatS),yy2=wrap(Math.floor((t2.sourceTopUV?V2:1-V2)*t2.height),t2.height,t2.repeatT),j=(yy2*t2.width+xx2)*4;cr+=(td2[j]-cr)*weight;cg+=(td2[j+1]-cg)*weight;cb+=(td2[j+2]-cb)*weight;}}r*=cr;g*=cg;bv*=cb;pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;
     }else{r*=255;g*=255;bv*=255;}
     const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
     pixels[k]=r*pixelAlpha+pixels[k]*(1-pixelAlpha);pixels[k+1]=g*pixelAlpha+pixels[k+1]*(1-pixelAlpha);pixels[k+2]=bv*pixelAlpha+pixels[k+2]*(1-pixelAlpha);pixels[k+3]=255;
@@ -99,14 +99,14 @@ export function cpuMaterialLight(out,base,normal,view,sun,rough,metal,day,interi
 // Bounded to nearby indexed meshes; fall back to authored vertex normals when tangents/data are unavailable.
 export function sampleMaterialMap(tex,u,v,channel=0){
  if(!tex?.data||!Number.isFinite(u)||!Number.isFinite(v))return null;
- const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((1-v)*tex.height),tex.height,tex.repeatT);
+ const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((tex.sourceTopUV?v:1-v)*tex.height),tex.height,tex.repeatT);
  return tex.data[(y*tex.width+x)*4+channel]/255;
 }
 export class SoftwareRaster {
  constructor(){this.maps=new WeakMap();this.tangentAttempts=new WeakSet();this.buffer=null;}
  texture(map){if(!map?.image)return null;let cached=this.maps.get(map);if(cached?.version===map.version)return cached;
   try{const img=map.image;let data,w,h;if(img.data){w=img.width;h=img.height;data=img.data;}else{const c=document.createElement('canvas');w=c.width=Math.min(1024,img.width);h=c.height=Math.min(1024,img.height);const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,w,h);data=ctx.getImageData(0,0,w,h).data;}
-   cached={data,width:w,height:h,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT}));}this.maps.set(map,cached);return cached;
+   cached={data,width:w,height:h,sourceTopUV:!!map.userData?.sourceTopUV,repeatS:map.wrapS===T.RepeatWrapping,repeatT:map.wrapT===T.RepeatWrapping,version:map.version};if(!map.isCanvasTexture){cached.levels=mipLevels(data,w,h);cached.levelViews=cached.levels.map(l=>({...l,repeatS:cached.repeatS,repeatT:cached.repeatT,sourceTopUV:cached.sourceTopUV}));}this.maps.set(map,cached);return cached;
   }catch{return null;}
  }
  draw(scene,camera,image,W,H){

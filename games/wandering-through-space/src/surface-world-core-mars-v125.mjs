@@ -23,7 +23,7 @@ import {makeFlightDeck,fitFlightDeck,updateFlightDeck} from './flight-art-v09.mj
 import {makeTrackLayer,updateTrackLayer} from './rover-tracks-mars-v119.mjs';
 import {SurfaceAudio} from './surface-audio-astra-v159.mjs';
 import {makeCrate,makeBeacon} from './surface-props-v1.mjs';
-import {emptyModelAnchor,showSourceGate,sourceReady,sourceFailed,dismissSourceGate} from './source-model-readiness-v134.mjs';
+import {emptyModelAnchor,showSourceGate,startWithSourceModels,dismissSourceGate} from './source-model-readiness-v134.mjs';
 import {ENV,SITES,shipSite,shipBlocked,rawTerrain,terrainHeight,ensureSurface,stepSurface,onStairs,changeStance,rotateLook,currentTarget,interact,roverSite,roverState,ROVER} from './surface-physics-machinery-mars-v124.mjs';
 import {makeFlightEffects,updateFlightEffects,applyFlightAtmosphere,disposeFlightEffects} from './ship-flight-effects-v124.mjs';
 import {placeSurveyorLevel,restoreSurveyorFeet} from './ship-placement-v102.mjs';
@@ -74,7 +74,7 @@ export class SurfaceWorld{
   this.listen(window,'blur',()=>{if(this._inputLoading)this.release();});this.listen(document,'visibilitychange',()=>{if(this._inputLoading&&document.hidden)this.release();});
   this.syncObjects();const scanner=this.loadScanner();
   const start=()=>{if(this.disposed)return false;this._inputLoading=false;this.bind();$('world-host').focus({preventScroll:true});this.updateHUD();this.cameraFrame();this.stage.draw(this.activeScene(),this.camera,performance.now()+35);this.raf=requestAnimationFrame(t=>this.frame(t));return true;};
-  if(browser){const gate=showSourceGate(this);required.push(scanner);this.sourceModelsReady=Promise.all(required).then(()=>sourceReady(this,gate)&&start()).catch(e=>sourceFailed(this,gate,e));}
+  if(browser){const gate=showSourceGate(this);required.push(scanner);this.sourceModelsReady=startWithSourceModels(this,gate,required,start);}
   else{this.sourceModelsReady=Promise.resolve(true);start();}
  }
  listen(o,event,handler,options={}){o.addEventListener(event,handler,{...options,signal:this.handlers.signal});}

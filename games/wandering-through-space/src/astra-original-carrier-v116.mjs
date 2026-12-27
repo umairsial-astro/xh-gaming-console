@@ -82,10 +82,10 @@ export async function ensureAstraSection(root,id){
   if(di>=0)setAstraDoor(root,id,s.doorProgress[id]);return group;
  })();s.pending.set(id,pending);try{return await pending}finally{s.pending.delete(id)}
 }
-export async function loadAstraCarrierDeck({software=false,sections=ASTRA_SECTIONS,dockedCraft='both'}={}){
+export async function loadAstraCarrierDeck({software=false,sections=ASTRA_SECTIONS,dockedCraft='both',hallSourceDetail=false}={}){
  const root=new T.Group();root.name='Astra original carrier and independently authored interiors';
  const lod=software?'low':'high',meta=(await files[lod].materials()).default;
- const state={lod,software,meta,loaded:new Map(),pending:new Map(),doorProgress:Object.fromEntries(layout.doors.map(d=>[d.id,0])),materialCache:new Map(),originalMaterialCache:new Map(),textureCache:new Map(),triangles:0,dockedCraft,disposed:false,cpu:software&&typeof Image!=='undefined'?import('../assets/carrier/astra-cpu-materials-v116.mjs').then(m=>m.default):null,base:typeof Image!=='undefined'?files[lod].base().then(m=>m.default):null,pbr:!software&&typeof Image!=='undefined'?files[lod].pbr().then(m=>m.default):null,originalMap:typeof Image!=='undefined'?import('../assets/carrier/astra-original-surface-v105.mjs').then(m=>texture(m.default,true)).catch(()=>null):null};
+ const state={lod,software,hallSourceDetail:hallSourceDetail===true,meta,loaded:new Map(),pending:new Map(),doorProgress:Object.fromEntries(layout.doors.map(d=>[d.id,0])),materialCache:new Map(),originalMaterialCache:new Map(),textureCache:new Map(),triangles:0,dockedCraft,disposed:false,cpu:software&&typeof Image!=='undefined'?import('../assets/carrier/astra-cpu-materials-v116.mjs').then(m=>m.default):null,base:typeof Image!=='undefined'?files[lod].base().then(m=>m.default):null,pbr:!software&&typeof Image!=='undefined'?files[lod].pbr().then(m=>m.default):null,originalMap:typeof Image!=='undefined'?import('../assets/carrier/astra-original-surface-v105.mjs').then(m=>texture(m.default,true)).catch(()=>null):null};
  root.userData.astra=state;const results=await Promise.allSettled([...new Set(sections)].map(id=>ensureAstraSection(root,id)));const failed=results.find(r=>r.status==='rejected');if(failed){disposeAstraCarrierDeck(root);throw failed.reason;}if(typeof document!=='undefined')await installStationDesign(root);return root;
 }
 export function astraZone(x,z,pad=0){return layout.zones.find(q=>x>=q.minX+pad-1e-7&&x<=q.maxX-pad+1e-7&&Math.abs(z-(q.centerZ||0))<q.width*.5-pad+1e-7)?.id||null;}

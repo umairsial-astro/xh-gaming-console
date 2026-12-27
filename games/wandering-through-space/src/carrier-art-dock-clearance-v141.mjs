@@ -80,7 +80,7 @@ export async function makeCarrierView({source,software,quality}){
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
  const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);const oldStars=bg.scene.getObjectByName('Fictional field stars');if(oldStars)oldStars.visible=false;bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
- const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
+ const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both',hallSourceDetail:software===false||quality==='high'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
 
  // Render accents on the existing architecture; CPU material emissive remains visible.

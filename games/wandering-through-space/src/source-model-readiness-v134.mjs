@@ -6,3 +6,28 @@ export function showSourceGate(world){const node=document.createElement('div');n
 export function sourceReady(world,gate){if(world.disposed)return false;gate.node.remove();world._sourceGate=null;world.overlay=null;world.stage.host.dataset.sourceModels='ready';return true;}
 export function sourceFailed(world,gate,err){if(world.disposed)return false;world.stage.host.dataset.sourceModels='failed';gate.heading.textContent='Current model unavailable';gate.caption.textContent='The actual source model could not load. Retry in this tab or open the mission menu. Your mission is paused and state is retained.';if(typeof world.onRetry==='function'){const retry=document.createElement('button');retry.type='button';retry.className='action';retry.textContent='Retry current models';retry.addEventListener('click',()=>{if(!world.disposed)world.onRetry();});gate.card.append(retry);retry.focus({preventScroll:true});}const button=document.createElement('button');button.type='button';button.className='action';button.textContent='Mission menu';button.addEventListener('click',()=>{if(!world.disposed){gate.node.remove();world._sourceGate=null;world.overlay=null;world.onPause();}});gate.card.append(button);world.stage.host.dataset.sourceModelError=String(err?.message||err).slice(0,200);return false;}
 export function dismissSourceGate(world){world._sourceGate?.remove();world._sourceGate=null;}
+
+// Keep the already-visible source gate until the actual initial scene is ready.
+// The virtual hook is optional (ordinary surface starts need no carrier load).
+// It runs only after base source assets, including the docked Surveyor, resolve.
+export async function startWithSourceModels(world,gate,required,start){
+ try{
+  await Promise.all(required);
+  if(world.disposed)return false;
+  await world.prepareInitialScene?.(gate);
+  if(world.disposed)return false;
+  return sourceReady(world,gate)&&start();
+ }catch(err){return sourceFailed(world,gate,err);}
+}
+// Physical carrier initial scene. Reuse the normal deduplicated loadCarrier
+// promise; no fabricated progress, duplicate fetch or early simulation.
+export async function prepareInitialCarrierSource(world,gate){
+ if(world.disposed)return false;
+ gate.heading.textContent='Preparing Astra’s native bridge';
+ gate.caption.textContent='Loading the original carrier interior, docked Surveyor and station models. The mission is paused until the current scene is ready.';
+ const view=await world.loadCarrier();
+ if(world.disposed)return false;
+ const deck=view?.deck?.userData?.astra;
+ if(!view?.scene||view.deck.parent!==view.scene||!Number.isFinite(deck?.triangles)||deck.triangles<=0||!deck.loaded?.has('control')||!deck.loaded?.has('transit')||!view.survey?.userData?.isActual)throw Error(world._carrierError||'Native Astra bridge source unavailable');
+ return true;
+}

@@ -1,3 +1,5 @@
+import {prepareInitialCarrierSource} from './source-model-readiness-v134.mjs';
+import {isPlanetExpedition} from './planet-expedition-state-v125.mjs';
 import {cancelCarrierRest,carrierRestStatus} from './carrier-rest-v155.mjs';
 import {drawAstraPlan} from './carrier-plan-v152.mjs';
 import {SurfaceWorld as Base} from './surface-world-machinery-mars-v125.mjs';
@@ -22,6 +24,9 @@ function drawCarrierMap(canvas,m,large=false,hoverReady=true){
 }
 export class SurfaceWorld extends Base{
  // Base constructor calls virtual methods before it returns. Initialise lazily.
+ // Only a physical carrier start requires this source view. A saved independent
+ // planet observation retains its existing lazy carrier-return loading path.
+ prepareInitialScene(gate){if(!isCarrierVisit(this.m)||isPlanetExpedition(this.m))return true;return prepareInitialCarrierSource(this,gate);}
  initCarrier(){if(this._carrierReady)return;this._carrierReady=true;this._carrierView=null;this._carrierLoad=null;this._carrierError='';restoreCarrierVisit(this.m);}
  async loadCarrier(){this.initCarrier();if(this._carrierView)return this._carrierView;if(this._carrierLoad)return this._carrierLoad;
   this._carrierError='';this._carrierLoad=makeCarrierView({source:this.ship,software:this.software,quality:this.settings.quality}).then(view=>{if(this.disposed){releaseCarrierView(view,null,null);return null;}this._carrierView=view;return view;}).catch(e=>{this._carrierError=e.message||'Carrier assets unavailable';return null;}).finally(()=>{this._carrierLoad=null;});
