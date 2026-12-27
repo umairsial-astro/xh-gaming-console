@@ -1,3 +1,4 @@
+import {buildDockPrelude,restoreDockPrelude,dockPreludePose,tickDockPrelude} from './dock-prealignment-v208.mjs';
 import {restoreServiceDoors,tickServiceDoors,serviceTarget,serviceTargetLabel,serviceAction,serviceRoomAt} from './astra-crew-services-v196.mjs';
 import {carrierCrewRoom,carrierRestTarget,carrierRestLabel,carrierRestAction,carrierRestStatus,tickCarrierRest,cancelCarrierRest} from './carrier-rest-v155.mjs';
 import {restoreOuterDoors,tickOuterDoors,outerDoorTransitClear,outerDoorProgress} from './astra-outer-door-state-v158.mjs';
@@ -81,15 +82,17 @@ export function restoreCarrierVisit(m){
  }
  if(s.mode==='ship-cabin'&&!s.seated&&!deckWalk(s.cabinX,s.cabinZ,.27,s.shipDoors)){s.cabinX=0;s.cabinZ=-2.43;}
  if(s.mode==='approach'||s.mode==='departing'||s.mode==='securing'){s.hatchTarget=false;if(s.mode!=='securing')s.hatch=s.stairs=0;}
+ if(s.mode==='approach'&&q.dockPrelude!==undefined){const prelude=restoreDockPrelude(m,q.dockPrelude);if(!prelude||Math.abs(s.t)>1e-8){delete m.carrierVisit;return null;}s.dockPrelude=prelude;}
  restoreOuterDoors(s,q.outerDoorProgress);m.carrierVisit=s;m.surface.interior=null;return s;
 }
-export function beginCarrierDock(m){
+export function beginCarrierDock(m,{sourceContinuity=false}={}){
  if(!isLocalSpace(m)||m.spaceTravel.phase!=='orbit'||isCarrierVisit(m))return {ok:false,message:'Docking is available after reaching the local orbit view.'};
  if(!(m.player.healthPercent>0)||m.surface.flight.energyPercent<LOCAL_SPACE.orbitReservePercent)return {ok:false,message:'Surveyor needs its reserved return energy before visiting the carrier.'};
+ const visual=sourceContinuity?buildDockPrelude(m):{ok:true,record:null};if(!visual.ok)return {ok:false,message:'Surveyor remains under manual game control. Align near the existing approach and press E again.'};
  const doors=defaults(),shipDoors=shipDefaults();m.carrierVisit={version:1,hoverCorridorVersion:HOVER_CORRIDOR_VERSION,mode:'approach',t:0,doors,doorProgress:progress(null,doors),shipDoors,shipDoorProgress:progress(null,shipDoors),seated:false,hatchTarget:false,hatch:0,stairs:0,x:CARRIER_TRAVEL.stairX,z:4.22,cabinX:0,cabinZ:-2.47,yaw:0,pitch:0,hover:{x:CARRIER_TRAVEL.garageX,y:0,z:CARRIER_TRAVEL.garageZ,yaw:-Math.PI/2,charge:persistentHoverCharge(m),boost:false,from:[CARRIER_TRAVEL.hoverGateX,.6,CARRIER_TRAVEL.garageZ,-Math.PI/2]}};
- restoreServiceDoors(m.carrierVisit,null);restoreOuterDoors(m.carrierVisit);return {ok:true,message:'Approaching Astra · outer dock hatch opening.'};
+ if(visual.record)m.carrierVisit.dockPrelude=visual.record;restoreServiceDoors(m.carrierVisit,null);restoreOuterDoors(m.carrierVisit);return {ok:true,message:'Approaching Astra · outer dock hatch opening.'};
 }
-export function carrierShipPose(s){const p=s.mode==='approach'?smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):s.mode==='departing'?1-smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):1;return {x:CARRIER_TRAVEL.approachX+(CARRIER_TRAVEL.dockX-CARRIER_TRAVEL.approachX)*p,y:0,z:0,yaw:-Math.PI/2,gear:s.mode==='approach'||s.mode==='departing'?clamp((p-.78)/.22):1};}
+export function carrierShipPose(s){if(s.mode==='approach'&&s.dockPrelude)return dockPreludePose(s.dockPrelude);const p=s.mode==='approach'?smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):s.mode==='departing'?1-smooth(s.t/CARRIER_TRAVEL.shipDockSeconds):1;return {x:CARRIER_TRAVEL.approachX+(CARRIER_TRAVEL.dockX-CARRIER_TRAVEL.approachX)*p,y:0,z:0,yaw:-Math.PI/2,gear:s.mode==='approach'||s.mode==='departing'?clamp((p-.78)/.22):1};}
 export function carrierLook(m,dx,dy,settings={}){const s=st(m);if(!s||!Number.isFinite(dx)||!Number.isFinite(dy))return;
  s.yaw=wrapYaw(s.yaw-dx*.0024*(settings.sensitivity||1));s.pitch=clamp(s.pitch-dy*.0024*(settings.sensitivity||1)*(settings.invertY?-1:1),-1.3,1.3);actor(m).yawRad=s.yaw;actor(m).pitchRad=s.pitch;}
 function doorsOpen(s){return Object.fromEntries(Object.keys(s.shipDoors).map(k=>[k,s.shipDoors[k]&&s.shipDoorProgress[k]>.93]));}
@@ -150,6 +153,7 @@ export function stepCarrierVisit(m,input,dt){
   return 'astra-remote-dispatch-held';
  }
  tickDoor(s,dt);tickServiceDoors(s,dt);tickOuterDoors(s,dt,{dockX:carrierShipPose(s).x,hoverX:s.hover.x});
+ if(s.mode==='approach'&&tickDockPrelude(s,dt)){m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);return null;}
  const candidate={...s,t:s.t+dt};let clear=true;
  if(s.mode==='approach'||s.mode==='departing')clear=outerDoorTransitClear(s,'dock',carrierShipPose(candidate).x);
  if(s.mode==='hover-launch'){const u=smooth(candidate.t/CARRIER_TRAVEL.hoverLaunchSeconds);clear=outerDoorTransitClear(s,'garage',CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u);}
