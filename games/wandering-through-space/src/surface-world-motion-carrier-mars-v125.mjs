@@ -29,7 +29,7 @@ export class SurfaceWorld extends Base{
  prepareInitialScene(gate){if(!isCarrierVisit(this.m)||isPlanetExpedition(this.m))return true;return prepareInitialCarrierSource(this,gate);}
  initCarrier(){if(this._carrierReady)return;this._carrierReady=true;this._carrierView=null;this._carrierLoad=null;this._carrierError='';restoreCarrierVisit(this.m);}
  async loadCarrier(){this.initCarrier();if(this._carrierView)return this._carrierView;if(this._carrierLoad)return this._carrierLoad;
-  this._carrierError='';this._carrierLoad=makeCarrierView({source:this.ship,software:this.software,quality:this.settings.quality}).then(view=>{if(this.disposed){releaseCarrierView(view,null,null);return null;}this._carrierView=view;return view;}).catch(e=>{this._carrierError=e.message||'Carrier assets unavailable';return null;}).finally(()=>{this._carrierLoad=null;});
+  this._carrierError='';this._carrierLoad=makeCarrierView({source:this.ship,software:this.software,quality:this.settings.quality}).then(view=>{if(this.disposed){releaseCarrierView(view,null,null);return null;}this._carrierView=view;const notice=this.m.carrierVisit?.hoverClearanceRecovery;if(notice){delete this.m.carrierVisit.hoverClearanceRecovery;this.onNotice(notice);}return view;}).catch(e=>{this._carrierError=e.message||'Carrier assets unavailable';return null;}).finally(()=>{this._carrierLoad=null;});
   return this._carrierLoad;
  }
  async startCarrier(){this.initCarrier();if(this._carrierLoad){this.onNotice('Loading Astra assets…');return;}

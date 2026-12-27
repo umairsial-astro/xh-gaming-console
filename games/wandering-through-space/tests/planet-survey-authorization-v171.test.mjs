@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import {readFileSync} from 'node:fs';import vm from 'node:vm';import {basename} from 'node:path';
 import {arrivedSurveyBody,surveyPanelState,selectedCoursePresentation} from '../src/planet-survey-authorization-v171.mjs';
+import {engage} from '../src/navigation-flight-v160.mjs';
 const arrived={position:[10,0,0],coveredKm:142000000,track:[[0,0,0],[10,0,0]],lock:'earth',target:'earth',phase:'Station keeping',route:null,velocity:[0,0,0],speed:0,warp:1};
 test('arrival-only authorization: route, preview, clearance hold, malformed locks, and truthful selected progress',()=>{
  assert(arrivedSurveyBody(arrived,'earth'));for(const id of ['mercury','jupiter',null])assert(!arrivedSurveyBody(arrived,id));
@@ -43,7 +44,7 @@ test('actual navigation console source: dropdown change hides prior-body action 
   else if(dep.includes('flight-plan-v166'))m=new vm.SourceTextModule(readFileSync(new URL('../src/flight-plan-v166.mjs',import.meta.url),'utf8'),{context:ctx,identifier:basename(dep)});
   else{let names=[];for(const [,list,path] of source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g))if(path===dep)names.push(...list.split(',').map(s=>s.trim().split(/\s+as\s+/)[0]));
    const three=dep.includes('three.module');if(three)names=['Scene','PerspectiveCamera','DirectionalLight','HemisphereLight','Vector3'];
-   m=new vm.SyntheticModule(names,function(){for(const name of names)this.setExport(name,three?Scene:name==='BODIES'?BODIES:name==='PLANET_ASSET_IDS'?['earth','mercury']:name==='loadPlanetModule'?id=>Promise.resolve(profiles[id]):name==='validFlight'?()=>true:name==='positionKm'?id=>id==='earth'?[0,0,0]:[30,0,0]:name==='contacts'?()=>BODIES.map(body=>({body,range:20,delta:[20,0,0]})):name==='heading'?()=>[0,0,-1]:name==='bearing'?()=>[0,0]:name==='rangeLabel'?x=>String(x):()=>{});},{context:ctx,identifier:dep});
+   m=new vm.SyntheticModule(names,function(){for(const name of names)this.setExport(name,three?Scene:name==='BODIES'?BODIES:name==='PLANET_ASSET_IDS'?['earth','mercury']:name==='loadPlanetModule'?id=>Promise.resolve(profiles[id]):name==='validFlight'?()=>true:name==='engage'?engage:name==='positionKm'?id=>id==='earth'?[0,0,0]:[2e7,0,0]:name==='contacts'?()=>BODIES.map(body=>({body,range:20,delta:[20,0,0]})):name==='heading'?()=>[0,0,-1]:name==='bearing'?()=>[0,0]:name==='rangeLabel'?x=>String(x):()=>{});},{context:ctx,identifier:dep});
   }cache.set(dep,m);return m;
  });await mod.evaluate();
  const f={...arrived},calls=[];mod.namespace.openNavigation({mission:{astraNavigation:f},worldOwned:true,onSurface:id=>calls.push(id)});
@@ -55,4 +56,16 @@ test('actual navigation console source: dropdown change hides prior-body action 
  target.value='earth';target.onchange();nextFrame(performance.now()+16);assert.equal(surface.hidden,false);assert.match(root.ids.summary.textContent,/Flown  142000000/);assert(root.ids.course._ctx.paths.some(p=>p.color==='#77d6ff'&&p.path.includes('L')));
  f.phase='Clearance hold';surface.onclick();assert.deepEqual(calls,[]);assert.equal(surface.hidden,true);
  f.phase='Station keeping';target.onchange();surface.onclick();assert.deepEqual(calls,['earth']);
+ // Same exact desk and pilot console controls must commit the chosen pace to
+ // the actual existing game route, not only update the preview text.
+ for(const pilot of [null,{scale(){},precision(){},cruise(){},expedition(){}}]){
+  const state={...arrived,speed:80,warp:1e6,track:arrived.track.map(p=>p.slice())},activated=[],startIndex=made.length;
+  const mission={astraNavigation:state,astraFlight:{speedScale:1,velocityGameMps:[0,0,0],cruiseHold:false}};
+  mod.namespace.openNavigation({mission,pilot,worldOwned:true,onCourse:f=>activated.push(f)});
+  const pane=made[startIndex].children[0].shadowRoot,ids=pane.ids;assert.equal(ids.pace.value,'scale');assert.equal(ids.warp.disabled,true);assert.equal(Number(ids.warp.value),1);assert.equal(Number(ids.speed.value),80);
+  assert.match(ids['pace-hint'].textContent,/no automatic compression/);ids.target.value='mercury';ids.target.onchange();
+  if(!pilot){ids.speed.value='0';ids.go.onclick();assert.match(ids.error.textContent,/Game-scale/);assert.equal(state.route,null);assert.equal(activated.length,0);ids.speed.value='150';ids.warp.value='999999999';}
+  else{ids.pace.value='demo';ids.pace.onchange();assert.equal(ids.warp.disabled,false);ids.speed.value='150';ids.warp.value='10';assert.match(ids['pace-hint'].textContent,/deliberately fictional/);}
+  ids.go.onclick();assert.equal(activated[0],state);assert.equal(state.target,'mercury');assert.equal(state.speed,150);assert.equal(state.warp,pilot?10:1);assert(state.route.duration>(pilot?10000:100000));
+ }
 });

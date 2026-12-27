@@ -203,3 +203,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - PASS: six material quality/renderer combinations, original hall map identity, other source material channels and defaults unchanged; simulated High-to-Low options/resume path. Explicit High software source fixture incurs additional sampling cost, not a phone FPS claim.
 - PASS: real native historical Jupiter in legacy CPU guide raster (desktop 760×480, portrait 350×420 and full rings), marked texture orientation, owner disposal, original 37 item registry plus one card and filter behavior.
 - PASS: actual native Ovda source observation marker hides only irrelevant local HUD controls and clears on return; actual responsive browser layouts remain separately verified.
+
+### 0.10.55.8 targeted checks
+
+- PASS: actual shared route state progress at explicit speed (300 game km/s → about 600 km after two game seconds), no inherited multiplier, explicit demo, invalid input, pause and immediate manual override, saved route intact; actual desk/pilot console fixture.
+- PASS: cockpit/exterior switch while actual shared route progresses, 4 source fixture cycles and same route/control owner/anchor, desktop/mobile control restore, no implicit release. Seated pilot scope; actual browser rendering separately checked.
+- PASS: exact equatorial/polar radius ratios and actual CPU Mars foreground occlusion regression; common-direction near/far celestial occlusion and no camera change.
+- PASS: actual current native low hull raycast five cosmetic emitter contacts, transformed pilot scale, boost/opacity/reset/disposal, original mesh triangles unchanged. No new propulsion hardware/physics; high source variant uses actual fit or suppresses effect.
+- PASS: actual source low hovercar, new station exterior and interior geometry collision tests, park/straight launch/turn/ascent/boost/return, valid saves unchanged and invalid old clearance explicitly recovered. Existing startup and survey regression cases passed. Source fixtures do not establish physical phone FPS.

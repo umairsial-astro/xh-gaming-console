@@ -4,11 +4,19 @@ const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
 const numeric=v=>typeof v==='number'?v:typeof v==='string'?Number(v):NaN;
 export function settings(options={}){
  const speed=numeric(options?.speed??0);
- const warp=numeric(options?.warp??1);
+ const scale=options?.pace==='scale';
+ const warp=scale?1:numeric(options?.warp??1);
  const rawAltitude=options?.arrivalAltitudeKm;
  const arrivalAltitudeKm=rawAltitude==null||rawAltitude===''?null:numeric(rawAltitude);
- const valid=(speed===0||speed>=1&&speed<=299792)&&warp>=1&&warp<=1e9&&(arrivalAltitudeKm===null||Number.isFinite(arrivalAltitudeKm)&&arrivalAltitudeKm>=1.5&&arrivalAltitudeKm<=1e9);
+ const valid=(!scale&&speed===0||speed>=1&&speed<=299792)&&warp>=1&&warp<=1e9&&(arrivalAltitudeKm===null||Number.isFinite(arrivalAltitudeKm)&&arrivalAltitudeKm>=1.5&&arrivalAltitudeKm<=1e9);
  return {speed,warp,valid,limitKms:speed*warp,arrivalAltitudeKm};
+}
+// New scale-paced drafts are explicit. Existing saves retain their recorded
+// speed/warp and legacy Auto remains available only in the chosen demo UI.
+export const DEFAULT_GAME_SPEED_KMS=300;
+export function coursePaceLabel({speed=0,warp=1,valid=true}={}){
+ if(!valid)return 'PACE · INVALID INPUT';
+ return speed>0&&warp===1?'GAME-SCALE '+speed.toLocaleString('en')+' KM/S':speed>0?'DEMO '+speed.toLocaleString('en')+' KM/S ×'+warp.toLocaleString('en'):'DEMO AUTO ×'+warp.toLocaleString('en');
 }
 export function arrivalOffset(position,p,radiusKm,altitudeKm=null){
  const d=distance(position,p),r=altitudeKm==null?3.8*radiusKm:radiusKm+altitudeKm;

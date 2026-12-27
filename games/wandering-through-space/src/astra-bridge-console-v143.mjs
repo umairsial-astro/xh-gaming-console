@@ -1,4 +1,4 @@
-import {flightPlan,drawTrajectory,etaLabel} from './flight-plan-v166.mjs';
+import {flightPlan,drawTrajectory,etaLabel,coursePaceLabel} from './flight-plan-v166.mjs';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -41,7 +41,7 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
   if(rec.plot?.canvas){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
   g.fillStyle='#e4e6e8';g.font='bold 27px monospace';
   g.fillText('FLOWN '+Math.round(plan.coveredKm).toLocaleString('en')+' KM',14,196,480);
-  g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  WARP ×'+(f.warp||1),14,235,480);
+  g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  '+coursePaceLabel(plan),14,235,480);
   d.map.needsUpdate=true;
  }else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
  draw(rec.screens.DOCK,'SURVEYOR / DOCK',docked?'DOCKED':'NOT DOCKED',['HATCH '+Math.round((v?.hatch||0)*100)+'%','STEPS '+Math.round((v?.stairs||0)*100)+'%','RETURN ANCHOR PRESERVED']);

@@ -215,10 +215,17 @@ export class SoftwareRaster {
   const entries=[],center=new T.Vector3(),cpuLamps=[],vehicleBeams=scene.userData.vehicleLightBeams||[];
   scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
-   entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye)});});
-  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
+   entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
+  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   buf.marsHandoffMask=cpuHandoffMask(camera,W,H,scene.userData.marsHandoffClip,this.handoffMaskStorage);if(buf.marsHandoffMask)this.handoffMaskStorage=buf.marsHandoffMask;
-  for(const {o,d:distance2} of entries){
+  let priorCelestial=null;
+  for(const {o,d:distance2,celestial} of entries){
+   // Celestial proxies all share a compressed projection scale. Compose by
+   // actual range, depth-test own rings/disks, clear only depth between
+   // celestial bodies and once before foreground (never clear colour).
+   if(priorCelestial!==null&&priorCelestial!==celestial){buf.depth.fill(0);buf.receivers.fill(0);buf.depthTileMin.fill(0);buf.depthTileDirty.fill(0);}
+   priorCelestial=celestial;
+   const near=celestial!==null?Math.min(camera.near,1e-6):camera.near;
    const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
    if(!material?.visible||material.isShaderMaterial)continue;
    const cabinMesh=cabinExposureMesh(o,exposure),cabinTone=cabinMesh&&cabinExposureMaterial(material)?cabinExposureProfile(material):0,cabinPractical=cabinMesh&&cabinPracticalLight(material);const localInterior=exposure.active?cabinMesh:interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
@@ -227,10 +234,10 @@ export class SoftwareRaster {
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    cache.lastUsed=revision;
    const transformKey=cache.transformKey,wm=o.matrixWorld.elements,cm=viewMat.elements;
-   const sameTransform=!!transformKey&&transformKey.position===p&&transformKey.version===p.version&&transformKey.W===W&&transformKey.H===H&&transformKey.fx===fx&&transformKey.fy===fy&&transformKey.near===camera.near&&transformKey.far===camera.far&&transformKey.second===!!second&&wm.every((v,i)=>v===transformKey.wm[i])&&cm.every((v,i)=>v===transformKey.cm[i]);
+   const sameTransform=!!transformKey&&transformKey.position===p&&transformKey.version===p.version&&transformKey.W===W&&transformKey.H===H&&transformKey.fx===fx&&transformKey.fy===fy&&transformKey.near===near&&transformKey.far===camera.far&&transformKey.second===!!second&&wm.every((v,i)=>v===transformKey.wm[i])&&cm.every((v,i)=>v===transformKey.cm[i]);
    if(!sameTransform){
     const key=transformKey||{wm:new Float64Array(16),cm:new Float64Array(16)};
-    key.position=p;key.version=p.version;key.W=W;key.H=H;key.fx=fx;key.fy=fy;key.near=camera.near;key.far=camera.far;key.second=!!second;key.wm.set(wm);key.cm.set(cm);cache.transformKey=key;cache.transformRevision=revision;
+    key.position=p;key.version=p.version;key.W=W;key.H=H;key.fx=fx;key.fy=fy;key.near=near;key.far=camera.far;key.second=!!second;key.wm.set(wm);key.cm.set(cm);cache.transformKey=key;cache.transformRevision=revision;
     cache.candidateIndices=null;
    }
    const transformRevision=cache.transformRevision;
@@ -253,7 +260,7 @@ export class SoftwareRaster {
     const j0=i*3,x=positions?positions[j0]:p.getX(i),y=positions?positions[j0+1]:p.getY(i),z=positions?positions[j0+2]:p.getZ(i),wx=me[0]*x+me[4]*y+me[8]*z+me[12],wy=me[1]*x+me[5]*y+me[9]*z+me[13],wz=me[2]*x+me[6]*y+me[10]*z+me[14],j=i*3;xyz[j]=wx;xyz[j+1]=wy;xyz[j+2]=wz;
     const px=ve[0]*wx+ve[4]*wy+ve[8]*wz+ve[12],py=ve[1]*wx+ve[5]*wy+ve[9]*wz+ve[13],depth=-(ve[2]*wx+ve[6]*wy+ve[10]*wz+ve[14]);
     let V=vertices[i];if(!V||V.length!==plen)V=vertices[i]=new Array(plen);V[0]=px;V[1]=py;V[2]=depth;
-    if(depth>=camera.near&&depth<=camera.far){let P=projectionStorage[i];if(!P||P.length!==plen)P=projectionStorage[i]=new Array(plen);const q=1/depth;
+    if(depth>=near&&depth<=camera.far){let P=projectionStorage[i];if(!P||P.length!==plen)P=projectionStorage[i]=new Array(plen);const q=1/depth;
      P[0]=W*.5+px*fx*q;P[1]=H*.5-py*fy*q;P[2]=q;projected[i]=P;
     }else projected[i]=null;
    }
@@ -316,7 +323,7 @@ export class SoftwareRaster {
       const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
      shade(ai);shade(bi);shade(ci);buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);continue;}
-    const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<camera.near&&db<camera.near&&dc<camera.near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],camera.near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
+    const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;buf.triangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null);}
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}

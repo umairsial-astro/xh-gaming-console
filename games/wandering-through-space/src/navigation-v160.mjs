@@ -1,6 +1,6 @@
 import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo,selectedCoursePresentation} from './planet-survey-authorization-v171.mjs';
 import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
-import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
+import {flightPlan,etaLabel,drawTrajectory,settings,DEFAULT_GAME_SPEED_KMS,coursePaceLabel} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
 import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
@@ -34,7 +34,7 @@ input:focus{outline:2px solid #eeeeef}
 @media(pointer:coarse){button,select{min-height:40px}input{min-height:36px}footer{gap:4px}footer button{min-width:40px}}
 </style><section><canvas id="view"></canvas>
 <header><strong id="station">ASTRA · NAV 01</strong><span id="state" role="status"></span><button id="panels" aria-pressed="false">Hide panels</button><button id="back">Leave console</button></header>
-<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><div id="inputs"><label>Speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small>Warp is fictional. Blank speed uses automatic slipstream. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
+<aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><label for="pace">Flight pace</label><select id="pace"><option value="scale">Game-scale speed · 1×</option><option value="demo">Accelerated demo</option></select><div id="inputs"><label>Game speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small id="pace-hint">Game-scale speed is used directly; no compressed trip. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
 export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservation,worldOwned=false,onCourse}){
@@ -60,8 +60,10 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  const syncSurvey=()=>{const p=surveyPanelState(f,$('target').value,id=>body(id)?.name||id);surface.hidden=!onSurface||!p.eligible;surface.disabled=!p.eligible;const atVenus=p.eligible&&$('target').value==='venus';surface.textContent=atVenus?'Deploy Venus illustrative surface survey':p.label;ovda.hidden=!onOvdaObservation||!atVenus;ovda.disabled=!atVenus;const hint=atVenus?'Venus station keeping confirmed. Choose illustrative shielded ground survey, or measured Ovda Regio regional relief and radar observation (no walking).':p.hint;if(surveyHint.textContent!==hint)surveyHint.textContent=hint;const progress=root.querySelector('progress');progress.value=p.progress;progress.setAttribute('aria-label',p.preview?'Selected destination preview; no course engaged':'Selected destination course progress');};
  ovda.onclick=()=>{if(!onOvdaObservation||$('target').value!=='venus'||!arrivedSurveyBody(f,'venus')){syncSurvey();return;}close();onOvdaObservation();};
  surface.onclick=()=>{const id=$('target').value;if(!onSurface||!arrivedSurveyBody(f,id)){syncSurvey();return;}close();onSurface(id);};
- $('speed').value=f.speed||'';$('warp').value=f.warp||1;$('altitude').value=f.arrivalAltitudeKm??'';
- const draft=()=>({speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('warp').value,arrivalAltitudeKm:$('altitude').validity.badInput?NaN:$('altitude').value});
+ $('pace').value='scale';$('speed').value=f.speed||DEFAULT_GAME_SPEED_KMS;$('warp').value=1;$('altitude').value=f.arrivalAltitudeKm??'';
+ const syncPace=()=>{const direct=$('pace').value!=='demo';$('warp').disabled=direct;if(direct){$('warp').value=1;if(!$('speed').value||Number($('speed').value)===0)$('speed').value=DEFAULT_GAME_SPEED_KMS;} $('speed').placeholder=direct?'Game speed':'Auto demo';$('pace-hint').textContent=direct?'Game-scale transit at the stated fictional game speed (1×). Long distances take longer; no automatic compression. Re-engage to apply edits.':'Accelerated demo is deliberately fictional; blank speed selects compressed Auto, or choose a speed and multiplier. Re-engage to apply edits.';};
+ $('pace').onchange=syncPace;syncPace();
+ const draft=()=>({pace:$('pace').value==='demo'?'demo':'scale',speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('pace').value==='demo'?$('warp').value:1,arrivalAltitudeKm:$('altitude').validity.badInput?NaN:$('altitude').value});
  if(pilot){
   $('station').textContent='ASTRA · PILOT 02';
   $('pilot').hidden=false;
@@ -143,7 +145,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  sys.onchange();target.value=f.target;target.onchange();
  $('go').onclick=()=>{
   if(!settings(draft()).valid){
-   $('error').textContent='Speed 1–299792 km/s or Auto; warp 1–10⁹; altitude ≥1.5 km or blank.';
+   $('error').textContent=$('pace').value==='demo'?'Demo: speed 1–299792 km/s or blank Auto; warp 1–10⁹; altitude ≥1.5 km or blank.':'Game-scale: enter speed 1–299792 km/s (1×); altitude ≥1.5 km or blank.';
    return;
   }
   $('error').textContent='';
@@ -188,7 +190,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   drawTrajectory(plot,plan);
   $('course').setAttribute('aria-label',preview?'Proposed path in gold from current ship position; previous course history excluded':'Recorded path in cyan and projected path in gold');
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
-  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
+  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
   syncSurvey();
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'

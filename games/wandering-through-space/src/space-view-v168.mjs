@@ -9,7 +9,12 @@ const DEG=Math.PI/180, TAU=2*Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const SPACE_BODY_IDS=Object.freeze(['sol','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto']);
 const byId=new Map(BODIES.map(b=>[b.id,b]));
-const oblate={earth:.99665,mars:.9941,jupiter:66854/71492,saturn:.902,uranus:.977,neptune:.983};
+// NASA NSSDC planet fact sheets, equatorial/polar reference radii in km
+// (giants at 1 bar). The catalogue retains volumetric mean radius for its
+// existing flight model; visual reference axes are not that mean.
+export const VISUAL_PLANET_AXES_KM=Object.freeze({mercury:[2440.53,2438.3],moon:[1738.1,1736.0],earth:[6378.137,6356.752],mars:[3396.19,3376.2],jupiter:[71492,66854],saturn:[60268,54364],uranus:[25559,24973],neptune:[24764,24341]});
+const visualAxes=body=>VISUAL_PLANET_AXES_KM[body.id]||[body.radiusKm,body.radiusKm];
+const oblate=Object.fromEntries(Object.entries(VISUAL_PLANET_AXES_KM).map(([id,[a,b]])=>[id,b/a]));
 const defaultMaps={
  sol:'astronomy/sun-v164.webp',mercury:'astronomy/2k_mercury.jpg',
  venus:'astronomy/2k_venus_atmosphere.jpg',moon:'planets/Moon-high.webp',
@@ -260,25 +265,32 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const camMatrix=new T.Matrix3().setFromMatrix4(matrix.makeRotationFromQuaternion(cameraQ));
   const samples=[...records.keys()].map(id=>spaceBodySample(id,observerKm,unixMs,lookup)).sort((a,b)=>b.rangeKm-a.rangeKm);
   for(const [order,s] of samples.entries()){
-   const r=records.get(s.id),u=r.uniforms,ratio=s.body.radiusKm/Math.max(s.rangeKm,1e-12);
-   r.mesh.visible=!s.inside&&!software;if(r.fallback)r.fallback.visible=!s.inside;
-   if(s.inside)continue;
+   const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
+   const period=Math.abs(s.body.siderealHours||24)*3600000;
+   bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
+   spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));
+   bodyQ.multiply(spinQ).premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
+   const unitCentre=vector.fromArray(s.direction).applyQuaternion(basisQ).applyQuaternion(inverseBodyQ);
+   s.visualEquatorialRadiusKm=eq;s.visualPolarRadiusKm=polar;s.visualEquatorialAngularRadiusUpperBoundRad=Math.asin(Math.min(1,ratio));
+   s.visualInside=s.rangeKm===0||s.rangeKm**2*((unitCentre.x**2+unitCentre.z**2)/eq**2+unitCentre.y**2/polar**2)<=1;
+   r.mesh.visible=!s.visualInside&&!software;if(r.fallback)r.fallback.visible=!s.visualInside;
+   if(s.visualInside)continue;
    const direction=vector.fromArray(s.direction).applyQuaternion(basisQ);u.uCentre.value.copy(direction);
    const outer=Math.max(1,...(r.ringRows||rings[s.id]||[]).map(x=>x[1]));
    const bounds=spaceDiskBounds(direction.clone().applyQuaternion(cameraInverse),ratio*outer,camera.projectionMatrix);
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
    u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
-   const period=Math.abs(s.body.siderealHours||24)*3600000;
-   bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
-   spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));
-   bodyQ.multiply(spinQ).premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
    u.uBodyFromScene.value.setFromMatrix4(matrix.makeRotationFromQuaternion(inverseBodyQ));
    u.uSun.value.fromArray(s.toSun).applyQuaternion(basisQ).applyQuaternion(inverseBodyQ).normalize();
-   u.uRadii.value.set(ratio,ratio*(oblate[s.id]||1),ratio);
+   u.uRadii.value.set(ratio,polar/Math.max(s.rangeKm,1e-12),ratio);
    u.uCloudPhase.value=((unixMs/1000)*r.cloudWindMps/(s.body.radiusKm*1000*TAU))%1;
    if(r.fallback){
-    const distance=camera.far*.68,worldEye=camera.getWorldPosition(new T.Vector3());
+    // Keep celestial mesh and rings within the projection's far extent.
+    // Their depth is composited separately in the CPU renderer before station
+    // geometry; absolute arbitrary proxy depth cannot occlude a local cabin.
+    const distance=Math.min(camera.far*.68,camera.far*.96/(1+ratio*outer)),worldEye=camera.getWorldPosition(new T.Vector3());
+    r.fallback.traverse(o=>{if(o.isMesh)o.userData.cpuCelestialRangeKm=s.rangeKm;});
     r.fallback.position.copy(u.uCentre.value).multiplyScalar(distance).add(worldEye);
     r.fallback.quaternion.copy(bodyQ);r.fallback.scale.setScalar(distance*ratio);
     const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
