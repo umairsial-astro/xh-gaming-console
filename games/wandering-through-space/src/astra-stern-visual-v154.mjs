@@ -16,7 +16,8 @@ export function installAstraSternVisual(shell,{software=false}={}){
   if(chosen.length)plans.push({mesh,chosen,remaining});}
  // Exact exported native low/high louver counts. If the source changes no
  // guessed hotspot appears: its original exterior continues unchanged.
- if(!counts.every(c=>c===176)&&!counts.every(c=>c===420))return null;
+ const station=!!shell.getObjectByName('XH_Exterior_Original_Logo');
+ if(!station&&!counts.every(c=>c===176)&&!counts.every(c=>c===420))return null;
  const ownedGeometry=[],lit=[],originalMaterial=new Map();
  for(const {mesh,chosen,remaining}of plans){
   let material=originalMaterial.get(mesh.material);if(!material){material=mesh.material.clone();material.name='Astra source stern louver / illustrated light';originalMaterial.set(mesh.material,material);}
@@ -24,9 +25,9 @@ export function installAstraSternVisual(shell,{software=false}={}){
   if(remaining.length){const g=mesh.geometry.clone();g.setIndex(new T.BufferAttribute(new mesh.geometry.index.array.constructor(remaining),1));g.computeBoundingBox();g.computeBoundingSphere();ownedGeometry.push(g);mesh.geometry=g;}else mesh.removeFromParent();
  }
  const group=new T.Group();group.name='Astra native stern mounted visual light streaks';shell.add(group);const map=texture(),geometry=stripGeometry(),cards=[];
- for(let j=0;j<CENTERS.length;j++){const anchor=new T.Group();anchor.name='Native aft panel visual '+j;anchor.position.set(FACE_X,10.05,CENTERS[j]);group.add(anchor);const row=[];for(const [angle,width]of [[0,1.08],[Math.PI/2,1.84],[Math.PI/4,1.36]]){const material=new T.MeshBasicMaterial({name:'Fictional soft vacuum light',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,material);o.rotation.x=angle;o.scale.set(2,width,1);anchor.add(o);row.push({o,width});}cards.push(row);}
+ for(let j=0;j<CENTERS.length;j++){const anchor=new T.Group();anchor.name='Native aft panel visual '+j;anchor.position.set(station?-50.46:FACE_X,station?6:10.05,CENTERS[j]);group.add(anchor);const row=[];for(const [angle,width]of [[0,1.08],[Math.PI/2,1.84],[Math.PI/4,1.36]]){const material=new T.MeshBasicMaterial({name:'Fictional soft vacuum light',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,material);o.rotation.x=angle;o.scale.set(2,width,1);anchor.add(o);row.push({o,width});}cards.push(row);}
  const blueMap=texture(true),wingCards=[],wingMats=[];for(const mesh of shell.children){if(mesh.material?.name!=='AstraBlueCap')continue;const source=mesh.material,m=source.clone();mesh.material=m;wingMats.push({m,source,mesh});}
- if(wingMats.length)for(const z of [-20.6,20.6]){const a=new T.Group();a.name='Integrated wing-end decorative light';a.position.set(-37.58,10.06,z);group.add(a);const row=[];for(const angle of [0,Math.PI*.5,Math.PI*.25,Math.PI*.75]){const m=new T.MeshBasicMaterial({map:blueMap,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,m);o.rotation.x=angle;a.add(o);row.push(o);}wingCards.push(row);}
+ if(station||wingMats.length)for(const z of [-20.6,20.6]){const a=new T.Group();a.name='Integrated wing-end decorative light';a.position.set(station?-42:-37.58,station?6:10.06,z);group.add(a);const row=[];for(const angle of [0,Math.PI*.5,Math.PI*.25,Math.PI*.75]){const m=new T.MeshBasicMaterial({map:blueMap,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,m);o.rotation.x=angle;a.add(o);row.push(o);}wingCards.push(row);}
  group.visible=false;const rec={group,geometry,map,blueMap,wingCards,wingMats,cards,lit,ownedGeometry,materials:[...originalMaterial.values()],counts,power:0};shell.userData.astraSternVisual=rec;return rec;
 }
 export function frameAstraSternVisual(rec,flight,input={},dt=.033,t=0){

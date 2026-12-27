@@ -1,0 +1,56 @@
+{
+  "weatherCases": 216,
+  "weatherInputs": "NaN, Infinity, -Infinity, +/-1e100, zero across latitude, time and pressure; extreme seed and longitude",
+  "weatherAllNumericOutputsFinite": true,
+  "weatherPressureRangePa": [
+    10000,
+    100000
+  ],
+  "weatherWindBoundMps": 580,
+  "weatherCloudCover": 1,
+  "weatherLive": false,
+  "moduleAssetFilesExist": true,
+  "sourceTrianglesOutward": 30720,
+  "sourceTrianglesTotal": 30720,
+  "visualReview": "Passed Blender close and full-system renders; no shading islands or decimation cracks remain. Faint rings nearly invisible under ordinary illumination.",
+  "glbCloudMaterial": "OPAQUE",
+  "glbBytes": 1040284,
+  "glbUpAxis": "Y",
+  "globeEquatorialBoundsWithinTolerance": true,
+  "globePolarRatio": 0.9829187530285899,
+  "maximumTexturePixelsPerAxis": 2048,
+  "globeTriangles": 30720,
+  "ringTriangles": 3840,
+  "tiltBaked": false,
+  "sourceLicense": "CC-BY-4.0 as embedded by Nestaeric",
+  "orbitalTexture": {
+    "path": "neptune-equirectangular-2k.jpg",
+    "projection": "north-up equirectangular",
+    "size": [
+      2048,
+      1024
+    ],
+    "sampledTexels": 2097152,
+    "uncoveredPixels": 0,
+    "filledPixels": 0,
+    "sourceVsMapRenderMeanRGBErrors255": [
+      {
+        "view": "cloud-mark",
+        "bodyMeanAbsoluteRGBError255": 0.12317073170731707,
+        "body99thPercentileRGBError255": 1.0
+      },
+      {
+        "view": "north-pole",
+        "bodyMeanAbsoluteRGBError255": 0.12010553956471241,
+        "body99thPercentileRGBError255": 1.0
+      },
+      {
+        "view": "south-pole",
+        "bodyMeanAbsoluteRGBError255": 0.11549007726102106,
+        "body99thPercentileRGBError255": 1.0
+      }
+    ],
+    "glbUnchanged": true,
+    "visualReviewPassed": true
+  }
+}

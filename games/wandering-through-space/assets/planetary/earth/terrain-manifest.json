@@ -1,0 +1,95 @@
+{
+  "asset": "terrain.glb",
+  "name": "Temperate coastal biome",
+  "representation": "original reconstruction",
+  "measured": false,
+  "geolocation": null,
+  "footprintM": [
+    320.0,
+    320.0
+  ],
+  "upAxis": "Y",
+  "units": "meters",
+  "trianglesIncludingInstances": 36589,
+  "verticesIncludingInstances": 25680,
+  "fileBytes": 1255100,
+  "trees": 20,
+  "shrubs": 16,
+  "rocks": 48,
+  "seed": 271226,
+  "surfaceNodes": [
+    "Terrain_Ground",
+    "Coastal_Rock_*",
+    "Coastal_Driftwood"
+  ],
+  "nonWalkableNodes": [
+    "Water_Surface",
+    "Water_Stream",
+    "Seabed_Decorative",
+    "Shore_Foam",
+    "*Foliage*",
+    "Coastal_Tree_Trunk_*"
+  ],
+  "safeStartBlenderXYZ": [
+    -5.0,
+    0.0,
+    3.805204391479492
+  ],
+  "safeStartGltfXYZ": [
+    -5.0,
+    3.805204391479492,
+    -0.0
+  ],
+  "water": {
+    "meanLevelM": 0,
+    "nominalWaveAmplitudeM": 0.13,
+    "nominalWavePeriodSeconds": 5.7,
+    "collision": false,
+    "shoreline": "Land mesh ends at the shore; offshore seafloor is non-colliding."
+  },
+  "vegetation": {
+    "form": "representative coastal conifers, grasses and ferns",
+    "species": "generic morphology; no exact species survey claimed",
+    "windResponsive": true
+  },
+  "lighting": {
+    "runtimeOwned": true,
+    "sunDirectionExample": [
+      -0.55,
+      0.7,
+      0.35
+    ],
+    "cloudShadow": "optional runtime attenuation",
+    "night": "no emissive terrain materials"
+  },
+  "weather": {
+    "source": "sampleTerrainWeather in src/planetary/earth.mjs",
+    "mode": "representative-simulation",
+    "rainResponse": "reduce roughness and slightly darken soil/wood; water remains liquid only above freezing in this mild coastal scenario",
+    "windResponse": "bounded foliage sway, sea ripples and rain drift; use meteorological FROM bearing only after converting to a motion vector"
+  },
+  "sources": [
+    {
+      "title": "NPS Rocky coast landforms",
+      "url": "https://www.nps.gov/articles/rocky-coast-landforms.htm",
+      "supports": "Headlands, cliffs and sheltered pocket beaches"
+    },
+    {
+      "title": "NPS Olympic coastal forest",
+      "url": "https://www.nps.gov/olym/learn/nature/coastal-forest.htm",
+      "supports": "Conifer forest, ferns, wind-shaped trees and driftwood as a biome reference"
+    },
+    {
+      "title": "USGS 3DEP service",
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "use": "A source for future measured regional terrain. No DEM downloaded: the metadata request returned HTTP 502 in this build session."
+    }
+  ],
+  "license": "Original procedural geometry and textures created for the X HORIZON project; no third-party local-terrain assets embedded.",
+  "limitations": [
+    "Not an exact real location or calibrated DEM",
+    "Representative regional ecosystem, not all Earth biomes",
+    "Wave shape is a static initial state; game owns dynamic weather",
+    "Trunks have obstacleRadiusM metadata; a terrain heightfield alone does not provide cylinder collisions"
+  ]
+}

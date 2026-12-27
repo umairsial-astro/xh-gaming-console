@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "footprintM": [
+    240,
+    240
+  ],
+  "bounds": {
+    "min": [
+      -120,
+      -2.7536611557006836,
+      -120
+    ],
+    "max": [
+      120,
+      2.8595056533813477,
+      120
+    ]
+  },
+  "start": {
+    "x": 0,
+    "y": -0.0009082750184461474,
+    "z": 0
+  },
+  "startHeight": -0.0009082750184461474,
+  "gridResolution": 160,
+  "nodes": [
+    "Pluto_Nitrogen_Ice_Margin",
+    "Pluto_Water_Ice_Fragments"
+  ]
+}

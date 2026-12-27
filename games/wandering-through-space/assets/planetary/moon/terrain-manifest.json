@@ -1,0 +1,36 @@
+{
+  "name": "Measured Apollo 11 NAC terrain derivative",
+  "boundsM": [
+    -256.0000013988465,
+    -256.00000000596265,
+    255.99999857600778,
+    255.9999999939464
+  ],
+  "upAxis": "Y",
+  "xDirection": "east",
+  "zDirection": "south",
+  "units": "metres",
+  "centerLatLon": [
+    0.67408,
+    23.47297
+  ],
+  "datumElevationM": -1927.4634704934294,
+  "sourceGrid": [
+    256,
+    256
+  ],
+  "sourcePostingM": 2,
+  "visualGrid": [
+    129,
+    129
+  ],
+  "visualPostingM": 4,
+  "heightRangeRelativeM": [
+    -12.05230712890625,
+    9.7723388671875
+  ],
+  "sourceMetadata": "../../moon-apollo11-local/manifest.json",
+  "sourceHeights": "../../moon-apollo11-local/height.bin",
+  "sourceCredit": "NASA/GSFC/Arizona State University LRO/LROC team; Henriksen et al. 2016, Apollo 11 NAC stereo DTM and M150368601 orthophoto. NASA media use guidance; retain source credit.",
+  "limits": "Native 2m posted source stereo DTM/orthophoto. Registration and measurement uncertainties remain; relative LE 0.77m, LOLA RMS 1.81m from source product. No exact reconstruction of astronaut hardware/footprints or current conditions. Cropped 512m area only, no coverage claims elsewhere."
+}

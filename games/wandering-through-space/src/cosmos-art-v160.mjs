@@ -1,3 +1,4 @@
+import {PLANET_ASSET_IDS,makePlanetGlobe} from './planetary-assets-v168.mjs';
 import {field} from './region-fields-v164.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
@@ -113,6 +114,7 @@ function rings(id,g,random){
  }
 }
 export function makeGlobe(id){
+ if(PLANET_ASSET_IDS.includes(id))return makePlanetGlobe(id);
  const body=BODIES.find(b=>b.id===id);
  if(!body)throw new RangeError('Unknown globe '+id);
  const g=new T.Group(),random=rng(id);

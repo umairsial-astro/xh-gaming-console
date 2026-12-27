@@ -1,0 +1,28 @@
+{
+  "archive": "uranus.zip",
+  "archiveSha256": "1bd88743955a5f1fffa81f648209f92bf4a09f86de3185cec7c411e38279bf74",
+  "meshSource": "source/uranus.fbx: uranus1_A",
+  "textureSource": "textures/Uv1_uranus1_diff.png",
+  "textureInputSize": [
+    2048,
+    2048
+  ],
+  "textureOutputSize": [
+    2048,
+    1024
+  ],
+  "inputMapping": "UV atlas, sampled using UVChannel_1",
+  "outputMapping": "equirectangular, north up, arbitrary prime meridian",
+  "sourceAuthor": null,
+  "sourceLicense": null,
+  "sourceObservationEpoch": null,
+  "notice": "Upload had no author/license file. Source attribution is unknown, not assumed public domain.",
+  "changes": [
+    "removed inherited source parent tilt",
+    "normalized ellipsoid to equatorial radius 1 and polar/equatorial ratio 24973/25559",
+    "rebaked the actual atlas UV into equirectangular map",
+    "reduced saturated blue contrast to an illustrative pale cyan",
+    "replaced dense ring geometry with separately cited radial annuli",
+    "omitted unrelated Miranda object"
+  ]
+}

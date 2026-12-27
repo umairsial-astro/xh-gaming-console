@@ -1,0 +1,327 @@
+{
+  "source": "User supplied saturn-20-major-moons-8k.zip",
+  "reference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+  "note": "20 supplied named moon assets, not a count of all known Saturnian moons. Normalized independent models; no factual orbital positions or phases implied. Titan texture shows a surface interpretation, not the usual visible-light haze envelope.",
+  "moons": [
+    {
+      "name": "Mimas",
+      "asset": "moons/mimas.glb",
+      "maxRadiusKm": 208,
+      "referenceSemiaxesKm": [
+        208,
+        197,
+        191
+      ],
+      "sourceTexture": "mimas.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Enceladus",
+      "asset": "moons/enceladus.glb",
+      "maxRadiusKm": 257,
+      "referenceSemiaxesKm": [
+        257,
+        251,
+        248
+      ],
+      "sourceTexture": "enc.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Tethys",
+      "asset": "moons/tethys.glb",
+      "maxRadiusKm": 538,
+      "referenceSemiaxesKm": [
+        538,
+        528,
+        526
+      ],
+      "sourceTexture": "tethys_1.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Dione",
+      "asset": "moons/dione.glb",
+      "maxRadiusKm": 563,
+      "referenceSemiaxesKm": [
+        563,
+        561,
+        560
+      ],
+      "sourceTexture": "Dione_Color_Map.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Rhea",
+      "asset": "moons/rhea.glb",
+      "maxRadiusKm": 765,
+      "referenceSemiaxesKm": [
+        765,
+        763,
+        762
+      ],
+      "sourceTexture": "rhea_color_.1.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Titan",
+      "asset": "moons/titan.glb",
+      "maxRadiusKm": 2575,
+      "referenceSemiaxesKm": [
+        2575,
+        2575,
+        2575
+      ],
+      "sourceTexture": "titan_map_improved_by_mapperpro_dfygq2l.png",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Iapetus",
+      "asset": "moons/iapetus.glb",
+      "maxRadiusKm": 746,
+      "referenceSemiaxesKm": [
+        746,
+        746,
+        712
+      ],
+      "sourceTexture": "lapi.jpg",
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied sphere adjusted to reference axes",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Hyperion",
+      "asset": "moons/hyperion.glb",
+      "maxRadiusKm": 180,
+      "referenceSemiaxesKm": [
+        180,
+        133,
+        103
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Phoebe",
+      "asset": "moons/phoebe.glb",
+      "maxRadiusKm": 109,
+      "referenceSemiaxesKm": [
+        109,
+        109,
+        102
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Janus",
+      "asset": "moons/janus.glb",
+      "maxRadiusKm": 102,
+      "referenceSemiaxesKm": [
+        102,
+        93,
+        76
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Epimetheus",
+      "asset": "moons/epimetheus.glb",
+      "maxRadiusKm": 65,
+      "referenceSemiaxesKm": [
+        65,
+        57,
+        53
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Prometheus",
+      "asset": "moons/prometheus.glb",
+      "maxRadiusKm": 68,
+      "referenceSemiaxesKm": [
+        68,
+        40,
+        30
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Pandora",
+      "asset": "moons/pandora.glb",
+      "maxRadiusKm": 52,
+      "referenceSemiaxesKm": [
+        52,
+        41,
+        32
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Atlas",
+      "asset": "moons/atlas.glb",
+      "maxRadiusKm": 20,
+      "referenceSemiaxesKm": [
+        20,
+        18,
+        9
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Pan",
+      "asset": "moons/pan.glb",
+      "maxRadiusKm": 17,
+      "referenceSemiaxesKm": [
+        17,
+        16,
+        10
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Helene",
+      "asset": "moons/helene.glb",
+      "maxRadiusKm": 22,
+      "referenceSemiaxesKm": [
+        22,
+        19,
+        13
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Telesto",
+      "asset": "moons/telesto.glb",
+      "maxRadiusKm": 16,
+      "referenceSemiaxesKm": [
+        16,
+        12,
+        10
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Calypso",
+      "asset": "moons/calypso.glb",
+      "maxRadiusKm": 15,
+      "referenceSemiaxesKm": [
+        15,
+        12,
+        7
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Daphnis",
+      "asset": "moons/daphnis.glb",
+      "maxRadiusKm": 4.3,
+      "referenceSemiaxesKm": [
+        4.3,
+        4.1,
+        3.2
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    },
+    {
+      "name": "Methone",
+      "asset": "moons/methone.glb",
+      "maxRadiusKm": 1.6,
+      "referenceSemiaxesKm": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "sourceTexture": null,
+      "mapEpoch": null,
+      "longitudeRegistered": false,
+      "shape": "supplied illustrative irregular mesh",
+      "ephemeris": null,
+      "enabledByDefault": false
+    }
+  ]
+}

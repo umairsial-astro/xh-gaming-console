@@ -1,0 +1,17 @@
+{
+  "input": "Neptune.usdz",
+  "stageUpAxis": "Y",
+  "metersPerUnit": 0.01,
+  "customLayerData": {
+    "author": "Nestaeric (https://sketchfab.com/Nestaeric)",
+    "copyright": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "generator": "Sketchfab-16.85.0",
+    "title": "Neptune",
+    "url": "https://sketchfab.com/3d-models/neptune-2a6f9ccc5c724a709912774caa197b77"
+  },
+  "meshPoints": 15884,
+  "meshFaces": 30720,
+  "sourceUV": "vertex atlas with polar islands",
+  "sourceProjection": "not geographically calibrated",
+  "sourceWorldTransform": "( (0.004012779187263821, -0.002162466298838764, -3.5364400994310805e-19, 0), (-9.45244000188076e-11, -1.7540414424430694e-10, -0.0045583610707887745, 0), (0.002162466298838764, 0.004012779187263821, -1.9925231357810668e-10, 0), (0, 0, 0, 1) )"
+}

@@ -1,0 +1,53 @@
+{
+  "version": 168,
+  "sourceArchive": "star-wars-millennium-falcon-space-ship.zip",
+  "sourceLicense": "Not supplied in uploaded archive; no public-domain claim",
+  "authoring": "Blender 4.3.2",
+  "coordinates": "glTF Y-up, ship metres",
+  "palette": [
+    "pearl white metallic",
+    "brushed silver",
+    "charcoal",
+    "white lights",
+    "black X HORIZON wordmark"
+  ],
+  "openings": [
+    "main dock",
+    "hover garage",
+    "bridge forward glazing"
+  ],
+  "originalAdditions": [
+    "Pressure housing measured around native crew rooms and bridge lift",
+    "Neutral garage service circle and panels",
+    "Corridor strip lights and ribs",
+    "Roof heat exchanger geometry"
+  ],
+  "referenceImages": [
+    "Screenshot 2026-12-27 113741.webp",
+    "Screenshot 2026-12-27 113816.webp"
+  ],
+  "sourceLogo": "User-provided Logo.webp; original mark retained as x-horizon-original.webp and traced to black mesh inlay",
+  "validation": {
+    "crewCompartments": 105,
+    "roofSamples": 945,
+    "minimumRoofClearanceM": 0.289,
+    "bridgeLiftCovered": true,
+    "garageWalkingDoorwayClear": true
+  },
+  "rebuildOrder": [
+    "asset-tools/build-station-v168.py",
+    "asset-tools/refine-station-housing-v168.py",
+    "asset-tools/add-station-logo-v168.py",
+    "asset-tools/build-station-lod-v168.py"
+  ],
+  "lod": {
+    "high": "station-shell.glb",
+    "low": "station-shell-low.glb",
+    "selection": "CPU renderer or low quality uses low; housing and original logo geometry are identical",
+    "lowBytes": 2662692,
+    "lowExteriorTriangles": 22982,
+    "lowTotalTriangles": 39360,
+    "architectureMeshesPreservedExactly": 86,
+    "logoTriangles": 2106
+  }
+}

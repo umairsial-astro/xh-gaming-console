@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": 1,
+  "release": 168,
+  "date": "2026-12-27",
+  "title": "X HORIZON planetary sources, mapping and credits",
+  "sourceDocument": "games/wandering-through-space/assets/planetary/SOURCES.md",
+  "pathConvention": "All paths are repository-relative; file byte counts reflect this asset catalogue.",
+  "scope": {
+    "bodies": 10,
+    "includes": "Eight planets, the Moon and dwarf planet Pluto",
+    "weatherLive": false
+  },
+  "interpretation": {
+    "nativeRadius": "Equatorial body radius is one before runtime scaling. Rings and cloud shells may extend farther. Physical referenceRadiusKm is separate.",
+    "measuredVsReconstructed": "Measured local crop status applies only to the Moon terrain. Existing global Mars MOLA remains a separate measured product. Other local assets are reconstructed or unregistered source relief.",
+    "unknownLicenses": "A missing license/author declaration is retained as unknown, not treated as public-domain status.",
+    "attribution": "Scientific references support facts and named datasets; NASA/ESA/USGS/NOAA/NPS links do not establish that those agencies authored or endorsed uploaded art.",
+    "weather": "Reference scenarios are neither current measurements nor forecasts. Gas/ice giants use atmospheric pressure levels and have no solid landing terrain."
+  },
+  "bodies": [
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "classification": "terrestrial-planet",
+      "modulePath": "games/wandering-through-space/src/planetary/mercury.mjs",
+      "referenceRadiusKm": 2439.7,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 1,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/globe.glb",
+          "bytes": 2639648
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/mercury-natural-2k.jpg",
+          "bytes": 872555
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/terrain.glb",
+          "bytes": 430160
+        },
+        "normalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/mercury-normal-2k.jpg",
+          "bytes": 1559297
+        },
+        "enhancedColorTexture": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/mercury-color-2k.jpg",
+          "bytes": 845782
+        },
+        "topographyExhibit": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/topography-exhibit.glb",
+          "bytes": 1001956
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/globe.blend",
+            "bytes": 2672845
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/terrain.blend",
+            "bytes": 1142293
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/topography-exhibit.blend",
+            "bytes": 1142535
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/CREDITS.md",
+            "bytes": 1771
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/RESEARCH.md",
+            "bytes": 3726
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mercury/manifest.json",
+            "bytes": 2468
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "unregistered-source-relief",
+        "measured": false,
+        "georeferenced": false,
+        "description": "Uploaded relief resampled to 160 m game width; source units and geographic registration remain unverified.",
+        "modelFootprintM": [
+          160,
+          110.09566497802734
+        ],
+        "units": "meters",
+        "scaleStatus": "illustrative-game-placement; source physical dimensions unverified"
+      },
+      "mapping": {
+        "layout": "Global appearance texture; optional enhanced-colour texture and labelled topography exhibit.",
+        "observationalCoverage": "Unverified artistic/global appearance products.",
+        "registration": "Local relief is not georeferenced.",
+        "dataMeaning": "Default neutral globe is Solar System Scope reconstruction. Enhanced surface and elevation colours are labelled alternatives.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "regolith surface",
+        "description": "Regolith day/night heating illustration. No atmospheric wind, clouds, rain or wind-driven dust.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "Uploaded Mercury globe",
+          "author": "Anthony Yanez",
+          "sourceUrl": "https://sketchfab.com/3d-models/mercury-0a7a8958d49944f1aef057951daa8fd3",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Enhanced-colour and normal maps resized to 2K; globe normalized/rebuilt."
+        },
+        {
+          "component": "Uploaded Mercury Surface Topography",
+          "author": "GeoLan 3D",
+          "sourceUrl": "https://sketchfab.com/3d-models/mercury-surface-topography-76125a9375774766b52d8aba148b63ed",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Height and UV values resampled; 160 m illustrative placement; neutral rocky appearance with separate elevation-colour exhibit."
+        },
+        {
+          "component": "Default neutral globe texture",
+          "author": "Solar System Scope / INOVE",
+          "sourceUrl": "https://www.solarsystemscope.com/textures/",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Reused unchanged from the existing credited assets/astronomy/2k_mercury.jpg."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Mercury fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "USGS Mercury MESSENGER DEM 665 m",
+          "url": "https://astrogeology.usgs.gov/search/map/mercury_messenger_global_dem_665m",
+          "role": "Measured global DEM catalogue reference; not the source of the unregistered local mesh."
+        },
+        {
+          "title": "NASA Mercury facts",
+          "url": "https://science.nasa.gov/mercury/facts/",
+          "role": "Airless environment, geology and surface context."
+        }
+      ]
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "classification": "terrestrial-planet",
+      "modulePath": "games/wandering-through-space/src/planetary/venus.mjs",
+      "referenceRadiusKm": 6051.8,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 1,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "cloudShellEquatorialRadius": 1.01074
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/venus/globe.glb",
+          "bytes": 873556
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/venus/venus-cloud-visible-2k.jpg",
+          "bytes": 30031
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/venus/tessera-terrain.glb",
+          "bytes": 838136
+        },
+        "cloudTexture": {
+          "path": "games/wandering-through-space/assets/planetary/venus/venus-cloud-visible-2k.jpg",
+          "bytes": 30031
+        },
+        "surfaceTexture": {
+          "path": "games/wandering-through-space/assets/planetary/venus/venus-radar-color-2k.jpg",
+          "bytes": 610142
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/venus-editable.blend",
+            "bytes": 1412389
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/README.md",
+            "bytes": 4967
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/source-extras.json",
+            "bytes": 322
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/venus/build-receipt.json",
+            "bytes": 468
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "original-reconstruction",
+        "measured": false,
+        "georeferenced": false,
+        "description": "Original 240 m tessera-style terrain; no surveyed coordinates or local elevation raster.",
+        "modelFootprintM": [
+          240,
+          240
+        ],
+        "units": "meters",
+        "scaleStatus": "designed-metric-reconstruction"
+      },
+      "mapping": {
+        "layout": "Supplied global radar-style surface texture; original pale visible-light cloud shell.",
+        "observationalCoverage": "Supplied map provenance follows its model author; cloud pattern is reconstructed.",
+        "registration": "Local terrain is not georeferenced.",
+        "dataMeaning": "Radar-style/synthetic colour is not a view through the opaque clouds.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "surface; upper-cloud diagnostics kept separate",
+        "description": "Reference dense CO2 atmosphere, gentle surface winds and separate fast upper-cloud flow. No rain at the ground.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "Uploaded Venus globe",
+          "author": "Akshat",
+          "sourceUrl": "https://sketchfab.com/3d-models/venus-d497ce25553447f3b7b679110c85cfa1",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Globe normalized, texture reduced to 2K; original cloud shell and terrain study added."
+        },
+        {
+          "component": "Cloud appearance and local tessera terrain",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Venus fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "USGS Magellan global topography v2",
+          "url": "https://astrogeology.usgs.gov/search/map/venus_magellan_global_topography_4641m",
+          "role": "Measured radar-altimetry catalogue reference; not integrated into local terrain."
+        },
+        {
+          "title": "ESA Venus Express cloud observations",
+          "url": "https://www.esa.int/Science_Exploration/Space_Science/Venus_Express/New_details_on_venusian_clouds_revealed",
+          "role": "High-cloud dynamics."
+        },
+        {
+          "title": "BIRA-IASB acid rain on Venus",
+          "url": "https://www.aeronomy.be/en/encyclopedia/acid-rain-venus-evaporates",
+          "role": "Acid droplets aloft evaporate before reaching the surface."
+        }
+      ]
+    },
+    {
+      "id": "earth",
+      "name": "Earth",
+      "classification": "terrestrial-planet",
+      "modulePath": "games/wandering-through-space/src/planetary/earth.mjs",
+      "referenceRadiusKm": 6371,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9966471400661354,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "cloudShellEquatorialRadius": 1.0016
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth.glb",
+          "bytes": 2571536
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth-color.jpg",
+          "bytes": 271101
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/earth/terrain.glb",
+          "bytes": 1255100
+        },
+        "localTerrainMetadata": {
+          "path": "games/wandering-through-space/assets/planetary/earth/terrain-manifest.json",
+          "bytes": 3020
+        },
+        "cloudTexture": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth-clouds.png",
+          "bytes": 1737343
+        },
+        "roughnessTexture": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth-roughness.png",
+          "bytes": 78373
+        },
+        "relativeReliefTexture": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth-relative-relief.jpg",
+          "bytes": 34742
+        },
+        "mapSamples": {
+          "path": "games/wandering-through-space/assets/planetary/earth/earth-map-samples.json",
+          "bytes": 115216
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/earth.blend",
+            "bytes": 2375660
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/terrain.blend",
+            "bytes": 3510796
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/README.md",
+            "bytes": 8236
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/build-receipt.json",
+            "bytes": 379
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/terrain-manifest.json",
+            "bytes": 3020
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "original-reconstruction",
+        "measured": false,
+        "georeferenced": false,
+        "description": "Original 320 m temperate coastal biome, with land, shore, creek, water, rocks and vegetation; no assigned real location.",
+        "modelFootprintM": [
+          320,
+          320
+        ],
+        "units": "meters",
+        "scaleStatus": "designed-metric-reconstruction"
+      },
+      "mapping": {
+        "layout": "Supplied equirectangular global optical image and separate cloud composite.",
+        "observationalCoverage": "Global image footprint; source epoch and observation provenance unverified.",
+        "registration": "Local coastal terrain is not georeferenced. The supplied relief JPEG has no vertical calibration.",
+        "dataMeaning": "Relative relief values are not elevation in meters.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleTerrainWeather",
+        "referenceLevel": "near-surface air",
+        "description": "Global climate-like scenario; local survey uses a separate mild maritime scenario. Winds, clouds, rain and temperature are illustrative.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "earth-8k.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Coastal terrain, vegetation, microdetail textures and local visual scenario",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Earth fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Earth facts",
+          "url": "https://science.nasa.gov/earth/facts/",
+          "role": "Ocean fraction and atmospheric composition."
+        },
+        {
+          "title": "NOAA global atmospheric circulation",
+          "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+          "role": "Broad circulation and wind belts."
+        },
+        {
+          "title": "NPS rocky coast landforms",
+          "url": "https://www.nps.gov/articles/rocky-coast-landforms.htm",
+          "role": "Coastal biome landform reference."
+        },
+        {
+          "title": "NPS Olympic coastal forest",
+          "url": "https://www.nps.gov/olym/learn/nature/coastal-forest.htm",
+          "role": "Coastal vegetation and driftwood reference."
+        },
+        {
+          "title": "USGS SRTM",
+          "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm",
+          "role": "Calibrated regional DEM catalogue; not bundled in the local coastal reconstruction."
+        }
+      ],
+      "equatorialRadiusKm": 6378.137,
+      "polarRadiusKm": 6356.752
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "classification": "terrestrial-planet",
+      "modulePath": "games/wandering-through-space/src/planetary/mars.mjs",
+      "referenceRadiusKm": 3389.5,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 1,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/mars/globe.glb",
+          "bytes": 655924
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/mars/mars-color-2k.jpg",
+          "bytes": 448188
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/mars/landscape.glb",
+          "bytes": 1911432
+        },
+        "additional": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/olympus-mons.glb",
+            "bytes": 3546312
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/surface-terrain.glb",
+            "bytes": 1474044
+          }
+        ],
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/globe.blend",
+            "bytes": 688836
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/landscape.blend",
+            "bytes": 2308087
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/olympus-mons.blend",
+            "bytes": 3767876
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/surface-terrain.blend",
+            "bytes": 1862353
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/CREDITS.md",
+            "bytes": 1741
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/RESEARCH.md",
+            "bytes": 4597
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/mars/build-report.json",
+            "bytes": 925
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "unregistered-source-mesh",
+        "measured": false,
+        "georeferenced": false,
+        "description": "Uploaded artistic Mars landscape at 180 m game width. Local patches and the Olympus Mons display are not measured or geographically registered.",
+        "modelFootprintM": [
+          180,
+          null
+        ],
+        "units": "meters",
+        "scaleStatus": "illustrative-game-placement; source physical dimensions unverified"
+      },
+      "mapping": {
+        "layout": "Supplied equirectangular globe map and three separately credited artistic meshes.",
+        "observationalCoverage": "Uploaded globe observation provenance unverified. Existing MOLA grid is a separate measured-data product with source interpolation.",
+        "registration": "Uploaded local meshes have unverified geographic coordinates and physical scale.",
+        "dataMeaning": "Native measured MOLA terrain is not substituted by or inferred from these artistic meshes.",
+        "catalogueProductsIntegrated": "Existing MOLA data retained separately"
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "near-surface air",
+        "description": "Reference dust and wind scenarios; historical MEDA Jezero example is sols 43–44, 3–4 April 2021. No current observations or forecast.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "mars-8k.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Mars landscape",
+          "author": "David Vacas Madrid",
+          "sourceUrl": "https://sketchfab.com/3d-models/mars-landscape-83f6f32b0a694f939cd16bf04f5565ef",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Mesh decimated, textures resized, display scale normalized and roughness adjusted."
+        },
+        {
+          "component": "Mars – Olympus Mons",
+          "author": "SebastianSosnowski",
+          "sourceUrl": "https://sketchfab.com/3d-models/mars-olympus-mons-53679864b41a43b0ae0459ce99d6adf0",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Textures resized, display scale normalized and roughness adjusted; source geographic/vertical scale unverified."
+        },
+        {
+          "component": "Mars Surface Terrain Model.",
+          "author": "Alexei Tiong",
+          "sourceUrl": "https://sketchfab.com/3d-models/mars-surface-terrain-model-28632892cc554bce9369637ed583af41",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Mesh decimated, textures resized, display scale normalized and roughness adjusted."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Mars fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA PDS MOLA MEGDR archive",
+          "url": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+          "role": "Separate existing global measured topography."
+        },
+        {
+          "title": "NASA/JPL MEDA Jezero weather example",
+          "url": "https://www.jpl.nasa.gov/news/nasas-first-weather-report-from-jezero-crater-on-mars/",
+          "role": "Historical April 2021 reference conditions, not live weather."
+        },
+        {
+          "title": "USGS MOLA shaded relief 463 m",
+          "url": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_global_shaded_relief_463m",
+          "role": "Reference catalogue product; its resolution is not the delivered local patch resolution."
+        }
+      ],
+      "measuredData": [
+        {
+          "status": "existing-separate-measured-product",
+          "manifestPath": "games/wandering-through-space/assets/mars-global-16ppd/manifest.json",
+          "product": "MEGT90N000EB.IMG",
+          "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+          "catalog": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+          "grid": [
+            5760,
+            2880
+          ],
+          "postingDegrees": 0.0625,
+          "approximatePostingM": 3705,
+          "latitudeBounds": [
+            -90,
+            90
+          ],
+          "longitudeBounds": [
+            -180,
+            180
+          ],
+          "referenceRadiusM": 3396190,
+          "credit": "NASA MGS MOLA Science Team / David E. Smith (GSFC) / NASA PDS Geosciences Node",
+          "notes": "PDS IAU2000 planetocentric east-longitude areoid-relative GMM3 median topography; empty bins interpolated in the source. Game uses its existing source-reference sphere for chart spacing and DEM interpolation. No new measured detail. Source PDS label records ~55% equatorial bins with samples. Longitude reindexed only.",
+          "usedAsSourceOfUploadedPatches": false
+        }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "classification": "gas-giant",
+      "modulePath": "games/wandering-through-space/src/planetary/jupiter.mjs",
+      "referenceRadiusKm": 69911,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9351256084596878,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "represents": "opaque atmospheric reference ellipsoid"
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.glb",
+          "bytes": 869180
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-clouds-2k.jpg",
+          "bytes": 478698
+        },
+        "opticalBumpTexture": {
+          "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter-optical-bump-2k.jpg",
+          "bytes": 565547
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/jupiter.blend",
+            "bytes": 4275145
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/README.md",
+            "bytes": 4280
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/jupiter/manifest.json",
+            "bytes": 857
+          }
+        ]
+      },
+      "localSurface": {
+        "available": false,
+        "status": "no-accessible-solid-surface",
+        "measured": false,
+        "georeferenced": false,
+        "description": "No solid terrain or landing collider. The visible ellipsoid is an atmospheric appearance model.",
+        "landingEnabled": false,
+        "terrainAsset": null
+      },
+      "mapping": {
+        "layout": "Supplied cylindrical atmospheric colour composite; broad bands and a Great Red Spot feature.",
+        "observationalCoverage": "Source acquisition epoch and System III longitude registration unverified.",
+        "registration": "Storm placement is texture-relative, not current planetary coordinates.",
+        "dataMeaning": "Cloud optical bump is not rocky relief; the separate existing Hubble OPAL derivative keeps its own credit.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "atmosphere at selected 10000–100000 Pa reference level",
+        "description": "Bounded synthetic zonal jets and vortices at 0.1–1 bar; deep precipitation is not modeled as ground rain.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "realistic-jupiter.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Reference ring annuli and atmospheric visualization",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Jupiter fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Jupiter facts",
+          "url": "https://science.nasa.gov/jupiter/jupiter-facts/",
+          "role": "Gas-giant structure and absence of a landable surface."
+        },
+        {
+          "title": "NASA/Juno deep wind structure",
+          "url": "https://www.nasa.gov/missions/juno/nasas-juno-finds-jupiters-winds-penetrate-in-cylindrical-layers/",
+          "role": "Reference wind structure, not a bundled measured velocity grid."
+        },
+        {
+          "title": "ESA/Hubble OPAL map",
+          "url": "https://esahubble.org/images/heic1522a/",
+          "role": "19 January 2015 cylindrical map reference; does not establish upload authorship."
+        },
+        {
+          "title": "NASA Jovian rings fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupringfact.html",
+          "role": "Ring radial ranges and optical-depth reference."
+        }
+      ],
+      "equatorialRadiusKm": 71492,
+      "polarRadiusKm": 66854
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "classification": "gas-giant",
+      "modulePath": "games/wandering-through-space/src/planetary/saturn.mjs",
+      "referenceRadiusKm": 58232,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9020375655405853,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "represents": "opaque atmospheric reference ellipsoid"
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/saturn/saturn.glb",
+          "bytes": 827348
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/saturn/saturn-clouds-2k.jpg",
+          "bytes": 143734
+        },
+        "ringTexture": {
+          "path": "games/wandering-through-space/assets/planetary/saturn/saturn-rings-radial-2k.png",
+          "bytes": 3647
+        },
+        "additional": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/moons.json",
+            "bytes": 8089
+          }
+        ],
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/saturn.blend",
+            "bytes": 8422301
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/SOURCES.md",
+            "bytes": 5563
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/manifest.json",
+            "bytes": 449
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/saturn/moons.json",
+            "bytes": 8089
+          }
+        ]
+      },
+      "localSurface": {
+        "available": false,
+        "status": "no-accessible-solid-surface",
+        "measured": false,
+        "georeferenced": false,
+        "description": "No solid terrain or landing collider. Optional supplied moons are independent model assets.",
+        "landingEnabled": false,
+        "terrainAsset": null
+      },
+      "mapping": {
+        "layout": "Unregistered supplied cylindrical cloud appearance; original radial ring texture and separate polar-wave model.",
+        "observationalCoverage": "Cloud epoch/longitude unverified; ring fine structure and polar wave are reconstructed.",
+        "registration": "No current hexagon polygon or registered storm map.",
+        "dataMeaning": "Ring dimensions follow reference tables; fine opacity pattern is illustrative. Twenty optional moons are not the total satellite population.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "atmosphere at selected 10000–100000 Pa reference level",
+        "description": "Reference-level atmospheric jets at 0.1–1 bar, with an illustrative north polar wave; no ground precipitation.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded Saturn and 20 moon models/textures",
+          "upload": "saturn-20-major-moons-8k.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Reference ring profile, ring geometry and polar-wave visualization",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Saturn fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Saturn facts",
+          "url": "https://science.nasa.gov/saturn/facts/",
+          "role": "Atmospheric appearance and lack of a true landing surface."
+        },
+        {
+          "title": "NASA PDS Saturn ring tables",
+          "url": "https://pds-rings.seti.org/saturn/saturn_tables.html",
+          "role": "Ring boundaries, gaps and optical-depth ranges."
+        },
+        {
+          "title": "NASA/Cassini hexagon in motion",
+          "url": "https://science.nasa.gov/mission/cassini/science/saturn/hexagon-in-motion/",
+          "role": "North-polar atmospheric-wave reference."
+        },
+        {
+          "title": "NASA Saturnian satellite fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html",
+          "role": "Reference moon shapes/dimensions."
+        }
+      ],
+      "equatorialRadiusKm": 60268,
+      "polarRadiusKm": 54364,
+      "optionalMoons": {
+        "catalogPath": "games/wandering-through-space/assets/planetary/saturn/moons.json",
+        "count": 20,
+        "note": "Optional supplied model selection; not the total count of known Saturnian satellites. Metadata carries per-moon normalized dimensions."
+      }
+    },
+    {
+      "id": "uranus",
+      "name": "Uranus",
+      "classification": "ice-giant",
+      "modulePath": "games/wandering-through-space/src/planetary/uranus.mjs",
+      "referenceRadiusKm": 25362,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9770726554247037,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "represents": "opaque atmospheric reference ellipsoid"
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/uranus/uranus.glb",
+          "bytes": 805192
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/uranus/uranus-clouds-2k.jpg",
+          "bytes": 96990
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/uranus/uranus.blend",
+            "bytes": 474928
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/uranus/README.md",
+            "bytes": 6281
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/uranus/provenance.json",
+            "bytes": 1029
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/uranus/build-manifest.json",
+            "bytes": 3448
+          }
+        ]
+      },
+      "localSurface": {
+        "available": false,
+        "status": "no-accessible-solid-surface",
+        "measured": false,
+        "georeferenced": false,
+        "description": "No accessible ice floor, solid terrain or landing collider.",
+        "landingEnabled": false,
+        "terrainAsset": null
+      },
+      "mapping": {
+        "layout": "Supplied UV atlas reprojected into 2048×1024 north-up equirectangular appearance.",
+        "observationalCoverage": "Full texture layout; unknown epoch and original image provenance.",
+        "registration": "Prime meridian unregistered; pale cyan colour adjustment is illustrative.",
+        "dataMeaning": "Rings use reference radial dimensions; no land-surface DEM applies to the visible atmosphere.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "atmosphere at selected 10000–100000 Pa reference level",
+        "description": "Bounded reference atmospheric jets/haze at 0.1–1 bar; no measured global velocity field or deep precipitation model.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "uranus.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Reference ring annuli, atlas reprojection and atmosphere visualization",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Uranus fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Uranus facts",
+          "url": "https://science.nasa.gov/uranus/facts/",
+          "role": "Ice-giant structure, appearance and absence of accessible solid ground."
+        },
+        {
+          "title": "NASA PDS Uranus ring inventory",
+          "url": "https://pds-rings.seti.org/uranus/uranus_rings_table.html",
+          "role": "Named ring and dust radial references."
+        },
+        {
+          "title": "NASA/Hubble multi-epoch atmospheric study",
+          "url": "https://science.nasa.gov/missions/hubble/20-year-hubble-study-of-uranus-yields-new-atmospheric-insights/",
+          "role": "Seasonal haze and methane variation; not live weather."
+        }
+      ],
+      "equatorialRadiusKm": 25559,
+      "polarRadiusKm": 24973
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "classification": "ice-giant",
+      "modulePath": "games/wandering-through-space/src/planetary/neptune.mjs",
+      "referenceRadiusKm": 24622,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9829187530285899,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true,
+        "represents": "opaque atmospheric reference ellipsoid"
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/neptune/neptune.glb",
+          "bytes": 1040284
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/neptune/neptune-equirectangular-2k.jpg",
+          "bytes": 178350
+        },
+        "sourceAtlasTexture": {
+          "path": "games/wandering-through-space/assets/planetary/neptune/neptune-clouds-2k.jpg",
+          "bytes": 244115
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/neptune.blend",
+            "bytes": 1329392
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/ATTRIBUTION.md",
+            "bytes": 1376
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/research.md",
+            "bytes": 10311
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/map-inventory.json",
+            "bytes": 3819
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/projection-report.json",
+            "bytes": 3354
+          }
+        ]
+      },
+      "localSurface": {
+        "available": false,
+        "status": "no-accessible-solid-surface",
+        "measured": false,
+        "georeferenced": false,
+        "description": "No solid terrain or landing collider; atmospheric observation only.",
+        "landingEnabled": false,
+        "terrainAsset": null
+      },
+      "mapping": {
+        "layout": "Source-mesh UV atlas plus separate north-up 2048×1024 equirectangular derivative.",
+        "observationalCoverage": "All output texels and both poles sampled from the supplied mesh/atlas; no missing pixels filled with invented imagery.",
+        "registration": "Geographic zero longitude and observation epoch remain unregistered.",
+        "dataMeaning": "Pale colour adjustment is illustrative; supplied dark mark is not identified as a present-day storm.",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "atmosphere at selected 10000–100000 Pa reference level",
+        "description": "Bounded synthetic atmospheric jets at 0.1–1 bar; no current storm tracking or ground rainfall.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "Uploaded Neptune model",
+          "author": "Nestaeric",
+          "sourceUrl": "https://sketchfab.com/3d-models/neptune-2a6f9ccc5c724a709912774caa197b77",
+          "license": "CC-BY-4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "declared-and-retained",
+          "changes": "Optimized source mesh/atlas, removed viewing tilt, applied reference flattening and illustrative pale colour, replaced rings, converted through Blender, reprojected orbital texture with polar coverage."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Neptune fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Neptune facts",
+          "url": "https://science.nasa.gov/neptune/neptune-facts/",
+          "role": "Atmospheric structure, clouds and lack of an accessible solid surface."
+        },
+        {
+          "title": "NASA/Hubble Neptune storm lifecycle",
+          "url": "https://science.nasa.gov/missions/hubble/hubble-tracks-the-lifecycle-of-giant-storms-on-neptune/",
+          "role": "Historical dark storms are transient; source dark spot is not claimed current."
+        },
+        {
+          "title": "Irwin et al. 2024 colour research",
+          "url": "https://doi.org/10.1093/mnras/stad3761",
+          "role": "Pale colour reference; asset is not the published spectrally calibrated reconstruction."
+        },
+        {
+          "title": "NASA Neptunian ring fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/nepringfact.html",
+          "role": "Approximate ring dimensions and optical depths."
+        }
+      ],
+      "equatorialRadiusKm": 24764,
+      "polarRadiusKm": 24341
+    },
+    {
+      "id": "moon",
+      "name": "Moon",
+      "classification": "natural-satellite",
+      "modulePath": "games/wandering-through-space/src/planetary/moon.mjs",
+      "referenceRadiusKm": 1737.4,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 0.9987917841320983,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/moon/moon.glb",
+          "bytes": 3451512
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/moon/moon-color-equirectangular.jpg",
+          "bytes": 1091301
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/moon/apollo11-terrain.glb",
+          "bytes": 779892
+        },
+        "localTerrainMetadata": {
+          "path": "games/wandering-through-space/assets/planetary/moon/terrain-manifest.json",
+          "bytes": 1172
+        },
+        "sourceAtlasTexture": {
+          "path": "games/wandering-through-space/assets/planetary/moon/moon-color-atlas.jpg",
+          "bytes": 1352665
+        },
+        "sourceAtlasNormalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/moon/moon-normal-atlas.jpg",
+          "bytes": 666126
+        },
+        "measuredHeightGrid": {
+          "path": "games/wandering-through-space/assets/moon-apollo11-local/height.bin",
+          "bytes": 262144
+        },
+        "measuredSourceMetadata": {
+          "path": "games/wandering-through-space/assets/moon-apollo11-local/manifest.json",
+          "bytes": 5073
+        },
+        "regolithDetailTexture": {
+          "path": "games/wandering-through-space/assets/moon-surface/apollo11-regolith-detail-v140.webp",
+          "bytes": 44786
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/moon/apollo11-terrain.blend",
+            "bytes": 881476
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/moon/moon.blend",
+            "bytes": 2837752
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/moon/SOURCES.md",
+            "bytes": 6060
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/moon/asset-manifest.json",
+            "bytes": 1546
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/moon/terrain-manifest.json",
+            "bytes": 1172
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "measured-local-crop",
+        "measured": true,
+        "georeferenced": true,
+        "description": "Measured Apollo 11 region NAC stereo DTM/orthophoto crop, 512 m square; 2 m source grid resampled to approximately 4 m mesh spacing without height exaggeration.",
+        "modelFootprintM": [
+          512,
+          512
+        ],
+        "units": "meters",
+        "scaleStatus": "source-calibrated",
+        "centerLatitudeDeg": 0.6740679942715567,
+        "centerLongitudeDeg": 23.472939595666148,
+        "sourcePostingM": 2,
+        "visualPostingM": 4,
+        "datumElevationM": -1927.4634704934294,
+        "datum": "Elevation relative to lunar 1737.4 km reference sphere, stored as offsets from crop datum."
+      },
+      "mapping": {
+        "layout": "Uploaded global atlas and its equirectangular reprojection; separate measured local terrain/orthophoto.",
+        "observationalCoverage": "Local measured coverage is restricted to the 512 m crop; global uploaded map epoch/provenance remains unverified.",
+        "registration": "Local crop is geographically registered. Global atlas meridian registration is unverified.",
+        "dataMeaning": "Orthophoto retains observation illumination and display stretch; it is not calibrated albedo or a map of individual surviving hardware.",
+        "catalogueProductsIntegrated": "Existing LROC NAC crop used; global LOLA/Kaguya catalogue products are separate references."
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "regolith surface",
+        "description": "Airless regolith solar-heating illustration; wind, clouds, precipitation and atmospheric dust storms are zero.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "moon.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Apollo 11 NAC DTM and M150368601 orthophoto crop",
+          "author": "NASA/GSFC/Arizona State University, LRO/LROC team; Henriksen et al. (2016)",
+          "status": "measured-data-credit-preserved",
+          "license": null,
+          "sourceUrl": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+          "note": "Retain source data credit and NASA media-use guidance; no new license is assigned by this catalogue.",
+          "changes": "Existing crop converted to metric Y-up Blender mesh at approximately 4 m posting; original datum and no height exaggeration preserved."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Moon fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "LROC Apollo 11 NAC DTM",
+          "url": "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+          "role": "Measured source terrain, 2 m pixel scale and published uncertainty metrics."
+        },
+        {
+          "title": "LROC M150368601 orthophoto",
+          "url": "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_2M",
+          "role": "Source optical crop."
+        },
+        {
+          "title": "NASA weather on the Moon",
+          "url": "https://science.nasa.gov/moon/weather-on-the-moon/",
+          "role": "Airless thermal environment."
+        },
+        {
+          "title": "USGS LOLA global DEM",
+          "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lola_dem_118m",
+          "role": "Catalogue reference; not the local mesh resolution."
+        }
+      ],
+      "equatorialRadiusKm": 1738.1,
+      "polarRadiusKm": 1736,
+      "measuredData": [
+        {
+          "status": "used-for-local-terrain",
+          "manifestPath": "games/wandering-through-space/assets/moon-apollo11-local/manifest.json",
+          "heightPath": "games/wandering-through-space/assets/moon-apollo11-local/height.bin",
+          "footprintM": [
+            512,
+            512
+          ],
+          "sourceGrid": [
+            256,
+            256
+          ],
+          "sourcePostingM": 2,
+          "visualGrid": [
+            129,
+            129
+          ],
+          "visualPostingM": 4,
+          "sourceDate": "2011-01-22",
+          "publishedProductDate": "2012-09-17",
+          "relativeLE_M": 0.77,
+          "lolaRmsM": 1.81,
+          "credit": "NASA/GSFC/Arizona State University LRO/LROC team; Henriksen et al. 2016, Apollo 11 NAC stereo DTM and M150368601 orthophoto. NASA media use guidance; retain source credit.",
+          "limitations": "Native 2m posted source stereo DTM/orthophoto. Registration and measurement uncertainties remain; relative LE 0.77m, LOLA RMS 1.81m from source product. No exact reconstruction of astronaut hardware/footprints or current conditions. Cropped 512m area only, no coverage claims elsewhere.",
+          "sourcePages": [
+            "https://data.lroc.im-ldi.com/lroc/view_rdr/NAC_DTM_APOLLO11",
+            "https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO11_M150368601_2M",
+            "https://science.nasa.gov/moon/facts/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto",
+      "classification": "dwarf-planet",
+      "modulePath": "games/wandering-through-space/src/planetary/pluto.mjs",
+      "referenceRadiusKm": 1188.3,
+      "nativeGlobe": {
+        "equatorialRadius": 1,
+        "polarRadius": 1,
+        "units": "normalized-model-units",
+        "upAxis": "Y",
+        "axialTiltBaked": false,
+        "radiusExcludesRings": true
+      },
+      "assets": {
+        "globe": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto.glb",
+          "bytes": 993428
+        },
+        "orbitalTexture": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto-color-2k.jpg",
+          "bytes": 264263
+        },
+        "localTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto-ice-terrain.glb",
+          "bytes": 752128
+        },
+        "coverageMask": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto-coverage.png",
+          "bytes": 6559
+        },
+        "regionalTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto-cellular-region.glb",
+          "bytes": 701224
+        },
+        "editableSources": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/pluto/pluto.blend",
+            "bytes": 2424499
+          }
+        ],
+        "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/pluto/SOURCES.md",
+            "bytes": 4922
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/pluto/build-manifest.json",
+            "bytes": 671
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/pluto/map-inventory.json",
+            "bytes": 1295
+          }
+        ]
+      },
+      "localSurface": {
+        "available": true,
+        "status": "original-reconstruction",
+        "measured": false,
+        "georeferenced": false,
+        "description": "Original 240 m ice-margin walking patch and separate 80 km cellular region; neither is georeferenced or a measured DEM.",
+        "modelFootprintM": [
+          240,
+          240
+        ],
+        "units": "meters",
+        "scaleStatus": "designed-metric-reconstruction",
+        "additionalRegionalModel": {
+          "path": "games/wandering-through-space/assets/planetary/pluto/pluto-cellular-region.glb",
+          "footprintM": [
+            80000,
+            80000
+          ],
+          "measured": false,
+          "georeferenced": false,
+          "cellWidthRangeM": [
+            16000,
+            40000
+          ],
+          "notInterchangeableWithWalkingPatch": true
+        }
+      },
+      "mapping": {
+        "layout": "Supplied partial equirectangular mosaic and explicit coverage mask.",
+        "observationalCoverage": "Incomplete supplied imagery, with unknown observation epoch/registration.",
+        "registration": "Local and regional ice reconstructions have no geographic coordinates.",
+        "dataMeaning": "Charcoal areas mean no source imagery, not intrinsically black terrain. Missing geography is not reconstructed.",
+        "coverageMask": "games/wandering-through-space/assets/planetary/pluto/pluto-coverage.png",
+        "catalogueProductsIntegrated": false
+      },
+      "weather": {
+        "live": false,
+        "type": "representative-simulation",
+        "sampler": "sampleWeather",
+        "referenceLevel": "volatile-ice surface plus approximate reference atmosphere",
+        "description": "Reference tenuous nitrogen atmosphere, haze and volatile-ice heating. No Earth-like rain, water snow, ordinary cloud or dust storm.",
+        "noLiveFeed": true
+      },
+      "credits": [
+        {
+          "component": "uploaded globe and texture",
+          "upload": "pluto.zip",
+          "author": null,
+          "license": null,
+          "status": "not-declared-in-upload",
+          "note": "Scientific references do not establish the ownership or license of this uploaded artwork."
+        },
+        {
+          "component": "Local ice-margin terrain and 80 km regional cellular illustration",
+          "author": "X HORIZON project",
+          "status": "original-project-work",
+          "license": null,
+          "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        }
+      ],
+      "primaryReferences": [
+        {
+          "title": "NASA Pluto fact sheet",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html",
+          "role": "Physical reference radius and environmental constants; not attribution of uploaded art."
+        },
+        {
+          "title": "NASA Pluto facts",
+          "url": "https://science.nasa.gov/dwarf-planets/pluto/facts/",
+          "role": "Dwarf-planet structure and volatile ice terrain."
+        },
+        {
+          "title": "NASA Pluto icy-plain cells",
+          "url": "https://www.nasa.gov/missions/x-marks-a-curious-corner-on-plutos-icy-plains/",
+          "role": "Observed cells are approximately 16–40 km wide; local patch is only a margin fragment."
+        },
+        {
+          "title": "USGS Pluto LORRI–MVIC mosaic catalogue",
+          "url": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m",
+          "role": "Reference mosaic catalogue; not substituted for supplied image."
+        },
+        {
+          "title": "USGS Pluto foundational products",
+          "url": "https://fdp.astrogeology.usgs.gov/fdp/pluto/",
+          "role": "Mapping and DEM coverage catalogue."
+        }
+      ],
+      "equatorialRadiusKm": 1188.3,
+      "polarRadiusKm": 1188.3
+    }
+  ]
+}

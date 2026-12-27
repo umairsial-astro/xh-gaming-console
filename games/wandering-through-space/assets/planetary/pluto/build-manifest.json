@@ -1,0 +1,37 @@
+{
+  "authoring": "Blender 4.3.2",
+  "globe": {
+    "nodes": [
+      "Pluto_Surface"
+    ],
+    "radius": 1,
+    "up": "Y",
+    "tiltBaked": false,
+    "triangles": 32512,
+    "textureSize": [
+      2048,
+      1024
+    ]
+  },
+  "localTerrain": {
+    "nodes": [
+      "Pluto_Nitrogen_Ice_Margin",
+      "Pluto_Water_Ice_Fragments"
+    ],
+    "metreFootprint": [
+      240,
+      240
+    ],
+    "georeferenced": false,
+    "triangles": 29280
+  },
+  "region": {
+    "metreFootprint": [
+      80000,
+      80000
+    ],
+    "georeferenced": false,
+    "triangles": 28800
+  },
+  "sourceLimits": "Absent image coverage is a charcoal mask. Terrain is original reconstruction."
+}

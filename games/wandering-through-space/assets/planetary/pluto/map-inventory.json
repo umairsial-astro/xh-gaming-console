@@ -1,0 +1,10 @@
+{
+  "body": "pluto",
+  "sourceTexture": {"file": "pluto-color-2k.jpg", "projection": "equirectangular", "width": 2048, "height": 1024, "observationEpoch": "unverified", "coverageMask": "pluto-coverage.png", "geographicRegistration": "unverified supplied composite", "absentCoverage": "uniform charcoal, not actual dark terrain"},
+  "references": [
+    {"name": "USGS New Horizons LORRI-MVIC global mosaic", "url": "https://astrogeology.usgs.gov/search/map/pluto_new_horizons_lorri_mvic_global_mosaic_300m", "dataUrl": "https://planetarymaps.usgs.gov/mosaic/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_8bit.tif", "projection": "equirectangular", "pixelResolutionM": 300, "referenceRadiusKm": 1188.3, "integrated": false},
+    {"name": "USGS foundational data products", "url": "https://fdp.astrogeology.usgs.gov/fdp/pluto/", "role": "DEM/mosaic coverage catalogue", "integrated": false}
+  ],
+  "localTerrain": {"file": "pluto-ice-terrain.glb", "extentM": [240, 240], "measured": false, "georeferenced": false, "coordinates": "Y-up local metres", "meaning": "small margin fragment of a much larger nitrogen-ice convection cell"},
+  "regionalTerrain": {"file": "pluto-cellular-region.glb", "extentM": [80000, 80000], "measured": false, "georeferenced": false, "cellWidthRangeM": [16000, 40000]}
+}

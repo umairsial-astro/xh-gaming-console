@@ -1,0 +1,29 @@
+{
+  "inputArchive": "realistic-jupiter.zip",
+  "inputMembers": [
+    "source/Jupiter fbx.fbx",
+    "textures/Jupiter_Map.jpeg",
+    "textures/Jupiter_Bump.jpg"
+  ],
+  "sourceLicense": "No license or author declaration accompanied upload",
+  "generator": "Blender 4.3.2",
+  "normalizedEquatorialRadius": 1,
+  "normalizedPolarRadius": 0.9351256084596878,
+  "upAxis": "Y",
+  "tiltBaked": false,
+  "textureSize": [
+    2048,
+    1024
+  ],
+  "cloudMapEpoch": "undocumented",
+  "mainNode": "Jupiter_Cloud_Deck",
+  "sourceMeshVertices": 8002,
+  "sourceMeshPolygons": 8300,
+  "modifications": [
+    "Normalize FBX mesh and correct oblateness",
+    "Downsample supplied cloud texture to 2K",
+    "Dielectric cloud material; no terrain displacement",
+    "Add ring annuli with reference radial extents and very low optical-depth alpha"
+  ],
+  "solidTerrain": false
+}

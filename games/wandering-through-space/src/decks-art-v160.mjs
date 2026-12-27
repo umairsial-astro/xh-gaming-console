@@ -1,11 +1,11 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {lifts,portals,deckMetric,liftLayout,liftEnd,liftHeight,PASSAGE_WALLS} from './decks-state-v160.mjs';
-const gun=0x37404b,alloy=0xa0abb6,white=0xdbe1e6,black=0x19202a,yellow=0xffdd67,amber=0xe59d22,blue=0x64949f;
+const gun=0x343638,alloy=0xc3c6c8,white=0xeeeeef,black=0x191a1c,yellow=0xf4f5f7,amber=0xc6c8cb,blue=0x787c80;
 export function deckScene(area,index,room,empty,lift=null){
  const scene=new T.Scene(),batch=new Map(),unit=new T.BoxGeometry(),sphere=new T.SphereGeometry(1,14,10);
  scene.background=new T.Color(black);
- scene.add(new T.HemisphereLight(0xf3f8ff,0xd3c8ae,2.0));
- const light=new T.DirectionalLight(0xffedcf,1.55);light.position.set(4,7,3);scene.add(light);
+ scene.add(new T.HemisphereLight(0xf4f4f5,0x8d8f91,2.0));
+ const light=new T.DirectionalLight(0xffffff,1.55);light.position.set(4,7,3);scene.add(light);
  // Pack opaque panels by finish, including the software rasterizer path.
  function part(c,x,y,z,w,h,d,g=unit){
   if(!batch.has(c))batch.set(c,{positions:[],normals:[],indices:[]});
@@ -19,8 +19,8 @@ export function deckScene(area,index,room,empty,lift=null){
  }
  function sign(label,x,y,z,w,angle=0){
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=112;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#131e28';ctx.fillRect(0,0,512,112);
-  ctx.fillStyle='#ffdf76';ctx.font='bold 74px monospace';ctx.textAlign='center';
+  const ctx=canvas.getContext('2d');ctx.fillStyle='#151617';ctx.fillRect(0,0,512,112);
+  ctx.fillStyle='#f4f4f5';ctx.font='bold 74px monospace';ctx.textAlign='center';
   ctx.fillText(label,256,82,480);
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
   const o=new T.Mesh(new T.PlaneGeometry(w,w*112/512),new T.MeshBasicMaterial({map}));
@@ -176,7 +176,7 @@ export function deckScene(area,index,room,empty,lift=null){
   scene.userData.setLift=s=>{
    metric.y=liftHeight(index,s);mount.position.y=metric.y;for(const p of panels)posePanel(p,p.descriptor.end===liftEnd(s)?s.door:0);
    const label='LIFT '+layout.name+'   '+metric.y.toFixed(1)+' m';
-   if(indicator&&indicator.userData.label!==label){indicator.userData.label=label;const {ctx,map}=indicator.userData.sign;ctx.fillStyle='#131e28';ctx.fillRect(0,0,512,112);ctx.fillStyle='#ffdf76';ctx.font='bold 52px monospace';ctx.textAlign='center';ctx.fillText(label,256,76,480);map.needsUpdate=true;}
+   if(indicator&&indicator.userData.label!==label){indicator.userData.label=label;const {ctx,map}=indicator.userData.sign;ctx.fillStyle='#151617';ctx.fillRect(0,0,512,112);ctx.fillStyle='#f4f4f5';ctx.font='bold 52px monospace';ctx.textAlign='center';ctx.fillText(label,256,76,480);map.needsUpdate=true;}
   };
   scene.userData.setLift(lift);
  }

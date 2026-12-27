@@ -1,0 +1,103 @@
+{
+  "id": "neptune",
+  "researchChecked": "2026-12-27",
+  "maps": [
+    {
+      "id": "orbital-equirectangular",
+      "path": "neptune-equirectangular-2k.jpg",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "projection": "north-up equirectangular",
+      "derivedFrom": [
+        "source-globe.json.gz",
+        "neptune-clouds-2k.jpg"
+      ],
+      "source": "user-provided Neptune.usdz",
+      "author": "Nestaeric",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://sketchfab.com/3d-models/neptune-2a6f9ccc5c724a709912774caa197b77",
+      "epoch": null,
+      "georeferenced": false,
+      "colorCalibrated": false,
+      "processing": "Blender radial BVH intersection at each pixel center; barycentric source-atlas UVs; linear-light bilinear colour sampling; no polar filling",
+      "orientation": "Source Blender +Z becomes glTF +Y; longitude matches Three SphereGeometry and orbital shader atan(z,-x). No astronomical prime-meridian registration.",
+      "scope": "atmospheric optical appearance for orbital rendering; not terrain",
+      "validation": "projection-report.json"
+    },
+    {
+      "id": "cloud-atlas",
+      "path": "neptune-clouds-2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "projection": "source mesh UV atlas with polar islands",
+      "source": "user-provided Neptune.usdz",
+      "author": "Nestaeric",
+      "license": "CC-BY-4.0",
+      "sourceUrl": "https://sketchfab.com/3d-models/neptune-2a6f9ccc5c724a709912774caa197b77",
+      "epoch": null,
+      "georeferenced": false,
+      "colorCalibrated": false,
+      "processing": "Pale greenish-blue illustrative tone adaptation; original atlas preserved",
+      "scope": "atmospheric optical appearance; not terrain"
+    },
+    {
+      "id": "original-atlas",
+      "path": "neptune-original-atlas-2k.jpg",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "projection": "source mesh UV atlas",
+      "source": "user-provided Neptune.usdz",
+      "epoch": null,
+      "georeferenced": false,
+      "colorCalibrated": false,
+      "processing": "Unmodified embedded JPEG extraction",
+      "scope": "enhanced/artistic original colours"
+    },
+    {
+      "id": "topography",
+      "available": false,
+      "reason": "Neptune has no accessible solid surface; no land DEM is appropriate."
+    },
+    {
+      "id": "weather",
+      "available": false,
+      "simulationModule": "../../../src/planetary/neptune.mjs",
+      "reason": "No live or gridded observational wind/temperature field supplied; bounded representative pressure-level model only."
+    },
+    {
+      "id": "rings",
+      "projection": "equatorial annuli, GLB Y-up",
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/nepringfact.html",
+      "epoch": "historical approximate references",
+      "processing": "Simplified narrow rings; 80 km widths where only upper bound known; Arago opacity artistic; no current arc longitude data"
+    },
+    {
+      "id": "color-reference",
+      "source": "https://doi.org/10.1093/mnras/stad3761",
+      "type": "primary research reference",
+      "usedAsTexture": false,
+      "calibrationApplied": false
+    },
+    {
+      "id": "storm-evolution-reference",
+      "source": "https://science.nasa.gov/missions/hubble/hubble-tracks-the-lifecycle-of-giant-storms-on-neptune/",
+      "type": "multi-epoch observational reference",
+      "usedAsTexture": false
+    }
+  ],
+  "limits": [
+    "No live planetary weather",
+    "No landable surface",
+    "Supplied dark spot has no verified epoch or geographic coordinates",
+    "Pale colour adaptation is not a calibrated spectrum",
+    "No retrieved elevation, composition or wind grids",
+    "Ring scattering is simplified",
+    "Full source provenance beyond embedded CC BY declaration is unverified"
+  ]
+}

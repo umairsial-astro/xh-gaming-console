@@ -1,0 +1,17 @@
+{
+  "sourcePoints": 15884,
+  "sourceFaces": 30720,
+  "outputGlobeVertices": 15884,
+  "outputGlobeTriangles": 30720,
+  "globeEquatorialRadius": 1,
+  "globePolarRadius": 0.9829187530285899,
+  "upAxisGLB": "Y",
+  "tiltBaked": false,
+  "textureDimensions": [
+    2048,
+    2048
+  ],
+  "opaqueCloudDeck": true,
+  "ringMeshes": 5,
+  "glbBytes": 1040284
+}

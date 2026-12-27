@@ -5,11 +5,13 @@ const numeric=v=>typeof v==='number'?v:typeof v==='string'?Number(v):NaN;
 export function settings(options={}){
  const speed=numeric(options?.speed??0);
  const warp=numeric(options?.warp??1);
- const valid=(speed===0||speed>=1&&speed<=299792)&&warp>=1&&warp<=1e9;
- return {speed,warp,valid,limitKms:speed*warp};
+ const rawAltitude=options?.arrivalAltitudeKm;
+ const arrivalAltitudeKm=rawAltitude==null||rawAltitude===''?null:numeric(rawAltitude);
+ const valid=(speed===0||speed>=1&&speed<=299792)&&warp>=1&&warp<=1e9&&(arrivalAltitudeKm===null||Number.isFinite(arrivalAltitudeKm)&&arrivalAltitudeKm>=1.5&&arrivalAltitudeKm<=1e9);
+ return {speed,warp,valid,limitKms:speed*warp,arrivalAltitudeKm};
 }
-export function arrivalOffset(position,p,radiusKm){
- const d=distance(position,p),r=3.8*radiusKm;
+export function arrivalOffset(position,p,radiusKm,altitudeKm=null){
+ const d=distance(position,p),r=altitudeKm==null?3.8*radiusKm:radiusKm+altitudeKm;
  return d?p.map((v,i)=>(position[i]-v)*r/d):[0,0,r];
 }
 export function flightDuration(km,{limitKms,warp}){
@@ -24,7 +26,7 @@ export function flightPlan(f,body,p,options={}){
  const route=selected&&f.route;
  const held=selected&&f.lock===body.id;
  const config=settings(route||held?f:options);
- const offset=route?.approach||arrivalOffset(f.position,p,body.radiusKm);
+ const offset=route?.approach||arrivalOffset(f.position,p,body.radiusKm,config.arrivalAltitudeKm);
  const end=held?f.position:p.map((n,i)=>n+offset[i]);
  const via=route?.via;
  const remainingKm=via?distance(f.position,via)+distance(via,end):distance(f.position,end);

@@ -1,13 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fetchLocal} from './node-gltf-shim.mjs';
 import {BODIES,makeGlobe} from '../src/cosmos-v160.mjs';
-test('eight orbital profiles and five survey regions',()=>{
+test('eight orbital profiles and five survey regions',async t=>{
+ const previousFetch=globalThis.fetch;
+ globalThis.fetch=fetchLocal;
+ t.after(()=>{globalThis.fetch=previousFetch;});
  const planets=BODIES.filter(b=>b.planet);
  assert.equal(planets.length,8);
  for(const b of planets){
   for(const n of [b.radiusKm,b.year,b.gravity,Math.abs(b.siderealHours),b.tiltDeg])assert.ok(n>0 && Number.isFinite(n));
   const g=makeGlobe(b.id);
+  assert.ok(await g.ready,g.userData.assetError||b.id);
   g.update(123456789);
   assert.ok(Number.isFinite(g.children[0].children[0].rotation.y));
   g.dispose();

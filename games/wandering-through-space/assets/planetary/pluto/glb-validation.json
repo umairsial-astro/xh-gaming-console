@@ -1,0 +1,55 @@
+{
+  "pluto-ice-terrain.glb": {
+    "bytes": 752128,
+    "triangles": 29280,
+    "imageSizes": [],
+    "nodes": [
+      {
+        "name": "Pluto_Nitrogen_Ice_Margin",
+        "translation": null,
+        "rotation": null,
+        "scale": null
+      },
+      {
+        "name": "Pluto_Water_Ice_Fragments",
+        "translation": null,
+        "rotation": null,
+        "scale": null
+      }
+    ],
+    "drawCalls": 3
+  },
+  "pluto.glb": {
+    "bytes": 993428,
+    "triangles": 32512,
+    "imageSizes": [
+      [
+        2048,
+        1024
+      ]
+    ],
+    "nodes": [
+      {
+        "name": "Pluto_Surface",
+        "translation": null,
+        "rotation": null,
+        "scale": null
+      }
+    ],
+    "drawCalls": 1
+  },
+  "pluto-cellular-region.glb": {
+    "bytes": 701224,
+    "triangles": 28800,
+    "imageSizes": [],
+    "nodes": [
+      {
+        "name": "Pluto_Cellular_Ice_Region_80km",
+        "translation": null,
+        "rotation": null,
+        "scale": null
+      }
+    ],
+    "drawCalls": 1
+  }
+}

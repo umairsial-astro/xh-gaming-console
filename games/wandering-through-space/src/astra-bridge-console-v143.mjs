@@ -17,7 +17,7 @@ function statusSign(control,failed=false){let rec=control.userData.bridgeSign;if
 function disposeSign(control){const d=control.userData.bridgeSign;if(d){d.group.removeFromParent();d.mesh.geometry.dispose();d.mesh.material.dispose();d.map.dispose();control.userData.bridgeSign=null;}}
 function disposeModel(rec){rec.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.map?.dispose();o.material.dispose();}});}
 export function attachAstraBridgeConsole(deck,rec){const s=deck?.userData.astra,control=s?.loaded.get('control');if(!s||s.disposed||!control||s.legacyBridgeDeskRemoved!==276)return false;control.add(rec.root);rec.root.position.set(12,0,2.3);rec.root.rotation.y=Math.PI;rec.root.updateMatrixWorld(true);deck.userData.bridgeConsole=rec;deck.userData.bridgeSourceState='ready';deck.userData.bridgeSourceError=null;disposeSign(control);return true;}
-function draw(d,header,main,lines,{accent='#9dd8ce'}={}){if(!d?.ctx)return;const key=[header,main,...lines,accent].join('|');if(d.key===key)return;d.key=key;const g=d.ctx;g.fillStyle='#101d22';g.fillRect(0,0,512,256);g.strokeStyle='#45696e';g.lineWidth=2;g.strokeRect(6,6,500,244);g.fillStyle=accent;g.font='bold 29px system-ui';g.fillText(header,16,39,480);g.fillStyle='#e7f1ee';g.font='bold 45px monospace';g.fillText(main,16,101,480);g.font='bold 26px monospace';for(let i=0;i<Math.min(3,lines.length);i++){g.fillStyle=i===2?'#92b4b4':'#ccdeda';g.fillText(lines[i],16,144+i*41,480);}d.map.needsUpdate=true;}
+function draw(d,header,main,lines,{accent='#e6e6e8'}={}){if(!d?.ctx)return;const key=[header,main,...lines,accent].join('|');if(d.key===key)return;d.key=key;const g=d.ctx;g.fillStyle='#17191b';g.fillRect(0,0,512,256);g.strokeStyle='#686c70';g.lineWidth=2;g.strokeRect(6,6,500,244);g.fillStyle=accent;g.font='bold 29px system-ui';g.fillText(header,16,39,480);g.fillStyle='#f2f2f3';g.font='bold 45px monospace';g.fillText(main,16,101,480);g.font='bold 26px monospace';for(let i=0;i<Math.min(3,lines.length);i++){g.fillStyle=i===2?'#b7b9bc':'#dadbde';g.fillText(lines[i],16,144+i*41,480);}d.map.needsUpdate=true;}
 function lamp(o,active,tint){if(!o)return;o.material.color.set(active?tint:0x34464a);o.material.emissive.set(active?tint:0);o.material.emissiveIntensity=active?.70:0;}
 export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridgeConsole;if(!rec||!m)return false;const q=astraStatus(m),pos=astraPosition(m),v=m.carrierVisit,auth=m.vehicleControl?.bridgeAuthorized===true,docked=m.vehicleControl?.docked===true,active=q?.active===true,speed=q?Math.round(q.speedGameMps*3.6):0,mode=active?(q.boost?'BOOST':q.precision?'PRECISION':'CRUISE'):auth?'AUTHORIZED':'CREW MODE',energy=q?Math.round(q.energyPercent):null;
  const f=m.astraNavigation;
@@ -33,20 +33,20 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
    rec.plot=c.getContext('2d');
   }
   const d=rec.screens.MAIN,g=d.ctx;
-  d.key='';g.fillStyle='#091a23';g.fillRect(0,0,512,256);
-  g.fillStyle='#9dd8ce';g.font='bold 22px monospace';
+  d.key='';g.fillStyle='#151719';g.fillRect(0,0,512,256);
+  g.fillStyle='#e6e6e8';g.font='bold 22px monospace';
   g.fillText(active?'NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',14,26,480);
-  g.fillStyle='#ffd76f';g.font='bold 27px monospace';
+  g.fillStyle='#ffffff';g.font='bold 27px monospace';
   g.fillText(body.name.toUpperCase()+'   ETA '+etaLabel(plan.etaSeconds),14,58,480);
-  if(rec.plot){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
-  g.fillStyle='#bcf1ee';g.font='bold 27px monospace';
+  if(rec.plot?.canvas){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
+  g.fillStyle='#e4e6e8';g.font='bold 27px monospace';
   g.fillText('FLOWN '+Math.round(plan.coveredKm).toLocaleString('en')+' KM',14,196,480);
   g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  WARP ×'+(f.warp||1),14,235,480);
   d.map.needsUpdate=true;
  }else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
  draw(rec.screens.DOCK,'SURVEYOR / DOCK',docked?'DOCKED':'NOT DOCKED',['HATCH '+Math.round((v?.hatch||0)*100)+'%','STEPS '+Math.round((v?.stairs||0)*100)+'%','RETURN ANCHOR PRESERVED']);
- draw(rec.screens.CREW,'BRIDGE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S · A/D · SPACE/SHIFT':auth?'PILOT STATION ACTIVE':'PILOT SEAT OPPOSITE',active?'N · FLIGHT COMPUTER':'E · OPEN NAVIGATION'],{accent:auth?'#a9dcd0':'#e8b47c'});
- lamp(rec.lamps.DOCK,docked,0x6ecdb7);lamp(rec.lamps.AUTH,auth,0xe6b56e);lamp(rec.lamps.ACTIVE,active,0x79e0d1);
+ draw(rec.screens.CREW,'BRIDGE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S · A/D · SPACE/SHIFT':auth?'PILOT STATION ACTIVE':'PILOT SEAT OPPOSITE',active?'N · FLIGHT COMPUTER':'E · OPEN NAVIGATION'],{accent:auth?'#dddddf':'#bdbfc1'});
+ lamp(rec.lamps.DOCK,docked,0xf1f1f1);lamp(rec.lamps.AUTH,auth,0xc8c8ca);lamp(rec.lamps.ACTIVE,active,0xffffff);
  deck.userData.bridgeTelemetry={positionM:pos.map(Math.round),speedGameKmh:speed,energyPercent:energy,mode,docked,authorized:auth,active};return true;}
 export function syncAstraBridgeConsole(deck,m,{near=false,fetchImpl=globalThis.fetch,clock=performance.now(),isDisposed=()=>false}={}){const s=deck?.userData.astra,control=s?.loaded.get('control');if(!control||s.disposed||isDisposed())return null;if(deck.userData.bridgeConsole){updateAstraBridgeConsole(deck,m);return deck.userData.bridgeConsole;}if(!near||deck.userData.bridgePending||clock<(deck.userData.bridgeRetryAt||0))return null;
  const failed=!!deck.userData.bridgeSourceError;statusSign(control,failed);deck.userData.bridgeSourceState=failed?'retrying':'loading';const p=loadAstraBridgeConsole({fetchImpl}).then(rec=>{if(isDisposed()||!attachAstraBridgeConsole(deck,rec)){disposeModel(rec);return false;}updateAstraBridgeConsole(deck,m);return true;}).catch(e=>{bytesPromise=null;if(!s.disposed&&!isDisposed()){deck.userData.bridgeSourceError=String(e?.message||e);deck.userData.bridgeSourceState='unavailable';deck.userData.bridgeRetryAt=performance.now()+12000;statusSign(control,true);}return false;}).finally(()=>{deck.userData.bridgePending=null;});deck.userData.bridgePending=p;return p;}

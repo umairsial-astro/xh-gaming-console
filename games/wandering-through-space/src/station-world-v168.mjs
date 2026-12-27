@@ -1,0 +1,52 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
+import {recordMotion} from './flight-plan-v166.mjs';
+import {firstEncounter} from './flight-clearance-v163.mjs';
+import {createSpaceView} from './space-view-v168.mjs';
+import {PLANET_ASSET_IDS,loadPlanetModule} from './planetary-assets-v168.mjs';
+const byId=id=>BODIES.find(b=>b.id===id),axis=new T.Vector3(1,0,0);
+export function stationFlight(m){if(!validFlight(m.astraNavigation,byId))m.astraNavigation=startFlight(byId('mars'),positionKm('mars'));return m.astraNavigation;}
+const attitude=f=>new T.Quaternion().setFromUnitVectors(axis,new T.Vector3(...heading(f)).normalize());
+const localRotation=m=>new T.Quaternion().setFromEuler(new T.Euler(m.astraFlight?.bank||0,m.astraFlight?.yaw||0,m.astraFlight?.pitch||0,'YXZ'));
+export function stationStepSnapshot(w){
+ if(!w.activeAstra?.()||w.overlay)return null;const f=stationFlight(w.m);if(f.route)return null;
+ return {position:w.m.astraFlight.positionM.slice(),basis:attitude(f).multiply(localRotation(w.m).invert()),locked:!!f.lock};
+}
+export function finishStationStep(w,before,dt,input){
+ if(!before||!(dt>0))return;const m=w.m,f=stationFlight(m),q=m.astraFlight;
+ const delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001).applyQuaternion(before.basis);
+ const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
+ if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];return;}
+ if(delta.lengthSq()<1e-16&&!manual)return;if(f.lock||f.route)release(f);
+ const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>positionKm(id,now),hit=firstEncounter(start,next,BODIES,get);
+ if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';q.velocityGameMps=[0,0,0];q.cruiseHold=false;}
+ else{f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
+ recordMotion(f,start,f.position);
+ point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());
+}
+function clearBackdrops(w,scene,controller){
+ const v=w._carrierView,space=w._astraPilotVisual?.space,keep=new Set([controller.group,w.camera,w.player,v?.deck,v?.cabin,v?.shadow,w._astraPilotVisual?.root,scene.userData.catalogueSky?.asset?.mesh]);
+ controller.hiddenObjects??=new Map();
+ for(const child of scene.children){if(child.isLight||child.isCamera||keep.has(child)||/catalogue/i.test(child.name))continue;if(child===v?.bg?.world||child===space?.world||child===space?.shipAnchor||/stars|stellar|atmospher|Mars|globe|surface|relief|horizon|optical|planet|ground/i.test(child.name)){if(!controller.hiddenObjects.has(child))controller.hiddenObjects.set(child,child.visible);child.visible=false;}}
+ scene.background=new T.Color(0);scene.fog=null;
+ if(scene.userData.sky){const black=new T.Color(0);Object.assign(scene.userData.sky,{zenith:black,horizon:black,ground:black,day:1});}
+}
+export function frameStationWorld(w){
+ if(!w.m?.carrierVisit&&w._stationSkyViews?.size){releaseStationWorld(w);return;}
+ if(w.disposed||!w.m?.carrierVisit||!w._carrierView?.deck||w.crewDeck?.active||w.planetSurface?.active||w.m.planetExpedition)return;
+ const scene=w.activeScene();if(!scene||!w.camera)return;const f=stationFlight(w.m);w._stationSkyViews??=new Map();let controller=w._stationSkyViews.get(scene);
+ if(!controller){controller=createSpaceView({scene,camera:w.camera,mobile:w.settings.quality==='low',software:w.software});w._stationSkyViews.set(scene,controller);
+  for(const id of PLANET_ASSET_IDS)loadPlanetModule(id).then(({profile:p})=>{if(controller.disposed)return;return controller.setPlanetAssets({[id]:{map:p.globeTextureUrl,cloudMap:id==='venus'?undefined:p.cloudTextureUrl,ringMap:p.ringTextureUrl,profile:p,cloudOpacity:.65,cloudWindMps:id==='earth'?12:id==='mars'?20:0,source:p.provenance||p.sources}});}).catch(e=>{scene.userData.planetAssetError=String(e.message);});
+ }
+ clearBackdrops(w,scene,controller);const rotation=attitude(f).invert();if(w.activeAstra?.()&&w._astraPilotVisual?.root)rotation.premultiply(w._astraPilotVisual.root.quaternion);
+ const epoch=Date.now();controller.update({observerKm:f.position,unixMs:epoch,orientation:rotation,starVisibility:.82});
+ // Match ship illumination to the same Sun direction; leave cabin point lights intact.
+ controller.sunDirection??=new T.Vector3();const sun=positionKm('sol',epoch);controller.sunDirection.set(sun[0]-f.position[0],sun[1]-f.position[1],sun[2]-f.position[2]).normalize().applyQuaternion(rotation);
+ for(const view of [w._carrierView?.bg,w._astraPilotVisual?.space])if(view?.scene===scene&&view.sun){controller.lightDefaults??=new Map();if(!controller.lightDefaults.has(view))controller.lightDefaults.set(view,{position:view.sun.position.clone(),intensity:view.sun.intensity,sunPosition:view.sunPosition?.clone()});view.sun.position.copy(controller.sunDirection).multiplyScalar(300);view.sun.intensity=2.5;view.sunPosition?.copy(controller.sunDirection);}
+ scene.userData.sunDirection=controller.sunDirection;if(scene.userData.sky)scene.userData.sky.direction=controller.sunDirection;
+ // One heliocentric pose drives console and world; interiors use a floating origin.
+ w.m.astraWorldPose={frame:'heliocentric-ecliptic-km',positionKm:f.position.slice(),target:f.target,phase:f.phase};
+ const host=w.stage?.host;if(host){host.dataset.stationWorldPosition=f.position.join(',');host.dataset.stationTarget=f.target;host.dataset.stationPhysicalView='true';host.dataset.stationAsset=w._carrierView.deck.userData.stationV168?'v168':'loading';}
+}
+export function releaseStationWorld(w){for(const v of w._stationSkyViews?.values()||[]){for(const [o,visible]of v.hiddenObjects||[])o.visible=visible;for(const [view,p]of v.lightDefaults||[]){view.sun.position.copy(p.position);view.sun.intensity=p.intensity;if(p.sunPosition)view.sunPosition?.copy(p.sunPosition);}v.dispose();}w._stationSkyViews?.clear();}

@@ -1,0 +1,167 @@
+{
+  "blenderVersion": "4.3.2",
+  "glbBytes": 805192,
+  "globeVertices": 8066,
+  "globeTriangles": 16128,
+  "assetMeshCount": 22,
+  "totalTriangles": 29184,
+  "equatorialRadius": 1.0,
+  "polarRadius": 0.9770726554247037,
+  "glbUpAxis": "Y",
+  "tiltBaked": false,
+  "textureSize": [
+    2048,
+    1024
+  ],
+  "namedRings": 13,
+  "additionalDustComponents": 8,
+  "rings": [
+    {
+      "name": "Zeta_CC",
+      "radiusKm": 30863,
+      "widthKm": 8050,
+      "normalOpticalDepth": 0.0001,
+      "component": "extension"
+    },
+    {
+      "name": "Zeta_C",
+      "radiusKm": 36639,
+      "widthKm": 2960,
+      "normalOpticalDepth": 0.0005,
+      "component": "extension"
+    },
+    {
+      "name": "Dust_Sheet",
+      "radiusKm": 38440,
+      "widthKm": 23200,
+      "normalOpticalDepth": 0.005,
+      "component": "sheet"
+    },
+    {
+      "name": "Zeta",
+      "radiusKm": 39600,
+      "widthKm": 3500,
+      "normalOpticalDepth": 0.0045,
+      "component": "named"
+    },
+    {
+      "name": "6",
+      "radiusKm": 41838,
+      "widthKm": 1.53,
+      "normalOpticalDepth": 0.3,
+      "component": "named"
+    },
+    {
+      "name": "5",
+      "radiusKm": 42234,
+      "widthKm": 2.28,
+      "normalOpticalDepth": 0.5,
+      "component": "named"
+    },
+    {
+      "name": "4",
+      "radiusKm": 42571,
+      "widthKm": 2.33,
+      "normalOpticalDepth": 0.3,
+      "component": "named"
+    },
+    {
+      "name": "Alpha_4",
+      "radiusKm": 43027,
+      "widthKm": 3353,
+      "normalOpticalDepth": 0.002,
+      "component": "extension"
+    },
+    {
+      "name": "Alpha",
+      "radiusKm": 44718,
+      "widthKm": 8.46,
+      "normalOpticalDepth": 0.4,
+      "component": "named"
+    },
+    {
+      "name": "Beta_Alpha",
+      "radiusKm": 44879,
+      "widthKm": 312,
+      "normalOpticalDepth": 0.002,
+      "component": "extension"
+    },
+    {
+      "name": "Beta",
+      "radiusKm": 45661,
+      "widthKm": 9.49,
+      "normalOpticalDepth": 0.3,
+      "component": "named"
+    },
+    {
+      "name": "Eta_C",
+      "radiusKm": 47201,
+      "widthKm": 40,
+      "normalOpticalDepth": 0.02,
+      "component": "extension"
+    },
+    {
+      "name": "Eta",
+      "radiusKm": 47176,
+      "widthKm": 1.6,
+      "normalOpticalDepth": 0.4,
+      "component": "named"
+    },
+    {
+      "name": "Gamma",
+      "radiusKm": 47627,
+      "widthKm": 2.15,
+      "normalOpticalDepth": 0.3,
+      "component": "named"
+    },
+    {
+      "name": "Delta_C",
+      "radiusKm": 48289,
+      "widthKm": 15,
+      "normalOpticalDepth": 0.03,
+      "component": "extension"
+    },
+    {
+      "name": "Delta",
+      "radiusKm": 48300,
+      "widthKm": 4.6,
+      "normalOpticalDepth": 0.5,
+      "component": "named"
+    },
+    {
+      "name": "Lambda_C",
+      "radiusKm": 49936,
+      "widthKm": 3.1,
+      "normalOpticalDepth": 0.15,
+      "component": "extension"
+    },
+    {
+      "name": "Lambda",
+      "radiusKm": 50024,
+      "widthKm": 2.3,
+      "normalOpticalDepth": 0.1,
+      "component": "named"
+    },
+    {
+      "name": "Epsilon",
+      "radiusKm": 51149,
+      "widthKm": 58.1,
+      "normalOpticalDepth": 1.0,
+      "component": "named"
+    },
+    {
+      "name": "Nu",
+      "radiusKm": 67300,
+      "widthKm": 3800,
+      "normalOpticalDepth": 5.6e-06,
+      "component": "named"
+    },
+    {
+      "name": "Mu",
+      "radiusKm": 97700,
+      "widthKm": 17000,
+      "normalOpticalDepth": 8.5e-06,
+      "component": "named"
+    }
+  ]
+}

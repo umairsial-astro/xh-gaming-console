@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "wandering-through-space",
+    "title": "Wandering Through Space",
+    "description": "Explore Astra on foot, take the pilot seat and visit ten worlds across the Solar System.",
+    "category": "Space exploration",
+    "entry": "index.html",
+    "cover": "assets/planetary/neptune/neptune-preview.png"
+  }
+]

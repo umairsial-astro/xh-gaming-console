@@ -1,3 +1,4 @@
+import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
 import {flightPlan,etaLabel,drawTrajectory,settings} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm,makeGlobe} from './cosmos-v160.mjs';
@@ -8,24 +9,24 @@ import {updateCatalogueSky,inertialCatalogueOrientation,releaseCatalogueSky} fro
 const body=id=>BODIES.find(x=>x.id===id),vec=a=>new T.Vector3(...a);
 import {rangeLabel as dist,drawRadar,bearing} from './course-watch-v161.mjs';
 const ui=`<style>
-*{box-sizing:border-box}section{position:absolute;inset:0;background:#02060c;color:#f2f6fa;font:13px/1.45 system-ui;overflow:hidden;user-select:none}
-#view{width:100%;height:100%}header,footer,aside,article{position:absolute;background:#091119e8;border:1px solid #ffffff32;border-radius:10px;padding:12px}
+*{box-sizing:border-box}section{position:absolute;inset:0;background:#08090a;color:#f2f6fa;font:13px/1.45 system-ui;overflow:hidden;user-select:none}
+#view{width:100%;height:100%}header,footer,aside,article{position:absolute;background:#17191bec;border:1px solid #ffffff32;border-radius:10px;padding:12px}
 header,footer{display:flex;align-items:center;gap:6px;left:12px;right:12px;padding:6px 10px}header{top:10px}footer{bottom:10px;justify-content:center}
 aside,article{top:76px;max-height:calc(100% - 152px);overflow:auto}aside{left:12px;width:min(26%,280px)}article{right:12px;width:min(21%,230px)}#scope{width:100%;max-height:26vh;object-fit:contain;display:block}
-b,label{color:#ffdb7b;letter-spacing:.1em;text-transform:uppercase;font:600 11px monospace}strong{font-size:14px;letter-spacing:.08em}#state{flex:1;text-align:center}
-button,select{background:#192632;border:1px solid #ffffff35;border-radius:6px;color:white;padding:10px;cursor:pointer;font:600 13px system-ui;touch-action:none}
-select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{background:#ffd575;color:#13191c}button:hover{border-color:#ffe097}
-#targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccd6de}progress{width:100%;accent-color:#ffd575}#info{white-space:pre-line;margin:7px 0}#layer{margin:6px 0}aside a{color:#ffdb7b}
+b,label{color:#f1f1f1;letter-spacing:.1em;text-transform:uppercase;font:600 11px monospace}strong{font-size:14px;letter-spacing:.08em}#state{flex:1;text-align:center}
+button,select{background:#282a2c;border:1px solid #ffffff35;border-radius:6px;color:white;padding:10px;cursor:pointer;font:600 13px system-ui;touch-action:none}
+select,#go{display:block;width:100%;margin:5px 0 12px}#go,button:active{background:#eeeeef;color:#151617}button:hover{border-color:#ffffff}
+#targets{white-space:pre-line;font:12px/1.55 monospace}p{color:#ccced0}progress{width:100%;accent-color:#eeeeef}#info{white-space:pre-line;margin:7px 0}#layer{margin:6px 0}aside a{color:#f1f1f1}
 @media(max-height:530px),(max-width:850px){header,footer{left:4px;right:4px;gap:3px;padding:3px;justify-content:space-between}header{top:3px}footer{bottom:3px}section,#targets{font-size:10px}aside,article{top:51px;max-height:calc(100% - 102px);padding:7px}article{right:4px}aside{left:4px;width:28%}button,select{font-size:11px;padding:8px 6px}strong,b,label{font-size:10px}select,#go{margin:3px 0 5px}#scope{max-height:22vh}#help{display:none}}
 @media(max-width:520px){aside{width:42%}article{width:32%;top:auto;bottom:100px}footer{flex-wrap:wrap}strong{display:none}aside{max-height:calc(100% - 158px)}}
-section{border:clamp(4px,1.2vh,13px) solid #54636d;border-radius:12px;box-shadow:inset 0 0 0 2px #a5b1b8}
-header,aside,article,footer{background:#08151bf5;border-color:#49616c;border-radius:4px}
-#course{display:block;width:100%;height:clamp(55px,12vh,145px);margin:6px 0;background:#050f14}
-#summary,#error{display:block;white-space:pre-line;font:12px/1.55 monospace;color:#a7e5da}
+section{border:clamp(4px,1.2vh,13px) solid #777a7d;border-radius:12px;box-shadow:inset 0 0 0 2px #b8bbbd}
+header,aside,article,footer{background:#151719f5;border-color:#626568;border-radius:4px}
+#course{display:block;width:100%;height:clamp(55px,12vh,145px);margin:6px 0;background:#0b0c0d}
+#summary,#error{display:block;white-space:pre-line;font:12px/1.55 monospace;color:#d5d8da}
 #error{color:#ffb28b}#error:empty{display:none}
 #inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#inputs label{min-width:0}input{width:100%;padding:8px 4px;color:#fff;background:#112731;border:1px solid #54636d;font:14px monospace;border-radius:4px}
-input:focus{outline:2px solid #ffd575}
+#inputs label{min-width:0}input{width:100%;padding:8px 4px;color:#fff;background:#26282a;border:1px solid #777a7d;font:14px monospace;border-radius:4px}
+input:focus{outline:2px solid #eeeeef}
 #scope{max-height:17vh}
 @media(max-height:530px),(max-width:850px){#summary,#error,#targets{font-size:10px}#inputs label{font-size:9px;letter-spacing:0}#scope{max-height:16vh}article{width:26%}#course{height:50px}input{font-size:12px}}
 @media(max-width:520px){article{width:35%}#inputs{display:block}}
@@ -35,11 +36,11 @@ input:focus{outline:2px solid #ffd575}
 <aside><label for="system">Star system</label><select id="system"></select><label for="target">Destination</label><select id="target"></select><div id="inputs"><label>Speed km/s<input type="number" id="speed" min="0" max="299792" step="any" placeholder="Auto" inputmode="decimal"></label><label>Warp ×<input type="number" id="warp" min="1" max="1000000000" step="any" value="1" inputmode="decimal"></label></div><span id="error" role="alert"></span><button id="go">Engage autopilot</button><progress value="0" max="1"></progress><div id="range"></div><small>Warp is fictional. Blank speed uses automatic slipstream. Re-engage to apply edits.</small><div id="pilot" hidden><label>Local throttle<select id="scale"></select></label><button id="precision" aria-pressed="false">Local precision: off</button><button id="hold">Resume with cruise</button><button id="expedition">Expeditions</button></div><button id="layer" hidden>Hide weather</button><p id="info"></p><a id="credits" target="_blank" rel="noopener">Map credits ↗</a><br><small>Simulated slipstream · Autopilot continues on the bridge and crew decks. Manual thrust cancels it.</small></aside>
 <article><b id="plotTitle">Trajectory</b><canvas id="course" width="400" height="140" aria-label="Recorded path in cyan and projected path in gold"></canvas><output id="summary"></output><b>● Live radar</b><canvas id="scope" width="300" height="300"></canvas><div id="targets"></div><p id="help">W/S thrust · A/D steer · ↑/↓ pitch · Space brake. Steering overrides autopilot.</p></article>
 <footer><button id="manual">Manual</button><button id="aim">Face target</button><button data-code="KeyA">A ←</button><button data-code="KeyD">D →</button><button data-code="ArrowUp">↑</button><button data-code="ArrowDown">↓</button><button data-code="KeyW">W Thrust</button><button data-code="KeyS">S Rev</button><button data-code="ShiftLeft">Boost</button><button data-code="Space">Brake</button></footer></section>`;
-export function openNavigation({mission,onClose,pilot}){
+export function openNavigation({mission,onClose,pilot,onSurface}){
  const d=document.createElement('dialog');
  d.id='astra-navigation';
  d.setAttribute('aria-label',pilot?'Astra pilot station computer':'Astra navigation desk computer');
- d.style.cssText='width:98%;height:97%;max-width:none;max-height:none;border:0;padding:0;margin:auto;background:#0b141b;border-radius:12px';
+ d.style.cssText='width:94%;height:92%;max-width:none;max-height:none;border:0;padding:0;margin:auto;background:#151719;border-radius:12px';
  const host=d.appendChild(document.createElement('div')),root=host.attachShadow({mode:'open'});
  root.innerHTML=ui;
  const $=id=>root.getElementById(id),canvas=$('view'),ctx=$('scope').getContext('2d');
@@ -51,8 +52,11 @@ export function openNavigation({mission,onClose,pilot}){
  if(!validFlight(mission.astraNavigation,body))mission.astraNavigation=startFlight(body('mars'),positionKm('mars'));
  const f=mission.astraNavigation;
  const plot=$('course').getContext('2d');
- $('speed').value=f.speed||'';$('warp').value=f.warp||1;
- const draft=()=>({speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('warp').value});
+ const altitude=document.createElement('label');altitude.innerHTML='Arrival altitude km<input type="number" id="altitude" min="1.5" max="1000000000" step="any" placeholder="Automatic stand-off" inputmode="decimal">';$('inputs').after(altitude);
+ const surface=document.createElement('button');surface.id='surface';surface.textContent='Deploy surface survey';surface.hidden=true;$('go').after(surface);
+ surface.onclick=()=>{const id=f.target;close();onSurface?.(id);};
+ $('speed').value=f.speed||'';$('warp').value=f.warp||1;$('altitude').value=f.arrivalAltitudeKm??'';
+ const draft=()=>({speed:$('speed').validity.badInput?NaN:$('speed').value,warp:$('warp').value,arrivalAltitudeKm:$('altitude').validity.badInput?NaN:$('altitude').value});
  if(pilot){
   $('station').textContent='ASTRA · PILOT 02';
   $('pilot').hidden=false;
@@ -122,16 +126,23 @@ export function openNavigation({mission,onClose,pilot}){
    b.id==='mercury'?'No atmospheric weather':'Simulated weather',
    ['earth','mars','jupiter'].includes(b.id)?'Reference imagery':'Solar System Scope · CC BY 4.0 · reconstructed map'
   ].join('\n') : b.description;
+  if(PLANET_ASSET_IDS.includes(b.id))loadPlanetModule(b.id).then(({profile:p,sampleWeather})=>{
+   if(closed||target.value!==b.id)return;const w=sampleWeather({timeSeconds:0,latitudeDeg:0,longitudeDeg:0});
+   const surface=p.hasSolidSurface===false||p.landable===false?'Atmospheric observation · no solid landing surface':'Rock, ice or ocean surface';
+   $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',p.surface?.geography||p.surface?.kind||p.surface?.type||'',(w.temperatureKind||'Reference temperature')+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
+   $('credits').href=new URL('../assets/planetary/SOURCES.md',import.meta.url).href;
+  }).catch(()=>{});
   target.blur();
  };
  sys.onchange();target.value=f.target;target.onchange();
  $('go').onclick=()=>{
   if(!settings(draft()).valid){
-   $('error').textContent='Speed 1–299792 km/s or Auto. Warp 1–10⁹.';
+   $('error').textContent='Speed 1–299792 km/s or Auto; warp 1–10⁹; altitude ≥1.5 km or blank.';
    return;
   }
   $('error').textContent='';
   root.activeElement?.blur();
+  if(mission.astraFlight){mission.astraFlight.velocityGameMps=[0,0,0];mission.astraFlight.yawRate=0;mission.astraFlight.cruiseHold=false;}
   engage(f,body(target.value),positionKm(target.value),draft());
  };
  $('manual').onclick=()=>release(f);
@@ -171,6 +182,7 @@ export function openNavigation({mission,onClose,pilot}){
   drawTrajectory(plot,plan);
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
   $('summary').textContent='ETA '+etaLabel(plan.etaSeconds)+'  ·  '+(plan.speed||'Auto')+' × '+plan.warp+'\nTo go  '+dist(plan.remainingKm)+'\nFlown  '+dist(plan.coveredKm);
+  surface.hidden=!onSurface||!f.lock||!['mercury','venus','earth','mars','moon','pluto'].includes(f.target);
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
    :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');

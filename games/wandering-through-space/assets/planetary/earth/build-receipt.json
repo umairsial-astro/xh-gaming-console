@@ -1,0 +1,15 @@
+{
+  "asset": "earth.glb",
+  "source": "earth-8k.zip",
+  "triangles": 19600,
+  "vertices": 9804,
+  "nodes": [
+    "Earth_Surface",
+    "Earth_Clouds"
+  ],
+  "bytes": 2571536,
+  "localAxes": "Y up after glTF export; no axial tilt baked",
+  "equatorialDiameter": 2,
+  "cloudEquatorialDiameter": 2.0032,
+  "license": "Not supplied in user archive; retain user-source attribution."
+}

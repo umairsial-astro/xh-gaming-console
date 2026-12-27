@@ -60,13 +60,13 @@ export async function makeCarrierView({source,software,quality}){
  const bg=makeLocalOrbitView({software,quality});bg.world.position.set(20,-130,-240);bg.scene.traverse(o=>{if(o.name==='Illustrative thin atmospheric rim')o.position.copy(bg.world.position);});bg.scene.userData.sky.day=1;
  const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both'}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
- let hover=null;try{hover=await loadLionsharpHovercar({software:software||quality==='low'});deck.add(hover);}catch{}
+ let hover=null;try{hover=await loadLionsharpHovercar({software:software||quality==='low',neutralPalette:true});deck.add(hover);}catch{}
  // Render accents on the existing architecture; CPU material emissive remains visible.
  const lights=[];
  if(!software){
-  for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xd5e9fa,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
+  for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xf4f4f5,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
  }
- const ambient=new T.AmbientLight(0xdfe5e8,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
+ const ambient=new T.AmbientLight(0xe5e5e5,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
  const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);return {bg,scene:bg.scene,deck,survey,hover,cabin:null,lights,reflections,shadow,disposed:false};
 }
 function makeCabin(view,software,shipPose){

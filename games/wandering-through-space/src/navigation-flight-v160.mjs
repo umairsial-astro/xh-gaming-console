@@ -15,9 +15,9 @@ export function engage(f,body,p,options={}){
  const config=settings(options);
  if(!config.valid)return false;
  samples.delete(f);
- const delta=sub(p,f.position),approach=arrivalOffset(f.position,p,body.radiusKm),dist=len(add(delta,approach));
+ const delta=sub(p,f.position),approach=arrivalOffset(f.position,p,body.radiusKm,config.arrivalAltitudeKm),dist=len(add(delta,approach));
  f.target=body.id;f.lock=null;
- f.speed=config.speed;f.warp=config.warp;
+ f.speed=config.speed;f.warp=config.warp;f.arrivalAltitudeKm=config.arrivalAltitudeKm;
  f.coveredKm=0;f.track=[f.position.slice()];
  f.route={start:f.position.slice(),approach,t:0,duration:Math.max(.001,flightDuration(dist,config))};
  f.phase='Ignition';point(f,delta);return true;

@@ -1,0 +1,105 @@
+{
+  "projection": "north-up equirectangular",
+  "size": [
+    2048,
+    1024
+  ],
+  "source": "source-globe.json.gz and neptune-clouds-2k.jpg",
+  "sourceTriangleCount": 30720,
+  "method": "Blender BVH radial intersection at every output texel center, then barycentric source-atlas UV interpolation",
+  "sampledTexels": 2097152,
+  "bvhPrecisionMisses": 1,
+  "sameRayDoublePrecisionRecoveries": 1,
+  "rayMisses": 0,
+  "filledOrInventedPixels": 0,
+  "polarRowsFullySampled": true,
+  "longitudeWrap": "repeat",
+  "latitudeSampling": "north at top; texel-center polar sampling",
+  "glTFMapping": "n=(-cos(2pi*u)*sin(pi*vTop), cos(pi*vTop), sin(2pi*u)*sin(pi*vTop))",
+  "spaceViewMapping": "u=fract(atan(n.z,-n.x)/(2*pi)); vTexture=1-acos(n.y)/pi",
+  "calibrated": false,
+  "geographicLongitudeRegistered": false,
+  "colorChanges": "none beyond linear-light resampling and JPEG encoding",
+  "glbUnchanged": true,
+  "glbSHA256": "f1aef052d7f101c2ceb4b912be15ec35865d955de3bbde743b8f6083ae4ba4e2",
+  "landmarks": [
+    {
+      "name": "supplied-white-cloud-mark",
+      "nearestSourceVertex": 4722,
+      "sourceAtlasUV": [
+        0.42736178636550903,
+        0.8302139043807983
+      ],
+      "equirectangularUVTopOrigin": [
+        0.5766816641142263,
+        0.5749628965745386
+      ],
+      "latitudeDeg": -13.493321383416928,
+      "glTFUnitDirection": [
+        0.8616993567272868,
+        -0.2333320190898054,
+        -0.45058893404438477
+      ],
+      "note": "Source-art landmark only; planetary longitude and epoch are not calibrated."
+    },
+    {
+      "name": "north-polar-atlas-island",
+      "nearestSourceVertex": 0,
+      "sourceAtlasUV": [
+        0.754152238368988,
+        0.2458847165107727
+      ],
+      "equirectangularUVTopOrigin": [
+        0.28915121627933354,
+        1.4586719593380067e-05
+      ],
+      "latitudeDeg": 89.9973743904732,
+      "glTFUnitDirection": [
+        1.1159472560306845e-05,
+        0.9999999989500103,
+        4.444598342637607e-05
+      ],
+      "note": "Source-art landmark only; planetary longitude and epoch are not calibrated."
+    },
+    {
+      "name": "south-polar-atlas-island",
+      "nearestSourceVertex": 11911,
+      "sourceAtlasUV": [
+        0.24559199810028076,
+        0.24573129415512085
+      ],
+      "equirectangularUVTopOrigin": [
+        0.2886188099803344,
+        0.9999850879868185
+      ],
+      "latitudeDeg": -89.99731583762735,
+      "glTFUnitDirection": [
+        1.1256276221856093e-05,
+        -0.9999999989026572,
+        4.5475068458209656e-05
+      ],
+      "note": "Source-art landmark only; planetary longitude and epoch are not calibrated."
+    }
+  ],
+  "renderComparisons": [
+    {
+      "view": "cloud-mark",
+      "bodyMeanAbsoluteRGBError255": 0.12317073170731707,
+      "body99thPercentileRGBError255": 1.0
+    },
+    {
+      "view": "north-pole",
+      "bodyMeanAbsoluteRGBError255": 0.12010553956471241,
+      "body99thPercentileRGBError255": 1.0
+    },
+    {
+      "view": "south-pole",
+      "bodyMeanAbsoluteRGBError255": 0.11549007726102106,
+      "body99thPercentileRGBError255": 1.0
+    }
+  ],
+  "preview": "neptune-projection-preview.png",
+  "visuallyInspected": true,
+  "visualResult": "Source and equirectangular sphere match for supplied cloud mark, north pole and south pole; no missing polar coverage or image inversion.",
+  "fileBytes": 178350
+}

@@ -2,7 +2,7 @@ import {astraPosition,astraApproach} from './astra-pilot-state-v127.mjs';
 // Conservative collision envelopes measured from both actual shell/garage LODs
 // and the real source Surveyor exterior vertex radius. These are fictional game
 // collision bounds (not aerospace dimensions, trajectories or operational guidance).
-export const ASTRA_COLLISION=Object.freeze({sourceMin:Object.freeze([-40.255001,-3.799447,-28.11]),sourceMax:Object.freeze([36.000001,16.804834,28.11]),surveyorRadiusM:7.92,skinM:.035,nearDisplayM:120,approachM:22,stopMps:12});
+export const ASTRA_COLLISION=Object.freeze({sourceMin:Object.freeze([-50.47,-5.14,-31.80]),sourceMax:Object.freeze([36.000001,17.16,31.80]),surveyorRadiusM:7.92,skinM:.035,nearDisplayM:120,approachM:22,stopMps:12});
 const f=(n,d=0)=>Number.isFinite(n)?n:d;
 export function astraLocal(m,p){const c=astraPosition(m),a=f(m.astraFlight?.yaw),co=Math.cos(a),si=Math.sin(a),x=p[0]-c[0],z=p[2]-c[2];return [co*x-si*z,p[1]-c[1],si*x+co*z];}
 export function astraWorld(m,p){const c=astraPosition(m),a=f(m.astraFlight?.yaw),co=Math.cos(a),si=Math.sin(a);return [c[0]+co*p[0]+si*p[2],c[1]+p[1],c[2]-si*p[0]+co*p[2]];}

@@ -1,0 +1,18 @@
+{
+  "sourceArchive": "pluto.zip",
+  "innerArchive": "source/Pluto.zip.zip",
+  "sourceMesh": "pluto.obj",
+  "sourceTexture": "textures/pluto.jpeg",
+  "author": "Not declared",
+  "license": "Not declared in user supplied archive",
+  "sourceMaterialProblem": "OBJ references moon.mtl and nonexistent local moon texture; remapped to the supplied Pluto equirectangular imagery",
+  "sourceVertices": 16258,
+  "sourceTriangles": 32512,
+  "sourceTextureSize": [
+    5999,
+    3000
+  ],
+  "dataCoverageFractionPixels": 0.3251509666442871,
+  "missingCoverageTreatment": "Charcoal mask; no invented southern hemisphere imagery",
+  "tiltBaked": false
+}

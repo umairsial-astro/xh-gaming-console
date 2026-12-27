@@ -1,0 +1,305 @@
+import * as T from '../vendor/three/three.module.min.js';
+import {BODIES,positionKm} from './cosmos-data-v160.mjs';
+import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
+
+// Camera-independent astronomy. Positions use the game's heliocentric J2000
+// ecliptic X,Z,-Y frame, kilometres. A station can rotate freely without
+// changing its observer position or the directions of the celestial bodies.
+const DEG=Math.PI/180, TAU=2*Math.PI;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export const SPACE_BODY_IDS=Object.freeze(['sol','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto']);
+const byId=new Map(BODIES.map(b=>[b.id,b]));
+const oblate={earth:.99665,mars:.9941,jupiter:.935,saturn:.902,uranus:.977,neptune:.983};
+const defaultMaps={
+ sol:'astronomy/sun-v164.webp',mercury:'astronomy/2k_mercury.jpg',
+ venus:'astronomy/2k_venus_atmosphere.jpg',moon:'planets/Moon-high.webp',
+ mars:'mars-globe/Mars-optical-high.webp',jupiter:'astronomy/jupiter.webp',
+ saturn:'astronomy/2k_saturn.jpg',uranus:'astronomy/2k_uranus.jpg',neptune:'astronomy/2k_neptune.jpg'
+};
+// Ring silhouettes are representative annuli, not particle-by-particle maps.
+// Radii are the existing cosmos model's planet-radius multiples.
+const rings={
+ saturn:[[1.28,1.58,.28],[1.59,2.02,.93],[2.1,2.28,.61],[2.29,2.35,.49],[2.40,2.407,.4]],
+ uranus:[[1.64,1.65,.28],[1.78,1.79,.34],[1.87,1.88,.26],[2,2.016,.5]],
+ jupiter:[[1.75,1.84,.055]],neptune:[[2.15,2.17,.11],[2.55,2.57,.14]]
+};
+export function planetRingRows(profile){const radius=profile.equatorialRadiusKm||profile.radiusKm,rows=[];for(const b of profile.rings?.bands||[]){let spans=[[b.innerRadiusKm,b.outerRadiusKm]];for(const gap of profile.rings?.gaps||[])spans=spans.flatMap(([lo,hi])=>gap.outerRadiusKm<=lo||gap.innerRadiusKm>=hi?[[lo,hi]]:[[lo,Math.max(lo,gap.innerRadiusKm)],[Math.min(hi,gap.outerRadiusKm),hi]].filter(([a,z])=>z>a));for(const [lo,hi]of spans)rows.push([lo/radius,hi/radius,profile.ringTextureUrl?1:1-Math.exp(-(b.normalOpticalDepth||0))]);}return rows.slice(0,32);}
+
+export const SPACE_VIEW_SOURCES=Object.freeze({
+ positions:'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
+ stars:'https://github.com/astronexus/HYG-Database/tree/3bf37f4b2d5460e1278286320d1d62fab9b493c1/hyg',
+ exposure:'https://science.nasa.gov/blogs/earth-matters/2011/09/28/where-are-the-stars/',
+ vacuum:'https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_star.html',
+ limits:'Approximate Keplerian ephemeris; fixed J2000 star directions; no stellar proper motion, light-time or aberration. Surface rotation phase is illustrative. Weather imagery is not live.'
+});
+
+// ICRS/equatorial (x,y,z) -> ecliptic (x,z,-y). The additional obliquity
+// rotation is essential: the existing ground-sky equatorial frame is not
+// the solar-navigation frame.
+export function eclipticCatalogueOrientation(){
+ return new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-Math.PI/2-23.43928*DEG);
+}
+
+export function spaceBodySample(id,observerKm,unixMs=Date.now(),lookup=positionKm){
+ const body=byId.get(id);
+ if(!body||!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Invalid space observer, body or epoch');
+ const position=lookup(id,unixMs),delta=position.map((x,i)=>x-observerKm[i]),rangeKm=Math.hypot(...delta);
+ const inside=rangeKm<=body.radiusKm;
+ const direction=rangeKm?delta.map(x=>x/rangeKm):[0,0,0];
+ const sun=lookup('sol',unixMs),light=sun.map((x,i)=>x-position[i]),lightLength=Math.hypot(...light);
+ const toSun=lightLength?light.map(x=>x/lightLength):[0,1,0];
+ const phaseCos=inside?0:clamp(-direction.reduce((sum,x,i)=>sum+x*toSun[i],0),-1,1);
+ return {id,body,position,rangeKm,altitudeKm:rangeKm-body.radiusKm,direction,toSun,inside,
+  angularRadiusRad:inside?Math.PI/2:Math.asin(body.radiusKm/rangeKm),illuminatedFraction:id==='sol'?1:(1+phaseCos)/2};
+}
+
+// Conservative projected bounds of a sphere in camera coordinates. Returns
+// null behind/outside the viewport. Ring bounds use their outermost radius.
+export function spaceDiskBounds(directionCamera,radiusRatio,projection){
+ const {x,y,z}=directionCamera,depth=-z,r=radiusRatio;
+ if(!(r>0)||depth < -r)return null;
+ if(depth<=r+1e-8)return [-1,-1,1,1];
+ const bounds=v=>{
+  const d=depth*depth-r*r,root=r*Math.sqrt(Math.max(0,v*v+depth*depth-r*r));
+  return [(v*depth-root)/d,(v*depth+root)/d];
+ };
+ const bx=bounds(x),by=bounds(y),px=projection.elements[0],py=projection.elements[5];
+ const a=[Math.max(-1,bx[0]*px),Math.max(-1,by[0]*py),Math.min(1,bx[1]*px),Math.min(1,by[1]*py)];
+ return a[0]>=a[2]||a[1]>=a[3]?null:a;
+}
+
+const vertexShader=`
+ uniform vec4 uRect;
+ varying vec2 vScreen;
+ void main(){
+  vScreen=mix(uRect.xy,uRect.zw,uv);
+  // An astronomical background always tests behind metre-scale station
+  // geometry. Its true angular size is evaluated by the fragment rays.
+  gl_Position=vec4(vScreen,0.9999999,1.0);
+ }
+`;
+const fragmentShader=`
+ precision highp float;
+ varying vec2 vScreen;
+ uniform mat4 uInverseProjection;
+ uniform mat3 uCameraRotation;
+ uniform mat3 uBodyFromScene;
+ uniform vec3 uCentre,uSun,uColour,uRadii,uRingColour;
+ uniform sampler2D uMap,uCloudMap;
+ uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset;
+ uniform vec4 uRingBands[32];
+ uniform sampler2D uRingMap;
+ uniform float uHasRingMap;
+ uniform vec2 uRingRange;
+ const float TAU=6.283185307179586;
+ float hitEllipsoid(vec3 origin,vec3 ray,vec3 radii){
+  vec3 o=origin/radii,d=ray/radii;
+  float a=dot(d,d),b=dot(o,d);
+  vec3 closest=o-d*(b/a);
+  float inside=1.0-dot(closest,closest);
+  if(inside<0.0)return -1.0;
+  float t=-b/a-sqrt(inside/a);
+  return t>0.0?t:-1.0;
+ }
+ vec2 sphereUV(vec3 n){
+  return vec2(fract(atan(n.z,-n.x)/TAU+uOffset),acos(clamp(n.y,-1.0,1.0))/3.141592653589793);
+ }
+ void main(){
+  vec4 point=uInverseProjection*vec4(vScreen,1.0,1.0);
+  vec3 ray=uBodyFromScene*normalize(uCameraRotation*normalize(point.xyz/point.w));
+  vec3 center=uBodyFromScene*uCentre;
+  float t=hitEllipsoid(-center,ray,uRadii);
+  vec4 colour=vec4(0.0);
+  if(t>0.0){
+   vec3 p=ray*t-center;
+   vec3 normal=normalize(p/(uRadii*uRadii));
+   vec3 unit=normalize(p/uRadii);
+   vec2 uv=sphereUV(unit);
+   // Most supplied maps follow north-at-top equirectangular convention.
+   uv.y=1.0-uv.y;
+   vec3 surface=uHasMap>.5?texture2D(uMap,uv).rgb:uColour;
+   if(uHasClouds>.5){
+    vec4 cloud=texture2D(uCloudMap,vec2(fract(uv.x+uCloudPhase),uv.y));
+    surface=mix(surface,cloud.rgb,cloud.a*uCloudOpacity);
+   }
+   float mu=max(0.0,dot(normal,uSun));
+   float brightness=uStar>.5?(.69+.31*max(0.0,dot(normal,-ray))):(.004+1.22*mu);
+   colour=vec4(surface*brightness,1.0);
+  }
+  if(uRingCount>.5&&abs(ray.y)>0.0000001){
+   float rt=center.y/ray.y;
+   if(rt>0.0&&(t<0.0||rt<t)){
+    vec3 rp=ray*rt-center;
+    float r=length(rp.xz)/uRadii.x;
+    float alpha=0.0;
+    for(int i=0;i<32;i++){
+     vec4 band=uRingBands[i];
+     if(float(i)<uRingCount&&r>=band.x&&r<=band.y)alpha=band.z;
+    }
+    if(alpha>0.0){
+     vec4 ringTex=uHasRingMap>.5?texture2D(uRingMap,vec2(clamp((r-uRingRange.x)/(uRingRange.y-uRingRange.x),.0002,.9998),.5)):vec4(uRingColour,1.0);
+     alpha*=ringTex.a;
+     float light=.11+.89*abs(uSun.y);
+     if(hitEllipsoid(rp,uSun,uRadii)>0.0)light=.025;
+     vec3 rc=ringTex.rgb*light;
+     float a=alpha+colour.a*(1.0-alpha);
+     colour=vec4((rc*alpha+colour.rgb*colour.a*(1.0-alpha))/max(a,.00001),a);
+    }
+   }
+  }
+  if(colour.a<.002)discard;
+  gl_FragColor=colour;
+  #include <colorspace_fragment>
+ }
+`;
+
+/**
+ * Attach the sky to an existing scene. update() never writes camera pose,
+ * FOV, controls, flight position or time. `orientation` is a Quaternion
+ * mapping game ecliptic vectors into this scene's coordinates (identity for
+ * an inertial scene; inverse station attitude for a ship-local scene).
+ *
+ * setPlanetAssets({earth:{map:'URL',cloudMap:'URL',cloudOpacity:.6}})
+ * accepts extracted/uploaded equirectangular maps or Three Texture objects.
+ * GLB geometry is handled by the planet/station asset modules, not this sky.
+ */
+export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true}={}){
+ if(!scene?.isScene||!camera?.isCamera)throw new TypeError('Space view needs a Three scene and camera');
+ const previous={background:scene.background,fog:scene.fog};
+ const background=new T.Color(0x000000);scene.background=background;scene.fog=null;
+ const geometry=new T.PlaneGeometry(2,2),group=new T.Group();
+ group.name='X HORIZON / physical celestial directions';scene.add(group);
+ const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;
+ const records=new Map(),textureCache=new Map(),ownedTextures=new Set([white]);
+ let disposed=false,lastSamples=[],lastError=null;
+ const loader=typeof document==='undefined'?null:new T.TextureLoader();
+ const vector=new T.Vector3(),cameraQ=new T.Quaternion(),cameraInverse=new T.Quaternion(),basisQ=new T.Quaternion();
+ const bodyQ=new T.Quaternion(),spinQ=new T.Quaternion(),inverseBodyQ=new T.Quaternion(),matrix=new T.Matrix4();
+ const localY=new T.Vector3(0,1,0),localZ=new T.Vector3(0,0,1);
+ const starFrame=eclipticCatalogueOrientation();
+ for(const id of bodyIds){
+  const body=byId.get(id);if(!body||body.region)continue;
+  const bands=(rings[id]||[]).map(([a,b,c])=>new T.Vector4(a,b,c,0));
+  const count=bands.length;while(bands.length<32)bands.push(new T.Vector4());
+  const uniforms={uRect:{value:new T.Vector4(-1,-1,1,1)},uInverseProjection:{value:new T.Matrix4()},uCameraRotation:{value:new T.Matrix3()},
+   uBodyFromScene:{value:new T.Matrix3()},uCentre:{value:new T.Vector3()},uSun:{value:new T.Vector3()},uRadii:{value:new T.Vector3()},
+   uColour:{value:new T.Color(body.color||0xb6aca1)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
+   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uStar:{value:id==='sol'?1:0},
+   uRingCount:{value:count},uRingBands:{value:bands},uRingColour:{value:new T.Color(id==='saturn'?0xd8c7a8:0x302c28)},uRingMap:{value:white},uHasRingMap:{value:0},uRingRange:{value:new T.Vector2(1,3)}};
+  const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false});
+  const mesh=new T.Mesh(geometry,material);mesh.name=body.name+' / real angular disk';mesh.frustumCulled=false;mesh.visible=false;group.add(mesh);
+  let fallback=null;
+  if(software){
+   // Existing CPU rasterizer deliberately skips shader materials. Keep an
+   // actual low-poly globe with catalogue texture and solar-phase vertex
+   // colours there; no invented replacement background or enlarged planet.
+   const geo=new T.SphereGeometry(1,24,16),colours=new Float32Array(geo.attributes.position.count*3);
+   geo.setAttribute('color',new T.BufferAttribute(colours,3));
+   const globe=new T.Mesh(geo,new T.MeshBasicMaterial({color:body.color||0xb6aca1,vertexColors:true}));
+   fallback=new T.Group();fallback.name=body.name+' / CPU orbital view';fallback.add(globe);fallback.userData.globe=globe;
+   for(const [a,b,opacity] of rings[id]||[]){
+    const ring=new T.Mesh(new T.RingGeometry(a,b,48),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x89919b,transparent:true,opacity,side:T.DoubleSide,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2;fallback.add(ring);
+   }
+   fallback.visible=false;group.add(fallback);
+  }
+  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null});
+ }
+ function loadTexture(value){
+  if(value?.isTexture)return Promise.resolve(value);
+  if(typeof value!=='string'||!loader)return Promise.reject(new TypeError('Expected a texture URL or Three texture'));
+  if(textureCache.has(value))return textureCache.get(value);
+  const p=new Promise((resolve,reject)=>{
+   const texture=loader.load(value,()=>{
+    if(disposed){texture.dispose();reject(new Error('Space view disposed'));return;}
+    texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.RepeatWrapping;texture.anisotropy=mobile?1:4;ownedTextures.add(texture);resolve(texture);
+   },undefined,()=>{texture.dispose();textureCache.delete(value);reject(new Error('Planet map unavailable: '+value));});
+  });textureCache.set(value,p);return p;
+ }
+ function setPlanetAssets(assets={}){
+  const jobs=[];
+  for(const [id,specInput] of Object.entries(assets)){
+   const r=records.get(id);if(!r)continue;
+   const spec=typeof specInput==='string'||specInput?.isTexture?{map:specInput}:specInput||{},version=++r.assetVersion;
+   if(Number.isFinite(spec.rotationOffsetDeg))r.uniforms.uOffset.value=spec.rotationOffsetDeg/360;
+   if(Number.isFinite(spec.cloudOpacity))r.uniforms.uCloudOpacity.value=clamp(spec.cloudOpacity,0,1);
+   if(Number.isFinite(spec.cloudWindMps))r.cloudWindMps=spec.cloudWindMps;
+   if(spec.source)r.source=spec.source;
+   if(spec.profile){const p=spec.profile,rows=planetRingRows(p);r.ringRows=rows;r.uniforms.uRingCount.value=rows.length;for(let i=0;i<32;i++)r.uniforms.uRingBands.value[i].set(...(rows[i]||[0,0,0]),0);if(rows.length)r.uniforms.uRingRange.value.set(Math.min(...rows.map(x=>x[0])),Math.max(...rows.map(x=>x[1])));if(r.fallback){for(const child of [...r.fallback.children])if(child!==r.fallback.userData.globe){child.removeFromParent();child.geometry?.dispose();child.material?.dispose();}for(const [a,b,opacity]of rows){const ring=new T.Mesh(new T.RingGeometry(a,b,64),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x302c28,transparent:true,opacity:Math.min(opacity,id==='saturn'?.65:1),side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;r.fallback.add(ring);}}}
+   for(const [key,uniform,enabled] of [['map','uMap','uHasMap'],['cloudMap','uCloudMap','uHasClouds'],['ringMap','uRingMap','uHasRingMap']]){
+    if(spec[key]===null){r.uniforms[enabled].value=0;continue;}
+    if(!spec[key])continue;
+    jobs.push(loadTexture(spec[key]).then(texture=>{
+     if(disposed||r.assetVersion!==version)return;
+     r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;r.error=null;
+     if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
+    }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return null;}));
+   }
+  }
+  return Promise.all(jobs);
+ }
+ if(loadDefaults&&loader){
+  const defaults=Object.fromEntries(Object.entries(defaultMaps).map(([id,path])=>[id,{map:new URL('../assets/'+path,import.meta.url).href}]));
+  setPlanetAssets(defaults);
+  import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
+ }
+ function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82}={}){
+  if(disposed)return [];
+  if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
+  if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
+  basisQ.copy(orientation||new T.Quaternion()).normalize();
+  camera.updateMatrixWorld(true);camera.getWorldQuaternion(cameraQ);cameraInverse.copy(cameraQ).invert();
+  const camMatrix=new T.Matrix3().setFromMatrix4(matrix.makeRotationFromQuaternion(cameraQ));
+  const samples=[...records.keys()].map(id=>spaceBodySample(id,observerKm,unixMs,lookup)).sort((a,b)=>b.rangeKm-a.rangeKm);
+  for(const [order,s] of samples.entries()){
+   const r=records.get(s.id),u=r.uniforms,ratio=s.body.radiusKm/Math.max(s.rangeKm,1e-12);
+   r.mesh.visible=!s.inside&&!software;if(r.fallback)r.fallback.visible=!s.inside;
+   if(s.inside)continue;
+   const direction=vector.fromArray(s.direction).applyQuaternion(basisQ);u.uCentre.value.copy(direction);
+   const outer=Math.max(1,...(r.ringRows||rings[s.id]||[]).map(x=>x[1]));
+   const bounds=spaceDiskBounds(direction.clone().applyQuaternion(cameraInverse),ratio*outer,camera.projectionMatrix);
+   if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
+   u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
+   u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
+   const period=Math.abs(s.body.siderealHours||24)*3600000;
+   bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
+   spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));
+   bodyQ.multiply(spinQ).premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
+   u.uBodyFromScene.value.setFromMatrix4(matrix.makeRotationFromQuaternion(inverseBodyQ));
+   u.uSun.value.fromArray(s.toSun).applyQuaternion(basisQ).applyQuaternion(inverseBodyQ).normalize();
+   u.uRadii.value.set(ratio,ratio*(oblate[s.id]||1),ratio);
+   u.uCloudPhase.value=((unixMs/1000)*r.cloudWindMps/(s.body.radiusKm*1000*TAU))%1;
+   if(r.fallback){
+    const distance=camera.far*.68,worldEye=camera.getWorldPosition(new T.Vector3());
+    r.fallback.position.copy(u.uCentre.value).multiplyScalar(distance).add(worldEye);
+    r.fallback.quaternion.copy(bodyQ);r.fallback.scale.setScalar(distance*ratio);
+    const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
+    const normals=globe.geometry.attributes.normal,colours=globe.geometry.attributes.color;
+    for(let i=0;i<normals.count;i++){
+     vector.fromBufferAttribute(normals,i);vector.y/=(oblate[s.id]||1);vector.normalize();
+     const k=s.id==='sol'?1:.004+1.22*Math.max(0,vector.dot(u.uSun.value));colours.setXYZ(i,k,k,k);
+    }colours.needsUpdate=true;
+   }
+  }
+  // Stars stay fixed to celestial coordinates; moving the camera changes
+  // only the observer origin. No twinkle, random replacements or warp streaks.
+  const starsQ=basisQ.clone().multiply(starFrame);
+  const catalogue=updateCatalogueSky(scene,camera,{visibility:clamp(Number(starVisibility)||0,0,1),upperOnly:false,mobile,orientation:starsQ,sceneRadius:camera.far*.97,fetchImpl});
+  if(catalogue?.asset)catalogue.asset.mesh.renderOrder=-2000;
+  scene.background=background;scene.fog=null;
+  scene.userData.spaceObserverKm=observerKm.slice();scene.userData.spaceEpochMs=unixMs;
+  scene.userData.spaceViewSource=SPACE_VIEW_SOURCES;
+  lastSamples=samples;return samples;
+ }
+ function dispose(){
+  if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
+  for(const r of records.values()){
+   r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+  }
+  for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
+  releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;
+  if(scene.fog===null)scene.fog=previous.fog;
+  delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceViewSource;
+ }
+ return {group,update,setPlanetAssets,dispose,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
+}

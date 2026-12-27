@@ -33,7 +33,7 @@ async function tex(key,srgb){
  const {default:url}=await files[key]();
  return new Promise((ok,fail)=>new T.TextureLoader().load(url,t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;ok(t)},undefined,fail));
 }
-async function material(software){
+async function material(software,neutralPalette=false){
  const Mats={
  cdp_body:new T.MeshPhysicalMaterial({color:0xbdc3c8,metalness:.48,roughness:.42,clearcoat:.15}),
  cdp_metal:new T.MeshPhysicalMaterial({color:0x818080,metalness:.72,roughness:.40}),
@@ -44,11 +44,12 @@ async function material(software){
  'white light':new T.MeshStandardMaterial({color:0xfffff0,emissive:0xffecd0,emissiveIntensity:1.2,roughness:.35}),
  thruster:new T.MeshStandardMaterial({color:0x54bfea,emissive:0x0064a2,emissiveIntensity:1.6,roughness:.4})
  };
+ if(neutralPalette){for(const [key,m]of Object.entries(Mats)){m.name=key;m.color.set(/plastic|gloss|Material/.test(key)?0x343638:/light|thruster/.test(key)?0xf5f5f5:key==='cdp_metal'?0x9da0a3:0xd5d7d9);if(/light|thruster/.test(key))m.emissive.set(0xffffff);}}
  Object.values(Mats).forEach(m=>m.side=T.DoubleSide);
  if(typeof Image==='undefined')return {Mats,textured:false};
  const lod=software?'Low':'High';
  async function attach(mat,prop,key,srgb,finish){try{const map=await tex(key,srgb);mat[prop]=map;if(finish)finish(mat,map);return true}catch{return false}}
- const jobs=[
+ const jobs=neutralPalette?[]:[
  attach(Mats.cdp_body,'map','body'+lod,true,m=>m.color.set(0xffffff)),
  attach(Mats.cdp_metal,'map','metal'+lod,true,m=>m.color.set(0xffffff)),
  attach(Mats.cdp_plastic,'map','plastic'+lod,true,m=>m.color.set(0xffffff)),
@@ -60,12 +61,12 @@ async function material(software){
  Object.values(Mats).forEach(m=>m.needsUpdate=true);
  return {Mats,textured:statuses.slice(0,4).every(Boolean)};
 }
-export async function loadLionsharpHovercar({software=false,retryToken=null}={}){
+export async function loadLionsharpHovercar({software=false,retryToken=null,neutralPalette=false}={}){
  // Failed native ES-module imports can remain cached in a browser session.
  // Explicit retry reloads the same credited source LOD, never substitute art.
  const native=software?new URL('../assets/models/lionsharp-hovercar-low-v102.mjs',import.meta.url):new URL('../assets/models/lionsharp-hovercar-high-v102.mjs',import.meta.url);
  if(retryToken!==null)native.searchParams.set('source-retry',String(retryToken));
- const [{default:obj}, {Mats,textured}]=await Promise.all([import(native.href),material(software)]);
+ const [{default:obj}, {Mats,textured}]=await Promise.all([import(native.href),material(software,neutralPalette)]);
  if(!obj?.parts?.length||!Number.isFinite(obj.meta?.triangles))throw Error('Native hovercar geometry incomplete');
  const root=new T.Group();root.name='Lionsharp Studios | civilian hovercar | CC BY-SA 4.0';
  for(const d of obj.parts){
@@ -76,7 +77,7 @@ export async function loadLionsharpHovercar({software=false,retryToken=null}={})
   geo.setIndex(new T.BufferAttribute(decode(d.i,Uint16Array),1));geo.computeBoundingBox();geo.computeBoundingSphere();
   const mesh=new T.Mesh(geo,Mats[d.material]||Mats.Material);mesh.name=d.name;mesh.castShadow=mesh.receiveShadow=true;root.add(mesh);
  }
- root.userData.hovercar={source:HOVERCAR_SOURCE,triangles:obj.meta.triangles,software,textured,materials:Mats,hasPlayableInterior:false};
+ root.userData.hovercar={source:HOVERCAR_SOURCE,triangles:obj.meta.triangles,software,textured,neutralPalette,materials:Mats,hasPlayableInterior:false};
  return root;
 }
 // Cosmetic source-aligned blue illumination only. The original native
@@ -86,7 +87,7 @@ function installHoverBoostLight(root){
  const box=part.geometry.boundingBox; if(!box||box.min.z>=0)return null;
  const group=new T.Group();group.name='Original hovercar | fictional blue boost light';group.position.set((box.min.x+box.max.x)/2,(box.min.y+box.max.y)/2,box.min.z);
  const W=64,H=32,data=new Uint8Array(W*H*4);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs(y/(H-1)*2-1),envelope=Math.max(0,1-v/(.22+.78*(1-u))),a=Math.pow(1-u,1.6)*envelope**2,i=(y*W+x)*4;data[i]=90+130*(1-u);data[i+1]=176+68*(1-u);data[i+2]=255;data[i+3]=Math.round(225*a);}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs(y/(H-1)*2-1),envelope=Math.max(0,1-v/(.22+.78*(1-u))),a=Math.pow(1-u,1.6)*envelope**2,i=(y*W+x)*4;data[i]=root.userData.hovercar.neutralPalette?245:90+130*(1-u);data[i+1]=root.userData.hovercar.neutralPalette?245:176+68*(1-u);data[i+2]=root.userData.hovercar.neutralPalette?245:255;data[i+3]=Math.round(225*a);}
  const map=new T.DataTexture(data,W,H,T.RGBAFormat);map.colorSpace=T.SRGBColorSpace;map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
  const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute([-.42,0,0,.42,0,0,.42,0,-1,-.42,0,-1],3));geom.setAttribute('uv',new T.Float32BufferAttribute([0,0,0,1,1,1,1,0],2));geom.setIndex([0,1,2,0,2,3]);geom.computeVertexNormals();
  const cards=[];for(const rot of [0,Math.PI/2]){const mat=new T.MeshBasicMaterial({map,color:0xffffff,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending});const mesh=new T.Mesh(geom,mat);mesh.rotation.z=rot;mesh.visible=false;mesh.name='Fictional blue boost light card';group.add(mesh);cards.push(mesh);}
@@ -96,7 +97,7 @@ function installHoverBoostLight(root){
 // Coordinates are full world position (parked Y exactly deck height). Optional fictional visual banking/wobble.
 export function poseLionsharpHovercar(root,{x=0,y=0,z=0,yaw=0,pitch=0,roll=0,hoverM=0,time=0,boost=false}={}){
  root.position.set(x,y+Math.max(0,hoverM),z);root.rotation.set(pitch,yaw,roll,'YXZ');
- const mats=root.userData.hovercar?.materials;if(mats){mats.thruster.emissiveIntensity=boost?4.2:hoverM>0?1.25+.35*Math.sin(time*3):.2;mats.thruster.emissive.set(boost?0x168dff:0x0064a2);mats['white light'].emissiveIntensity=hoverM>0?1.25:.45;}
+ const mats=root.userData.hovercar?.materials;if(mats){mats.thruster.emissiveIntensity=boost?4.2:hoverM>0?1.25+.35*Math.sin(time*3):.2;mats.thruster.emissive.set(root.userData.hovercar.neutralPalette?0xffffff:boost?0x168dff:0x0064a2);mats['white light'].emissiveIntensity=hoverM>0?1.25:.45;}
  const state=root.userData.hovercar;if(state&&boost&&!state.boostLight)state.boostLight=installHoverBoostLight(root);
  const effect=state?.boostLight;if(effect){effect.power=boost?1:0;effect.group.visible=!!boost;effect.group.scale.set(1,1,1.1+.12*Math.sin(time*11));for(const c of effect.cards){c.visible=!!boost;c.material.opacity=boost?.84:0;}}
  return root;

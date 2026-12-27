@@ -1,3 +1,4 @@
+import {installStationDesign,releaseStationMaterials} from './station-design-v168.mjs';
 import {fitArray} from './astra-array-v160.mjs';
 import {installAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {loadAstraDressingRoom,disposeAstraDressingRoom,DRESSING_LAYOUT} from './astra-dressing-room-v154.mjs';
@@ -6,7 +7,7 @@ import {cutOldBridgeDesk} from './astra-bridge-cut-v143.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {relocateGarageCap} from './astra-garage-cap-v131.mjs';
 import layout from '../assets/carrier/astra-layout-v105.mjs';
-// Independently sourced deck/corridor/pilot seat. Franchise hull and old Surveyor display excluded.
+// Independently sourced deck/corridor/pilot seat. v168 installs the user-supplied exterior and retains physical doors.
 export const ASTRA_LAYOUT=layout;
 export const ASTRA_SECTIONS=Object.freeze(['dock','crew','transit','control','Hatch_1','Hatch_2','Hatch_3','shell','garage','Garage_Hatch']);
 const clamp=x=>Math.max(0,Math.min(1,Number(x)||0)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
@@ -85,7 +86,7 @@ export async function loadAstraCarrierDeck({software=false,sections=ASTRA_SECTIO
  const root=new T.Group();root.name='Astra original carrier and independently authored interiors';
  const lod=software?'low':'high',meta=(await files[lod].materials()).default;
  const state={lod,software,meta,loaded:new Map(),pending:new Map(),doorProgress:Object.fromEntries(layout.doors.map(d=>[d.id,0])),materialCache:new Map(),originalMaterialCache:new Map(),textureCache:new Map(),triangles:0,dockedCraft,disposed:false,cpu:software&&typeof Image!=='undefined'?import('../assets/carrier/astra-cpu-materials-v116.mjs').then(m=>m.default):null,base:typeof Image!=='undefined'?files[lod].base().then(m=>m.default):null,pbr:!software&&typeof Image!=='undefined'?files[lod].pbr().then(m=>m.default):null,originalMap:typeof Image!=='undefined'?import('../assets/carrier/astra-original-surface-v105.mjs').then(m=>texture(m.default,true)).catch(()=>null):null};
- root.userData.astra=state;const results=await Promise.allSettled([...new Set(sections)].map(id=>ensureAstraSection(root,id)));const failed=results.find(r=>r.status==='rejected');if(failed){disposeAstraCarrierDeck(root);throw failed.reason;}return root;
+ root.userData.astra=state;const results=await Promise.allSettled([...new Set(sections)].map(id=>ensureAstraSection(root,id)));const failed=results.find(r=>r.status==='rejected');if(failed){disposeAstraCarrierDeck(root);throw failed.reason;}if(typeof document!=='undefined')await installStationDesign(root);return root;
 }
 export function astraZone(x,z,pad=0){return layout.zones.find(q=>x>=q.minX+pad-1e-7&&x<=q.maxX-pad+1e-7&&Math.abs(z-(q.centerZ||0))<q.width*.5-pad+1e-7)?.id||null;}
 export function setAstraDoor(root,id,progress){
@@ -119,7 +120,7 @@ export function placeAstraDockedCraft(root,craft,kind='surveyor'){
  craft.position.set(...d.center);craft.rotation.set(0,d.yaw,0);craft.name='Astra docked '+kind;root.add(craft);return true;
 }
 export function disposeAstraCarrierDeck(root){
- const s=root?.userData.astra;if(!s)return;s.disposed=true;disposeAstraSleepChamber(s.sleepChamber);disposeAstraDressingRoom(s.dressingRoom);for(const g of s.loaded.values()){g.traverse(o=>o.geometry?.dispose());g.removeFromParent()}
+ const s=root?.userData.astra;if(!s)return;s.disposed=true;releaseStationMaterials(root);disposeAstraSleepChamber(s.sleepChamber);disposeAstraDressingRoom(s.dressingRoom);for(const g of s.loaded.values()){g.traverse(o=>o.geometry?.dispose());g.removeFromParent()}
  for(const p of s.materialCache.values())p.then(m=>m.dispose()).catch(()=>{});for(const p of s.textureCache.values())p.then(t=>t.dispose()).catch(()=>{});for(const m of s.originalMaterialCache.values())m.dispose();s.originalMap?.then(t=>t?.dispose());s.loaded.clear();
 }
 

@@ -1,0 +1,45 @@
+{
+  "version": "0.10.55.0",
+  "preparedForClientDate": "2026-12-27",
+  "baseCommit": "e3a7818fc1bf689054caea12b14d3d765f515927",
+  "focusedAutomatedTests": {
+    "navigationAndIntegration": 19,
+    "planetModelsAndSurfaces": 17,
+    "stationHull": 1,
+    "failed": 0
+  },
+  "stationHull": {
+    "compartments": 105,
+    "roofSamples": 945,
+    "minimumRoofClearanceM": 0.289,
+    "bridgeLiftCovered": true,
+    "garageWalkingDoorClear": true,
+    "sampledCheckNotCompleteIntersectionProof": true
+  },
+  "assets": {
+    "globeGLBsLoaded": 10,
+    "solidTerrainGLBsLoaded": 6,
+    "profileLocalReferencesValidated": 51,
+    "cataloguePathsValidated": 98,
+    "documentationLinksValidated": 28,
+    "waterIsNotWalkableFloor": true
+  },
+  "graphics": {
+    "productionSpaceVertexShaderCompiled": true,
+    "productionSpaceFragmentShaderCompiled": true,
+    "productionSpaceProgramLinked": true,
+    "localCompiler": "OpenGL ES 3.2 Mesa 25.0.7",
+    "actualBrowserRenderingVerified": false,
+    "physicalDeviceFPSVerified": false
+  },
+  "sourceImports": {
+    "importMapEntriesValidated": 201,
+    "modifiedAndNewModuleSyntaxChecks": 37
+  },
+  "science": {
+    "weatherIsLive": false,
+    "localReconstructionsExplicitlyIdentified": true,
+    "plutoMissingCoverageIdentified": true,
+    "giantsHaveNoSolidSurfaceSurvey": true
+  }
+}

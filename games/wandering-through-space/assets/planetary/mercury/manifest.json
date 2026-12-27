@@ -1,0 +1,102 @@
+{
+  "id": "mercury",
+  "version": 168,
+  "date": "2026-12-27",
+  "coordinates": "glTF Y-up; globe radius 1; terrain 160 game metres across",
+  "files": [
+    {
+      "name": "globe.glb",
+      "bytes": 2639648,
+      "triangles": 9024,
+      "bounds": {
+        "min": [
+          [
+            -1.0000009536743164,
+            -1,
+            -1
+          ]
+        ],
+        "max": [
+          [
+            1.0000003576278687,
+            1,
+            1.0000005960464478
+          ]
+        ]
+      }
+    },
+    {
+      "name": "terrain.glb",
+      "bytes": 430160,
+      "triangles": 19200,
+      "bounds": {
+        "min": [
+          [
+            -80,
+            0.22286881506443024,
+            -55.04783248901367
+          ]
+        ],
+        "max": [
+          [
+            80,
+            5.335013389587402,
+            55.04783248901367
+          ]
+        ]
+      }
+    },
+    {
+      "name": "topography-exhibit.glb",
+      "bytes": 1001956,
+      "triangles": 19200,
+      "bounds": {
+        "min": [
+          [
+            -80,
+            0.22286881506443024,
+            -55.04783248901367
+          ]
+        ],
+        "max": [
+          [
+            80,
+            5.335013389587402,
+            55.04783248901367
+          ]
+        ]
+      }
+    }
+  ],
+  "weather": "No wind, clouds, rain or atmospheric dust. Representative regolith heating only.",
+  "naturalColorNote": "Default Solar System Scope reconstruction; optional supplied enhanced-colour texture is not naked-eye colour.",
+  "sourceLicense": "CC BY 4.0 for both uploaded models; attribution in CREDITS.md.",
+  "terrainBuild": {
+    "source": "mercury_surface_topography.glb",
+    "author": "GeoLan 3D",
+    "license": "CC BY 4.0",
+    "sourceBounds": {
+      "minimum": [
+        -1189.0191650390625,
+        -947.0238647460938,
+        -50.022972106933594
+      ],
+      "maximum": [
+        1565.020263671875,
+        948.0249633789062,
+        50.00752639770508
+      ]
+    },
+    "sourceVertexCount": 3219881,
+    "outputTriangles": 19200,
+    "outputGrid": [
+      121,
+      81
+    ],
+    "gameWidthM": 160,
+    "physicalUnitsKnown": false,
+    "georeferenced": false,
+    "method": "source height and UV values averaged within regular bins; empty bins use nearest populated bin; no procedural crater insertion"
+  },
+  "terrainAppearance": "Default: neutral grey rock; separately labelled topography exhibit preserves source elevation colours, not surface albedo."
+}

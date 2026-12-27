@@ -1,0 +1,15 @@
+{
+  "globe": "saturn.glb",
+  "globeBytes": 827348,
+  "globeTriangles": 29056,
+  "upAxis": "Y",
+  "equatorialRadius": 1,
+  "polarRadius": 0.9020375655405853,
+  "ringsOuterRadius": 2.333112099289839,
+  "tiltBaked": false,
+  "texturesMaxDimension": 2048,
+  "moonsCount": 20,
+  "allMaterialsNonEmissive": true,
+  "sourceArchive": "saturn-20-major-moons-8k.zip",
+  "referenceScale": "km divided by 60268 for main model; moons independently normalized"
+}

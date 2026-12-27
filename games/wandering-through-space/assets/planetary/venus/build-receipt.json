@@ -1,0 +1,16 @@
+{
+  "blender": "4.3.2",
+  "globeFrame": "glTF Y-up; surface radius 1; cloud radius 1.01074; axial tilt not baked",
+  "globeSurfaceTriangles": 5888,
+  "terrainTriangles": 19200,
+  "terrainDrawCalls": 4,
+  "terrainGeoreferenced": false,
+  "files": {
+    "venus-basalt-grain.jpg": 26970,
+    "venus-cloud-visible-2k.jpg": 30031,
+    "venus-editable.blend": 1412389,
+    "venus-radar-color-2k.jpg": 610142,
+    "tessera-terrain.glb": 838136,
+    "globe.glb": 873556
+  }
+}

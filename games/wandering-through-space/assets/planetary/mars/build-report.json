@@ -1,0 +1,44 @@
+[
+  {
+    "asset": "landscape",
+    "source": "mars_landscape.glb",
+    "sourceTriangles": 200463,
+    "triangles": 23998,
+    "bytes": 1911432,
+    "widthMeters": 180.0,
+    "textureMax": 2048,
+    "measuredDEM": false
+  },
+  {
+    "asset": "olympus-mons",
+    "source": "mars_-_olympus_mons.glb",
+    "sourceTriangles": 10662,
+    "triangles": 10662,
+    "bytes": 3546312,
+    "widthMeters": 160.0,
+    "textureMax": 2048,
+    "measuredDEM": false
+  },
+  {
+    "asset": "surface-terrain",
+    "source": "scene.gltf",
+    "sourceTriangles": 986936,
+    "triangles": 23993,
+    "bytes": 1474044,
+    "widthMeters": 180.0,
+    "textureMax": 2048,
+    "measuredDEM": false
+  },
+  {
+    "asset": "globe",
+    "source": "mars-8k.zip",
+    "bytes": 655924,
+    "radius": 1,
+    "up": "Y",
+    "textureDimensions": [
+      2048,
+      1024
+    ],
+    "provenance": "user upload; not independently authenticated NASA imagery"
+  }
+]

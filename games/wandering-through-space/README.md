@@ -186,3 +186,8 @@ Follow the bridge signs through Hatch 03 to reach the crew access doors. The hal
 ### 0.10.54.1 · Normal exploration throughout the crew decks
 
 The bridge, pressure passage, lifts, hall, galleries and suites now share the original gameplay loop, mouse look, captured touch joystick, walking pace and stance controls. Crossing a doorway preserves pointer lock and held inputs. First- and third-person views use the same camera, source astronaut, helmet and obstruction handling. Pause, backpack, map and normal deck footsteps remain available throughout the interior. Crew saves, equipment and the committed flight-computer course continue through the same native simulation clock.
+
+
+### 0.10.55.0 · Shared station flight and ten distinct worlds
+
+The exterior sky follows the same navigation pose and arrival altitude as the physical flight computer. The supplied ship exterior, neutral metallic interior/garage and original black X HORIZON logo are integrated. Eight planets, the Moon and Pluto have individually prepared source-based GLBs, maps, environment profiles and editable Blender assets. Six solid-world local surveys use normal first-person movement and actual terrain collision; giant planets remain orbital/cloud observations. Weather is representative rather than live, and measured terrain is distinguished from reconstructions. See [controls, scientific limits and test evidence](docs/WORLDS-STATION-V168.md), [planetary sources](assets/planetary/SOURCES.md) and [station provenance](assets/station-v168/README.md).

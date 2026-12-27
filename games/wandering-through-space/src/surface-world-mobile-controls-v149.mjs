@@ -1,3 +1,5 @@
+import {stationFlight,stationStepSnapshot,finishStationStep,frameStationWorld,releaseStationWorld} from './station-world-v168.mjs';
+import {stepPlanetSurface,framePlanetSurface,lookPlanetSurface,usePlanetSurface,closePlanetSurface,surfaceInstrument,surfaceMap} from './planet-surface-v168.mjs';
 import {bindPassage} from './bridge-passage-v166.mjs';
 import {bindTerminal,advanceCourse,atNavDesk} from './astra-terminal-v160.mjs';
 import {bindDecks} from './decks-v160.mjs';
@@ -18,8 +20,17 @@ const $=id=>document.getElementById(id),mobile=()=>document.documentElement?.dat
 const MOVABLE=['astra-speed-control','astra-cruise-hold','expedition-open','expedition-survey','expedition-site','moon-sortie-start','expedition-retry','travel-mode-button','local-space-button','precision-mode-button'];
 const allowed=o=>{if(!o)return false;for(let p=o;p;p=p.parentElement)if(p.hidden)return false;return true;};
 export class SurfaceWorld extends Base{
+ activeAstra(){return !this.planetSurface?.active&&super.activeAstra();}
+ activateBridge(){return this.planetSurface?.active?false:super.activateBridge();}
+ precisionCommand(){return this.planetSurface?.active?false:super.precisionCommand();}
+ travelCommand(){if(!this.planetSurface?.active)return super.travelCommand();}
+ spaceCommand(){return this.planetSurface?.active?usePlanetSurface(this):super.spaceCommand();}
+ setStance(wanted){if(!this.planetSurface?.active)return super.setStance(wanted);}
+ openExpeditionDialog(){if(!this.planetSurface?.active)return super.openExpeditionDialog();}
+ frame(t){if(!this.planetSurface?.active)return super.frame(t);const update=this.audio.update;this.audio.update=(dt,opts)=>update.call(this.audio,dt,{...opts,paused:true});try{return super.frame(t);}finally{this.audio.update=update;}}
  stepSimulation(input,dt){
-  advanceCourse(this,input,dt);
+  if(this.planetSurface?.active){advanceCourse(this,{},dt);return stepPlanetSurface(this,input,dt);}
+  stationFlight(this.m);advanceCourse(this,input,dt);
   if(this.crewDeck?.active){
    // Crew compartments share the native fixed simulation tick and controls.
    // Keep the bridge anchor still while its doors and mission clock advance.
@@ -28,12 +39,13 @@ export class SurfaceWorld extends Base{
    if(this._deckAudioFrame)this._deckAudioFrame.distanceM+=motion?.distanceM||0;
    return event;
   }
-  const result=super.stepSimulation(input,dt);this.stepPassage?.(dt,input);return result;
+  const before=stationStepSnapshot(this);const result=super.stepSimulation(input,dt);finishStationStep(this,before,dt,input);this.stepPassage?.(dt,input);return result;
  }
- activeScene(){return this.crewDeck?.active?this.crewDeck.scene:super.activeScene();}
- map(canvas,large){if(this.crewDeck?.active)return this.crewDeck.map(canvas,large);return super.map(canvas,large);}
+ activeScene(){return this.planetSurface?.active?this.planetSurface.scene:this.crewDeck?.active?this.crewDeck.scene:super.activeScene();}
+ map(canvas,large){if(this.planetSurface?.active)return surfaceMap(this,canvas);if(this.crewDeck?.active)return this.crewDeck.map(canvas,large);return super.map(canvas,large);}
  input(){const base=super.input();const active=this.m.carrierVisit?.mode==='hover-flight'&&!this.overlay&&!document.hidden&&!!this._carrierView?.hover;return {...base,hoverBoost:!!active&&this.keys.has('KeyB')};}
  cameraFrame(t=0,input=this.input()){
+  if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);return;}
   if(this.m.astraFlight?.cruiseHold&&(!this.activeAstra?.()||!this._carrierView?.deck||this.overlay||document.hidden))setAstraCruiseHold(this.m,false);
   const h=this.m.carrierVisit?.hover;if(h&&(this.m.carrierVisit.mode!=='hover-flight'||!this._carrierView?.hover||!this.keys.has('KeyB')||this.overlay||document.hidden))h.boost=false;
   if(this.crewDeck?.active){
@@ -43,19 +55,20 @@ export class SurfaceWorld extends Base{
    if(this.root?.dataset)this.root.dataset.bridgeDisplay='';
    return;
   }
-  const result=super.cameraFrame(t,input);if(this.root?.dataset)this.root.dataset.bridgeDisplay=this._astraDisplayFocus||'';return result;
+  const result=super.cameraFrame(t,input);frameStationWorld(this);if(this.root?.dataset)this.root.dataset.bridgeDisplay=this._astraDisplayFocus||'';return result;
  }
  bind(){super.bind();bindTerminal(this);bindDecks(this);bindPassage(this);bindAstraDisplayInspection(this);const speed=$('astra-speed-select'),cruise=$('astra-cruise-hold');if(speed)this.listen(speed,'change',()=>{if(this.overlay||!this.activeAstra?.()||!this._carrierView?.deck)return;setAstraSpeedScale(this.m,Number(speed.value));this.updateHUD();});const toggle=()=>{if(this.overlay||!this.activeAstra?.()||!this._carrierView?.deck)return;setAstraCruiseHold(this.m,!this.m.astraFlight.cruiseHold);this.updateHUD();};if(cruise)this.listen(cruise,'click',toggle);this.listen(document,'keydown',e=>{if(e.code!=='KeyV'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.matches?.('input,select,textarea,button')||this.overlay||!this.activeAstra?.())return;e.preventDefault();e.stopImmediatePropagation?.();toggle();},{capture:true});const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(this.overlay||!mobile()||this.disposed||view.disabled)return;this.settings.camera=this.settings.camera==='first-person'?'third-person':'first-person';this.cameraFrame();this.updateHUD();this.onNotice(this.settings.camera==='first-person'?'First-person camera selected.':'Third-person camera selected.');});
   if(light)this.listen(light,'click',()=>{if(this.overlay||!mobile()||this.disposed||light.hidden)return;activatePilotInstrument(this,'light');this.updateHUD();});
  }
  use(){
+  if(this.planetSurface?.active)return usePlanetSurface(this);
   if(this.crewDeck?.active)return this.crewDeck.use();
   if(!this.overlay&&atNavDesk(this))return this.openFlightDesk();
   return super.use();
  }
  // Ownership labels are refreshed by cameraFrame between periodic HUD
  // updates. The reachable desk must remain the final interaction owner there.
- writeOwnerHUD(){super.writeOwnerHUD();if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();}
+ writeOwnerHUD(){super.writeOwnerHUD();if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();}
  syncNavDeskPrompt(){
   if(this.disposed||this.overlay||this.crewDeck?.active||!atNavDesk(this)||isPlanetExpedition(this.m)||moonSortieActive(this.m))return;
   const action=$('world-interact'),label=$('interaction-text');
@@ -66,7 +79,7 @@ export class SurfaceWorld extends Base{
   const v=this.m.carrierVisit;
   const aboard=!this.overlay&&isCarrierVisit(this.m)&&v.mode==='carrier'&&!isPlanetExpedition(this.m)&&!moonSortieActive(this.m);
   if(this.root?.dataset)this.root.dataset.bridgeView=aboard?(this.activeAstra?.()?'pilot':'walk'):'';
-  if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();
+  if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();
  }
  syncAstraGameControls(){const pilot=!!this.activeAstra?.()&&!!this._carrierView?.deck,active=pilot&&!this.overlay,select=$('astra-speed-select'),label=$('astra-speed-control'),hold=$('astra-cruise-hold'),weather=$('weather-reading'),mode=$('flight-mode'),q=this.m.astraFlight;if(label)label.hidden=!active;if(select){select.disabled=!active;if(active&&select.value!==String(q.speedScale||1))select.value=String(q.speedScale||1);}if(hold){hold.hidden=!active;hold.disabled=!active||!(q?.energyPercent>0);hold.textContent=q?.cruiseHold?'CRUISE HOLD · ON · V':'CRUISE HOLD · OFF · V';hold.setAttribute('title','V toggles forward game cruise hold. Any manual movement input cancels.');hold.setAttribute('aria-pressed',String(!!q?.cruiseHold));hold.setAttribute('aria-label',q?.cruiseHold?'Release Astra game cruise hold':'Maintain Astra forward game cruise; manual input cancels');}if(active&&q?.cruiseHold&&mode)mode.textContent='ASTRA · CRUISE HOLD';const actualWarning=pilot&&gameAtmosphereWarning(this.m),warning=active&&actualWarning,live=$('astra-warning-live');if(live){const state=actualWarning?'edge':pilot&&this._astraWarningAnnounced==='edge'?'cleared':pilot?this._astraWarningAnnounced||'':'';if(state!==this._astraWarningAnnounced){this._astraWarningAnnounced=state;live.textContent=state==='edge'?actualWarning.message:state==='cleared'?'Astra game atmosphere edge warning cleared.':'';}}if(weather){if(warning){weather.textContent=warning.label+' · fictional scene guard';weather.setAttribute('title',warning.message);weather.dataset.astraGameWarning='true';}else if(weather.dataset.astraGameWarning){delete weather.dataset.astraGameWarning;weather.removeAttribute('title');}}}
 
@@ -85,9 +98,9 @@ export class SurfaceWorld extends Base{
   const boost=this.root.querySelector?.('[data-hold="KeyB"]'),hover=enabled&&this.m.carrierVisit?.mode==='hover-flight'&&!!this._carrierView?.hover;if(boost){if(!hover){for(const [pointer,hold]of this.holdPointers||[]){if(hold.b===boost){this.holdPointers.delete(pointer);try{boost.releasePointerCapture(pointer);}catch{}}}if(!this.keyboardKeys?.has('KeyB'))this.keys.delete('KeyB');boost.classList.remove('held');}boost.hidden=!hover;boost.disabled=!hover;}if(controls)controls.dataset.hoverBoost=String(hover);
  }
  release(){this._astraDisplayFocus=null;setAstraCruiseHold(this.m,false);if(this.m?.carrierVisit?.hover)this.m.carrierVisit.hover.boost=false;return super.release();}
- look(dx,dy){if(this._astraDisplayFocus&&(Math.abs(dx)+Math.abs(dy)>0))this._astraDisplayFocus=null;if(this.crewDeck?.active)return this.crewDeck.look(dx,dy);return super.look(dx,dy);}
+ look(dx,dy){if(this.planetSurface?.active)return lookPlanetSurface(this,dx,dy);if(this._astraDisplayFocus&&(Math.abs(dx)+Math.abs(dy)>0))this._astraDisplayFocus=null;if(this.crewDeck?.active)return this.crewDeck.look(dx,dy);return super.look(dx,dy);}
  // Overlay changes suspend flight and hide the command bar immediately; the
  // original DOM positions are restored for desktop and pause-world teardown.
  toggle(wanted){this._astraDisplayFocus=null;const result=super.toggle(wanted);this.syncMobileCommands();return result;}
- destroy(){this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail');if(rail)rail.hidden=true;for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
+ destroy(){this._surfaceLoadToken=null;closePlanetSurface(this,true);releaseStationWorld(this);this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail');if(rail)rail.hidden=true;for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
 }

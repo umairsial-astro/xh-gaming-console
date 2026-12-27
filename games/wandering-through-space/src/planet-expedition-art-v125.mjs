@@ -7,6 +7,7 @@ import {createPlanetResources} from './astra-planets-v104.mjs';
 import {isPlanetExpedition,expeditionVisualProgress,environmentProfile} from './planet-expedition-state-v125.mjs';
 import {DISPLAY_METRES,buildKnownRegion,frameKnownRegion} from './known-region-art-v121.mjs';
 import {makeSiteDetail} from './planet-site-detail-v121.mjs';
+import {planetaryResource} from './planetary-assets-v168.mjs';
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 function browserTexture(url,signal){return new Promise((resolve,reject)=>{
  if(signal.aborted){reject(new DOMException('Aborted','AbortError'));return;}
@@ -20,8 +21,9 @@ export function createExpeditionPlanetResources({software=false,quality='balance
   if(url.includes('/Mars-'))return textureLoader(new URL('Mars-MDIM21-'+tier+'.webp',mapBase).href,signal);
   return textureLoader(high?url.replace(/-low\.webp$/,'-high.webp'):url,signal);
  }});
- const giants=createGiantObservationResources({textureLoader});
- return {get active(){return planet.active??giants.active;},clear(){planet.clear();giants.clear();},load(id,opts){if(giantObservationProfile(id)){planet.clear();return giants.load(id,opts);}giants.clear();return planet.load(id,opts);}};
+ let current=null,generation=0;
+ const clear=()=>{generation++;planet.clear();current?.dispose();current=null;};
+ return {get active(){return planet.active??current;},clear,async load(id,opts){clear();const token=generation;if(giantObservationProfile(id)){const result=await planetaryResource(id,{radius:12});if(token!==generation){result.dispose();return null;}current=result;return result;}return planet.load(id,opts);}};
 }
 export function makePlanetExpeditionView({quality='balanced',software=false,resources=null,detailFactory=makeSiteDetail}={}){
  // High source optical/DEM-color texture improves CPU presentation without
@@ -70,6 +72,7 @@ export function framePlanetExpeditionView(view,m,camera){
   if(d>=.5){sky(0);view.activeScene=view.detail.scene;view.activeScene.add(camera);return view.detail.frame(camera,m,(d-.5)*2);}
  }
  view.scene.add(camera);
+ view.globe?.update?.(Date.now());
  if(phase==='observing'&&frameKnownRegion(view,m,camera)){sky(0);return true;}
  const phaseLight=planetLightPhase(s.bodyId,s.elapsedGameSeconds??0),lightDirection=phaseLight?new T.Vector3(...phaseLight.direction):view.sunPos;view.scene.userData.sunDirection=lightDirection;view.sun.position.copy(lightDirection).multiplyScalar(70);view.scene.userData.sky.direction.copy(lightDirection);if(view.region)view.region.mesh.visible=false;if(view.globe)view.globe.visible=true;if(view.atmosphere)view.atmosphere.visible=true;if(view.stars)view.stars.visible=true;const black=new T.Color(0x010203);view.scene.background=black;Object.assign(view.scene.userData.sky,{zenith:black,horizon:black,ground:black});
  // Illustrative globe viewer, not orbital or geographical navigation. Radius

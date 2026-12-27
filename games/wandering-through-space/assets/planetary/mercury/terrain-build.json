@@ -1,0 +1,27 @@
+{
+  "source": "mercury_surface_topography.glb",
+  "author": "GeoLan 3D",
+  "license": "CC BY 4.0",
+  "sourceBounds": {
+    "minimum": [
+      -1189.0191650390625,
+      -947.0238647460938,
+      -50.022972106933594
+    ],
+    "maximum": [
+      1565.020263671875,
+      948.0249633789062,
+      50.00752639770508
+    ]
+  },
+  "sourceVertexCount": 3219881,
+  "outputTriangles": 19200,
+  "outputGrid": [
+    121,
+    81
+  ],
+  "gameWidthM": 160,
+  "physicalUnitsKnown": false,
+  "georeferenced": false,
+  "method": "source height and UV values averaged within regular bins; empty bins use nearest populated bin; no procedural crater insertion"
+}

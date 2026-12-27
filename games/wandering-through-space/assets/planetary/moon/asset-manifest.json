@@ -1,0 +1,54 @@
+{
+  "globe": {
+    "file": "moon.glb",
+    "node": "Moon_Surface",
+    "bytes": 3451512,
+    "triangles": 17280,
+    "unitEquatorialRadius": 1,
+    "polarRatio": 0.9987917841320983,
+    "up": "Y",
+    "bakedTilt": false,
+    "longitudeRegistration": "source-defined, unverified"
+  },
+  "terrain": {
+    "file": "apollo11-terrain.glb",
+    "node": "Moon_Apollo11_Measured_Terrain",
+    "bytes": 779892,
+    "triangles": 32768,
+    "units": "m",
+    "up": "Y",
+    "xDirection": "east",
+    "zDirection": "south",
+    "visualPostingM": 4,
+    "originalPostingM": 2,
+    "source": "existing Apollo 11 NAC DTM crop",
+    "heightSampler": "createTerrainSampler / loadTerrainSampler in moon.mjs"
+  },
+  "checks": {
+    "sourceAtlasRayMisses": 0,
+    "terrainSampledVerticesCompared": 1262,
+    "maxTerrainVertexSamplerDifferenceM": 4.1149919827176973e-07,
+    "weatherFiniteForInvalidNumericInput": true,
+    "atmosphericWindCloudRainDustZero": true,
+    "visuallyInspected": [
+      "moon-preview.png",
+      "apollo11-terrain-preview.png"
+    ]
+  },
+  "filesBytes": {
+    "terrain-manifest.json": 1172,
+    "build_moon.py": 9810,
+    "SOURCES.md": 6060,
+    "moon-color-atlas.jpg": 1352665,
+    "moon.glb": 3451512,
+    "apollo11-ortho.jpg": 49054,
+    "moon.blend": 2837752,
+    "moon-preview.png": 631337,
+    "apollo11-terrain.glb": 779892,
+    "moon-color-equirectangular.jpg": 1091301,
+    "apollo11-terrain.blend": 881476,
+    "apollo11-terrain-preview.png": 457263,
+    "moon-normal-atlas.jpg": 666126,
+    "moon-rough-atlas.jpg": 254796
+  }
+}
