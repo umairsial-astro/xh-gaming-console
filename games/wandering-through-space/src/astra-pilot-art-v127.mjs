@@ -22,7 +22,7 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);for(const {id,o}of rec.groups)o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';root.updateMatrixWorld(true);
  setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt);const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
- if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation);}else{
+ if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation,world.settings.quality);}else{
   // Same native chair orientation (+Z), actual source pilot eye and independent look.
   const control=pilotControl,actor=world.player,aim=displayAim(world,root),lookPitch=aim?aim.pitch:Math.max(-1.13,Math.min(.83,q.lookPitch-.58)),lookYaw=aim?aim.yaw:q.lookYaw;
   if(actor?.userData.userRig?.astraMotion&&control){if(!rec.actor){rec.actor=actor;rec.actorParent=actor.parent;}actual=poseAstraBridgeActor(actor,root,control,t*.001,lookYaw,lookPitch);}

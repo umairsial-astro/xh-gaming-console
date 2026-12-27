@@ -1,5 +1,6 @@
 // Existing published 2 m Gale source; independent carrier survey, not original story chart.
 import * as T from '../vendor/three/three.module.min.js';
+import {makeGaleContextCollision} from './gale-context-collision-v177.mjs';
 import {loadMarsTile} from './mars-source-terrain-v119.mjs';
 import {attachMoonRegolith as attachSourceLuminance} from './moon-regolith-material-v140.mjs';
 const R=3396190,RAD=Math.PI/180,PROJ=[8144344,-272664],LAT=PROJ[1]/R,COS=Math.cos(LAT),DATUM=-4497.83203125;
@@ -29,12 +30,23 @@ export function createGaleSurvey(tile,{software=false,quality='balanced',context
  if(!start)throw Error('Gale return beacon has no verified stable source footprint');
  const spacing=stride*2,sourceLabel='Gale Crater · NASA/USGS · '+spacing+' m '+(stride===1?'retained':'decimated')+' mesh · historical grayscale optical / representative Mars hue';
  const field={bounds,size,resolution:n,grid,heightAt,geoAt,start,sourceLabel,sourceSpacingM:2,displaySpacingM:spacing,siteName:GALE_SOURCE.name,sourceEpoch:'MSL Gale merged v3 historical orbital mosaics',environmentLabel:'Representative Martian weather, not current observations; not rover touchdown',coordinatePrecision:4,measuredSourceValidated:true};
- if(context){const surround=makeGaleContext(context,geo,n,{software,quality});root.add(surround);field.contextVisualExtentM=1536;field.environmentLabel+=' · surrounding 12 m source, visual only';}
- return {root,field,measured:true,sourceLabel};
+ if(context){
+  const surround=makeGaleContext(context,geo,n,{software,quality}),collision=makeGaleContextCollision(surround,bounds);
+  root.add(surround);surround.userData.sourceVisualOnly=false;surround.userData.sourcePlayableContext=true;
+  const localBounds=bounds.clone(),allBounds=collision.bounds.clone().union(localBounds),allSize=allBounds.getSize(new T.Vector3());
+  const combinedHeight=(x,z)=>{const y=heightAt(x,z);return Number.isFinite(y)?y:collision.heightAt(x,z);};
+  const combinedGeo=(x,z)=>{const y=combinedHeight(x,z);if(!Number.isFinite(y))return null;return {latitudeDeg:(PROJ[1]-z)/R/RAD,longitudeDeg:(PROJ[0]+x/COS)/R/RAD,elevationM:DATUM+y,datumRadiusM:R};};
+  // The map samples actual rendered triangle floors; never reuses the former
+  // small local grid with the new expanded map bounds.
+  const mapN=128,mapGrid=new Float32Array(mapN*mapN);
+  for(let j=0;j<mapN;j++)for(let i=0;i<mapN;i++){const x=allBounds.min.x+i/(mapN-1)*allSize.x,z=allBounds.min.z+j/(mapN-1)*allSize.z;const y=combinedHeight(x,z);if(!Number.isFinite(y))throw Error('Gale playable context has a floor gap');mapGrid[j*mapN+i]=y;}
+  Object.assign(field,{localBounds,localResolution:n,bounds:allBounds,size:allSize,resolution:mapN,grid:mapGrid,heightAt:combinedHeight,geoAt:combinedGeo,contextSourceExtentM:1536,contextPlayableExtentM:[allSize.x,allSize.z],contextCollision:collision,sourceLabel:sourceLabel+' + 12 m context source ('+Math.ceil(collision.maxRadialSpacingM)+' m max radial display spacing)',environmentLabel:field.environmentLabel+' · source context walkable; no terrain outside measured crop'});
+ }
+ return {root,field,measured:true,sourceLabel:field.sourceLabel};
 }
-// Actual coarse visual surround, outside bounded playable field. A narrow
+// Actual coarse registered context ring. A narrow
 // interpolated seam has exact high-resolution source edges; no overlapping
-// surfaces or invented relief. Terrain outside the crop remains nonplayable.
+// surfaces or invented relief. The survey wrapper validates exact collision.
 export function makeGaleContext(tile,local,n,{software=false,quality='balanced'}={}){
  const m=tile?.meta;if(m?.id!=='mars-gale-reference-context'||m.sampleM!==12||m.extentM!==1536||m.grid?.join()!=='128,128'||tile.height?.length!==16384||m.centerProjected?.join()!==PROJ.join()||m.datumElevationM!==DATUM||m.sourceDEM?.validFraction!==1||m.sourceOptical?.validFraction!==1||!tile.texture)throw Error('Gale context source mismatch');
  const [hl,ht,hr,hb]=m.heightBoundsRelativeM,[ol,ot,or,ob]=m.orthoBoundsRelativeM,outer=[Math.max(hl+6,ol)*COS,Math.max(ht+6,ot),Math.min(hr-6,or)*COS,Math.min(hb-6,ob)];
@@ -60,7 +72,7 @@ async function addGalePhotoDetail(prepared,software,textureLoader){
  const data=(await(software?import('../assets/terrain/mardi-gale-cpu-detail-v134.mjs'):import('../assets/terrain/mardi-gale-detail-v134.mjs'))).default;
  const micro=await(textureLoader?textureLoader(data):new Promise((ok,fail)=>new T.TextureLoader().load(data,ok,undefined,fail)));
  const mesh=prepared.root.children[0],g=mesh.geometry,p=g.attributes.position.array,U=new Float32Array(p.length/3*2),mix=new Float32Array(p.length/3);
- for(let i=0;i<mix.length;i++){U[i*2]=p[i*3]/.448;U[i*2+1]=p[i*3+2]/.448;const b=prepared.field.bounds,x=p[i*3],z=p[i*3+2],d=Math.min(x-b.min.x,b.max.x-x,z-b.min.z,b.max.z-z),f=Math.min(1,Math.max(0,d/6));mix[i]=f*f*(3-2*f);}
+ for(let i=0;i<mix.length;i++){U[i*2]=p[i*3]/.448;U[i*2+1]=p[i*3+2]/.448;const b=mesh.geometry.boundingBox,x=p[i*3],z=p[i*3+2],d=Math.min(x-b.min.x,b.max.x-x,z-b.min.z,b.max.z-z),f=Math.min(1,Math.max(0,d/6));mix[i]=f*f*(3-2*f);}
  g.setAttribute('terrainCliffUV',new T.BufferAttribute(U,2));g.setAttribute('terrainMix',new T.BufferAttribute(mix,1));
  attachSourceLuminance(mesh.material,micro);prepared.field.environmentLabel+=' · NASA MARDI near-detail photo analogue (not mapped)';prepared.field.microSource='NASA/JPL-Caltech/MSSS PIA16018, 0.448m tiled derivative; source luminance modulation only, not local observed rock geometry';
  return prepared;

@@ -17,6 +17,7 @@ import {clearScene} from './render-stage-v101.mjs';
 import {SHIP_DECK,deckWalk} from './ship-deck-v124.mjs';
 import {carrierShipPose,carrierFootY,canWalkCarrier,isCarrierVisit} from './carrier-state-v124-dock.mjs';
 import {STANCES,normalizeStance} from './stance-v096.mjs';
+import {carrierTransitEyeZ} from './carrier-transit-eye-v178.mjs';
 const up=new T.Vector3(0,1,0),cameraRay=new T.Raycaster();
 function cameraObstacles(roots,excluded=[]){
  const list=[];for(const root of roots.filter(Boolean))root.traverseVisible(o=>{if(excluded.some(q=>{for(let p=o;p;p=p.parent)if(p===q)return true;return false;}))return;if(o.isMesh&&o.geometry?.attributes.position&&o.material?.visible&&!o.material.transparent&&!o.material.userData?.astraGlass)list.push(o)});return list;
@@ -141,7 +142,7 @@ export function frameCarrierView(view,w,t,input){
    if(inside)root.worldToLocal(clipped);
    const horizontal=Math.hypot(clipped.x-x,clipped.z-z);reach=Math.min(reach,horizontal);w._astraCameraClipped=horizontal<3.05;w._astraCameraPosition=clipped;
   }else w._astraCameraPosition=null;
-  if(reach<1.25){w.player.visible=false;c.position.set(x,y+stance.eyeM,z);c.lookAt(c.position.clone().add(direction));}
+  if(reach<1.25){w.player.visible=false;const eyeZ=inside?z:carrierTransitEyeZ(x,z);c.position.set(x,y+stance.eyeM,eyeZ);c.lookAt(c.position.clone().add(direction));}
   else{if(w._astraCameraPosition)c.position.copy(w._astraCameraPosition);else c.position.set(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach);c.lookAt(x,y+stance.centreM,z);}
   // local look on parented Surveyor cabin: calculate local quaternion rather than global lookAt.
   if(inside){c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(c.position,reach<1.25?c.position.clone().add(direction):new T.Vector3(x,y+stance.centreM,z),up));}
