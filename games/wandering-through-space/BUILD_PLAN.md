@@ -312,3 +312,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Source cladding 4 tests: low/high UV and geometry identity, exact outside pixels/depth/draw counters, actual lazy shared atlas load, failure retry/disposal. New artwork only independently authored XH station pressure/hall sections. No raw supplied asset redistribution. Same-scene benchmark 320px +3.23 ms, 480px +1.08 ms, 640px −0.10 ms; no speedup claim.
 - [x] Actual source matrix path: 120 exterior frames hidden cockpit matrix updates 29,520→0 and hatch 1,440→0; 35 FPP frames hidden shell 5,145→0; three 480×330 images exact, collision/governing state/owner and grip/door pose unchanged.
 - [ ] Live direct/canonical .55.25 Earth route near Mars + TPP speed/range/controls, actual NAV measurements and source cladding, mobile landscape fit. Genuine remote surfaces and complete browser game remain unfinished.
+
+### 0.10.55.26 qualification
+- [x] Actual .55.25 live reproduced TPP SPACE CHART hidden by CSS specificity, stale local altitude/progress and 0.433/300 rounded to 1 s. Scoped CSS and exact arithmetic source tests pass; live visual verification pending this deployment.
+- [x] Actual game station contact stress tests on unchanged guard: prior 27 hold/release entries over 4s, 0.209316 km creep, 11.0104 km false accumulated displacement, 6824.41 m local drift; corrected one contact entry, zero creep/accumulated/local drift over 4s at 1/120, 1/60, 1/30 and 0.1s steps. Manual steering, tangent/outward movement, V, pause/restore, owner and dock anchor preserved; prior free-flight 1×/10× accepted movement unchanged. No operational aerospace guidance.
+- [ ] Verify exact public .55.26 exterior controls/chart + precision calculator, then further performance on target hardware. One .55.25 initial generic native-module startup error recovered and second fresh start passed; root cause not established.
+
+- [x] Native module diagnostics preserve cause/phase and existing recovery; no forced reload or new network fetch. Fresh .55.25 retry succeeded, subsequent cold mission passed; cause still unconfirmed.
+- [ ] Manual chase camera turning visual and optional manual long-range game pace: user latest reports static view under A/D; investigate end-to-end, not addressed by this polish release.

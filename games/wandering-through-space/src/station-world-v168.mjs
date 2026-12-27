@@ -3,6 +3,7 @@ import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {validFlight,startFlight,heading,point,release} from './navigation-flight-v160.mjs';
 import {recordMotion} from './flight-plan-v166.mjs';
+import {astraApproach} from './astra-pilot-state-v127.mjs';
 import {firstEncounter} from './flight-clearance-v163.mjs';
 import {createSpaceView,SPACE_BODY_IDS} from './space-view-v168.mjs';
 import {PLANET_ASSET_IDS,loadPlanetModule} from './planetary-assets-v168.mjs';
@@ -14,15 +15,35 @@ export function stationStepSnapshot(w){
  if(!w.activeAstra?.()||w.overlay)return null;const f=stationFlight(w.m);if(f.route)return null;
  return {position:w.m.astraFlight.positionM.slice(),basis:attitude(f).multiply(localRotation(w.m).invert()),locked:!!f.lock};
 }
+// Restore the accepted game-local displacement and attached docked craft
+// together. The original Surveyor surface-return anchor never changes.
+function acceptLocalStop(m,before,acceptedKm){
+ const q=m.astraFlight,local=new T.Vector3(...acceptedKm).applyQuaternion(before.basis.clone().invert()).multiplyScalar(1000);
+ q.positionM=before.position.map((n,i)=>n+local.getComponent(i));q.velocityGameMps=[0,0,0];q.cruiseHold=false;
+ if(m.manualSpace){m.manualSpace.positionM=astraApproach(m);m.manualSpace.velocityGameMps=[0,0,0];m.spaceTravel.altitudeM=m.manualSpace.positionM[1];}
+}
 export function finishStationStep(w,before,dt,input){
  if(!before||!(dt>0))return;const m=w.m,f=stationFlight(m),q=m.astraFlight;
  const delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001).applyQuaternion(before.basis);
  const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
+ // Hold the existing fictional contact boundary until actual game displacement
+ // is outward or tangent. Steering continues even while translation is blocked.
+ const contact=Array.isArray(f.offset)&&f.clearanceBody&&(
+  f.phase==='Clearance hold'&&f.clearanceBody===f.lock||
+  f.phase==='Manual'&&!f.lock&&q.cruiseHold);
+ if(contact&&(delta.lengthSq()<1e-16||delta.dot(new T.Vector3(...f.offset).normalize())< -1e-9)){
+  acceptLocalStop(m,before,[0,0,0]);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
+  if(manual)recordMotion(f,f.position,f.position,dt,'manual');
+  point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());return;
+ }
  if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];return;}
  if(delta.lengthSq()<1e-16&&!manual)return;if(f.lock||f.route)release(f);
  const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>gameBodyCenter(f,id,now),hit=firstEncounter(start,next,BODIES,get);
- if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';q.velocityGameMps=[0,0,0];q.cruiseHold=false;}
- else{f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
+ if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';const accepted=f.position.map((n,i)=>n-start[i]);
+  // Legacy source overlap recovery can exceed the requested local step.
+  // Never propagate that existing world-space correction into dock geometry.
+  acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0]);}
+ else{if(contact)delete f.clearanceBody;f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
  recordMotion(f,start,f.position,dt,'manual');
  point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());
 }

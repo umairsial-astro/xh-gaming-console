@@ -19,7 +19,7 @@ export function gameFlightMeasurements(f,body,centre,plan){
   accepted:r?.last?r.last.km/r.last.seconds:null,manual:{...(r?.manual||{km:0,seconds:0})},autopilot:{...(r?.autopilot||{km:0,seconds:0})},rate,ideal,planRemainingKm:finite(plan?.remainingKm)?plan.remainingKm:null,covered:finite(f?.coveredKm)?f.coveredKm:null};
 }
 export function gameMeasurementLines(m,{etaLabel}={}){
- const kilometers=n=>num(n,3)+' km', speed=n=>num(n,6)+' km/s',duration=n=>etaLabel?etaLabel(n):num(n,2)+' s';
+ const kilometers=n=>num(n,3)+' km', speed=n=>num(n,6)+' km/s',duration=n=>!finite(n)||n<0?'—':(n>0&&n<.000001?n.toExponential(4):num(n,6))+' s'+(n>=60&&etaLabel?' (≈ '+etaLabel(n)+')':'');
  return [
   'Game observer XYZ · heliocentric ecliptic km: '+(m.xyz?m.xyz.map(n=>num(n,3)).join(' / '):'—'),
   (m.bodyName||'Selected body')+' centre XYZ · km: '+(m.centre?m.centre.map(n=>num(n,3)).join(' / '):'—'),

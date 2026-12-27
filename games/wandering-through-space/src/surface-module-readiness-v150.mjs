@@ -11,13 +11,30 @@ function resolveStartupNames(names,base,doc){
 export function startupModuleURLs(base=import.meta.url,doc=globalThis.document){return resolveStartupNames(STARTUP,base,doc);}
 export function astraStartupURL(base=import.meta.url,doc=globalThis.document){return resolveStartupNames([ASTRA_START],base,doc)[0];}
 const nativeMessage='The game renderer could not initialize in this tab. A browser may retain a failed module until a fresh page load.';
+// Native import rejection is not necessarily a renderer or model failure.
+// Retain a bounded, explicit console diagnostic instead of relying on
+// developer tools to serialize Error.cause (which some clients omit).
+function safeDiagnosticText(value,limit=240){
+ return String(value??'').replace(/(?:https?|file):\/\/[^\s"'<>]+/gi,raw=>{try{const u=new URL(raw),leaf=u.pathname.split('/').filter(Boolean).at(-1)||'',rev=u.searchParams.get('rev');return leaf+(rev&&/^\d[\d.]{0,30}$/.test(rev)?'?rev='+rev:'');}catch{return '[module URL]';}}).replace(/\s+/g,' ').trim().slice(0,limit);
+}
+function nativeFailure(phase,url,cause){
+ const e=new StartupError('native-module',nativeMessage,cause);e.diagnostic={phase,entry:safeDiagnosticText(url?.href||'',120),causeType:safeDiagnosticText(cause?.name||'Error',40),detail:safeDiagnosticText(cause?.message||cause)};
+ return e;
+}
+export function startupDiagnostic(error){
+ const d=error?.diagnostic;if(d)return [d.phase,d.entry,d.causeType,d.detail].filter(Boolean).join(' | ');
+ const cause=error?.cause||error;
+ return [error?.kind,safeDiagnosticText(cause?.name||'Error',40),safeDiagnosticText(cause?.message||cause)].filter(Boolean).join(' | ');
+}
 const cancelled=()=>new StartupError('cancelled','Startup cancelled.');
 export function createSurfaceModuleLoader({fetchImpl=globalThis.fetch,importImpl=url=>import(url),urls=startupModuleURLs(),astraURL=astraStartupURL(urls[0]||import.meta.url),probe=urls[0]?.protocol==='https:'||urls[0]?.protocol==='http:'}={}){
- let loaded=null,basePending=null,baseFailure=false,astra=null,astraPending=null,astraFailure=false;
+ let loaded=null,basePending=null,baseFailure=null,astra=null,astraPending=null,astraFailure=null;
+ const importChecked=async(url,phase)=>{try{return await importImpl(url.href);}catch(cause){throw nativeFailure(phase,url,cause);}};
  return async function load({stillCurrent=()=>true,signal,prepareAstra=false}={}){
   const check=()=>{if(!stillCurrent()||signal?.aborted)throw cancelled();};
   check();
-  if(!loaded&&baseFailure||prepareAstra&&!astra&&astraFailure)throw new StartupError('native-module','The browser retained a failed game code import in this tab.');
+  if(!loaded&&baseFailure)throw baseFailure;
+  if(prepareAstra&&!astra&&astraFailure)throw astraFailure;
   // The separately imported New Game initializer is mandatory only for a
   // pending fresh Astra start. Probe it before any native import can cache
   // a transient fetch failure, including when the base world is already warm.
@@ -36,21 +53,22 @@ export function createSurfaceModuleLoader({fetchImpl=globalThis.fetch,importImpl
   // native promise when pause/rotation starts a fresh request; stale callers
   // still cannot attach a world. Failed native imports remain reload-only.
   if(!loaded){
-   if(baseFailure)throw new StartupError('native-module','The browser retained a failed game code import in this tab.');
+   if(baseFailure)throw baseFailure;
    if(!basePending)basePending=(async()=>{try{
-    const [surface,sourceLifecycle]=await Promise.all([importImpl(urls[0].href),importImpl(urls.at(-1).href)]);
-    if(typeof surface.SurfaceWorld!=='function'||typeof sourceLifecycle.prepareMola16Mission!=='function')throw new Error('Startup module exports unavailable');
+    const [surface,sourceLifecycle]=await Promise.all([importChecked(urls[0],'surface-runtime-import'),importChecked(urls.at(-1),'source-lifecycle-import')]);
+    if(typeof surface?.SurfaceWorld!=='function')throw nativeFailure('surface-runtime-exports',urls[0],Error('SurfaceWorld export unavailable'));
+    if(typeof sourceLifecycle?.prepareMola16Mission!=='function')throw nativeFailure('source-lifecycle-exports',urls.at(-1),Error('prepareMola16Mission export unavailable'));
     return loaded={SurfaceWorld:surface.SurfaceWorld,sourceLifecycle};
-   }catch(e){baseFailure=true;throw new StartupError('native-module',nativeMessage,e);}finally{basePending=null;}})();
+   }catch(e){baseFailure=e?.kind==='native-module'?e:nativeFailure('surface-startup',urls[0],e);throw baseFailure;}finally{basePending=null;}})();
    await basePending;
   }
   check();
   if(prepareAstra&&!astra){
-   if(astraFailure)throw new StartupError('native-module','The browser retained a failed new-mission initializer in this tab.');
+   if(astraFailure)throw astraFailure;
    if(!astraPending)astraPending=(async()=>{try{
-    const result=await importImpl(astraURL.href);if(typeof result.initializeAstraStart!=='function')throw new Error('New mission initializer export unavailable');
+    const result=await importChecked(astraURL,'astra-initializer-import');if(typeof result?.initializeAstraStart!=='function')throw nativeFailure('astra-initializer-exports',astraURL,Error('initializeAstraStart export unavailable'));
     return astra=result.initializeAstraStart;
-   }catch(e){astraFailure=true;throw new StartupError('native-module',nativeMessage,e);}finally{astraPending=null;}})();
+   }catch(e){astraFailure=e?.kind==='native-module'?e:nativeFailure('astra-startup',astraURL,e);throw astraFailure;}finally{astraPending=null;}})();
    await astraPending;
   }
   check();return prepareAstra?{...loaded,initializeAstraStart:astra}:loaded;
