@@ -258,3 +258,10 @@ Fresh missions use NASA/JPL Horizons dated snapshots for Phobos and Deimos, in a
 
 ### 0.10.55.16 · Dated Galilean moon positions
 Fresh missions now include dated NASA/JPL Horizons geometric centre snapshots for Io, Europa, Ganymede and Callisto, relative to Jupiter (2026-12-26 to 2027-01-02 UTC). Exact source centres are shared by reference radar and sky render, with physical angular radii. Earlier modes, existing routes and Mars-moon sources remain unchanged. Data are dated reference geometry, not contemporary weather, optical texture, or operational navigation. The source link identifies the actual underlying pack.
+
+### 0.10.55.17 · Dated outer moon positions
+Fresh missions include NASA/JPL Horizons source-referenced Titan, Enceladus and Triton centres relative to their host planets for the same 2026-12-26 to 2027-01-02 UTC date range. Earlier reference modes, saved routes, Mars-moon and Galilean datasets are unchanged. This is dated geometric reference, not a live observation or a source reconstruction of the bodies' weather and appearance.
+
+This build also adds two optional historical Neptune OPAL maps from MAST HST data observed 5–6 Nov 2018 (calibrated reflected-light RGB and archive contrast). Only source-backed latitudes are rendered; uncovered latitudes are explicitly masked. The continuous reconstructed in-game globe remains distinct. The maps are loaded on selection, and show observations rather than present weather.
+
+Surveyor's ground-to-local-space manual handoff reuses the exact loaded native cockpit rather than initiating another source fetch. Its rendering transform and lighting restore on return; source assets and mission controls remain unchanged.

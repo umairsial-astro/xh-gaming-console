@@ -258,3 +258,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.16 qualification
 - Galilean source: 2,020 retained exact nodes, 2,016 independently withheld midpoint checks. Largest interpolation residuals: Io 6.725 m, Europa 0.686 m, Ganymede 0.099 m, Callisto 0.059 m (not absolute ephemeris accuracy).
 - Fresh source snapshot and radar/sky use same centers; original game catalogue approximated orbital phase with large positional discrepancy. All previous saved modes and valid active route bytes preserved.
+
+### 0.10.55.17 qualification
+- Saturn sat441l and Neptune nep098_merged: 1515 exact retained reference nodes, 1512 independent midpoint checks; maxima Titan 0.041 m, Enceladus 10.588 m, Triton 0.053 m (midpoint residuals, not physical accuracy).
+- Fresh game radar and native station sky consistent in the same source-centre reference. All older dated modes and active route bytes preserved.
+- Optional Neptune MAST OPAL historical maps verified native CPU source first frames and orientation, missing-data coverage, repeated switching/disposal, source failure without substitution and default gameplay separation. Source credits/manifest updated; no current weather assertion.
+- Native cockpit reuse on first manual handoff, same actual LOD2 source GLB, no duplicate request, FPP/TPP and return, repeated departure, pending-load and disposal paths. Active inherited scene/sync chain checked, no ground source allocation during saved manual-space startup. Source geometry verified; native CPU test substitutes only embedded PNG decoding.

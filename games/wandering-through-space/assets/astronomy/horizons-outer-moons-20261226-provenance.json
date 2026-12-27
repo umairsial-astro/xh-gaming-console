@@ -1,0 +1,63 @@
+{
+  "schema": "xh-horizons-outer-moons-v182",
+  "source": "NASA/JPL Horizons API v1.2 \u00b7 sat441l and nep098_merged",
+  "sourceDocs": "https://ssd.jpl.nasa.gov/horizons/",
+  "license": "Public domain per JPL SSD FAQ; no agency endorsement",
+  "frame": "Geometric parent body centre (Saturn 699 / Neptune 899); Ecliptic of J2000.0 ICRF; km and km/s",
+  "startMs": 1798243200000,
+  "endMs": 1798848000000,
+  "utcToTdbApproxSec": 69.184,
+  "nodeSeconds": 1200,
+  "count": 505,
+  "holdoutMetrics": {
+    "titan": {
+      "count": 504,
+      "max3dKm": 4.0942183939973884e-05,
+      "rms3dKm": 3.341154076330915e-06
+    },
+    "enceladus": {
+      "count": 504,
+      "max3dKm": 0.010588415323106467,
+      "rms3dKm": 0.010197637107534015
+    },
+    "triton": {
+      "count": 504,
+      "max3dKm": 5.3142870339582915e-05,
+      "rms3dKm": 4.492381758574791e-05
+    }
+  },
+  "products": {
+    "titan": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27606%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40699%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Titan (606)                     {source: sat441l}",
+      "sourceCenter": "Saturn (699)                    {source: sat441l}",
+      "rawSha256": "05a422c178ff9994d759dfa075c2b5b9791f1d5fe19ed5651d0596d47561e573",
+      "nodeSha256": "03a83c13c2ea5329d5e789583097896a94a8822d9d11f88b569aef4995408630",
+      "holdoutSha256": "8f7385a24356317ac70e99d5ffce57b8668ca99d261bd6f0ccd8416e24acae99"
+    },
+    "enceladus": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27602%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40699%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Enceladus (602)                 {source: sat441l}",
+      "sourceCenter": "Saturn (699)                    {source: sat441l}",
+      "rawSha256": "48059d830446c20f7ea1abd6a629f8ccdaf543eba01af132f72f32c10ae9ef4b",
+      "nodeSha256": "9bb85697a0634bcf6726df83df7f2f7bc3889725b3d5a12c94a290c4968d3504",
+      "holdoutSha256": "633de01fc07c04e3d9018779f1ebd4040405578ea8d848e7620e0d0d67de775a"
+    },
+    "triton": {
+      "query": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27801%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&CENTER=%27500%40899%27&START_TIME=%27JD2461400.500800740905%27&STOP_TIME=%27JD2461407.500800740905%27&STEP_SIZE=%2710+m%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "sourceTarget": "Triton (801)                    {source: nep098_merged}",
+      "sourceCenter": "Neptune (899)                   {source: nep098_merged}",
+      "rawSha256": "2ea9fff6ea2ff3408ee3888f3bd5bd3f606300394386eddca4822da65aebc296",
+      "nodeSha256": "ef6a457dddd678480dc1a12b42783fc696771a6d7f703d3217102e7b259e19cd",
+      "holdoutSha256": "1b7a32d8b80e15128f006c70b45135aa45fa7b67ef1d2a5577ee3884ac8c85a8"
+    }
+  },
+  "assetSHA256": "83a8bab45c06d90cb3f9e1e5a5c0f7b5a7c6a67d080f13bc86587fd4e0c78733",
+  "limitations": [
+    "Relative parent-centred modeled geometric Cartesian positions, not instantaneous observed images or apparent sky (no light-time/aberration).",
+    "UTC-to-TDB +69.184 s approximation; periodic TDB-TT variation not represented.",
+    "Ten-minute source values at withheld nodes independent of fitted 20-minute interpolation; worst tested relative midpoint deviation only, not absolute modeled orbit uncertainty or all-times bound.",
+    "Outside declared date coverage return null, not extrapolation. Existing game saved source modes remain unchanged.",
+    "For heliocentric reference combine with independently dated Saturn or Neptune center from existing v176 asset; moon relative errors and parent separately tested center interpolation deviation have different meaning."
+  ]
+}

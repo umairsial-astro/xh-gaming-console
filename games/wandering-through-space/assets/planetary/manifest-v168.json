@@ -1242,6 +1242,20 @@
           "bytes": 60530,
           "meaning": "Fixed historical Webb assigned-color near-infrared photograph; no global texture or live weather"
         },
+        "historicalOpalObservation": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/opal-neptune-2018c-observed.png",
+            "bytes": 58745
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/opal-neptune-2018c-contrast.png",
+            "bytes": 101889
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/opal-neptune-2018c-coverage.png",
+            "bytes": 173
+          }
+        ],
         "editableSources": [
           {
             "path": "games/wandering-through-space/assets/planetary/neptune/neptune.blend",
@@ -1249,6 +1263,10 @@
           }
         ],
         "records": [
+          {
+            "path": "games/wandering-through-space/assets/planetary/neptune/PROVENANCE-opal-neptune-2018c.json",
+            "bytes": 4245
+          },
           {
             "path": "games/wandering-through-space/assets/planetary/neptune/PROVENANCE-webb-observation.json",
             "bytes": 1472
@@ -1307,6 +1325,11 @@
         }
       ],
       "primaryReferences": [
+        {
+          "title": "Hubble OPAL Neptune Cycle 25 rotation C",
+          "url": "https://archive.stsci.edu/hlsp/opal/opal-neptune-cycle-25",
+          "role": "Optional historical measured source-map globe, conservative complete color band; independent of reconstructed gameplay globe."
+        },
         {
           "title": "Historical Webb NIRCam fixed observation",
           "url": "https://science.nasa.gov/asset/webb/neptune-close-up-nircam/",

@@ -1,0 +1,93 @@
+{
+  "source": "HST OPAL, PI Simon GO13937, NASA/ESA/STScI/AURA",
+  "doi": "https://doi.org/10.17909/T9G593",
+  "archive": "https://archive.stsci.edu/hlsp/opal/opal-neptune-cycle-25",
+  "license": "https://archive.stsci.edu/hlsp/opal \u00b7 CC BY 4.0",
+  "observed": "2018-11-05 18:16 to 2018-11-06 09:13 UT (rotation C per README)",
+  "readme": "https://archive.stsci.edu/hlsps/opal/cycle25/neptune/hlsp_opal_hst_wfc3-uvis_neptune-2018_all_v2_readme.txt",
+  "retrievalBase": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle25/neptune/",
+  "sourceGrid": [
+    721,
+    361
+  ],
+  "sourcePostingDegrees": 0.5,
+  "sourceOversamplesData": true,
+  "sourceCoordinates": "planetographic latitude north +90 to south -90; west longitude 360 decreasing to 0; both longitude endpoints included, west/east reference meridian not tied to game epoch",
+  "sourceMinnaertCorrection": {
+    "F467M": 0.88,
+    "F547M": 0.8,
+    "F657N": 0.5
+  },
+  "files": [
+    {
+      "filter": "F657N",
+      "scaleToIF": 0.00414,
+      "file": "hlsp_opal_hst_wfc3-uvis_neptune-2018c_f657n_v1_globalmap.fits",
+      "sha256": "884d0216ce293bce327752d942f3acf2f4f08543a031ed61f8b65a3fd7ec2a1a",
+      "bytes": 1045440
+    },
+    {
+      "filter": "F547M",
+      "scaleToIF": 0.00256,
+      "file": "hlsp_opal_hst_wfc3-uvis_neptune-2018c_f547m_v1_globalmap.fits",
+      "sha256": "b129dc2c786b88fc49ea1d1154b092ee9da6ad31f0f362886adca4022e93863e",
+      "bytes": 1045440
+    },
+    {
+      "filter": "F467M",
+      "scaleToIF": 0.0049,
+      "file": "hlsp_opal_hst_wfc3-uvis_neptune-2018c_f467m_v1_globalmap.fits",
+      "sha256": "03fac21854312f7edb7d83df72f3f7a9975b1d771c04ee6f86deaa975c8f2edf",
+      "bytes": 1045440
+    }
+  ],
+  "rawAll3PositiveGridFraction": 0.8440416319285695,
+  "conservativeRetainedPlanetographicLatitudeDegrees": [
+    -90,
+    30
+  ],
+  "retainedApproxSphereAreaFraction": 0.75,
+  "outputGrid": [
+    720,
+    360
+  ],
+  "outputUV": "standard sphere eastward U, north-at-top source file; parametric latitude beta converted to planetographic phi=atan2(a sin beta,b cos beta), a=24764 km,b=24341 km; bilinear sampling strictly within complete source band, duplicate longitude endpoint not used as extra texels",
+  "displayColor": "three source reflectance I/F bands R=F657N, G=F547M, B=F467M; common sRGB transfer, clipping I/F to 0\u20131; approximate three-band visible colors, not calibrated colorimetry or exact naked-eye brightness",
+  "maskRGB": [
+    31,
+    37,
+    43
+  ],
+  "maskMeaning": "Northern latitude above +30 degrees withheld conservatively because source coverage/fringing varies. Dark slate is unobserved or excluded, not cloud/weather/physical night. No invented cloud beyond retained source region.",
+  "outputValidGridFraction": 0.6638888888888889,
+  "sourceIFMedianLinearRGB": [
+    0.24031507324218748,
+    0.5421646484375,
+    0.741601496887207
+  ],
+  "clippedValidChannels": 0,
+  "outputFiles": [
+    {
+      "file": "opal-neptune-2018c-observed.png",
+      "bytes": 58745,
+      "sha256": "3b1da4695b34b8408812d5ea023b0f757b88a25819495ba2307d7fb1efac438d"
+    },
+    {
+      "file": "opal-neptune-2018c-contrast.png",
+      "bytes": 101889,
+      "sha256": "39e84be529817eac9434b49aac12998e8ebcae3d9187b8b877c9b4cd1b77c755"
+    },
+    {
+      "file": "opal-neptune-2018c-coverage.png",
+      "bytes": 173,
+      "sha256": "28cb83bd354a8387460e5cfe70e7b12f5bef5ec140c0de23b9a46870dad063c7"
+    }
+  ],
+  "acknowledgement": "This work used data acquired from the NASA/ESA HST Space Telescope, associated with OPAL program (PI: Simon, GO13937), and archived by the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS 5-26555. All maps are available at http://dx.doi.org/10.17909/T9G593.",
+  "contrastSource": {
+    "file": "hlsp_opal_hst_wfc3-uvis_neptune-2018c_f467m-f547m-f657n_v1_globalmap.tif",
+    "sha256": "f1fc83d6184541730e90a671d81de8bb94dc1f21fdf047516043389c62513a86",
+    "bytes": 789880,
+    "meaning": "Official OPAL RGB contrast-enhanced preview, decoded display RGB, same parametric UV resampling and conservative mask as I/F mode; no new contrast generation or naked-eye color claim."
+  }
+}
