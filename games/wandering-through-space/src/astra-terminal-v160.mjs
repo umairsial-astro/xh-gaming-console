@@ -45,5 +45,5 @@ export function advanceCourse(w,input,dt){
  }
  const now=Date.now();
  step(f,dt,id=>positionKm(id,now),none);
- if(inTransit&&f.lock)w.onNotice('Flight computer · '+lookup(f.target).name+' · Station keeping');
+ if(inTransit&&f.lock)w.onNotice('Flight computer · '+lookup(f.target).name+' · '+f.phase);
 }

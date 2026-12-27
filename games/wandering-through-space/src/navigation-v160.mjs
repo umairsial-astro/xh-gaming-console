@@ -104,7 +104,9 @@ export function openNavigation({mission,onClose}){
   renderer.render(scene,camera);
   }else chart(canvas,rows,f);
   const b=body(f.target);
-  $('state').textContent=b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'');
+  $('state').textContent=f.phase==='Clearance hold'
+   ?b.name+' · Clearance hold · S to reverse'
+   :b.name+' · '+f.phase+' · '+dist(Math.hypot(...f.velocity))+'/s'+(f.route?' · '+Math.ceil(f.route.duration-f.route.t)+'s':'');
   root.querySelector('progress').value=f.route?f.route.t/f.route.duration:f.lock?1:0;
   $('range').textContent='Range '+dist(selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
