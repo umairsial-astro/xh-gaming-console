@@ -37,3 +37,7 @@ The [NASA Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonf
 - [USGS LOLA–Kaguya merged DEM 59 m](https://astrogeology.usgs.gov/search/map/moon_lro_lola_selene_kaguya_tc_dem_merge_60n60s_59m): covers 60°S–60°N. The higher-resolution catalogue product was not downloaded or claimed to exist in this asset pack.
 
 Research checked 27 December 2026. Reference pages describe measurements and products with their own observation dates; the environment is not live.
+
+### Registered local survey game grid
+
+The shared Moon surface survey reads the existing source and export manifests on demand. It validates the unchanged native Moon_Apollo11_Measured_Terrain geometry, source axes and north-up optical coordinates, and converts its existing translated game X/Z into the declared lunar spherical equirectangular source projection (radius 1,737,400 m, 1° standard parallel, 180° central meridian, projected center −4,745,702 m E / 20,440 m N). The map and HUD display the resulting four-decimal game-grid latitude/longitude, with approximately 3 m display increments, not accuracy or real player location. The published vertical relative LE 0.77 m and LOLA RMS 1.81 m pertain to the source, not horizontal accuracy. Source posting 2 m; mesh spacing 4 m. No exact historical hardware marker or present conditions inferred. The existing rendered mesh, recenter, sampled collision and representative solar context remain unchanged. Registration is omitted if the manifests or visible source mesh fail validation.

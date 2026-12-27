@@ -65,4 +65,37 @@ export async function loadTerrainSampler({fetchImpl=globalThis.fetch}={}){
  const read=async url=>{const r=await fetchImpl(url);if(!r.ok)throw new Error('Moon terrain source unavailable: '+r.status);return r;};
  const [m,h]=await Promise.all([read(profile.terrainSourceManifestUrl).then(r=>r.json()),read(profile.terrainHeightUrl).then(r=>r.arrayBuffer())]);return createTerrainSampler(m,h);
 }
+/** Register the existing geometry without replacing collision, recenter,
+ * terrain rendering or representative solar context. */
+export function registerApolloGrid(field,root,meta,exportMeta){
+ const dem=meta?.sourceDEM,opt=meta?.sourceOptical,center=meta?.centerProjected,grid=meta?.grid;
+ const close=(a,b,t=1e-6)=>Number.isFinite(a)&&Math.abs(a-b)<=t;
+ const projection=q=>typeof q==='string'&&/SPHEROID\["[^"]+",1737400,0\]/i.test(q)&&q.includes('PARAMETER["standard_parallel_1",1]')&&q.includes('PARAMETER["central_meridian",180]')&&q.includes('PARAMETER["false_easting",0]')&&q.includes('PARAMETER["false_northing",0]');
+ const same=(a,b,t=1e-6)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>close(v,b[i],t));
+ if(meta?.id!=='moon-apollo11-reference'||!same(center,[-4745702,20440])||!same(grid,[256,256])||meta.sampleM!==2||meta.extentM!==512||!close(meta.datumElevationM,-1927.4634704934294)||
+ !projection(dem?.sourceProjection)||!projection(opt?.sourceProjection)||!same(dem.sourceWindow,[1398,8400,256,256])||!same(opt.sourceWindow,[1398,8400,256,256])||!same(dem.projectedBounds,[-4745958,20696,-4745446,20184],.00001)||!same(opt.projectedBounds,[-4745958,20696,-4745446,20184],.00001)||
+ !same(meta.heightBoundsRelativeM,[-256,-256,256,256],.00001)||!same(meta.orthoBoundsRelativeM,[-256,-256,256,256],.00001)||meta.files?.['height.bin']?.sha256!=='6460495824c7e90ce5dec33836843e81d093983e4a987ade3f95092c9b6784f2'||
+ exportMeta?.upAxis!=='Y'||exportMeta.xDirection!=='east'||exportMeta.zDirection!=='south'||exportMeta.units!=='metres'||!same(exportMeta.boundsM,[-256,-256,256,256],.00001)||!same(exportMeta.visualGrid,[129,129])||exportMeta.visualPostingM!==4||exportMeta.sourcePostingM!==2||!close(exportMeta.datumElevationM,meta.datumElevationM))throw Error('Apollo source registration metadata mismatch');
+ const mesh=root?.getObjectByName?.('Moon_Apollo11_Measured_Terrain'),geo=mesh?.geometry,pos=geo?.attributes?.position,uv=geo?.attributes?.uv,mat=mesh?.matrixWorld?.elements;
+ if(!pos||pos.count!==129*129||uv?.count!==pos.count||geo.index?.count!==128*128*6||!close(mesh.userData?.datumElevationM,meta.datumElevationM)||mesh.userData?.visualPostingM!==4||mesh.userData?.sourcePostingM!==2||!mat)throw Error('Apollo source mesh mismatch');
+ // The existing root was translated only; derive the actual model origin.
+ const linear=[1,0,0,0,0,1,0,0,0,0,1,0];
+ if(!linear.every((n,i)=>close(mat[i],n,1e-7))||!close(mat[15],1)||![mat[12],mat[13],mat[14]].every(Number.isFinite))throw Error('Apollo source coordinate axes changed');
+ const ox=mat[12],oz=mat[14],ry=mat[13];
+ if(!Array.isArray(exportMeta.heightRangeRelativeM)||!close(field.bounds.min.x,ox-256,.00001)||!close(field.bounds.max.x,ox+256,.00001)||!close(field.bounds.min.z,oz-256,.00001)||!close(field.bounds.max.z,oz+256,.00001)||!close(field.bounds.min.y,ry+exportMeta.heightRangeRelativeM[0],.00001)||!close(field.bounds.max.y,ry+exportMeta.heightRangeRelativeM[1],.00001))throw Error('Apollo visible footprint mismatch');
+ for(let i=0;i<pos.count;i++){const x=pos.getX(i),z=pos.getZ(i);if(x< -256.00001||x>256.00001||z< -256.00001||z>256.00001||!close(uv.getX(i),(x+256)/512,1e-6)||!close(uv.getY(i),(z+256)/512,1e-6))throw Error('Apollo optical grid orientation mismatch');}
+ const R=1737400,deg=180/Math.PI,cos=Math.cos(Math.PI/180);
+ const geoAt=(x,z)=>{if(!Number.isFinite(x)||!Number.isFinite(z)||x<field.bounds.min.x||x>field.bounds.max.x||z<field.bounds.min.z||z>field.bounds.max.z)return null;return {latitudeDeg:(center[1]-(z-oz))/R*deg,longitudeDeg:180+(center[0]+x-ox)/(R*cos)*deg};};
+ const origin=geoAt(ox,oz);if(!same([origin.longitudeDeg,origin.latitudeDeg],dem.centerLonLat,1e-9)||!same([origin.longitudeDeg,origin.latitudeDeg],opt.centerLonLat,1e-9))throw Error('Apollo source center mismatch');
+ const coordinateText=(x,z)=>{const q=geoAt(x,z);return q?Math.abs(q.latitudeDeg).toFixed(4)+'°'+(q.latitudeDeg<0?'S':'N')+' / '+Math.abs(q.longitudeDeg).toFixed(4)+'°'+(q.longitudeDeg<0?'W':'E'):null;};
+ // measuredSourceValidated activates a different source-clock path; do not
+ // set it on this unchanged legacy collision field.
+ Object.assign(field,{geographicSourceValidated:true,geoAt,coordinateText,coordinatePrecision:4,siteName:'Apollo 11 source region',sourceEpoch:'2011 NAC source',sourceLabel:'LROC Apollo 11 · 2 m source / 4 m visible mesh',mapSourceLabel:'2 m source posting · 4 m visible mesh',coordinateTitle:'LROC registered game grid, four decimals (about 3 m display increment), not real position accuracy. Published relative vertical LE 0.77 m; LOLA RMS 1.81 m. Not exact hardware or current conditions.',environmentLabel:'vacuum approximation; representative regolith thermal scenario'});
+ return true;
+}
+export async function registerSurveyField({root,field,fetchImpl=globalThis.fetch}={}){
+ const read=async url=>{const r=await fetchImpl(url);if(!r.ok)throw Error('Apollo registration metadata unavailable');return r.json();};
+ const [meta,exportMeta]=await Promise.all([read(profile.terrainSourceManifestUrl),read(profile.terrainManifestUrl)]);
+ return registerApolloGrid(field,root,meta,exportMeta);
+}
 export default profile;

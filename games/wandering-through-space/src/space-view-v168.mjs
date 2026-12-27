@@ -1,6 +1,7 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {acquireEnceladusOuterMap,enceladusOuterVisualStatus,shouldLoadEnceladusOuter} from './enceladus-orbital-v186.mjs';
+import {acquireGanymedeOuterMap,ganymedeOuterVisualStatus,shouldLoadGanymedeOuter} from './ganymede-orbital-v189.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 
 // Camera-independent astronomy. Positions use the game's heliocentric J2000
@@ -170,7 +171,7 @@ const fragmentShader=`
  * accepts extracted/uploaded equirectangular maps or Three Texture objects.
  * GLB geometry is handled by the planet/station asset modules, not this sky.
  */
-export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true,enceladusTextureLoader=null}={}){
+export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true,streamingAssets=false,textureLoader=null,enceladusTextureLoader=null,ganymedeTextureLoader=null}={}){
  if(!scene?.isScene||!camera?.isCamera)throw new TypeError('Space view needs a Three scene and camera');
  const previous={background:scene.background,fog:scene.fog};
  const background=new T.Color(0x000000);scene.background=background;scene.fog=null;
@@ -179,7 +180,8 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;
  const records=new Map(),textureCache=new Map(),ownedTextures=new Set([white]);
  let disposed=false,lastSamples=[],lastError=null;
- const loader=typeof document==='undefined'?null:new T.TextureLoader();
+ const loader=textureLoader||(typeof document==='undefined'?null:new T.TextureLoader());
+ const streamJobs=new Set();let requests=0,evictions=0,lastDemandMs=0;const STREAM_GRACE_MS=20000,STREAM_CONCURRENT=2;
  const vector=new T.Vector3(),cameraQ=new T.Quaternion(),cameraInverse=new T.Quaternion(),basisQ=new T.Quaternion();
  const bodyQ=new T.Quaternion(),spinQ=new T.Quaternion(),inverseBodyQ=new T.Quaternion(),matrix=new T.Matrix4();
  const localY=new T.Vector3(0,1,0),localZ=new T.Vector3(0,0,1);
@@ -210,17 +212,17 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    }
    fallback.visible=false;group.add(fallback);
   }
-  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0});
+  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0,ganymedeState:id==='ganymede'?'unrequested':null,ganymedeLease:null,ganymedeRetryAt:0});
  }
  function loadTexture(value){
   if(value?.isTexture)return Promise.resolve(value);
   if(typeof value!=='string'||!loader)return Promise.reject(new TypeError('Expected a texture URL or Three texture'));
   if(textureCache.has(value))return textureCache.get(value);
-  const p=new Promise((resolve,reject)=>{
+  requests++;const p=new Promise((resolve,reject)=>{
    const texture=loader.load(value,()=>{
     if(disposed){texture.dispose();reject(new Error('Space view disposed'));return;}
     texture.colorSpace=T.SRGBColorSpace;texture.wrapS=T.RepeatWrapping;texture.anisotropy=mobile?1:4;ownedTextures.add(texture);resolve(texture);
-   },undefined,()=>{texture.dispose();textureCache.delete(value);reject(new Error('Planet map unavailable: '+value));});
+   },undefined,()=>{texture.dispose();if(textureCache.get(value)===p)textureCache.delete(value);reject(new Error('Planet map unavailable: '+value));});
   });textureCache.set(value,p);return p;
  }
  function applyCassiniFallbackUV(r,active){
@@ -241,36 +243,109 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    uv.needsUpdate=true;mat.map=texture;mat.color.set(0xffffff);mat.opacity=1;mat.transparent=true;mat.depthWrite=false;mat.needsUpdate=true;
   }
  }
+ // Only station uses streamed textures; the public eager setPlanetAssets
+ // contract stays intact for existing analysis/tests and non-station scenes.
+ const textureFields=[['map','uMap','uHasMap'],['cloudMap','uCloudMap','uHasClouds'],['ringMap','uRingMap','uHasRingMap']];
+ function textureJobs(id,r,spec,version){
+  const jobs=[];
+   for(const [key,uniform,enabled] of textureFields){
+    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
+    if(!spec[key])continue;
+    jobs.push(loadTexture(spec[key]).then(texture=>{
+     if(disposed||r.assetVersion!==version)return false;
+     r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;if(!streamingAssets)r.error=null;
+     if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
+     if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
+     if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
+     return streamingAssets?true:undefined;
+    }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return streamingAssets?false:null;}));
+   }
+
+  return jobs;
+ }
+ function textureUrls(spec){return new Set(textureFields.map(([key])=>spec?.[key]).filter(x=>typeof x==='string'));}
+ function releaseURL(url,excluding){
+  // A source URL may be shared by map layers or records; dispose only the
+  // exact promise's texture when no currently loading/resident record uses it.
+  for(const r of records.values())if(r!==excluding&&(r.streamState==='loading'||r.streamState==='ready'||r.streamState==='retry')&&textureUrls(r.streamSpec).has(url))return;
+  const promise=textureCache.get(url);if(!promise)return;
+  textureCache.delete(url);promise.then(tex=>{if(ownedTextures.delete(tex))tex.dispose();}).catch(()=>{});
+ }
+ function clearTextureLayers(id,r){
+  for(const [key,uniform,enabled]of textureFields){r.uniforms[uniform].value=white;r.uniforms[enabled].value=0;
+   if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=null;mat.color.set(r.body.color||0xb6aca1);mat.needsUpdate=true;}
+   if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);
+   if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}
+  }
+ }
+ function retireStream(id,r){
+  if(r.streamState!=='loading'&&r.streamState!=='ready'&&r.streamState!=='retry')return false;
+  ++r.assetVersion;r.streamState='registered';clearTextureLayers(id,r);for(const url of textureUrls(r.streamSpec))releaseURL(url,r);evictions++;return true;
+ }
+ function startStream(id,r,now){
+  if(!loader||!r.streamSpec||r.streamState==='loading'||r.streamState==='ready'||now<(r.streamRetryAt||0)||streamJobs.size>=STREAM_CONCURRENT)return;
+  const version=r.assetVersion,spec=r.streamSpec;r.streamState='loading';r.error=null;
+  const pending=Promise.all(textureJobs(id,r,spec,version)).then(results=>{
+   if(disposed||r.assetVersion!==version)return;
+   // Failed source loads are explicitly retried while needed, not marked
+   // permanently generic. Successful parts retain their authentic source.
+   if(results.some(ok=>ok!==true)){r.streamState='retry';r.streamRetryAt=Math.max(lastDemandMs,now)+15000;}
+   else {r.streamState='ready';r.error=null;}
+  }).finally(()=>streamJobs.delete(pending));
+  streamJobs.add(pending);
+ }
  function setPlanetAssets(assets={}){
+  if(disposed)return Promise.resolve([]);
   const jobs=[];
   for(const [id,specInput] of Object.entries(assets)){
    const r=records.get(id);if(!r)continue;
-   const spec=typeof specInput==='string'||specInput?.isTexture?{map:specInput}:specInput||{},version=++r.assetVersion;
+   const spec=typeof specInput==='string'||specInput?.isTexture?{map:specInput}:specInput||{};
+   if(streamingAssets)retireStream(id,r);
+   const version=++r.assetVersion;
    if(Number.isFinite(spec.rotationOffsetDeg))r.uniforms.uOffset.value=spec.rotationOffsetDeg/360;
    if(Number.isFinite(spec.cloudOpacity))r.uniforms.uCloudOpacity.value=clamp(spec.cloudOpacity,0,1);
    if(Number.isFinite(spec.cloudWindMps))r.cloudWindMps=spec.cloudWindMps;
    if(spec.source)r.source=spec.source;
    if(spec.profile){const p=spec.profile,rows=planetRingRows(p);r.ringRows=rows;r.uniforms.uRingCount.value=rows.length;for(let i=0;i<32;i++)r.uniforms.uRingBands.value[i].set(...(rows[i]||[0,0,0]),0);if(rows.length)r.uniforms.uRingRange.value.set(Math.min(...rows.map(x=>x[0])),Math.max(...rows.map(x=>x[1])));if(r.fallback){for(const child of [...r.fallback.children])if(child!==r.fallback.userData.globe){child.removeFromParent();child.geometry?.dispose();child.material?.dispose();}for(const [a,b,opacity]of rows){const ring=new T.Mesh(new T.RingGeometry(a,b,64),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x302c28,transparent:true,opacity:Math.min(opacity,id==='saturn'?.65:1),side:T.DoubleSide,depthWrite:false}));ring.rotation.x=-Math.PI/2;r.fallback.add(ring);}}}
-   for(const [key,uniform,enabled] of [['map','uMap','uHasMap'],['cloudMap','uCloudMap','uHasClouds'],['ringMap','uRingMap','uHasRingMap']]){
-    if(spec[key]===null){r.uniforms[enabled].value=0;if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}continue;}
-    if(!spec[key])continue;
-    jobs.push(loadTexture(spec[key]).then(texture=>{
-     if(disposed||r.assetVersion!==version)return;
-     r.uniforms[uniform].value=texture;r.uniforms[enabled].value=1;r.error=null;
-     if(id==='saturn'&&key==='ringMap'&&spec.profile?.rings?.historicalRadialSource==='PIA11142'){texture.wrapS=texture.wrapT=T.ClampToEdgeWrapping;texture.minFilter=T.LinearFilter;texture.magFilter=T.LinearFilter;texture.generateMipmaps=false;texture.userData.orbitalBilinear=true;texture.needsUpdate=true;applySaturnFallbackRings(r,texture);}
-     if(id==='jupiter'&&key==='map'){const cassini=typeof spec[key]==='string'&&new URL(spec[key],import.meta.url).pathname.endsWith('/jupiter-cassini-pia07782.webp');r.uniforms.uCassiniSourceUV.value=cassini?1:0;applyCassiniFallbackUV(r,cassini);}
-     if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=texture;mat.color.set(0xffffff);mat.needsUpdate=true;}
-    }).catch(error=>{if(!disposed&&r.assetVersion===version){r.error=error.message;lastError=error.message;}return null;}));
-   }
+
+   if(streamingAssets){r.streamSpec=spec;r.streamState='registered';r.streamRetryAt=0;}
+   else jobs.push(...textureJobs(id,r,spec,version));
   }
   return Promise.all(jobs);
+ }
+ function retireSpecialMoon(id,r){
+  if(id!=='enceladus'&&id!=='ganymede')return;
+  const key=id+'Lease',lease=r[key];if(!lease)return;
+  r[key]=null;lease.release();clearTextureLayers(id,r);r[id+'State']='unrequested';evictions++;
+ }
+ function maintainStream(demand,now){
+  if(!streamingAssets)return;
+  lastDemandMs=now;
+  for(const [id,r]of records){
+   if(demand.has(id)){r.streamLastNeeded=now;continue;}
+   if(now-(r.streamLastNeeded??now)>STREAM_GRACE_MS){retireStream(id,r);retireSpecialMoon(id,r);}
+  }
+  for(const [id,score]of [...demand].sort((a,b)=>b[1]-a[1])){
+   if(streamJobs.size>=STREAM_CONCURRENT)break;
+   const r=records.get(id);if(r?.streamSpec)startStream(id,r,now);
+  }
+ }
+ function releaseStreamTextures(){
+  if(!streamingAssets)return;
+  for(const [id,r]of records){retireStream(id,r);retireSpecialMoon(id,r);}
+ }
+ function streamInventory(){
+  if(disposed)return {resident:[],loading:[],retry:[],requests,evictions,pending:streamJobs.size,decodedBytes:0,ownedTextureCount:0,ownedDecodedBytes:0,lastDemandMs};
+  const resident=[],loading=[],retry=[],textures=new Set();
+  for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
+  return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,ownedTextures.size-1),ownedDecodedBytes:[...ownedTextures].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),lastDemandMs};
  }
  if(loadDefaults&&loader){
   const defaults=Object.fromEntries(Object.entries(defaultMaps).map(([id,path])=>[id,{map:new URL('../assets/'+path,import.meta.url).href}]));
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -283,13 +358,26 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    r.enceladusState='ready';
   }).catch(()=>{if(r.enceladusLease===lease){lease.release();r.enceladusLease=null;if(!disposed){r.enceladusState='unavailable';r.enceladusRetryAt=Date.now()+30000;}}});
  }
- function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82,selectedBodyId=null}={}){
+ function maybeLoadGanymede(r,bounds,s,selectedBodyId){
+  if(r.ganymedeLease||(!loader&&!ganymedeTextureLoader)||Date.now()<r.ganymedeRetryAt||!shouldLoadGanymedeOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='ganymede'}))return;
+  const lease=acquireGanymedeOuterMap(software||mobile,ganymedeTextureLoader?{textureLoader:ganymedeTextureLoader}:undefined);r.ganymedeLease=lease;r.ganymedeState='loading';
+  lease.promise.then(texture=>{
+   if(disposed||r.ganymedeLease!==lease)return;
+   // The NASA Trek CRS84 mosaic is north-up,
+   // east-increasing, with 0° at texture centre; ordinary sphere UV is exact.
+   r.uniforms.uMap.value=texture;r.uniforms.uHasMap.value=1;r.uniforms.uOffset.value=0;r.uniforms.uCassiniSourceUV.value=0;
+   if(r.fallback){const m=r.fallback.userData.globe.material;m.map=texture;m.color.set(0xffffff);m.needsUpdate=true;}
+   r.ganymedeState='ready';
+  }).catch(()=>{if(r.ganymedeLease===lease){lease.release();r.ganymedeLease=null;if(!disposed){r.ganymedeState='unavailable';r.ganymedeRetryAt=Date.now()+30000;}}});
+ }
+ function update({observerKm,unixMs=Date.now(),orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
   basisQ.copy(orientation||new T.Quaternion()).normalize();
   camera.updateMatrixWorld(true);camera.getWorldQuaternion(cameraQ);cameraInverse.copy(cameraQ).invert();
   const camMatrix=new T.Matrix3().setFromMatrix4(matrix.makeRotationFromQuaternion(cameraQ));
+  const demand=new Map();
   const samples=[...records.keys()].map(id=>spaceBodySample(id,observerKm,unixMs,lookup)).sort((a,b)=>b.rangeKm-a.rangeKm);
   for(const [order,s] of samples.entries()){
    const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
@@ -301,13 +389,19 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    s.visualEquatorialRadiusKm=eq;s.visualPolarRadiusKm=polar;s.visualEquatorialAngularRadiusUpperBoundRad=Math.asin(Math.min(1,ratio));
    s.visualInside=s.rangeKm===0||s.rangeKm**2*((unitCentre.x**2+unitCentre.z**2)/eq**2+unitCentre.y**2/polar**2)<=1;
    r.mesh.visible=!s.visualInside&&!software;if(r.fallback)r.fallback.visible=!s.visualInside;
-   if(s.id==='enceladus')s.visualSource=visualSource(s.id);
+   if(s.id==='enceladus'||s.id==='ganymede')s.visualSource=visualSource(s.id);
+   if(streamingAssets&&s.id===selectedBodyId)demand.set(s.id,Infinity);
    if(s.visualInside)continue;
+   // Prefetch a nearby large globe even behind the camera; ordinary distant
+   // bodies wait for their true angular disk to enter the current view.
+   if(streamingAssets&&ratio>=.02&&!demand.has(s.id))demand.set(s.id,ratio);
    const direction=vector.fromArray(s.direction).applyQuaternion(basisQ);u.uCentre.value.copy(direction);
    const outer=Math.max(1,...(r.ringRows||rings[s.id]||[]).map(x=>x[1]));
    const bounds=spaceDiskBounds(direction.clone().applyQuaternion(cameraInverse),ratio*outer,camera.projectionMatrix);
    if(s.id==='enceladus'){maybeLoadEnceladus(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
+   if(s.id==='ganymede'){maybeLoadGanymede(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
+   if(streamingAssets&&!demand.has(s.id))demand.set(s.id,ratio*outer);
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
    u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
    u.uBodyFromScene.value.setFromMatrix4(matrix.makeRotationFromQuaternion(inverseBodyQ));
@@ -330,6 +424,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     }colours.needsUpdate=true;
    }
   }
+  maintainStream(demand,assetNowMs);
   // Stars stay fixed to celestial coordinates; moving the camera changes
   // only the observer origin. No twinkle, random replacements or warp streaks.
   const starsQ=basisQ.clone().multiply(starFrame);
@@ -343,12 +438,12 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   r.enceladusLease?.release();r.enceladusLease=null;r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.mesh.material.dispose();r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;
   if(scene.fog===null)scene.fog=previous.fog;
   delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceViewSource;
  }
- return {group,update,setPlanetAssets,dispose,visualSource,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
+ return {group,update,setPlanetAssets,releaseStreamTextures,streamInventory,dispose,visualSource,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
 }

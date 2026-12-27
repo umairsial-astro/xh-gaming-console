@@ -1,0 +1,352 @@
+{
+  "schema": "xh-ganymede-v189",
+  "referenceOnly": true,
+  "live": false,
+  "measuredTerrain": false,
+  "source": "USGS Astrogeology Science Center; NASA Galileo SSI and Voyager imaging; NASA Solar System Treks WMTS",
+  "license": "Public domain, no use constraints per USGS source product metadata; credit original sources/no endorsement",
+  "sourceRecord": "https://astrogeology.usgs.gov/search/map/ganymede_voyager_galileo_ssi_color_global_mosaic_1_4km",
+  "sourceOriginalRaster": "https://planetarymaps.usgs.gov/mosaic/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m.tif",
+  "trek": "https://trek.nasa.gov/ganymede/",
+  "tileCapabilities": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/WMTSCapabilities.xml",
+  "capabilitiesSha256": "26bd9c70094e1c15aaef3967bf1841a60165f037f54bbbcf47f6fe0d450f70fe",
+  "layerUUID": "9e1ea891-30b2-462d-9f95-3c9ad0a92b56",
+  "layerMetadataSha256": "27fd75ea952f3b757b0740248ec0af04d8c7019a353c08cfa969fcf55735f477",
+  "layerServiceSha256": "b595c6799e34489b80ccd79e2b612b16c67b1c9147a59dc24311a487cdb10f43",
+  "originalNativePostingM": 1435.72146209,
+  "underlyingInputResolutionM": [
+    400,
+    20000
+  ],
+  "originalNativeDimensions": [
+    11520,
+    5760
+  ],
+  "sourceColorNativeProcessingM": 6000,
+  "sourceMapRadiusM": 2632344.9707,
+  "trekReferenceRadiusM": 2631200,
+  "tileProjection": "OGC CRS84 in published Ganymede Trek planetary grid; north top, east-positive \u2212180 left to +180 right",
+  "tileMatrix": "default028mm zoom 2: 8 columns \u00d74 rows, 256\u00d7256 each, TopLeftCorner \u2212180 90",
+  "sourceMapCoordinateSystem": "Original USGS simple cylindrical planetocentric, +West 0\u2013360; served data reprojected to Trek global equirectangular CRS84; no manual flip",
+  "orientationCheck": {
+    "officialOsiris": "https://planetarynames.wr.usgs.gov/Feature/4509",
+    "latDeg": -38,
+    "westLonDeg": 166.31,
+    "expectedPixel": [
+      78,
+      728
+    ],
+    "brightness17pxPatch": 184.0703575547866,
+    "mirroredPatch": 95.35524798154556,
+    "officialBrightCrater": "https://science.nasa.gov/resource/ganymede-and-jupiter/",
+    "officialGalileoRegio": "https://planetarynames.wr.usgs.gov/Feature/2076",
+    "center": [
+      45,
+      -127
+    ],
+    "method": "Pixel position of bright southern Osiris source feature matches official west longitude converted to east; visual Galileo Regio dark area consistent; WMTS bounds/axes authoritative, no claimed absolute subpixel registration"
+  },
+  "mask": {
+    "rgb": [
+      31,
+      37,
+      43
+    ],
+    "rule": "High: alpha ==255 only; all partially transparent and transparent source pixels withheld. Low: 2\u00d72 BOX average only where all source pixels fully opaque. Lossless WebP output preserves valid source RGB and exact mask; no painted reconstruction or missing data fill. In lit outer view shade applies to mask too; dark slate means absent source, not terrain."
+  },
+  "sourceColorLimitations": [
+    "Historical enhanced merged color, not calibrated naked-eye color. Galileo SSI 991nm for red,559nm green,413nm violet; historical Voyager substitute region 210\u2013250\u00b0W with synthesized red band. Polar areas without color use monochrome source map.",
+    "Source native color mapping was coarser than monochrome; output does not imply new spatial observations.",
+    "Alpha-disclosed gaps retained explicitly; global grid extent does not mean independent global pixel observations.",
+    "No measured terrain geometry, no walkable surface, no live image/illumination; unlit normalized sphere guide and illustrative spin/phase in actual outer game."
+  ],
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/0.png",
+      "sha256": "ff24b3aab0a007dd34d773f2596f534800f85eeada9a263804807af78f4fc8de",
+      "bytes": 68713,
+      "fullyOpaque": 56082
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/1.png",
+      "sha256": "506d6d296ccece2ad4b996f45e5bc2c8474a62a0a0a7f7beecee258a102de24c",
+      "bytes": 74446,
+      "fullyOpaque": 61718
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/2.png",
+      "sha256": "cc3cb1ac6de989a65b9253b5a0e4d04b1a9a8b37b44189aa77c1b4d62cb36c98",
+      "bytes": 96703,
+      "fullyOpaque": 64120
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/3.png",
+      "sha256": "83a8192a4cc2d0e9dc455c14e7adffab7ca4da5adfca7c1e3a3a70e7dedd2ebd",
+      "bytes": 91517,
+      "fullyOpaque": 64240
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/4.png",
+      "sha256": "b6ce0a5a19d5ce8712f61f2b4b6d1e28a111445df6cbbad58172a55d501a1b80",
+      "bytes": 93799,
+      "fullyOpaque": 63154
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/5.png",
+      "sha256": "e2b648fc7f02c391c748105315972c9321a366296dd9ef033bb176aabf43fff5",
+      "bytes": 82370,
+      "fullyOpaque": 57341
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/6.png",
+      "sha256": "e2e7c48372fa0a366a6567c5c103d460861ba3da8e4ebe8289370f8c7a66e452",
+      "bytes": 63647,
+      "fullyOpaque": 55198
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/0/7.png",
+      "sha256": "67403eac0a169fde9a1848b6834220f0b6667cc5faf594aa7fb7222989535883",
+      "bytes": 62528,
+      "fullyOpaque": 49510
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/0.png",
+      "sha256": "7dc5b24a13156ab96be7fb45a3cae453eb2d2f45eae6ddf795625fab996336f3",
+      "bytes": 95414,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/1.png",
+      "sha256": "23beae30ca7e8aa66d95b83ab07310079c144784e70271cd46fb6f2bc4ef989e",
+      "bytes": 105232,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/2.png",
+      "sha256": "53b343bbb09371fca86c83f868c418e18557dcbb13240834cd4a9e5cbd4c1852",
+      "bytes": 121355,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/3.png",
+      "sha256": "f84eb6e963071370988829ff198680b38e60e17850ca3b919187c541dea0fb7d",
+      "bytes": 117288,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/4.png",
+      "sha256": "55f4dd9711274f451e1d4ae743b072ac1641c5bfb0b202a4f226cd2369e7def8",
+      "bytes": 95829,
+      "fullyOpaque": 65135
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/5.png",
+      "sha256": "edb793a2d38965848a3254dda4673294b87a7de0ef311e787cfdafa0848b3446",
+      "bytes": 101878,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/6.png",
+      "sha256": "6a89c1609f38d73bccd27633c982224796e9f253ba4020ea418c4a8d13f4a89e",
+      "bytes": 93852,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/1/7.png",
+      "sha256": "613565d68397605bc8ed2ec7c83553cc08ec6b7c893f696b5aec4c52f081d600",
+      "bytes": 96832,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/0.png",
+      "sha256": "11776582f649e71079dca46dc5030a9da96e9c7b08e6ef0458e4ce4d39fdf37b",
+      "bytes": 109395,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/1.png",
+      "sha256": "14386bee9f9c20232a8ae0139e9adcfcc0b630c7d5f1ef1fe2166d6fc95ec4b3",
+      "bytes": 112808,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/2.png",
+      "sha256": "55fa5ec44d99c0f0907af3a2c9b797ac43d0120e1d497aea7b372b51b20c116e",
+      "bytes": 121844,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/3.png",
+      "sha256": "e82a6e7452c05f305e8596ffef300e5b9ea29a9a5ec4b9505956e01985d018b1",
+      "bytes": 103457,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/4.png",
+      "sha256": "b4c663f2b1f1610b258981af0a275b1a89d25d3ea543062263fadbc636e0e1bc",
+      "bytes": 100549,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/5.png",
+      "sha256": "d1389ad9b0d791d03f1951f5c9107740b81ddf5de7d8e454fb99551a450d84e3",
+      "bytes": 101464,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/6.png",
+      "sha256": "b6f925789e9e0c1b06ce6cec538f6bf77bf031514d275b4ba545e0078cc0ded6",
+      "bytes": 103750,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/2/7.png",
+      "sha256": "40d24b9e41795c2ca12e362de954f6f00c6ba80a4f83152bc96bad75951b669e",
+      "bytes": 115142,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/0.png",
+      "sha256": "ec82646268e128d53c2045a64ceb477d2faaf0b12b0918e75d1c8599f481f9fe",
+      "bytes": 131174,
+      "fullyOpaque": 65245
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/1.png",
+      "sha256": "5c1550f31a609665f85434a80a6fe444f0b6cd7b154fdd1f2e75af7dff1b226e",
+      "bytes": 116249,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/2.png",
+      "sha256": "60b4b7908b01421c484210a809c9006de79d7e274b732c55da2c7377119ceb2a",
+      "bytes": 111244,
+      "fullyOpaque": 64032
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/3.png",
+      "sha256": "bdf3df4e53480dd49ca30b3ee39c4fd2c481aec54f4979bb39c9a9bb24869118",
+      "bytes": 75018,
+      "fullyOpaque": 52948
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/4.png",
+      "sha256": "13c57a801e42cab50b9ba98e78820620d3aa21dac723d13edd0fa78cfeac83f7",
+      "bytes": 89123,
+      "fullyOpaque": 52938
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/5.png",
+      "sha256": "7aa18777c992bcdcd2522ceb4e250ac42a12fe58d5b75b384f1c222c6f42066e",
+      "bytes": 102607,
+      "fullyOpaque": 61016
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/6.png",
+      "sha256": "bfe14289196767296e4008ae4d5d6ac0588b40c2bdac6eff1e54cf7fb2f3b1ea",
+      "bytes": 96300,
+      "fullyOpaque": 65436
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Ganymede/EQ/Ganymede_Voyager_GalileoSSI_Global_ClrMosaic_1435m/1.0.0/default/default028mm/2/3/7.png",
+      "sha256": "76f14e90f26fedcd854e7da1fc9fbe128cfbc688a0502a26ef149e38d917959b",
+      "bytes": 113475,
+      "fullyOpaque": 65313
+    }
+  ],
+  "inputTileBytes": 3165002,
+  "outputFiles": [
+    {
+      "file": "galileo-voyager-high.webp",
+      "dimensions": [
+        2048,
+        1024
+      ],
+      "bytes": 1906860,
+      "sha256": "4b78d420b92140f34f959c1d2da62247e8c513de9fa4b65138113d07d03c7b6e",
+      "fullyRetainedPixels": 2011746,
+      "withheldPixels": 85406,
+      "retainedMapFraction": 0.9592752456665039,
+      "retainedSphericalAreaFraction": 0.9950911464060684,
+      "approxEquatorialDisplayPostingM": 8072.420498169398
+    },
+    {
+      "file": "galileo-voyager-low.webp",
+      "dimensions": [
+        1024,
+        512
+      ],
+      "bytes": 506148,
+      "sha256": "2dfb55e85fe01558e66bb6809fca3e22d5205e4f636ee6e01fe1b412aa0cb6aa",
+      "fullyRetainedPixels": 501181,
+      "withheldPixels": 23107,
+      "retainedMapFraction": 0.9559268951416016,
+      "retainedSphericalAreaFraction": 0.9946241142435821,
+      "approxEquatorialDisplayPostingM": 16144.840996338797
+    }
+  ]
+}

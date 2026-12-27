@@ -19,6 +19,15 @@ export function hoverReturnSeconds(h){const d=Math.hypot((h.from?.[0]??h.x)-CARR
 const defaults=()=>Object.fromEntries(ASTRA_LAYOUT.doors.map(d=>[d.id,false]));const shipDefaults=()=>Object.fromEntries(SHIP_DECK.doors.map(d=>[d.id,false]));
 const flags=(old,ids)=>Object.fromEntries(Object.keys(ids).map(k=>[k,old?.[k]===true]));const progress=(old,flags)=>Object.fromEntries(Object.keys(flags).map(k=>[k,clamp(finite(old?.[k],flags[k]?1:0))]));
 export function isCarrierVisit(m){return isLocalSpace(m)&&m.spaceTravel.phase==='orbit'&&m.carrierVisit?.version===1&&modes.includes(m.carrierVisit.mode);}
+// The legacy Surveyor's orbital map is tied to the original Mars local
+// source frame, not the native heliocentric station's selected body. Never
+// silently release a remote carrier into that unrelated frame.
+export function surveyorDispatchScope(m){
+ const f=m?.astraNavigation;
+ if(!Array.isArray(f?.position)||f.position.length!==3||!f.position.every(Number.isFinite))return {blocked:false,chapter:false};
+ const remote=!!f.route||f.lock&&f.lock!=='mars'||!f.lock&&f.target&&f.target!=='mars';
+ return {blocked:!!remote,chapter:!remote,reason:remote?'Surveyor’s local flight is currently linked only to the original Mars source chapter, not this station position. Stay aboard. For other worlds use the available station observation/survey; a continuous local flight is not linked yet.':'Local Mars source chapter · preserved local orbital frame, not continuous from the displayed heliocentric station range.'};
+}
 const st=m=>m.carrierVisit;
 const actor=m=>m.player;
 // The civilian craft belongs to the mission's persistent Astra, not a single
@@ -102,7 +111,7 @@ export function carrierTarget(m){
  return null;
 }
 export function carrierTargetLabel(m,id=carrierTarget(m)){
- const s=st(m);if(!id)return '';if(id.startsWith('sleep-'))return carrierRestLabel(id);if(ASTRA_LAYOUT.doors.some(d=>d.id===id))return (s.doors[id]?'Close ':'Open ')+(id==='Garage_Hatch'?'garage hatch':'carrier bulkhead '+id.at(-1));
+ const s=st(m);if(!id)return '';if(id==='undock'){const scope=surveyorDispatchScope(m);if(scope.blocked)return 'Surveyor local dispatch unavailable here · E for details';if(scope.chapter)return 'Undock Surveyor · original Mars local chapter';}if(id.startsWith('sleep-'))return carrierRestLabel(id);if(ASTRA_LAYOUT.doors.some(d=>d.id===id))return (s.doors[id]?'Close ':'Open ')+(id==='Garage_Hatch'?'garage hatch':'carrier bulkhead '+id.at(-1));
  const ship=SHIP_DECK.doors.find(d=>d.id===id);if(ship)return(s.shipDoors[id]?'Close ':'Open ')+ship.name;
  return {'leave-seat':'Leave pilot seat / open passage','undock':'Undock Surveyor','open-surveyor':'Deploy Surveyor access','wait-hatch':'Opening access…','leave-surveyor':'Cross hatch to stair landing','enter-surveyor':'Enter Surveyor cabin','board-hovercar':'Board civilian hovercar','return-hovercar':'Return hovercar to garage'}[id]||'';
 }
@@ -111,7 +120,7 @@ export function carrierAction(m,id=carrierTarget(m)){
  const s=st(m);if(id.startsWith('sleep-'))return carrierRestAction(m,id);if(id==='leave-seat'){
   s.seated=false;s.cabinX=0;s.cabinZ=-2.43;s.yaw=Math.PI;s.pitch=0;s.shipDoors['pilot-door']=true;
   m.player.stance='stand';return {ok:true,message:'Pilot seat cleared · passage opening. Walk straight through to Mission Control, then the marked airlock.'};
- }if(id==='undock'){s.hatchTarget=false;s.mode='securing';s.t=0;return {ok:true,message:'Securing Surveyor access before undocking.'};}
+ }if(id==='undock'){const scope=surveyorDispatchScope(m);if(scope.blocked)return {ok:false,message:scope.reason};s.hatchTarget=false;s.mode='securing';s.t=0;return {ok:true,message:scope.chapter?'Securing Surveyor access · '+scope.reason:'Securing Surveyor access before undocking.'};}
  if(id==='open-surveyor'){s.hatchTarget=true;return {ok:true,message:'Deploying the actual Surveyor hatch and stairs.'};}
  if(id==='wait-hatch')return {ok:false,message:'Wait for the hatch and staircase to finish.'};
  if(id==='leave-surveyor'){s.mode='carrier';s.x=CARRIER_TRAVEL.stairX;s.z=1.61;s.yaw=-Math.PI;s.pitch=0;return {ok:true,message:'Hatch crossed · walk down the stairs to Astra.'};}
@@ -126,7 +135,16 @@ function tickDoor(s,dt){for(const id of Object.keys(s.doors))s.doorProgress[id]=
  if(s.hatchTarget){s.hatch=clamp(s.hatch+dt/.55);if(s.hatch>.99)s.stairs=clamp(s.stairs+dt/1.05);}else{s.stairs=clamp(s.stairs-dt/1.05);if(s.stairs<.01)s.hatch=clamp(s.hatch-dt/.55);}}
 export function stepCarrierVisit(m,input,dt){
  if(!isCarrierVisit(m)||!Number.isFinite(dt)||dt<=0||dt>.1||m.player.healthPercent<=0){cancelCarrierRest(m);return null;}
- const s=st(m);tickDoor(s,dt);tickOuterDoors(s,dt,{dockX:carrierShipPose(s).x,hoverX:s.hover.x});
+ const s=st(m);
+ // Old saves or a course already in progress can contain a local dispatch
+ // begun before this guard. Reverse within the same source dock animation.
+ // smooth(1-t)=1-smooth(t), so reversing the progress preserves the pose.
+ if((s.mode==='securing'||s.mode==='departing')&&surveyorDispatchScope(m).blocked){
+  if(s.mode==='departing'){s.mode='approach';s.t=clamp(CARRIER_TRAVEL.shipDockSeconds-s.t,0,CARRIER_TRAVEL.shipDockSeconds);}
+  else {s.mode='ship-cabin';s.t=0;}
+  return 'astra-remote-dispatch-held';
+ }
+ tickDoor(s,dt);tickOuterDoors(s,dt,{dockX:carrierShipPose(s).x,hoverX:s.hover.x});
  const candidate={...s,t:s.t+dt};let clear=true;
  if(s.mode==='approach'||s.mode==='departing')clear=outerDoorTransitClear(s,'dock',carrierShipPose(candidate).x);
  if(s.mode==='hover-launch'){const u=smooth(candidate.t/CARRIER_TRAVEL.hoverLaunchSeconds);clear=outerDoorTransitClear(s,'garage',CARRIER_TRAVEL.garageX+(CARRIER_TRAVEL.hoverGateX-CARRIER_TRAVEL.garageX)*u);}

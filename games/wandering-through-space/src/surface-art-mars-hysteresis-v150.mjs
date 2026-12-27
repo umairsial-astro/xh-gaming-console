@@ -44,8 +44,18 @@ export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=fals
 }
 function photo(url,color){return new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;resolve(t);},undefined,reject));}
 export const attachTerrainBlend=attachMarsTerrainBlend;
-export function buildLandscape(scene,quality,software,{onlineCTX=false}={}){
- const ground=new T.Group();ground.name='Explorable seamless streamed regional heightfield';scene.add(ground);
+export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUntilGround=false,sourceGround=null}={}){
+ const ground=sourceGround||new T.Group();ground.name='Explorable seamless streamed regional heightfield';if(!ground.parent)scene.add(ground);
+ // The source group's identity and parent are available to the orbital camera
+ // for its original Mars sky/fog continuity, without allocating any hidden
+ // elevation geometry, source maps, or geology. First real ground demand
+ // materializes the exact normal source path (not a substitute).
+ if(deferUntilGround){
+  let active=null,disposed=false;
+  const empty=new Map();
+  const materialize=()=>{if(disposed)return null;if(!active)active=buildLandscape(scene,quality,software,{onlineCTX,sourceGround:ground});return active;};
+  return {ground,get tiles(){return active?.tiles||empty;},get horizon(){return active?.horizon||null;},updateLOD(x,z,altitude=0){return materialize()?.updateLOD(x,z,altitude);},updateView(camera){return active?.updateView(camera)||false;},dispose(){if(disposed)return;disposed=true;active?.dispose();},ctxStats:()=>active?.ctxStats()||null};
+ }
  const mat=texturedMaterial('regolith',0xece6dc);mat.vertexColors=true;mat.userData.receiverTerrain=true;
  const geology=installAstraGeology(scene,terrainHeight,quality,software);
  const mappedMat=texturedMaterial('regolith',0xece6dc);mappedMat.vertexColors=true;mappedMat.userData.receiverTerrain=true;let mappedPending=false,mappedLoaded=false;const atlasMat=texturedMaterial('regolith',0xece6dc);atlasMat.vertexColors=true;atlasMat.userData.receiverTerrain=true;let atlasPending=false,atlasLoaded=false;const streamMat=texturedMaterial('regolith',0xece6dc);streamMat.vertexColors=true;streamMat.userData.receiverTerrain=true;const globalMat=texturedMaterial('regolith',0xece6dc);globalMat.vertexColors=true;globalMat.userData.receiverTerrain=true;let globalPending=false,globalLoaded=false;let streamer=null;
