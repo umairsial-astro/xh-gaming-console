@@ -203,6 +203,44 @@ export class DepthBuffer {
   if(fragments){this.markDepthTiles(x0,x1,y0,y1);this.triangles++;this.fragments+=fragments;}return !!fragments;
  }
 
+ // Only the actual source crew walking scene exposes this path. All other
+ // rooms and exterior views keep their previous raster dispatch unchanged.
+ crewAtlasCabinTriangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null,sourceDepthScale=1){
+  if(tex?.width!==1024||tex.height!==512)return this.cabinTriangle(a,b,c,tex,fog,alpha,receiver,second,depthWrite,globeOptics,clipMode,earthCloud,sourceDepthScale);
+  if(typeof globeOptics==='number'&&clipMode===null){clipMode=globeOptics;globeOptics=null;}const clip=clipMode!==null?this.marsHandoffMask:null;
+  const det=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  // Crew source faceplate atlases are opaque repeating power-of-two maps with
+  // ordinary nearest sampling. Large interior triangles can skip only the
+  // mathematically unused layer/alpha/fog branches; identical mip selection.
+  if(this.depthTilesEnabled&&tex?.width===1024&&tex.height===512&&tex.opaque===true&&Math.abs(det)>=1024&&!clip&&!second&&!globeOptics&&!earthCloud&&!receiver&&alpha===1&&depthWrite&&a[8]===0&&b[8]===0&&c[8]===0&&Number.isFinite(fog[0]+fog[1]+fog[2])&&Math.min(a[2],b[2],c[2])>Math.max(1e-100,Math.max(a[2],b[2],c[2])*.0001)&&Math.max(a[2],b[2],c[2])<1e100&&Math.max(Math.abs(a[3]),Math.abs(a[4]),Math.abs(b[3]),Math.abs(b[4]),Math.abs(c[3]),Math.abs(c[4]))<1e100){
+   const t=chooseMip(tex,a,b,c),w=t.width,h=t.height;
+   if(t.opaque===true&&t.data&&t.repeatS===true&&t.repeatT===true&&!t.orbitalBilinear&&!t.cpuTerrainNear&&Number.isInteger(w)&&Number.isInteger(h)&&w>0&&h>0&&w<=4096&&h<=4096&&t.data.length===w*h*4&&(w&(w-1))===0&&(h&(h-1))===0)return this.opaqueCabinTextureTriangle(a,b,c,t);
+  }
+  return this.cabinTriangle(a,b,c,tex,fog,alpha,receiver,second,depthWrite,globeOptics,clipMode,earthCloud,sourceDepthScale);
+ }
+ // Mip and source UV orientation are unchanged, including repeated negative UVs.
+ opaqueCabinTextureTriangle(a,b,c,tex){
+  const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+  if(Math.abs(det)<.00005||!Number.isFinite(det))return false;
+  const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),x1=Math.min(W-1,Math.floor(Math.max(ax,bx,cx)-.5));
+  const y0=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),y1=Math.min(H-1,Math.floor(Math.max(ay,by,cy)-.5));if(x1<x0||y1<y0)return false;
+  const inv=1/det,du=(cy-ay)*inv,dv=-(by-ay)*inv,eu=-(cx-ax)*inv,ev=(bx-ax)*inv;
+  const q0=a[2],q1=b[2]-q0,q2=c[2]-q0,pixels=this.pixels,z=this.depth;
+  const u1=b[3]-a[3],u2=c[3]-a[3],v1=b[4]-a[4],v2=c[4]-a[4],tw=tex.width,th=tex.height,maskX=tw-1,maskY=th-1,td=tex.data,top=tex.sourceTopUV;
+  const r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7];
+  const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;let fragments=0;
+  for(let y=y0;y<=y1;y++){
+   const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;let l=x0,rgt=x1;
+   if(useSpan){if(du>0)l=Math.max(l,x0+Math.ceil((-eps-u0)*idu)-1);else if(du<0)rgt=Math.min(rgt,x0+Math.floor((-eps-u0)*idu)+1);
+    if(dv>0)l=Math.max(l,x0+Math.ceil((-eps-v0)*idv)-1);else if(dv<0)rgt=Math.min(rgt,x0+Math.floor((-eps-v0)*idv)+1);
+    if(sd>0)rgt=Math.min(rgt,x0+Math.floor((1+eps-u0-v0)*ids)+1);else if(sd<0)l=Math.max(l,x0+Math.ceil((1+eps-u0-v0)*ids)-1);}
+   if(l>rgt)continue;let u=u0+(l-x0)*du,v=v0+(l-x0)*dv,idx=y*W+l;
+   for(let x=l;x<=rgt;x++,idx++,u+=du,v+=dv){if(u<-eps||v<-eps||u+v>1+eps)continue;const q=q0+q1*u+q2*v;if(q<=z[idx]||q<=0)continue;
+    const d=1/q,k=idx*4,U=(a[3]+u1*u+u2*v)*d,V=(a[4]+v1*u+v2*v)*d,xx=Math.floor(U*tw)&maskX,yy=Math.floor((top?V:1-V)*th)&maskY,j=(yy*tw+xx)*4;pixels[k]=(a[5]+r1*u+r2*v)*d*td[j];pixels[k+1]=(a[6]+g1*u+g2*v)*d*td[j+1];pixels[k+2]=(a[7]+b1*u+b2*v)*d*td[j+2];pixels[k+3]=255;z[idx]=q;this.receivers[idx]=0;fragments++;}
+  }
+  if(fragments){this.markDepthTiles(x0,x1,y0,y1);this.triangles++;this.fragments+=fragments;}return !!fragments;
+ }
+
 }
 // Compact, view-dependent CPU material approximation. This is not a path tracer or a GPU PBR implementation.
 // Preserve authored linear colors, roughness, metalness and emissive; source textures remain unaltered.
@@ -345,7 +383,7 @@ export class SoftwareRaster {
   scene.traverseVisible(o=>{if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
-  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;const rasterTriangle=(buf.depthTilesEnabled?buf.cabinTriangle:buf.triangle).bind(buf);cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
+  const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;const crew=scene.userData.astraCrewFurnitureVisibility,crewAtlas=buf.depthTilesEnabled&&crew?.root&&crew.mode==='carrier'&&crew.firstPerson&&camera.parent===scene&&camera.position.x>=-17.35&&camera.position.x<=-7.05;const rasterTriangle=(crewAtlas?buf.crewAtlasCabinTriangle:buf.depthTilesEnabled?buf.cabinTriangle:buf.triangle).bind(buf);cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   const sourceViewM=scene.userData.marsHandoffClip?.radius>0?handoffViewMetres(camera):1;buf.marsHandoffMask=cpuHandoffMask(camera,W,H,scene.userData.marsHandoffClip,this.handoffMaskStorage);if(buf.marsHandoffMask)this.handoffMaskStorage=buf.marsHandoffMask;
   let priorCelestial=null;
   for(const {o,d:distance2,celestial} of entries){

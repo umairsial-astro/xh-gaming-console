@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {DepthBuffer,mipLevels,chooseMip} from '../src/software-raster-source-occlusion-v149.mjs';
+class Counting extends DepthBuffer{calls=0;opaqueCabinTextureTriangle(...args){this.calls++;return super.opaqueCabinTextureTriangle(...args);}}
+const rng=(()=>{let n=18823;return()=>((n=Math.imul(n,1664525)+1013904223|0)>>>0)/2**32})();const W=101,H=75;
+const data=new Uint8ClampedArray(1024*512*4);for(let k=0;k<data.length;k+=4){data[k]=rng()*255;data[k+1]=rng()*255;data[k+2]=rng()*255;data[k+3]=255;}
+const mips=mipLevels(data,1024,512),make=extra=>{const t={data,width:1024,height:512,opaque:true,repeatS:true,repeatT:true,sourceTopUV:true,...extra};t.levels=mips;t.levelViews=mips.map(m=>({...t,...m,levels:null,levelViews:null}));return t;};
+const textures=[make({}),make({sourceTopUV:false}),make({repeatS:false}),make({opaque:false}),make({orbitalBilinear:true}),make({cpuTerrainNear:true}),{...make({}),width:511,levels:null,levelViews:null},{...make({}),width:32,height:32,levels:null,levelViews:null}];
+const zero=()=>new Uint8ClampedArray(W*H*4);const a=new DepthBuffer(W,H,zero()),b=new Counting(W,H,zero());
+const vertex=(x,y,z,u,v,f=0)=>[x,y,z,u*z,v*z,.52*z,.81*z,.34*z,f*z];
+function exact(){for(const f of ['pixels','depth','receivers','depthTileMin','depthTileDirty','depthTileRejects','nearFilterBudget','triangles','fragments'])assert.deepEqual(a[f],b[f],f);}
+test('exact source-atlas mip, orientation, repeated negative UV, unsafe/other material fallback and full depth/counters',()=>{let expected=0;const chosenLevels=new Set();for(let i=0;i<840;i++){
+ if(i%42===0){a.reset(zero());b.reset(zero());a.depthTilesEnabled=b.depthTilesEnabled=i%84===0;const clip=Uint8Array.from({length:W*H},()=>rng()>.3?255:0);a.marsHandoffMask=b.marsHandoffMask=clip;}
+ const t=textures[i%textures.length],q0=.45+rng()*1.3,q1=.4+rng()*1.8,q2=.5+rng()*1.4,repeat=i%5===0?1e20:i%7===0?20:1,uv=(rng()-.7)*repeat;
+ const A=vertex(-10+rng()*30,-12+rng()*15,q0,uv,-uv),B=vertex(60+rng()*30,5+rng()*15,q1,uv+.9*repeat,.7*repeat),C=vertex(15+rng()*20,65+rng()*20,q2,uv+.3*repeat,1.1*repeat);if(i%17===0)A[8]=.25;if(i%19===0)A[3]=NaN;if(i%23===0)B[2]=1e-320;if(i%29===0)C[4]=1e101;if(i%31===0)C[2]=NaN;if(i%37===0)A[0]=B[0];
+ const alpha=i%13===0?.6:1,receive=i%11===0,write=i%9!==0,clipMode=i%15===0?1:null,fog=i%27===0?[Infinity,50,70]:[32,43,56];
+ const m=chooseMip(t,A,B,C),det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]),qMin=Math.min(A[2],B[2],C[2]),qMax=Math.max(A[2],B[2],C[2]);
+ if(a.depthTilesEnabled&&t.width===1024&&t.height===512&&t.opaque===true&&Math.abs(det)>=1024&&clipMode===null&&!receive&&alpha===1&&write&&[A,B,C].every(v=>v[8]===0)&&Number.isFinite(fog[0]+fog[1]+fog[2])&&qMin>Math.max(1e-100,qMax*.0001)&&qMax<1e100&&Math.max(...[A,B,C].flatMap(v=>[Math.abs(v[3]),Math.abs(v[4])]))<1e100&&m.opaque===true&&m.repeatS===true&&m.repeatT===true&&!m.orbitalBilinear&&!m.cpuTerrainNear&&Number.isInteger(m.width)&&Number.isInteger(m.height)&&m.width>0&&m.height>0&&m.width<=4096&&m.height<=4096&&m.data.length===m.width*m.height*4&&(m.width&(m.width-1))===0&&(m.height&(m.height-1))===0){expected++;chosenLevels.add(m.width);}
+ assert.equal(a.triangle(A,B,C,t,fog,alpha,receive,null,write,null,clipMode),(b.depthTilesEnabled?b.crewAtlasCabinTriangle:b.triangle).call(b,A,B,C,t,fog,alpha,receive,null,write,null,clipMode));exact();
+ }console.log('actual source atlas branch calls',b.calls,'expected',expected,'mip widths',Array.from(chosenLevels));assert.equal(b.calls,expected);assert(expected>20);assert(chosenLevels.size>=2);});

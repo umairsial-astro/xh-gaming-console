@@ -1,0 +1,47 @@
+{
+  "id": "ceres-vtad-educational-v1",
+  "classification": "NASA-authored educational visualization; not a measured georeferenced HAMO mosaic, exact shape, current orbital appearance, or navigable terrain",
+  "credit": "NASA Visualization Technology Applications and Development (VTAD)",
+  "page": "https://science.nasa.gov/resource/ceres-3d-model/",
+  "published": "2019-04-22; glTF download 2023-09-08",
+  "usage": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "sourceURL": "https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/c/Ceres_1_1000.glb?emrc=6b315e5389b75",
+  "sourceSha256": "c43ec43aa8fb90aa8cf30660c2f2853cfac408d38149d1dc470490f4f4aa9899",
+  "sourceBytes": 9529028,
+  "glbSha256": "266a93c813effc54db266f6628d457239ca6471b90aff967a83fc90f9361a4cd",
+  "glbBytes": 1021556,
+  "sourceGeometrySHA256": "24e29fd961aeaece7914aa1829c1c5c971347f27c312473897ea2883469d89e5",
+  "nativeVertices": 10603,
+  "nativeTriangles": 20508,
+  "textures": [
+    {
+      "sourceName": "ceres_norm.png",
+      "sourceSha256": "7c7466fa8a5e7a9b83c48fed86e6555cc0941f97cc28d9b69d6ff74a803b2aec",
+      "sourceDimensions": [
+        2048,
+        1024
+      ],
+      "derivedDimensions": [
+        512,
+        256
+      ],
+      "derivedSha256": "482e9d093738305aae7009bbb7440dd832d57e3f9261906c4b63a9d806c721f8",
+      "derivedBytes": 130300
+    },
+    {
+      "sourceName": "ceres_diff.jpg",
+      "sourceSha256": "04b130cd06ad9e5fd5923db20828940a96c60907b46145154d482c82ae8afbf8",
+      "sourceDimensions": [
+        4096,
+        2048
+      ],
+      "derivedDimensions": [
+        1024,
+        512
+      ],
+      "derivedSha256": "14d300de9f1f0ebd9d8d326d1b42c330ff5f3b2fe58cefabc617b10a943873c8",
+      "derivedBytes": 427397
+    }
+  ],
+  "limitations": "Model publisher supplies no optical dataset/coverage registration or exact body-frame or geodetic shape metadata. Polar image visibly stretched. Display normalized for exhibit only, not true physical observation or size. Original geometry/index/normals/UV unchanged; only source texture downsampling. No source normal map claim in CPU preview. No endorsement."
+}
