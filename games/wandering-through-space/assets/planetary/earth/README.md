@@ -16,7 +16,13 @@ The uploaded displacement JPEG does not identify an elevation datum or height tr
 
 The separate cloud composite has no acquisition date in the archive. Any animated drift is a visualization; a single rigid shell cannot reproduce individual weather systems or full atmospheric circulation.
 
-## Local coastal terrain
+## Registered local survey (Ruby Beach)
+
+The current optional local survey uses [ruby-beach/earth-ruby-beach.glb](ruby-beach/earth-ruby-beach.glb), a **measured 320 × 320 m** Ruby Beach, Washington bare-earth crop. USGS 3DEP LiDAR raster 40916, dated 2017–2019 catalog range, provides NAVD88 elevations with 1 m requested posting; USDA NAIP raster 207897 supplies orthorectified 1 m historical aerial colour dated 2017-08-26. Native gameplay mesh spacing is 4 m and physical collision uses precisely its verified triangles. No datum recentering; actual registered initial location and in-game coordinates are recorded, with explicit water and out-of-crop guards. Actual source credits, source URLs/hashes, data quality and limitations: [manifest](ruby-beach/manifest.json) and [credits](ruby-beach/CREDITS.md).
+
+This is a measured terrain base, **not** a complete surveyed photorealistic scene. Trees, cars, surf and above-ground objects exist only in historical orthophoto imagery, not measured 3D geometry. Near ground 1 m imagery is visibly low resolution. No bathymetry, current tide or live weather. The prior illustrative biome is retained independently, but not loaded as a fallback when the measured source is missing.
+
+## Retained original coastal reconstruction (not the default survey)
 
 `terrain.glb` adds an original **320 × 320 m** temperate coastal reconstruction. Its Y-up coordinates use meters. It contains rolling soil/rock hills, two low rocky headlands around a sand cove, a shallow creek, shoreline water, wave foam, 20 branched conifers, 48 weathered rocks, grasses, fern understory and driftwood. The geometry and its microdetail textures are original procedural work. The file is approximately **1.25 MB**, with **36,589 triangles including all placed instances**. Repeated trees and rock variants share meshes; grass and ferns are batched.
 

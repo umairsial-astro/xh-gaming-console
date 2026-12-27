@@ -1,0 +1,154 @@
+{
+  "name": "Nathair Facula volcanic vent region",
+  "body": "Mercury",
+  "source": "https://pds-geosciences.wustl.edu/missions/messenger/domingue.htm",
+  "doi": "https://doi.org/10.17189/31ax-ft48",
+  "credit": "J.R. Weirich, D.L. Domingue, E.E. Palmer, R.W. Gaskell; NASA MESSENGER MDIS; NASA Planetary Data System Geosciences Node",
+  "sources": [
+    {
+      "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_topo_c.cub",
+      "labelUrl": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_topo_c.xml",
+      "sha256": "c26ef94f692cb99e1355b181d8e0eee1854c328f16e8ccd274b6421137027066"
+    },
+    {
+      "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_lat_c.cub",
+      "labelUrl": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_lat_c.xml",
+      "sha256": "fee0e373073ca1a0517761c1787890259ca680d01872e5f7a72c91f595b4266a"
+    },
+    {
+      "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_lon_c.cub",
+      "labelUrl": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_lon_c.xml",
+      "sha256": "4919720a7c81c46fc2f460e3ffe2185684ed5f338b13754f167e62e70f16faf1"
+    },
+    {
+      "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/photometry/nafn36064_30270m_ioverf_c.cub",
+      "labelUrl": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/photometry/nafn36064_30270m_ioverf_c.xml",
+      "sha256": "6e9895e989039ea6ad450c092fb0f08be32b766c629e83f70259507c14ea01bd"
+    },
+    {
+      "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/photometry/nafn36064_30274m_ioverf_c.cub",
+      "labelUrl": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/photometry/nafn36064_30274m_ioverf_c.xml",
+      "sha256": "d657b7164ef0466ae9bebc941db458716da6a8d282ebe4dbce64916249af44fb"
+    }
+  ],
+  "geotiffCrosscheck": {
+    "url": "https://pds-geosciences.wustl.edu/messenger/urn-nasa-pds-nathairfacula_messenger_mdis_topography_domingue_2022/data/topography/nafn36064_topo_g.tif",
+    "sha256": "c29770e3c850978c77c8b5f519287b5c9db9b99322231f979a58fe65eb2c5074",
+    "note": "Native elevation/lat/lon cubes used to avoid resampling errors in GeoTIFF; matching publication and PDS label."
+  },
+  "center": {
+    "latPlanetocentricDeg": 35.86000061035156,
+    "lonEastDeg": 63.93000030517578,
+    "elevationMRelative2439400Datum": -3480.755859375
+  },
+  "datumRadiusM": 2439400.0,
+  "crop": {
+    "nativeRows": [
+      541,
+      781
+    ],
+    "nativeColumns": [
+      410,
+      650
+    ],
+    "n": 241,
+    "sampleM": 60,
+    "validHeightFraction": 1,
+    "latRangeDeg": [
+      35.689788818359375,
+      36.02946090698242
+    ],
+    "lonEastRangeDeg": [
+      63.720298767089844,
+      64.13931274414062
+    ],
+    "heightMAboveDatum": [
+      -3965.538330078125,
+      -1509.675537109375
+    ],
+    "reliefM": 2455.86279296875
+  },
+  "frame": "Local east (+X), radial up (+Y), south (+Z), true metres, ECEF datum radius + measured elevation, centered at measured grid sample (120,120). Planet curvature preserved. No vertical exaggeration.",
+  "sourceGrid": {
+    "file": "source-grid.f32",
+    "encoding": "little endian float32, row-major each cell [elevation M, planetocentric lat deg, east lon deg]",
+    "sha256": "41170f383cf2ed86e19ec33ab8a2112998aeb99a74767e3b0d8aa17f9ea42bf8"
+  },
+  "reflectance": {
+    "file": "reflectance.png",
+    "ids": [
+      "EN1003930270M",
+      "EN1003930274M"
+    ],
+    "sourceCoverage": 1,
+    "overlapFraction": 0.1801966219589883,
+    "composition": "Distance-to-invalid-edge weighted average where both original SPC co-indexed reflectance values valid; no fill",
+    "displayStretch": {
+      "I/F p01": 0.008068000338971615,
+      "I/F p99": 0.07965199947357175,
+      "8bitRange": [
+        35,
+        225
+      ]
+    },
+    "note": "Grayscale I/F visualization; original illumination and contrast retained, not intrinsic albedo or current conditions."
+  },
+  "meshes": [
+    {
+      "file": "terrain-high.glb",
+      "vertices": 58081,
+      "triangles": 115200,
+      "stride": 1,
+      "sampleSpacingMApprox": 60,
+      "bytes": 2563560,
+      "boundsM": [
+        [
+          -7216.095703125,
+          -488.08746337890625,
+          -7208.38037109375
+        ],
+        [
+          7230.7822265625,
+          1949.9505615234375,
+          7230.33837890625
+        ]
+      ]
+    },
+    {
+      "file": "terrain-low.glb",
+      "vertices": 14641,
+      "triangles": 28800,
+      "stride": 2,
+      "sampleSpacingMApprox": 120,
+      "bytes": 655076,
+      "boundsM": [
+        [
+          -7216.095703125,
+          -487.3484802246094,
+          -7208.38037109375
+        ],
+        [
+          7230.7822265625,
+          1949.9505615234375,
+          7230.33837890625
+        ]
+      ]
+    }
+  ],
+  "environment": {
+    "source": "https://science.nasa.gov/mercury/facts/",
+    "atmosphere": "Extremely tenuous exosphere; vacuum approximation; no atmospheric wind/clouds/rain. Solar wind is not atmospheric wind.",
+    "surfaceTemperatureExamplesC": [
+      -180,
+      430
+    ],
+    "temperatureLimit": "Global surface range examples only, not site-specific measured or live temperature. No weather simulation or landable game integration implied."
+  },
+  "limitations": "SPC-derived terrain estimates; sample spacing 60 m nominal, source accuracy not claimed equal to spacing. No metre-scale boulder/crater geometry, procedural terrain, current imagery, or gameplay outside this crop.",
+  "files": {
+    "terrain-high.glb": "7dbade0d57468ebd389cee60cf3393a129e525d3410f57ac0b2e20fb22406c7d",
+    "terrain-low.glb": "aa096e72a32d9546be843cd7908cc2856ce5b38f1fae06709898d298c862b150",
+    "reflectance.png": "7f2d9ee27b6511b777ee8d4e4319044f5052cbad9cca26a27df5ca1665950b90",
+    "source-grid.f32": "41170f383cf2ed86e19ec33ab8a2112998aeb99a74767e3b0d8aa17f9ea42bf8"
+  }
+}

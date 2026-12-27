@@ -1,4 +1,5 @@
-/** Earth asset and climate configuration. Supplied geography; illustrative weather, not a forecast. */
+/** Earth asset and climate configuration. Supplied globe; measured Ruby Beach local survey; illustrative weather, not a forecast. */
+export {loadRubySurveyTerrain as loadSurveyTerrain} from "../earth-ruby-survey-v169.mjs";
 const asset = name => new URL(`../../assets/planetary/earth/${name}`, import.meta.url).href;
 const TAU = Math.PI * 2;
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
@@ -11,8 +12,9 @@ export const profile = Object.freeze({
   gravityMps2: 9.80665, axialTiltDeg: 23.44, rotationPeriodHours: 23.9345,
   orbitalPeriodDays: 365.256,
   globeUrl: asset('earth.glb'),
-  terrainUrl: asset('terrain.glb'),
-  terrainManifestUrl: asset('terrain-manifest.json'),
+  terrainUrl: asset('ruby-beach/earth-ruby-beach.glb'),
+  terrainManifestUrl: asset('ruby-beach/manifest.json'),
+  retainedReconstructionUrl: asset('terrain.glb'),
   terrainFootprintM: [320, 320],
   globeTextureUrl: asset('earth-color.jpg'),
   cloudTextureUrl: asset('earth-clouds.png'),
@@ -34,30 +36,21 @@ export const profile = Object.freeze({
     features: ['continental-coastlines', 'ocean-basins', 'mountain-belts', 'deserts', 'forests', 'polar-ice'],
     palette: { ocean: '#061625', vegetation: '#365232', desert: '#ae9670', snow: '#e4edf0' },
     geography: 'Supplied equirectangular optical map; continents and oceans preserved.',
-    elevation: 'Uncalibrated relative-relief JPEG. It is not a geodetic DEM or a local survey.',
-    localTerrain: 'Original 320 m temperate coastal biome: rolling soil/rock terrain, sheltered sandy cove, shallow creek, shoreline, wind-shaped conifers, grasses, ferns and driftwood. It is a regional reconstruction without an assigned geolocation.'
+    elevation: 'Supplied global relative-relief JPEG remains uncalibrated, never metres. A separate measured local USGS 3DEP survey is available.',
+    localTerrain: 'Measured 320 × 320 m Ruby Beach coastal patch, WGS84 UTM10N, USGS 3DEP bare-earth heights and registered USDA NAIP 2017-08-26 aerial colour. No bathymetry, live imagery or reconstructed 3D vegetation claimed. The prior illustrative terrain remains retained as a separate non-default asset.'
   },
   terrain: {
-    name: 'Temperate coastal biome', units: 'meters', upAxis: 'Y',
-    footprintM: [320, 320], representation: 'original-reconstruction', measured: false, georeferenced: false,
-    latitudeDeg: null, longitudeDeg: null,
-    safeStart: [-5, 3.8052044, 0],
-    predominant: ['silicate bedrock', 'soil', 'sand', 'liquid water', 'conifers', 'grass', 'ferns', 'weathered wood'],
-    source: 'Original seeded Blender geometry informed by NPS coastal landform and coastal-forest references. No calibrated local DEM was available in this build.',
-    roughness: .94, metallic: 0,
-    groundNodes: ['Terrain_Ground', 'Coastal_Rock_*', 'Coastal_Driftwood'],
-    nonGroundNodes: ['Water_Surface', 'Water_Stream', 'Seabed_Decorative', 'Shore_Foam', '*Foliage*', 'Coastal_Tree_Trunk_*'],
-    collision: 'Use visible ground triangles. All water, seabed and vegetation nodes have extras.collision=false. The land mesh ends at the shoreline, so water does not create a walkable floor.',
-    vegetation: { trees: 20, form: 'representative coastal conifers with branched crowns, grasses and fern understory', speciesSurveyed: false, windSwayRadiansMax: .025 },
-    water: { nodes: ['Water_Surface', 'Water_Stream'], meanLevelM: 0, waveAmplitudeM: .13, wavePeriodSeconds: 5.7, collision: false },
-    climateScenario: { latitudeDeg: 45, longitudeDeg: 0, coordinatesAreIllustrativeOnly: true, note: 'These values select a temperate weather scenario; they do not locate the terrain on Earth.' },
-    weatherEffects: {
-      illumination: 'Game sunlight, cloud attenuation and night lighting; the exported terrain contains no lights or emissive materials.',
-      cloudShadow: { enabled: true, lowCloudOpacityMax: .42 },
-      rain: { uses: 'sampleWeather precipitation in mm/h', soilWetRoughness: .62, soilWetColorMultiplier: .78, splashSurface: 'ground and liquid water' },
-      wind: { motion: 'bounded crown/grass sway, water ripples, rain drift', useMotionVector: 'windVectorEastNorthMps', currentGeometry: 'static initial shape' }
-    },
-    limits: ['A representative regional ecosystem, not all Earth biomes.', 'Terrain and individual plants/rocks are not a surveyed real location.', 'The trunk obstacleRadiusM extras need obstacle handling in addition to a walking heightfield.']
+    name: 'Ruby Beach, Olympic National Park, Washington', units: 'meters', upAxis: 'Y', footprintM: [320, 320],
+    representation: 'measured-registered-crop', measured: true, georeferenced: true,
+    latitudeDeg: 47.7094139527276, longitudeDeg: -124.41553303528,
+    safeStart: [-50, 0, 0], sourceEpoch: 'USDA NAIP 2017-08-26; USGS 3DEP LiDAR 2017–2019 archive',
+    predominant: ['measured bare-earth sand and coastal bluff; photographed vegetation and surf are aerial texture only'],
+    source: 'USGS 3DEP WA Olympic Peninsula LiDAR 2017 B17 raster 40916 + USDA NAIP raster 207897, exact UTM10N crop. Source manifest records acquisition, CRS, NAVD88 datum and exact export URLs.',
+    roughness: .92, metallic: 0, groundNodes: ['EARTH_RUBY_BEACH_MEASURED_320M'], nonGroundNodes: [],
+    collision: 'Validated exact displayed source triangle grid with conservative dry-land guard interpreted from historical optical imagery. Outside crop and wet/sea areas are blocked; no measured bathymetry.',
+    climateScenario: {latitudeDeg: 47.7094139527276, longitudeDeg: -124.41553303528, coordinatesAreIllustrativeOnly: false, note:'Measured terrain location selects a representative coastal game weather scenario, not actual weather.'},
+    weatherEffects: { illumination: 'Game solar phase and cloud attenuation; no embedded lights or current weather.', cloudShadow: {enabled:true,lowCloudOpacityMax:.42}, rain: {uses:'sampleWeather precipitation in mm/h'} },
+    limits: ['Only this measured 320 m crop is available.', 'No surveyed 3D canopy, cars, buildings or bathymetry; aerial texture is historical and ground view is 1 m imagery.', 'Conservative dry-ground guard is a gameplay restriction, not a measured tide or scientific shoreline.']
   },
   weather: {
     mode: 'representative-simulation', live: false,
@@ -68,9 +61,11 @@ export const profile = Object.freeze({
   },
   mapReferences: [
     { name: 'NASA Blue Marble Next Generation', url: 'https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/', role: 'Reference for global optical maps and monthly 2004 composites; does not establish authorship of the uploaded map.' },
-    { name: 'USGS SRTM', url: 'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm', role: 'Calibrated terrain source for future regional DEM streaming; not bundled or claimed as present.' }
+    { name: 'USGS SRTM', url: 'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm', role: 'Calibrated SRTM catalogue reference; local measured crop instead uses USGS 3DEP.' }
   ],
   sources: [
+    { title: 'USGS 3DEP 1 meter DEM', url: 'https://data.usgs.gov/datacatalog/data/USGS%3A77ae0551-c61e-4979-aedd-d797abdcde0e', supports: 'Actual measured Ruby Beach terrain source, public domain' },
+    { title: 'USDA NAIP via USGS', url: 'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip', supports: 'Actual historical orthorectified aerial colour, public domain' },
     { title: 'NASA Earth facts', url: 'https://science.nasa.gov/earth/facts/', supports: 'Surface water, atmospheric composition and physical appearance' },
     { title: 'NASA Earth fact sheet', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html', supports: 'Radii, obliquity, rotation and standard gravity' },
     { title: 'NOAA global atmospheric circulation', url: 'https://www.noaa.gov/jetstream/global/global-atmospheric-circulations', supports: 'Three circulation cells and broad wind belts' },
@@ -131,7 +126,7 @@ export function sampleMap(grid, latitudeDeg, longitudeDeg) {
   return { relativeRelief: grid.relief[i] / 255, oceanReflectance: grid.oceanReflectance[i] / 255, rgb: grid.rgb.slice(i * 3, i * 3 + 3), units: 'relative only' };
 }
 
-/** Temperate scenario for this unregistered coastal reconstruction; not a real location. */
+/** Representative temperate scenario at registered Ruby Beach; not real/current weather. */
 export function sampleTerrainWeather(options = {}) {
   const scenario = profile.terrain.climateScenario;
   const weather = sampleWeather({
@@ -147,8 +142,8 @@ export function sampleTerrainWeather(options = {}) {
   const temperatureK = 283.5 + 4.7 * season + 1.1 * diurnal + 1.4 * synoptic;
   return { ...weather, temperatureK,
     precipitationType: weather.precipitation > .02 ? 'rain' : 'none',
-    scenarioOnly: true, locationRegistered: false,
-    note: 'Representative temperate coastal weather. Scenario latitude/longitude do not identify this reconstructed terrain.' };
+    scenarioOnly: true, locationRegistered: true,
+    note: 'Representative temperate coastal weather at registered Ruby Beach. No dated observations or current forecast.' };
 }
 
 export default profile;

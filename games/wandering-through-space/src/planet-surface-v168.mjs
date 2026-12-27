@@ -140,10 +140,11 @@ function moveSurface(v,x,z,stepHeight){
 export function canSurveySurface(id){return SOLID.has(id);}
 export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)return;const p=v.profile,q=v.weather,near=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5;
  applyPlanetSurfaceMapUI(w);
- write('coordinates',p.name.toUpperCase()+' / LOCAL SURVEY');write('sol-clock','REP. SOLAR '+v.clock.localSolarHours24.toFixed(1)+' / 24 h · SURVEY '+Math.floor(v.elapsed)+' s');
+ const geo=v.measured?v.field.geoAt?.(v.position.x,v.position.z):null,loc=v.field.siteName||p.name,precision=Math.max(1,Math.min(5,Math.trunc(v.field.coordinatePrecision??4))),coord=geo&&Number.isFinite(geo.latitudeDeg)&&Number.isFinite(geo.longitudeDeg)?(v.field.coordinateText?.(v.position.x,v.position.z)||Math.abs(geo.latitudeDeg).toFixed(precision)+'°'+(geo.latitudeDeg<0?'S':'N')+' / '+Math.abs(geo.longitudeDeg).toFixed(precision)+'°'+(geo.longitudeDeg<0?'W':'E')):null;
+ write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');write('sol-clock','REP. SOLAR '+v.clock.localSolarHours24.toFixed(1)+' / 24 h · SURVEY '+Math.floor(v.elapsed)+' s');
  write('weather-reading',(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');
  write('objective',v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
- write('objective-distance',v.measured?'Measured local height data · representative thermal/weather scenario':'Source-based local reconstruction · geography not registered · simulated weather');
+ write('objective-distance',v.measured?(v.sourceLabel||'Measured local height data')+' · '+(v.field.environmentLabel||'representative thermal/weather scenario'):'Source-based local reconstruction · geography not registered · simulated weather');
  write('world-controls','WASD / touch: move · Mouse / drag: look · Shift: run · Space: hop · E at beacon: return');
  write('interaction-text',near?'E · Return to Astra':'Return beacon '+Math.round(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z))+' m');
  const action=document.getElementById('world-interact');if(action){action.hidden=false;action.disabled=!near;action.setAttribute('aria-label','Return to Astra at survey beacon');}
@@ -154,11 +155,15 @@ function returnMarker(position){const g=new T.Group();g.name='Survey return beac
 export async function deployPlanetSurface(w,id){
  if(w.disposed||w.overlay||!canSurveySurface(id)||!w.m.astraNavigation?.lock)return false;
  const token=Symbol(id);w._surfaceLoadToken=token;w.release();w.overlay='planet-loading';w.onNotice('Preparing '+id+' terrain and surface instruments…');let root,scene;
- try{const module=await loadPlanetModule(id),p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');root=await loadModel(p.terrainUrl);
+ try{const module=await loadPlanetModule(id),p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
+  let field,measuredSource=false,sourceLabel=null;
+  if(typeof module.loadSurveyTerrain==='function'){
+   const prepared=await module.loadSurveyTerrain({software:w.software,quality:w.settings.quality,loadModel,releaseModel});root=prepared?.root;field=prepared?.field;
+   if(!root||!field||prepared.measured!==true||field.measuredSourceValidated!==true||!Number.isFinite(field.start?.y)||typeof field.heightAt!=='function')throw Error('Registered survey source validation failed');
+   measuredSource=true;sourceLabel=prepared.sourceLabel||field.sourceLabel||null;
+  }else{root=await loadModel(p.terrainUrl);if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3());root.position.sub(new T.Vector3(center.x,box.min.y,center.z));root.updateMatrixWorld(true);field=terrainHeightfield(root,w.software?112:176);}
   if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}
-  root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3());
-  root.position.sub(new T.Vector3(center.x,box.min.y,center.z));root.updateMatrixWorld(true);
-  const field=terrainHeightfield(root,w.software?112:176),sky=new T.Color(SKY[id]);scene=new T.Scene();scene.background=sky;
+  const sky=new T.Color(SKY[id]);scene=new T.Scene();scene.background=sky;
   const direction=new T.Vector3(),sun=new T.DirectionalLight(id==='venus'?0xffe5b5:0xfff5e5,0),ambient=new T.HemisphereLight(id==='earth'?0xc0d9ec:0xe7d8ca,0x17191c,.1);
   scene.add(root,sun,ambient);scene.userData.sunDirection=direction;scene.userData.sky={zenith:sky,horizon:sky.clone(),ground:sky.clone().multiplyScalar(.5),day:1,direction};
   if(!['moon','mercury','pluto'].includes(id))scene.fog=new T.FogExp2(sky,id==='venus'?.009:id==='mars'?.0017:.001);
@@ -169,13 +174,13 @@ export async function deployPlanetSurface(w,id){
    sun,ambient,sunDirection:direction,sky,dayColor:sky.clone(),nightColor:new T.Color(NIGHT[id]),cloudColor:new T.Color(0xa9b4bc),
    starOrientation,starMatrix:new T.Matrix4(),skyNeedsUpdate:true,
    skyOptions:{body:id,seconds:0,visibility:0,upperOnly:true,mobile:w.software||w.settings.quality==='low',orientation:starOrientation},
-   cameraTarget:new T.Vector3(),eyeHeight:id==='venus'?1.15:1.68,measured:id==='moon',lastHud:-1,particles:null,earth:null};
+   cameraTarget:new T.Vector3(),eyeHeight:id==='venus'?1.15:1.68,measured:measuredSource||id==='moon',sourceLabel,lastHud:-1,particles:null,earth:null};
   scene.userData.surveyClock=v.clock;scene.userData.catalogueOrientation='Illustrative equinoctial solar-phase frame; no dated ephemeris. Star visibility includes representative exposure and atmospheric attenuation.';
   if(id==='earth')v.earth=prepareEarthMotion(v);
   sampleSurfaceWeather(v);
   const y=field.heightAt(v.position.x,v.position.z);if(Number.isFinite(y))v.position.y=y;else v.position.copy(anchor);
   if(id==='mars'||id==='earth'){const count=w.software?80:220,a=new Float32Array(count*3);for(let i=0;i<count;i++){a[i*3]=Math.sin(i*37.3)*24;a[i*3+1]=1+(i%23)*.42;a[i*3+2]=Math.cos(i*13.7)*24;}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(a,3).setUsage(T.DynamicDrawUsage));const mat=new T.PointsMaterial({color:id==='mars'?0xc6a07b:0xd1e2ed,size:id==='mars'?.045:.022,transparent:true,opacity:.15,depthWrite:false});const particles=new T.Points(geo,mat);particles.name=id==='mars'?'Wind-borne dust':'Local precipitation';particles.visible=false;scene.add(particles);v.particles=particles;}
-  closePlanetSurface(w,true);w.planetSurface=v;w.overlay=null;w.release();w.cameraFrame();w.updateHUD();surfaceInstrument(w);w.stage.host.focus?.({preventScroll:true});w.onNotice(id==='venus'?'Venus shielded robotic survey. Local tessera terrain is a reconstruction.':p.name+' survey ready. E at the beacon returns to Astra.');return true;
+  closePlanetSurface(w,true);w.planetSurface=v;w.overlay=null;w.release();w.cameraFrame();w.updateHUD();surfaceInstrument(w);w.stage.host.focus?.({preventScroll:true});w.onNotice(id==='venus'?'Venus shielded robotic survey. Local tessera terrain is a reconstruction.':(v.field.siteName||p.name)+' survey ready. E at the beacon returns to Astra.'+(v.field.sourceNote?' '+v.field.sourceNote:''));return true;
  }catch(error){if(scene){releaseCatalogueSky(scene);releaseModel(scene);}else if(root)releaseModel(root);if(w._surfaceLoadToken===token){w.overlay=null;w.updateHUD();w.onNotice('Surface survey unavailable: '+error.message);}return false;}
 }
 export function stepPlanetSurface(w,input,dt){

@@ -42,8 +42,8 @@
           "bytes": 872555
         },
         "localTerrain": {
-          "path": "games/wandering-through-space/assets/planetary/mercury/terrain.glb",
-          "bytes": 430160
+          "path": "games/wandering-through-space/assets/planetary/mercury/nathair-facula/terrain-low.glb",
+          "bytes": 655076
         },
         "normalTexture": {
           "path": "games/wandering-through-space/assets/planetary/mercury/mercury-normal-2k.jpg",
@@ -84,27 +84,50 @@
             "path": "games/wandering-through-space/assets/planetary/mercury/manifest.json",
             "bytes": 2468
           }
-        ]
+        ],
+        "localTerrainHigh": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/nathair-facula/terrain-high.glb",
+          "bytes": 2563560
+        },
+        "localTerrainMetadata": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/nathair-facula/manifest.json",
+          "bytes": 6564
+        },
+        "localTerrainSourceGrid": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/nathair-facula/source-grid.f32",
+          "bytes": 696972
+        },
+        "localTerrainReflectance": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/nathair-facula/reflectance.png",
+          "bytes": 43657
+        },
+        "retainedUnregisteredTerrain": {
+          "path": "games/wandering-through-space/assets/planetary/mercury/terrain.glb",
+          "bytes": 430160
+        }
       },
       "localSurface": {
         "available": true,
-        "status": "unregistered-source-relief",
-        "measured": false,
-        "georeferenced": false,
-        "description": "Uploaded relief resampled to 160 m game width; source units and geographic registration remain unverified.",
+        "status": "registered-measured-nathair-facula",
+        "measured": true,
+        "georeferenced": true,
+        "description": "Nathair Facula historical MESSENGER aligned MDIS topography and reflectance; 60 m native source posting, 120 m decimated low-detail mesh. Original uploaded unregistered relief retained separately.",
         "modelFootprintM": [
-          160,
-          110.09566497802734
+          14447,
+          14439
         ],
         "units": "meters",
-        "scaleStatus": "illustrative-game-placement; source physical dimensions unverified"
+        "scaleStatus": "registered actual local E/U/S source-derived metres",
+        "sourceSpacingM": 60,
+        "lowMeshSpacingM": 120,
+        "sourceDoi": "10.17189/31ax-ft48"
       },
       "mapping": {
         "layout": "Global appearance texture; optional enhanced-colour texture and labelled topography exhibit.",
-        "observationalCoverage": "Unverified artistic/global appearance products.",
-        "registration": "Local relief is not georeferenced.",
+        "observationalCoverage": "Registered local historical MDIS crop sampled at 60 m; global appearance products remain illustrative/unregistered.",
+        "registration": "Current optional local survey is registered to source planetocentric latitude, longitude and radius datum; previous supplied 160 m terrain remains explicitly unregistered.",
         "dataMeaning": "Default neutral globe is Solar System Scope reconstruction. Enhanced surface and elevation colours are labelled alternatives.",
-        "catalogueProductsIntegrated": false
+        "catalogueProductsIntegrated": true
       },
       "weather": {
         "live": false,
@@ -141,6 +164,14 @@
           "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
           "status": "declared-and-retained",
           "changes": "Reused unchanged from the existing credited assets/astronomy/2k_mercury.jpg."
+        },
+        {
+          "component": "Nathair Facula local DTM and co-registered photometric reflectance",
+          "author": "J.R. Weirich, D.L. Domingue, E.E. Palmer, R.W. Gaskell; NASA MESSENGER MDIS / NASA PDS Geosciences Node",
+          "sourceUrl": "https://doi.org/10.17189/31ax-ft48",
+          "license": "Public NASA PDS scientific archive; specific CC0 declaration not established",
+          "status": "source-cited-educational-scientific-visualization",
+          "changes": "Registered 241 × 241 native source sample crop, source-derived E/U/S coordinates; 60 m native and 120 m decimated mesh, aligned I/F grayscale from original MDIS images. No added terrain detail."
         }
       ],
       "primaryReferences": [
@@ -158,6 +189,11 @@
           "title": "NASA Mercury facts",
           "url": "https://science.nasa.gov/mercury/facts/",
           "role": "Airless environment, geology and surface context."
+        },
+        {
+          "title": "Nathair Facula Topography and Photometric Cube Data V1.0",
+          "url": "https://doi.org/10.17189/31ax-ft48",
+          "role": "Exact registered local source terrain and reflectance, publication 2023."
         }
       ]
     },
@@ -312,12 +348,12 @@
           "bytes": 271101
         },
         "localTerrain": {
-          "path": "games/wandering-through-space/assets/planetary/earth/terrain.glb",
-          "bytes": 1255100
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/earth-ruby-beach.glb",
+          "bytes": 347640
         },
         "localTerrainMetadata": {
-          "path": "games/wandering-through-space/assets/planetary/earth/terrain-manifest.json",
-          "bytes": 3020
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/manifest.json",
+          "bytes": 5737
         },
         "cloudTexture": {
           "path": "games/wandering-through-space/assets/planetary/earth/earth-clouds.png",
@@ -343,12 +379,20 @@
           {
             "path": "games/wandering-through-space/assets/planetary/earth/terrain.blend",
             "bytes": 3510796
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/earth-ruby-beach.blend",
+            "bytes": 1491420
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/build_terrain.py",
+            "bytes": 1745
           }
         ],
         "records": [
           {
             "path": "games/wandering-through-space/assets/planetary/earth/README.md",
-            "bytes": 8236
+            "bytes": 9511
           },
           {
             "path": "games/wandering-through-space/assets/planetary/earth/build-receipt.json",
@@ -357,28 +401,62 @@
           {
             "path": "games/wandering-through-space/assets/planetary/earth/terrain-manifest.json",
             "bytes": 3020
+          },
+          {
+            "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/CREDITS.md",
+            "bytes": 2161
           }
-        ]
+        ],
+        "retainedLocalReconstruction": {
+          "path": "games/wandering-through-space/assets/planetary/earth/terrain.glb",
+          "bytes": 1255100
+        },
+        "retainedLocalReconstructionMetadata": {
+          "path": "games/wandering-through-space/assets/planetary/earth/terrain-manifest.json",
+          "bytes": 3020
+        },
+        "localTerrainHeightGrid": {
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/height-grid.bin",
+          "bytes": 26244
+        },
+        "localTerrainSourceHeights": {
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/height-source-1m.bin",
+          "bytes": 409600
+        },
+        "localTerrainOrthophoto": {
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/orthophoto.png",
+          "bytes": 170899
+        },
+        "localTerrainBrowserColour": {
+          "path": "games/wandering-through-space/assets/planetary/earth/ruby-beach/orthophoto.jpg",
+          "bytes": 59398
+        }
       },
       "localSurface": {
         "available": true,
-        "status": "original-reconstruction",
-        "measured": false,
-        "georeferenced": false,
-        "description": "Original 320 m temperate coastal biome, with land, shore, creek, water, rocks and vegetation; no assigned real location.",
+        "status": "measured-registered-crop",
+        "measured": true,
+        "georeferenced": true,
+        "description": "Ruby Beach, Washington, 320 m USGS 3DEP bare-earth DEM and USDA NAIP 2017-08-26 orthophoto. Historical aerial colour, no measured bathymetry or individual 3D trees. Conservative dry-ground guard. Prior original reconstruction retained separately.",
         "modelFootprintM": [
           320,
           320
         ],
         "units": "meters",
-        "scaleStatus": "designed-metric-reconstruction"
+        "scaleStatus": "registered-metric-source",
+        "sourcePostingM": 1,
+        "meshSpacingM": 4,
+        "latitudeDeg": 47.7094139527276,
+        "longitudeDeg": -124.41553303528,
+        "sourceEpoch": "NAIP 2017-08-26; USGS LiDAR 2017–2019 archive",
+        "reference": "games/wandering-through-space/assets/planetary/earth/ruby-beach/manifest.json"
       },
       "mapping": {
         "layout": "Supplied equirectangular global optical image and separate cloud composite.",
         "observationalCoverage": "Global image footprint; source epoch and observation provenance unverified.",
-        "registration": "Local coastal terrain is not georeferenced. The supplied relief JPEG has no vertical calibration.",
-        "dataMeaning": "Relative relief values are not elevation in meters.",
-        "catalogueProductsIntegrated": false
+        "registration": "Ruby Beach local source registered in WGS84 UTM10N, NAVD88 heights. Supplied global relief JPEG has no vertical calibration.",
+        "dataMeaning": "Global relative relief is not elevation; separate local source provides measured metres.",
+        "catalogueProductsIntegrated": true
       },
       "weather": {
         "live": false,
@@ -403,6 +481,13 @@
           "status": "original-project-work",
           "license": null,
           "note": "Original added geometry or visualization; does not replace upstream licenses of embedded supplied material."
+        },
+        {
+          "component": "Ruby Beach measured local topography and registered aerial colour",
+          "author": "USGS 3DEP / USDA NAIP",
+          "license": "US government public domain",
+          "status": "verified-recorded-source",
+          "note": "Source IDs 40916 and 207897; exact source URLs, acquisition dates, georegistration, and processing in local manifest."
         }
       ],
       "primaryReferences": [
@@ -435,6 +520,16 @@
           "title": "USGS SRTM",
           "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-digital-elevation-shuttle-radar-topography-mission-srtm",
           "role": "Calibrated regional DEM catalogue; not bundled in the local coastal reconstruction."
+        },
+        {
+          "title": "USGS 3DEP 1 meter DEM",
+          "url": "https://data.usgs.gov/datacatalog/data/USGS%3A77ae0551-c61e-4979-aedd-d797abdcde0e",
+          "role": "Actual measured terrain source"
+        },
+        {
+          "title": "USGS EROS NAIP",
+          "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+          "role": "Actual historical 1m optical source"
         }
       ],
       "equatorialRadiusKm": 6378.137,

@@ -1,0 +1,159 @@
+{
+  "id": "earth-ruby-beach-2017",
+  "label": "Ruby Beach \u00b7 Olympic National Park, Washington, USA",
+  "frame": "WGS84 / UTM zone 10N EPSG:32610, game X=east, Z=south, Y=metres above stated NAVD88 datum",
+  "boundsUTM": [
+    393707,
+    5284814,
+    394027,
+    5285134
+  ],
+  "centerWGS84": [
+    47.7094221719386,
+    -124.414866691626
+  ],
+  "sizeM": [
+    320,
+    320
+  ],
+  "sourcePostingM": 1,
+  "sourceGrid": [
+    320,
+    320
+  ],
+  "meshSpacingM": 4,
+  "meshGrid": [
+    81,
+    81
+  ],
+  "meshTriangles": 12800,
+  "verticalDatum": "NAVD88, game Y offset at actual conservative beach spawn",
+  "datumNavd88M": 4.9330028891563416,
+  "spawn": {
+    "gameX": -50,
+    "gameZ": 0,
+    "gameGroundY": 0,
+    "utm": [
+      393817,
+      5284974
+    ],
+    "latLon": [
+      47.7094139527276,
+      -124.41553303528
+    ]
+  },
+  "sourceElevationRangeNavd88M": [
+    1.3716052770614624,
+    37.53990173339844
+  ],
+  "sourceValidFraction": 1.0,
+  "meshErrorAt1mSourceCentersM": {
+    "meanAbs": 0.057642139790405056,
+    "p95": 0.2312658250331875,
+    "p99": 0.40574958086013785,
+    "maxAbs": 1.1282872408628464
+  },
+  "dryLandGuard": {
+    "kind": "conservative illustrative gameplay restriction manually interpreted from 2017 orthophoto; not scientific shoreline/tide data",
+    "polylineSouthM_EastM": [
+      [
+        0,
+        92
+      ],
+      [
+        40,
+        95
+      ],
+      [
+        80,
+        100
+      ],
+      [
+        120,
+        104
+      ],
+      [
+        160,
+        103
+      ],
+      [
+        200,
+        100
+      ],
+      [
+        240,
+        95
+      ],
+      [
+        280,
+        89
+      ],
+      [
+        320,
+        85
+      ]
+    ],
+    "extraSafetyMarginM": 3,
+    "cropEdgeMarginM": 2,
+    "waterBathymetryAvailable": false
+  },
+  "sources": {
+    "DEM": {
+      "agency": "USGS 3DEP",
+      "dataset": "WA_Olympic_Peninsula_Lidar_2017_B17",
+      "rasterID": 40916,
+      "originalURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WA_Olympic_Peninsula_Lidar_2017_B17/TIFF/USGS_1M_10_x39y529_WA_Olympic_Peninsula_Lidar_2017_B17.tif",
+      "catalogAcquisitionRange": [
+        "2017-09-27",
+        "2019-03-17"
+      ],
+      "catalogPublication": "2024-03-27",
+      "license": "US government public domain; USGS 3DEP",
+      "exactExportURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=393707%2C5284814%2C394027%2C5285134&bboxSR=32610&imageSR=32610&size=320%2C320&format=tiff&f=image&interpolation=RSP_BilinearInterpolation&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B40916%5D%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D&pixelType=F32&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D",
+      "rawTiffSha256": "164e0a809ec8eae182bec7db8a818cd0b0e1287fcda1916017a00ddd0f70e238"
+    },
+    "optical": {
+      "agency": "USDA NAIP via USGS National Map",
+      "dataset": "m_4712421_ne_10_1_20170826",
+      "rasterID": 207897,
+      "acquisition": "2017-08-26",
+      "nativeGSDM": 1,
+      "catalogURL": "https://earthexplorer.usgs.gov/download/options/naip/2470431",
+      "license": "US government public domain; USDA NAIP",
+      "exactExportURL": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=393707%2C5284814%2C394027%2C5285134&bboxSR=32610&imageSR=32610&size=320%2C320&format=tiff&f=image&interpolation=RSP_BilinearInterpolation&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B207897%5D%2C%22mosaicOperation%22%3A%22MT_FIRST%22%7D&pixelType=U8&bandIds=0%2C1%2C2&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D",
+      "rawTiffSha256": "b20d3a304b056398e81c279d7fe57b3ca15ad93e391c73b054cbc99fb07bb55d"
+    }
+  },
+  "limits": [
+    "Measured bare-earth topography with aerial colour, not a photogrammetric scene; trees, road vehicles and waves appear in source imagery only. No claimed 3D vegetation or building/vehicle placement.",
+    "Water pixels are hydro-flattened source representation, not measured bathymetry; no water walking.",
+    "Rasters from different acquisition dates; shoreline changes and tides not current.",
+    "No coverage outside crop; no extrapolation. Local atmosphere and weather remain reference-based game simulation, not live weather."
+  ],
+  "assetSha256": {
+    "height-grid.bin": "a6f6aab1ce0b37d0f1751c0ce86c246acdc417c18c0834dd82dbd013480251c5",
+    "height-source-1m.bin": "4d6678322a7951ea7315e025187777a697592ff0ddc9698f1cf3c4d69ee5a762",
+    "orthophoto.png": "99672c196fdd677c9ba1521174915e0b1a5719d798f22665627ef7f035588c93",
+    "orthophoto.jpg": "8dc0c0adf313f82df6871a9c4640fbeda4c6cd88894c26df112d985e380561fc",
+    "earth-ruby-beach.glb": "a9fb90fb9bc7fd29d8b6627bc63e04e6dd2f3f902c0fa0001dcd76b4c4fa0fb6",
+    "earth-ruby-beach.blend": "270b483d7804f094423c3f64bb045a53b96527726efa601ce63e6fa7d2571838",
+    "earth-ruby-height.mjs": "33d6b80a3851115e2fec3bc8ee8895ef13a485710d86741fea57f978ce7c30b0",
+    "build_terrain.py": "4bbf4bf2a85b44cc945ce9b49a96b039d835d920b5b5babbacd7d2ba3c2ccfd1"
+  },
+  "verification": {
+    "blenderImportedGLB_terrainVsCollision": {
+      "raycasts": 1029,
+      "maxAbsoluteDifferenceM": 1.1444091796875e-05,
+      "triangles": 12800,
+      "spawnRelativeY": 0
+    },
+    "nativeJS": [
+      "source size malformed rejection",
+      "valid spawn",
+      "ocean guard",
+      "outside crop rejection",
+      "correct coordinate conversion"
+    ],
+    "renderPreview": "Actual Blender source model; no claim ground-view detail. Historical 1m aerial texture looks blurry near walking height; real canopy/objects and near-surface material not yet modeled."
+  }
+}

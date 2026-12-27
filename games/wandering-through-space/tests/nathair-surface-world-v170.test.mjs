@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from '../vendor/three/three.module.min.js';
+import {deployPlanetSurface,stepPlanetSurface,framePlanetSurface,surfaceInstrument,usePlanetSurface,surfaceMap} from '../src/planet-surface-v168.mjs';
+const nativeFetch=globalThis.fetch;globalThis.self=globalThis;globalThis.createImageBitmap=async blob=>({width:241,height:241,close(){},size:blob.size});
+const requested=[];globalThis.fetch=async url=>{const u=new URL(typeof url==='string'?url:url.url||url.href);if(u.protocol==='blob:'||u.protocol==='data:')return nativeFetch(url);assert.equal(u.protocol,'file:');requested.push(u.pathname);return new Response(await readFile(u));};
+const ids=new Map();function elem(id){if(!ids.has(id))ids.set(id,{textContent:'',hidden:false,disabled:false,attrs:new Map(),getAttribute(k){return this.attrs.get(k);},setAttribute(k,v){this.attrs.set(k,String(v));}});return ids.get(id);}
+globalThis.document={getElementById:elem,hidden:false};
+const m={astraNavigation:{lock:{bodyId:'mercury',source:'test current lock'},xyz:[1,2,3]},spaceTravel:{anchor:{x:123,z:-456,altitudeM:88}},vehicleControl:{owner:'astra'},missionState:{fuel:75,inventory:['sample bag']}};
+const anchor=JSON.stringify(m),notices=[],camera=new T.PerspectiveCamera(69,16/9,.08,1000),scene=new T.Scene(),carrier={scene:new T.Scene()};carrier.scene.add(camera);
+const w={m,software:true,settings:{quality:'low',sensitivity:1},camera,scene,_carrierView:carrier,overlay:null,disposed:false,stage:{host:{dataset:{},focus(){}}},release(){},cameraFrame(){framePlanetSurface(this);},updateHUD(){surfaceInstrument(this);},onNotice(n){notices.push(n);}};
+assert(await deployPlanetSurface(w,'mercury'),notices.at(-1));const v=w.planetSurface;assert(v.measured&&v.field.measuredSourceValidated);assert.equal(v.sourceLabel,v.field.sourceLabel);assert.equal(v.clock.coordinatesAreIllustrative,false);assert(Math.abs(v.clock.latitudeDeg-35.86)<.00001);assert.equal(v.weather.windMps,0);assert.equal(v.scene.fog,null);
+assert(v.scene.background.getHex()===0);assert(!v.particles);assert.equal(v.weather.pressurePa,0);assert.match(elem('objective-distance').textContent,/Nathair Facula/);assert.match(elem('coordinates').textContent,/NATHAIR FACULA · GRID 35\.85995°N \/ 63\.92565°E/);
+assert(Math.abs(v.position.y-v.field.heightAt(v.position.x,v.position.z))<1e-7);
+assert.equal(v.anchor.x,-150);assert.equal(v.anchor.z,0);assert.equal(camera.parent,v.scene);
+const start=v.position.clone();for(let i=0;i<240;i++)stepPlanetSurface(w,{forward:1},1/60);assert(v.position.distanceTo(start)>7,'actual native walk');assert(Math.abs(v.position.y-v.field.heightAt(v.position.x,v.position.z))<.1);
+assert(!usePlanetSurface(w),'outside 5m return denied');assert(w.planetSurface===v);
+for(let i=0;i<240;i++)stepPlanetSurface(w,{forward:-1},1/60);assert(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5);assert(Math.abs(v.position.y-v.field.heightAt(v.position.x,v.position.z))<.1);
+let marks=0;surfaceMap(w,{width:256,height:256,getContext:()=>({fillRect(){},beginPath(){},arc(){marks++},fill(){}})});assert.equal(marks,2);
+assert(usePlanetSurface(w));assert(!w.planetSurface);assert.equal(camera.parent,carrier.scene);assert.equal(JSON.stringify(m),anchor,'Astra lock, XYZ, anchor, ownership and inventory exact');assert(requested.some(q=>q.endsWith('/terrain-low.glb')));assert(!requested.some(q=>q.endsWith('/globe.glb')||q.endsWith('/mercury/terrain.glb')));console.log('PASS .55.2 shared actual survey deployment, exact source collision + walk + beacon return, null fog/air/wind, measured source HUD, local map, unchanged carrier state');
