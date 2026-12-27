@@ -41,6 +41,7 @@ test('actual navigation console source: dropdown change hides prior-body action 
  await mod.link(dep=>{
   if(cache.has(dep))return cache.get(dep);
   let m;if(dep.includes('planet-survey-authorization'))m=new vm.SourceTextModule(actual,{context:ctx,identifier:basename(dep)});
+  else if(dep.includes('game-flight-measurements-v193'))m=new vm.SourceTextModule(readFileSync(new URL('../src/game-flight-measurements-v193.mjs',import.meta.url),'utf8'),{context:ctx,identifier:basename(dep)});
   else if(dep.includes('flight-plan-v166'))m=new vm.SourceTextModule(readFileSync(new URL('../src/flight-plan-v166.mjs',import.meta.url),'utf8'),{context:ctx,identifier:basename(dep)});
   else{let names=[];for(const [,list,path] of source.matchAll(/import\s*\{([^}]+)\}\s*from\s*['"]([^'"]+)['"]/g))if(path===dep)names.push(...list.split(',').map(s=>s.trim().split(/\s+as\s+/)[0]));
    const three=dep.includes('three.module');if(three)names=['Scene','PerspectiveCamera','DirectionalLight','HemisphereLight','Vector3'];

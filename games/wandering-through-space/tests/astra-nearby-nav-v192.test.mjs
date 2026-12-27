@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {gameBodyCenter,gameCelestialSource,createGameNavigation} from '../src/game-celestial-reference-v177.mjs';
+import {DATED_URANIAN_SNAPSHOT,DATED_OUTER_MOONS_SNAPSHOT,APPROX_SNAPSHOT} from '../src/game-celestial-reference-mode-v177.mjs';
+import {rangeLabel} from '../src/course-watch-v161.mjs';
+const require=createRequire(import.meta.url),{createCanvas}=require('@napi-rs/canvas');
+import {openNavigation} from '../src/navigation-v160.mjs';
+import {BODIES,positionKm} from '../src/cosmos-data-v160.mjs';
+import {startFlight,engage} from '../src/navigation-flight-v160.mjs';
+let shadow=null;
+class El{
+ constructor(tag='div'){this.tagName=tag.toUpperCase();this.children=[];this.style={};this.dataset={};this.hidden=false;this.disabled=false;this.value='';this.textContent='';this.validity={badInput:false};this.attrs=new Map();}
+ setAttribute(k,v){this.attrs.set(k,String(v));}
+ appendChild(e){this.children.push(e);return e;}append(e){return this.appendChild(e);}
+ attachShadow(){shadow=new Shadow;return shadow;}
+ showModal(){this.open=true;}close(){this.open=false;}remove(){this.removed=true;}
+ getContext(k){if(k!=='2d')return null;this.width=this.id==='view'?720:400;this.height=this.id==='course'?140:300;return (this.canvas??=createCanvas(this.id==='view'?720:400,this.id==='course'?140:300)).getContext('2d');}
+ replaceChildren(){this.children=[];this.value='';}
+ add(e){this.children.push(e);if(!this.value)this.value=e.value;}
+ blur(){} after(...nodes){for(const n of nodes){if(n.id)shadow.ids.set(n.id,n);if(n.tagName==='LABEL'&&n._html?.includes('id="altitude"')){const e=new El('input');e.id='altitude';shadow.ids.set(e.id,e);}}}
+ set innerHTML(v){this._html=v;}get innerHTML(){return this._html;}
+}
+class Shadow extends El{
+ constructor(){super();this.ids=new Map();this.progress=new El('progress');this.activeElement=null;}
+ set innerHTML(s){for(const found of s.matchAll(/<(\w+)[^>]*\bid="([^"]+)"[^>]*>/g)){const e=new El(found[1]);e.id=found[2];e.hidden=found[0].includes(' hidden');this.ids.set(e.id,e);}}
+ getElementById(id){return this.ids.get(id)||null;}querySelector(sel){return sel==='progress'?this.progress:null;}querySelectorAll(){return [];}
+}
+globalThis.document={createElement:t=>new El(t),body:new El('body'),addEventListener(){},hidden:false};globalThis.window={addEventListener(){}};globalThis.Option=class{constructor(text,value){this.text=text;this.value=value;}};let nextFrame;globalThis.requestAnimationFrame=fn=>{nextFrame=fn;return 1;};globalThis.cancelAnimationFrame=()=>{nextFrame=null;};
+
+const epoch=Date.parse('2026-12-27T14:35:36.848Z'),body=id=>BODIES.find(x=>x.id===id),names=['ariel','umbriel','titania','oberon','miranda'];
+Date.now=()=>epoch;
+const mission={celestialReference:{mode:DATED_URANIAN_SNAPSHOT,epochMs:epoch},astraFlight:{speedScale:3,precision:false}},f=createGameNavigation(mission,body('mars'),startFlight,epoch);mission.astraNavigation=f;
+assert(engage(f,body('earth'),gameBodyCenter(f,'earth',epoch),{speed:300,warp:1}));let closed=0,engaged=0,viewed=[];
+const before=JSON.stringify(mission);const close=openNavigation({mission,pilot:{scale(){},precision(){},cruise(){},expedition(){}},worldOwned:true,onClose:()=>closed++,onCourse:()=>engaged++,canTargetView:id=>id==='earth',onTargetView:id=>viewed.push(id),nearbyCameraTarget:()=>({id:'mars',rangeKm:12000}),onNearbyView:()=>{assert.equal(closed,1);viewed.push('nearby-mars');},cameraTrackingStatus:()=> 'Camera follows nearby Mars · route target Earth unchanged.'});
+const local=shadow.getElementById('nearby-view'),status=shadow.getElementById('camera-tracking'),selected=shadow.getElementById('target-view');assert(!local.hidden&&!local.disabled);assert.match(local.textContent,/nearby Mars/);assert.match(status.textContent,/route target Earth unchanged/);assert(!selected.hidden);assert.equal(JSON.stringify(mission),before);assert.equal(closed,0);assert.equal(viewed.length,0);
+local.onclick();assert.equal(closed,1);assert.deepEqual(viewed,['nearby-mars']);assert.equal(engaged,0);assert.equal(JSON.stringify(mission),before);console.log('PASS actual .55.24 NAV integrated local recenter action separately from selected destination, active route bytes unchanged.');

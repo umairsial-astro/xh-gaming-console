@@ -23,7 +23,7 @@ export function finishStationStep(w,before,dt,input){
  const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>gameBodyCenter(f,id,now),hit=firstEncounter(start,next,BODIES,get);
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';q.velocityGameMps=[0,0,0];q.cruiseHold=false;}
  else{f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
- recordMotion(f,start,f.position);
+ recordMotion(f,start,f.position,dt,'manual');
  point(f,axis.clone().applyQuaternion(localRotation(m)).applyQuaternion(before.basis).toArray());
 }
 function clearBackdrops(w,scene,controller){

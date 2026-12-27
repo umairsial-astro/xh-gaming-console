@@ -1,0 +1,37 @@
+// Existing Astra exterior telemetry only. Reads accepted in-game motion and
+// the same selected body centre as the scene. No route, camera or input writes.
+import {BODIES} from './cosmos-data-v160.mjs';
+import {gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
+import {gameFlightMeasurements} from './game-flight-measurements-v193.mjs';
+const num=(n,d=3)=>Number.isFinite(n)?(Math.abs(n)>=1e10?n.toExponential(3):n.toLocaleString('en-US',{maximumFractionDigits:d})):'—';
+const write=(e,s)=>{if(e&&e.textContent!==s)e.textContent=s;};
+const title=(e,s)=>{if(e&&e.title!==s)e.title=s;};
+// Restore only titles overridden by this presenter before inherited HUD writes.
+export function clearAstraExteriorReadout(w){
+ for(const [e,t] of w._astraExteriorTitles||[])if(e){if(t===null)e.removeAttribute('title');else e.setAttribute('title',t);}
+ w._astraExteriorTitles=null;
+ for(const [e,t] of w._astraExteriorAria||[])if(e){if(t===null)e.removeAttribute('aria-label');else e.setAttribute('aria-label',t);}
+ w._astraExteriorAria=null;
+ if(w.root?.dataset)delete w.root.dataset.astraExteriorTelemetry;
+}
+export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementById(id),now=Date.now()){
+ const f=w.m?.astraNavigation;
+ if(!aboard||w.overlay||w.disposed||w.root?.hidden||globalThis.document?.hidden||!w.activeAstra?.()||!w._carrierView?.deck||w.planetSurface?.active||w.crewDeck?.active||!Array.isArray(f?.position)||!Array.isArray(f?.velocity))return false;
+ const host=w.stage?.host?.dataset,exterior=w.settings?.camera==='third-person',automatic=exterior&&w._stationExteriorTracking!==false&&host?.stationTargetTracking?.startsWith('automatic');
+ const contact=automatic&&host?.stationViewContact?BODIES.find(b=>b.id===host.stationViewContact&&!b.region):null;
+ const id=w._stationExteriorTracking===false?f.target:contact?.id||w._stationViewTarget||f.target,body=BODIES.find(b=>b.id===id)||BODIES.find(b=>b.id===f.target);if(!body)return false;
+ const routeName=BODIES.find(b=>b.id===f.target)?.name||f.target;
+ const centre=gameBodyCenter(f,body.id,now),m=gameFlightMeasurements(f,body,centre),source=gameCelestialSource(f,body.id);
+ if(!m.xyz||m.range===null||m.speed===null)return false;
+ const saveTitle=(e,s)=>{if(e){(w._astraExteriorTitles??=new Map()).set(e,e.getAttribute('title'));title(e,s);}};
+ const sourceShort=source.bodySource==='dated-horizons'?'JPL SNAPSHOT':'CATALOGUE EST.';
+ const phase=f.route?'AUTOPILOT':f.lock?'STATION KEEPING':w.m.astraFlight?.boost?'MANUAL BOOST':w.m.astraFlight?.cruiseHold?'MANUAL HOLD':'MANUAL';
+ const tag=get('flight-tag'),range=get('flight-alt'),speed=get('flight-speed'),mode=get('flight-mode'),coords=get('coordinates'),distance=get('objective-distance');
+ write(tag,'ASTRA · '+sourceShort);write(range,body.name+' centre '+num(m.range)+' km');saveTitle(range,(contact?'Camera contact':'Selected')+' game range to '+body.name+' centre (not terrain altitude). '+source.label);
+ write(speed,num(m.speed,4)+' km/s');saveTitle(speed,'Actual game velocity magnitude: '+num(m.speed*1000,3)+' m/s. Last accepted movement step: '+num(m.accepted,6)+' km/s average. Simulated craft speed.');
+ write(mode,phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
+ write(coords,'Game XYZ '+m.xyz.map(n=>num(n)).join(' / ')+' km');
+ write(distance,phase+' · '+num(m.covered)+' km travelled · '+body.name+' centre '+num(m.range)+' km'+(f.route?' · ETA '+Math.ceil(Math.max(0,f.route.duration-f.route.t))+' s':''));
+ if(w.settings?.camera==='third-person'&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';const panel=get('flight-telemetry');if(panel)panel.hidden=false;const map=get('world-map');if(map){(w._astraExteriorAria??=new Map()).set(map,map.getAttribute('aria-label'));map.setAttribute('aria-label','Open current astronomical game chart');}write(get('radar-caption'),'SPACE CHART');}
+ return true;
+}

@@ -131,8 +131,8 @@ export function step(f,dt,get,keys){
  // Check each proposed motion including diversions against moving centers.
  // Braking here is a fictional assist, not a physical impact model.
  const hit=firstEncounter(start,next,solid,now,before);
- if(hit){stopAtBoundary(f,hit,now);recordMotion(f,start,f.position);return;}
- recordMotion(f,start,next);
+ if(hit){stopAtBoundary(f,hit,now);recordMotion(f,start,f.position,dt,r?'autopilot':'manual');return;}
+ recordMotion(f,start,next,dt,r?'autopilot':'manual');
  f.position=next;
  if(arrival){
   f.lock=f.target;f.offset=r.approach;f.route=null;f.velocity=zero();

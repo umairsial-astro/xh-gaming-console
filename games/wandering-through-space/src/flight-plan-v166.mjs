@@ -1,3 +1,4 @@
+import {noteAcceptedGameMotion} from './game-flight-measurements-v193.mjs';
 // Flight computer settings are game controls. Warp scales simulated distance
 // per second and is not an implementation of any physical warp theory.
 const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
@@ -54,8 +55,9 @@ export function etaLabel(seconds){
 }
 
 // Keep corners, suppress straight-line samples, and bound each save slot.
-export function recordMotion(f,start,end){
+export function recordMotion(f,start,end,seconds,mode){
  const step=distance(start,end);
+ noteAcceptedGameMotion(f,step,seconds,mode);
  if(!step)return;
  f.coveredKm=(f.coveredKm??0)+step;
  const track=f.track??=[start.slice()];

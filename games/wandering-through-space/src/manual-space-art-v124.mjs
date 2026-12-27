@@ -1,3 +1,4 @@
+import {requestStationCladding} from './station-cladding-v193.mjs';
 import {frameFlash,clearFlash} from './astra-flash-v160.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {marsSolarContext} from './mars-solar-context-v147.mjs';
@@ -45,7 +46,7 @@ export function frameManualSpace(view,m,camera,settings,software=false,sourceGro
  // Load authentic carrier shell and garage once near the orbital layer; keep
  // their scene scale and location exactly as charted. No marker substitutes for failed geometry.
  if(!q.globalFlight&&(q.aboveBoundary||shellDist<25000)&&!rec.shell&&!rec.pending&&now>=rec.retryAt){rec.error=null;rec.pending=loadAstraOriginalCarrier({software:software||settings.quality==='low',sections:['shell','garage']}).then(shell=>{if(rec.disposed){disposeAstraCarrierDeck(shell);return;}rec.shell=shell;view.scene.add(shell);const current=manualStatus(m);if(!current){shell.visible=false;return;}shell.position.set(...current.carrierRelativeM.map(x=>x*S));shell.rotation.y=m.astraFlight?.yaw||0;shell.scale.setScalar(S);shell.visible=!current.globalFlight;}).catch(e=>{rec.error=String(e?.message||e);rec.retryAt=performance.now()+5000;}).finally(()=>{rec.pending=null;});}
- if(rec.shell){rec.shell.position.set(...q.carrierRelativeM.map(x=>x*S));rec.shell.rotation.y=m.astraFlight?.yaw||0;rec.shell.scale.setScalar(S);rec.shell.visible=!q.globalFlight;}
+ if(rec.shell){if(!q.globalFlight&&shellDist<250)requestStationCladding(rec.shell);rec.shell.position.set(...q.carrierRelativeM.map(x=>x*S));rec.shell.rotation.y=m.astraFlight?.yaw||0;rec.shell.scale.setScalar(S);rec.shell.visible=!q.globalFlight;}
  frameFlash(rec,view.scene,m.manualSpace);
  view.scene.userData.astraHullState=rec.shell?'loaded':rec.pending?'loading':rec.error?'retrying':'awaiting orbital layer';
 

@@ -1,3 +1,5 @@
+import {applyAstraExteriorReadout,clearAstraExteriorReadout} from './astra-exterior-readout-v194.mjs';
+import {stationTrackingSummary} from './astra-target-view-v190.mjs';
 import {syncAstraMotionBlur,resetAstraMotionBlur} from './astra-motion-blur-v190.mjs';
 import {stationMapContext,applyStationMapUI,clearStationMapUI,drawStationMap} from './astra-context-map-v189.mjs';
 import {isOvdaObservation} from './venus-ovda-observation-v173.mjs';
@@ -27,7 +29,7 @@ const allowed=o=>{if(!o)return false;for(let p=o;p;p=p.parentElement)if(p.hidden
 // continue updating. Do not release controls, advance the clock, open an
 // overlay, acquire a vehicle, or reset the route in this action.
 export const astraViewAvailable=w=>!w.disposed&&!w.overlay&&!w.root?.hidden&&!document.hidden&&!!w.activeAstra?.()&&!!w._carrierView?.deck&&!w.crewDeck?.active&&!w.planetSurface?.active;
-export function toggleAstraView(w){if(!astraViewAvailable(w))return false;resetAstraMotionBlur(w);w.settings.camera=w.settings.camera==='first-person'?'third-person':'first-person';w.cameraFrame();w.updateHUD();w.onNotice(w.settings.camera==='first-person'?'Astra cockpit view':'Astra exterior view');return true;}
+export function toggleAstraView(w){if(!astraViewAvailable(w))return false;resetAstraMotionBlur(w);w.settings.camera=w.settings.camera==='first-person'?'third-person':'first-person';w.cameraFrame();w.updateHUD();w.onNotice(w.settings.camera==='first-person'?'Astra cockpit view':'Astra exterior view · '+stationTrackingSummary(w));return true;}
 
 export class SurfaceWorld extends Base{
  activeAstra(){return !this.planetSurface?.active&&super.activeAstra();}
@@ -102,9 +104,9 @@ export class SurfaceWorld extends Base{
   if(view==='walk')for(const id of ['flight-telemetry','local-space-button','expedition-open']){const el=$(id);if(el)el.hidden=true;}
   return aboard;
  }
- updateHUD(){resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncAstraGameControls();
+ updateHUD(){clearAstraExteriorReadout(this);resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncAstraGameControls();
   const aboard=this.syncBridgePresentation();
-  const nav=this.m.astraNavigation;if(aboard&&!this.overlay&&this.activeAstra?.()&&!this.planetSurface?.active&&!this.crewDeck?.active&&nav?.route){const s=$('flight-speed'),mode=$('flight-mode'),d=$('objective-distance'),tele=$('flight-telemetry');if(tele)tele.hidden=false;if(s){s.textContent=Math.hypot(...nav.velocity).toLocaleString('en',{maximumFractionDigits:2})+' km/s';s.title='Actual heliocentric game-world velocity';}if(mode)mode.textContent='AUTOPILOT · '+nav.phase;if(d){const seconds=Math.max(0,nav.route.duration-nav.route.t);d.textContent='Actual ship course → '+nav.target.toUpperCase()+' · '+Math.round(nav.coveredKm||0).toLocaleString('en')+' km travelled · ETA '+(seconds<60?Math.ceil(seconds)+' s':Math.ceil(seconds/60)+' min');}}
+  applyAstraExteriorReadout(this,aboard,$);
   this.syncMobileCommands();
   if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();
  }
@@ -136,6 +138,6 @@ export class SurfaceWorld extends Base{
  look(dx,dy){if(this.planetSurface?.active)return lookPlanetSurface(this,dx,dy);if(this._astraDisplayFocus&&(Math.abs(dx)+Math.abs(dy)>0))this._astraDisplayFocus=null;if(this.crewDeck?.active)return this.crewDeck.look(dx,dy);return super.look(dx,dy);}
  // Overlay changes suspend flight and hide the command bar immediately; the
  // original DOM positions are restored for desktop and pause-world teardown.
- toggle(wanted){resetAstraMotionBlur(this);this._astraDisplayFocus=null;const result=super.toggle(wanted);this.syncBridgePresentation();this.syncMobileCommands();return result;}
- destroy(){resetAstraMotionBlur(this,{dispose:true});this._surfaceLoadToken=null;closePlanetSurface(this,true);releaseStationWorld(this);this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail'),view=$('mobile-view-control'),light=$('mobile-cabin-light');if(rail){if(view&&view.parentElement!==rail)rail.insertBefore(view,light?.parentElement===rail?light:null);view?.removeAttribute('aria-keyshortcuts');rail.hidden=true;}for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
+ toggle(wanted){clearAstraExteriorReadout(this);resetAstraMotionBlur(this);this._astraDisplayFocus=null;const result=super.toggle(wanted);this.syncBridgePresentation();this.syncMobileCommands();return result;}
+ destroy(){clearAstraExteriorReadout(this);resetAstraMotionBlur(this,{dispose:true});this._surfaceLoadToken=null;closePlanetSurface(this,true);releaseStationWorld(this);this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail'),view=$('mobile-view-control'),light=$('mobile-cabin-light');if(rail){if(view&&view.parentElement!==rail)rail.insertBefore(view,light?.parentElement===rail?light:null);view?.removeAttribute('aria-keyshortcuts');rail.hidden=true;}for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
 }

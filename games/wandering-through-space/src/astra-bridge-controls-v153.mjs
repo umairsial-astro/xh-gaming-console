@@ -23,9 +23,9 @@ export function installAstraBridgeControls(control){
  }}
  const rec={pivots,owned,sourceTriangles};control.userData.bridgeControlMotion=rec;control.updateWorldMatrix(true,true);return rec;
 }
-export function poseAstraBridgeControls(control,input={},dt=.033){const rec=installAstraBridgeControls(control);if(!rec)return null;const forward=clamp(input.forward),right=clamp(input.right),thrust=Number(!!(input.jump||input.sprint)),d=Math.max(.001,Math.min(.10,Number(dt)||.033)),k=1-Math.exp(-d*15);
+export function poseAstraBridgeControls(control,input={},dt=.033,{updateMatrices=true}={}){const rec=installAstraBridgeControls(control);if(!rec)return null;const forward=clamp(input.forward),right=clamp(input.right),thrust=Number(!!(input.jump||input.sprint)),d=Math.max(.001,Math.min(.10,Number(dt)||.033)),k=1-Math.exp(-d*15);
  for(let i=0;i<2;i++){const p=rec.pivots[i],pitch=i===0?forward*.27:thrust*.29+forward*.055,roll=-right*(i===0?.24:.20);p.pitch+=(pitch-p.pitch)*k;p.roll+=(roll-p.roll)*k;p.pivot.rotation.set(p.pitch,0,p.roll,'YXZ');}
- control.updateWorldMatrix(true,true);return rec;
+ if(updateMatrices)control.updateWorldMatrix(true,true);return rec;
 }
 export function astraBridgeAnimatedGripFrames(control){const rec=control?.userData.bridgeControlMotion;if(!rec)return null;return rec.pivots.map(({pivot,neutralCenter},i)=>{const q=pivot.quaternion.clone(),center=neutralCenter.clone().sub(pivot.position).applyQuaternion(q).add(pivot.position);return{center,q,up:new T.Vector3(0,1,0).applyQuaternion(q),outward:new T.Vector3(i===0?-1:1,0,0).applyQuaternion(q),forward:new T.Vector3(0,0,1).applyQuaternion(q)};});}
 export function resetAstraBridgeControls(control){const rec=control?.userData.bridgeControlMotion;if(!rec)return;for(const p of rec.pivots){p.pitch=p.roll=0;p.pivot.rotation.set(0,0,0);}control.updateWorldMatrix(true,true);}

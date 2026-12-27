@@ -1,4 +1,4 @@
-import {faceStationTarget,canFrameStationTarget} from './astra-target-view-v190.mjs';
+import {faceStationTarget,canFrameStationTarget,nearbyStationCameraTarget,frameNearbyStationBody,stationTrackingSummary} from './astra-target-view-v190.mjs';
 import {gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
 import {isCarrierVisit} from './carrier-state-v124-dock.mjs';
 import {deployPlanetSurface,deployOvdaObservation} from './planet-surface-v168.mjs';
@@ -35,11 +35,11 @@ export function bindTerminal(w){
   try{
    const {openNavigation}=await import('./navigation-v160.mjs');
    if(!w.disposed&&w.overlay==='navigation'){
-    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,canTargetView:id=>canFrameStationTarget(w,id),onTargetView:id=>{if(!canFrameStationTarget(w,id))return;const view=faceStationTarget(w,Date.now(),id);if(!view)return;w.cameraFrame();w.updateHUD();w.onNotice('TARGET VIEW · '+(lookup(id)?.name||id)+' · '+Math.round(view.rangeKm).toLocaleString('en')+' km rounded game range. Camera only; flight unchanged. X toggles view.');},getSurfaceVisualSource:id=>w._stationSkyViews?.get(w.activeScene())?.visualSource(id),onCourse:f=>{
+    close=await openNavigation({mission:w.m,onClose:resume,pilot,onSurface:id=>deployPlanetSurface(w,id),onOvdaObservation:()=>deployOvdaObservation(w),worldOwned:true,nearbyCameraTarget:()=>nearbyStationCameraTarget(w),cameraTrackingStatus:()=>stationTrackingSummary(w),onNearbyView:()=>{const view=frameNearbyStationBody(w);if(!view)return;w.cameraFrame();w.updateHUD();w.onNotice('LOCAL CAMERA · '+(lookup(view.id)?.name||view.id)+' · '+Math.round(view.rangeKm).toLocaleString('en')+' km rounded game range; flight unchanged. Drag for free orbit.');},canTargetView:id=>canFrameStationTarget(w,id),onTargetView:id=>{if(!canFrameStationTarget(w,id))return;const view=faceStationTarget(w,Date.now(),id);if(!view)return;w.cameraFrame();w.updateHUD();w.onNotice('TARGET VIEW · '+(lookup(id)?.name||id)+' · '+Math.round(view.rangeKm).toLocaleString('en')+' km rounded game range. Camera only; flight unchanged. X toggles view.');},getSurfaceVisualSource:id=>w._stationSkyViews?.get(w.activeScene())?.visualSource(id),onCourse:f=>{
       if(w.disposed)return;w._astraCourseClock=null;const q=w.m.astraFlight;
       // Course engagement must not turn the pilot's independent seated gaze
       // across the source shoulder. Keep the exterior chase framing only.
-      w._stationViewTarget=null;if(q?.active&&w._stationExteriorTracking!==false){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
+      w._stationViewTarget=null;w._stationLocalViewId=null;if(q?.active&&w._stationExteriorTracking!==false){q.cameraYaw=-Math.PI/2;q.cameraElevation=.24;}
       publishStationPose(w.m,f);w.cameraFrame();w.updateHUD();w.onNotice('AUTOPILOT ENGAGED · '+(lookup(f.target)?.name||f.target)+' · Astra is now flying in the actual game world.');
      }});
     if(typeof close==='function')w.handlers.signal.addEventListener('abort',close,{once:true});

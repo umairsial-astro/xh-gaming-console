@@ -1,3 +1,4 @@
+import {requestStationCladding} from './station-cladding-v193.mjs';
 import {trackStationExterior} from './astra-target-view-v190.mjs';
 import {setAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {displayAim,frameDisplayAim} from './astra-display-inspect-v155.mjs';
@@ -15,6 +16,18 @@ function cloneShared(o){const n=o.isMesh?new T.Mesh(o.geometry,o.material):new T
 // Actual carrier mesh sections cloned from the already loaded, credited source. Existing game scene retained.
 export function createAstraPilotVisual(world){const v=world._carrierView;if(!v?.deck)return null;const space=makeStationOrbitScene();const root=new T.Group();root.name='Astra actual manually piloted source';root.scale.setScalar(S);const groups=[];for(const [id,source]of v.deck.userData.astra.loaded){if(id==='control'||id==='shell'||id==='garage'||id==='dock'||id==='Garage_Hatch'||id==='Hatch_3'){const o=cloneShared(source);root.add(o);groups.push({id,o});}}
  if(v.survey){const o=cloneShared(v.survey);root.add(o);groups.push({id:'docked-surveyor',o});}if(v.hover){const o=cloneShared(v.hover);root.add(o);groups.push({id:'docked-hovercar',o});}space.scene.add(root);const stern=installAstraSternVisual(groups.find(g=>g.id==='shell')?.o,{software:world.software});return{space,root,groups,stern,actor:null,actorParent:null,camera:world.camera};}
+// Keep inactive source clones ready but detached. Three updates every
+// descendant's world matrix even if its ancestor is invisible. Reattach the
+// exact same nodes, in source order, before drawing a different view.
+function showPilotSections(rec,exterior){
+ const mode=exterior?'exterior':'cockpit';if(rec.sectionMode===mode)return;
+ for(const {id,o}of rec.groups){
+  o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';
+  if(!o.visible)o.removeFromParent();
+ }
+ for(const {o}of rec.groups)if(o.visible&&o.parent!==rec.root)rec.root.add(o);
+ rec.sectionMode=mode;
+}
 export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){const m=world.m,q=m.astraFlight,p=astraPosition(m),space=rec.space,cam=world.camera,exterior=world.settings.camera==='third-person';
  // The actual game observer and station attitude are applied by
  // frameStationWorld after this source camera. Never allocate the separate
@@ -24,9 +37,9 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  // nor the original deck is in this scene. Defer CanvasTexture updates and
  // console clone refresh until the first actual cockpit frame. Flight state
  // remains authoritative and is never paused or modified.
- const source=world._carrierView?.deck;if(source&&!exterior){syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}}if(source)world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';
- const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);for(const {id,o}of rec.groups)o.visible=exterior?id!=='control'&&id!=='Hatch_3':id==='control'||id==='Hatch_3';root.updateMatrixWorld(true);
- setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt);const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
+ const source=world._carrierView?.deck;if(source&&exterior)requestStationCladding(source);if(source&&!exterior){syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}}if(source)world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';
+ const root=rec.root;space.scene.userData.cabinExposureActive=!exterior;root.visible=true;root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
+ setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o;poseAstraBridgeControls(pilotControl,input,world.frameDt,{updateMatrices:!exterior});const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
  if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);trackStationExterior(world,root);frameAstraExteriorCamera(root,cam,q.cameraYaw,q.cameraElevation,world.settings.quality);}else{
   // Same native chair orientation (+Z), actual source pilot eye and independent look.

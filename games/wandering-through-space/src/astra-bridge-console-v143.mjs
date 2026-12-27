@@ -1,3 +1,4 @@
+import {gameFlightMeasurements} from './game-flight-measurements-v193.mjs';
 import {gameBodyCenter,gameSourceShortLabel} from './game-celestial-reference-v177.mjs';
 import {flightPlan,drawTrajectory,etaLabel,coursePaceLabel} from './flight-plan-v166.mjs';
 import {BODIES} from './cosmos-data-v160.mjs';
@@ -24,9 +25,11 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
  const f=m.astraNavigation;
  // Keep the completed course on the physical display while station keeping.
  // Phase and distance also invalidate a frozen route clock on arrival or restore.
- const nav=!!(f?.route||f?.lock)&&validFlight(f,id=>BODIES.find(b=>b.id===id));
+ const valid=validFlight(f,id=>BODIES.find(b=>b.id===id)),nav=!!(f?.route||f?.lock)&&valid;
+ const measured=valid?gameFlightMeasurements(f):null,worldSpeed=measured?.speed??null;
+ const fmtKm=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:3});
  const navKey=nav?[f.target,f.lock||'',f.phase,Math.floor((f.route?.t||0)*4),Math.round(f.coveredKm||0),f.speed||0,f.warp||1].join('/') : '';
- const key=[navKey,pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
+ const key=[navKey,measured?.xyz?.map(n=>n.toFixed(3)).join('/'),worldSpeed?.toFixed(6),pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
  if(nav&&rec.screens.MAIN?.ctx?.drawImage){
   const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,gameBodyCenter(f,body.id));
   if(!rec.plot){
@@ -41,10 +44,11 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
   g.fillText(body.name.toUpperCase()+'   ETA '+etaLabel(plan.etaSeconds),14,58,480);
   if(rec.plot?.canvas){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
   g.fillStyle='#e4e6e8';g.font='bold 27px monospace';
-  g.fillText('FLOWN '+Math.round(plan.coveredKm).toLocaleString('en')+' KM',14,196,480);
+  g.fillText('FLOWN '+fmtKm(plan.coveredKm)+' KM · '+fmtKm(worldSpeed)+' KM/S',14,196,480);
   g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  '+coursePaceLabel(plan),14,235,480);
   d.map.needsUpdate=true;
- }else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
+ }else if(measured?.xyz)draw(rec.screens.MAIN,active?'NAV 01 · GAME FRAME KM / N':'NAV 01 · GAME FRAME KM / E',fmtKm(worldSpeed)+' KM/S',measured.xyz.map((n,i)=>'XYZ'[i]+' '+fmtKm(n)+' KM'));
+ else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
  draw(rec.screens.DOCK,'SURVEYOR / DOCK',docked?'DOCKED':'NOT DOCKED',['HATCH '+Math.round((v?.hatch||0)*100)+'%','STEPS '+Math.round((v?.stairs||0)*100)+'%','RETURN ANCHOR PRESERVED']);
  draw(rec.screens.CREW,'BRIDGE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S · A/D · SPACE/SHIFT':auth?'PILOT STATION ACTIVE':'PILOT SEAT OPPOSITE',active?'N · FLIGHT COMPUTER':'E · OPEN NAVIGATION'],{accent:auth?'#dddddf':'#bdbfc1'});
  lamp(rec.lamps.DOCK,docked,0xf1f1f1);lamp(rec.lamps.AUTH,auth,0xc8c8ca);lamp(rec.lamps.ACTIVE,active,0xffffff);
