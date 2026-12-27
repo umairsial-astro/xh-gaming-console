@@ -2,6 +2,7 @@
 // Routing uses actual game state, not the render camera. No measured mission audio.
 import {AstraAudioPack,SILENT_CONTEXT,canPlay} from './astra-audio-pack-v159.mjs';
 export {noiseBuffer} from './surface-audio-v09.mjs';
+import {foregroundSurveyAudio,surveyAudioFlags} from './surface-survey-audio-v184.mjs';
 import {gameAtmosphereWarning} from './astra-game-warning-v157.mjs';
 import {moonSortieActive,MOON_SORTIE} from './moon-sortie-state-v139.mjs';
 import {stairLane} from './ship-access-v100.mjs';
@@ -179,7 +180,8 @@ export function gameResourceWarning(m,opts={}){
  if(owner==='rover'&&!c&&s?.rover?.driving&&s.rover.chargePercent<=0)return 'rover-existing-depleted';
  return null;
 }
-export function desiredAudio(m,opts,settings={}){
+export function desiredAudio(m,opts,settings={},survey=null){
+ if(survey?.active===true)return foregroundSurveyAudio(survey,settings,opts);
  const q=audioState(m,opts,settings),loops=new Map(),speed=finite(opts.speed),density=atmosphericGain(q),terrain=q.deckWalking?'metal':opts.terrain==='coarse'?'coarse':opts.terrain==='compacted'?'compacted':'fine';
  if(opts.paused)return {q,loops};
  const breathDemand=suitBreathDemand(q,opts);
@@ -203,8 +205,14 @@ const flags=m=>{
  return {scope:'primary',hatch,doors:'',doorFlags:{...Object.fromEntries(Object.entries(s.habHatches||{}).map(([k,v])=>['hab/'+k,v])),...Object.fromEntries(Object.entries(s.shipDoors||{}).map(([k,v])=>['ship/'+k,v]))},seat:!!(c?.seated||s.flight?.preparing),mode:String(c?.mode||s.travel?.mode||''),actions:finite(s.machinery?.attempts),machineLog:finite(s.machinery?.logs?.at?.(-1)?.time,-1)};
 };
 export class SurfaceAudio{
- constructor(settings,mission=null,{pack=null}={}){this.settings=settings;this.mission=mission;this.enabled=settings.sound===true&&settings.masterVolume>0;this.dead=false;this.events=0;this.cabinSound=false;this.pack=pack||new AstraAudioPack({maxCached:8,maxVoices:10});this.loops=new Map();this.pending=new Map();this.eventPending=new Map();this.walking=false;this.stepEpoch=0;this.stepAsset=null;this.stepPending=null;this.lastVolume=null;this.serial=0;this.ready=false;this.starting=null;this.gait=0;this.breathEffort=0;this.breathRate=1;this.flags=flags(mission);this.contextKey='';this.wanted=new Map();this.boundaryWarningKey=null;this.resourceWarningKey=null;}
+ constructor(settings,mission=null,{pack=null}={}){this.settings=settings;this.mission=mission;this.enabled=settings.sound===true&&settings.masterVolume>0;this.dead=false;this.events=0;this.cabinSound=false;this.pack=pack||new AstraAudioPack({maxCached:8,maxVoices:10});this.loops=new Map();this.pending=new Map();this.eventPending=new Map();this.walking=false;this.stepEpoch=0;this.stepAsset=null;this.stepPending=null;this.lastVolume=null;this.serial=0;this.ready=false;this.starting=null;this.gait=0;this.breathEffort=0;this.breathRate=1;this.flags=flags(mission);this.foregroundSurvey=null;this.contextKey='';this.wanted=new Map();this.boundaryWarningKey=null;this.resourceWarningKey=null;}
  get ctx(){return this.pack.audioContext;}
+ setForegroundSurvey(view){
+  if(this.dead)return;const next=view?.active===true?view:null;if(next===this.foregroundSurvey)return;
+  // Scope transitions stop every old voice and invalidate in-flight decodes.
+  // Keep this render-scene reference outside the mission/save object.
+  this.foregroundSurvey=next;this.stopLoops();if(this.ready)this.pack.setContext(SILENT_CONTEXT);this.contextKey='';this.flags=next?surveyAudioFlags(next):flags(this.mission);this.gait=0;this.cabinSound=false;this.boundaryWarningKey=this.resourceWarningKey=null;
+ }
  activate(){
   this.enabled=this.settings.sound===true&&this.settings.masterVolume>0;if(!this.enabled||this.dead)return;
   if(this.ready){if(this.ctx?.state==='suspended')this.pack.unlock().catch(()=>{});return;}
@@ -234,12 +242,13 @@ export class SurfaceAudio{
  }
  update(dt,opts={}){
   if(this.dead)return;
-  const mission=this.mission||opts.mission||{},next=flags(mission);
+  if(this.foregroundSurvey&&!this.foregroundSurvey.active)this.setForegroundSurvey(null);
+  const mission=this.mission||opts.mission||{},next=this.foregroundSurvey?surveyAudioFlags(this.foregroundSurvey):flags(mission);
   this.enabled=this.settings.sound===true&&this.settings.masterVolume>0;
   if(next.scope!==this.flags.scope){this.stopLoops();this.contextKey='';this.flags=next;}
   if(!this.enabled||opts.paused){if(this.ready&&this.contextKey!=='paused'){this.pack.setContext(SILENT_CONTEXT);this.stopLoops();this.contextKey='paused';}this.gait=0;this.cabinSound=false;this.flags=next;return;}
   if(!this.ready||this.pack.audioContext?.state!=='running'){this.flags=next;return;}
-  const {q,loops,terrain,stepAsset,breathDemand}=desiredAudio(mission,opts,this.settings);this.cabinSound=q.context.cabinPressurized;
+  const {q,loops,terrain,stepAsset,breathDemand}=desiredAudio(mission,opts,this.settings,this.foregroundSurvey);this.cabinSound=q.context.cabinPressurized;
   const target=finite(breathDemand),elapsed=clamp(finite(dt),0,.25);
   this.breathEffort+=(target-this.breathEffort)*(1-Math.exp(-elapsed/(target>this.breathEffort?.85:2.6)));
   this.breathRate=1+.58*this.breathEffort;
@@ -256,6 +265,7 @@ export class SurfaceAudio{
     if(v){if(this.dead||token.serial!==this.serial||!this.wanted.has(id)||this.pending.get(id)!==token)v.stop(0);else {this.loops.set(id,v);v.setGain?.(this.wanted.get(id));if(id==='suit-breath-calm')v.setRate?.(this.breathRate);}}
    }).catch(()=>{}).finally(()=>{if(this.pending.get(id)===token)this.pending.delete(id);});
   }
+  if(q.survey){this.flags=next;this.gait=0;return;}
   // Actual game state changes trigger one-shot mechanical cues (not a repeating fake sound).
   if(next.hatch!==this.flags.hatch)this.cue(next.hatch?'hatch-unlatch':'hatch-seal');
   if(next.doors!==this.flags.doors)this.cue('hatch-unlatch',.45);
@@ -278,5 +288,5 @@ export class SurfaceAudio{
  }
  step(){if(this.ready&&!this.dead)this.events++;}
  impact(severity=1){if(this.pack.context.medium==='atmosphere'&&this.pack.context.hullContact)this.cue('dust-hull-contact',.3+.2*clamp(severity));}
- destroy(){if(this.dead)return;this.dead=true;this.stopLoops();Promise.resolve(this.pack.dispose()).catch(()=>{});}
+ destroy(){if(this.dead)return;this.dead=true;this.foregroundSurvey=null;this.stopLoops();Promise.resolve(this.pack.dispose()).catch(()=>{});}
 }

@@ -1,3 +1,4 @@
+import {mountVenusVeneraReference,clearVenusVeneraReference} from './venus-venera-history-v186.mjs';
 import {mountGaleREMSReference} from './gale-rems-history-v183.mjs';
 const isOvdaObservation=v=>v?.active===true&&v.kind==='venus-ovda-regional-observation';
 // UI follows the actual active survey scene, not the preserved carrier mission.
@@ -7,7 +8,7 @@ export function planetSurfaceMapContext(world){
  return {localLabel:name+' terrain',description:name+' local survey terrain is read-only. Silver marker: return beacon. White marker: your position. The independent celestial atlas cannot change the survey or carrier return anchor.'};
 }
 export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.document}={}){
- const v=world.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v))return ovdaMapUI(world,{local,doc});
+ const v=world.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v)){clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
  const name=v.field.siteName||v.profile.name,$=id=>doc?.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value;};
  set('radar-caption',name.toUpperCase()+' TERRAIN');
@@ -20,6 +21,7 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
  set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to Astra.':'Walk within 5 m of the beacon to return to Astra.')+' Local terrain map is read-only.');
  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const el=$(id);if(el)el.hidden=true;}
  mountGaleREMSReference(world,doc);
+ mountVenusVeneraReference(world,doc);
  return true;
 }
 function ovdaMapContext(){return {localLabel:'Ovda Regio source region',description:'Read-only 38 km source relief crop; central cross marks dataset center, not player position. No landing or waypoints. Celestial atlas is a separate reference.'};}

@@ -35,7 +35,7 @@ export class SurfaceWorld extends Base{
  spaceCommand(){return this.planetSurface?.active?usePlanetSurface(this):super.spaceCommand();}
  setStance(wanted){if(!this.planetSurface?.active)return super.setStance(wanted);}
  openExpeditionDialog(){if(!this.planetSurface?.active)return super.openExpeditionDialog();}
- frame(t){tickStationCourse(this,t);if(!this.planetSurface?.active)return super.frame(t);const update=this.audio.update;this.audio.update=(dt,opts)=>update.call(this.audio,dt,{...opts,paused:true});try{return super.frame(t);}finally{this.audio.update=update;}}
+ frame(t){tickStationCourse(this,t);this.audio?.setForegroundSurvey?.(this.planetSurface?.active?this.planetSurface:null);return super.frame(t);}
  stepSimulation(input,dt){
   if(this.planetSurface?.active)return stepPlanetSurface(this,input,dt);
   stationFlight(this.m);
@@ -55,6 +55,7 @@ export class SurfaceWorld extends Base{
  map(canvas,large){if(this.planetSurface?.active){if(large)applyPlanetSurfaceMapUI(this,{local:true});return surfaceMap(this,canvas);}if(this.crewDeck?.active)return this.crewDeck.map(canvas,large);return super.map(canvas,large);}
  input(){const base=super.input();const active=this.m.carrierVisit?.mode==='hover-flight'&&!this.overlay&&!document.hidden&&!!this._carrierView?.hover;return {...base,hoverBoost:!!active&&this.keys.has('KeyB')};}
  cameraFrame(t=0,input=this.input()){
+  this.audio?.setForegroundSurvey?.(this.planetSurface?.active?this.planetSurface:null);
   if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);return;}
   if(this.m.astraFlight?.cruiseHold&&(!this.activeAstra?.()||!this._carrierView?.deck||this.overlay||document.hidden))setAstraCruiseHold(this.m,false);
   const h=this.m.carrierVisit?.hover;if(h&&(this.m.carrierVisit.mode!=='hover-flight'||!this._carrierView?.hover||!this.keys.has('KeyB')||this.overlay||document.hidden))h.boost=false;

@@ -284,3 +284,8 @@ Dated satellite options in the actual Astra control computer now identify the fi
 
 ### 0.10.55.21 · Astra crew navigation HUD
 Actual carrier walking retains compact room, direction and interaction guidance across bridge, transit, crew deck, dock and garage, rather than the pilot minimal overlay or a generic space-return prompt. Physical door, hovercar and pilot logic remain unchanged.
+
+### 0.10.55.22 · Published Venus surface observations
+The illustrative Venus local survey map adds an optional, read-only Venera 8, 9 and 10 historic mission-summary comparison. Original reported temperature and pressure values, converted units, published uncertainty, estimated landing regions and dates are kept distinct from simulated conditions. Direct, limited Venera 9/10 cup-anemometer ranges and durations are labeled as reported summaries with substantial uncertainty and no inferred direction. This is not a calibrated time-series archive, a current forecast or an exact registration to the reconstructed walking terrain; no simulation or save state is changed.
+
+The actual registered Gale walking survey can now use the original non-musical Mars wind loop only with the game's exterior microphone option enabled. Its gain follows the sampled representative weather, not the historical REMS table. Other survey bodies and read-only observations remain externally silent rather than borrow Mars audio; inactive or paused survey audio is cancelled.

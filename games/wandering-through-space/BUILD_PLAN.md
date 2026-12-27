@@ -283,3 +283,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 
 ### 0.10.55.21 qualification
 - Actual native carrier geometry, source guidance and active walking HUD/ARIA across five physical rooms; physical hatch actions, hover launch/return, unchanged mission bytes. Previous pilot minimal controls remain distinct, no new flight panel.
+
+### 0.10.55.22 qualification
+- Original Venus terrain GLB fixture from existing published blob a32e2d745b14297ef80418adc73fbdcf168bcda8, both low112/high176 native source paths, exact 737K/9.2MPa simulated weather/position/clock/mission preserved, lazy three source-only Venera cards, reopen no duplicate, failure/retry/abort, E exact return. Original fixture asset is not duplicated in release.
+- Historical source summaries: Venera8 741±7 K/93±1.5 kgf/cm², Venera9 455±5°C/85±3atm and direct wind .4–.7m/s for 49min, Venera10 464±5°C/91±3atm and .8–1.3m/s for 90s. Source-specific limitations retained; no unsupported wind or raw-data claim.
+- Foreground Gale actual native collision walk4.403m, measured terrain source, sampled representative 665.197Pa/4.969m/s; exterior wind gain .178→.454 during representative storm. Existing original OGG checksum verified; no new sound assets, no inferred wind from historical samples, no unsupported dust hull/cabin/suit cues. Muting, map/pause, route switch, late async decode cancellation and return passed. Previous primary/manual/vacuum/Moon/Astra routes compared exactly with pre-change source blob8276b1076a56ba5a49a82f4f0904307a249983a4; QA fixture stores normalized pre-change outputs, not dormant source code.

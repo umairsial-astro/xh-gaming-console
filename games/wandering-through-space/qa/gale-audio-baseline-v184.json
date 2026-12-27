@@ -1,0 +1,398 @@
+[
+  {
+    "q": {
+      "context": {
+        "medium": "atmosphere",
+        "listener": "suit",
+        "cabinPressurized": false,
+        "externalMic": false,
+        "groundContact": true,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": false,
+      "driving": false,
+      "flying": false,
+      "suited": true,
+      "dust": true,
+      "walking": true,
+      "deckWalking": false,
+      "breathAllowed": true,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 1033.3542760648697,
+      "density": 0.028536621313639536
+    },
+    "loops": [
+      [
+        "suit-breath-calm",
+        0.18722222222222223
+      ],
+      [
+        "dust-hull-contact",
+        0.11069466206300843
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0.5740740740740741,
+    "stepAsset": "footsteps-fine-regolith"
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "atmosphere",
+        "listener": "suit",
+        "cabinPressurized": false,
+        "externalMic": true,
+        "groundContact": true,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": false,
+      "driving": false,
+      "flying": false,
+      "suited": true,
+      "dust": true,
+      "walking": true,
+      "deckWalking": false,
+      "breathAllowed": true,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 1033.3542760648697,
+      "density": 0.028536621313639536
+    },
+    "loops": [
+      [
+        "suit-breath-calm",
+        0.18722222222222223
+      ],
+      [
+        "dust-hull-contact",
+        0.11069466206300843
+      ],
+      [
+        "mars-wind",
+        0.25194559707345054
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0.5740740740740741,
+    "stepAsset": "footsteps-fine-regolith"
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "atmosphere",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": false,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": true,
+      "suited": false,
+      "dust": true,
+      "walking": false,
+      "deckWalking": false,
+      "breathAllowed": false,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 870.5513865421519,
+      "density": 0.02434665692619829
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "dust-hull-contact",
+        0.11069466206300843
+      ],
+      [
+        "equipment-coolant-pump",
+        0.2978
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0,
+    "stepAsset": null
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "atmosphere",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": true,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": true,
+      "suited": false,
+      "dust": true,
+      "walking": false,
+      "deckWalking": false,
+      "breathAllowed": false,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 870.5513865421519,
+      "density": 0.02434665692619829
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "dust-hull-contact",
+        0.11069466206300843
+      ],
+      [
+        "mars-wind",
+        0.1814008298928844
+      ],
+      [
+        "equipment-coolant-pump",
+        0.2978
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0,
+    "stepAsset": null
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": false,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": true,
+      "suited": false,
+      "dust": false,
+      "walking": false,
+      "deckWalking": false,
+      "breathAllowed": false,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 0.00008844862120663202,
+      "density": 3.190660587301082e-9
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "equipment-coolant-pump",
+        0.2978
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0,
+    "stepAsset": null
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": true,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": true,
+      "suited": false,
+      "dust": false,
+      "walking": false,
+      "deckWalking": false,
+      "breathAllowed": false,
+      "gust": 5.398834223002511,
+      "dustAmount": 0.32158619566198754,
+      "pressure": 0.00008844862120663202,
+      "density": 3.190660587301082e-9
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "equipment-coolant-pump",
+        0.2978
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0,
+    "stepAsset": null
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "suit",
+        "cabinPressurized": false,
+        "externalMic": false,
+        "groundContact": true,
+        "hullContact": false,
+        "gasPath": false
+      },
+      "inside": false,
+      "driving": false,
+      "flying": false,
+      "suited": true,
+      "dust": false,
+      "walking": true,
+      "deckWalking": false,
+      "gust": 0,
+      "dustAmount": 0,
+      "pressure": 0,
+      "density": 0,
+      "moon": true,
+      "breathAllowed": true,
+      "oxygenPercent": 100
+    },
+    "loops": [
+      [
+        "suit-breath-calm",
+        0.18722222222222223
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0.5740740740740741,
+    "stepAsset": "footsteps-fine-regolith"
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "suit",
+        "cabinPressurized": false,
+        "externalMic": false,
+        "groundContact": true,
+        "hullContact": false,
+        "gasPath": false
+      },
+      "inside": false,
+      "driving": false,
+      "flying": false,
+      "suited": true,
+      "dust": false,
+      "walking": true,
+      "deckWalking": false,
+      "gust": 0,
+      "dustAmount": 0,
+      "pressure": 0,
+      "density": 0,
+      "moon": true,
+      "breathAllowed": true,
+      "oxygenPercent": 100
+    },
+    "loops": [
+      [
+        "suit-breath-calm",
+        0.18722222222222223
+      ]
+    ],
+    "terrain": "fine",
+    "breathDemand": 0.5740740740740741,
+    "stepAsset": "footsteps-fine-regolith"
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": false,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": false,
+      "suited": false,
+      "dust": false,
+      "walking": false,
+      "deckWalking": true,
+      "carrier": true,
+      "zone": "control",
+      "breathAllowed": false,
+      "gust": 0,
+      "dustAmount": 0,
+      "pressure": 0,
+      "density": 0
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "equipment-coolant-pump",
+        0.56
+      ]
+    ],
+    "terrain": "metal",
+    "breathDemand": 0,
+    "stepAsset": "metal-deck-contact"
+  },
+  {
+    "q": {
+      "context": {
+        "medium": "vacuum",
+        "listener": "cabin",
+        "cabinPressurized": true,
+        "externalMic": false,
+        "groundContact": false,
+        "hullContact": true,
+        "gasPath": false
+      },
+      "inside": true,
+      "driving": false,
+      "flying": false,
+      "suited": false,
+      "dust": false,
+      "walking": false,
+      "deckWalking": true,
+      "carrier": true,
+      "zone": "control",
+      "breathAllowed": false,
+      "gust": 0,
+      "dustAmount": 0,
+      "pressure": 0,
+      "density": 0
+    },
+    "loops": [
+      [
+        "cabin-ventilation",
+        0.38
+      ],
+      [
+        "equipment-coolant-pump",
+        0.56
+      ]
+    ],
+    "terrain": "metal",
+    "breathDemand": 0,
+    "stepAsset": "metal-deck-contact"
+  }
+]
