@@ -20,16 +20,23 @@ export function neutralStationMaterial(source,{hallSourceDetail=false}={}){
  if(hallSourceDetail&&name==='hall__1___Default'&&source.map){m.map=source.map;m.color?.set(0xffffff);}
  m.needsUpdate=true;m.userData={...m.userData,xhNeutral:true};return m;
 }
-// Atomic deferred room sources enter the exact existing palette after station
-// installation. These actual room GLBs contain no textures or hall atlas.
-// Ownership stays with the room disposer, not the earlier station material list.
+// Two registered native rooms carry their own complete authored PBR palette.
+// The legacy neutral palette is for the older source sections only. Neither
+// low nor high room contains texture maps; retain source material objects and
+// their independent disposal ownership, including opaque screen glass.
+function authoredCrewRoom(root){
+ const d=root?.userData,t=d?.sourceTier;
+ return !!(d&&(t==='low'||t==='high')&&(d.sleepChamber===true&&d.triangles===(t==='low'?5692:23432)||d.dressingRoom===true&&d.triangles===(t==='low'?6056:23960)));
+}
+function insideAuthoredCrewRoom(mesh){for(let o=mesh;o;o=o.parent)if(authoredCrewRoom(o))return true;return false;}
+// Unregistered deferred sources keep the existing palette behavior.
 export function applyDeferredStationRoomDesign(rooms,state){
  const mapped=new Map(),retained=new Set();
- for(const root of rooms)root.traverse(o=>{
+ for(const root of rooms){if(authoredCrewRoom(root))continue;root.traverse(o=>{
   if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices)return;
   const map=m=>{if(!mapped.has(m))mapped.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));const out=mapped.get(m);retained.add(out);return out;};
   o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);
- });
+ });}
  for(const m of mapped.keys())if(!retained.has(m))m.dispose();
 }
 export function markStationExteriorMetal(hull){hull?.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.isMeshStandardMaterial&&(m.name==='XH_Pearl_White_Metal'||m.name==='XH_Brushed_Silver'))m.userData.stationExteriorMetal=true;});}
@@ -41,7 +48,7 @@ export async function installStationDesign(deck){
  const [hull,detail]=assets.map(r=>r.value),owned=new Map();
  // Only existing exterior metals; GPU keeps authored GLB PBR unchanged.
  markStationExteriorMetal(hull);prepareStationCladding(hull);splitHullArt(hull);splitBow(hull);
- for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices)return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
+ for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices||(id==='crew'&&insideAuthoredCrewRoom(o)))return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);
  const garage=state.loaded.get('garage');if(garage)garage.add(detail);else releaseModel(detail);

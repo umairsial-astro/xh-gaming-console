@@ -164,7 +164,7 @@ export function frameCarrierView(view,w,t,input){
    if(inside)root.worldToLocal(clipped);
    const horizontal=Math.hypot(clipped.x-x,clipped.z-z);reach=Math.min(reach,horizontal);w._astraCameraClipped=horizontal<3.05;w._astraCameraPosition=clipped;
   }else w._astraCameraPosition=null;
-  if(reach<1.25){w.player.visible=false;const eyeZ=inside?z:carrierTransitEyeZ(x,z);c.position.set(x,y+stance.eyeM,eyeZ);c.lookAt(c.position.clone().add(direction));}
+  if(reach<1.25){if(!fpp)w._astraCameraClipped=true;w.player.visible=false;const eyeZ=inside?z:carrierTransitEyeZ(x,z);c.position.set(x,y+stance.eyeM,eyeZ);c.lookAt(c.position.clone().add(direction));}
   else{if(w._astraCameraPosition)c.position.copy(w._astraCameraPosition);else c.position.set(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach);c.lookAt(x,y+stance.centreM,z);}
   // local look on parented Surveyor cabin: calculate local quaternion rather than global lookAt.
   if(inside){c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(c.position,reach<1.25?c.position.clone().add(direction):new T.Vector3(x,y+stance.centreM,z),up));}

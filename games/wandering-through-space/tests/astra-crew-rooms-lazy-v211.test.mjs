@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import * as L from '../src/astra-original-carrier-v116.mjs';
-import {neutralStationMaterial} from '../src/station-design-v168.mjs';
 import {loadAstraSleepChamber} from '../src/astra-sleep-chamber-v153.mjs';
 import {loadAstraDressingRoom} from '../src/astra-dressing-room-v154.mjs';
 const native=globalThis.fetch,requests=[];
@@ -18,7 +17,6 @@ test('fresh deferred native room data absent, one atomic demand, same actual sou
  d.userData.stationV168={};const p=L.requestAstraCrewRooms(d);assert.equal(L.requestAstraCrewRooms(d),p);assert(await p);
  assert.equal(s.triangles-initial,11748);assert.deepEqual(requests.filter(x=>/astra-(sleep-chamber|dressing-room)-low/.test(x[0])).sort(),[['astra-dressing-room-low.glb',436688],['astra-sleep-chamber-low.glb',406792]]);
  const e=await L.loadAstraCarrierDeck(opts),old=e.userData.astra;
- for(const room of [old.sleepChamber,old.dressingRoom]){const map=new Map();room.traverse(o=>{if(!o.isMesh)return;const convert=m=>{if(!map.has(m))map.set(m,neutralStationMaterial(m,{hallSourceDetail:false}));return map.get(m);};o.material=Array.isArray(o.material)?o.material.map(convert):convert(o.material);});}
  assert.equal(old.triangles,s.triangles);assert.deepEqual(sig(s.sleepChamber),sig(old.sleepChamber));assert.deepEqual(sig(s.dressingRoom),sig(old.dressingRoom));
  assert.deepEqual(boxes,L.astraCollisionBoxes(d));assert.deepEqual(boxes,L.astraCollisionBoxes(e));delete d.userData.stationV168;L.disposeAstraCarrierDeck(d);L.disposeAstraCarrierDeck(e);
 });

@@ -496,3 +496,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native actual bounded fresh physical bridge→berth route, two-step finite rest and cancellation exact, honest suit-prep room, accessible berth guidance. No invented interaction or clothing model.
 - [ ] Integrated archive and ordinary public UI verification pending.
 - [x] Full archive897/855 pass/42 same historical failures, no new candidate failure, actual native route1/1.
+
+### 0.10.55.54 qualification (held)
+- [x] Restore only actual authored original room materials and their ownership; exact low/high source geometry/depth and closed-bridge frame equality. Native physical camera fallback telemetry exact.
+- [x] Focused native9/9 including existing atomic load and berth interaction tests, requested-vs-effective camera diagnostic.
+- [ ] Integrated full archive comparison and public ordinary original room visual/door/camera regression before publication.
+- [x] Full native archive900/858 pass/42 same historical failures; stale historical eager-room fixture strengthened and targeted exact actual path1/1 pass (859 effective,41 remaining). No new candidate failure.
