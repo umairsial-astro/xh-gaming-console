@@ -563,3 +563,4 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual fabricated pause/map/visibility elapsed repro fixed with narrow clock lifecycle; 9 native tests.
 - [x] Preserve actual source-only Astra visual/HYG and source-backed survey arrival test intent; five native world tests and 17 planet tests pass.
 - [ ] Broad combined native regression, exact public/browser validation after explicit qualified release.
+- [x] Combined full native 957 tests; 943 pass/14 fail initially, one obsolete exact .57 revision assertion fixed and map retest passed. Effective 944/957, 13 historical failures. .64 not public; exact public QA after approval.
