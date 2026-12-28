@@ -676,3 +676,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual public .76 ground separate room readout/return and map freeze verified; fixed actual mislabeled separate crew chart button without changing header, measured map or ownership.
 - [x] Cumulative exact full native regression 997/997 passed, 0 failed (339.884s).
 - [ ] Approved public gameplay and physical phone performance verification.
+
+### 0.10.55.82 (skip unused carrier terrain queries)
+- [x] Actual native long ordinary Astra cruise + chart proves discarded 44+44 MOLA4/32 calls now 0+0, exact mission/UI/map commands and real terrain/survey recovery preserved. No data-loading or visual quality change.
+- [x] Root actual native .81 differential and crew return2/2, exact changed-only source revision.
+- [ ] Full exact cumulative regression and explicit approved public verification.
