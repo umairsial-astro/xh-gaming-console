@@ -4,15 +4,15 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — owner approved .66; exact main updated, public Pages and ordinary gameplay verification pending.
-- Last heartbeat (UTC): 2026-12-28T17:24:25.997Z
+- Status: ACTIVE — .66 exact public files live; ordinary gameplay HUD verification underway.
+- Last heartbeat (UTC): 2026-12-28T17:25:42.378Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:54:25.997Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:55:42.378Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Live release / verification
-- Known live release: 0.10.55.65; main commit `d591f76596048fed1480776604648cfb01871ea8`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.65&check=1547
+- Known live release: 0.10.55.66; main commit `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.66&check=1725
 - Source/public entry and critical modules matched commit; ordinary public test New Game → E pilot, forward Mars viewport, X TPP, wings/exhaust, A/D Mars/star motion, stop and pause all observed. No save/settings changed. Old circular saucer absent. Source layout, 105 room and 9 lift coverage, actual source collision, and docking tests qualified on native fixtures.
 - Broad test comparison: 934 tests initially 888 passed/46 failed; six newly failing cases corrected and separately rerun, one earlier collision failure fixed. Effective 894/934, 40 historical failures remain. Not a fresh all-tests-pass and not physical mobile hardware verification.
 - User's new feedback on .62 (28 Dec): exterior still has visibly separated parts/gaps and mismatched finishes. Do not mark polished or complete.
@@ -93,3 +93,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T17:17:06.758Z | Dot heartbeat | .68 expanded measured Gale crew walk/map exact native-qualified future candidate `wts-gale-expanded-walk-05568` / `13c877c3667f3218950089a8650832c3742ec679`, 12 exact changed paths vs qualified .67; combined full native **979/979 pass, 0 fail** (276.308s), expanded route/source/cache/UI evidence as prior record. User approval/public gameplay and physical device verification still pending, expanded newer saves require .68+. Main remains .65; .66 owner decision pending, .67 independently native-qualified. New isolated inquiry: actual local Gale map waypoint click/clear behavior and context integrity; no frozen branch changes or publication.
 
 - 2026-12-28T17:24:25.997Z | Dot | Owner explicitly approved .66 only. Exact leased non-force update main `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c` successful, previous `d591f76596048fed1480776604648cfb01871ea8`. Public first check still served .65 index/module, new CSS 404: Pages propagation pending, do not call .66 live yet. Ordinary actual game HUD verification delegated after exact hashes match. Future .67/.68 and local marker work not approved or published.
+
+- 2026-12-28T17:25:42.378Z | Dot | Owner-approved .66 is now public, exact public HTML 23ef52b3cb5441a80370fdd97c62b07ac0d067ae, top module cd064ad8c50ce411fa438ad223a444a1e9775819, ground CSS e88cb8ca2cd60fa937a5b89bbbbb02121eae3879 all verified. User provided playable direct link. Actual ordinary browser layout and game control QA ongoing. .67 and .68 separately native-qualified, not approved or live; local marker isolated work continues only.
