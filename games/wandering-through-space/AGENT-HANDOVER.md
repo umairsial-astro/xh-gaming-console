@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .64 live verified; urgent new Mars daylight Astra landing/inspection mode underway.
-- Last heartbeat (UTC): 2026-12-28T15:25:00.212Z
+- Last heartbeat (UTC): 2026-12-28T15:36:32.800Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T15:55:00.212Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T16:06:32.800Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -55,3 +55,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T15:21:20.405Z | Dot | .63 actual ordinary live gameplay passed rear/lighting and real motion, stop and E bridge return; source console clean. Owner explicitly approved .64 publication with disclosed 13 historical failures. Exact leased update to main `c7caff13222941793981943975dc547f279f0e44` succeeded. Public .64 exact file verification and ordinary gameplay pending; previous .63 remains known live until public checks.
 
 - 2026-12-28T15:25:00.212Z | Dot | Owner approved .64; public HTML exact `1e46741430ae619ef0721cf468e219f232cef85f`, actual runtime clock module `70dee258b677f5b34978312efeccf1e2d1217dd9`. Ordinary public real game course Phobos: 4.5s map and 4.5s pause both position, covered distance, velocity and mission clock exact unchanged; resumed normal pace with no catch-up, manual boost cancels course, stop and E returns same physical bridge, console clean. User notified. User then specifically requested Mars surface landing inspection, active source-backed Gale daylight local chapter with native pads and actual game transitions in progress. No new production changes beyond .64; current Mars candidate is local only.
+
+- 2026-12-28T15:36:32.800Z | Dot | Mars candidate local integrated: separate actual menu action; current native measured Gale daylight crop; four source-fit animated pads, genuine rear port ramp/stair to measured floor, bounded local manual lift/translation/turn/strafe and explicit near-pad alignment, no orbit state changes. Source native pad/ramp/terrain tests 5/5 passed incl both LOD ground contact and exact 1,200 ray checks. Actual controlled menu Native ground click/source gate and E pilot already passed, W lift12m/pads retracted, Space below clearance denied. Actual in/out, horizontal, pause and save integration review ongoing. Candidate not yet pushed or public; no realistic atmospheric descent or full Mars claim. Current .64 main unchanged.
