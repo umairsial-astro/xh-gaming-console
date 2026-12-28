@@ -698,4 +698,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.85 (truthful Surveyor manual atmospheric-flight HUD)
 - [x] Actual ordinary .76 physical boarding, explicit undock, manual source descent/landing and relaunch/ascent; dock return not claimed.
 - [x] Actual incorrect direction wording reproduced, narrow copy-only neutral phase and symmetric vertical controls. Preserve source state, owner, altitude, fuel/reserve, emergency and landing behavior.
-- [ ] Full exact cumulative native and approved public verification.
+- [x] Full exact cumulative native1001/1001 passed, 0 failed (329.864s).
+- [ ] Approved actual public verification.
