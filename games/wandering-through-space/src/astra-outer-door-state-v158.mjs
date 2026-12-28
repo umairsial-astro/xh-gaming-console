@@ -16,7 +16,7 @@ export function tickOuterDoors(s,dt,{dockX,hoverX}={}){
  for(const [id,x,c,r]of [['dock',dockX,OUTER_HATCH.dockX,OUTER_HATCH.dockRadius],['garage',hoverX,OUTER_HATCH.garageX,OUTER_HATCH.hoverRadius]]){
   // If actual physical proxy overlaps the shutter's visual travel plane,
   // never close on it. This also guards transient restored or paused states.
-  const occupied=Number.isFinite(x)&&Math.abs(x-c)<=r+.20,open=occupied||wanted(s.mode,id);
+  const occupied=Number.isFinite(x)&&Math.abs(x-c)<=r+.20,open=occupied||wanted(s.mode,id)||(id==='dock'&&s.mode==='carrier'&&s.groundAftOpen===true);
   const p=outerDoorProgress(s,id);
   s.outerDoorProgress[id]=clamp(p+(open?1:-1)*Math.max(0,dt)/(open?OUTER_HATCH.openSeconds:OUTER_HATCH.closeSeconds));
  }

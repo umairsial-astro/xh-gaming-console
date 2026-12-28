@@ -25,6 +25,7 @@ export function isCarrierVisit(m){return isLocalSpace(m)&&m.spaceTravel.phase===
 // source frame, not the native heliocentric station's selected body. Never
 // silently release a remote carrier into that unrelated frame.
 export function surveyorDispatchScope(m){
+ if(m?.astraGroundChapter?.version===1)return {blocked:true,chapter:false,reason:'This local landed game inspection keeps secondary craft parked; use the original orbital chapter for dispatch.'};
  const f=m?.astraNavigation;
  if(!Array.isArray(f?.position)||f.position.length!==3||!f.position.every(Number.isFinite))return {blocked:false,chapter:false};
  const remote=!!f.route||f.lock&&f.lock!=='mars'||!f.lock&&f.target&&f.target!=='mars';
@@ -138,7 +139,7 @@ export function carrierAction(m,id=carrierTarget(m)){
  if(id==='wait-hatch')return {ok:false,message:'Wait for the hatch and staircase to finish.'};
  if(id==='leave-surveyor'){s.mode='carrier';s.x=CARRIER_TRAVEL.stairX;s.z=1.61;s.yaw=-Math.PI;s.pitch=0;return {ok:true,message:'Hatch crossed · walk down the stairs to Astra.'};}
  if(id==='enter-surveyor'){s.mode='ship-cabin';s.cabinX=-1.12;s.cabinZ=1.45;s.yaw=-Math.PI/2;s.pitch=0;return {ok:true,message:'Aboard Surveyor · walk to the pilot deck to undock.'};}
- if(id==='board-hovercar'){storeHoverCharge(m,s);if(s.hover.charge<=2)return {ok:false,message:'Hovercar reserve too low for departure · no automatic recharge modeled.'};s.mode='hover-launch';s.t=0;s.yaw=0;s.pitch=0;s.hover.x=CARRIER_TRAVEL.garageX;s.hover.y=0;s.hover.z=CARRIER_TRAVEL.garageZ;s.hover.yaw=-Math.PI/2;s.hover.boost=false;return {ok:true,message:'Hovercar departing garage · external chase view.'};}
+ if(id==='board-hovercar'){if(m?.astraGroundChapter?.version===1)return {ok:false,message:'Hovercar remains parked during the local Mars inspection.'};storeHoverCharge(m,s);if(s.hover.charge<=2)return {ok:false,message:'Hovercar reserve too low for departure · no automatic recharge modeled.'};s.mode='hover-launch';s.t=0;s.yaw=0;s.pitch=0;s.hover.x=CARRIER_TRAVEL.garageX;s.hover.y=0;s.hover.z=CARRIER_TRAVEL.garageZ;s.hover.yaw=-Math.PI/2;s.hover.boost=false;return {ok:true,message:'Hovercar departing garage · external chase view.'};}
  if(id==='return-hovercar'){s.mode='hover-return';s.t=0;s.hover.boost=false;s.hover.from=[s.hover.x,s.hover.y,s.hover.z,s.hover.yaw];return {ok:true,message:'Returning civilian hovercar to its separate garage.'};}
  if(ASTRA_LAYOUT.doors.some(d=>d.id===id)){const d=ASTRA_LAYOUT.doors.find(d=>d.id===id);if(s.doors[id]&&Math.abs(s.x-d.closed[0])<.31&&Math.abs(s.z-d.closed[2])<.96&&id!=='Garage_Hatch'||s.doors[id]&&id==='Garage_Hatch'&&Math.abs(s.z-6.02)<.35&&Math.abs(s.x+29.3)<.95)return {ok:false,message:'Move clear of the doorway first.'};s.doors[id]=!s.doors[id];return {ok:true,message:carrierTargetLabel(m,id).replace(/^Open /,'Closed ').replace(/^Close /,'Opened ')};}
  if(SHIP_DECK.doors.some(d=>d.id===id)){const d=SHIP_DECK.doors.find(d=>d.id===id);if(s.shipDoors[id]&&Math.abs(s.cabinZ-d.z)<.34)return {ok:false,message:'Move clear of the hatch first.'};s.shipDoors[id]=!s.shipDoors[id];return {ok:true,message:d.name+(s.shipDoors[id]?' opening':' closing')};}

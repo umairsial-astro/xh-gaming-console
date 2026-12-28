@@ -564,3 +564,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Preserve actual source-only Astra visual/HYG and source-backed survey arrival test intent; five native world tests and 17 planet tests pass.
 - [ ] Broad combined native regression, exact public/browser validation after explicit qualified release.
 - [x] Combined full native 957 tests; 943 pass/14 fail initially, one obsolete exact .57 revision assertion fixed and map retest passed. Effective 944/957, 13 historical failures. .64 not public; exact public QA after approval.
+
+### 0.10.55.65 (Mars landed inspection candidate)
+- [x] Explicit optional fresh landed local game chapter; actual measured Gale source gate, native carrier daylight, source-fitted pad contacts both LODs.
+- [x] Actual rear-port ramp connects native floor and source terrain, source walking height and measured exterior perimeter route; hatch/lift interlocks.
+- [x] Local manual lift/translation/yaw, explicit near-pad return alignment and landing, existing source pilot ownership, no orbit/save mutation. Native desktop and emulated-mobile ordinary menu fixture, actual physical ramp roundtrip.
+- [ ] Final integrated full regression and actual public gameplay; no direct real spacecraft landing/full Mars or hardware FPS claim.

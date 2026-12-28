@@ -1,3 +1,4 @@
+import {initializeAstraGroundChapter} from './astra-ground-chapter-v226.mjs';
 // Fresh sandbox bridge start only. Saved missions and the optional narrated
 // Mars story still use their existing state. No automatic pilot activation.
 import {ensureSurface,terrainHeight,ENV} from './surface-physics-machinery-mars-v124.mjs';
@@ -26,5 +27,5 @@ export function initializeAstraStart(m){
  Object.assign(fresh.carrierVisit,{mode:'carrier',t:0,x:11.2,z:-1.73,yaw:-Math.PI/2,pitch:0,seated:false});
  if(!canWalkCarrier(fresh.carrierVisit,11.2,-1.73)||!authorizeVehicleDock(fresh)||!bridgePilotAt(fresh)||syncVehicleOwner(fresh).owner!=='astra-walk'||isAstraPilot(fresh))throw Error('Initial bridge or dock failed validation');
  fresh.player.yawRad=fresh.player.bodyYawRad=fresh.carrierVisit.yaw;fresh.player.pitchRad=fresh.carrierVisit.pitch;
- delete fresh.pendingAstraStart;fresh.startMode='astra-bridge';fresh.phase='space';Object.assign(m,fresh);delete m.pendingAstraStart;return m;
+ delete fresh.pendingAstraStart;fresh.startMode='astra-bridge';fresh.phase='space';if(fresh.pendingAstraGroundStart===true&&!initializeAstraGroundChapter(fresh))throw Error('Mars inspection initial carrier state unavailable');Object.assign(m,fresh);delete m.pendingAstraStart;if(!fresh.pendingAstraGroundStart)delete m.pendingAstraGroundStart;return m;
 }

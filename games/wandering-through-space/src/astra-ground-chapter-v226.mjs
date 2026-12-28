@@ -1,0 +1,29 @@
+// Local fictional game inspection motion only, no real aerospace model.
+export const GROUND_CHAPTER=Object.freeze({version:1,site:'gale',maxLiftM:40,liftStepMps:4,padSeconds:1.2,clearanceForPadsM:3,moveAboveM:10,maxOffsetM:40,cruiseMps:6,strafeMps:3,yawRps:.7,alignRadiusM:1,alignHeadingRad:.18});
+const finite=Number.isFinite,unit=n=>Math.max(0,Math.min(1,n)),clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=n=>Math.atan2(Math.sin(n),Math.cos(n)),vec2=v=>Array.isArray(v)&&v.length===2&&v.every(finite);
+export const groundPadAligned=q=>!!q&&q.offsetXZ?.[0]===0&&q.offsetXZ?.[1]===0&&q.heading===0;
+export function normalizeAstraGroundChapter(q){
+ if(!q||q.version!==1||q.site!=='gale'||!['landed','lifted'].includes(q.mode)||!finite(q.liftM)||q.liftM<0||q.liftM>40||!finite(q.pads)||q.pads<0||q.pads>1||typeof q.outside!=='boolean'||!q.groundPose||q.groundPose.x!==0||q.groundPose.z!==0||q.groundPose.yaw!==0)return null;
+ const offset=q.offsetXZ===undefined?[0,0]:q.offsetXZ,heading=q.heading===undefined?0:q.heading,hatchOpen=q.hatchOpen===undefined?false:q.hatchOpen,ramp=q.ramp===undefined?0:q.ramp,crewXZ=q.crewXZ===undefined?null:q.crewXZ;
+ if(!vec2(offset)||Math.hypot(...offset)>40+1e-8||!finite(heading)||Math.abs(heading)>Math.PI+1e-8||typeof hatchOpen!=='boolean'||!finite(ramp)||ramp<0||ramp>1||crewXZ!==null&&(!vec2(crewXZ)||Math.abs(crewXZ[0])>110||Math.abs(crewXZ[1])>110||crewXZ[0]>=-34.70&&Math.hypot(...crewXZ)<65))return null;
+ const aligned=offset[0]===0&&offset[1]===0&&heading===0,landed=q.liftM===0&&q.pads===1&&aligned;
+ if((q.mode==='landed')!==landed||q.liftM===0&&!landed||!aligned&&(q.liftM<10||q.pads!==0)||q.outside!==(crewXZ!==null)||crewXZ&&(!landed||!hatchOpen||ramp!==1)||!landed&&(hatchOpen||ramp!==0||crewXZ))return null;
+ return {version:1,site:'gale',mode:q.mode,liftM:q.liftM,pads:q.pads,outside:q.outside,hatchOpen,ramp,crewXZ:crewXZ?.slice()??null,offsetXZ:offset.slice(),heading,aligning:false,groundPose:{x:0,z:0,yaw:0}};
+}
+export const astraGroundChapter=m=>m?.astraGroundChapter?.version===1?m.astraGroundChapter:null;
+export function initializeAstraGroundChapter(m){if(m?.pendingAstraGroundStart!==true||m.startMode!=='astra-bridge'||!m.carrierVisit||m.carrierVisit.mode!=='carrier'||m.vehicleControl?.owner!=='astra-walk')return false;delete m.pendingAstraGroundStart;m.startMode='astra-ground-inspection';m.astraGroundChapter={version:1,site:'gale',mode:'landed',liftM:0,pads:1,outside:false,hatchOpen:false,ramp:0,crewXZ:null,offsetXZ:[0,0],heading:0,aligning:false,groundPose:{x:0,z:0,yaw:0}};return true;}
+export const groundLanded=m=>{const q=astraGroundChapter(m);return !!q&&q.liftM===0&&q.pads===1&&q.mode==='landed'&&groundPadAligned(q);};
+export const groundCanLift=m=>{const q=astraGroundChapter(m);return !!q&&!q.outside&&!q.crewXZ&&!q.hatchOpen&&q.ramp===0&&(m.carrierVisit?.outerDoorProgress?.dock||0)<=.00001;};
+export const groundCanAlign=m=>{const q=astraGroundChapter(m);return !!q&&groundCanLift(m)&&q.liftM>=10&&q.pads===0&&!groundPadAligned(q)&&Math.hypot(...q.offsetXZ)<=1+1e-8&&Math.abs(q.heading)<=.18+1e-8;};
+export function beginGroundPadAlign(m,{authorized=false}={}){const q=astraGroundChapter(m);if(!authorized||!groundCanAlign(m))return false;q.aligning=true;return true;}
+export function cancelGroundPadAlign(m){const q=astraGroundChapter(m);if(q)q.aligning=false;}
+export function stepAstraGroundChapter(m,input,dt,{authorized=false}={}){
+ const q=astraGroundChapter(m);if(!q||!authorized||!groundCanLift(m)||!finite(dt)||dt<=0||dt>.1||m.player?.healthPercent<=0)return false;
+ const command=finite(input?.forward)?clamp(input.forward,-1,1):0,turn=finite(input?.right)?clamp(input.right,-1,1):0,strafe=finite(input?.strafe)?clamp(input.strafe,-1,1):0,forward=input?.jump===true?1:0,before=q.liftM,[bx,bz]=q.offsetXZ;
+ const manual=!!(command||turn||strafe||forward||input?.sprint);if(manual)q.aligning=false;
+ let target=q.aligning?before:clamp(before+command*GROUND_CHAPTER.liftStepMps*dt,0,GROUND_CHAPTER.maxLiftM);if(!groundPadAligned(q))target=Math.max(10,target);let boundary=false;
+ if(q.aligning){const d=Math.hypot(...q.offsetXZ),step=.6*dt,angleStep=.3*dt;q.offsetXZ=d<=step?[0,0]:q.offsetXZ.map(x=>x*(1-step/d));q.heading=Math.abs(q.heading)<=angleStep?0:q.heading-Math.sign(q.heading)*angleStep;if(groundPadAligned(q))q.aligning=false;}
+ else if(before>=10&&target>=10&&q.pads===0){q.heading=wrap(q.heading-turn*GROUND_CHAPTER.yawRps*dt);const c=Math.cos(q.heading),s=Math.sin(q.heading),norm=Math.max(1,Math.hypot(forward,strafe)),x=bx+(c*forward*6+s*strafe*3)*dt/norm,z=bz+(-s*forward*6+c*strafe*3)*dt/norm;if(Math.hypot(x,z)<=40)q.offsetXZ=[x,z];else boundary=true;}
+ if(!groundPadAligned(q))target=Math.max(10,target);const wantPads=groundPadAligned(q)&&(target<=GROUND_CHAPTER.clearanceForPadsM||command<0&&target<=GROUND_CHAPTER.clearanceForPadsM+4);
+ q.pads=unit(q.pads+(wantPads?1:-1)*dt/GROUND_CHAPTER.padSeconds);if(command<0&&q.pads<1&&groundPadAligned(q))target=Math.max(target,Math.min(before,GROUND_CHAPTER.clearanceForPadsM));
+ q.liftM=target;q.mode=q.liftM===0&&q.pads===1&&groundPadAligned(q)?'landed':'lifted';return {deltaM:q.liftM-before,speedGameMps:(q.liftM-before)/dt,horizontalMps:Math.hypot(q.offsetXZ[0]-bx,q.offsetXZ[1]-bz)/dt,landed:groundLanded(m),pads:q.pads,boundary,aligning:q.aligning,returnRequired:!groundPadAligned(q)&&command<0&&target===10};}

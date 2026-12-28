@@ -1,3 +1,4 @@
+import {normalizeAstraGroundChapter} from './astra-ground-chapter-v226.mjs';
 import {newGameCelestialReference} from './game-celestial-reference-mode-v177.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 /** Save/settings and story domain model. SI quantities and simulation state are kept separate from rendering. */
@@ -34,7 +35,8 @@ export function normalizeMission(data){
  if(!data||data.version!==VERSION||typeof data.id!=='string'||typeof data.createdAt!=='string'||!Number.isFinite(Date.parse(data.createdAt)))return null;
  if(!['prologue','crash-site','surface','hab','ship','space'].includes(data.phase))return null;
  const p=data.player;if(!p||!Array.isArray(p.positionM)||p.positionM.length!==3||!p.positionM.every(Number.isFinite))return null;
- return {...data,phase:data.phase,chapter:Math.round(clamp(finite(data.chapter,0),0,STORY.length-1)),
+ const ground=data.astraGroundChapter===undefined?null:normalizeAstraGroundChapter(data.astraGroundChapter);if(data.astraGroundChapter!==undefined||data.startMode==='astra-ground-inspection'){if(!ground||data.startMode!=='astra-ground-inspection'||data.phase!=='space'||data.spaceTravel?.phase!=='orbit'||!['carrier','ship-cabin'].includes(data.carrierVisit?.mode)||data.astraNavigation?.route||data.planetExpedition)return null;}
+ return {...data,...(ground?{astraGroundChapter:ground}:{}),phase:data.phase,chapter:Math.round(clamp(finite(data.chapter,0),0,STORY.length-1)),
  solIndex:1+Math.floor(Math.max(0,finite(data.elapsedSimulationSeconds,0))/SOLAR_DAY_SECONDS.mars),elapsedSimulationSeconds:Math.max(0,finite(data.elapsedSimulationSeconds,0)),
  player:{...p,positionM:[...p.positionM],yawRad:finite(p.yawRad,0),pitchRad:finite(p.pitchRad,0),bodyYawRad:finite(p.bodyYawRad,finite(p.yawRad,0)),stance:['stand','crouch','prone'].includes(p.stance)?p.stance:'stand',healthPercent:percent(p.healthPercent),suitPercent:percent(p.suitPercent),helmetPercent:percent(p.helmetPercent),oxygenPercent:percent(p.oxygenPercent)},
  inventory:Array.isArray(data.inventory)?data.inventory:[],markers:Array.isArray(data.markers)?data.markers:[]};

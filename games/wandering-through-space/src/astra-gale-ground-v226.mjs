@@ -1,0 +1,63 @@
+// Fictional fixed Gale source chapter presentation only. No mission/orbit/owner writes.
+import * as T from '../vendor/three/three.module.min.js';
+import {loadGaleSurveyTerrain,GALE_SOURCE} from './mars-gale-survey-v175.mjs';
+import {releaseModel} from './planetary-assets-v168.mjs';
+import {conditionsAt} from './atmosphere-survival-mars-v119.mjs';
+import {marsSolarAt} from './mars-solar-context-v147.mjs';
+import {marsOptics} from './weather-art-mars-v135.mjs';
+const CONTACTS=[[-22.5,-8.2],[-22.5,8.2],[23.5,-7.2],[23.5,7.2]];
+// Fixed measured source footprint only, conservative 55m local box; no flat terrain.
+export function sampleAstraGalePark(field,localMesh,{x=0,z=0,yaw=0}={}){
+ if(!field?.measuredSourceValidated||x!==0||z!==0||yaw!==0||!localMesh?.geometry?.attributes?.position)return null;
+ const p=localMesh.geometry.attributes.position;let max=-Infinity,vertices=0;
+ for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))<=55&&Math.abs(p.getZ(i))<=55){max=Math.max(max,p.getY(i));vertices++;}
+ if(!vertices||!Number.isFinite(max))return null;
+ const y=Math.ceil((max+5.5)*4)/4,contacts=[];
+ for(const [px,pz] of CONTACTS){
+  const h=field.heightAt(px,pz),dx=(field.heightAt(px+1,pz)-field.heightAt(px-1,pz))*.5,dz=(field.heightAt(px,pz+1)-field.heightAt(px,pz-1))*.5;
+  if(!Number.isFinite(h+dx+dz)||h-y< -11.5||h-y> -5.5||Math.hypot(dx,dz)>.13)return null;
+  let maxResidualM=0,maxPositiveResidualM=0;const residual=d=>{maxResidualM=Math.max(maxResidualM,Math.abs(d));maxPositiveResidualM=Math.max(maxPositiveResidualM,d);};for(let j=0;j<64;j++){const a=j*Math.PI/32,u=1.05*Math.cos(a),v=1.05*Math.sin(a),d=field.heightAt(px+u,pz+v)-h-dx*u-dz*v;if(!Number.isFinite(d))return null;residual(d);}for(let i=0;i<p.count;i++){const u=p.getX(i)-px,v=p.getZ(i)-pz;if(Math.hypot(u,v)<=1.05)residual(p.getY(i)-h-dx*u-dz*v);}
+  if(maxResidualM>.05)return null;
+  const normal=new T.Vector3(-dx,1,-dz).normalize().toArray();contacts.push({x:px,z:pz,y:h-y+maxPositiveResidualM,normal,maxResidualM,maxPositiveResidualM,centerGroundM:h});
+ }
+ const geo=field.geoAt(0,0);if(!geo)return null;
+ return {x,y,z,yaw,geo,contacts,sourceVertices:vertices,terrainMaximumM:max,minimumBellyClearanceM:y-3.18-max,sourceLabel:field.sourceLabel};
+}
+function makeSky(){
+ const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:true,toneMapped:false,uniforms:{zenith:{value:new T.Color()},horizon:{value:new T.Color()},ground:{value:new T.Color()},sunDir:{value:new T.Vector3(0,1,0)},day:{value:1},pressure:{value:1},twilight:{value:0}},vertexShader:`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 d;uniform vec3 zenith,horizon,ground,sunDir;uniform float day,pressure,twilight;void main(){vec3 v=normalize(d);vec3 c=v.y>=0.?mix(horizon,zenith,pow(v.y,.34)):mix(horizon,ground,min(1.,-v.y*3.));float a=max(0.,dot(v,sunDir));c+=vec3(1.,.69,.39)*pow(a,82.)*day*.15*pressure+vec3(.13,.27,.52)*pow(a,28.)*.60*twilight*pressure;float disc=smoothstep(.999994,.999997,a)*day;c+=vec3(1.,.88,.65)*disc*2.5;gl_FragColor=vec4(c,1.);
+ #include <colorspace_fragment>
+ }`});
+ const o=new T.Mesh(new T.SphereGeometry(1,32,20),m);o.name='Gale representative local Mars sky';o.frustumCulled=false;o.renderOrder=-1000;return o;
+}
+export async function loadAstraGaleGround(options={}){
+ const prepared=await loadGaleSurveyTerrain(options),park=sampleAstraGalePark(prepared.field,prepared.root.children[0]);
+ if(!park){releaseModel(prepared.root);throw Error('Astra measured game site support contact could not be verified');}
+ const material=prepared.root.children[0].material,metres={value:1};
+ if(material.terrainCliffMap?.userData?.moonMicroDetail){const prior=material.onBeforeCompile,key=material.customProgramCacheKey;material.onBeforeCompile=shader=>{prior.call(material,shader);shader.uniforms.astraGroundMetres=metres;shader.fragmentShader='uniform float astraGroundMetres;\n'+shader.fragmentShader.replace('max(vViewPosition.z,0.0)','max(vViewPosition.z*astraGroundMetres,0.0)');};material.customProgramCacheKey=()=>key.call(material)+'-ground-metres-v226';material.needsUpdate=true;}
+ return {...prepared,park,metres,material,dome:options.software?null:makeSky(),scene:null,prior:null,disposed:false};
+}
+const lightState=l=>l?{position:l.position.clone(),intensity:l.intensity,color:l.color.clone()}:null;
+const restoreLight=(l,q)=>{if(l&&q){l.position.copy(q.position);l.intensity=q.intensity;l.color.copy(q.color);}};
+function detach(rec){
+ if(!rec?.scene)return;const s=rec.scene,p=rec.prior;rec.root.removeFromParent();rec.dome?.removeFromParent();
+ s.background=p.background;s.fog=p.fog;for(const k of ['sky','sunDirection','localSolar'])if(p[k]===undefined)delete s.userData[k];else s.userData[k]=p[k];
+ for(const [o,visible]of p.hidden||[])o.visible=visible;restoreLight(p.view.sun,p.sun);restoreLight(p.view.ambient,p.ambient);rec.scene=null;rec.prior=null;
+}
+// Same native terrain root across existing carrier metre scene and pilot km
+// scene. Caller supplies actual chapter origin and existing light rig. No camera override.
+export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?[rec.park.x,rec.park.y,rec.park.z]:null,elapsedSeconds=0}={}){
+ if(!rec||rec.disposed||!view?.scene||!camera||!(scale===1||scale===.001)||!Array.isArray(originM)||originM.length!==3||!originM.every(Number.isFinite))return false;
+ const ground=rec.field.heightAt(originM[0],originM[2]),geo=rec.field.geoAt(originM[0],originM[2]);if(!Number.isFinite(ground)||!geo)return false;
+ const s=view.scene;if(rec.scene!==s){detach(rec);rec.scene=s;rec.prior={view,background:s.background,fog:s.fog,sky:s.userData.sky,sunDirection:s.userData.sunDirection,localSolar:s.userData.localSolar,sun:lightState(view.sun),ambient:lightState(view.ambient),hidden:new Map()};s.add(rec.root);if(rec.dome)s.add(rec.dome);s.fog=new T.FogExp2(0,.001);}
+ const stars=s.userData.catalogueSky?.asset?.mesh;if(stars){if(!rec.prior.hidden.has(stars))rec.prior.hidden.set(stars,stars.visible);stars.visible=false;}
+ rec.root.position.set(-originM[0]*scale,-originM[1]*scale,-originM[2]*scale);rec.root.scale.setScalar(scale);rec.metres.value=1/scale;rec.material.userData.astraGroundMetresPerUnit=1/scale;
+ const elapsed=Math.max(0,Number.isFinite(elapsedSeconds)?elapsedSeconds:0),altitude=Math.max(0,originM[1]-ground),clock=marsSolarAt(elapsed,geo),weather=conditionsAt(elapsed,originM,altitude,geo);
+ const optics=marsOptics(weather,{direction:clock.direction,day:clock.day});
+ const sky={zenith:optics.zenith,horizon:optics.horizon,ground:optics.ground,day:clock.day,direction:clock.direction,hour:clock.hour,marsOptics:optics};
+ s.background=sky.horizon;s.userData.sky=sky;s.userData.sunDirection=clock.direction;s.userData.localSolar=clock;s.fog.color.copy(sky.horizon);s.fog.density=weather.fogDensity/scale;
+ if(view.sun){view.sun.position.copy(clock.direction).multiplyScalar(300*scale);view.sun.intensity=3.15*clock.day*(1-.54*optics.dust);view.sun.color.set(0xffe9c8);}
+ if(view.ambient){view.ambient.intensity=.13+1.07*clock.day*(1-.23*optics.dust);view.ambient.color.set(0xc1d2de).lerp(sky.horizon,.30+.32*optics.dust);}
+ if(rec.dome){rec.dome.position.copy(camera.getWorldPosition(new T.Vector3()));rec.dome.scale.setScalar(Math.min(1800*scale,camera.far*.92));const u=rec.dome.material.uniforms;u.zenith.value.copy(sky.zenith);u.horizon.value.copy(sky.horizon);u.ground.value.copy(sky.ground);u.sunDir.value.copy(clock.direction);u.day.value=clock.day;u.pressure.value=optics.pressureVisual;u.twilight.value=optics.twilight;}
+ rec.root.updateMatrixWorld(true);rec.presentation={site:GALE_SOURCE.name,sourceLabel:rec.sourceLabel,geo,clock,weather,altitudeM:altitude,coverageM:rec.field.contextPlayableExtentM,representative:true,live:false};return true;
+}
+export function releaseAstraGaleGround(rec){if(!rec||rec.disposed)return;detach(rec);rec.disposed=true;releaseModel(rec.root);if(rec.dome){rec.dome.geometry.dispose();rec.dome.material.dispose();}}

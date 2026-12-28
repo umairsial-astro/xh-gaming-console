@@ -146,8 +146,8 @@ export function frameCarrierView(view,w,t,input){
  }
  else{view.scene.add(c,w.player);if(view.cabin)view.cabin.visible=false;}
  c.up.copy(up);c.near=.045;c.far=700;c.fov=walk?69:60;c.updateProjectionMatrix();w.hand.visible=w.dash.visible=w.flightDash.visible=false;
- view.scene.userData.interiorActive=walk;w._astraCameraClipped=false;
- view.scene.environment=walk?view.reflections:null;view.scene.environmentIntensity=.60;
+ const outsideGround=!!w.groundCrewPose?.();view.scene.userData.interiorActive=walk&&!outsideGround;w._astraCameraClipped=false;
+ view.scene.environment=walk&&!outsideGround?view.reflections:null;view.scene.environmentIntensity=.60;
  view.shadow.visible=false;
  if(inside&&s.seated){
   // Seated eye lies forward of actual chair/headrest, not behind its pad.
@@ -155,10 +155,10 @@ export function frameCarrierView(view,w,t,input){
   c.position.copy(eye);c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(eye,eye.clone().add(direction),up));w.player.visible=false;w.player.position.set(0,0,-3.08);w.eyeM=1.31;w.centreM=.85;
   for(const l of view.lights)l.visible=Math.abs(l.position.x+26)<13;
  }else if(walk){
-  const x=inside?s.cabinX:s.x,z=inside?s.cabinZ:s.z,y=inside?0:carrierFootY(s,x,z);const stance=STANCES[normalizeStance(p.stance)];w.eyeM=stance.eyeM;w.centreM=stance.centreM;
+  const ground=inside?null:w.groundCrewPose?.(),x=ground?.x??(inside?s.cabinX:s.x),z=ground?.z??(inside?s.cabinZ:s.z),y=ground?.y??(inside?0:carrierFootY(s,x,z));const stance=STANCES[normalizeStance(p.stance)];w.eyeM=stance.eyeM;w.centreM=stance.centreM;
   w.player.position.set(x,y,z);w.poseBodyYaw(s.yaw);w.poseView();const direction=vec(s.yaw,s.pitch);w.player.visible=!fpp;
   let reach=fpp?0:3.1;
-  if(!fpp){for(let d=.20;d<=3.1;d+=.2){const xx=x-direction.x*d,zz=z-direction.z*d;if(inside?!deckWalk(xx,zz,.24,s.shipDoors):!canWalkCarrier(s,xx,zz)){reach=Math.max(0,d-.25);break;}}}
+  if(!fpp){for(let d=.20;d<=3.1;d+=.2){const xx=x-direction.x*d,zz=z-direction.z*d;if(inside?!deckWalk(xx,zz,.24,s.shipDoors):ground?!Number.isFinite(w.groundCrewFloor?.(xx,zz)):!canWalkCarrier(s,xx,zz)){reach=Math.max(0,d-.25);break;}}}
   if(!fpp&&reach>=1.25){
    const anchor=new T.Vector3(x,y+stance.centreM,z),wanted=new T.Vector3(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach),root=inside?view.cabin:view.deck;
    if(inside){root.updateWorldMatrix(true,true);root.localToWorld(anchor);root.localToWorld(wanted);}
@@ -166,13 +166,13 @@ export function frameCarrierView(view,w,t,input){
    if(inside)root.worldToLocal(clipped);
    const horizontal=Math.hypot(clipped.x-x,clipped.z-z);reach=Math.min(reach,horizontal);w._astraCameraClipped=horizontal<3.05;w._astraCameraPosition=clipped;
   }else w._astraCameraPosition=null;
-  if(reach<1.25){if(!fpp)w._astraCameraClipped=true;w.player.visible=false;const eyeZ=inside?z:carrierTransitEyeZ(x,z);c.position.set(x,y+stance.eyeM,eyeZ);c.lookAt(c.position.clone().add(direction));}
+  if(reach<1.25){if(!fpp)w._astraCameraClipped=true;w.player.visible=false;const eyeZ=inside||ground?z:carrierTransitEyeZ(x,z);c.position.set(x,y+stance.eyeM,eyeZ);c.lookAt(c.position.clone().add(direction));}
   else{if(w._astraCameraPosition)c.position.copy(w._astraCameraPosition);else c.position.set(x-direction.x*reach,y+Math.min(2.03,stance.centreM+1.32),z-direction.z*reach);c.lookAt(x,y+stance.centreM,z);}
   // local look on parented Surveyor cabin: calculate local quaternion rather than global lookAt.
   if(inside){c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(c.position,reach<1.25?c.position.clone().add(direction):new T.Vector3(x,y+stance.centreM,z),up));}
   if(w.player.visible){
    (inside?view.cabin:view.scene).add(view.shadow);view.shadow.position.set(x,y+.009,z);view.shadow.rotation.set(-Math.PI/2,0,-s.yaw);view.shadow.visible=true;
-   const g=w.gaitInput(input,true);g.climbing=!inside&&y>.15;g.speed=w._carrierSpeed||0;g.strideDistance=w._carrierDistance||0;
+   const g=w.gaitInput(input,true);g.climbing=ground?Math.abs(y)>.15:!inside&&y>.15;g.speed=w._carrierSpeed||0;g.strideDistance=w._carrierDistance||0;
    // Existing rig pose helper provided by SurfaceWorld subclass.
    w.poseCarrierCrew(g);}
   for(const l of view.lights)l.visible=Math.abs(l.position.x-(inside?-26:x))<13;
@@ -190,7 +190,7 @@ export function frameCarrierView(view,w,t,input){
  // Same Mars inertial field as the manual Astra view, transformed into the stationary source deck frame. The deck camera may be parented to the Surveyor cabin.
  const a=m.astraFlight,proxy={...m,manualSpace:m.manualSpace?{...m.manualSpace,positionM:astraPosition(m)}:null},q=catalogueOrientation('mars',m.elapsedSimulationSeconds,marsSolarContext(proxy));
  const deckRotation=new T.Quaternion().setFromEuler(new T.Euler(a?.bank||0,a?.yaw||0,a?.pitch||0,'YXZ'));
- const orient=deckRotation.invert().multiply(q);c.updateWorldMatrix(true,false);updateCatalogueSky(view.scene,c,{visibility:1,upperOnly:false,mobile:w.software||w.settings.quality==='low',orientation:orient});
+ const orient=deckRotation.invert().multiply(q);c.updateWorldMatrix(true,false);if(!m.astraGroundChapter)updateCatalogueSky(view.scene,c,{visibility:1,upperOnly:false,mobile:w.software||w.settings.quality==='low',orientation:orient});
  return true;
 }
 export function releaseCarrierView(view,camera,player){

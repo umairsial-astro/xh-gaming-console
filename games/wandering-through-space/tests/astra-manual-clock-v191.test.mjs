@@ -9,6 +9,7 @@ const read=f=>readFileSync(resolve(src,f+'.mjs'),'utf8');
 const imp=f=>import(pathToFileURL(resolve(src,f+'.mjs')));
 const {beginAstraPilot,stepAstraPilot}=await imp('astra-pilot-state-v127');
 const {stationFlight,stationStepSnapshot,finishStationStep}=await imp('station-world-v168');
+const {astraGroundChapter,stepAstraGroundChapter}=await imp('astra-ground-chapter-v226');
 const {startFlight,engage,release}=await imp('navigation-flight-v160');
 const {BODIES,positionKm}=await imp('cosmos-data-v160');
 // Source inheritance graph from exactly active entry; fail if manual layer not active.
@@ -22,7 +23,7 @@ const pilot=read('surface-world-astra-pilot-v127'),pilotFrame=pilot.split('\n').
 const control=read('surface-world-controls-v126'),clock=control.split('\n').filter(s=>s.startsWith('export const MANUAL_WALL_CLOCK=')||s.startsWith('export function extraManualSeconds(')).join('\n').replaceAll('export ','');
 const top=read('surface-world-mobile-controls-v149'),topStep=top.slice(top.indexOf(' stepSimulation(input,dt){'),top.indexOf(' activeScene(){',top.indexOf(' stepSimulation(input,dt){')));
 const doc={hidden:false};
-const C=new Function('document','requestAnimationFrame','isLocalSpace','conditionsAt','ENV','stepAstraPilot','stationFlight','stationStepSnapshot','finishStationStep',`${clock}\nclass Core{${core}}class Pilot extends Core{${pilotFrame}\n${pilotStep}}class Top extends Pilot{${topStep}}return Top;`)(doc,()=>0,()=>true,()=>({}),{extentM:1},stepAstraPilot,stationFlight,stationStepSnapshot,finishStationStep);
+const C=new Function('document','requestAnimationFrame','isLocalSpace','conditionsAt','ENV','stepAstraPilot','stationFlight','stationStepSnapshot','finishStationStep','astraGroundChapter','stepAstraGroundChapter',`${clock}\nclass Core{${core}}class Pilot extends Core{${pilotFrame}\n${pilotStep}}class Top extends Pilot{${topStep}}return Top;`)(doc,()=>0,()=>true,()=>({}),{extentM:1},stepAstraPilot,stationFlight,stationStepSnapshot,finishStationStep,astraGroundChapter,stepAstraGroundChapter);
 const mars=BODIES.find(b=>b.id==='mars');
 function world(){const w=new C(),m={id:'clock-fixture',surface:{rover:{},flight:{}},player:{healthPercent:100,oxygenPercent:100,positionM:[0,0,0]},spaceTravel:{anchor:{x:0,z:0,altitudeM:0,heading:0}},elapsedSimulationSeconds:0,vehicleControl:{owner:'astra-pilot',bridgeAuthorized:true}};m.astraNavigation=startFlight(mars,[1e10,1e10,1e10]);release(m.astraNavigation);m.astraNavigation.position=[1e10,1e10,1e10];beginAstraPilot(m);m.astraFlight.speedScale=3;w.m=m;Object.assign(w,{last:1000,lastHUD:Infinity,acc:0,overlay:null,_carrierView:{deck:{}},activeAstra:()=>m.vehicleControl.owner==='astra-pilot',input:()=>({sprint:true}),cameraFrame(){},audio:{update(){}},stage:{draw(){}},activeScene(){},updateHUD(){}});return w;}
 function run(rate){const w=world();for(let i=1;i<=rate*10;i++)w.frame(1000+i*1000/rate);return w;}

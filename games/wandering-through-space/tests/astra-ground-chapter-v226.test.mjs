@@ -1,0 +1,30 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from '../vendor/three/three.module.min.js';
+import {fetchLocal} from './node-gltf-shim.mjs';import {makeMission,normalizeMission} from '../src/state-mars-v119.mjs';import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';import {authorizeBridgePilot,syncVehicleOwner} from '../src/vehicle-control-owner-v127.mjs';import {beginAstraPilot,stopAstraPilot} from '../src/astra-pilot-state-v127.mjs';import {stepAstraGroundChapter,groundLanded,groundCanAlign,beginGroundPadAlign,normalizeAstraGroundChapter} from '../src/astra-ground-chapter-v226.mjs';import {loadAstraGaleGround,releaseAstraGaleGround} from '../src/astra-gale-ground-v226.mjs';import {makeAstraLandingRampSpec} from '../src/astra-landing-ramp-v226.mjs';import {groundPortalAt,groundHatchReady,groundPilotSafe,toggleGroundHatch,updateGroundHatch,groundCrewMotion,groundCrewSurface,groundCrewPose} from '../src/astra-ground-crew-v226.mjs';import {canWalkCarrier,carrierLook,stepCarrierVisit} from '../src/carrier-state-v124-dock.mjs';import {wrapYaw} from '../src/stance-v096.mjs';
+globalThis.fetch=fetchLocal;const textureLoader=async url=>{const r=await fetchLocal(url);assert(r.ok);const t=new T.Texture(await createImageBitmap(await r.blob()));t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;};
+const DT=1/60,make=ground=>{const m=makeMission('2026-12-28T15:00:00.000Z');m.pendingAstraStart=true;if(ground)m.pendingAstraGroundStart=true;initializeAstraStart(m);return m;},persist=m=>JSON.stringify(Object.fromEntries(Object.entries(m).filter(([k])=>k!=='astraGroundChapter')));
+test('explicit native ground scenario with actual owner, lift, bounded local horizontal flight, explicit near pad alignment and manual landing',()=>{
+ const orbit=make(false);assert.equal(orbit.startMode,'astra-bridge');assert(!orbit.astraGroundChapter);
+ const m=make(true),q=m.astraGroundChapter;assert.equal(m.vehicleControl.owner,'astra-walk');assert(groundLanded(m));assert(groundPilotSafe(m));const before=JSON.stringify(m);
+ assert.equal(stepAstraGroundChapter(m,{forward:1},DT),false);assert.equal(JSON.stringify(m),before);assert(authorizeBridgePilot(m));assert(beginAstraPilot(m));assert.equal(syncVehicleOwner(m).owner,'astra-pilot');
+ const fixed=persist(m),ticks=(input,n)=>{for(let i=0;i<n;i++){const d=stepAstraGroundChapter(m,input,DT,{authorized:true});assert(d);assert(Math.abs(d.deltaM)<=.066667);assert(d.horizontalMps<=6.000001);assert(normalizeAstraGroundChapter(q));}};
+ ticks({jump:true},20);assert.deepEqual(q.offsetXZ,[0,0]);ticks({forward:1},180);assert(Math.abs(q.liftM-12)<1e-9);assert.equal(q.pads,0);ticks({jump:true},300);assert(Math.abs(q.offsetXZ[0]-30)<1e-8);ticks({forward:-1},100);assert.equal(q.liftM,10);assert(!groundLanded(m));assert(!groundCanAlign(m));
+ const parked=JSON.stringify(q);ticks({},120);assert.equal(JSON.stringify(q),parked);
+ ticks({right:1},269);ticks({jump:true},300);ticks({right:-1},269);assert(groundCanAlign(m));assert(!beginGroundPadAlign(m));assert(beginGroundPadAlign(m,{authorized:true}));ticks({right:1},1);assert(!q.aligning);assert(beginGroundPadAlign(m,{authorized:true}));ticks({},120);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.heading,0);ticks({forward:-1},240);assert(groundLanded(m));assert.equal(persist(m),fixed);
+ assert(stopAstraPilot(m));m.vehicleControl.bridgeAuthorized=false;assert.equal(syncVehicleOwner(m).owner,'astra-walk');assert(normalizeMission(m));assert.deepEqual(normalizeMission(m).astraGroundChapter,q);
+ const bad=structuredClone(m);bad.astraGroundChapter.offsetXZ=[41,0];assert.equal(normalizeMission(bad),null);
+});
+for(const software of [true,false])test((software?'low':'high')+' measured native ramp and safe perimeter walk, same physical portal return and interlocked lift',async()=>{
+ const rec=await loadAstraGaleGround({software,quality:software?'low':'high',fetchImpl:fetchLocal,textureLoader});try{
+  const m=make(true),q=m.astraGroundChapter,s=m.carrierVisit,spec=makeAstraLandingRampSpec(rec.field,rec.park);assert(spec);
+  // Fixture starts at the exact reachable source rear port aisle, not a teleport
+  // during the walking transition. Runtime menu starts at actual bridge.
+  s.x=-34.7;s.z=-4.5;assert(canWalkCarrier(s,s.x,s.z));assert(groundPortalAt(m));assert(toggleGroundHatch(m));assert(!groundPilotSafe(m));assert(!groundHatchReady(m));
+  for(let i=0;i<180;i++){updateGroundHatch(m,DT);stepCarrierVisit(m,{},DT);}
+  assert(groundHatchReady(m));assert(!groundPilotSafe(m));
+  const position=()=>q.crewXZ??[s.x,s.z],walkTo=(tx,tz)=>{for(let i=0;i<25000;i++){const [x,z]=position(),dx=tx-x,dz=tz-z,d=Math.hypot(dx,dz);if(d<.022)return;const yaw=Math.atan2(-dx,-dz);carrierLook(m,-wrapYaw(yaw-s.yaw)/.0024,0,{sensitivity:1});updateGroundHatch(m,DT);stepCarrierVisit(m,{forward:0,right:0},DT);const f=groundCrewSurface(m,rec,spec,x,z);const motion=groundCrewMotion(m,{forward:Math.min(1,d/(1.45*DT)),right:0},DT,rec,spec);const [nx,nz]=position(),next=groundCrewSurface(m,rec,spec,nx,nz);assert(f&&next);assert(motion.distance<=.02500001);assert(Math.abs(next.y-f.y)<.45);assert(syncVehicleOwner(m).owner==='astra-walk');}assert.fail('no continuous ground path to '+[tx,tz]);};
+  walkTo(-70,-4.5);assert(q.outside&&groundCrewPose(m,rec,spec));assert(!groundPilotSafe(m));assert.equal(groundCrewSurface(m,rec,spec,0,0),null);walkTo(-75,0);
+  for(let i=1;i<=24;i++){const a=Math.PI+2*Math.PI*i/24;walkTo(75*Math.cos(a),75*Math.sin(a));assert(q.outside);assert(groundCrewSurface(m,rec,spec,...q.crewXZ).kind==='terrain');assert(Math.hypot(...q.crewXZ)>74);}
+  walkTo(-70,-4.5);walkTo(-52,-4.5);walkTo(-34.69,-4.5);assert(!q.outside);assert.equal(q.crewXZ,null);assert(canWalkCarrier(s,s.x,s.z));assert(Math.hypot(s.x+34.69,s.z+4.5)<.04);
+  assert(toggleGroundHatch(m));for(let i=0;i<180;i++){updateGroundHatch(m,DT);stepCarrierVisit(m,{},DT);}assert(groundPilotSafe(m));assert.equal(q.ramp,0);assert(!q.hatchOpen);assert.equal(s.outerDoorProgress.dock,0);
+ }finally{releaseAstraGaleGround(rec);}
+});

@@ -11,11 +11,11 @@ import {pickAstraDisplay} from './astra-display-inspect-v155.mjs';
 // The native bench sits opposite the pilot seat at (12, 2.3).
 export function atNavDesk(w){
  const m=w.m,c=m.carrierVisit;
- return !!(!w.planetSurface?.active&&!w.crewDeck?.active&&c?.mode==='carrier'&&isCarrierVisit(m)&&!m.astraFlight?.active&&
+ return !!(!m.astraGroundChapter&&!w.planetSurface?.active&&!w.crewDeck?.active&&c?.mode==='carrier'&&isCarrierVisit(m)&&!m.astraFlight?.active&&
   w._carrierView?.deck&&c.z>=.55&&c.z<=1.65&&Math.abs(c.x-12)<=1.32);
 }
 export function bindTerminal(w){
- const available=()=>!w.disposed&&!w.overlay&&!w.planetSurface?.active&&!w.root?.hidden&&!document.hidden&&
+ const available=()=>!w.m.astraGroundChapter&&!w.disposed&&!w.overlay&&!w.planetSurface?.active&&!w.root?.hidden&&!document.hidden&&
   !!w._carrierView?.deck&&(w.activeAstra?.()||atNavDesk(w));
  async function open(){
   if(!available())return;
