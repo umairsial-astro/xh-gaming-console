@@ -688,3 +688,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact image/hash/color/orientation and three native viewport fit; selection-only lifecycle, source failure/abort disposal and existing actual Webb guide regressions.
 - [ ] Full exact cumulative regression and approved actual public verification.
 - [x] Initial full native997/999; two expected stale model-append/count fixtures corrected, original historical fingerprints and all behavioral regression assertions preserved. Re-run of both full original fixtures2/2 passed; cumulative .84 full exact retest pending.
+
+### 0.10.55.84 (synchronous on-first-source-sample MOLA cache)
+- [x] Exact existing source decoders cached on first valid sample only, original imported bytes and synchronous source/physics behavior preserved.
+- [x] Full native grid +10k interpolation hashes identical, actual fresh/long carrier no decode, native Surveyor recovery/remote landing/EVA/relaunch and Gale day/night parity, root4/4.
+- [ ] Exact cumulative broad regression and approved actual public verification; no claimed network or hardware speedup.
