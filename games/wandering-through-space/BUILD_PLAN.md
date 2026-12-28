@@ -644,4 +644,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.76 (bounded wider source local pilot inspection)
 - [x] Actual original source low/high hull and measured DEM footprint/clearance qualified, source camera/ring chart verified; unchanged crew map, original landing/route/state.
 - [x] Actual native menu outward249.9m, bound/10m lower floor, manual return/align/land and physical ramp; pilot map near/far markers, rejection, old/new save compatibility, pause/source owner.
-- [ ] Root full native regression, approved publication and actual public gameplay/device verification.
+- [x] Root final full native 989/989 passed, 0 failed (309.952s), targeted3/3.
+- [ ] Approved publication and actual public gameplay/device verification.
