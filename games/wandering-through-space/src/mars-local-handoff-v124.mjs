@@ -12,7 +12,12 @@ function copyShared(node,materials,root=false,pairs=null){
 function cloneMaterial(m,materials){
  if(Array.isArray(m))return m.map(a=>cloneMaterial(a,materials));
  if(materials.has(m))return materials.get(m);
- const c=m.clone();c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey;c.userData={...m.userData};c.terrainCliffMap=m.terrainCliffMap;materials.set(m,c);sourceHooks.set(c,{compile:m.onBeforeCompile,key:m.customProgramCacheKey});return c;
+ // Three's native Material.copy JSON-clones userData. Here it contains
+ // the actual source optical Texture, whose decoded pixels can serialize
+ // into megabytes of discarded data before we replace it with shared refs.
+ // Preserve the native subclass clone/copy, but shadow ONLY userData
+ // during that copy. Never mutate the live source material or its maps.
+ const c=m.clone.call(Object.create(m,{userData:{value:{}}}));c.onBeforeCompile=m.onBeforeCompile;c.customProgramCacheKey=m.customProgramCacheKey;c.userData={...m.userData};c.terrainCliffMap=m.terrainCliffMap;materials.set(m,c);sourceHooks.set(c,{compile:m.onBeforeCompile,key:m.customProgramCacheKey});return c;
 }
 function markContinuity(root){root.renderOrder=3;root.traverse(o=>{if(o.isMesh){o.renderOrder=3;o.userData.marsContinuityLayer=3;}});}
 function changedChildren({source,children}){let i=0;for(const c of source.children){if(!(c.isMesh||c.isGroup))continue;if(children[i++]!==c)return true;}return i!==children.length;}

@@ -791,3 +791,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Original Surveyor source hull fully framed in original fictional black-hole shot; 648 actual low/high bounds samples across 4 aspect ratios, original NASA backing and timing exact.
 - [x] Exact cumulative native1035/1035 passed, 0 failed (382.929s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.99 (measured terrain handoff and tile construction)
+- [x] Real normal source-flight genuine measured boundary source timing split isolates pathological discarded original texture JSON serialization; exact native material clone/hook/source map/geometry/depth/owner equivalence, root/source disposal semantics unchanged.
+- [x] Bounded synchronous visual lattice cache, raw physics untouched; all actual source attribute/index buffers and physical rays identical across source boundary/high expansion, MOLA16 commit/retirement and chart rebase. Three matched native process medians captured; no hardware FPS claim.
+- [ ] Exact cumulative native and approved actual public/device verification.- [x] Root combined focused source/handoff/geographic parity 9/9.
+

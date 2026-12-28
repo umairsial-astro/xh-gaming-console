@@ -13,7 +13,7 @@ import * as T from '../vendor/three/three.module.min.js';
 import {terrainTone} from './regional-geology-v091.mjs';
 import {REGION_PLAYABLE as REGION} from './gale-wide-height-v126.mjs';
 import {installHorizonRelief} from './mars-horizon-relief-v150.mjs';
-import {ENV,terrainHeight,rawTerrain,SITES} from './surface-physics-core-mars-v118.mjs';
+import {ENV,terrainHeight,terrainHeightFromSource,rawTerrain,SITES} from './surface-physics-core-mars-v118.mjs';
 import {texturedMaterial,hash} from './surface-art-v07.mjs';
 export {fitHand,configureSurfaceLighting} from './surface-art-v07.mjs';
 export const MARDI_TILE_METRES=.448; // 896 source pixels × NASA 0.5mm image scale; effective optical detail is coarser.
@@ -30,7 +30,7 @@ export function selectMappedTerrainSource(bounds){
  return points.every(([x,z])=>{const q=activeGroundCoordinates(x,z);return Math.min(q.longitudeDeg-a.west,a.east-q.longitudeDeg,q.latitudeDeg-a.south,a.north-q.latitudeDeg)>.05;})?'atlas':'global';
 }
 export function rockMix(normalY,x,z){const slope=smooth((.94-normalY)/.31),variation=.16*terrainTone(x,z);return clamp(slope*(.60+variation),0,.76);}
-export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=false,chunkLocal=false}={}){
+export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=false,chunkLocal=false,heightAt=terrainHeight}={}){
  if(![4,8,16].includes(segments))throw new Error('Regional tile resolution must divide 16');
  // Full-resolution tiles are exactly the physical triangles. Every other LOD
  // has the same sixteen-segment outer edge, with stitched coarse interior
@@ -38,7 +38,7 @@ export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=fals
  const base=new T.PlaneGeometry(size,size,segments,segments);base.rotateX(-Math.PI/2);const source=base.attributes.position,ids=base.index.array;
  const positions=[],uvs=[],rockUV=[],mixes=[],normals=[],colors=[],indices=[],vertex=new Map(),n=new T.Vector3(),col=new T.Color();
  const x0=ix*size,z0=iz*size,remote=!!activeGroundFrame(),regional=!!mapped&&mapped!=='atlas'&&mapped!=='global',centerGeo=mapped==='global'?activeGroundCoordinates(x0+size/2,z0+size/2):null;
- function add(x,z,y){const key=x.toFixed(6)+':'+z.toFixed(6);if(vertex.has(key))return vertex.get(key);if(y===undefined)y=terrainHeight(x,z);const i=positions.length/3;vertex.set(key,i);positions.push(chunkLocal?x-x0:x,y,chunkLocal?z-z0:z);if(chunkLocal)uvs.push(...localUVPhase(x,z,x0,z0,MARDI_TILE_METRES));else uvs.push(x/MARDI_TILE_METRES,z/MARDI_TILE_METRES);const geo=mapped==='atlas'||mapped==='global'||(regional&&remote)?activeGroundCoordinates(x,z):null,sourceXY=mapped==='atlas'||regional?galeOpticalXY(x,z,geo,remote):null;if(mapped==='atlas'){const q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);rockUV.push(q.u,q.v);}else if(mapped==='global'){const dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;rockUV.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}else if(regional)rockUV.push(...galeCTXUV(sourceXY));else rockUV.push((x*.72+z*.45)/8-(chunkLocal?Math.floor((x0*.72+z0*.45)/8):0),y/3.4+.014*(x-z)-(chunkLocal?Math.floor(.014*(x0-z0)):0));const dx=(terrainHeight(x-.3,z)-terrainHeight(x+.3,z))/.6,dz=(terrainHeight(x,z-.3)-terrainHeight(x,z+.3))/.6;n.set(dx,1,dz).normalize();normals.push(n.x,n.y,n.z);const w=rockMix(n.y,x,z);const d=sourceXY?galeOpticalEdge(sourceXY):Math.max(Math.abs(x),Math.abs(z));mixes.push(mapped==='global'?.82:mapped==='atlas'?galeAtlasWeight(d):regional?galeCTXWeight(d):w);const coverage=activeGroundFrame()?0:galeCoverage(x,z),tone=mapped?.5:terrainTone(x,z)*(1-coverage)+.5*coverage;col.copy(low).lerp(high,tone).lerp(slopeColor,w*.26).multiplyScalar(activeGroundFrame()?1:galeMacroBrightness(x,z));applySourceReflectance(col,x,z,!!mapped);colors.push(col.r,col.g,col.b);return i;}
+ function add(x,z,y){const key=x.toFixed(6)+':'+z.toFixed(6);if(vertex.has(key))return vertex.get(key);if(y===undefined)y=heightAt(x,z);const i=positions.length/3;vertex.set(key,i);positions.push(chunkLocal?x-x0:x,y,chunkLocal?z-z0:z);if(chunkLocal)uvs.push(...localUVPhase(x,z,x0,z0,MARDI_TILE_METRES));else uvs.push(x/MARDI_TILE_METRES,z/MARDI_TILE_METRES);const geo=mapped==='atlas'||mapped==='global'||(regional&&remote)?activeGroundCoordinates(x,z):null,sourceXY=mapped==='atlas'||regional?galeOpticalXY(x,z,geo,remote):null;if(mapped==='atlas'){const q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);rockUV.push(q.u,q.v);}else if(mapped==='global'){const dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;rockUV.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}else if(regional)rockUV.push(...galeCTXUV(sourceXY));else rockUV.push((x*.72+z*.45)/8-(chunkLocal?Math.floor((x0*.72+z0*.45)/8):0),y/3.4+.014*(x-z)-(chunkLocal?Math.floor(.014*(x0-z0)):0));const dx=(heightAt(x-.3,z)-heightAt(x+.3,z))/.6,dz=(heightAt(x,z-.3)-heightAt(x,z+.3))/.6;n.set(dx,1,dz).normalize();normals.push(n.x,n.y,n.z);const w=rockMix(n.y,x,z);const d=sourceXY?galeOpticalEdge(sourceXY):Math.max(Math.abs(x),Math.abs(z));mixes.push(mapped==='global'?.82:mapped==='atlas'?galeAtlasWeight(d):regional?galeCTXWeight(d):w);const coverage=activeGroundFrame()?0:galeCoverage(x,z),tone=mapped?.5:terrainTone(x,z)*(1-coverage)+.5*coverage;col.copy(low).lerp(high,tone).lerp(slopeColor,w*.26).multiplyScalar(activeGroundFrame()?1:galeMacroBrightness(x,z));applySourceReflectance(col,x,z,!!mapped);colors.push(col.r,col.g,col.b);return i;}
  const points=[];for(let i=0;i<source.count;i++){const x=source.getX(i)+(ix+.5)*size,z=source.getZ(i)+(iz+.5)*size;points.push([x,z]);add(x,z);}
  const edge=(a,b)=>{const [ax,az]=points[a],[bx,bz]=points[b],outer=(Math.abs(ax-x0)<1e-6&&Math.abs(bx-x0)<1e-6)||(Math.abs(ax-x0-size)<1e-6&&Math.abs(bx-x0-size)<1e-6)||(Math.abs(az-z0)<1e-6&&Math.abs(bz-z0)<1e-6)||(Math.abs(az-z0-size)<1e-6&&Math.abs(bz-z0-size)<1e-6);const v=[a];if(outer&&segments<edgeSegments){const n=edgeSegments/segments;for(let j=1;j<n;j++)v.push(add(ax+(bx-ax)*j/n,az+(bz-az)*j/n));}return v;};
  for(let i=0;i<ids.length;i+=3){const a=ids[i],b=ids[i+1],c=ids[i+2];if(segments===edgeSegments){indices.push(a,b,c);continue;}const poly=[...edge(a,b),...edge(b,c),...edge(c,a)];if(poly.length===3){indices.push(a,b,c);continue;}const x=(points[a][0]+points[b][0]+points[c][0])/3,z=(points[a][1]+points[b][1]+points[c][1])/3,y=(positions[a*3+1]+positions[b*3+1]+positions[c*3+1])/3,mid=add(x,z,y);for(let j=0;j<poly.length;j++)indices.push(mid,poly[j],poly[(j+1)%poly.length]);}
@@ -64,8 +64,23 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  function requestGlobal(){if(globalPending||globalLoaded||typeof Image==='undefined')return;globalPending=true;const tier=quality==='low'?'low':'high';new T.TextureLoader().load(new URL('../assets/mars-globe/Mars-MDIM21-'+tier+'.webp',import.meta.url).href,t=>{globalPending=false;if(!ground.parent){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;t.userData.orbitalBilinear=true;attachTerrainBlend(globalMat,t,{optical:true});globalLoaded=true;scene.userData.globalOptical='NASA Viking MDIM2.1 global optical mosaic';},undefined,()=>{globalPending=false;scene.userData.globalOptical='Global optical unavailable; MOLA source retained';});}
  function requestAtlas(){if(atlasPending||atlasLoaded||typeof Image==='undefined')return;atlasPending=true;const tier=quality==='low'?'low':'high';new T.TextureLoader().load(new URL('../assets/mars-orbit/Gale-orbit-atlas-'+tier+'.webp',import.meta.url).href,t=>{atlasPending=false;if(!ground.parent){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;t.userData.orbitalBilinear=true;attachTerrainBlend(atlasMat,t,{optical:true});atlasLoaded=true;scene.userData.continentalOptical='NASA Viking MDIM21 multiresolution source optical atlas';},undefined,()=>{atlasPending=false;scene.userData.continentalOptical='Source optical unavailable; MOLA elevation retained';});}
  function requestMapped(){if(mappedLoaded||mappedPending||typeof Image==='undefined')return;mappedPending=true;new T.TextureLoader().load(new URL('../assets/mars-continuity/gale-ctx-regional.webp',import.meta.url).href,t=>{mappedPending=false;if(!ground.parent){t.dispose();return;}t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.ClampToEdgeWrapping;t.anisotropy=4;t.userData.orbitalBilinear=true;attachTerrainBlend(mappedMat,t,{optical:true});mappedLoaded=true;scene.userData.regionOptical='NASA MRO CTX optical (processed tint, 20m/pixel)';},undefined,()=>{mappedPending=false;scene.userData.regionOptical='CTX source unavailable; source elevation still available';});}
+ // Temporary exact collision lattice sample cache: only during this synchronous
+ // visual rebuild, never used by gameplay physics or retained across source revisions.
+ // Grid source coordinates are exact multiples of 2.375m (binary-exact).
+ let sourceSamples=null,buildingSource=false;
+ const sourceDX=2*ENV.extentM/ENV.terrainSegments,sourceStride=ENV.terrainSegments+1;
+ function visualRaw(x,z){
+  if(!buildingSource)return rawTerrain(x,z);
+  const ix=(x+ENV.extentM)/sourceDX,iz=(z+ENV.extentM)/sourceDX,k=ix*sourceStride+iz;
+  if(!Number.isInteger(ix)||!Number.isInteger(iz)||ix<0||iz<0||ix>=sourceStride||iz>=sourceStride||!Number.isSafeInteger(k))return rawTerrain(x,z);
+  sourceSamples??=new Map();
+  if(sourceSamples.has(k))return sourceSamples.get(k);
+  const y=rawTerrain(x,z);if(sourceSamples.size<65536)sourceSamples.set(k,y);
+  return y;
+ }
+ const visualHeight=(x,z)=>terrainHeightFromSource(x,z,visualRaw);
  const horizon=installHorizonRelief(ground,{
- heightAt:terrainHeight,distantHeightAt:rawTerrain,
+ heightAt:visualHeight,distantHeightAt:rawTerrain,
  coordinateAt:activeGroundCoordinates,revision:groundFrameRevision,
  remote:()=>!!activeGroundFrame(),extent:ENV.extentM,quality,software,
  seamMaterialFor(bounds){const mapped=selectMappedTerrainSource(bounds);if(mapped==='ctx')requestMapped();else if(mapped==='atlas')requestAtlas();else if(mapped==='global')requestGlobal();return {mapped,material:mapped==='ctx'?mappedMat:mapped==='atlas'?atlasMat:mapped==='global'?globalMat:mat};},
@@ -93,9 +108,13 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
   if(t.sourceUV){const uv=geometry.attributes.terrainCliffUV;uv.array.set(t.sourceUV);uv.needsUpdate=true;}
   geometryCache.put(t,geometry);
  }
- function make(v){const chunkLocal=true;const root=new T.Mesh(geometryCache.take(v)||regionTile(v.ix,v.iz,v.res,{size:v.size,edgeSegments:v.size===C?16:64,mapped:v.mapped,chunkLocal}),v.mapped==='atlas'?atlasMat:v.mapped==='global'?globalMat:v.mapped?mappedMat:mat);if(chunkLocal)root.position.set(v.ix*v.size,0,v.iz*v.size);root.receiveShadow=true;ground.add(root);const tile={root,...v,chunkLocal};if(streamer?.current)applyStreamTile(tile,streamer.current);return tile;}
+ function make(v){const chunkLocal=true;const root=new T.Mesh(geometryCache.take(v)||regionTile(v.ix,v.iz,v.res,{size:v.size,edgeSegments:v.size===C?16:64,mapped:v.mapped,chunkLocal,heightAt:visualHeight}),v.mapped==='atlas'?atlasMat:v.mapped==='global'?globalMat:v.mapped?mappedMat:mat);if(chunkLocal)root.position.set(v.ix*v.size,0,v.iz*v.size);root.receiveShadow=true;ground.add(root);const tile={root,...v,chunkLocal};if(streamer?.current)applyStreamTile(tile,streamer.current);return tile;}
  function sourceType(ix,iz,size){return selectMappedTerrainSource([ix*size,iz*size,(ix+1)*size,(iz+1)*size]);}
  function updateLOD(x,z,altitude=0){
+  buildingSource=true;
+  try{rebuildLOD(x,z,altitude);}finally{buildingSource=false;sourceSamples=null;}
+ }
+ function rebuildLOD(x,z,altitude=0){
   lastLOD=[x,z,altitude];if(!highMode&&altitude>105)highMode=true;else if(highMode&&altitude<70)highMode=false;const rev=groundFrameRevision();if(rev!==frameRevision){for(const t of tiles.values())dispose(t,false);tiles.clear();geometryCache.clear();key='';streamNeeded=false;highMode=altitude>105;frameRevision=rev;}
   const remote=!!activeGroundFrame();geology.root.visible=!remote;if(!remote)geology.update(x,z);else scene.userData.astraGeologyOccluders=[];horizon.update(x,z,altitude,highMode);
   const planOptions={software,extent:ENV.extentM,view:viewState,highMode},k=marsViewPlanKey(x,z,altitude,planOptions);

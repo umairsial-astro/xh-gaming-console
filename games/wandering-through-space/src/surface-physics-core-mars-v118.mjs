@@ -39,10 +39,11 @@ export function rawTerrain(x,z){
  return habTerrainGrade(SITES.hab,x,z,y);
 }
 const L=ENV.extentM,N=ENV.terrainSegments,DX=2*L/N;
-export function terrainHeight(x,z){
+export function terrainHeight(x,z){return terrainHeightFromSource(x,z,rawTerrain);}
+export function terrainHeightFromSource(x,z,sample){
  // Exact linear interpolation matching THREE.PlaneGeometry triangle topology.
  const gx=clamp((x+L)/DX,0,N-1e-9),gz=clamp((z+L)/DX,0,N-1e-9),ix=Math.floor(gx),iz=Math.floor(gz),u=gx-ix,v=gz-iz;
- const X=-L+ix*DX,Z=-L+iz*DX,a=rawTerrain(X,Z),b=rawTerrain(X+DX,Z),c=rawTerrain(X,Z+DX),d=rawTerrain(X+DX,Z+DX);
+ const X=-L+ix*DX,Z=-L+iz*DX,a=sample(X,Z),b=sample(X+DX,Z),c=sample(X,Z+DX),d=sample(X+DX,Z+DX);
  return u+v<=1?a+(b-a)*u+(c-a)*v:d+(c-d)*(1-u)+(b-d)*(1-v);
 }
 configureGeologyField(terrainHeight,ENV.extentM);
