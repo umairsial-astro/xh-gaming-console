@@ -172,7 +172,7 @@ export function frameCarrierView(view,w,t,input){
   if(inside){c.quaternion.setFromRotationMatrix(new T.Matrix4().lookAt(c.position,reach<1.25?c.position.clone().add(direction):new T.Vector3(x,y+stance.centreM,z),up));}
   if(w.player.visible){
    (inside?view.cabin:view.scene).add(view.shadow);view.shadow.position.set(x,y+.009,z);view.shadow.rotation.set(-Math.PI/2,0,-s.yaw);view.shadow.visible=true;
-   const g=w.gaitInput(input,true);g.climbing=ground?Math.abs(y)>.15:!inside&&y>.15;g.speed=w._carrierSpeed||0;g.strideDistance=w._carrierDistance||0;
+   const g=w.gaitInput(input,true);g.climbing=ground?ground.kind==='ramp'&&w._carrierDistance>1e-6&&Number.isFinite(w._groundCrewDeltaX)&&Math.abs(w._groundCrewDeltaX)>1e-6:!inside&&y>.15;g.speed=w._carrierSpeed||0;g.strideDistance=w._carrierDistance||0;
    // Existing rig pose helper provided by SurfaceWorld subclass.
    w.poseCarrierCrew(g);}
   for(const l of view.lights)l.visible=Math.abs(l.position.x-(inside?-26:x))<13;

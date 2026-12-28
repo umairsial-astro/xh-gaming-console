@@ -609,3 +609,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual production pilot frame prior/new and portable fallback comparison: original extreme drag −91.781m, corrected +22.415m, reverse exact; orbit/FPP and chapter/ship invariant.
 - [x] Full native archive 981/981 passed, 0 failed (339.987s); additional portable production frame test 1/1 passed separately, effective 982/982 across two runs.
 - [ ] Approval and actual public gameplay/device verification.
+
+### 0.10.55.71 (local original astronaut gait/contact)
+- [x] Actual source 71-joint rig proved terrain datum wrongly selected stairs, dock foot probe invalid.
+- [x] Scoped real source surface/ramp classification, accepted signed ramp movement and measured foot target; 44.59m native route, ascent/descent/reverse/lateral/idle, unchanged original FPP/ordinary deck/orbital behavior and no state/collision mutations.
+- [ ] Root integration full native suite, approval and actual public gameplay/device verification.

@@ -7,9 +7,10 @@ const q=new T.Vector3();
 export function enrichAstraMotionInput(world,gait){
  const root=world.player,m=world.m;
  if(!root||!m)return gait;
- const isCarrier=isCarrierVisit(m),carrier=isCarrier?m.carrierVisit:null,inside=!!m.surface?.interior||carrier?.mode==='ship-cabin';
+ const isCarrier=isCarrierVisit(m),carrier=isCarrier?m.carrierVisit:null,inside=!!m.surface?.interior||carrier?.mode==='ship-cabin',groundOutside=carrier?.mode==='carrier'&&!!m.astraGroundChapter?.crewXZ;
  const footGroundAt=(x,z)=>{
   if(inside)return 0;q.set(x,0,z).applyQuaternion(root.quaternion).add(root.position);
+  if(groundOutside){const y=world.groundCrewFloor?.(q.x,q.z);return Number.isFinite(y)?y-root.position.y:NaN;}
   if(carrier?.mode==='carrier')return carrierFootY(carrier,q.x,q.z)-root.position.y;
   if(isCarrier||m.surface?.flight?.piloting||m.surface?.rover?.driving)return NaN;
   return walkingHeight(m,q.x,q.z)-root.position.y;
@@ -17,6 +18,7 @@ export function enrichAstraMotionInput(world,gait){
  // The actual accepted local carrier displacement along its real stair
  // lane immediately distinguishes up/down even before the next height
  // step. No attempted/blocked movement, look yaw, or floor manipulation.
- const dz=world._carrierStairDeltaZ,carrierDirection=carrier?.mode==='carrier'&&carrier.stairs>.99&&carrierStairY(carrier.x,carrier.z)!==null&&Number.isFinite(dz)&&Math.abs(dz)>1e-6?dz<0?1:-1:null;
- return {...gait,...(carrierDirection===null?{}:{stairsDirection:carrierDirection}),worldFootY:root.position.y,footGroundAt,groundReference:inside?'connected cabin floor':carrier?.mode==='carrier'?'current Astra dock tread':'current Mars source / Surveyor treads'};
+ const dz=world._carrierStairDeltaZ,carrierDirection=!groundOutside&&carrier?.mode==='carrier'&&carrier.stairs>.99&&carrierStairY(carrier.x,carrier.z)!==null&&Number.isFinite(dz)&&Math.abs(dz)>1e-6?dz<0?1:-1:null;
+ const dx=world._groundCrewDeltaX,groundDirection=groundOutside&&world.groundCrewPose?.()?.kind==='ramp'&&gait.strideDistance>1e-6&&Number.isFinite(dx)&&Math.abs(dx)>1e-6?dx>0?1:-1:null,direction=groundDirection??carrierDirection;
+ return {...gait,...(direction===null?{}:{stairsDirection:direction}),worldFootY:root.position.y,footGroundAt,groundReference:inside?'connected cabin floor':groundOutside?'current measured Gale terrain / source-fit ramp':carrier?.mode==='carrier'?'current Astra dock tread':'current Mars source / Surveyor treads'};
 }
