@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T16:44:53.507Z
+- Last heartbeat (UTC): 2026-12-28T16:46:23.179Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:14:53.507Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:16:23.179Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -79,3 +79,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T16:37:44.170Z | Dot | Exact future .67 candidate `wts-gale-horizon-05567` / `31de5ef8361a29e5e95cf5732431fb4d3b3ddbfd`: combined full native **970/970 pass, 0 fail** (286.131s), exact 25 changed paths vs .66. However separate cold-load native instrumentation reproduced post-decode synchronous optical composite/build blocking a scheduled 0ms timer 159–231ms (5 source trials; Node compatibility, not physical browser FPS). HOLD .67 pending cooperative optical slicing/byte parity/cancellation verification; this is not a release-ready performance claim. .66 stays as exact independently approved-if-owner-responds HUD candidate, .65 main/live unchanged. No public changes.
 
 - 2026-12-28T16:44:53.507Z | Dot | .67 provisional updated with cooperative optical construction, exact remote `wts-gale-horizon-05567` / `3cc4e6829e1e05917d3dfa77360fb71d6be45832`, 29 exact changed paths against .66. Native source parity all 6,553,600 RGBA bytes both tint modes, all vertex/UV/normal/index attributes exact; existing source requests unchanged. Standalone actual queued task delay 71–123ms→2.4–4.3ms; max observed new 18.9–27.5ms, no real device/browser claim; readback/row cancellation and exact retry passed, native combined targeted 5/5. Full combined requalification running. Do not publish until qualified and approved. Main .65 unchanged and exact .66 approval still pending.
+
+- 2026-12-28T16:46:23.179Z | Dot heartbeat | Main .65 unchanged; exact .66 HUD awaiting owner decision. .67 cooperative horizon candidate `3cc4e6829e1e05917d3dfa77360fb71d6be45832` full native run ongoing, additional isolated ordinary ground input during horizon decode and mobile landscape-control audit in progress. Actual public .66/67 and physical device verification still pending. No new production changes.
