@@ -795,5 +795,7 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.99 (measured terrain handoff and tile construction)
 - [x] Real normal source-flight genuine measured boundary source timing split isolates pathological discarded original texture JSON serialization; exact native material clone/hook/source map/geometry/depth/owner equivalence, root/source disposal semantics unchanged.
 - [x] Bounded synchronous visual lattice cache, raw physics untouched; all actual source attribute/index buffers and physical rays identical across source boundary/high expansion, MOLA16 commit/retirement and chart rebase. Three matched native process medians captured; no hardware FPS claim.
-- [ ] Exact cumulative native and approved actual public/device verification.- [x] Root combined focused source/handoff/geographic parity 9/9.
+- [x] Root combined focused source/handoff/geographic parity 9/9.
+- [x] Exact cumulative native 1040/1040 passed, 0 failed (378.564s); corrected stale absolute-stage-path fixture, original forbidden asset path test preserved.
+- [ ] Approved actual public/device verification.
 
