@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T16:16:20.290Z
+- Last heartbeat (UTC): 2026-12-28T16:20:23.805Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T16:46:20.290Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T16:50:23.805Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -67,3 +67,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T16:03:44.585Z | Dot heartbeat | .66 final full native regression: 968 checks, 955 pass, 13 same historical failures from .65; no newly unresolved failures. Exact nine paths verified vs .65, qualified branch `wts-mars-ground-hud-05566` commit `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`. Actual public CSS and gameplay pending approval/deploy. Current main .65 remains unchanged. Next: verify actual local HUD visible desktop/mobile layouts (device performance remains unverified), then consider measured distant-horizon source prototype independently.
 
 - 2026-12-28T16:16:20.290Z | Dot heartbeat | Main remains .65; .66 qualified c99c39a3f4f6e08537ad5769d5be5ec7183daa9c still awaiting owner approval. Separate isolated future work: measured visual-only Gale horizon prototype and targeted investigation of historical catalog/control and hovercar test failures. No runtime/public changes. Do not merge any older branch or approve on behalf of owner.
+
+- 2026-12-28T16:20:23.805Z | Dot | Transferable test-only candidate `wts-regression-cleanup-after-05566` / `6c15e637fdcbf0269ac8578747e506171db39e38`, exact 12 changed test/QA paths verified vs .66 c99c39a3f4f6e08537ad5769d5be5ec7183daa9c. Ten historical cases passed integrated targeted runs 7/7 plus 3/3: actual native cruise, two chart layouts, 16 physical terrain renders, four hovercar/rover source transitions with real shutter interlock/old-save recovery, 43 authenticated model catalog, native UI. Three historical cases still under investigation. No production code or public changes. Separate optional measured horizon exact module/fixture materialized and isolated 1/1 passes, 4,032 triangles and measured CPU overhead, lifecycle integration underway. Main remains .65; owner approval for .66 pending, do not merge test cleanup or horizon into approved .66.
