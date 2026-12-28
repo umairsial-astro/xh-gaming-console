@@ -680,4 +680,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.82 (skip unused carrier terrain queries)
 - [x] Actual native long ordinary Astra cruise + chart proves discarded 44+44 MOLA4/32 calls now 0+0, exact mission/UI/map commands and real terrain/survey recovery preserved. No data-loading or visual quality change.
 - [x] Root actual native .81 differential and crew return2/2, exact changed-only source revision.
-- [ ] Full exact cumulative regression and explicit approved public verification.
+- [x] Full exact cumulative native998/998 passed, 0 failed (335.992s).
+- [ ] Explicit approved public verification.
