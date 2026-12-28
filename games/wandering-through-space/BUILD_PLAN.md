@@ -710,4 +710,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.87 (registered Gale optical source geography across rebases)
 - [x] Actual source coverage established from registered CTX/manifest and measured MOLA; protect honest source resolution.
 - [x] Rebased optical selection/UV/fade corrected, exact home geometry and native seam matches, remote/global paths/landing/EVA/lazy loading unchanged, root6/6.
-- [ ] Exact cumulative native regression and approved public gameplay/device verification.
+- [x] Exact cumulative native1007/1007 passed, 0 failed (329.619s).
+- [ ] Approved public gameplay/device verification.
