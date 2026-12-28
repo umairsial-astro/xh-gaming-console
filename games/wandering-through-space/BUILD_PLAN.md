@@ -692,4 +692,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.84 (synchronous on-first-source-sample MOLA cache)
 - [x] Exact existing source decoders cached on first valid sample only, original imported bytes and synchronous source/physics behavior preserved.
 - [x] Full native grid +10k interpolation hashes identical, actual fresh/long carrier no decode, native Surveyor recovery/remote landing/EVA/relaunch and Gale day/night parity, root4/4.
-- [ ] Exact cumulative broad regression and approved actual public verification; no claimed network or hardware speedup.
+- [x] Exact cumulative native1000/1000 passed, 0 failed (350.059s).
+- [ ] Approved actual public verification; no claimed network or hardware speedup.
