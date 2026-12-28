@@ -752,4 +752,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual Europa/Gale input routes reproduce whole player marker outside round crop; native metric inscribed source canvas fixed, same position and beacon, source bounds/no fake clamping, expanded map exact.
 - [x] Seven actual measured field corner-fit at mobile/desktop CSS ratios, source/cached/fallback parity and original source registration.
 - [x] Actual source cinematic late-frame draw error recovery: explicit pause/retry/skip, saved elapsed, 3 original chapters and post-crash native controls, no unintended saves.
-- [ ] Exact cumulative native and approved actual public verification.
+- [x] Exact cumulative native1021/1021 passed, 0 failed (362.791s).
+- [ ] Approved actual public verification.
