@@ -575,4 +575,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.66 (ground-only HUD candidate)
 - [x] Correct old orbital CSS suppression and incorrect deep-space/ground exterior labels using explicit ground mode; preserve actual movement, ownership and normal orbit.
 - [x] Actual native fresh unseeded source bridge-to-port 50.97m and genuine three door opening/ramp progression; independent .65 real public physical walk completed.
-- [ ] Final full native regression and actual public CSS layout/gameplay verification.
+- [x] Full native regression: 968 checks, 955 pass, 13 historical failures unchanged; no newly unresolved failures.
+- [ ] Actual public CSS layout/gameplay verification after approved deployment; no physical mobile device claim.
