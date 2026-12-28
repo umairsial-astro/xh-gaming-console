@@ -22,7 +22,7 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
  set('map-title',name+' / local terrain');
  set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+(v.measured?'measured crop':'source reconstruction')+(v.measured&&v.field.sourceEpoch?' · '+v.field.sourceEpoch:''));
  if(v.id==='moon'&&f.geographicSourceValidated===true){set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch);}
- if(v.id==='europa')set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · ~180 m effective relief · historical '+f.sourceEpoch);
+ if(v.id==='europa')set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · ~180 m effective relief · historical '+f.sourceEpoch+' · equal X/Z metre scale');
  const grid=(v.id==='moon'||v.id==='europa')&&f.geographicSourceValidated===true?f.coordinateText?.(v.position.x,v.position.z):null;
  set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to Astra.':'Walk within 5 m of the beacon to return to Astra.')+' Local terrain map is read-only.'+(grid?' Game grid: '+grid+(v.id==='europa'?' (3-decimal approximate source display; not absolute location). ':' (4-decimal display, not accuracy). ')+(f.registeredUncertainty||'Relative vertical LE 0.77 m; LOLA RMS 1.81 m.')+' Not an exact hardware location.':''));
  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const el=$(id);if(el)el.hidden=true;}

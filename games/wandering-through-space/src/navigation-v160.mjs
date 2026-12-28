@@ -1,5 +1,5 @@
 import {astraManualPace} from './astra-pilot-state-v127.mjs';
-import {gameFlightMeasurements,gameMeasurementLines} from './game-flight-measurements-v193.mjs';
+import {gameFlightMeasurements,gameMeasurementLines,isCompressedGameCourse} from './game-flight-measurements-v193.mjs';
 import {OPAL_NEPTUNE_MAP_URL,OPAL_NEPTUNE_PROVENANCE_URL} from './field-guide-neptune-opal-v181.mjs';
 import {webbIceGiantReference,webbImageUrl} from './ice-giant-webb-v179.mjs';
 import {createGameNavigation,gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
@@ -225,7 +225,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   syncSurvey();refreshCeres();
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
-   :b.name+' · '+f.phase+' · '+Math.hypot(...f.velocity).toLocaleString('en-US',{maximumFractionDigits:6})+' game km/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
+   :b.name+' · '+f.phase+' · '+Math.hypot(...f.velocity).toLocaleString('en-US',{maximumFractionDigits:6})+' game km/s'+(isCompressedGameCourse(f)?' · fictional compressed demo':'')+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
   $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':(selected.body.id==='ross128'?' · Legacy game guard radius ':' · Radius ')+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(['enceladus','ganymede','europa','mars','ross128'].includes(selected.body.id)?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical surface map'):'');
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
   drawRadar(ctx,rows,selected,f,now);

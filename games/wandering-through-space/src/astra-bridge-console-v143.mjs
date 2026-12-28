@@ -45,8 +45,8 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
   g.fillText(body.name.toUpperCase()+'   ETA '+etaLabel(plan.etaSeconds),14,58,480);
   if(rec.plot?.canvas){drawTrajectory(rec.plot,plan);g.drawImage(rec.plot.canvas,16,70);}
   g.fillStyle='#e4e6e8';g.font='bold 27px monospace';
-  g.fillText('FLOWN '+fmtKm(plan.coveredKm)+' KM · '+fmtKm(worldSpeed)+' KM/S',14,196,480);
-  g.fillText(String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  '+coursePaceLabel(plan),14,235,480);
+  g.fillText('FLOWN '+fmtKm(plan.coveredKm)+' KM · '+fmtKm(worldSpeed)+(measured.compressedCourse?' GAME KM/S':' KM/S'),14,196,480);
+  g.fillText(measured.compressedCourse?'FICTIONAL COMPRESSED / '+coursePaceLabel(plan):String(f.phase||(f.lock?'Station keeping':'Course')).toUpperCase()+'  /  '+coursePaceLabel(plan),14,235,480);
   d.map.needsUpdate=true;
  }else if(measured?.xyz)draw(rec.screens.MAIN,active?'NAV 01 · GAME FRAME KM / N':'NAV 01 · GAME FRAME KM / E',fmtKm(worldSpeed)+' KM/S',measured.xyz.map((n,i)=>'XYZ'[i]+' '+fmtKm(n)+' KM'));
  else draw(rec.screens.MAIN,active?'OPEN NAV 01  ·  TAP / N':'NAV 01  ·  USE DESK / E',speed+' KM/H',['X '+Math.round(pos[0])+' m  Y '+Math.round(pos[1])+' m','Z '+Math.round(pos[2])+' m  '+mode,energy===null?'ENERGY — / PILOT NOT ACTIVE':'ENERGY '+energy+'%']);
