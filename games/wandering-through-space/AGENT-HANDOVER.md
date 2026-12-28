@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T16:03:44.585Z
+- Last heartbeat (UTC): 2026-12-28T16:16:20.290Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T16:33:44.585Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T16:46:20.290Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -65,3 +65,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T15:58:50.217Z | Dot | Actual unseeded native bridge-to-port path now test-covered: 50.97m collision-resolved fresh bridge walk, three actual E hatches and real ramp deployment. HUD candidate `wts-mars-ground-hud-05566` / `8df8e136846181ef896786a93be11e9a793d9038`, nine exact remote changed paths, native desktop/mobile and CSS scope tests pass. Local numeric coordinates/heading/lift/speed/pads/map/X view made visible with ground-only selectors, actual route prompts and exterior aria correct, normal orbital minimal CSS preserved. Full native regression running, no public .66. Current live .65. Next qualify exact candidate and verify actual public CSS if owner approves release; separate optional distant measured horizon not integrated.
 
 - 2026-12-28T16:03:44.585Z | Dot heartbeat | .66 final full native regression: 968 checks, 955 pass, 13 same historical failures from .65; no newly unresolved failures. Exact nine paths verified vs .65, qualified branch `wts-mars-ground-hud-05566` commit `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`. Actual public CSS and gameplay pending approval/deploy. Current main .65 remains unchanged. Next: verify actual local HUD visible desktop/mobile layouts (device performance remains unverified), then consider measured distant-horizon source prototype independently.
+
+- 2026-12-28T16:16:20.290Z | Dot heartbeat | Main remains .65; .66 qualified c99c39a3f4f6e08537ad5769d5be5ec7183daa9c still awaiting owner approval. Separate isolated future work: measured visual-only Gale horizon prototype and targeted investigation of historical catalog/control and hovercar test failures. No runtime/public changes. Do not merge any older branch or approve on behalf of owner.
