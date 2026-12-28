@@ -602,3 +602,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native actual touch and desktop map marker set/clear, rejects unsafe/margins/drag, separate pilot/crew save/old-save validation, exact map rendering/scale/source and no changes to actual mission route/owner. Atlas active/back lifecycle and native deck restoration pass (not actual atlas rendering). Local E notice and warning corrected.
 - [x] Combined full native regression: 980/980 passed, 0 failed (280.975s).
 - [ ] Approved public gameplay/device verification.
+
+### 0.10.55.70 (measured terrain-safe exterior orbit candidate)
+- [x] Actual public .66 below-ground external camera reproduced via ordinary vertical mouse drag while landed.
+- [x] Native both source LODs 10,080 orbit/position/lift/aspect combinations, 4,224 corrected unsafe and 5,856 originally safe exact, native 480×330 raster recovers actual ground and hull, repeated drag recovery unchanged chapter/pose. Focused 3/3 tests passed.
+- [ ] Actual patched pilot world frame verification, full native regression, approval and actual public gameplay.
