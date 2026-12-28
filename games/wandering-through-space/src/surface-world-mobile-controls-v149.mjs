@@ -128,7 +128,7 @@ export class SurfaceWorld extends Base{
    this._groundCrewDeltaX=consumed?0:groundFrame.galeRampDeltaX||0;
   }
   this.audio?.setForegroundSurvey?.(this.planetSurface?.active?this.planetSurface:null);
-  if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);return;}
+  if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);frameStationWorld(this);return;}
   if(this.m.astraFlight?.cruiseHold&&(!this.activeAstra?.()||!this._carrierView?.deck||this.overlay||document.hidden))setAstraCruiseHold(this.m,false);
   const h=this.m.carrierVisit?.hover;if(h&&(this.m.carrierVisit.mode!=='hover-flight'||!this._carrierView?.hover||!this.keys.has('KeyB')||this.overlay||document.hidden))h.boost=false;
   if(this.crewDeck?.active){
