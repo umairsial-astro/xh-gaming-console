@@ -700,3 +700,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual incorrect direction wording reproduced, narrow copy-only neutral phase and symmetric vertical controls. Preserve source state, owner, altitude, fuel/reserve, emergency and landing behavior.
 - [x] Full exact cumulative native1001/1001 passed, 0 failed (329.864s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.86 (historical observed Crab pulsar detector timing)
+- [x] Official source FITS and exact 400-bin compact weighted count/σ data, primary paper and provenance; independent raw source bit parity and source limits.
+- [x] Actual interactive profile-only options exhibit, slow opt-in replay/native range/step/hidden pause/teardown, no raw eager data, no current phase, fake 3D or new destination; actual source and previous guide focused7/7.
+- [x] Exact cumulative native1003/1003 passed, 0 failed (330.313s).
+- [ ] Explicit public approval and actual phone browser verification.
