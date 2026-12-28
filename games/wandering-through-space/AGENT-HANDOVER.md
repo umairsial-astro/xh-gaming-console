@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — qualification complete for .63; awaiting owner's specific publication approval.
-- Last heartbeat (UTC): 2026-12-28T14:46:00.693Z
+- Last heartbeat (UTC): 2026-12-28T14:52:02.971Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T15:16:00.693Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T15:22:02.971Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -40,3 +40,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T14:35:04.050Z | Dot | Candidate transfer saved remotely at `wts-astra-rear-light-05563` / `ce8427403594359b1cc741a7bcc92f3be3e22472`. Actual source rear/lighting integrated native tests 7/7; actual source 418,620 physical checks + 2,848 cosmetic light checks + 20,000 sweeps; corrected mobile port docking fixture passed, 18/19 initial targeted plus corrected standalone 1/1. Broad run pending. Next agent can review the exact candidate branch if lease becomes stale; do not publish blindly.
 
 - 2026-12-28T14:41:26.106Z | Dot | .63 exact qualified candidate `d221c9f896abfa6130e72c773866535f6010a8d2`; native tests and QA 955 initially 910 pass/45 fail, four corrected/re-tested, effective 914/955, 41 historical failures incl extra archived Jupiter QA already reproduced on .62. Exact remote compare 15 changed paths from main .62; owner asked specific publication approval; public verification after deploy. Do not bypass a refused publication or claim live before checking.
+
+- 2026-12-28T14:52:02.971Z | Dot | While .63 specific publication approval is pending, prepared separate future TEST-ONLY cleanup branch `wts-regression-cleanup-after-05563` / `b6fdea3685ebad0b024d4ac980fdd0b85134ff0a` from exact .63 qualified `d221c9f896abfa6130e72c773866535f6010a8d2`. Nine exact changed test fixture paths verified; root integrated 75/75 startup/audio tests and 16/16 historic Gale/atlas tests. This resolves 13 previously reported failing fixture cases in targeted runs without production changes: current real source startup retries, hovercar physical shutter hold with exactly one active machinery voice/no vacuum leak, portable historical .55.11 Gale fingerprints and all 1,320 ray checks, expanded actual celestial catalogue selection. No broad re-run for this future branch yet; do not claim 13 production bugs fixed or merge ahead of the owner-approved .63 decision. Next: after .63 decision, compare current main and independently qualify this test-only branch; keep exact .63 release unchanged.
