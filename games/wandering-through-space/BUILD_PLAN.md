@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.97 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.98 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -789,4 +789,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.98 (actual cruise machinery and original cinematic framing)
 - [x] Actual owned manual cruise hold with original equipment-pump source only, boost/coast/pause/mute/guard source behavior retained; no external vacuum ambience/music or asset change.
 - [x] Original Surveyor source hull fully framed in original fictional black-hole shot; 648 actual low/high bounds samples across 4 aspect ratios, original NASA backing and timing exact.
-- [ ] Exact full native cumulative and approved actual public verification.
+- [x] Exact cumulative native1035/1035 passed, 0 failed (382.929s).
+- [ ] Approved actual public verification.
