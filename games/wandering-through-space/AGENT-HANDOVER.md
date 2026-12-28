@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .69 owner approved, main updated exactly; public propagation and ordinary gameplay verification pending.
-- Last heartbeat (UTC): 2026-12-28T18:48:13.217Z
+- Status: ACTIVE — .69 owner-approved public files verified; ordinary gameplay retest underway.
+- Last heartbeat (UTC): 2026-12-28T18:49:43.772Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T19:18:13.217Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T19:19:43.772Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Live release / verification
-- Known live release: 0.10.55.66; main commit `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.66&check=1725
-- Source/public entry and critical modules matched commit; ordinary public test New Game → E pilot, forward Mars viewport, X TPP, wings/exhaust, A/D Mars/star motion, stop and pause all observed. No save/settings changed. Old circular saucer absent. Source layout, 105 room and 9 lift coverage, actual source collision, and docking tests qualified on native fixtures.
+- Known live release: 0.10.55.69; main commit `17e61245c695c8d96be9c6820691dfed6600c20a`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.69&check=1849
+- Exact .69 Pages workflow 52361661437 success, 9/9 changed public runtime, entry and CSS hashes match. Owner received link. Actual ordinary browser .69 gameplay/markers/horizon/return pending; prior .66 ordinary flight/landing/ramp fully verified. No phone FPS or final-game claim.
 - Broad test comparison: unchanged .66 runtime requalified 968/968 after test-only modernization; .69 cumulative native 980/980, .70 effective 982/982, .71 full 983/983 and .72 full 984/984, zero failures. Newer candidates not public or physical-device verified.
 - Exterior enclosure/light corrections .63 and daylight source-based inspection .65 are live; still no final polished/full-game claim.
 
@@ -111,3 +111,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T18:46:05.656Z | Dot heartbeat | Actual .72 native ground-pilot clock did not advance under real W lift or stationary valid ticks, whereas ordinary crew did. Future .73 provisional `wts-gale-clock-05573` / `2c00f8aedce0a5ea91410e1f21536f34c3381cfa` tree `1393443dee2811aa3b28c1284d0b7540ade55b28`, exact seven changed paths vs .72. Ground-only existing accepted 30× clock/solIndex, fresh 10:30 unchanged, native actual accepted frame/slow frame/pause/map/hidden/no RAF/sol rollover/source modeled night and save normalization. Root focused3/3, full native running. Separate .74 source-only night catalogue root targeted3/3, no remote yet pending parent .73 final: existing HYG authenticated source upper sky dark/clear gate, no initial daylight request, modeled 22:00 1141 directions/560 above horizon and sparse37 changed CPU pixels at600×400; depth exact, dense dust/day hide; scene transfer/disposal previous sky restored, no invented stars or phone FPS. Full native running. Separate .75 forthcoming readout-only fix for actual crew panel stale10:30 vs current10:34 after600 ticks; no terrain/sky allocations in crew. Main remains .66, .69 exact owner approval pending, all later unapproved. No new deployment.
 
 - 2026-12-28T18:48:13.217Z | Dot | Owner explicitly approved exact .69 only. Fresh main `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`, handover lease and .69 exact branch verified. Main non-force leased update to `17e61245c695c8d96be9c6820691dfed6600c20a` succeeded: 13 commits ahead, 0 behind and all 39 changed paths solely game folder; no .70+ publication. Public version still needs exact Pages asset and normal gameplay verification. Existing .66 last confirmed playable until propagation.
+
+- 2026-12-28T18:49:43.772Z | Dot | Owner-approved .69 exact public source verified: workflow52361661437 successful, all 9 changed runtime/index/styles hashes match (index 720f9339742f92a67c751dbf73640d908edb4cb8, marker85fc81a7f6fb5dc81a1741b8d1c2a38329f419e6). Owner received direct live link at18:49. Actual ordinary pilot/marker/flight/crew ground map/ramp QA in separate tab pending. .70–.75 not approved or live. Prior .66 user-saved state untouched, newly saved expanded .68+ positions not readable by old runtime.
