@@ -600,4 +600,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.69 (local map reference candidate)
 - [x] Reproduced stale local map controls and context on actual live .66, then native actual .68 class; no normal waypoint mutation found, legacy controls misleading/no-op.
 - [x] Native actual touch and desktop map marker set/clear, rejects unsafe/margins/drag, separate pilot/crew save/old-save validation, exact map rendering/scale/source and no changes to actual mission route/owner. Atlas active/back lifecycle and native deck restoration pass (not actual atlas rendering). Local E notice and warning corrected.
-- [ ] Combined full native regression and approved public gameplay/device verification.
+- [x] Combined full native regression: 980/980 passed, 0 failed (280.975s).
+- [ ] Approved public gameplay/device verification.
