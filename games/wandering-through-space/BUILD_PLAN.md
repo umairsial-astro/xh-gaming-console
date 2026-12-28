@@ -484,3 +484,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Correct historical test expectations and strengthen actual native station movement, arrival, track and restore assertions (no production navigation change).
 - [ ] Broad current baseline comparison and actual public Atlas/navigation regression.
 - [x] Full native archive894/852 pass/42 historical failures, two old stale fixtures now strengthened and passing, no new candidate failure.
+
+### 0.10.55.52 qualification (held)
+- [x] CC0 historical Europa Yelland source 113,308 bytes, validated source crop, exact local geometry/collision and original optical/FOM; truthfully coarse regional source.
+- [x] Native current dated existing game route/arrival authorization and explicit local walk/return state; no global/legacy/flight/save changes. Targeted prior survey tests.
+- [ ] Full baseline comparison and exact public ordinary route/local survey verification before publication.
+- [x] Offline original source crop script reproduced all four packaged bytes exactly. Original source URLs and hashes are in the manifest; raw data not bundled.
+- [x] Integrated native896 tests/854 pass/42 same historical failures, no new named failure. Focused11/11 and map guard1/1.

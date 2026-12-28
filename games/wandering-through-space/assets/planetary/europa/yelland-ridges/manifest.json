@@ -1,0 +1,121 @@
+{
+  "id": "europa-yelland-ridged-plains",
+  "classification": "Historical regional stereo-derived manually edited terrain with co-controlled source observation, approximate geographic registration, relative elevation\u2014not a globally established radial datum, current surface or real landing/safety evidence.",
+  "license": "CC0-1.0 (USGS controlled DTM and image collections)",
+  "credits": "NASA/Galileo Solid State Imager; USGS Astrogeology Science Center; Bland et al. 2021.",
+  "references": [
+    "https://stac.astrogeology.usgs.gov/docs/data/jupiter/europa/europa_controlled_usgs_dtms/",
+    "https://stac.astrogeology.usgs.gov/docs/data/jupiter/europa/galileo_individual_images/",
+    "https://doi.org/10.3390/rs13245097",
+    "https://doi.org/10.1029/2021EA001935"
+  ],
+  "sourceFrames": [
+    "s0426272642",
+    "s0426272646",
+    "s0426272821"
+  ],
+  "opticalFrame": "s0426272821",
+  "opticalEpoch": "1997-12-16T12:08:26.535Z",
+  "sourceProductDate": "2023-06-05 DTM; 2022-11-30 optical",
+  "sourceGeometry": {
+    "projection": "Equirectangular, sphere planetocentric, central meridian 180 east, standard parallel 0, radius 1560800m, x east and y north",
+    "sourceCentreLatDeg": -16.83421421555158,
+    "sourceCentreLonEastDeg": 163.04249597550296,
+    "referenceRadiusM": 1560800,
+    "localWidthM": 9939.851925516103,
+    "localDepthM": 4574.291450630233,
+    "localXProjectionScale": 0.9571467313141009,
+    "centreProjectedXY": [
+      -461941.0453328717,
+      -458582.49544599676
+    ],
+    "cropPostBoundsProjected": [
+      -467133.4842768304,
+      -460869.6411713119,
+      -456748.6063889131,
+      -456295.34972068167
+    ],
+    "postSpacingProjectedM": 61.814749332840975,
+    "localPostSpacingM": [
+      59.16578527092924,
+      61.814749332840975
+    ],
+    "cropSourceIndicesInclusive": {
+      "row": [
+        30,
+        104
+      ],
+      "col": [
+        4,
+        172
+      ]
+    },
+    "rows": 75,
+    "cols": 169,
+    "sourceNominalPostSpacingM": 60,
+    "effectiveHorizontalResolutionM": 180,
+    "expectedVerticalPointRmsM": [
+      14,
+      21
+    ],
+    "verticalRmsNotErrorBound": true,
+    "sourceRelativeMinM": 1224.6981201171875,
+    "sourceRelativeMaxM": 1469.2921142578125,
+    "sourceCentreRelativeHeightM": 1326.8929443359375,
+    "rawHeightFormat": "IEEE754 float32 LE, row-major, north at row0, values unchanged from source COG"
+  },
+  "sourceOptical": {
+    "sourceId": "s0426272821.equi",
+    "nativeProjectedPostingM": 25,
+    "sourceImageSampleM": 25.6,
+    "width": 417,
+    "height": 185,
+    "sourceIndicesInclusive": {
+      "row": [
+        203,
+        387
+      ],
+      "col": [
+        185,
+        601
+      ]
+    },
+    "pixelEdgeBoundsProjected": [
+      -467150.0,
+      -460900.0,
+      -456725.0,
+      -456275.0
+    ],
+    "sourceMinIF": 0.28876397013664246,
+    "sourceMaxIF": 1.0263930559158325,
+    "display": "Native grayscale I/F mapped monotonically 0\u20131.1 to 0\u2013255 (lossless WebP). No synthetic detail, fill, or local adaptive contrast; historic reflected intensity includes observed lighting, not intrinsic albedo.",
+    "uvConvention": "u=(projectedX-leftEdge)/(25*width); vTop=(topEdge-projectedY)/(25*height); sample texture top-row north; no vertical flip",
+    "validNativePixelCount": 77145,
+    "opticalAndDtmCaveat": "Source is one of three stereo input frames, USGS globally photogrammetrically controlled. DTM independently adjusted input pointing and is not guaranteed exact pixel-by-pixel orthorectification. Geographic references approximate, no absolute current coordinates claim."
+  },
+  "fom": {
+    "automaticCorrelationCodesGt40": 8888,
+    "flagOrEditCodesLt40": 3751,
+    "code40": 36,
+    "validPosts": 12675,
+    "note": "USGS FOM contains error/edit and automatic correlation provenance; COG may have resampled code values. Confidence COG is exact duplicate of FOM due source export alias; not an independent quality product. Retain unchanged raw FOM, no rejection of source-manual edits or fabricated fill."
+  },
+  "sourceDownloadUrls": {
+    "dtm": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges.tif",
+    "fom": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/Yelland_Ridges_FOM.tif",
+    "dtmProcessing": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_dtms/Yelland_Ridges/provenance.txt",
+    "optical": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_observations/s0426272821/s0426272821.equi.tif",
+    "opticalProcessing": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/jupiter/europa/galileo_voyager/usgs_controlled_observations/s0426272821/provenance.txt"
+  },
+  "sourceHashesSHA256": {
+    "dtm-confidence.tif": "e8d8601312da89877ca714a43551d899bb56dbbfb182a9200298b374077070e4",
+    "dtm-fom.tif": "e8d8601312da89877ca714a43551d899bb56dbbfb182a9200298b374077070e4",
+    "opt-image.tif": "b041fdb15c088efd35634fbbb0ffa46eda3f96b64078b80831cd15c018621617",
+    "dtm-dtm.tif": "608ed235e9c62abff00fec2da68d4b6c74ddb3e0dfcac039d4a9d0bb74ce8f37"
+  },
+  "derivativeHashesSHA256": {
+    "fom.bin": "a8d649b18037610b66735991ea50cdd9658f87d488b01c53ac60434845ecdb70",
+    "optical.webp": "8032a247387c43f5eefc35a4e569ebe673a0e5e0c3ecad31f74dab4d1952abc0",
+    "height.bin": "f0b6ed055d2512034dc28bb978cc7a201ba56e7f21cc3db5ba20dd23c87cf11b"
+  }
+}

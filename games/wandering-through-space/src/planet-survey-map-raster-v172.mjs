@@ -4,9 +4,9 @@
 const rasters=new WeakMap();
 const MAX_RASTERS=2,MAX_PIXELS=1024*1024;
 function paintTerrain(ctx,f,W,H){
- const n=f.resolution;ctx.fillStyle='#111315';ctx.fillRect(0,0,W,H);
+ const n=f.columns||f.resolution,rows=f.rows||f.resolution;ctx.fillStyle='#111315';ctx.fillRect(0,0,W,H);
  let lo=Infinity,hi=-Infinity;for(const y of f.grid)if(Number.isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y);}
- for(let z=0;z<n;z+=2)for(let x=0;x<n;x+=2){const y=f.grid[z*n+x];if(!Number.isFinite(y))continue;const l=30+Math.round(145*(y-lo)/Math.max(1,hi-lo));ctx.fillStyle=`rgb(${l},${l},${l})`;ctx.fillRect(x/n*W,z/n*H,Math.ceil(W/n*2),Math.ceil(H/n*2));}
+ for(let z=0;z<rows;z+=2)for(let x=0;x<n;x+=2){const y=f.grid[z*n+x];if(!Number.isFinite(y))continue;const l=30+Math.round(145*(y-lo)/Math.max(1,hi-lo));ctx.fillStyle=`rgb(${l},${l},${l})`;ctx.fillRect(x/n*W,z/rows*H,Math.ceil(W/n*2),Math.ceil(H/rows*2));}
 }
 function pristine(ctx){
  const t=ctx.getTransform?.();
@@ -20,7 +20,7 @@ function canvasFor(canvas,W,H){
 function cachedRaster(canvas,ctx,f,W,H){
  if(typeof ctx.drawImage!=='function'||!pristine(ctx)||!(W>0&&H>0)||W*H>MAX_PIXELS)return false;
  let group=rasters.get(f);
- if(!group||group.grid!==f.grid||group.n!==f.resolution){group={grid:f.grid,n:f.resolution,entries:[]};rasters.set(f,group);}
+ if(!group||group.grid!==f.grid||group.n!==f.resolution||group.rows!==f.rows||group.columns!==f.columns){group={grid:f.grid,n:f.resolution,rows:f.rows,columns:f.columns,entries:[]};rasters.set(f,group);}
  let found=group.entries.find(e=>e.W===W&&e.H===H);
  try{
   if(!found){const layer=canvasFor(canvas,W,H),lc=layer?.getContext?.('2d');if(!lc)return false;paintTerrain(lc,f,W,H);found={W,H,layer};if(group.entries.length>=MAX_RASTERS)group.entries.shift();group.entries.push(found);}

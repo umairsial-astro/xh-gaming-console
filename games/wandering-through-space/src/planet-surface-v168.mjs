@@ -1,3 +1,4 @@
+import {clearEuropaFom} from './europa-fom-map-v212.mjs';
 import {clearSurveyBodyOverview} from './survey-body-overview-v190.mjs';
 import {clearVenusVeneraReference} from './venus-venera-history-v186.mjs';
 import {clearGaleREMSReference} from './gale-rems-history-v183.mjs';
@@ -5,6 +6,7 @@ import {attachPlutoHazeSky,updatePlutoHaze,positionPlutoHaze,plutoWeatherText} f
 import {surveyDaySeconds,updateSurveySourceLocation,solarSurveyPresentation} from './survey-solar-clock-v175.mjs';
 import {isOvdaObservation,openOvdaObservation,stepOvdaObservation,lookOvdaObservation,frameOvdaObservation,ovdaInstrument,drawOvdaMap,clearOvdaObservation} from './venus-ovda-observation-v173.mjs';
 import {drawSurveyMap} from './planet-survey-map-raster-v172.mjs';
+import {gameCelestialSource} from './game-celestial-reference-v177.mjs';
 import {arrivedSurveyBody,canSurveyBody} from './planet-survey-authorization-v171.mjs';
 import {applyPlanetSurfaceMapUI} from './planet-surface-map-ui-v169.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -12,9 +14,11 @@ import {loadPlanetModule,loadModel,releaseModel} from './planetary-assets-v168.m
 import {terrainHeightfield} from './planet-heightfield-v168.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),write=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s;};
-const SKY={mercury:0,moon:0,pluto:0x030508,mars:0x91735e,venus:0x9a824d,earth:0x7fadc5};
-const NIGHT={mercury:0,moon:0,pluto:0x010204,mars:0x050406,venus:0x080605,earth:0x030711};
+const SKY={mercury:0,moon:0,europa:0,pluto:0x030508,mars:0x91735e,venus:0x9a824d,earth:0x7fadc5};
+const NIGHT={mercury:0,moon:0,europa:0,pluto:0x010204,mars:0x050406,venus:0x080605,earth:0x030711};
 const TAU=Math.PI*2,RAD=Math.PI/180,WEATHER_INTERVAL=.25;
+const europaDated=f=>{try{return gameCelestialSource(f,'europa').bodySource==='dated-horizons';}catch{return false;}};
+const authorized=(f,id)=>arrivedSurveyBody(f,id,id==='europa'&&europaDated(f));
 const wrap=(value,period)=>((value%period)+period)%period;
 const smooth=(low,high,value)=>{const t=clamp((value-low)/(high-low),0,1);return t*t*(3-2*t);};
 
@@ -65,7 +69,7 @@ function updateEnvironment(v){
  const cloudOpacity=v.id==='earth'?cloud*(v.profile.terrain?.weatherEffects?.cloudShadow?.lowCloudOpacityMax??.42):0;
  const attenuation=(1-cloudOpacity)*(v.id==='mars'?1-clamp(Number(q.dustOpacity)||0,0,1)*.55:1);
  v.sun.intensity=(v.id==='venus'?.65:2.6)*Math.pow(Math.max(0,elevation),.45)*attenuation;
- v.ambient.intensity=(v.id==='moon'||v.id==='mercury'?.007:.025)+day*(v.id==='venus'?.78:v.id==='moon'||v.id==='mercury'?.09:.43+(v.id==='earth'?cloud*.12:0));
+ v.ambient.intensity=(['moon','mercury','europa'].includes(v.id)?.007:.025)+day*(v.id==='venus'?.78:['moon','mercury','europa'].includes(v.id)?.09:.43+(v.id==='earth'?cloud*.12:0));
  v.sky.copy(v.nightColor).lerp(v.dayColor,day);
  if(v.id==='earth')v.sky.lerp(v.cloudColor,cloud*.28*day);
  const sky=v.scene.userData.sky;sky.horizon.copy(v.sky);sky.ground.copy(v.sky).multiplyScalar(.5);sky.day=day;if(v.id==='pluto')updatePlutoHaze(v,elevation);
@@ -161,11 +165,11 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
  const eq=document.getElementById('equipped-card');
  if(eq){if(v._surveyEquipmentHidden===undefined)v._surveyEquipmentHidden=!!eq.hidden;eq.hidden=true;}
  const geo=v.measured?v.field.geoAt?.(v.position.x,v.position.z):null,loc=v.field.siteName||p.name,precision=Math.max(1,Math.min(5,Math.trunc(v.field.coordinatePrecision??4))),coord=geo&&Number.isFinite(geo.latitudeDeg)&&Number.isFinite(geo.longitudeDeg)?(v.field.coordinateText?.(v.position.x,v.position.z)||Math.abs(geo.latitudeDeg).toFixed(precision)+'°'+(geo.latitudeDeg<0?'S':'N')+' / '+Math.abs(geo.longitudeDeg).toFixed(precision)+'°'+(geo.longitudeDeg<0?'W':'E')):null;
- write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');if(v.id==='moon'&&v.field.coordinateTitle)document.getElementById('coordinates')?.setAttribute('title',v.field.coordinateTitle);const time=solarSurveyPresentation(v);write('sol-clock',time.text);document.getElementById('sol-clock')?.setAttribute('title',time.title);
+ write('coordinates',coord?loc.toUpperCase()+' · GRID '+coord:p.name.toUpperCase()+' / LOCAL SURVEY');if((v.id==='moon'||v.id==='europa')&&v.field.coordinateTitle)document.getElementById('coordinates')?.setAttribute('title',v.field.coordinateTitle);const time=solarSurveyPresentation(v);write('sol-clock',time.text);document.getElementById('sol-clock')?.setAttribute('title',time.title);
  const mercury=v.id==='mercury',venus=v.id==='venus',pluto=v.id==='pluto'?plutoWeatherText(q):null;
- write('weather-reading',pluto?pluto.reading:mercury?'REP. REGOLITH '+q.temperatureK.toFixed(1)+' K · effectively airless · no wind':venus?'REP. CO₂ '+q.temperatureK.toFixed(1)+' K · '+(q.pressurePa/100000).toFixed(0)+' bar · surface wind '+q.windMps.toFixed(1)+' m/s':'REP. '+(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');const we=document.getElementById('weather-reading');if(we)we.setAttribute('title',pluto?pluto.title:mercury?'Illustrative solid-surface thermal cycle. Mercury exosphere pressure upper bound 5×10⁻¹⁰ Pa; no air temperature or weather wind.':venus?'Representative surface CO₂, 737 K and 92 bar; upper cloud wind is separate, not applied at ground. No rain at surface; not live weather.':'Representative physics-based scenario; not a measured current forecast or observed local weather.');
+ write('weather-reading',v.id==='europa'?'THIN O₂ EXOSPHERE · no weather wind modeled · local temperature/radiation unknown':pluto?pluto.reading:mercury?'REP. REGOLITH '+q.temperatureK.toFixed(1)+' K · effectively airless · no wind':venus?'REP. CO₂ '+q.temperatureK.toFixed(1)+' K · '+(q.pressurePa/100000).toFixed(0)+' bar · surface wind '+q.windMps.toFixed(1)+' m/s':'REP. '+(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');const we=document.getElementById('weather-reading');if(we)we.setAttribute('title',v.id==='europa'?'NASA Europa: very thin oxygen atmosphere, intense Jovian radiation; local pressure, temperature and radiation are not predicted here. Representative near-vacuum game visuals only.':pluto?pluto.title:mercury?'Illustrative solid-surface thermal cycle. Mercury exosphere pressure upper bound 5×10⁻¹⁰ Pa; no air temperature or weather wind.':venus?'Representative surface CO₂, 737 K and 92 bar; upper cloud wind is separate, not applied at ground. No rain at surface; not live weather.':'Representative physics-based scenario; not a measured current forecast or observed local weather.');
 
- write('objective',pluto?pluto.objective:v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
+ write('objective',v.id==='europa'?'EUROPA · HISTORICAL LOCAL GAME SURVEY':pluto?pluto.objective:v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
  write('objective-distance',pluto?pluto.detail:v.measured?(v.sourceLabel||'Measured local height data')+' · '+(v.field.environmentLabel||'representative thermal/weather scenario'):'Source-based local reconstruction · geography not registered · simulated weather');
  write('world-controls','WASD / touch: move · Mouse / drag: look · Shift: run · Space: hop · E at beacon: return');
  write('interaction-text',near?'E · Return to Astra':'Return beacon '+Math.round(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z))+' m');
@@ -177,9 +181,9 @@ function returnMarker(position){const g=new T.Group();g.name='Survey return beac
 export async function deployPlanetSurface(w,id,{site=null}={}){
  if(site!==null&&(id!=='moon'||site!=='tycho-west-flank'))return false;
  if(w.disposed||w.overlay||w.planetSurface?.active)return false;
- if(!arrivedSurveyBody(w.m.astraNavigation,id)){w.onNotice('Surface survey requires arrival and station keeping at the requested world.');return false;}
+ if(!authorized(w.m.astraNavigation,id)){w.onNotice('Surface survey requires arrival and station keeping at the requested world.');return false;}
  const token=Symbol(id);w._surfaceLoadToken=token;w.release();w.overlay='planet-loading';w.onNotice('Preparing '+id+' terrain and surface instruments…');let root,scene;
- try{const module=await loadPlanetModule(id);let p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
+ try{const module=id==='europa'?await import('./europa-yelland-survey-v212.mjs'):await loadPlanetModule(id);let p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
   let field,measuredSource=false,sourceLabel=null;
   if(site==='tycho-west-flank'){
    const {TYCHO,loadTychoSurveyTerrain}=await import('./moon-tycho-survey-v194.mjs');
@@ -193,14 +197,14 @@ export async function deployPlanetSurface(w,id,{site=null}={}){
    measuredSource=true;sourceLabel=prepared.sourceLabel||field.sourceLabel||null;
   }else{root=await loadModel(p.terrainUrl);if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}root.updateMatrixWorld(true);const box=new T.Box3().setFromObject(root),center=box.getCenter(new T.Vector3());root.position.sub(new T.Vector3(center.x,box.min.y,center.z));root.updateMatrixWorld(true);field=terrainHeightfield(root,w.software?112:176);if(id==='moon'&&typeof module.registerSurveyField==='function'){try{await module.registerSurveyField({root,field});try{const {prepareApolloSurveyOptical}=await import('./moon-apollo-optical-v195.mjs');await prepareApolloSurveyOptical({root,field,software:w.software,quality:w.settings.quality});}catch{}sourceLabel=field.sourceLabel||null;}catch(error){sourceLabel='Measured local height data · geographic registration unavailable';}}}
   if(w.disposed||w._surfaceLoadToken!==token){releaseModel(root);return false;}
-  if(!arrivedSurveyBody(w.m.astraNavigation,id))throw Error('Station-keeping authorization changed while terrain was loading');
+  if(!authorized(w.m.astraNavigation,id))throw Error('Station-keeping authorization changed while terrain was loading');
   const sky=new T.Color(SKY[id]);scene=new T.Scene();scene.background=sky;
   const direction=new T.Vector3(),sun=new T.DirectionalLight(id==='venus'?0xffe5b5:0xfff5e5,0),ambient=new T.HemisphereLight(id==='earth'?0xc0d9ec:0xe7d8ca,0x17191c,.1);
   scene.add(root,sun,ambient);scene.userData.sunDirection=direction;scene.userData.sky={zenith:sky,horizon:sky.clone(),ground:sky.clone().multiplyScalar(.5),day:1,direction};
-  if(!['moon','mercury','pluto'].includes(id))scene.fog=new T.FogExp2(sky,id==='venus'?.009:id==='mars'?.0017:.001);
+  if(!['moon','mercury','europa','pluto'].includes(id))scene.fog=new T.FogExp2(sky,id==='venus'?.009:id==='mars'?.0017:.001);
   const anchor=new T.Vector3(field.start.x,field.start.y,field.start.z);scene.add(returnMarker(anchor));
   const timing=surveyClock(id,p,module),starOrientation=new T.Quaternion();
-  const v={active:true,id,module,profile:p,scene,root,field,anchor,position:anchor.clone().add(new T.Vector3(0,0,2.3)),yaw:0,pitch:0,velocityY:0,jumpDown:false,elapsed:0,
+  const v={active:true,id,module,profile:p,scene,root,field,anchor,position:anchor.clone().add(new T.Vector3(0,0,2.3)),yaw:id==='europa'?-Math.PI/3:0,pitch:0,velocityY:0,jumpDown:false,elapsed:0,
    weather:null,weatherArgs:timing.args,weatherSampler:timing.sample,clock:timing.state,nextWeather:0,wind:new T.Vector3(),
    sun,ambient,sunDirection:direction,sky,dayColor:sky.clone(),nightColor:new T.Color(NIGHT[id]),cloudColor:new T.Color(0xa9b4bc),
    starOrientation,starMatrix:new T.Matrix4(),skyNeedsUpdate:true,
@@ -215,7 +219,7 @@ export async function deployPlanetSurface(w,id,{site=null}={}){
  }catch(error){if(scene){releaseCatalogueSky(scene);releaseModel(scene);}else if(root)releaseModel(root);if(w._surfaceLoadToken===token){w.overlay=null;w.updateHUD();w.onNotice('Surface survey unavailable: '+error.message);}return false;}
 }
 export function stepPlanetSurface(w,input,dt){
- const v=w.planetSurface;if(!v?.active||w.overlay||!(dt>0)||!Number.isFinite(dt))return;if(isOvdaObservation(v)){if(!arrivedSurveyBody(w.m.astraNavigation,'venus')){closePlanetSurface(w);w.onNotice('Ovda observation closed because Venus station keeping changed.');return;}return stepOvdaObservation(v,input,dt);}v.elapsed+=dt;
+ const v=w.planetSurface;if(!v?.active||w.overlay||!(dt>0)||!Number.isFinite(dt))return;if(isOvdaObservation(v)){if(!arrivedSurveyBody(w.m.astraNavigation,'venus')){closePlanetSurface(w);w.onNotice('Ovda observation closed because Venus station keeping changed.');return;}return stepOvdaObservation(v,input,dt);}if(v.id==='europa'&&!authorized(w.m.astraNavigation,'europa')){closePlanetSurface(w);w.onNotice('Europa local survey closed because dated station keeping changed.');return;}v.elapsed+=dt;
  const p=v.position,speed=input.sprint?4.7:2.2,forward=Number(input.forward)||0,right=Number(input.right)||0,length=Math.max(1,Math.hypot(forward,right)),dx=(-Math.sin(v.yaw)*forward+Math.cos(v.yaw)*right)*speed*dt/length,dz=(-Math.cos(v.yaw)*forward-Math.sin(v.yaw)*right)*speed*dt/length;
  const maxStep=Math.max(.32,Math.hypot(dx,dz)*1.5);
  if((dx||dz)&&!moveSurface(v,p.x+dx,p.z+dz,maxStep)){moveSurface(v,p.x+dx,p.z,maxStep);moveSurface(v,p.x,p.z+dz,maxStep);}
@@ -234,5 +238,5 @@ export function framePlanetSurface(w){const v=w.planetSurface;if(!v?.active)retu
  const stars=v.scene.userData.catalogueSky?.asset?.mesh;if(stars)stars.position.copy(c.position);
  if(w.stage?.host){w.stage.host.dataset.interior='planet-surface';w.stage.host.dataset.surfaceBody=v.id;w.stage.host.dataset.surfaceModel='v168';}return true;}
 export function usePlanetSurface(w){const v=w.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v)){closePlanetSurface(w);return true;}if(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z)<5){closePlanetSurface(w);return true;}w.onNotice('Walk back to the white survey beacon to return to Astra.');return false;}
-export function closePlanetSurface(w,silent=false){clearSurveyBodyOverview(w);clearGaleREMSReference(w);clearVenusVeneraReference(w);const v=w.planetSurface;if(!v)return false;clearOvdaObservation(w,v);if(v.id==='moon'&&v.field?.coordinateTitle)globalThis.document?.getElementById?.('coordinates')?.removeAttribute?.('title');globalThis.document?.getElementById?.('sol-clock')?.removeAttribute?.('title');globalThis.document?.getElementById?.('weather-reading')?.removeAttribute?.('title');v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
+export function closePlanetSurface(w,silent=false){clearEuropaFom(w);clearSurveyBodyOverview(w);clearGaleREMSReference(w);clearVenusVeneraReference(w);const v=w.planetSurface;if(!v)return false;clearOvdaObservation(w,v);if((v.id==='moon'||v.id==='europa')&&v.field?.coordinateTitle)globalThis.document?.getElementById?.('coordinates')?.removeAttribute?.('title');globalThis.document?.getElementById?.('sol-clock')?.removeAttribute?.('title');globalThis.document?.getElementById?.('weather-reading')?.removeAttribute?.('title');v.active=false;(w._carrierView?.scene||w.scene).add(w.camera);releaseCatalogueSky(v.scene);releaseModel(v.scene);const eq=globalThis.document?.getElementById?.('equipped-card');if(eq&&v._surveyEquipmentHidden!==undefined)eq.hidden=v._surveyEquipmentHidden;w.planetSurface=null;if(w.stage?.host){delete w.stage.host.dataset.surfaceBody;delete w.stage.host.dataset.surfaceModel;}if(!silent&&!w.disposed){w.release();w.cameraFrame();w.updateHUD();w.atlasBridge?.refreshContext?.();if(w.overlay==='map'&&!w.atlasBridge?.active)w.updateWaypoint();w.onNotice('Returned to Astra at '+v.profile.name+'.');}return true;}
 export function surfaceMap(w,canvas){return isOvdaObservation(w.planetSurface)?drawOvdaMap(w.planetSurface,canvas):drawSurveyMap(w.planetSurface,canvas);}
