@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .63 live files verified and actual rear/lighting gameplay review in progress; .64 independently qualified, not published.
-- Last heartbeat (UTC): 2026-12-28T15:18:46.706Z
+- Status: ACTIVE — .63 live gameplay verified; owner approved .64 and exact main pushed, public verification pending.
+- Last heartbeat (UTC): 2026-12-28T15:21:20.405Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T15:48:46.706Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T15:51:20.405Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -50,3 +50,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T15:15:18.582Z | Dot | Owner explicitly approved .63 publication and exact qualified main update d221c9f896abfa6130e72c773866535f6010a8d2 succeeded after verifying lease and previous main. Pages/public content and ordinary live gameplay review pending. Future .64 course pause fixes remain separate, not approved for publication. Do not claim live until exact public files are verified.
 
 - 2026-12-28T15:18:46.706Z | Dot | Public .63 HTML exact SHA 8afa5fbd36f3fdd64f3fe5979888abc5d515518a and all six changed public modules exact, user received playable link. Ordinary actual public E pilot/X exterior verified warm forward strip, textured Mars, continuous rear closure, metallic shutters/cheeks, red/green markers and warm side strip, no detached box/saucer. Final motion/stop review pending. Future .64 pause-clock candidate `wts-course-pause-native-05564` / `c7caff13222941793981943975dc547f279f0e44` exact 23 changed paths vs .63 parent from verified REST compare. Full 957 checks, 943 pass/14 fail, one old exact module pin updated and retested 1/1; effective **944/957, 13 historical failures, no newly unresolved failure**. Actual no-RAF pause clock defect fixed in native fixture, not published/approved .64. Do not merge without owner's appropriate approval and actual public verification.
+
+- 2026-12-28T15:21:20.405Z | Dot | .63 actual ordinary live gameplay passed rear/lighting and real motion, stop and E bridge return; source console clean. Owner explicitly approved .64 publication with disclosed 13 historical failures. Exact leased update to main `c7caff13222941793981943975dc547f279f0e44` succeeded. Public .64 exact file verification and ordinary gameplay pending; previous .63 remains known live until public checks.
