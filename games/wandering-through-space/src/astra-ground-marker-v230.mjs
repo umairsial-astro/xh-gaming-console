@@ -20,7 +20,7 @@ export function updateGroundMarkerUI(w){const k=groundMarkerKind(w);if(!k||w.atl
  const mark=candidate(w,q.mapMarks?.[k]),key=k+'|'+JSON.stringify(mark);if(w._groundMarkerUIKey!==key){x.value=mark?mark[0].toFixed(2):'';z.value=mark?mark[1].toFixed(2):'';w._groundMarkerUIKey=key;}
  const limit=k==='crew'?GROUND_CREW_EXTENT_M:GROUND_CHAPTER.maxOffsetM;for(const el of [x,z]){el.setAttribute('min',String(-limit));el.setAttribute('max',String(limit));}clear.disabled=!mark;
  const p=k==='crew'?q.crewXZ:q.offsetXZ,d=mark?Math.hypot(mark[0]-p[0],mark[1]-p[1]):0;
- const text=mark?'Local reference X '+mark[0].toFixed(2)+' m · Z '+mark[1].toFixed(2)+' m · '+d.toFixed(1)+' m straight-line range. No route or movement.':k==='crew'?'Tap measured walkable terrain or enter local X/Z; hull and chapter boundaries apply. Reference only.':'Tap inside the 40 m inspection ring or enter local X/Z. Reference only, not a landing point.';if(status.textContent!==text)status.textContent=text;
+ const text=mark?'Local reference X '+mark[0].toFixed(2)+' m · Z '+mark[1].toFixed(2)+' m · '+d.toFixed(1)+' m straight-line range. No route or movement.':k==='crew'?'Tap measured walkable terrain or enter local X/Z; hull and chapter boundaries apply. Reference only.':'Tap inside the ' + GROUND_CHAPTER.maxOffsetM + ' m inspection ring or enter local X/Z. Reference only, not a landing point.';if(status.textContent!==text)status.textContent=text;
  return true;
 }
 export function bindGroundMarkerUI(w){

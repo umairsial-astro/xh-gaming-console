@@ -640,3 +640,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual 600 accepted native ticks10:30→10:34, zero outdoor frames/fetches/sky/horizon, unchanged mission/source and pause/map/hidden/return behavior. Root clock/night/crew targeted3/3.
 - [x] Full native 987/987 passed, 0 failed (349.179s).
 - [ ] Approved publication and actual public gameplay/device verification.
+
+### 0.10.55.76 (bounded wider source local pilot inspection)
+- [x] Actual original source low/high hull and measured DEM footprint/clearance qualified, source camera/ring chart verified; unchanged crew map, original landing/route/state.
+- [x] Actual native menu outward249.9m, bound/10m lower floor, manual return/align/land and physical ramp; pilot map near/far markers, rejection, old/new save compatibility, pause/source owner.
+- [ ] Root full native regression, approved publication and actual public gameplay/device verification.

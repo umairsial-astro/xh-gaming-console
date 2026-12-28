@@ -1,6 +1,6 @@
 // Local game chart from the same actual measured Gale source field.
-import {GROUND_CREW_EXTENT_M,normalizeGroundMapMark} from './astra-ground-chapter-v226.mjs';
-const terrainCache=new WeakMap(),PILOT_R=110;
+import {GROUND_CREW_EXTENT_M,GROUND_CHAPTER,normalizeGroundMapMark} from './astra-ground-chapter-v226.mjs';
+const terrainCache=new WeakMap(),PILOT_R=GROUND_CHAPTER.maxOffsetM+70;
 export function groundMapProjection(canvas,q){const w=canvas?.width,h=canvas?.height;if(!q||!Number.isFinite(w+h)||w<=0||h<=0)return null;const walking=!!q.crewXZ,R=walking?GROUND_CREW_EXTENT_M:PILOT_R,D=Math.max(1,Math.min(w,h)-16),left=(w-D)/2,top=(h-D)/2,k=D/(2*R);return{walking,R,D,left,top,k,project:(x,z)=>[left+k*(x+R),top+k*(z+R)],inverse:(x,y)=>{if(!Number.isFinite(x+y)||x<left-1e-7||x>left+D+1e-7||y<top-1e-7||y>top+D+1e-7)return null;return[Math.max(-R,Math.min(R,(x-left)/k-R)),Math.max(-R,Math.min(R,(y-top)/k-R))];}};}
 export function drawAstraGroundMap(canvas,rec,q,spec=null){
  if(!canvas||!rec?.field?.measuredSourceValidated||!q)return false;
@@ -16,12 +16,12 @@ export function drawAstraGroundMap(canvas,rec,q,spec=null){
  }
  c.clearRect(0,0,w,h);c.fillStyle='#11161b';c.fillRect(0,0,w,h);c.drawImage(cache.raster,left,top,D,D);
  const sx=x=>left+k*(x+R),sz=z=>top+k*(z+R);
- c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(0),sz(0),k*(walking?65:40),0,Math.PI*2);c.stroke();
+ c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(0),sz(0),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
  if(walking&&spec&&[spec.upperX,spec.lowerX,spec.centerZ].every(Number.isFinite)){c.strokeStyle='#e6bf78';c.beginPath();c.moveTo(sx(spec.upperX),sz(spec.centerZ));c.lineTo(sx(spec.lowerX),sz(spec.centerZ));c.stroke();}
  c.fillStyle='#e6bf78';c.fillRect(sx(0)-3,sz(0)-3,6,6);
  const mark=normalizeGroundMapMark(q.mapMarks?.[walking?'crew':'pilot'],walking?'crew':'pilot');if(mark){const x=sx(mark[0]),z=sz(mark[1]);c.strokeStyle='#79e7dd';c.lineWidth=2;c.beginPath();c.moveTo(x,z-5);c.lineTo(x+5,z);c.lineTo(x,z+5);c.lineTo(x-5,z);c.closePath();c.stroke();}
  c.fillStyle='#f5f7ff';const p=q.crewXZ??q.offsetXZ;c.beginPath();c.arc(sx(p[0]),sz(p[1]),4,0,Math.PI*2);c.fill();
  if(!walking){c.strokeStyle='#f5f7ff';c.beginPath();c.moveTo(sx(p[0]),sz(p[1]));c.lineTo(sx(p[0]+Math.cos(q.heading)*9),sz(p[1]-Math.sin(q.heading)*9));c.stroke();}
- if(D>=120){const scaleM=walking?100:25,x=left+9,y=top+D-12;c.strokeStyle='#f5f7ff';c.lineWidth=1;c.beginPath();c.moveTo(x,y-3);c.lineTo(x,y);c.lineTo(x+k*scaleM,y);c.lineTo(x+k*scaleM,y-3);c.stroke();if(c.fillText){c.fillStyle='#f5f7ff';c.font='10px sans-serif';c.fillText(scaleM+' m',x,y-5);}}
+ if(D>=120){const scaleM=100,x=left+9,y=top+D-12;c.strokeStyle='#f5f7ff';c.lineWidth=1;c.beginPath();c.moveTo(x,y-3);c.lineTo(x,y);c.lineTo(x+k*scaleM,y);c.lineTo(x+k*scaleM,y-3);c.stroke();if(c.fillText){c.fillStyle='#f5f7ff';c.font='10px sans-serif';c.fillText(scaleM+' m',x,y-5);}}
  return true;
 }

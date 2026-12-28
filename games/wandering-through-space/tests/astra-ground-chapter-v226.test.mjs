@@ -11,7 +11,7 @@ test('explicit native ground scenario with actual owner, lift, bounded local hor
  const parked=JSON.stringify(q);ticks({},120);assert.equal(JSON.stringify(q),parked);
  ticks({right:1},269);ticks({jump:true},300);ticks({right:-1},269);assert(groundCanAlign(m));assert(!beginGroundPadAlign(m));assert(beginGroundPadAlign(m,{authorized:true}));ticks({right:1},1);assert(!q.aligning);assert(beginGroundPadAlign(m,{authorized:true}));ticks({},120);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.heading,0);ticks({forward:-1},240);assert(groundLanded(m));assert.equal(persist(m),fixed);
  assert(stopAstraPilot(m));m.vehicleControl.bridgeAuthorized=false;assert.equal(syncVehicleOwner(m).owner,'astra-walk');assert(normalizeMission(m));assert.deepEqual(normalizeMission(m).astraGroundChapter,q);
- const bad=structuredClone(m);bad.astraGroundChapter.offsetXZ=[41,0];assert.equal(normalizeMission(bad),null);
+ const bad=structuredClone(m);bad.astraGroundChapter.offsetXZ=[251,0];assert.equal(normalizeMission(bad),null);
 });
 for(const software of [true,false])test((software?'low':'high')+' measured native ramp and safe perimeter walk, same physical portal return and interlocked lift',async()=>{
  const rec=await loadAstraGaleGround({software,quality:software?'low':'high',fetchImpl:fetchLocal,textureLoader});try{
