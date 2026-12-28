@@ -13,7 +13,6 @@ import {dismissSourceGate} from './source-model-readiness-v134.mjs';
 import {loadEquipment,updateScanner,poseEquipmentGrip,socketPlace,META,EQUIPMENT_NAMES} from './astra-equipment-material-v117.mjs';
 import {equipmentState,packOptions,packEquipment,usePackedEquipment} from './equipment-state-v110.mjs';
 import {makeEquipmentFixtures,syncEquipmentFixtures} from './equipment-props-material-v117.mjs';
-import EQUIPMENT_ICONS from '../assets/equipment/equipment-icons-v110.mjs';
 import {HAB_DOORS,habRoomAt,habExternalBlocked,habCameraBlocked,habCameraLineClear,drawHabFloorPlan,habWorld} from './astra-habitat-v110.mjs';
 import {loadNativeAstraHabitat} from './astra-hab-native-material-v117.mjs';
 import * as T from '../vendor/three/three.module.min.js';

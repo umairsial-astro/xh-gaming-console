@@ -1,7 +1,7 @@
 // Backpack reads only the existing mission state. No new items or numerical conditions.
 import {equipmentState,packOptions,packEquipment,usePackedEquipment,EQ_CAPS} from './equipment-state-v110.mjs';
 import {EQUIPMENT_NAMES} from './astra-equipment-material-v117.mjs';
-import EQUIPMENT_ICONS from '../assets/equipment/equipment-icons-v110.mjs';
+import {assignEquipmentIcon} from './equipment-icon-demand-v241.mjs';
 import {currentTarget} from './surface-physics-machinery-mars-v124.mjs';
 import {conditionsAt} from './weather-art-mars-v135.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
@@ -32,12 +32,12 @@ export function backpackSnapshot(m){
 export function inventoryFeedback(world,message,{global=false}={}){world._inventoryNotice=String(message||'');const e=typeof document!=='undefined'?document.getElementById('inventory-status'):null;const inline=e&&world.overlay==='inventory';if(inline)e.textContent=world._inventoryNotice;if(global||!inline)world.onNotice(message);}
 function makeSection(doc,heading,sub){const section=node(doc,'section','backpack-section'),head=node(doc,'div','backpack-section-head');head.append(node(doc,'h3','',heading));if(sub)head.append(node(doc,'p','',sub));section.append(head);return section;}
 function statusRow(doc,name,value,detail){const r=node(doc,'div','inventory-row backpack-reading'),a=node(doc,'span','',name),b=node(doc,'strong','',value);r.append(a,b,node(doc,'small','',detail));return r;}
-function icon(doc,src){const i=node(doc,'img','backpack-source-image');i.src=src;i.alt='';i.width=54;i.height=54;i.loading='lazy';return i;}
+function icon(doc,src){const i=node(doc,'img','backpack-source-image');if(src)i.src=src;i.alt='';i.width=54;i.height=54;i.loading='lazy';return i;}
 function actionButton(doc,id,name,valid,reason,fn){const b=node(doc,'button','backpack-action',name);b.type='button';b.dataset.inventoryAction=id+':'+name.toLowerCase();b.setAttribute('aria-label',name+' '+EQUIPMENT_NAMES[id]);b.disabled=!valid;if(reason){b.title=reason;b.setAttribute('aria-describedby','inventory-'+id+'-reason');}b.addEventListener('click',()=>{if(!b.disabled)fn();});return b;}
 export function buildEquipmentRows(world,doc=document,snapshot=backpackSnapshot(world.m)){
  const busy=world.pickupBusy?.()===true;return snapshot.items.map(item=>{
  const {id,amount,capacity,near,stock,pack,use}=item,row=node(doc,'article','inventory-row equipment-item');row.dataset.equipmentId=id;row.tabIndex=-1;row.setAttribute('aria-label',EQUIPMENT_NAMES[id]);
- const photo=icon(doc,EQUIPMENT_ICONS[id]),title=node(doc,'span','backpack-equipment-title',EQUIPMENT_NAMES[id]),count=node(doc,'strong','backpack-equipment-count',id==='tank'?mins(amount)+' / '+mins(capacity):amount+' / '+capacity),sub=node(doc,'small','backpack-equipment-effect',effect[id]);
+ const photo=icon(doc,null);assignEquipmentIcon(photo,id,{isCurrent:()=>!world.disposed&&world.overlay==='inventory'});const title=node(doc,'span','backpack-equipment-title',EQUIPMENT_NAMES[id]),count=node(doc,'strong','backpack-equipment-count',id==='tank'?mins(amount)+' / '+mins(capacity):amount+' / '+capacity),sub=node(doc,'small','backpack-equipment-effect',effect[id]);
  const bar=node(doc,'progress','backpack-capacity');bar.max=capacity;bar.value=amount;bar.setAttribute('aria-label',EQUIPMENT_NAMES[id]+' packed capacity');
  const actions=node(doc,'div','equipment-actions'),reason=node(doc,'small','backpack-action-reason');reason.id='inventory-'+id+'-reason';
  if(near){const stockText=id==='tank'?mins(stock):finiteCount(stock)+' unit(s)';reason.textContent='Nearby stock: '+stockText+'. ';let failure=busy?'Physical pickup is being prepared.':pack?.ok?(typeof world.packPhysical!=='function'?'Physical pickup unavailable.':world.canPickup&&!world.canPickup()?'Stand safely near the physical supply.':''):pack?.message||'Unavailable';if(failure)reason.textContent+=failure+' ';actions.append(actionButton(doc,id,'Pack',!failure,failure||'Packing begins a physical pickup animation.',()=>world.packPhysical(id)));}

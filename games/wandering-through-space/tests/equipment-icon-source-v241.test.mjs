@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import '../qa/node-gltf-shim.mjs';
+import {equipmentIconURL,assignEquipmentIcon} from '../src/equipment-icon-demand-v241.mjs';import original from '../assets/equipment/equipment-icons-v110.mjs';
+const ids=['tank','water','ration','patches','med'];
+const html=await readFile(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+for(const f of ['equipment-icon-demand-v241.mjs','inventory-ui-v138.mjs','surface-world-core-mars-v125.mjs','surface-world-machinery-mars-v125.mjs'])assert.equal(mapped['./src/'+f],'./src/'+f+'?rev=0.10.55.89');
+
+for(const id of ids){const exact=Buffer.from(original[id].split(',')[1],'base64'),bytes=await readFile(new URL(equipmentIconURL(id)));assert.deepEqual(bytes,exact);const [a,b]=await Promise.all([createImageBitmap(new Blob([bytes])),createImageBitmap(new Blob([exact]))]);assert.equal(a.width,b.width);assert.equal(a.height,b.height);assert.deepEqual(a.data,b.data);console.log(id,bytes.length,a.width+'x'+a.height,createHash('sha256').update(bytes).digest('hex'));}
+const defer=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
+class ImageFixture{constructor(){this.isConnected=true;this.src='';this.events=new Map();}addEventListener(k,fn,opts){assert(opts.once);this.events.set(k,fn);}removeAttribute(k){if(k==='src')this.src='';}fire(){const f=this.events.get('error');this.events.delete('error');return f();}}
+let current=true,calls=0,p=defer(),img=new ImageFixture();assert(assignEquipmentIcon(img,'water',{isCurrent:()=>current,loadOriginal:()=>{calls++;return p.promise;}}));assert.equal(calls,0);const job=img.fire();assert.equal(calls,1);p.resolve(original);await job;assert.equal(img.src,original.water);assert.equal(img.events.size,0);
+p=defer();img=new ImageFixture();assignEquipmentIcon(img,'tank',{isCurrent:()=>current,loadOriginal:()=>p.promise});const stale=img.fire();current=false;p.resolve(original);await stale;assert(img.src.endsWith('/icons-v241/tank.webp'));
+current=true;p=defer();img=new ImageFixture();assignEquipmentIcon(img,'med',{loadOriginal:()=>p.promise});const detached=img.fire();img.isConnected=false;p.resolve(original);await detached;assert(img.src.endsWith('/icons-v241/med.webp'));
+p=defer();img=new ImageFixture();assignEquipmentIcon(img,'ration',{loadOriginal:()=>p.promise});const failed=img.fire();p.reject(Error('controlled source import failure'));await failed;assert.equal(img.src,'');assert.equal(img.title,'Original source icon unavailable');assert.equal(img.events.size,0);
+console.log('PASS all 5 original binary and decoded pixels exact; no eager fallback, one error handler, cancelled stale/detached and honest failure');

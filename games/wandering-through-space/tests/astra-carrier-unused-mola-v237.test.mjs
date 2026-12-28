@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url),path=fileURLToPath(import.meta.url),digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const html=readFileSync(new URL('index.html',root),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 assert.equal(mapped['./src/surface-world-manual-continuity-v124.mjs'],'./src/surface-world-manual-continuity-v124.mjs?rev=0.10.55.85');
-assert.equal(mapped['./src/surface-world-core-mars-v125.mjs'],'./src/surface-world-core-mars-v125.mjs?rev=0.10.55.81');
+assert.equal(mapped['./src/surface-world-core-mars-v125.mjs'],'./src/surface-world-core-mars-v125.mjs?rev=0.10.55.89');
 assert.equal(mapped['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.79');
 
 const replacements=[

@@ -1,0 +1,42 @@
+{
+  "source": "../equipment-icons-v110.mjs",
+  "credits": "../equipment-credits-v110.mjs",
+  "conversion": "Exact base64 extraction; no recompression, cropping, content, resolution or attribution changes.",
+  "icons": {
+    "med": {
+      "file": "med.webp",
+      "bytes": 4572,
+      "sha256": "caaceb7efef48151eed1194bd5fb0f4044d8788a5d742670d3cdef9d48eba3dc",
+      "width": 144,
+      "height": 144
+    },
+    "patches": {
+      "file": "patches.webp",
+      "bytes": 3222,
+      "sha256": "91578c3f31a79b1375b3a9f8158abfa3e328d3614614e6b2654a08eea7506656",
+      "width": 144,
+      "height": 144
+    },
+    "ration": {
+      "file": "ration.webp",
+      "bytes": 3294,
+      "sha256": "120bb97771afbcfb59c65af113421629f48d33de7bb17f6825981057baf9fdee",
+      "width": 144,
+      "height": 144
+    },
+    "tank": {
+      "file": "tank.webp",
+      "bytes": 2602,
+      "sha256": "f22b3dacc98cd84ae3838d027e33df332614f04e55452f6ee99b582c9f9820c6",
+      "width": 144,
+      "height": 144
+    },
+    "water": {
+      "file": "water.webp",
+      "bytes": 2704,
+      "sha256": "2e9be2f91bee77429b22816fb23f72f86268546d6eb1b35cce3b25d044349cff",
+      "width": 144,
+      "height": 144
+    }
+  }
+}
