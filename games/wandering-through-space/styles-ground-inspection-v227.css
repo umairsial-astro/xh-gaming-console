@@ -38,3 +38,12 @@
  html[data-mobile-landscape="true"] #crash[data-ground-inspection="pilot"] #world-hud #world-interact:not([hidden]){top:35%}
  html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #world-controls{bottom:calc(var(--ml-bottom) + 96px);font-size:8px}
 }
+/* Local chapter touch semantics only; orbital boost/cruise and interior
+   movement remain owned by their existing respective presenters. */
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection="pilot"] #world-hud .touch-actions button[data-hold="Space"]::after{content:"FORWARD"}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection="walk"] #world-hud #world-interact:not([hidden]){top:46%}
+}
+@media(orientation:landscape) and (max-height:330px){
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection="walk"] #world-hud #world-interact:not([hidden]){top:35%}
+}

@@ -586,3 +586,6 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Cold native hitch reproduced and responsive v229 variant verified in isolation; byte/geometry parity, queued timer ordering, source readback/row cancellation and exact re-request.
 - [x] Final combined v229 native regression 972/972 passed, 0 failed (289.539s).
 - [ ] Actual browser experience and extra touch-control audit (not a real-device FPS claim).
+- [x] Native held ground movement during horizon work, pause/view cancel and high source edge/optical parity (2 tests).
+- [x] Actual mobile native touch ground controls at 844×390 and 667×375: no unsupported boost, forward label, proper stale pointer ownership, pilot/crew return, same-DOM ordinary orbital boost. Root 6/6 combined targeted and separate 667 layout 1/1 pass. Browser computed viewport and actual phone still pending.
+- [ ] Final combined regression after touch presentation correction.

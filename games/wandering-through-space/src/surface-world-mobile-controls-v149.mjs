@@ -164,8 +164,8 @@ export class SurfaceWorld extends Base{
  }
 
  syncGroundHUD(){
-  const q=astraGroundChapter(this.m),r=this._astraGround,active=this.activeAstra();if(!q||!r){if(this.root?.dataset)delete this.root.dataset.groundInspection;return;}
-  const mode=active?'pilot':q.crewXZ?'outside':'walk';this.root.dataset.groundInspection=mode;
+  const q=astraGroundChapter(this.m),r=this._astraGround,active=this.activeAstra();if(!q||!r){if(this.root?.dataset)delete this.root.dataset.groundInspection;this.syncGroundTouchPresentation('');return;}
+  const mode=active?'pilot':q.crewXZ?'outside':'walk';this.root.dataset.groundInspection=mode;this.syncGroundTouchPresentation(mode);
   for(const id of ['astra-speed-control','astra-cruise-hold','expedition-open','expedition-survey','expedition-site','moon-sortie-start','local-space-button','precision-mode-button','travel-mode-button','local-space-phase','local-space-progress']){const el=$(id);if(el)el.hidden=true;}
   const set=(id,v)=>{const el=$(id);if(el&&el.textContent!==v)el.textContent=v;},attr=(id,key,val)=>{const el=$(id);if(el&&el.getAttribute(key)!==val)el.setAttribute(key,val);};
   const tele=$('flight-telemetry');if(tele)tele.hidden=!active;
@@ -192,6 +192,25 @@ export class SurfaceWorld extends Base{
    if(groundPortalAt(this.m)){const b=$('world-interact');if(b){b.hidden=false;b.disabled=!!this.overlay;b.setAttribute('aria-label',q.hatchOpen?'Retract access ramp':'Open rear access ramp');b.setAttribute('title',q.hatchOpen?'Retract the native ramp once back aboard':'Deploy the real ramp through the rear dock');}set('objective','Rear port dock aisle');set('objective-distance',q.hatchOpen?(groundHatchReady(this.m)?'Ramp deployed · Walk down to terrain':'Opening hatch and ramp'):'E opens the rear ramp');set('interaction-text',q.hatchOpen?(groundHatchReady(this.m)?'E · Retract ramp / walk down':'E · Retract ramp (opening)'):'E · Open rear access ramp');}
    else if(!this.crewDeck?.active){set('objective-distance','Open 3 corridor hatches · Rear port ramp X−34.7 Z−4.5');}
    set('world-controls','WASD walk · E interact · M map · X view');
+  }
+ }
+
+ // Ground inspection has no boost, and its external walking has neither
+ // jump nor sprint motion. Release only the hidden touch pointer owners;
+ // real keyboard keys and all other active input owners stay independent.
+ syncGroundTouchPresentation(mode){
+  this._groundTouchOverrides??=new Map();
+  for(const [code,wanted] of [['ShiftLeft',mode==='pilot'||mode==='outside'?'hidden':''],['Space',mode==='outside'?'hidden':mode==='pilot'?'Hold forward local flight':'']]){
+   const b=this.root.querySelector?.(`[data-hold="${code}"]`);if(!b)continue;let old=this._groundTouchOverrides.get(code);
+   if(old&&old.wanted!==wanted){if(old.wanted==='hidden')b.disabled=old.disabled;else if(b.getAttribute('aria-label')===old.wanted)b.setAttribute('aria-label',old.label);this._groundTouchOverrides.delete(code);old=null;}
+   if(!wanted)continue;
+   if(!old){old={wanted,disabled:b.disabled,label:b.getAttribute('aria-label')};this._groundTouchOverrides.set(code,old);}
+   if(wanted==='hidden'){
+    // Parent may re-expose its orbital controls on each inherited HUD pass.
+    // Clear held touch handles before hiding, never orphan a pointer ID.
+    for(const [id,held]of this.holdPointers||[])if(held.b===b){this.holdPointers.delete(id);try{b.releasePointerCapture(id);}catch{}}
+    if(!this.keyboardKeys?.has(code))this.keys.delete(code);b.classList.remove('held');b.hidden=true;b.disabled=true;
+   }else if(b.getAttribute('aria-label')!==wanted)b.setAttribute('aria-label',wanted);
   }
  }
 
@@ -225,5 +244,5 @@ export class SurfaceWorld extends Base{
  // Overlay changes suspend flight and hide the command bar immediately; the
  // original DOM positions are restored for desktop and pause-world teardown.
  toggle(wanted){clearAstraExteriorReadout(this);resetAstraMotionBlur(this);this._astraDisplayFocus=null;const before=this.overlay,result=super.toggle(wanted);if((before&&before!=='navigation')||(this.overlay&&this.overlay!=='navigation')){this._astraCourseClock=null;this.last=0;this.acc=0;}this.syncBridgePresentation();this.syncMobileCommands();return result;}
- destroy(){releaseGroundHorizon(this);this._astraGroundModule?.releaseAstraGaleGround(this._astraGround);this._astraGroundModule=null;this._astraGround=null;this._astraGroundRamp=null;clearAstraExteriorReadout(this);resetAstraMotionBlur(this,{dispose:true});this._surfaceLoadToken=null;closePlanetSurface(this,true);releaseStationWorld(this);this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;delete this.root.dataset.groundInspection;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail'),view=$('mobile-view-control'),light=$('mobile-cabin-light');if(rail){if(view&&view.parentElement!==rail)rail.insertBefore(view,light?.parentElement===rail?light:null);view?.removeAttribute('aria-keyshortcuts');rail.hidden=true;}for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
+ destroy(){this.syncGroundTouchPresentation('');releaseGroundHorizon(this);this._astraGroundModule?.releaseAstraGaleGround(this._astraGround);this._astraGroundModule=null;this._astraGround=null;this._astraGroundRamp=null;clearAstraExteriorReadout(this);resetAstraMotionBlur(this,{dispose:true});this._surfaceLoadToken=null;closePlanetSurface(this,true);releaseStationWorld(this);this.crewDeck?.close(null,true);if(this.root?.dataset){delete this.root.dataset.bridgeView;delete this.root.dataset.bridgeDisplay;delete this.root.dataset.groundInspection;}for(const {node,parent,next}of Array.from(this._mobileOrigins?.values()||[]).reverse()){if(node.parentElement===$('mobile-command-actions'))parent.insertBefore(node,next?.parentElement===parent?next:null);}this._mobileOrigins?.clear();const rail=$('mobile-command-rail'),view=$('mobile-view-control'),light=$('mobile-cabin-light');if(rail){if(view&&view.parentElement!==rail)rail.insertBefore(view,light?.parentElement===rail?light:null);view?.removeAttribute('aria-keyshortcuts');rail.hidden=true;}for(const key of ['KeyQ','KeyF']){const b=this.root.querySelector?.(`[data-hold="${key}"]`);if(b)b.hidden=true;}const boost=this.root.querySelector?.('[data-hold="KeyB"]');if(boost)boost.hidden=true;const controls=$('touch-controls');if(controls){delete controls.dataset.strafe;delete controls.dataset.hoverBoost;}return super.destroy();}
 }
