@@ -193,7 +193,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
    $('info').textContent=[b.description,surface,'Reference radius '+p.radiusKm.toLocaleString('en')+' km',local&&global?'Global reference: '+global:global,local,p.id==='jupiter'?'Historical Cassini optical mosaic · NASA/JPL/Space Science Institute · 11–12 December 2000. Five ring bands use illustrative visibility; no current storm coordinates.':p.id==='saturn'?'Reconstructed cloud globe; optional historic Cassini ring RGB reference PIA11142 · NASA/JPL/Space Science Institute · 26 November 2008, approximate radial alignment and representative opacity. No landing or current atmosphere observation.':web?'Reconstructed global cloud/rings; separate authentic fixed Webb NIRCam plate. Assigned infrared colors, no unseen mapped hemisphere or live weather.':'',(w.temperatureKind||(p.id==='saturn'||web?'Temperature at atmospheric pressure level':'Reference temperature'))+' '+Number(w.temperatureK).toFixed(1)+' K','Pressure '+Number(w.pressurePa).toLocaleString('en')+' Pa','Wind '+Number(w.windMps).toFixed(1)+' m/s','Representative simulation · no live weather'].filter(Boolean).join('\n');
    $('credits').href=new URL('../assets/planetary/SOURCES.md',import.meta.url).href;
   }).catch(()=>{});
-  syncSurvey();target.blur();
+  const ms=Date.now(),get=id=>gameBodyCenter(f,id,ms),rows=contacts(f,BODIES,get),selected=rows.find(x=>x.body.id===target.value);refreshSelectedPresentation(rows,selected,get,performance.now());target.blur();
  };
  sys.onchange();target.value=f.target;target.onchange();
  $('go').onclick=()=>{
@@ -213,6 +213,22 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  document.addEventListener('visibilitychange',()=>{
   last=performance.now();keys.clear();
  },{signal:abort.signal});
+ function refreshSelectedPresentation(rows,selected,get,now){
+  const b=body(f.target);
+  const preview=selected.body.id!==f.target,plan=selectedCoursePresentation(flightPlan(f,selected.body,get(selected.body.id),draft()),f.target,selected.body.id);
+  drawTrajectory(plot,plan);
+  $('course').setAttribute('aria-label',preview?'Proposed path in gold from current ship position; previous course history excluded':'Recorded path in cyan and projected path in gold');
+  $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
+  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
+  if($('calculator').open){const lines=gameMeasurementLines(gameFlightMeasurements(f,selected.body,get(selected.body.id),plan),{etaLabel}).join('\n');if($('measurements').textContent!==lines)$('measurements').textContent=lines;}
+  syncSurvey();refreshCeres();
+  $('state').textContent=f.phase==='Clearance hold'
+   ?b.name+' · Clearance hold · S to reverse'
+   :b.name+' · '+f.phase+' · '+Math.hypot(...f.velocity).toLocaleString('en-US',{maximumFractionDigits:6})+' game km/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
+  $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':(selected.body.id==='ross128'?' · Legacy game guard radius ':' · Radius ')+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(['enceladus','ganymede','europa','mars','ross128'].includes(selected.body.id)?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical surface map'):'');
+  $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
+  drawRadar(ctx,rows,selected,f,now);
+ }
  function frame(now){
   if(pilot){const scale=$('scale'),pace=astraManualPace(mission);scale.disabled=!!f.route;if(scale.value!==pace)scale.value=pace;}
   if(document.hidden){last=now;raf=requestAnimationFrame(frame);return;}
@@ -241,20 +257,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   sun.position.copy(host.star?new T.Vector3(1,1,1):vec(get(host.hostId)).sub(vec(get(host.id))).normalize());
   renderer.render(scene,camera);
   }else chart(canvas,rows,f);
-  const b=body(f.target);
-  const preview=selected.body.id!==f.target,plan=selectedCoursePresentation(flightPlan(f,selected.body,get(selected.body.id),draft()),f.target,selected.body.id);
-  drawTrajectory(plot,plan);
-  $('course').setAttribute('aria-label',preview?'Proposed path in gold from current ship position; previous course history excluded':'Recorded path in cyan and projected path in gold');
-  $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
-  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
-  if($('calculator').open){const lines=gameMeasurementLines(gameFlightMeasurements(f,selected.body,get(selected.body.id),plan),{etaLabel}).join('\n');if($('measurements').textContent!==lines)$('measurements').textContent=lines;}
-  syncSurvey();refreshCeres();
-  $('state').textContent=f.phase==='Clearance hold'
-   ?b.name+' · Clearance hold · S to reverse'
-   :b.name+' · '+f.phase+' · '+Math.hypot(...f.velocity).toLocaleString('en-US',{maximumFractionDigits:6})+' game km/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
-  $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':(selected.body.id==='ross128'?' · Legacy game guard radius ':' · Radius ')+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(['enceladus','ganymede','europa','mars','ross128'].includes(selected.body.id)?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical surface map'):'');
-  $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
-  drawRadar(ctx,rows,selected,f,now);
+  refreshSelectedPresentation(rows,selected,get,now);
   raf=requestAnimationFrame(frame);
  }
  raf=requestAnimationFrame(frame);

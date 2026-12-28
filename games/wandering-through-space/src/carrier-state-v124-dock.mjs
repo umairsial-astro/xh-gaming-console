@@ -76,6 +76,11 @@ export function restoreCarrierVisit(m){
  if(s.mode==='ship-cabin'&&s.seated){s.cabinX=PILOT_AISLE.seatX;s.cabinZ=-3.08;}
  if(!s.mode.startsWith('hover'))parkCarrierHovercar(s);
  restoreServiceDoors(s,q);if(s.mode==='carrier'&&!canWalkCarrier(s,s.x,s.z)){
+  // Recover only a formerly lawful saved position now slightly overlapped by
+  // the rotated original pilot assembly. Never move other valid source poses.
+  const pilotBox=ASTRA_LAYOUT.boxes.find(b=>b.id==='Pilot'),gap=(x,z,cx,cz,sx,sz)=>Math.hypot(Math.max(0,Math.abs(x-cx)-sx/2),Math.max(0,Math.abs(z-cz)-sz/2));
+  if(pilotBox&&gap(s.x,s.z,12.7,-1.73,1.92,1.75)>=.27&&gap(s.x,s.z,pilotBox.center[0],pilotBox.center[2],pilotBox.size[0],pilotBox.size[2])<.27){const ox=s.x,oz=s.z;let best=null;for(let i=-15;i<=15;i++)for(let j=-15;j<=15;j++){const d=Math.hypot(i,j)*.03;if(d>.45||best&&d>=best.d)continue;const x=ox+i*.03,z=oz+j*.03;if(canWalkCarrier(s,x,z))best={x,z,d};}if(best){s.x=best.x;s.z=best.z;}}
+
   // Migrate only a legacy position newly occupied by the fitted furniture/partition. Preserve nearest legal location before considering existing recovery.
   if(!q.crewServices&&s.x>=-10.65&&s.x<=-7.5&&Math.abs(s.z)<=3){const origin=[s.x,s.z],room=serviceRoomAt(...origin),valid=[];for(let x=-10.4;x<=-7.6;x+=.08)for(let z=-2.65;z<=2.65;z+=.08){if(canWalkCarrier(s,x,z))valid.push([x,z]);}valid.sort((a,b)=>((room&&serviceRoomAt(...a)?.id!==room.id)?10:0)-((room&&serviceRoomAt(...b)?.id!==room.id)?10:0)+Math.hypot(a[0]-origin[0],a[1]-origin[1])-Math.hypot(b[0]-origin[0],b[1]-origin[1]));if(valid.length)[s.x,s.z]=valid[0];}
   if(!canWalkCarrier(s,s.x,s.z)){s.x=CARRIER_TRAVEL.stairX;s.z=4.22;}

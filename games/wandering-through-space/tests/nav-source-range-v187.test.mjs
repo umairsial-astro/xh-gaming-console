@@ -35,7 +35,8 @@ function run(mode){
  const state=JSON.stringify(mission);let engaged=0,closed=0;
  const close=openNavigation({mission,worldOwned:true,onClose:()=>closed++,onCourse:()=>engaged++,getSurfaceVisualSource:id=>id==='enceladus'?{label:'Fixture Enceladus source status'}:null});
  const target=shadow.getElementById('target'),info=shadow.getElementById('info'),range=shadow.getElementById('range'),label=shadow.getElementById('source-reference'),credits=shadow.getElementById('centre-credits'),observed=[];
- const select=id=>{target.value=id;target.onchange();const callback=nextFrame;assert(callback);callback(performance.now()+20);};
+ assert(nextFrame);nextFrame(performance.now()+20);
+ const select=id=>{target.value=id;target.onchange();};
  for(const id of names){
   select(id);const source=gameCelestialSource(f,id),p=gameBodyCenter(f,id),exact=Math.hypot(...p.map((x,i)=>x-f.position[i]));
   assert.match(range.textContent,/Range .* AU \(/);assert(range.textContent.includes(Math.round(exact).toLocaleString('en-US')+' km · rounded game range'));assert(range.textContent.includes(rangeLabel(body(id).radiusKm)));assert.equal(label.textContent,source.label);assert.match(shadow.getElementById('plotTitle').textContent,/Preview/);assert.match(shadow.getElementById('summary').textContent,/Preview not engaged/);
@@ -50,3 +51,5 @@ function run(mode){
 }
 for(const mode of [DATED_URANIAN_SNAPSHOT,DATED_OUTER_MOONS_SNAPSHOT,APPROX_SNAPSHOT,null])run(mode);
 console.log('PASS actual selected NAV change and frame callbacks for 20 Uranian previews, retained prior/unsupported descriptions, exact rounded game ranges, Enceladus status, no course/save mutation.');
+
+const mission={celestialReference:{mode:DATED_URANIAN_SNAPSHOT,epochMs:epoch}},f=createGameNavigation(mission,body('mars'),startFlight,epoch);mission.astraNavigation=f;const before=JSON.stringify(mission);const close=openNavigation({mission,worldOwned:true,onCourse:()=>assert.fail('No engage'),onClose(){}});const $=id=>shadow.getElementById(id),target=$('target');$('calculator').open=true;const visibleSnapshot=()=>['range','source-reference','plotTitle','summary','measurements','state','surface-hint'].map(id=>$(id).textContent);for(const id of ['phobos','deimos','earth','europa','mars','phobos']){target.value=id;target.onchange();const immediate=visibleSnapshot(),bodyName=body(id).name,centre=gameBodyCenter(f,id,epoch),range=Math.hypot(...centre.map((x,i)=>x-f.position[i]));assert(immediate[0].includes(rangeLabel(body(id).radiusKm)));assert(immediate[0].includes(rangeLabel(range)));assert(immediate[2].includes(bodyName));assert(immediate[4].includes(bodyName+' centre XYZ'));assert.match(immediate[5],/^Mars ·/);nextFrame(performance.now()+16);assert.deepEqual(visibleSnapshot(),immediate);}assert.equal(JSON.stringify(mission),before);close();console.log('PASS rapid preview immediately updates every sourced range/calculator/plot label before RAF, actual route unchanged');

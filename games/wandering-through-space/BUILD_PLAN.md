@@ -541,3 +541,13 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Owner-confirmed B/C exact source visual-only partitions; paired broad wings and accepted boost visual, real source mount/unchanged opposite hull/door/crew collision and source ownership native tests. Final retry test now verifies precise intentional triangle delta.
 - [ ] Combined full native archive + actual public owner-requested visual/steering/target locator/source-layer verification.
 - [x] Full native919/878 pass/41 unchanged historical failures; two added actual source steering/lazy terrain fixtures pass2/2 separately (effective921/880/41). Previous .59 original source rack and tight-camera carry transaction live verified; previous .60 A/D exterior and far-side marker verified.
+
+### 0.10.55.62 qualification (held)
+- [x] Native central tapered art replaces two outer rectangular meshes, 105 room and 9 lift coverage, original source cladding/labels/radiator/rails, collision and source lifetime.
+- [x] Immediate selected body range/radius/plot/calculator state and source label consistency seven native fixtures, same mission/route; actual stale previous HUD covered until source ready three native runs.
+- [ ] Owner-clarified surrounding circular source visual area removal, retained source/crew/door/dock access, coherent wing attachment; final combined native regression and actual public verification.
+- [x] Final compact no-saucer silhouette, pointed +X nose and level swept/curved horizontal wings with large decorative powered housings; exact original source and rooms/shutters retained; lower and upper native source ray/door coverage, source fail-closed/retry.
+- [x] Final native compact 73-box conservative game source union, real 416920 indexed triangle-pose checks, 20000 deterministic sweeps and explicit E/source docking path; no former broad invisible saucer or fake auto-dock.
+- [x] Original source +X pilot rigid mount, real forward viewport, source hand/foot/contact and native actual top-world seat/flight/stopped exit, explicit side status-display read check and local saved-position recovery, original source exterior viewport.
+- [ ] Final integrated broad and actual fresh ordinary public verification of revised artwork, forward pilot, controls and steering. No hardware FPS or real-spaceflight claims.
+- [x] Initial broad comparison 934 tests, 888 pass/46 fail; six new failures corrected and individually re-tested, one historical failure corrected. Effective 894/934 with 40 prior failures, not a newly rerun all-pass suite. Actual public gameplay remains pending.

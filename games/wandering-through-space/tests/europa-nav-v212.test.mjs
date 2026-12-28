@@ -1,3 +1,5 @@
+import {createRequire} from 'node:module';
+const requireCanvas=createRequire(import.meta.url),{createCanvas}=requireCanvas('@napi-rs/canvas');
 import assert from 'node:assert/strict';
 import {openNavigation} from '../src/navigation-v160.mjs';
 import {BODIES,positionKm} from '../src/cosmos-data-v160.mjs';
@@ -9,7 +11,7 @@ class El{
  appendChild(e){this.children.push(e);return e;}append(e){return this.appendChild(e);}
  attachShadow(){shadow=new Shadow;return shadow;}
  showModal(){this.open=true;}close(){this.open=false;}remove(){this.removed=true;}
- getContext(){return {};}
+ getContext(k){if(k!=='2d')return null;this.width=this.id==='view'?720:400;this.height=this.id==='course'?140:300;return (this.canvas??=createCanvas(this.id==='view'?720:400,this.id==='course'?140:300)).getContext('2d');}
  replaceChildren(){this.children=[];this.value='';}
  add(e){this.children.push(e);if(!this.value)this.value=e.value;}
  blur(){} after(...nodes){for(const n of nodes){if(n.id)shadow.ids.set(n.id,n);if(n.tagName==='LABEL'&&n._html?.includes('id="altitude"')){const e=new El('input');e.id='altitude';shadow.ids.set(e.id,e);}}}

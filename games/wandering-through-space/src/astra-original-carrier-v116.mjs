@@ -7,7 +7,9 @@ import {loadAstraSleepChamber,disposeAstraSleepChamber,SLEEP_LAYOUT} from './ast
 import {cutOldBridgeDesk} from './astra-bridge-cut-v143.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {relocateGarageCap} from './astra-garage-cap-v131.mjs';
-import layout from '../assets/carrier/astra-layout-v105.mjs';
+import sourceLayout from '../assets/carrier/astra-layout-v105.mjs';
+import {FORWARD_PILOT_BOX,orientBridgePilotMount} from './astra-bridge-forward-v222.mjs';
+const layout={...sourceLayout,boxes:sourceLayout.boxes.map(b=>b.id==='Pilot'?FORWARD_PILOT_BOX:b)};
 // Independently sourced deck/corridor/pilot seat. v168 installs the user-supplied exterior and retains physical doors.
 export const ASTRA_LAYOUT=layout;
 export const ASTRA_SECTIONS=Object.freeze(['dock','crew','transit','control','Hatch_1','Hatch_2','Hatch_3','shell','garage','Garage_Hatch']);
@@ -116,7 +118,7 @@ export async function ensureAstraSection(root,id){
    group.add(sleep,dressing);s.sleepChamber=sleep;s.dressingRoom=dressing;s.triangles+=sleep.userData.triangles+dressing.userData.triangles;
   }
   if(s.disposed){group.traverse(o=>o.geometry?.dispose());return null;}
-  if(id==='control'&&removedDesk!==276)throw Error('Original bridge desk cut did not match source');root.add(group);s.loaded.set(id,group);s.triangles+=d.triangles-removedDesk+outerTriangles;if(id==='control')s.legacyBridgeDeskRemoved=removedDesk;
+  if(id==='control'&&removedDesk!==276)throw Error('Original bridge desk cut did not match source');if(id==='control')orientBridgePilotMount(group);root.add(group);s.loaded.set(id,group);s.triangles+=d.triangles-removedDesk+outerTriangles;if(id==='control')s.legacyBridgeDeskRemoved=removedDesk;
   if(di>=0)setAstraDoor(root,id,s.doorProgress[id]);return group;
  })();s.pending.set(id,pending);try{return await pending}finally{s.pending.delete(id)}
 }

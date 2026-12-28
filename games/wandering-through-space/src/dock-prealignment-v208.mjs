@@ -1,16 +1,12 @@
 // Original explicit assisted game animation only. The existing source-model
 // conservative art collision proxy guards any external prelude. This is not
 // a real spacecraft procedure, control model or navigation system.
-import {astraDockInfo,astraLocal,ASTRA_COLLISION} from './astra-freelight-collision-v143.mjs';
-const radius=ASTRA_COLLISION.surveyorRadiusM,lo=ASTRA_COLLISION.sourceMin.map(x=>x-radius),hi=ASTRA_COLLISION.sourceMax.map(x=>x+radius);
+import {astraDockInfo,astraPointBlocked,astraSegmentClear,ASTRA_COLLISION} from './astra-freelight-collision-v143.mjs';
 const approach=[-70,0,0],yawEnd=-Math.PI/2,TAU=Math.PI*2,finite=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite),wrap=x=>((x+Math.PI)%TAU+TAU)%TAU-Math.PI,dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])),ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);},interp=(a,b,s)=>a+(b-a)*s;
-const inside=p=>p.every((x,i)=>x>=lo[i]&&x<=hi[i]);
-// Inclusive segment against the exact existing expanded source model envelope.
-// An external art transform is accepted only if every segment is disjoint.
-export function clearDockPreludeSegment(a,b){
- if(!finite(a,3)||!finite(b,3)||inside(a)||inside(b))return false;
- let enter=0,exit=1;for(let i=0;i<3;i++){const d=b[i]-a[i];if(Math.abs(d)<1e-12){if(a[i]<lo[i]||a[i]>hi[i])return true;continue;}const x=(lo[i]-a[i])/d,y=(hi[i]-a[i])/d;enter=Math.max(enter,Math.min(x,y));exit=Math.min(exit,Math.max(x,y));if(enter>exit)return true;}return false;
-}
+const inside=astraPointBlocked;
+// Use exactly the same compact fictional gameplay clearance and explicit
+// aft approach protection as ordinary manual sweep/eligibility.
+export function clearDockPreludeSegment(a,b){return finite(a,3)&&finite(b,3)&&astraSegmentClear(a,b);}
 function geometry(start,rotation){
  if(!finite(start,3)||!finite(rotation,3)||dist(start,approach)>ASTRA_COLLISION.approachM+1e-8||inside(start)||Math.abs(rotation[0])>1.31||Math.abs(rotation[2])>.31||Math.abs(rotation[1])>Math.PI+1e-8)return null;
  let points=[start.slice(),approach.slice()];if(!clearDockPreludeSegment(...points)){const side=[approach[0],start[1],start[2]];points=[start.slice(),side,approach.slice()];}

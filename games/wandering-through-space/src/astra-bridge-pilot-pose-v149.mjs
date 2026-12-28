@@ -1,3 +1,4 @@
+import {bridgePilotMount} from './astra-bridge-forward-v222.mjs';
 import {astraBridgeAnimatedGripFrames} from './astra-bridge-controls-v153.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {poseAstraClip} from './antropik-motion-v113.mjs';
@@ -33,7 +34,7 @@ function sourceGripCenters(group){
  const p=[[],[]],rootInv=group.matrixWorld.clone().invert();for(const mesh of caps){const a=mesh.geometry.attributes.position,mat=rootInv.clone().multiply(mesh.matrixWorld),v=new T.Vector3();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mat);p[v.x<12.7?0:1].push(v.clone());}}
  return p.map(pp=>{const b=new T.Box3().setFromPoints(pp);if(!pp.length)return null;const center=b.getCenter(new T.Vector3());return {center,radius:(b.max.x-b.min.x)/2,top:b.max.y};});
 }
-export function bridgeSourceGrips(control){control.updateWorldMatrix(true,true);return sourceGripCenters(control);}
+export function bridgeSourceGrips(control){control=bridgePilotMount(control)||control;control.updateWorldMatrix(true,true);return sourceGripCenters(control);}
 // Existing source heel ledges (no new pedal mesh): match weighted boot sole to
 // actual source cockpit extra surface measured at 0.19–0.20 m above deck.
 const heelTargets=[[12.8935,.201,-1.514],[12.5188,.196,-1.542]];

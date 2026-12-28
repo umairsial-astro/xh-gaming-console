@@ -60,7 +60,18 @@ test('replacement asset request failure is explicit, original discarded geometry
   assert.equal(sourceParts.reduce((n,g)=>n+g.userData.stationDishHideV219.count,0),56);
   assert.equal(sourceParts.reduce((n,g)=>n+g.userData.stationSideHideV220.count,0),1255);
   let artTriangles=0;art.traverse(o=>{if(o.isMesh)artTriangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});
-  assert.equal(artTriangles,3352);assert.equal(deck.userData.astra.triangles,121731-56-1255+3352);assert(!imports.some(oldGeometry));
+  assert.equal(artTriangles,4488);assert.equal(source.visible,false,'whole original saucer visual must remain hidden');
+  const enclosure=deck.getObjectByName('Astra continuous crew enclosure visual');assert(enclosure);
+  let enclosureTriangles=0;enclosure.traverse(o=>{if(o.isMesh)enclosureTriangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});
+  assert.equal(enclosureTriangles,920);for(const name of ['XH_Crew_Pressure_Module','XH_Raised_Crew_Hall'])assert.equal(deck.getObjectByName(name).visible,false);
+  // New visible fairing 920 tris; existing decorative rail/light and seam ribbons
+  // are re-tessellated rather than duplicating the room or original hull.
+  const ribbons=[];deck.traverse(o=>{if(o.isMesh&&/^XH_(?:Crew_(?:Silver_Outer_Rail|White_Outer_Light)|Pressure_Roof_Seam)/.test(o.name))ribbons.push([o.name,o.geometry.index.count/3]);});
+  assert.equal(ribbons.filter(([n])=>n.includes('Outer')).length,4);assert(ribbons.filter(([n])=>n.includes('Outer')).every(([,t])=>t===144));
+  assert.equal(ribbons.filter(([n])=>n.includes('Roof_Seam')).length,6);assert(ribbons.filter(([n])=>n.includes('Roof_Seam')).every(([,t])=>t===64));
+  const tri=root=>{let n=0;root.traverse(o=>{if(o.isMesh)n+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});return n;};
+  const retained=deck.getObjectByName('Astra exact retained source forebody'),compact=deck.getObjectByName('Astra compact central lower visual enclosure');assert(retained&&compact);assert.equal(tri(retained),320);assert.equal(tri(compact),542);
+  assert.equal(deck.userData.astra.triangles,121731-56-1255+4488+920+(4*144-2*108-2*12)+(6*64-6*12)+320+542);assert(!imports.some(oldGeometry));
   disposeAstraCarrierDeck(deck);
  }finally{globalThis.fetch=fileFetch;T.BufferGeometry.prototype.dispose=dispose;}
 });

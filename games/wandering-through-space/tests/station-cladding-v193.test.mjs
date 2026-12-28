@@ -37,6 +37,6 @@ test('actual .55.24 CPU exterior pixels change only original cladding nodes, sam
 });
 test('actual exterior/nearby request only; source geometry, collision and release hooks scoped',async()=>{
  const read=n=>readFile(new URL('../src/'+n,import.meta.url),'utf8'),[design,pilot,carrier,manual]=await Promise.all(['station-design-v168.mjs','astra-pilot-art-v127.mjs','carrier-art-dock-clearance-v141.mjs','manual-space-art-v124.mjs'].map(read));
- assert.match(design,/markStationExteriorMetal\(hull\);prepareStationCladding\(hull\);/);assert.match(design,/releaseStationCladding\(s\.hull\);releaseModel/);
+ assert.match(design,/markStationExteriorMetal\(hull\);[\s\S]*?if\(!prepareStationCladding\(hull\)\|\|!reshapeStationEnclosure\(hull\)/);assert.match(design,/releaseStationCladding\(hull\);releaseStationHullArt\(hull\);releaseBowFinish\(hull\);releaseModel\(hull\);releaseModel\(detail\);throw Error/);assert.match(design,/releaseStationCladding\(s\.hull\);releaseModel/);
  assert.match(pilot,/if\(source&&exterior\)requestStationCladding\(source\);if\(source&&!exterior\)/);assert.match(carrier,/if\(!walk\)requestStationCladding\(view\.deck\);/);assert.match(carrier,/releaseStationCladding\(view\.deck\);view\.deck\.removeFromParent/);assert.match(manual,/if\(!q\.globalFlight&&shellDist<250\)requestStationCladding\(rec\.shell\);/);
 });

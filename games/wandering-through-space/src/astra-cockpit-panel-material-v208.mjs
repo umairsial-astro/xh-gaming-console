@@ -1,3 +1,4 @@
+import {bridgePilotMount} from './astra-bridge-forward-v222.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 // User-uploaded Spaceship_Cockpit__Seat.usdz, exact
 // 0/CockpitSecondaryPanels.001_baseColor.jpg, source SHA256
@@ -8,7 +9,7 @@ const name='seat_CockpitSecondaryPanels_001',url=new URL('../assets/carrier/cock
 function fingerprint(arrays){let h=2166136261;for(const a of arrays)for(const x of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^x,16777619)>>>0;return h;}
 export function prepareCockpitPanelDetail(deck){
  const s=deck?.userData?.astra,control=s?.loaded.get('control');if(!s?.software||s.hallSourceDetail||s.lod!=='low'||!control||deck.userData.cockpitPanelDetail)return false;
- const o=control.children.find(m=>m.isMesh&&m.material?.name===name),g=o?.geometry,a=g?.attributes;if(!o||!a?.position||!a.normal||!a.uv||a.position.count!==232||g.index?.count!==438||o.position.toArray().some((x,i)=>Math.abs(x-pivot[i])>1e-9)||fingerprint([a.position.array,a.normal.array,a.uv.array,g.index.array])!==0x1e31c818||o.material.map)return false;
+ const o=(bridgePilotMount(control)||control).children.find(m=>m.isMesh&&m.material?.name===name),g=o?.geometry,a=g?.attributes;if(!o||!a?.position||!a.normal||!a.uv||a.position.count!==232||g.index?.count!==438||o.position.toArray().some((x,i)=>Math.abs(x-pivot[i])>1e-9)||fingerprint([a.position.array,a.normal.array,a.uv.array,g.index.array])!==0x1e31c818||o.material.map)return false;
  deck.userData.cockpitPanelDetail={mesh:o,material:o.material,status:'deferred',retryAt:0,pending:null,map:null,disposed:false};return true;
 }
 function load(){return new Promise((ok,fail)=>new T.TextureLoader().load(url.href,ok,undefined,fail));}
