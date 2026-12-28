@@ -656,4 +656,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.78 (Teegarden source reference context)
 - [x] Actual prior live .69 game Solar/nearby galaxy/Ross host arrival route and exterior source verified.
 - [x] Existing Teegarden contextual markers explicitly illustrative, NASA Archive selected 2024 RV solution/primary research provenance and uncertainties, no new destinations/physics/assets; actual native map at three sizes, source IDs/positions and mission catalogue unchanged.
-- [ ] Combined full native regression, approval and actual public gameplay verification.
+- [x] Combined full native regression 990/990 passed, 0 failed (329.994s).
+- [ ] Approval and actual public gameplay verification.
