@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .76 owner approved, exact main updated; public Pages propagation pending.
-- Last heartbeat (UTC): 2026-12-28T19:42:55.320Z
+- Status: ACTIVE — .76 owner-approved exact public assets verified, ordinary gameplay test underway.
+- Last heartbeat (UTC): 2026-12-28T19:44:38.997Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T20:12:55.320Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T20:14:38.997Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Live release / verification
-- Known live release: 0.10.55.69; main commit `17e61245c695c8d96be9c6820691dfed6600c20a`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.69&check=1849
-- Exact .69 Pages workflow 52361661437 success, 9/9 changed public runtime/entry/CSS hashes match. Ordinary .69 pilot markers/Atlas/manual 24.8m lift/return exact pad and crew walk beyond old 110m limit, crew markers/physical return/retract all actually passed. User received result, no save/settings changed. No phone hardware FPS or final-game claim.
+- Known live release: 0.10.55.76; main commit `9c9a11436070b7e10fa5109508f742afdb299b69`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.76&check=1944
+- Exact .76 Pages workflow 52371196887 success, 14/14 changed runtime/entry hashes match. Owner given link. Ordinary .76 extended flight/camera/clock/return verification underway; prior .69 complete ground and independent orbital/interstellar verified. New pilot positions beyond 40m need .76 or newer. No phone hardware FPS claim.
 - Broad native: .69 full980/980; .73 985/985; .74 986/986; .75 987/987; cumulative .76 989/989. Newer candidates not public or physical device verified.
 - Exterior enclosure/light corrections .63 and daylight source-based inspection .65 are live; still no final polished/full-game claim.
 
@@ -121,3 +121,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T19:31:20.514Z | Dot heartbeat | Actual far-source native rendering audit: 51 decoded texture identities, no duplicate decoded images. Exact opaque depth tile experiment150 paired native images/counters byte-identical but slower, rejected; indexed test fixture isolates actual source camera/update averages~0.94–1.10ms, old 10.55ms was dominated by artificial DOM fixture lookup. No quality downgrade or hardware FPS claim, no source changes. Actual public .69 ordinary orbital Phobos selection/explicit autopilot100 game km/s, moved actual1264.72km/12.647s; pause froze, resume advanced, cancel2420.835km/24.208s kept position/history, A/D visibly changes Mars/hull view and manual Space .254km, no teleport or saves. Actual direct preview ETA omitted obstacle detours vs engaged route; isolated .77 `wts-direct-eta-05577` / `e548c16f9953378821d80a74c4830bd63a3d1cf8` tree `59f55db7813dba0ee4fd902389d43f59a69203f3`, exact8 changed paths vs .76. UI-only explicit direct estimate vs engaged ETA and chart/calculator labels, real native20 Uranian previews plus actual Phobos nonzero accepted movement/cancel history exact, root1/1. Full native running. Main .69 unchanged and .76 owner approval pending (do not substitute .77). Next independent mobile layout/control regression; actual phone FPS not available.
 
 - 2026-12-28T19:42:55.320Z | Dot | Owner explicitly approved .76 only. Fresh main .69 `17e61245c695c8d96be9c6820691dfed6600c20a`, .76 exact `9c9a11436070b7e10fa5109508f742afdb299b69`, current coordination lease verified. Compare12 ahead/0 behind, all32 changed paths solely game folder. Non-force expected-main update succeeded. No .77+ publication. Await exact public Pages runtime/hash and ordinary 250m inspection flight/camera/clock/map/return proof. Prior .69 confirmed playable until propagation. .77 ETA label later native989/989; test-only mobile follow-up, independent source-backed Teegarden chart isolated preparation only, not deployed.
+
+- 2026-12-28T19:44:38.997Z | Dot | Exact approved .76 public Pages run52371196887 successful; all14 changed public index/runtime hashes match including index1e2635fbe6401606bf75d9d169843f058bc7b8d5, ground chapter0c38b9048a122a04c82d585814308653584549c3, top4f102fba0f8e70f91361ef16d4ea9f923bfcfa79. Owner supplied direct playable link at19:44. Separate ordinary live 250m inspect/terrain-camera/clock/map/return QA pending. .77+ not approved or published. Actual prior .69 also verified ordinary accelerated Solar→nearby Galaxy→Ross128 host with true game distance/source disk, no debug or user saves. Separate Teegarden source detail candidate in preparation only.
