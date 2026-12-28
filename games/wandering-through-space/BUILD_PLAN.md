@@ -658,3 +658,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Existing Teegarden contextual markers explicitly illustrative, NASA Archive selected 2024 RV solution/primary research provenance and uncertainties, no new destinations/physics/assets; actual native map at three sizes, source IDs/positions and mission catalogue unchanged.
 - [x] Combined full native regression 990/990 passed, 0 failed (329.994s).
 - [ ] Approval and actual public gameplay verification.
+
+### 0.10.55.79 (compact desktop space context and Proxima references)
+- [x] Existing compact exterior slot now renders actual game context and source marks, no second UI, no false local map. Fine-pointer desktop only; compact update coalesced, mobile/FPP/local/atlas untouched.
+- [x] Existing Proxima b/d game map markers clearly illustrative, official 2025 fit data and uncertainties, c not shown; source reference and game catalogue preserved. Root focused 5/5 native passed.
+- [ ] Full native regression and approved actual public verification.

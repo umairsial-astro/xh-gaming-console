@@ -1,0 +1,11 @@
+# Exterior compact game chart and Proxima source context
+Scope: presentation only. Existing actual simulated game station position, body centres and sources remain unchanged. The desktop exterior uses the existing lower-left radar slot for a true contextual compact X/Z, radially compressed map. It is not a scale-linear view or a navigation instrument. White diamond = Astra; hollow squares = illustrative/reference-only positions. Enlarged map remains unchanged apart from the more explicit Proxima reference markers and descriptions. Small chart is evaluated only in TPP Astra with the source deck, no overlays, fine pointer desktop viewport; the existing mobile SPACE CHART button remains available without crowding the touch controls. Draw is coalesced at 250 ms; no new asset loads or gameplay state/route mutations.
+
+## Primary scientific source
+- NASA Exoplanet Archive system overview: https://exoplanetarchive.ipac.caltech.edu/overview/Proxima
+- Suárez Mascareño et al. (2025), A&A 700, A11, Tables 2–3, https://doi.org/10.1051/0004-6361/202553728 (adopted circular RV solution, eccentricity fixed zero; not a measurement of exact zero eccentricity).
+- b: period 11.18465 ± 0.00053 d, a 0.04848 ± 0.00029 AU, m sin i 1.055 ± 0.055 Earth masses. d: 5.12338 ± 0.00035 d, 0.02881 ± 0.00017 AU, 0.260 ± 0.038 Earth masses.
+- Host M5.5V, literature radius 0.141 ± 0.021 solar radii (Ribas 2017), T 2900 ± 100 K (Pavlenko 2017), cited compilation Table 2. Archive distance 1.30119 pc +.00034/−.00035; coordinate epoch unspecified, archive proper motion 3.85887 arcsec/year not propagated.
+- Proxima c remains a candidate and is not plotted; no extra game object. The adopted RV solution does not determine planet radii, atmosphere/surface, true masses or current 3D positions. Mark existing b/d circular game points as illustrative only. Existing game legacy radius, positions, routes and destination set untouched.
+
+- Native actual 256px canvas raster rendered and inspected at the 176px desktop circular housing: Solar System, nearby systems, Proxima and Teegarden show distinct true projected positions without clipping labels. Native canvas screenshot is not public browser or device FPS proof.
