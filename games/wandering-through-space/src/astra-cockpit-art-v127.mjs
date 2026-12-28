@@ -37,12 +37,24 @@ export function screenPlaneUV(rec,o){
  for(let i=0;i<p.count;i++){uv[i*2]=(xs[i]-l)/(r-l);uv[i*2+1]=(ys[i]-b)/(t-b);}
  geo.setAttribute('uv',new T.BufferAttribute(uv,2));return {geo,width:r-l,height:t-b,up,right,normal};
 }
+// Once all original screen planes have acquired real live telemetry,
+// the authored display atlas is no longer drawn. Retire only the original
+// material that has lost its last mounted reference, and only unshared maps.
+function retireReplacedScreenMaterial(rec,previous){
+ if(!rec.materials?.has(previous))return;
+ const mounted=new Set();(rec.roomyRoot||rec.root).traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])mounted.add(m);});
+ if(mounted.has(previous))return;
+ rec.materials.delete(previous);
+ const used=new Set();for(const m of new Set([...mounted,...rec.materials]))for(const v of Object.values(m))if(v?.isTexture)used.add(v);
+ const retired=new Set();for(const v of Object.values(previous))if(v?.isTexture&&!used.has(v)&&!retired.has(v)){retired.add(v);v.dispose();}
+ previous.dispose();
+}
 function screenMaterial(rec,o){
  const plane=screenPlaneUV(rec,o);if(!plane)return null;
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=288;const ctx=canvas.getContext?.('2d');if(!ctx?.fillText)return null;
  const old=o.geometry;o.geometry=plane.geo;old.dispose();
  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.flipY=true;
- o.material=new T.MeshBasicMaterial({name:'Original Astra screen / actual game telemetry',map,color:0xffffff,side:T.DoubleSide,toneMapped:false});return {ctx,map,name:o.name};
+ const previous=o.material;o.material=new T.MeshBasicMaterial({name:'Original Astra screen / actual game telemetry',map,color:0xffffff,side:T.DoubleSide,toneMapped:false});retireReplacedScreenMaterial(rec,previous);return {ctx,map,name:o.name};
 }
 export function refreshAstraDisplays(rec,stat,m,t=performance.now()){
  if(!rec||typeof document==='undefined'||t-rec.lastDisplay<200)return;rec.lastDisplay=t;

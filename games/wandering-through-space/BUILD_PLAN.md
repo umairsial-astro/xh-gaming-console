@@ -777,3 +777,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native ship-cabin owner/geometry and map context match; normal Astra garage/atlas unaffected; original mission unchanged.
 - [x] Exact cumulative native1031/1031 passed (405.882s), after corrected actual cabin and strengthened return accessibility fixture.
 - [ ] Approved actual public verification.
+
+### 0.10.55.97 (Surveyor source cockpit ownership lifecycle)
+- [x] Actual stale controlled mobile FPP cockpit source parse reproduced missing texture/multiple material disposal, exact low/high release once.
+- [x] Original native atlas/material held until final successful live telemetry replacement, real partial failure preserves source, source wrist/telemetry/ordinary view/owner and actual world disposal verified.
+- [x] Paired native source cockpit pixel/depth parity; no hardware FPS, total memory or live deployment claim.
+- [x] Ordinary exact public .76 uninterrupted local Mars chapter Surveyor manual descent, settle, physical EVA, lift/ascent, actual precision approach, explicit docking and physical Astra return; no debug/user saves.
+- [ ] Exact full native cumulative and approved public/device verification.

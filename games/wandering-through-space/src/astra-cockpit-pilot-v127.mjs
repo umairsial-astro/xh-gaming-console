@@ -1,3 +1,4 @@
+import {releaseModel} from './planetary-assets-v168.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {poseAstraClip} from './antropik-motion-v113.mjs';
 import {ASTRA_COCKPIT,loadAstraCockpit,installCockpitAsset,sampleCockpitClip,cockpitAnchor,refreshAstraDisplays,setNativeGripStow,setNativePedalReach} from './astra-cockpit-art-v127.mjs';
@@ -61,7 +62,7 @@ export function ensureNativeCockpit(cabin,{software=false,quality='medium',fetch
  if(cabin.userData.nativeAstraCockpit)return Promise.resolve(cabin.userData.nativeAstraCockpit);
  if(cabin.userData.nativeCockpitPending)return cabin.userData.nativeCockpitPending;
  if(cabin.userData.nativeCockpitError)return null;
- const pending=loadAstraCockpit({software,quality,fetchImpl}).then(rec=>{if(cabin.userData.interior?.disposed){rec.root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});return null;}installCockpitAsset(cabin,rec);onReady?.(rec);return rec;}).catch(e=>{cabin.userData.nativeCockpitError=String(e?.message||e);return null;}).finally(()=>{cabin.userData.nativeCockpitPending=null;});cabin.userData.nativeCockpitPending=pending;return pending;
+ const pending=loadAstraCockpit({software,quality,fetchImpl}).then(rec=>{if(cabin.userData.interior?.disposed){releaseModel(rec.root);return null;}installCockpitAsset(cabin,rec);onReady?.(rec);return rec;}).catch(e=>{cabin.userData.nativeCockpitError=String(e?.message||e);return null;}).finally(()=>{cabin.userData.nativeCockpitPending=null;});cabin.userData.nativeCockpitPending=pending;return pending;
 }
 export function updateNativeCockpit(rec,input={},options={}){
  if(!rec)return false;
