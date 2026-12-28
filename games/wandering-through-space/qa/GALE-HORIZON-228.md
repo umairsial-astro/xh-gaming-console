@@ -1,0 +1,9 @@
+# Gale local inspection distant relief (isolated development candidate)
+
+Base exact .66 c99c39a3f4f6e08537ad5769d5be5ec7183daa9c. Optional distant visual relief, not a new landable map, additional physical terrain or full Mars simulation. Original measured near chart, pad, ramp, local flight, collision, mission and save state unchanged.
+
+Sources already registered in game: NASA MGS MOLA MEGDR 128 ppd (~463m posting), NASA/JPL-Caltech/MSSS MRO CTX NASA Trek historical optical (~20m/px), NASA/USGS global MDIM2.1 only for missing/partial CTX image pixels. Distant elevation is interpolated, source-edge matched and curvature adjusted; locally harmonized image tone from measured overlapping chart, not live imagery or current weather. Display-only outer 4,032 triangles, 252 exact shared edge vertices/normals; near chart remains exactly as before. Map and accessibility description explicitly say distant horizon not walkable.
+
+Ordinary Ground TPP or actual surface walking is required to initiate lazy loading; normal orbit, hatch opening only, initial FPP and paused views request no horizon assets. Switching away during load prevents late attachment/second source request; explicit return retries. Same scene terrain root, camera far extends to 15km in local metre or km units only when loaded; source ray hit object, face and distance unchanged. Actual source disposal and async teardown verified.
+
+Native combined targeted tests 4/4 pass: source geometry/pixels, actual lifecycle/near rays, grounded menu and actual lift/landing/ramp/saves, full native bridge route. The isolated horizon source test showed exact near RGB/depth, +5465/+15722/+25252 background depth pixels at three heights. Warm terrain-only paired examples 10.3→11.15ms, 8.25→11.05ms, 6.2→8.9ms on compatibility CPU; not real device FPS. Full combined regression and browser gameplay pending. No version/public deployment change.
