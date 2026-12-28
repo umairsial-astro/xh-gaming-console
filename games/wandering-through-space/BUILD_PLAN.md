@@ -652,3 +652,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Truthful UI-only direct estimate vs active course label and existing calculator/accessible chart; actual nonzero accepted route/cancel preserved, original sources and state exact. Root native calculator1/1 passed.
 - [x] Full native 989/989 passed, 0 failed (315.884s).
 - [ ] Approval and actual public gameplay verification.
+
+### 0.10.55.78 (Teegarden source reference context)
+- [x] Actual prior live .69 game Solar/nearby galaxy/Ross host arrival route and exterior source verified.
+- [x] Existing Teegarden contextual markers explicitly illustrative, NASA Archive selected 2024 RV solution/primary research provenance and uncertainties, no new destinations/physics/assets; actual native map at three sizes, source IDs/positions and mission catalogue unchanged.
+- [ ] Combined full native regression, approval and actual public gameplay verification.

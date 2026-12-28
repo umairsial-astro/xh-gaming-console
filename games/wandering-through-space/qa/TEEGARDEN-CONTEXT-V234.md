@@ -1,0 +1,6 @@
+# Teegarden's Star reference chart provenance
+
+- NASA Exoplanet Archive: https://exoplanetarchive.ipac.caltech.edu/overview/teegarden — archive host distance, proper motion, and selected Dreizler et al. (2024) planet solutions. Other archive solution rows exist; this chart intentionally uses the 2024 solution, not a blend.
+- Dreizler et al. (2024), A&A 684, A117, Tables 2–3, https://doi.org/10.1051/0004-6361/202348033 — reported fitted stellar and RV orbital quantities and uncertainties. Original article: https://www.aanda.org/articles/aa/pdf/2024/04/aa48033-23.pdf.
+- Minimum masses are m sin i from RV fits, not measured true masses. The reported solutions do not determine present actual 3D game phases, planetary radii, atmospheres or landable surfaces. Archive sky anchor lacks a stated coordinate epoch in the selected overview; proper motion is not propagated in the existing game catalogue. No new dates, phases, destinations, or radii inferred. Existing static game centers and legacy game guard radii unchanged. Three hollow marks on the chart only are illustrative game references.
+- Source labels/credit remain in actual contextual map detail, no extra catalog download or new mesh/texture.
