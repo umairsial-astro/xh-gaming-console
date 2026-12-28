@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T16:46:23.179Z
+- Last heartbeat (UTC): 2026-12-28T16:49:38.881Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:16:23.179Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:19:38.881Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -81,3 +81,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T16:44:53.507Z | Dot | .67 provisional updated with cooperative optical construction, exact remote `wts-gale-horizon-05567` / `3cc4e6829e1e05917d3dfa77360fb71d6be45832`, 29 exact changed paths against .66. Native source parity all 6,553,600 RGBA bytes both tint modes, all vertex/UV/normal/index attributes exact; existing source requests unchanged. Standalone actual queued task delay 71–123ms→2.4–4.3ms; max observed new 18.9–27.5ms, no real device/browser claim; readback/row cancellation and exact retry passed, native combined targeted 5/5. Full combined requalification running. Do not publish until qualified and approved. Main .65 unchanged and exact .66 approval still pending.
 
 - 2026-12-28T16:46:23.179Z | Dot heartbeat | Main .65 unchanged; exact .66 HUD awaiting owner decision. .67 cooperative horizon candidate `3cc4e6829e1e05917d3dfa77360fb71d6be45832` full native run ongoing, additional isolated ordinary ground input during horizon decode and mobile landscape-control audit in progress. Actual public .66/67 and physical device verification still pending. No new production changes.
+
+- 2026-12-28T16:49:38.881Z | Dot | v229 combined future .67 full native **972/972 pass, 0 fail** (289.539s). Updated exact branch `wts-gale-horizon-05567` / `51c1c8e07809db2a65736802a3be7350302a0d4d`, no live release. Additional native test 2/2 physical game-state input during loading (W accepted lift .333→.8m before horizon ready; held Space+D actual position/heading changes during 16 row yields, pause/TPP-FPP cancellation returns control), high quality source exact 504 seam vertices, 8064 tris and optical parity. Extra test local pending transfer. Mobile native audit identified inherited unsupported Shift BOOST and Space cruise label in local ground mode; scoped touch cleanup underway. Current .65 remains live, .66 awaits owner approval. Browser/device performance remains unverified.
