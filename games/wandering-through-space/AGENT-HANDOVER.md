@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T16:33:26.053Z
+- Last heartbeat (UTC): 2026-12-28T16:37:44.170Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:03:26.053Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:07:44.170Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -75,3 +75,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T16:31:56.522Z | Dot heartbeat | Full native test-only cleanup rerun **968/968 PASS, 0 fail** in 259.407s. Branch `wts-regression-cleanup-after-05566` / `a6988385e9006f0aa881e7555736aa3309876ae9`, unchanged .66 runtime, recovered historical fixtures not 13 newly repaired production defects or physical device FPS. .66 exact candidate still awaiting approval; .65 remains main/live. Combined future .67 isolated stage (test-only + optional measured distant visual horizon, exact version pins) broad native run now underway, not committed yet. No publication or unrelated changes.
 
 - 2026-12-28T16:33:26.053Z | Dot | Combined future .67 candidate transferred `wts-gale-horizon-05567` / `5f6204e5c59e3e4e95b0db379d41077e2599158b`, 25 exact changed paths vs .66, 4 commits ahead (test/QA changes plus source-backed optional relief and version). Full combined native testing still running; no public deployment. Only exact .66 is currently awaiting release approval; main stays .65. This transfer is a candidate, not authorization for any release.
+
+- 2026-12-28T16:37:44.170Z | Dot | Exact future .67 candidate `wts-gale-horizon-05567` / `31de5ef8361a29e5e95cf5732431fb4d3b3ddbfd`: combined full native **970/970 pass, 0 fail** (286.131s), exact 25 changed paths vs .66. However separate cold-load native instrumentation reproduced post-decode synchronous optical composite/build blocking a scheduled 0ms timer 159–231ms (5 source trials; Node compatibility, not physical browser FPS). HOLD .67 pending cooperative optical slicing/byte parity/cancellation verification; this is not a release-ready performance claim. .66 stays as exact independently approved-if-owner-responds HUD candidate, .65 main/live unchanged. No public changes.
