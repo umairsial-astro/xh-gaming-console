@@ -626,4 +626,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.73 (accepted local pilot clock)
 - [x] Actual .72 production ground pilot clock froze on accepted movement and stationary ticks; ordinary crew advanced.
 - [x] Same existing local game clock30× on valid pilot ticks; inherited source frame, slower frame, freeze/resume, representative night direct sun/ambient, sol rollover and saved mission normalization verified in isolated native test.
-- [ ] Root full native regression, approved publication and actual public gameplay/device verification.
+- [x] Root final full native 985/985 passed, 0 failed (459.012s), targeted3/3.
+- [ ] Approved publication and actual public gameplay/device verification.
