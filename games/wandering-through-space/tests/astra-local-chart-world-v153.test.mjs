@@ -43,13 +43,14 @@ assert(w.activateBridge());assert(w.activeAstra());w.cameraFrame();const old=str
 const steps=(input,n)=>{for(let i=0;i<n;i++)w.stepSimulation(input,1/60);};
 steps({jump:true,sprint:true,right:1},140);const q=astraStatus(m),v=m.astraFlight.velocityGameMps.slice();
 assert(Math.hypot(v[0],v[2])>100);assert.deepEqual(m.spaceTravel.anchor,old);w.toggle('map');
-assert.match($('waypoint-label').textContent,/Aft approach reference \(not Surveyor position\)/);assert.match($('map-subtitle').textContent,/X\/Z PROJECTION/);
+assert.match($('waypoint-label').textContent,/White diamond: actual Astra game position/);assert.match($('waypoint-label').textContent,/No course is changed by this map/);assert.match($('map-subtitle').textContent,/COMPRESSED X-Z PROJECTION/);
+const {stationMapContext,drawStationMap,stationMapLayout}=await import('../src/astra-context-map-v189.mjs');
+const model=stationMapContext(w);assert.equal(model.kind,'solar');assert.deepEqual(model.position,m.astraNavigation.position);assert.ok(model.points.some(p=>p.id==='mars'));
 const before=structuredClone(m),target=[{id:'departure',pos:[0,m.spaceTravel.anchor.altitudeM,0],label:'Departure reference',color:'#aab4b5'},{id:'approach',pos:q.approachM,label:'Aft approach ref.',color:'#8bd3cf'}];
 for(const [width,height] of [[540,360],[320,240],[256,256]]){
  const c=createCanvas(width,height),expected=createCanvas(width,height),large=width!==256;
- const r=drawAstraLocalChart(expected,q.positionM,target,q.yaw,v,large);
+ const r=large?stationMapLayout(model,width,height):drawAstraLocalChart(expected,q.positionM,target,q.yaw,v,false);if(large)assert(drawStationMap(expected,model));
  w.map(c,large);assert.deepEqual(c.getContext('2d').getImageData(0,0,width,height).data,expected.getContext('2d').getImageData(0,0,width,height).data,'active world face must use exact new chart');
- if(large){assert.equal(r.labels.length,2);for(const {box} of r.labels)assert.ok(box[0]>=4&&box[2]<=width-4&&box[1]>=0&&box[3]<=height);}
- assert.ok(r.course);assert.ok(r.bar*r.scale<=r.r);assert.deepEqual(m,before);
+ if(large){const own=r.points.find(p=>p.id==='ownship');assert.deepEqual(own.xyz,model.pos);assert.ok(Math.hypot(own.x-r.cx,own.y-r.cy)<=r.r);}else{assert.ok(r.course);assert.ok(r.bar*r.scale<=r.r);}assert.deepEqual(m,before);
 }
-w.toggle(null);w.destroy();console.log('PASS actual .46 mobile top class, source-backed bridge activation, native canvas 540/320/256, exact pixels, actual game state unchanged');
+w.toggle(null);w.destroy();console.log('PASS actual current mobile top class, source-backed bridge activation, native canvas 540/320/256, exact pixels, actual game state unchanged');
