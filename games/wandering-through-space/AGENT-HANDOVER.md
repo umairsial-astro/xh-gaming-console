@@ -4,15 +4,15 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — owner approved .63; exact qualified candidate pushed to main, Pages/public browser verification pending.
-- Last heartbeat (UTC): 2026-12-28T15:15:18.582Z
+- Status: ACTIVE — .63 live files verified and actual rear/lighting gameplay review in progress; .64 independently qualified, not published.
+- Last heartbeat (UTC): 2026-12-28T15:18:46.706Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T15:45:18.582Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T15:48:46.706Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Live release / verification
-- Known live release: 0.10.55.62; main commit `8b8c54167ebfcaf51fed1afb55cf58816b645b0e`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.62
+- Known live release: 0.10.55.63; main commit `d221c9f896abfa6130e72c773866535f6010a8d2`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.63&check=1516
 - Source/public entry and critical modules matched commit; ordinary public test New Game → E pilot, forward Mars viewport, X TPP, wings/exhaust, A/D Mars/star motion, stop and pause all observed. No save/settings changed. Old circular saucer absent. Source layout, 105 room and 9 lift coverage, actual source collision, and docking tests qualified on native fixtures.
 - Broad test comparison: 934 tests initially 888 passed/46 failed; six newly failing cases corrected and separately rerun, one earlier collision failure fixed. Effective 894/934, 40 historical failures remain. Not a fresh all-tests-pass and not physical mobile hardware verification.
 - User's new feedback on .62 (28 Dec): exterior still has visibly separated parts/gaps and mismatched finishes. Do not mark polished or complete.
@@ -48,3 +48,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T15:08:46.687Z | Dot | Real lifecycle bug found: while a route was active, 10s hidden without RAF caused 50,000 km unintended **game** travel; map without RAF accrued 7.5 simulated seconds. Narrow route/local-clock reset on actual hidden/blocking overlays fixed in exact future `.64` candidate `wts-course-pause-native-05564` / `28e36298a5a6a3c0de4cfb5481fa483750515749` (13 exact changed paths vs test cleanup, 9 course native tests pass). Navigation computer intentionally remains live during course. Additional prior terrain fixtures 17/17 (six actual in-game route arrivals, source terrains and exact return); six native scene/mobile fixtures pass including authentic source HYG, physically authorized E pilot, motion/boost/paused resume/real touch identities. Full combined rerun underway. Candidate is **not live**; .63 publication approval remains pending, main still .62. Do not bypass pending approval or merge dependent changes blindly.
 
 - 2026-12-28T15:15:18.582Z | Dot | Owner explicitly approved .63 publication and exact qualified main update d221c9f896abfa6130e72c773866535f6010a8d2 succeeded after verifying lease and previous main. Pages/public content and ordinary live gameplay review pending. Future .64 course pause fixes remain separate, not approved for publication. Do not claim live until exact public files are verified.
+
+- 2026-12-28T15:18:46.706Z | Dot | Public .63 HTML exact SHA 8afa5fbd36f3fdd64f3fe5979888abc5d515518a and all six changed public modules exact, user received playable link. Ordinary actual public E pilot/X exterior verified warm forward strip, textured Mars, continuous rear closure, metallic shutters/cheeks, red/green markers and warm side strip, no detached box/saucer. Final motion/stop review pending. Future .64 pause-clock candidate `wts-course-pause-native-05564` / `c7caff13222941793981943975dc547f279f0e44` exact 23 changed paths vs .63 parent from verified REST compare. Full 957 checks, 943 pass/14 fail, one old exact module pin updated and retested 1/1; effective **944/957, 13 historical failures, no newly unresolved failure**. Actual no-RAF pause clock defect fixed in native fixture, not published/approved .64. Do not merge without owner's appropriate approval and actual public verification.
