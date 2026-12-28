@@ -606,4 +606,6 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.70 (measured terrain-safe exterior orbit candidate)
 - [x] Actual public .66 below-ground external camera reproduced via ordinary vertical mouse drag while landed.
 - [x] Native both source LODs 10,080 orbit/position/lift/aspect combinations, 4,224 corrected unsafe and 5,856 originally safe exact, native 480×330 raster recovers actual ground and hull, repeated drag recovery unchanged chapter/pose. Focused 3/3 tests passed.
-- [ ] Actual patched pilot world frame verification, full native regression, approval and actual public gameplay.
+- [x] Actual production pilot frame prior/new and portable fallback comparison: original extreme drag −91.781m, corrected +22.415m, reverse exact; orbit/FPP and chapter/ship invariant.
+- [x] Full native archive 981/981 passed, 0 failed (339.987s); additional portable production frame test 1/1 passed separately, effective 982/982 across two runs.
+- [ ] Approval and actual public gameplay/device verification.
