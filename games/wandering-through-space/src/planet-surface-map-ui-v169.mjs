@@ -2,15 +2,16 @@ import {mountEuropaFom} from './europa-fom-map-v212.mjs';
 import {mountSurveyBodyOverview,clearSurveyBodyOverview} from './survey-body-overview-v190.mjs';
 import {mountVenusVeneraReference,clearVenusVeneraReference} from './venus-venera-history-v186.mjs';
 import {mountGaleREMSReference} from './gale-rems-history-v183.mjs';
+const isEnceladusObservation=v=>v?.active===true&&v.kind==='enceladus-aziz-regional-observation';
 const isOvdaObservation=v=>v?.active===true&&v.kind==='venus-ovda-regional-observation';
 // UI follows the actual active survey scene, not the preserved carrier mission.
 export function planetSurfaceMapContext(world){
- const v=world.planetSurface;if(!v?.active)return null;if(isOvdaObservation(v))return ovdaMapContext();
+ const v=world.planetSurface;if(!v?.active)return null;if(isEnceladusObservation(v))return {localLabel:'Aziz vicinity source region',description:'Read-only historical Cassini 20.2 km projected crop; central cross is dataset centre, not player position. No landing or waypoints. Atlas independent.'};if(isOvdaObservation(v))return ovdaMapContext();
  const name=v.field.siteName||v.profile.name;
  return {localLabel:name+' terrain',description:name+' local survey terrain is read-only. Silver marker: return beacon. White marker: your position. The independent celestial atlas cannot change the survey or carrier return anchor.'};
 }
 export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.document}={}){
- const v=world.planetSurface;if(!v?.active)return false;if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
+ const v=world.planetSurface;if(!v?.active)return false;if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
  const name=v.field.siteName||v.profile.name,$=id=>doc?.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value;};
  set('radar-caption',name.toUpperCase()+' TERRAIN');
@@ -33,3 +34,5 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
 }
 function ovdaMapContext(){return {localLabel:'Ovda Regio source region',description:'Read-only 38 km source relief crop; central cross marks dataset center, not player position. No landing or waypoints. Celestial atlas is a separate reference.'};}
 function ovdaMapUI(w,{local=false,doc=globalThis.document}={}){const v=w.planetSurface;if(!isOvdaObservation(v))return false;const set=(id,text)=>{const x=doc?.getElementById(id);if(x&&x.textContent!==text)x.textContent=text;};set('radar-caption','OVDA REGIO · SOURCE');const radar=doc?.getElementById('world-map');radar?.setAttribute('aria-label','Expand read-only Ovda Regio regional relief map');if(!local||w.atlasBridge?.active)return true;set('map-title','Ovda Regio / source relief');set('map-subtitle','38.31 × 38.43 km · 4.501°S / 83.502°E · 600 m source posting, 1–3 km effective');set('waypoint-label','Source bbox 4.316–4.686°S / 83.318–83.687°E. Central cross is source center, not your location. E / Interact returns to Astra. No waypoint or landing.');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const e=doc?.getElementById(id);if(e)e.hidden=true;}return true;}
+
+function enceladusMapUI(w,{local=false,doc=globalThis.document}={}){const v=w.planetSurface;if(!isEnceladusObservation(v))return false;const set=(id,text)=>{const x=doc?.getElementById(id);if(x&&x.textContent!==text)x.textContent=text;};set('radar-caption','AZIZ VICINITY · SOURCE');const radar=doc?.getElementById('world-map');radar?.setAttribute('aria-label','Expand read-only Enceladus source relief map');if(!local||w.atlasBridge?.active)return true;set('map-title','Enceladus / Aziz vicinity');set('map-subtitle','20.2 × 20.2 km projected · 200 m source grid (~400 m footprint) · Schenk & McKinnon 2024');set('waypoint-label','Source crop 15.028–19.546°N / 9.231–13.748°E, planetocentric east. Heights relative source triaxial figure, −1,396 to +838 m. Hybrid stereo/control interpolated in places (25–100 m reported vertical precision, varies). Centre cross is dataset centre, not player. Historical grayscale, no live weather. E returns to Astra. No waypoint or landing.');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const e=doc?.getElementById(id);if(e)e.hidden=true;}return true;}

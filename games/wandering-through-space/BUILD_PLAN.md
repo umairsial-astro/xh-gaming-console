@@ -512,3 +512,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native actual continuous game route Mars–Ross 128–Mars and context/state invariants, exact source-backed radius, representative emissive host, actual compatibility raster footprint and GPU uniform verification.
 - [ ] Full archive comparison and exact public ordinary route/host appearance, independent of existing .55.55 Europa live check.
 - [x] Integrated broad native903/862 pass/41 same remaining named historical failures, no new regression. Exact public .55.55 Europa survey/return passed.
+
+### 0.10.55.57 qualification (held)
+- [x] Verified historical source hashes, geometry/UV shared high-low nodes, read-only actual dated NAV and regional source camera/map/layer/return, failed-load and resource disposal; Venus/Europa native focused regression.
+- [ ] Broad archive and independent public ordinary Enceladus observation/return after .55.56.
+- [x] Full native initial 905/863 pass/42; one static revision assertion refreshed for exact current changed module plus explicit independent mock export, prior Earth/Moon/atlas runtime fixture passed 1/1. Effective 864 pass/41 remaining historical, no new regression. Previous public Ross 128 ordinary round-trip complete.

@@ -1,0 +1,69 @@
+{
+  "classification": "Historical regional source-only raster sample. Not global terrain, current illumination, native game route or metre-scale safety/landing evidence. Hybrid photogrammetric control network and 97 stereo DEMs with interpolated gaps; valid samples do not certify direct per-cell observations.",
+  "authors": [
+    "Paul M. Schenk",
+    "William B. McKinnon"
+  ],
+  "credits": "NASA Cassini ISS / USGS Astrogeology / source authors. Access constraints none; cite authors.",
+  "paper": "https://doi.org/10.1016/j.icarus.2023.115827",
+  "demSource": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-dem-200m-schenk",
+  "opticalSource": "https://astrogeology.usgs.gov/search/map/enceladus-cassini-global-mosaic-100m-schenk",
+  "projection": "Equirectangular spherical mapping reference radius256200m; central longitude180deg, planetocentric east-positive north-up. Source radial height relative Thomas ellipsoid axes a256.2,b251.4,c248.6 km.",
+  "projectedOuterBoundsM": [
+    -763600,
+    67200,
+    -743400,
+    87400
+  ],
+  "centerPlanetocentricDeg": [
+    17.2871341,
+    11.489579
+  ],
+  "extentProjectedM": [
+    20200,
+    20200
+  ],
+  "relativeVerticalPrecisionM": [
+    25,
+    100
+  ],
+  "demEffectiveSourceFootprintM": 400,
+  "data": {
+    "dem": {
+      "file": "dem.f32le",
+      "rows": 101,
+      "columns": 101,
+      "dtype": "Float32 little-endian",
+      "unit": "km source-relative radial elevation",
+      "bytes": 40804,
+      "sha256": "ff4e779a2e72dcd473c2dcad38db889f4248cf650e5d7d398bae81057e24d95a",
+      "minimum": -1.3956022262573242,
+      "maximum": 0.837588369846344,
+      "validSamples": 10201,
+      "postingM": 200,
+      "sourceRangeBytes": [
+        50765719,
+        54017514
+      ],
+      "rangeSHA256": "54880d9da833e852d50ba32349b284b9bac9fdad9a6ba96c0b60ca371581478e"
+    },
+    "optical": {
+      "file": "optical.f32le",
+      "rows": 202,
+      "columns": 202,
+      "dtype": "Float32 little-endian",
+      "unit": "historical clear-filter grayscale source DN, not true color",
+      "bytes": 163216,
+      "sha256": "65d2ff0cdf0a6065278fbd39bf504bf25636156e681b99811db680793981d83d",
+      "minimum": 8828.8271484375,
+      "maximum": 13383.08984375,
+      "validSamples": 40804,
+      "postingM": 100,
+      "sourceRangeBytes": [
+        202948159,
+        215955342
+      ],
+      "rangeSHA256": "5a3483048df41b7fcb643d5df956a82812857b4507ecade34b330bf66031658e"
+    }
+  }
+}
