@@ -13,12 +13,15 @@ import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148
 const DEG=Math.PI/180, TAU=2*Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const SPACE_BODY_IDS=Object.freeze(['sol','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto']);
+// Selected published stellar-radius solution, not a resolved surface or a
+// replacement for the existing fictional game clearance radius.
+export const ROSS128_VISUAL=Object.freeze({radiusKm:.1967*695700,radiusUncertaintyKm:.0077*695700,temperatureK:3192,source:'https://exoplanetarchive.ipac.caltech.edu/overview/Ross%20128%20b',label:'Ross 128 · Bonfils et al. (2018) NASA Exoplanet Archive radius 0.1967 ± 0.0077 solar, 3192 ± 60 K; representative emissive colour only, no resolved surface image.'});
 const byId=new Map(BODIES.map(b=>[b.id,b]));
 // NASA NSSDC planet fact sheets, equatorial/polar reference radii in km
 // (giants at 1 bar). The catalogue retains volumetric mean radius for its
 // existing flight model; visual reference axes are not that mean.
 export const VISUAL_PLANET_AXES_KM=Object.freeze({mercury:[2440.53,2438.3],moon:[1738.1,1736.0],earth:[6378.137,6356.752],mars:[3396.19,3376.2],jupiter:[71492,66854],saturn:[60268,54364],uranus:[25559,24973],neptune:[24764,24341]});
-const visualAxes=body=>VISUAL_PLANET_AXES_KM[body.id]||[body.radiusKm,body.radiusKm];
+const visualAxes=body=>body.id==='ross128'?[ROSS128_VISUAL.radiusKm,ROSS128_VISUAL.radiusKm]:VISUAL_PLANET_AXES_KM[body.id]||[body.radiusKm,body.radiusKm];
 const oblate=Object.fromEntries(Object.entries(VISUAL_PLANET_AXES_KM).map(([id,[a,b]])=>[id,b/a]));
 const defaultMaps={
  sol:'astronomy/sun-v164.webp',mercury:'astronomy/2k_mercury.jpg',
@@ -54,13 +57,14 @@ export function spaceBodySample(id,observerKm,unixMs=Date.now(),lookup=positionK
  const body=byId.get(id);
  if(!body||!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Invalid space observer, body or epoch');
  const position=lookup(id,unixMs),delta=position.map((x,i)=>x-observerKm[i]),rangeKm=Math.hypot(...delta);
- const inside=rangeKm<=body.radiusKm;
+ const displayRadiusKm=body.id==='ross128'?ROSS128_VISUAL.radiusKm:body.radiusKm;
+ const inside=rangeKm<=displayRadiusKm;
  const direction=rangeKm?delta.map(x=>x/rangeKm):[0,0,0];
  const sun=lookup('sol',unixMs),light=sun.map((x,i)=>x-position[i]),lightLength=Math.hypot(...light);
  const toSun=lightLength?light.map(x=>x/lightLength):[0,1,0];
  const phaseCos=inside?0:clamp(-direction.reduce((sum,x,i)=>sum+x*toSun[i],0),-1,1);
- return {id,body,position,rangeKm,altitudeKm:rangeKm-body.radiusKm,direction,toSun,inside,
-  angularRadiusRad:inside?Math.PI/2:Math.asin(body.radiusKm/rangeKm),illuminatedFraction:id==='sol'?1:(1+phaseCos)/2};
+ return {id,body,position,rangeKm,altitudeKm:rangeKm-displayRadiusKm,direction,toSun,inside,
+  angularRadiusRad:inside?Math.PI/2:Math.asin(displayRadiusKm/rangeKm),illuminatedFraction:body.star?1:(1+phaseCos)/2};
 }
 
 // Conservative projected bounds of a sphere in camera coordinates. Returns
@@ -197,7 +201,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const uniforms={uRect:{value:new T.Vector4(-1,-1,1,1)},uInverseProjection:{value:new T.Matrix4()},uCameraRotation:{value:new T.Matrix3()},
    uBodyFromScene:{value:new T.Matrix3()},uCentre:{value:new T.Vector3()},uSun:{value:new T.Vector3()},uRadii:{value:new T.Vector3()},
    uColour:{value:new T.Color(body.color||0xb6aca1)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
-   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uMarsMdimSourceUV:{value:0},uStar:{value:id==='sol'?1:0},
+   uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uMarsMdimSourceUV:{value:0},uStar:{value:body.star?1:0},
    uRingCount:{value:count},uRingBands:{value:bands},uRingColour:{value:new T.Color(id==='saturn'?0xd8c7a8:0x302c28)},uRingMap:{value:white},uHasRingMap:{value:0},uRingRange:{value:new T.Vector2(1,3)}};
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false});
   const mesh=new T.Mesh(geometry,material);mesh.name=body.name+' / real angular disk';mesh.frustumCulled=false;mesh.visible=false;group.add(mesh);
@@ -381,7 +385,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -471,7 +475,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     const normals=globe.geometry.attributes.normal,colours=globe.geometry.attributes.color;
     for(let i=0;i<normals.count;i++){
      vector.fromBufferAttribute(normals,i);vector.y/=(oblate[s.id]||1);vector.normalize();
-     const k=s.id==='sol'?1:.004+1.22*Math.max(0,vector.dot(u.uSun.value));colours.setXYZ(i,k,k,k);
+     const k=s.body.star?1:.004+1.22*Math.max(0,vector.dot(u.uSun.value));colours.setXYZ(i,k,k,k);
     }colours.needsUpdate=true;
    }
   }

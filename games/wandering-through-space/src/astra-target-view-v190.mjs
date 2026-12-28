@@ -4,8 +4,9 @@ import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {heading} from './navigation-flight-v160.mjs';
 import {gameBodyCenter} from './game-celestial-reference-v177.mjs';
+import {ROSS128_VISUAL} from './space-view-v168.mjs';
 const X=new T.Vector3(1,0,0), MIN_AUTO_RADIUS=.006, KEEP_AUTO_RADIUS=.005, SWITCH_RATIO=1.2, EXTERIOR_FOV_HALF=62*Math.PI/360;
-const bodyRadius=id=>BODIES.find(b=>b.id===id&&!b.region)?.radiusKm;
+const bodyRadius=id=>id==='ross128'?ROSS128_VISUAL.radiusKm:BODIES.find(b=>b.id===id&&!b.region)?.radiusKm;
 export function selectedStationDirection(f,root,epoch=Date.now(),targetId=f?.target){
  if(!targetId||!Array.isArray(f.position)||!root?.quaternion)return null;
  const c=gameBodyCenter(f,targetId,epoch);

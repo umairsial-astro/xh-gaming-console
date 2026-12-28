@@ -507,4 +507,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual official historical Europa exterior source, exact source-alpha/BOX and packaged source hash verification, existing dated centre/radius and visible-only stream disposal.
 - [x] Existing survey interior diagnostic restoration without actual state change; native source and return tests plus Earth/Moon map guard.
 - [ ] Integrated broad and actual public dated Europa exterior/local return verification after preceding .54. No physical phone benchmark.
-- [x] Whole native archive902/861 pass/41 same effective historical failures, no new candidate failure. Existing prior .55.54 live source-room visual/rest/camera regression passed.
+
+### 0.10.55.56 qualification (held)
+- [x] Native actual continuous game route Mars–Ross 128–Mars and context/state invariants, exact source-backed radius, representative emissive host, actual compatibility raster footprint and GPU uniform verification.
+- [ ] Full archive comparison and exact public ordinary route/host appearance, independent of existing .55.55 Europa live check.
+- [x] Integrated broad native903/862 pass/41 same remaining named historical failures, no new regression. Exact public .55.55 Europa survey/return passed.
