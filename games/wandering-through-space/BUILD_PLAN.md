@@ -462,3 +462,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Narrow captured pointer ownership and lost-capture correction, isolated prior defects reproduced; controlled native 9/9 pass.
 - [ ] Exact integrated full archive baseline comparison and public ordinary-input verification pending. Physical mobile hardware not verified.
 - [x] Exact historical archive failure comparison: 44 same pre-existing failures on baseline and candidate, one local staging omission corrected and rerun pass; no new production regression. Separate native old mobile scripts reproduce same historical failures while earlier actual boost/Resume and Rover controls pass. Prior .55.46 exact public crew hatch regression passed.
+
+### 0.10.55.48 qualification (held)
+- [x] Actual source constructor, both original GLBs once, 843,480 bytes deferred, 3/3 source equality/failure/retry/dispose.
+- [x] Actual source bridge native 180 frames exact RGBA/depth and physical Hatch_3/walking X guard; no FPP pilot E/X wait. Integrated focused 14/14.
+- [ ] Broad current baseline comparison and ordinary public gameplay verification pending.
+- [x] Exact native full archive 882/838 pass/44 same historical failures; no candidate-only failure, focused18/18. Prior .55.47 public manual game movement/pause/map regressions passed.

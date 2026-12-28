@@ -14,7 +14,7 @@ import {requestSurveyorLocker,updateSurveyorLocker} from './surveyor-locker-v136
 import * as T from '../vendor/three/three.module.min.js';
 import {makeStationOrbitScene,releaseStationOrbitScene} from './station-orbit-scene-v191.mjs';
 import {applyServiceDoors,disposeAstraCrewServices,nearCrewServices} from './astra-crew-services-v196.mjs';
-import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor,requestAstraCrewServices} from './astra-original-carrier-v116.mjs';
+import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor,requestAstraCrewServices,requestAstraCrewRooms} from './astra-original-carrier-v116.mjs';
 import {loadLionsharpHovercar,poseLionsharpHovercar} from './lionsharp-hovercar-v102.mjs';
 import {setJazooneAccess} from './jazoone-access-v103.mjs';
 import {makeInterior,syncDoors} from './interior-carrier-v117-dock.mjs';
@@ -98,7 +98,7 @@ export async function makeCarrierView({source,software,quality,deferHovercar=fal
  await source.userData.materialsReady;
  if(!source.userData.sourceTriangles)throw Error('Surveyor source model unavailable; docking cannot be shown faithfully.');
  const bg=makeStationOrbitScene();
- const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both',hallSourceDetail:software===false||quality==='high',crewServicesRequired}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
+ const deck=await loadAstraOriginalCarrier({software:software||quality==='low',dockedCraft:'both',hallSourceDetail:software===false||quality==='high',crewServicesRequired,deferCrewRooms:software&&deferHovercar&&!crewServicesRequired}),survey=cloneSurveyor(source);if(!survey.userData.isActual)throw Error('Source hatch missing');
  survey.userData.setAccess(0,0);survey.userData.setGear(0);deck.add(survey);bg.scene.add(deck);
 
  // Render accents on the existing architecture; CPU material emissive remains visible.
@@ -126,7 +126,7 @@ export function frameCarrierView(view,w,t,input){
   a.bay.visible=!inside||s.stairs>.02;
   a.stairs.visible=s.stairs>.002;
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
- for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);const crewSource=view.deck.userData.astra;if(nearCrewServices(s)&&!crewSource.crewServices&&!crewSource.crewServicesPending&&performance.now()>=(crewSource.crewServicesRetryAt||0))requestAstraCrewServices(view.deck);applyServiceDoors(crewSource.crewServices,s.crewServices?.progress);crewSource.crewServiceProgress=s.crewServices?.progress;w.stage.host.dataset.astraCrewServices=crewSource.crewServicesStatus;setAstraOuterDoors(view.deck,s);w.stage.host.dataset.astraOuterDock=(s.outerDoorProgress?.dock||0).toFixed(3);w.stage.host.dataset.astraOuterGarage=(s.outerDoorProgress?.garage||0).toFixed(3);
+ for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);const crewSource=view.deck.userData.astra;if(crewSource.deferCrewRooms&&!crewSource.sleepChamber&&!crewSource.crewRoomsPending&&s.mode==='carrier'&&s.x<9.6&&performance.now()>=(crewSource.crewRoomsRetryAt||0))requestAstraCrewRooms(view.deck);if(nearCrewServices(s)&&!crewSource.crewServices&&!crewSource.crewServicesPending&&performance.now()>=(crewSource.crewServicesRetryAt||0))requestAstraCrewServices(view.deck);applyServiceDoors(crewSource.crewServices,s.crewServices?.progress);crewSource.crewServiceProgress=s.crewServices?.progress;w.stage.host.dataset.astraCrewServices=crewSource.crewServicesStatus;setAstraOuterDoors(view.deck,s);w.stage.host.dataset.astraOuterDock=(s.outerDoorProgress?.dock||0).toFixed(3);w.stage.host.dataset.astraOuterGarage=(s.outerDoorProgress?.garage||0).toFixed(3);
  if(s.mode==='carrier'&&s.x>=10.5)requestCockpitPanelWhenVisible(w,view.deck,{near:true});
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
  if(!view.hover){

@@ -20,6 +20,18 @@ export function neutralStationMaterial(source,{hallSourceDetail=false}={}){
  if(hallSourceDetail&&name==='hall__1___Default'&&source.map){m.map=source.map;m.color?.set(0xffffff);}
  m.needsUpdate=true;m.userData={...m.userData,xhNeutral:true};return m;
 }
+// Atomic deferred room sources enter the exact existing palette after station
+// installation. These actual room GLBs contain no textures or hall atlas.
+// Ownership stays with the room disposer, not the earlier station material list.
+export function applyDeferredStationRoomDesign(rooms,state){
+ const mapped=new Map(),retained=new Set();
+ for(const root of rooms)root.traverse(o=>{
+  if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices)return;
+  const map=m=>{if(!mapped.has(m))mapped.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));const out=mapped.get(m);retained.add(out);return out;};
+  o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);
+ });
+ for(const m of mapped.keys())if(!retained.has(m))m.dispose();
+}
 export function markStationExteriorMetal(hull){hull?.traverse(o=>{if(!o.isMesh)return;for(const m of Array.isArray(o.material)?o.material:[o.material])if(m?.isMeshStandardMaterial&&(m.name==='XH_Pearl_White_Metal'||m.name==='XH_Brushed_Silver'))m.userData.stationExteriorMetal=true;});}
 export async function installStationDesign(deck){
  const state=deck?.userData?.astra;if(!state||deck.userData.stationV168)return;

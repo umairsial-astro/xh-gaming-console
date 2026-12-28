@@ -150,3 +150,21 @@ test('actual pending source survives disposal as an abandoned view only; active 
  assert.equal(JSON.stringify(m),snapshot);assert.equal(owners.syncVehicleOwner(m).owner,'astra-pilot');assert.equal(m.savedAt,null);assert.equal(settings.camera,'first-person');assert.equal(nextLoads,1);
  next.destroy();assert(afterView.disposed);assert.equal(rec.root.children.length,0);assert.equal(next._carrierView,null);
 });
+
+test('fresh deferred original rooms guard physical bridge hatch and walking X, but not actual FPP pilot E/X',async()=>{
+ const m=fresh(),deck=new T.Group(),s=deck.userData.astra={deferCrewRooms:true},v=makeView(deck),wait=deferred();let requests=0;
+ m.carrierVisit.x=8.15;m.carrierVisit.z=0;assert.equal(state.carrierTarget(m),'Hatch_3');
+ const Base=class{},req=()=>{if(!s.pending){requests++;s.pending=wait.promise.then(ok=>{if(ok){s.sleepChamber={};s.dressingRoom={};}return ok;});}return s.pending;};
+ const mod=await exact('surface-world-motion-carrier-mars-v125.mjs',{'./surface-world-machinery-mars-v125.mjs':{SurfaceWorld:Base},'./carrier-state-v124-dock.mjs':state,'./astra-original-carrier-v116.mjs':{requestAstraCrewRooms:req},'./carrier-hover-source-demand-v199.mjs':{deferFreshBridgeHovercar}});
+ const w=new mod.SurfaceWorld();Object.assign(w,{m,_carrierReady:true,_carrierView:v,settings:{...DEFAULT_SETTINGS},onNotice(){},release(){},cameraFrame(){},updateHUD(){},disposed:false,activeAstra:()=>false,requireDeferredHoverSource:()=>true});
+ const before=JSON.stringify(m);w.use();w.use();assert.equal(requests,1);assert.equal(JSON.stringify(m),before);assert(!m.carrierVisit.doors.Hatch_3);
+ const mobile=await exact('surface-world-mobile-controls-v149.mjs',{'./surface-world-deck-audio-v145.mjs':{SurfaceWorld:Base}});
+ assert(!mobile.toggleGameView(w));assert.equal(w.settings.camera,'first-person');assert.equal(requests,1);assert.equal(JSON.stringify(m),before);
+ wait.resolve(true);await s.pending;await turn();assert.equal(JSON.stringify(m),before);assert.equal(w.settings.camera,'first-person');
+ assert(mobile.toggleGameView(w));assert.equal(w.settings.camera,'third-person');assert(mobile.toggleGameView(w));w.use();assert(m.carrierVisit.doors.Hatch_3);
+ const p=fresh(),pdeck=new T.Group();pdeck.userData.astra={deferCrewRooms:true};const pv=makeView(pdeck);
+ const pm=await exact('surface-world-astra-pilot-v127.mjs',{'./surface-world-ownership-v127.mjs':{SurfaceWorld:mod.SurfaceWorld},'./vehicle-control-owner-v127.mjs':owners,'./astra-pilot-state-v127.mjs':pilotState});
+ const pw=new pm.SurfaceWorld();Object.assign(pw,{m:p,_carrierReady:true,_carrierView:pv,settings:{...DEFAULT_SETTINGS},onNotice(){},release(){},cameraFrame(){},updateHUD(){},disposed:false,requireDeferredCrewRoomsSource(){throw Error('hidden room must not block FPP pilot');}});
+ assert(pw.activateBridge());assert.equal(owners.syncVehicleOwner(p).owner,'astra-pilot');assert.equal(requests,1);
+ pw.activeAstra=()=>true;pw.requireDeferredHoverSource=()=>true;assert(mobile.toggleAstraView(pw));assert.equal(pw.settings.camera,'third-person');assert.equal(requests,1);
+});
