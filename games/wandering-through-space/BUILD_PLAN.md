@@ -491,3 +491,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [ ] Full baseline comparison and exact public ordinary route/local survey verification before publication.
 - [x] Offline original source crop script reproduced all four packaged bytes exactly. Original source URLs and hashes are in the manifest; raw data not bundled.
 - [x] Integrated native896 tests/854 pass/42 same historical failures, no new named failure. Focused11/11 and map guard1/1.
+
+### 0.10.55.53 qualification (held)
+- [x] Native actual bounded fresh physical bridge→berth route, two-step finite rest and cancellation exact, honest suit-prep room, accessible berth guidance. No invented interaction or clothing model.
+- [ ] Integrated archive and ordinary public UI verification pending.
+- [x] Full archive897/855 pass/42 same historical failures, no new candidate failure, actual native route1/1.
