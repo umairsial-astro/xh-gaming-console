@@ -650,4 +650,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.77 (direct versus engaged simulated route ETA)
 - [x] Actual live ordinary Astra game navigation/movement/steering/pause/cancel verified; preview direct ETA misleading before obstacle-aware game course engaged.
 - [x] Truthful UI-only direct estimate vs active course label and existing calculator/accessible chart; actual nonzero accepted route/cancel preserved, original sources and state exact. Root native calculator1/1 passed.
-- [ ] Full native regression, approval and actual public gameplay verification.
+- [x] Full native 989/989 passed, 0 failed (315.884s).
+- [ ] Approval and actual public gameplay verification.
