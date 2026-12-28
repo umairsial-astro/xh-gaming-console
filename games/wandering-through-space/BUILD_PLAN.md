@@ -473,3 +473,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Shared original stride/contact distance, actual native 71-bone walk and FPP/TPP audio cue parity; original rover exit check, 5/5 focused.
 - [ ] Integrated baseline comparison and live ordinary movement/audio verification after prior releases.
 - [x] Exact full archive native887/843 pass/44 same historical failures, no new candidate failure, focused5/5.
+
+### 0.10.55.50 qualification (held)
+- [x] Actual existing replacement source only; retain exact six original shutter materials and geometry/collision. Native two LOD parity and 1,200 rays, shared texture ownership; no discarded imports. Actual replacement HTTP503 fail/dispose and explicit retry pass, focused 3/3.
+- [ ] Integrated and actual public source readiness/flight/corridor/door checks. Browser hardware performance is unverified.
+- [x] Full native archive890/846 pass/44 same historical failures, no new named failure; focused actual source3/3.

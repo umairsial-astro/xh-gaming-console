@@ -53,14 +53,45 @@ function material(s,name){
   }m.needsUpdate=true;return m;
  })();s.materialCache.set(name,cached);return cached;
 }
+// The six retained original outer-shutter finishes are the exact shared
+// values from both authored astra-armor-v157 LOD material tables. The
+// browser replacement hull does not use any of the discarded old shell/armor
+// meshes, but the physical original shutters must retain the same ownership.
+const shutterFinishes=Object.freeze({
+ AstraArmor:{color:[.29,.36,.4],metalness:.78,roughness:.36,emission:0},
+ AstraCaution:{color:[.8,.37,.055],metalness:.36,roughness:.44,emission:0},
+ AstraGraphite:{color:[.078,.11,.14],metalness:.65,roughness:.44,emission:0},
+ AstraShadow:{color:[.028,.044,.063],metalness:.57,roughness:.49,emission:0},
+ AstraTitanium:{color:[.49,.54,.55],metalness:.75,roughness:.31,emission:0},
+ AstraWhiteLamp:{color:[.79,.91,1],metalness:.05,roughness:.30,emission:2.1}
+});
+function originalMaterial(s,name,md){
+ let m=s.originalMaterialCache.get(name);
+ if(!m){m=new T.MeshStandardMaterial({color:new T.Color(...md.color),roughness:md.roughness,metalness:md.metalness,emissive:new T.Color(...md.color),emissiveIntensity:md.emission,side:T.DoubleSide});
+  m.name=name;refineAstraMaterial(m,name,s.software);
+  if(s.originalMap&&scratchMaterials.has(name))s.originalMap.then(t=>{if(t){m.map=t;m.needsUpdate=true}});
+  s.originalMaterialCache.set(name,m);
+ }
+ return m;
+}
 export async function ensureAstraSection(root,id){
  const s=root.userData.astra;if(!s||!ASTRA_SECTIONS.includes(id))throw Error('unknown section '+id);
  if(s.loaded.has(id))return s.loaded.get(id);
  if(s.pending.has(id))return s.pending.get(id);
  const pending=(async()=>{
+  // The browser only displays the actual replacement source. Build the
+  // retained original shutter subassembly, without decoding discarded art.
+  // Existing headless original/legacy source mode remains unchanged.
+  if(id==='shell'&&s.replacementShell){
+   const group=new T.Group();group.name='Astra shell';
+   for(const [name,md] of Object.entries(shutterFinishes))originalMaterial(s,name,md);
+   const count=await installAstraOuterDoors(group,s.lod,s.originalMaterialCache);
+   if(s.disposed){group.traverse(o=>o.geometry?.dispose());return null;}
+   root.add(group);s.loaded.set(id,group);s.triangles+=count;return group;
+  }
   const {default:base}=await files[s.lod][id]();const extra=id==='shell'?(await (s.lod==='high'?import('../assets/carrier/astra-armor-high-v157.mjs'):import('../assets/carrier/astra-armor-low-v157.mjs'))).default:null;const d=extra?{parts:[...base.parts,...extra.parts],materials:{...base.materials,...extra.materials},triangles:base.triangles+extra.triangles}:base;const group=new T.Group();group.name='Astra '+id;
   const di=doorIndex(id);if(di>=0)group.position.set(...layout.doors[di].closed);
-  let removedDesk=0;const mats=await Promise.all(d.parts.map(p=>{if(d.materials){const md=d.materials[p.material];let m=s.originalMaterialCache.get(p.material);if(!m){m=new T.MeshStandardMaterial({color:new T.Color(...md.color),roughness:md.roughness,metalness:md.metalness,emissive:new T.Color(...md.color),emissiveIntensity:md.emission,side:T.DoubleSide});m.name=p.material;refineAstraMaterial(m,p.material,s.software);if(s.originalMap&&scratchMaterials.has(p.material))s.originalMap.then(t=>{if(t){m.map=t;m.needsUpdate=true}});s.originalMaterialCache.set(p.material,m)}return m;}return material(s,p.material)}));
+  let removedDesk=0;const mats=await Promise.all(d.parts.map(p=>{if(d.materials)return originalMaterial(s,p.material,d.materials[p.material]);return material(s,p.material)}));
   for(let i=0;i<d.parts.length;i++){
    const p=d.parts[i],geo=new T.BufferGeometry();
    const positions=Float32Array.from(decode(p.p,Int16Array),x=>x*p.scale);relocateGarageCap(d,p,positions,s.lod);
@@ -111,11 +142,11 @@ export function requestAstraCrewServices(root,{force=false,clock=performance.now
  const s=root?.userData?.astra,group=s?.loaded.get('crew');if(!s||s.disposed||!group)return Promise.resolve(false);if(s.crewServices)return Promise.resolve(true);if(s.crewServicesPending)return s.crewServicesPending;if(!force&&clock<(s.crewServicesRetryAt||0))return Promise.resolve(false);
  s.crewServicesStatus='loading';s.crewServicesError=null;let pending;pending=Promise.resolve().then(async()=>{if(s.deferCrewRooms&&!await requestAstraCrewRooms(root,{force,clock}))throw Error(s.crewRoomsError||'Original crew rooms unavailable');if(s.disposed)throw Error('Crew source disposed');return load({software:s.software});}).then(room=>{if(s.disposed||!group.parent){disposeAstraCrewServices(room);return false;}if(!room?.userData?.astraCrewServices){disposeAstraCrewServices(room);throw Error('Original crew services source invalid');}group.add(room);s.crewServices=room;s.crewServicesStatus='ready';s.triangles+=room.userData.triangles;return true;}).catch(e=>{if(!s.disposed){s.crewServicesStatus='unavailable';s.crewServicesError=String(e?.message||e);s.crewServicesRetryAt=performance.now()+5000;}return false;}).finally(()=>{if(s.crewServicesPending===pending)s.crewServicesPending=null;});s.crewServicesPending=pending;return pending;
 }
-export async function loadAstraCarrierDeck({software=false,sections=ASTRA_SECTIONS,dockedCraft='both',hallSourceDetail=false,crewServicesRequired=false,deferCrewRooms=false}={}){
+export async function loadAstraCarrierDeck({software=false,sections=ASTRA_SECTIONS,dockedCraft='both',hallSourceDetail=false,crewServicesRequired=false,deferCrewRooms=false,replacementShell=typeof document!=='undefined'}={}){
  const root=new T.Group();root.name='Astra original carrier and independently authored interiors';
  const lod=software?'low':'high',meta=(await files[lod].materials()).default;
- const state={lod,software,hallSourceDetail:hallSourceDetail===true,meta,loaded:new Map(),pending:new Map(),doorProgress:Object.fromEntries(layout.doors.map(d=>[d.id,0])),materialCache:new Map(),originalMaterialCache:new Map(),textureCache:new Map(),triangles:0,dockedCraft,disposed:false,deferCrewRooms:deferCrewRooms===true&&!crewServicesRequired,crewRoomsPending:null,crewRoomsRetryAt:0,crewRoomsError:null,crewServices:null,crewServicesStatus:'deferred',crewServicesPending:null,crewServicesRetryAt:0,crewServicesError:null,cpu:software&&typeof Image!=='undefined'?import('../assets/carrier/astra-cpu-materials-v116.mjs').then(m=>m.default):null,base:typeof Image!=='undefined'?files[lod].base().then(m=>m.default):null,pbr:!software&&typeof Image!=='undefined'?files[lod].pbr().then(m=>m.default):null,originalMap:typeof Image!=='undefined'?import('../assets/carrier/astra-original-surface-v105.mjs').then(m=>texture(m.default,true)).catch(()=>null):null};
- root.userData.astra=state;const results=await Promise.allSettled([...new Set(sections)].map(id=>ensureAstraSection(root,id)));const failed=results.find(r=>r.status==='rejected');if(failed){disposeAstraCarrierDeck(root);throw failed.reason;}if(typeof document!=='undefined')await installStationDesign(root);if(crewServicesRequired&&state.loaded.has('crew')&&!await requestAstraCrewServices(root,{force:true})){const message=state.crewServicesError||'Original crew services unavailable';disposeAstraCarrierDeck(root);throw Error(message);}return root;
+ const state={lod,software,hallSourceDetail:hallSourceDetail===true,meta,loaded:new Map(),pending:new Map(),doorProgress:Object.fromEntries(layout.doors.map(d=>[d.id,0])),materialCache:new Map(),originalMaterialCache:new Map(),textureCache:new Map(),triangles:0,dockedCraft,disposed:false,replacementShell:replacementShell===true,deferCrewRooms:deferCrewRooms===true&&!crewServicesRequired,crewRoomsPending:null,crewRoomsRetryAt:0,crewRoomsError:null,crewServices:null,crewServicesStatus:'deferred',crewServicesPending:null,crewServicesRetryAt:0,crewServicesError:null,cpu:software&&typeof Image!=='undefined'?import('../assets/carrier/astra-cpu-materials-v116.mjs').then(m=>m.default):null,base:typeof Image!=='undefined'?files[lod].base().then(m=>m.default):null,pbr:!software&&typeof Image!=='undefined'?files[lod].pbr().then(m=>m.default):null,originalMap:typeof Image!=='undefined'?import('../assets/carrier/astra-original-surface-v105.mjs').then(m=>texture(m.default,true)).catch(()=>null):null};
+ root.userData.astra=state;const results=await Promise.allSettled([...new Set(sections)].map(id=>ensureAstraSection(root,id)));const failed=results.find(r=>r.status==='rejected');if(failed){disposeAstraCarrierDeck(root);throw failed.reason;}if(typeof document!=='undefined'||replacementShell===true){try{await installStationDesign(root);}catch(e){disposeAstraCarrierDeck(root);throw e;}}if(crewServicesRequired&&state.loaded.has('crew')&&!await requestAstraCrewServices(root,{force:true})){const message=state.crewServicesError||'Original crew services unavailable';disposeAstraCarrierDeck(root);throw Error(message);}return root;
 }
 export function astraZone(x,z,pad=0){return layout.zones.find(q=>x>=q.minX+pad-1e-7&&x<=q.maxX-pad+1e-7&&Math.abs(z-(q.centerZ||0))<q.width*.5-pad+1e-7)?.id||null;}
 export function setAstraDoor(root,id,progress){
