@@ -722,4 +722,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.89 (demand original inventory icons)
 - [x] Exact original five WebPs/metadata/credits, binary/decoded parity, source-exact original fallback, historical pack retained.
 - [x] Actual first/reopened inventory actions and source lifecycle, unopened no source assignments, closed/detached teardown, old gameplay preserved. Native static JS savings61,450B, no browser FPS claim.
-- [ ] Full exact cumulative native regression and approved actual public verification.
+- [x] Exact cumulative native1011/1011 passed, 0 failed (344.410s).
+- [ ] Approved actual public verification.
