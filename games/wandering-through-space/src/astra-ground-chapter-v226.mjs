@@ -1,11 +1,12 @@
 // Local fictional game inspection motion only, no real aerospace model.
 export const GROUND_CHAPTER=Object.freeze({version:1,site:'gale',maxLiftM:40,liftStepMps:4,padSeconds:1.2,clearanceForPadsM:3,moveAboveM:10,maxOffsetM:40,cruiseMps:6,strafeMps:3,yawRps:.7,alignRadiusM:1,alignHeadingRad:.18});
+export const GROUND_CREW_EXTENT_M=400;
 const finite=Number.isFinite,unit=n=>Math.max(0,Math.min(1,n)),clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),wrap=n=>Math.atan2(Math.sin(n),Math.cos(n)),vec2=v=>Array.isArray(v)&&v.length===2&&v.every(finite);
 export const groundPadAligned=q=>!!q&&q.offsetXZ?.[0]===0&&q.offsetXZ?.[1]===0&&q.heading===0;
 export function normalizeAstraGroundChapter(q){
  if(!q||q.version!==1||q.site!=='gale'||!['landed','lifted'].includes(q.mode)||!finite(q.liftM)||q.liftM<0||q.liftM>40||!finite(q.pads)||q.pads<0||q.pads>1||typeof q.outside!=='boolean'||!q.groundPose||q.groundPose.x!==0||q.groundPose.z!==0||q.groundPose.yaw!==0)return null;
  const offset=q.offsetXZ===undefined?[0,0]:q.offsetXZ,heading=q.heading===undefined?0:q.heading,hatchOpen=q.hatchOpen===undefined?false:q.hatchOpen,ramp=q.ramp===undefined?0:q.ramp,crewXZ=q.crewXZ===undefined?null:q.crewXZ;
- if(!vec2(offset)||Math.hypot(...offset)>40+1e-8||!finite(heading)||Math.abs(heading)>Math.PI+1e-8||typeof hatchOpen!=='boolean'||!finite(ramp)||ramp<0||ramp>1||crewXZ!==null&&(!vec2(crewXZ)||Math.abs(crewXZ[0])>110||Math.abs(crewXZ[1])>110||crewXZ[0]>=-34.70&&Math.hypot(...crewXZ)<65))return null;
+ if(!vec2(offset)||Math.hypot(...offset)>40+1e-8||!finite(heading)||Math.abs(heading)>Math.PI+1e-8||typeof hatchOpen!=='boolean'||!finite(ramp)||ramp<0||ramp>1||crewXZ!==null&&(!vec2(crewXZ)||Math.abs(crewXZ[0])>GROUND_CREW_EXTENT_M||Math.abs(crewXZ[1])>GROUND_CREW_EXTENT_M||crewXZ[0]>=-34.70&&Math.hypot(...crewXZ)<65))return null;
  const aligned=offset[0]===0&&offset[1]===0&&heading===0,landed=q.liftM===0&&q.pads===1&&aligned;
  if((q.mode==='landed')!==landed||q.liftM===0&&!landed||!aligned&&(q.liftM<10||q.pads!==0)||q.outside!==(crewXZ!==null)||crewXZ&&(!landed||!hatchOpen||ramp!==1)||!landed&&(hatchOpen||ramp!==0||crewXZ))return null;
  return {version:1,site:'gale',mode:q.mode,liftM:q.liftM,pads:q.pads,outside:q.outside,hatchOpen,ramp,crewXZ:crewXZ?.slice()??null,offsetXZ:offset.slice(),heading,aligning:false,groundPose:{x:0,z:0,yaw:0}};

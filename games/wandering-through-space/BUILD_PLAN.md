@@ -590,3 +590,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual mobile native touch ground controls at 844×390 and 667×375: no unsupported boost, forward label, proper stale pointer ownership, pilot/crew return, same-DOM ordinary orbital boost. Root 6/6 combined targeted and separate 667 layout 1/1 pass. Browser computed viewport and actual phone still pending.
 - [x] Final combined native regression after touch correction: 975/975 passed, 0 failed (317.384s).
 - [ ] Approved publication followed by genuine public gameplay, computed layout, and physical device performance checks.
+
+### 0.10.55.68 (crew-only measured terrain expansion candidate)
+- [x] Source finite 321,602 samples, 1768 render/floor rays (both LOD), actual 3.671km opt-in uninterrupted walk each LOD including far corners, exact native ramp return and save validation. No change to original scene source or orbital route.
+- [x] Native chart marker scale at 540×360, 667×375, 320×520; close pilot extent unchanged, actual dock/crew map context, no mutation on map open/close. Native targeted4/4 plus 3/3 UI, opt-in full route4/4.
+- [ ] Combined native full regression and any approved public/device verification.

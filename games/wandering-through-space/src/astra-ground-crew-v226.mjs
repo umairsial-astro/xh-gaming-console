@@ -2,14 +2,14 @@
 import {STANCES,normalizeStance,wrapYaw} from './stance-v096.mjs';
 import {canWalkCarrier} from './carrier-state-v124-dock.mjs';
 import {astraLandingRampFloor,astraLandingRampContains} from './astra-landing-ramp-v226.mjs';
-import {astraGroundChapter,groundLanded} from './astra-ground-chapter-v226.mjs';
+import {astraGroundChapter,groundLanded,GROUND_CREW_EXTENT_M} from './astra-ground-chapter-v226.mjs';
 export function groundPortalAt(m){const s=m?.carrierVisit,q=astraGroundChapter(m);return !!q&&groundLanded(m)&&!q.crewXZ&&s?.mode==='carrier'&&Math.abs(s.x+34.70)<=.5&&Math.abs(s.z+4.5)<=.60;}
 export function groundHatchReady(m){const q=astraGroundChapter(m);return !!q&&groundLanded(m)&&q.hatchOpen&&q.ramp===1&&m.carrierVisit?.outerDoorProgress?.dock>=.99999;}
 export function groundPilotSafe(m){const q=astraGroundChapter(m);return !q||(!q.crewXZ&&!q.outside&&!q.hatchOpen&&q.ramp===0&&(m.carrierVisit?.outerDoorProgress?.dock||0)<=.00001);}
 export function toggleGroundHatch(m){const q=astraGroundChapter(m);if(!groundPortalAt(m)||m.astraFlight?.active||!q)return false;q.hatchOpen=!q.hatchOpen;return true;}
 export function updateGroundHatch(m,dt){const q=astraGroundChapter(m),s=m.carrierVisit;if(!q||!s)return;const want=groundLanded(m)&&(q.hatchOpen||q.ramp>0||!!q.crewXZ);s.groundAftOpen=!!want;if(!groundLanded(m))return;if(q.hatchOpen&&s.outerDoorProgress?.dock>=.99999)q.ramp=Math.min(1,q.ramp+dt/.9);else if(!q.hatchOpen&&!q.crewXZ)q.ramp=Math.max(0,q.ramp-dt/.9);}
 export function groundCrewSurface(m,rec,spec,x,z){
- if(!rec||!spec||!Number.isFinite(x+z)||Math.abs(x)>110||Math.abs(z)>110)return null;
+ if(!rec||!spec||!Number.isFinite(x+z)||Math.abs(x)>GROUND_CREW_EXTENT_M||Math.abs(z)>GROUND_CREW_EXTENT_M)return null;
  const s=m.carrierVisit,q=astraGroundChapter(m),portal=x>=spec.upperX&&x<=spec.upperX+.55&&Math.abs(z-spec.centerZ)<=spec.halfWidth-.27+1e-8;
  if(x>=spec.upperX&&(!q?.crewXZ||portal)&&canWalkCarrier(s,x,z))return {kind:'interior',y:0};
  if(astraLandingRampContains(spec,x,z,.27))return {kind:'ramp',y:astraLandingRampFloor(spec,x,z)};
