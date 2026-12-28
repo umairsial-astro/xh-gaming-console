@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: development build 0.10.55.34 committed; 0.10.55.35 source observations in qualification. Do not register a game card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.90 native-qualified, 0.10.55.91 in qualification. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -731,3 +731,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual Yelland equal X/Z scale centered, source raster/beacon/position parity, other surface maps exact.
 - [x] Exact cumulative native1014/1014 passed, 0 failed (363.505s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.91 (measured X/Z chart and embedded exit)
+- [x] Ordinary public Tycho source survey, walk, map pause, proximity-gated return and exact original carrier state; observed anisotropic chart.
+- [x] Seven actual measured fields with equal X/Z source metres, 21 map layout cases, exact source masks, owner and marker parity; Europa and legacy map retained.
+- [x] Venus Ovda and Enceladus read-only projected source raster, 12 map layouts, source centre cross and truthful projected-vs-tangent UI.
+- [x] Repeated embedded exit action and direct links; actual native ground, Surveyor and orbital save/continue/quit desktop and controlled mobile widths, no unrequested writes.
+- [ ] Full cumulative native and approved actual public verification.

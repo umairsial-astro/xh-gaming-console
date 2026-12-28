@@ -3,11 +3,11 @@
 // reference to an expired world or a full-resolution new terrain texture.
 const rasters=new WeakMap();
 const MAX_RASTERS=2,MAX_PIXELS=1024*1024;
-// The measured Europa field has unequal X/Z extent. Preserve a single metric
-// scale on both axes; legacy maps retain exact existing rendering.
-function surveyLayout(v,W,H){
+// Verified source-backed survey fields use a single physical X/Z metre scale.
+// Legacy unregistered reconstruction retains existing rendering.
+export function surveyLayout(v,W,H){
  const f=v.field;
- if(v.id==='europa'&&f.geographicSourceValidated===true&&f.size.x>0&&f.size.z>0){
+ if(((v.id==='europa'&&f.geographicSourceValidated===true)||f.measuredSourceValidated===true)&&Number.isFinite(f.size.x)&&Number.isFinite(f.size.z)&&f.size.x>0&&f.size.z>0){
   const scale=Math.min(W/f.size.x,H/f.size.z),w=f.size.x*scale,h=f.size.z*scale;
   return {x:(W-w)/2,z:(H-h)/2,w,h,metric:true};
  }
