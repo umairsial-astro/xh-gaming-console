@@ -577,3 +577,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native fresh unseeded source bridge-to-port 50.97m and genuine three door opening/ramp progression; independent .65 real public physical walk completed.
 - [x] Full native regression: 968 checks, 955 pass, 13 historical failures unchanged; no newly unresolved failures.
 - [ ] Actual public CSS layout/gameplay verification after approved deployment; no physical mobile device claim.
+
+### 0.10.55.67 (isolated candidate)
+- [x] Historical test-only baseline full 968/968 pass; no production defect count implied.
+- [x] Native source horizon and lifecycle 4/4 target pass. Visual only, no additional traversable area.
+- [ ] Combined native regression with version pins, actual public gameplay and device performance.
