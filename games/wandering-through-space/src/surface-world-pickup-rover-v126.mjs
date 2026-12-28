@@ -40,7 +40,12 @@ export class SurfaceWorld extends Base{
  cameraFrame(t=0,input=this.input()){
   super.cameraFrame(t,input);const p=this._pickup;if(!p)return;
   if(this.tpScanner)this.tpScanner.visible=false;if(this.nativeScanner)this.nativeScanner.visible=false;if(this.hand)this.hand.visible=false;
-  const result=p.pose();if(this.settings.camera==='first-person')applyAstronautFPP({root:this.player,camera:this.camera,enabled:true});
+  const result=p.pose();
+  // A blocked third-person chase already places the camera at the physical eye and
+  // hides the actor. While reaching/carrying, its attached source item would inherit
+  // that invisibility. Use the existing native helmet/eye path in this effective FPP
+  // view as well; leave the selected camera setting, actor motion and item anchor intact.
+  if(this.settings.camera==='first-person'||!this.player.visible)applyAstronautFPP({root:this.player,camera:this.camera,enabled:true});
   this.stage.host.dataset.pickupPhase=p.phase;this.stage.host.dataset.pickupContact=Number.isFinite(p.minDistance)?p.minDistance.toFixed(3):'pending';
   if(p.phase==='carry'&&this._pickupStage!=='carry'){this._pickupStage='carry';this.onNotice('Object grasped · storing in backpack');this.updateHUD();}
   if(result){if(result.ok)this.audio?.pickupContact?.();this._pickup=null;if(p.temporary)clearScene(p.item);this.finishPickupPose();this.release();this.syncObjects();this.updateHUD();this.onNotice(result.message||'Pickup complete');}

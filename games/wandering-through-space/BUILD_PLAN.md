@@ -522,3 +522,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual CPU source ownership verified on full original deck, repeat/pending/retired disposal exactly once, source load and pixel/depth parity intact.
 - [ ] Broad native archive and public same-source fresh menu/restart verification after .55.57.
 - [x] Integrated full 906/865 pass/41 existing same historical failures, no new regression. Previous .55.57 public Enceladus exact route, observation and return verified.
+
+### 0.10.55.59 qualification (held)
+- [x] Actual native tight TPP item hidden reproduced; minimal source FPP visibility, original rig contact, cancellation and unobstructed camera paths tested.
+- [ ] Broad and independent ordinary public pickup verification after .55.58.
+- [x] Full native907/866 pass/41 unchanged historical failures, no new. Previous public .55.58 repeat fresh game and source appearance verified.
