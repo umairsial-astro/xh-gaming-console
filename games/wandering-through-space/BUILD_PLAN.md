@@ -517,3 +517,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Verified historical source hashes, geometry/UV shared high-low nodes, read-only actual dated NAV and regional source camera/map/layer/return, failed-load and resource disposal; Venus/Europa native focused regression.
 - [ ] Broad archive and independent public ordinary Enceladus observation/return after .55.56.
 - [x] Full native initial 905/863 pass/42; one static revision assertion refreshed for exact current changed module plus explicit independent mock export, prior Earth/Moon/atlas runtime fixture passed 1/1. Effective 864 pass/41 remaining historical, no new regression. Previous public Ross 128 ordinary round-trip complete.
+
+### 0.10.55.58 qualification (held)
+- [x] Actual CPU source ownership verified on full original deck, repeat/pending/retired disposal exactly once, source load and pixel/depth parity intact.
+- [ ] Broad native archive and public same-source fresh menu/restart verification after .55.57.
+- [x] Integrated full 906/865 pass/41 existing same historical failures, no new regression. Previous .55.57 public Enceladus exact route, observation and return verified.

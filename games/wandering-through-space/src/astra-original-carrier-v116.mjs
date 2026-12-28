@@ -47,7 +47,13 @@ function material(s,name){
    // are composited into the original diffuse map at the same UV, rather than
    // emitting solid white over the entire mesh.
    if(s.software&&md.maps.emissive){m.emissive.set(0);m.emissiveIntensity=0;}
-   const work=cpu?[texture(cpu.map,true).then(t=>{m.map=t;m.color.set(0xffffff);if(cpu.displayOnly){m.emissive.set(0xffffff);m.emissiveIntensity=2.4;m.roughness=.32;}m.needsUpdate=true;})]:[map('base','map',true,()=>m.color.set(0xffffff))];
+   // CPU-only composites are native source textures too. Give them the
+   // same per-deck disposal ownership as original channel maps. An already
+   // retired deck must not start a new CPU image decode.
+   if(cpu&&s.disposed)return m;
+   let composite=null;
+   if(cpu){const key='cpu:'+name+'|true';composite=s.textureCache.get(key);if(!composite){composite=texture(cpu.map,true);s.textureCache.set(key,composite);}}
+   const work=cpu?[composite.then(t=>{m.map=t;m.color.set(0xffffff);if(cpu.displayOnly){m.emissive.set(0xffffff);m.emissiveIntensity=2.4;m.roughness=.32;}m.needsUpdate=true;})]:[map('base','map',true,()=>m.color.set(0xffffff))];
    if(!s.software)work.push(map('normal','normalMap',false),map('rough','roughnessMap',false,()=>m.roughness=1),map('metal','metalnessMap',false,()=>m.metalness=1),map('emissive','emissiveMap',true,()=>m.emissive.set(0xffffff)),map('ao','aoMap',false));
    await Promise.all(work);
   }m.needsUpdate=true;return m;
