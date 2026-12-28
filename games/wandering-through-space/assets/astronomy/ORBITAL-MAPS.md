@@ -23,3 +23,15 @@ Weather overlays use [Astra atmospheric art](../atmosphere/SCIENTIFIC_BASIS.md).
 
 - [NASA asteroid classifications](https://science.nasa.gov/solar-system/asteroids/facts/) and [Lucy mission overview](https://www.nasa.gov/wp-content/uploads/2020/11/lucy_fact_sheet_final_1.pdf) describe the main belt and the two Trojan groups. Named objects in the descriptions give examples of actual members. Individual rendered particles are anonymous.
 - [NASA Kuiper Belt facts](https://science.nasa.gov/solar-system/kuiper-belt/facts/) distinguish cold and hot classical orbits. [NASA Oort Cloud facts](https://science.nasa.gov/solar-system/oort-cloud/facts/) give estimated inner and outer edge ranges. The survey anchors are gameplay choices, not boundaries.
+
+### Europa — historical NASA Galileo / Voyager USGS grayscale mosaic
+
+Historical single-band optical imagery from Galileo SSI and Voyager 1/2, geometrically corrected and radiometrically/photometrically processed by USGS Astrogeology, distributed by NASA Solar System Treks. Published Simple Cylindrical map native 500 m sample spacing, underlying input resolutions 0.2–20 km. Original mapping sphere radius 1562.09 km; the game retains the existing JPL mean-radius visual geometry 1560.8 km and actual dated center independently. Browser lossless imagery: 2048×1024 High (~4.79 km equatorial pixel) or 1024×512 compatibility/mobile Low (~9.58 km), preserving observed source values. Source boundaries, differences in resolution/exposure, and missing areas retained. Dark slate means unavailable source; the documented south polar observation gap below −83° is explicitly withheld, not fabricated as dark terrain. 95.39% fully covered high-tier raster cells, 5,187 partial and 91,504 wholly masked; the exact original coverage alpha is preserved separately, partial pixels composited against dark slate in literal source-opacity ratio; no global elevation, artificial natural color, current weather, or live appearance claim. Longitude east increases across NASA WMTS map, Pwyll feature checked against USGS Gazetteer. Existing game rotation and illumination remain illustrative.
+
+Only the existing actual dated Galilean game Europa body loads this optional map at visible useful angular radius; fallback explicitly untextured/reconstructed when absent. No flight or surface survey change.
+
+- Original USGS record: https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m
+- NASA Trek source WMTS: https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/WMTSCapabilities.xml
+- NASA Trek source metadata: https://trek.nasa.gov/europa/TrekWS/rest/cat/metadata/fgdc/html?label=Europa_Voyager_GalileoSSI_global_mosaic_500m
+- Credit NASA Galileo/Voyager and USGS Astrogeology, distributed through NASA Solar System Treks; USGS copyright guidance https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits. Source claims no endorsement.
+- Full source tile checksums, mask and derivative registration: `../planetary/europa/PROVENANCE-europa-v216.json`.

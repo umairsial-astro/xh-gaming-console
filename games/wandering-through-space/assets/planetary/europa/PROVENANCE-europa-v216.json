@@ -1,0 +1,354 @@
+{
+  "schema": "xh-europa-global-v216",
+  "source": "USGS Astrogeology Science Center, NASA Voyager 1/2 and Galileo SSI; planetary image mosaic distributed by NASA Solar System Treks WMTS",
+  "license": "U.S. federal NASA/USGS historical scientific imagery, public domain under general USGS copyright policy; credit retained, no endorsement",
+  "copyrightPolicy": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "sourceRecord": "https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m",
+  "trek": "https://trek.nasa.gov/europa/",
+  "tileCapabilities": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/WMTSCapabilities.xml",
+  "capabilitiesSha256": "8b3ac8646f0cefcf2d0bd97dcd29e5f21d652c0a3763d3656ff20ae6223cca64",
+  "trekMetadata": "https://trek.nasa.gov/europa/TrekWS/rest/cat/metadata/fgdc/html?label=Europa_Voyager_GalileoSSI_global_mosaic_500m",
+  "trekMetadataSHA256": "b5c64bda74eabc68b98949fa15e51af25ee53ae3157c578487afa77f19db078d",
+  "trekAbstractSHA256": "2a409ecd4be693c6bf1372d713420d52d347ce8017beb1fdd8963f5643c572d4",
+  "sourceMapReferenceRadiusM": 1562090,
+  "gameMeanReferenceRadiusM": 1560800,
+  "nativeMappedPostingM": 500,
+  "inputResolutionM": [
+    200,
+    20000
+  ],
+  "historicalOnly": true,
+  "measuredGlobalTerrain": false,
+  "projection": "WMTS global CRS84 equirectangular (planetary EPSG::104915), north-up east-increasing \u2212180 to +180; global footprint, not global observation coverage",
+  "tileMatrix": "default028mm matrix2, 8\u00d74 tiles each256px, NW \u2212180,+90",
+  "mask": {
+    "rule": "Literal source opacity. Fully opaque: source grayscale copied unchanged. Partial alpha: source grayscale weighted exactly by original alpha against explicit no-data dark slate (round nearest integer): floor((RGB*alpha+mask*(255-alpha)+127)/255). Zero alpha or source-declared absent latitude south of \u221283\u00b0: entirely slate. No synthesis of missing gray, no extrapolation. Low tier 2\u00d72 average of source+mask composite. Exact alpha coverage file preserves service alpha after conservative documented south cap exclusion; not loaded during game unless explicitly requested for source QA.",
+    "rgb": [
+      31,
+      37,
+      43
+    ],
+    "highFullyObserved": 2000461,
+    "highPartiallyCovered": 5187,
+    "highWhollyMask": 91504,
+    "highPixels": 2097152,
+    "equivalentCoveredFraction": 0.9555748864716175,
+    "proceduralWMTSSeam": "Source raster column x1023 at 0\u00b0 has alpha exactly251 throughout northern documented coverage (north 983 rows); partial source contribution shown, rather than replacing 98.4%-covered source pixel with wholly missing dark stripe."
+  },
+  "orientationCheck": {
+    "feature": "Pwyll crater",
+    "gazetteer": "https://planetarynames.wr.usgs.gov/Feature/4878",
+    "centerLatDeg": -25.2,
+    "sourceWestLongitudeDeg": 271.4,
+    "eastLongitudeDeg": 88.60000000000002,
+    "expectedPixel": [
+      1528,
+      655
+    ],
+    "mirroredPixel": [
+      519,
+      655
+    ],
+    "sourceRayMetrics": {
+      "centerMean": 131.0,
+      "haloMean": 166.08564814814815,
+      "haloMinusCenter": 35.08564814814815
+    },
+    "mirroredRayMetrics": {
+      "centerMean": 156.44444444444446,
+      "haloMean": 152.55555555555554,
+      "haloMinusCenter": -3.888888888888914
+    },
+    "note": "Coordinate feature check, not source precision guarantee; historical original control radius differs from current mean-radius geometry."
+  },
+  "sourceLimitations": [
+    "Gray single-band historical mosaic, no natural-colour claim. Different input resolutions/exposure and photometric normalization boundaries remain visible; no synthetic seam filling or enhancement.",
+    "Map contains observations over most but not all latitudes; dark slate explicitly no data, partially covered source pixels blended against mask in exact alpha proportion, no invented ground.",
+    "No global DTM, elevation, current weather, live illumination, real-time body-fixed registration or actual landing claim. Game map rotation/phase remains illustrative.",
+    "Browser downsample tiers ~4.79 km/px high and ~9.58 km/px low at source globe equator, older source map native 500m posting does not imply 500m independent physical resolution."
+  ],
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/0.png",
+      "sha256": "42a747c9e46288a883b8eb0e601cf2947c9eeea7abc35a5a78052bd399c989e8",
+      "bytes": 54600,
+      "fullyOpaque": 65513
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/1.png",
+      "sha256": "3191710cfbf661ed0f43d4daab0e2ffa8bd5b5aa71f0ef28bcb4f147d9538ea5",
+      "bytes": 38793,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/2.png",
+      "sha256": "aa4b9006930313053aedbe9d328fd3b9b5afe6fd31d0dfaf680ad026b52a556c",
+      "bytes": 33705,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/3.png",
+      "sha256": "56b0399d3254aad7642072008377a1d946ef70b5812b43b5b29ff4522e477161",
+      "bytes": 28127,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/4.png",
+      "sha256": "d8feddf5e5f049c01af483bcb3a590872357022de8f2eef4920a9249b145279b",
+      "bytes": 30500,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/5.png",
+      "sha256": "2a45cc6a729a5bc805b7b44b7d770f70815a856f4e77ef8182ad782325b40b90",
+      "bytes": 33450,
+      "fullyOpaque": 65480
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/6.png",
+      "sha256": "447639218229915df38b1e59374252bc13657ce28003960cf89b735c88904654",
+      "bytes": 51781,
+      "fullyOpaque": 65471
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/0/7.png",
+      "sha256": "fc0cd274088da564735fb136d19c55e67e76260640ca9da2c32a3a3113c2f8c6",
+      "bytes": 55116,
+      "fullyOpaque": 65438
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/0.png",
+      "sha256": "a44e875ed4448ea6d3f377d3ab963f9c5c7c1c7d54c8069a1d7a0daf642488ea",
+      "bytes": 66123,
+      "fullyOpaque": 65506
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/1.png",
+      "sha256": "dd292e44732444169ce51831d43e1aa05435fc84df6474c41d81069800021a7e",
+      "bytes": 45143,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/2.png",
+      "sha256": "206ba6b83266af3bcc2658fab73172f08abb55a860855dde1673807e4f16fdbb",
+      "bytes": 53674,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/3.png",
+      "sha256": "d28a4c0620dabc5c7f2ce2cf0a21fce772b2645c60791808dee2272dd6a857b0",
+      "bytes": 55400,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/4.png",
+      "sha256": "a40f50d171d9b18d843a533be1c0c6e8c204bf59a0fcd1f9b62d9074f24e24d3",
+      "bytes": 49753,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/5.png",
+      "sha256": "97d97602cf9551a59d4ba100b54ca632938f87bc93f4c28c72e60ae6c5c3a37e",
+      "bytes": 55271,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/6.png",
+      "sha256": "a52d3c726eabb1c634d8b65313d0ad65da39d2ccff8ffbcf3fc233dba631ddcf",
+      "bytes": 57386,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/1/7.png",
+      "sha256": "4e15ddbd870815e96bbaed6c22133bfd3fbd44d4e7cc4c52862f468410123283",
+      "bytes": 59735,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/0.png",
+      "sha256": "1653ee9f7703ba97fc59de2025247b0cb834aaa47b461918b96fb000b06ffd75",
+      "bytes": 67641,
+      "fullyOpaque": 65504
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/1.png",
+      "sha256": "67ce89d0a970a2b1e62a3a4133d17a78e2e51f5b9e90c47284be6c0aba14624e",
+      "bytes": 46772,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/2.png",
+      "sha256": "2eaff99fb63d237f99323d95a926f7c93cd14697f212e4a9ab9ddd5b0dce267b",
+      "bytes": 57870,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/3.png",
+      "sha256": "37a4683f30dada0e14f7cbf8a5ec64791641a0bf00911020368cbfe198aaa10c",
+      "bytes": 57053,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/4.png",
+      "sha256": "2bb4a55dfface7d81912bf8f3b2d9cfe899a376484744ca5cf20fbe2325993f2",
+      "bytes": 56196,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/5.png",
+      "sha256": "6db5796156f4a629572205abedd905d16912b87aefa6708e4141ba0afb15901c",
+      "bytes": 58560,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/6.png",
+      "sha256": "5bd527a9ffb69ace6461c60f45435389b5b73db6a39f318e34ae323d5c6a4150",
+      "bytes": 57361,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/2/7.png",
+      "sha256": "bcd3552939928c864172ccf70c49b14b1fa2b53b363f2cc3578c278f4c5c34ca",
+      "bytes": 62458,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/0.png",
+      "sha256": "60efb5b2272f686b63826d05cd5795101e72db7835b31de6cf40facbd89b3113",
+      "bytes": 54270,
+      "fullyOpaque": 54643
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/1.png",
+      "sha256": "176415fece4d1b59ccef30563ce488b27e34e7044399c571f5a69cba7cfbd77d",
+      "bytes": 41619,
+      "fullyOpaque": 50643
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/2.png",
+      "sha256": "d2e1b0b651a7ea643b313f1d8c4a126412f337ab6e0b91f184e49de6601214a2",
+      "bytes": 43500,
+      "fullyOpaque": 51572
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/3.png",
+      "sha256": "bc33e8dbd817284750fe1c33be1fc4c8e2a76e006b3c9ee567721af0f50ff8c4",
+      "bytes": 45163,
+      "fullyOpaque": 56404
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/4.png",
+      "sha256": "e0c362ae34f95d3cb702f8ba9fa408f2f0ca7f1a5a755cfdacb3f42c757746ba",
+      "bytes": 32959,
+      "fullyOpaque": 52372
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/5.png",
+      "sha256": "7f1eb9d95bf65d0a7b6a46eb750447b7a234d0f0a621598155fb94b5c46c0e3c",
+      "bytes": 35801,
+      "fullyOpaque": 54522
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/6.png",
+      "sha256": "5f6231ec44a0974f9a55cd8384164c2fa5ef877c9fdb3b57841e7eb84293d441",
+      "bytes": 42698,
+      "fullyOpaque": 54885
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/default/default028mm/2/3/7.png",
+      "sha256": "88f7a5684425297a55f3041afc4388628a023e3b9978bd779aa720961a71d71f",
+      "bytes": 47585,
+      "fullyOpaque": 55735
+    }
+  ],
+  "files": {
+    "galileo-voyager-500m-low.webp": {
+      "sha256": "d84fc34828b49b030b93f4029cb9c68a1c77d2fa8646367415e2df3a70b65508",
+      "bytes": 300556,
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    "source-alpha-mask.webp": {
+      "sha256": "2d995e15ddaafebad73dbf4a0c44072726b554aac0350c5604a141400e42eac3",
+      "bytes": 4402,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    },
+    "galileo-voyager-500m-high.webp": {
+      "sha256": "838efc92eb935ab4081747be5449bfa3f60a23abd56e366e1456bea70216cce0",
+      "bytes": 1149330,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    }
+  }
+}

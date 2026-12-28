@@ -167,7 +167,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
    const load=()=>{if(!closed&&web&&target.value===web.bodyId&&wd.open&&wi&&wi.dataset.loaded!==web.bodyId){wi.src=webbImageUrl(web);wi.dataset.loaded=web.bodyId;}};wd.ontoggle=load;load();
   }
   const od=$('opal-neptune-reference'),oi=$('opal-neptune-map'),oc=$('opal-neptune-credits');if(od){od.hidden=b.id!=='neptune';if(b.id!=='neptune')od.open=false;if(oc)oc.href=OPAL_NEPTUNE_PROVENANCE_URL;const load=()=>{if(!closed&&target.value==='neptune'&&od.open&&oi&&!oi.dataset.loaded){oi.src=OPAL_NEPTUNE_MAP_URL;oi.dataset.loaded='true';}};od.ontoggle=load;load();}
-  $('source-reference').textContent=source.label+(['enceladus','ganymede','mars'].includes(b.id)?' · Outer view: '+(getSurfaceVisualSource?.(b.id)?.label||'No loaded historical surface map'):'');const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/'+(source.provenanceAsset||'horizons-centers-20261226-provenance.json'),import.meta.url).href;
+  $('source-reference').textContent=source.label+(['enceladus','ganymede','europa','mars'].includes(b.id)?' · Outer view: '+(getSurfaceVisualSource?.(b.id)?.label||'No loaded historical surface map'):'');const cc=$('centre-credits');cc.hidden=source.bodySource!=='dated-horizons';cc.href=new URL('../assets/astronomy/'+(source.provenanceAsset||'horizons-centers-20261226-provenance.json'),import.meta.url).href;
   $('info').textContent=b.planet ? [
    b.description,
    'Mean radius '+Math.round(b.radiusKm).toLocaleString('en-US')+' km',
@@ -245,7 +245,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
    :b.name+' · '+f.phase+' · '+Math.hypot(...f.velocity).toLocaleString('en-US',{maximumFractionDigits:6})+' game km/s'+(f.route?' · '+etaLabel(f.route.duration-f.route.t):'');
-  $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(['enceladus','ganymede','mars'].includes(selected.body.id)?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical surface map'):'');
+  $('range').textContent='Range '+selectedRangeLabel(selected.body,selected.range)+(selected.body.region?' · Survey region':' · Radius '+dist(selected.body.radiusKm));$('source-reference').textContent=gameCelestialSource(f,selected.body.id).label+(['enceladus','ganymede','europa','mars'].includes(selected.body.id)?' · Outer view: '+(getSurfaceVisualSource?.(selected.body.id)?.label||'No loaded historical surface map'):'');
   $('targets').textContent=rows.slice(0,4).map(x=>x.body.name+'  '+dist(x.range)).join('\n');
   drawRadar(ctx,rows,selected,f,now);
   raf=requestAnimationFrame(frame);

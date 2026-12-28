@@ -502,3 +502,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Focused native9/9 including existing atomic load and berth interaction tests, requested-vs-effective camera diagnostic.
 - [ ] Integrated full archive comparison and public ordinary original room visual/door/camera regression before publication.
 - [x] Full native archive900/858 pass/42 same historical failures; stale historical eager-room fixture strengthened and targeted exact actual path1/1 pass (859 effective,41 remaining). No new candidate failure.
+
+### 0.10.55.55 qualification (held)
+- [x] Actual official historical Europa exterior source, exact source-alpha/BOX and packaged source hash verification, existing dated centre/radius and visible-only stream disposal.
+- [x] Existing survey interior diagnostic restoration without actual state change; native source and return tests plus Earth/Moon map guard.
+- [ ] Integrated broad and actual public dated Europa exterior/local return verification after preceding .54. No physical phone benchmark.
+- [x] Whole native archive902/861 pass/41 same effective historical failures, no new candidate failure. Existing prior .55.54 live source-room visual/rest/camera regression passed.

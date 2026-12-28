@@ -117,3 +117,7 @@ Local gameplay only after existing dated Europa station-keeping authorization; n
 - NASA Europa facts and environment limits: https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/ and https://science.nasa.gov/mission/europa-clipper/mission-faq/
 - JPL satellite physical parameters (gravity game reference `GM / mean-radius²`): https://ssd.jpl.nasa.gov/sats/phys_par/
 - Exact source download URLs, original/source derivative SHA-256 and registrations: `europa/yelland-ridges/manifest.json`.
+
+#### Europa orbital historical imagery (separate from Yelland terrain)
+
+NASA/USGS Galileo–Voyager 500 m-posted historical global grayscale map, variable raw source resolution. NASA Trek WMTS downsampled to lossless 2048×1024 or 1024×512 only. Explicit missing-source mask and exact source alpha composite, including documented south polar gap below −83°, no painted fill, live weather/lighting, color or elevation claim. Existing Europa radius/center unchanged; illustrative game rotation/phase. Source metadata and full exact checksums: `europa/PROVENANCE-europa-v216.json`. Official USGS record https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m ; NASA Trek WMTS https://trek.nasa.gov/tiles/Europa/EQ/Europa_Voyager_GalileoSSI_global_mosaic_500m/1.0.0/WMTSCapabilities.xml ; USGS reuse/credits https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits.
