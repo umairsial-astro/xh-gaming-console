@@ -557,3 +557,4 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Warm source tube strips, color markers, interior fixture emission and shared window practical; warning/danger/emergency, reduced-motion, pause/recovery native tests.
 - [x] Exact updated source geometry/clearance and separately bounded cosmetic light overlays; actual native rotated explicit docking and original forward controls.
 - [ ] Final broad regression, exact public file and ordinary live gameplay review, hardware/mobile performance remains unverified.
+- [x] Combined broad main 896 and supplemental QA 59: effective 914/955, 41 prior failures, all four newly observed fixture issues re-tested successfully, no new unresolved cases. Local browser localhost refused; actual public browser remains pending.

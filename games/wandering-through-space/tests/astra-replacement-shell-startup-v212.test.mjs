@@ -70,8 +70,8 @@ test('replacement asset request failure is explicit, original discarded geometry
   assert.equal(ribbons.filter(([n])=>n.includes('Outer')).length,4);assert(ribbons.filter(([n])=>n.includes('Outer')).every(([,t])=>t===144));
   assert.equal(ribbons.filter(([n])=>n.includes('Roof_Seam')).length,6);assert(ribbons.filter(([n])=>n.includes('Roof_Seam')).every(([,t])=>t===64));
   const tri=root=>{let n=0;root.traverse(o=>{if(o.isMesh)n+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});return n;};
-  const retained=deck.getObjectByName('Astra exact retained source forebody'),compact=deck.getObjectByName('Astra compact central lower visual enclosure');assert(retained&&compact);assert.equal(tri(retained),320);assert.equal(tri(compact),542);
-  assert.equal(deck.userData.astra.triangles,121731-56-1255+4488+920+(4*144-2*108-2*12)+(6*64-6*12)+320+542);assert(!imports.some(oldGeometry));
+  const retained=deck.getObjectByName('Astra exact retained source forebody'),compact=deck.getObjectByName('Astra compact central lower visual enclosure');assert(retained&&compact);assert.equal(tri(retained),320);assert.equal(tri(compact),542+170);
+  const rear=deck.getObjectByName('Astra continuous aft bay surround'),lights=deck.getObjectByName('Astra source-mounted decorative light tubes and marker rings');assert(rear&&lights);assert.equal(tri(rear),170);assert.equal(tri(lights),1424);assert.equal(deck.userData.astra.triangles,121731-56-1255+4488+920+(4*144-2*108-2*12)+(6*64-6*12)+320+542+170+1424);assert(!imports.some(oldGeometry));
   disposeAstraCarrierDeck(deck);
  }finally{globalThis.fetch=fileFetch;T.BufferGeometry.prototype.dispose=dispose;}
 });
