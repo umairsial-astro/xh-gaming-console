@@ -613,4 +613,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.71 (local original astronaut gait/contact)
 - [x] Actual source 71-joint rig proved terrain datum wrongly selected stairs, dock foot probe invalid.
 - [x] Scoped real source surface/ramp classification, accepted signed ramp movement and measured foot target; 44.59m native route, ascent/descent/reverse/lateral/idle, unchanged original FPP/ordinary deck/orbital behavior and no state/collision mutations.
-- [ ] Root integration full native suite, approval and actual public gameplay/device verification.
+- [x] Root final full native 983/983 passed, 0 failed (367.529s), one initial obsolete exact source-order fixture corrected and separately passed 3/3.
+- [ ] Approval and actual public gameplay/device verification.
