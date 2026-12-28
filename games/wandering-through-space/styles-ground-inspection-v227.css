@@ -1,0 +1,40 @@
+/* Ground inspection only. Preserve orbital minimal cockpit composition. */
+#crash[data-ground-inspection] #world-hud .world-top-left{
+ padding:7px 9px!important;max-width:min(280px,33vw);background:#111417e8!important;border:1px solid #b1b8be55!important;border-radius:7px;gap:4px;box-shadow:0 3px 12px #0005;
+}
+#crash[data-ground-inspection] #world-hud :is(#coordinates,#weather-reading,#objective,#objective-distance):not([hidden]){display:block!important;white-space:normal;overflow-wrap:anywhere}
+#crash[data-ground-inspection] #world-hud #coordinates{color:#fff;font-size:12px;line-height:1.35;font-weight:720;font-variant-numeric:tabular-nums}
+#crash[data-ground-inspection] #world-hud #weather-reading{color:#c4c8cb;font-size:10px;line-height:1.2}
+#crash[data-ground-inspection] #world-hud .world-objective{display:flex!important;gap:6px;margin:1px 0;padding:4px 0 0;max-width:100%;border-top:1px solid #fff2}
+#crash[data-ground-inspection] #world-hud #objective{font-size:12px;color:#fff;line-height:1.2}
+#crash[data-ground-inspection] #world-hud #objective-distance{color:#f0cc98;font-size:11px;line-height:1.28}
+#crash[data-ground-inspection="pilot"][data-bridge-view="pilot"] #world-hud #flight-telemetry:not([hidden]){
+ display:grid!important;width:100%;max-width:100%;margin:1px 0 0;padding:5px 6px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;background:#22262a;border:1px solid #fff2;border-radius:5px;align-items:center;box-shadow:none
+}
+#crash[data-ground-inspection] #world-hud #flight-telemetry :is(#flight-tag,#flight-mode){font-size:10px;color:#e9e9e9;line-height:1.2}
+#crash[data-ground-inspection] #world-hud #flight-telemetry #flight-alt{font-size:17px;color:white;line-height:1.1}
+#crash[data-ground-inspection] #world-hud #flight-telemetry small:has(#flight-speed){grid-column:1/-1;display:block;font-size:10px;color:#bfc5c9}
+#crash[data-ground-inspection] #world-hud #flight-telemetry #flight-speed{display:inline;font-size:12px;margin-left:4px;color:white}
+#crash[data-ground-inspection] #world-hud #flight-telemetry small:has(#flight-energy){display:none!important}
+#crash[data-ground-inspection] #world-hud #flight-telemetry #mobile-view-control{grid-column:1/-1;min-height:40px;pointer-events:auto;margin:0}
+#crash[data-ground-inspection] #world-hud .world-map-box{display:flex!important;flex-direction:column;gap:5px;pointer-events:auto}
+#crash[data-ground-inspection] #world-hud .world-map-box #world-map{min-height:44px;pointer-events:auto}
+#crash[data-ground-inspection] #world-hud .world-map-box #mobile-view-control{min-height:44px;color:white;background:#171a1d;border:1px solid #8d969c;border-radius:5px;font:650 11px system-ui;pointer-events:auto;padding:6px}
+#crash[data-ground-inspection] #world-hud #world-controls:not([hidden]){display:block!important;max-width:min(520px,52vw);padding:4px 7px;border-radius:4px;background:#141719dd;white-space:normal;font-weight:550;line-height:1.3}
+#crash[data-ground-inspection="pilot"] #world-hud #world-interact:not([hidden]){min-height:44px;white-space:normal;text-align:center;max-width:min(260px,38vw);font-size:12px;line-height:1.2}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud .world-top-left{max-width:min(200px,31vw);padding:4px 6px!important;gap:2px;max-height:calc(100dvh - var(--ml-top) - var(--ml-bottom) - 128px)}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #coordinates{font-size:11px;line-height:1.2}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud :is(#weather-reading,#objective-distance){font-size:10px;line-height:1.18}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #objective{font-size:11px;line-height:1.15}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #flight-telemetry{grid-template-columns:minmax(0,1fr) auto;gap:2px 4px;padding:4px 5px}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #flight-telemetry #flight-alt{font-size:14px}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud .world-map-box .radar-ring{display:none!important}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #world-map{min-width:0;width:100%;height:44px}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #world-controls{bottom:calc(var(--ml-bottom) + 100px);max-width:min(250px,37vw);font-size:9px;padding:3px 5px;pointer-events:none}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection="pilot"] #world-hud #world-interact:not([hidden]){top:46%;max-width:min(210px,32vw);min-height:44px;font-size:10px;padding:5px 8px}
+}
+@media(orientation:landscape) and (max-height:330px){
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection="pilot"] #world-hud #world-interact:not([hidden]){top:35%}
+ html[data-mobile-landscape="true"] #crash[data-ground-inspection] #world-hud #world-controls{bottom:calc(var(--ml-bottom) + 96px);font-size:8px}
+}
