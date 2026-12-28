@@ -570,3 +570,4 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual rear-port ramp connects native floor and source terrain, source walking height and measured exterior perimeter route; hatch/lift interlocks.
 - [x] Local manual lift/translation/yaw, explicit near-pad return alignment and landing, existing source pilot ownership, no orbit/save mutation. Native desktop and emulated-mobile ordinary menu fixture, actual physical ramp roundtrip.
 - [ ] Final integrated full regression and actual public gameplay; no direct real spacecraft landing/full Mars or hardware FPS claim.
+- [x] Full native 966 checks initially 948 pass/18 fail; five new fixture failures corrected and individually retested, effective 953/966 with 13 existing failures, no new unresolved case. Local terrain source module gated to explicit Mars chapter. Actual real browser/mobile hardware remains pending.

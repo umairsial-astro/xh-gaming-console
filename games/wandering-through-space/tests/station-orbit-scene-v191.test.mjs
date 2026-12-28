@@ -11,7 +11,7 @@ test('unchanged Surveyor local view keeps its original world and artwork; indepe
 });
 test('actual top source gate and station frame ordering attach physical sky before first visible draw; Astra uses no manual preview dependency',async()=>{
  const read=name=>readFile(new URL('../src/'+name,import.meta.url),'utf8'),[top,core,carrier,pilot]=await Promise.all(['surface-world-mobile-controls-v149.mjs','surface-world-core-mars-v125.mjs','carrier-art-dock-clearance-v141.mjs','astra-pilot-art-v127.mjs'].map(read));
- assert.match(top,/const result=super\.cameraFrame\(t,input\);frameStationWorld\(this\)/);
+ assert.match(top,/const result=super\.cameraFrame\(t,input\);if\(astraGroundChapter\(this\.m\)\)this\.frameGroundChapter\(\);else frameStationWorld\(this\)/);
  assert.match(core,/this\.cameraFrame\(\);this\.stage\.draw\(this\.activeScene\(\),this\.camera/);
  assert.match(carrier,/const bg=makeStationOrbitScene\(\)/);assert(!carrier.includes('makeLocalOrbitView'));
  assert.match(pilot,/const space=makeStationOrbitScene\(\)/);assert(!pilot.includes('frameManualSpace'));assert(!pilot.includes('world.spaceView'));
