@@ -31,9 +31,9 @@ test('docked Surveyor actual hatch entry, on-foot and seated accessibility, then
  assert(s.stairs>.99);Object.assign(s,{x:C.CARRIER_TRAVEL.stairX,z:1.61});
  assert(C.canWalkCarrier(s,s.x,s.z));assert.equal(C.carrierTarget(w.m),'enter-surveyor');assert(C.carrierAction(w.m).ok);assert.equal(s.mode,'ship-cabin');assert(!s.seated);assert.equal(C.carrierTarget(w.m),'leave-surveyor');
  let before=JSON.stringify(w.m);w.updateHUD();assert.equal(JSON.stringify(w.m),before);
- assert.equal($('world-host').attrs['aria-label'],'Walkable docked Surveyor · Airlock / service passage; WASD or joystick moves, drag to look, E for nearby doors and hatch, M opens carrier plan.');
- assert.equal($('world-interact').attrs['aria-label'],'Cross hatch to stair landing');assert.equal($('world-map').attrs['aria-label'],'Expand Astra carrier floor plan');assert.match($('world-controls').textContent,/WASD walk/);
+ assert.equal($('world-host').attrs['aria-label'],'Walkable docked Surveyor · Airlock / service passage; WASD or joystick moves, drag to look, E for nearby doors and hatch, M opens Surveyor cabin plan.');
+ assert.equal($('world-interact').attrs['aria-label'],'Cross hatch to stair landing');assert.equal($('world-map').attrs['aria-label'],'Expand Surveyor cabin floor plan');assert.match($('world-controls').textContent,/WASD walk/);
  const cabin={x:s.cabinX,z:s.cabinZ};s.seated=true;before=JSON.stringify(w.m);w.updateHUD();assert.equal(JSON.stringify(w.m),before);assert.equal($('world-host').attrs['aria-label'],'Docked Surveyor · Pilot seat; E or movement leaves the seat, drag to look, Escape pauses.');assert.match($('world-controls').textContent,/E leave pilot seat/);
- s.seated=false;s.cabinX=cabin.x;s.cabinZ=cabin.z;assert(C.carrierAction(w.m,'leave-surveyor').ok);assert.equal(s.mode,'carrier');before=JSON.stringify(w.m);w.updateHUD();assert.equal(JSON.stringify(w.m),before);assert.match($('world-host').attrs['aria-label'],/^Walkable Astra · Surveyor staircase/);assert.equal($('world-interact').attrs['aria-label'],'Enter Surveyor cabin');
+ s.seated=false;s.cabinX=cabin.x;s.cabinZ=cabin.z;assert(C.carrierAction(w.m,'leave-surveyor').ok);assert.equal(s.mode,'carrier');before=JSON.stringify(w.m);w.updateHUD();assert.equal(JSON.stringify(w.m),before);assert.match($('world-host').attrs['aria-label'],/^Walkable Astra · Surveyor staircase/);assert.equal($('world-interact').attrs['aria-label'],'Enter Surveyor cabin');assert.equal($('world-map').attrs['aria-label'],'Expand Astra carrier floor plan');
 });
 }
