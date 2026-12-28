@@ -152,9 +152,24 @@ test('Actual owner-authorized garage launch, hovercar travel and turn, source in
  const m=flightMission();m.manualSpace.positionM=astraApproach(m);m.spaceTravel.phase='orbit';m.spaceTravel.altitudeM=m.manualSpace.positionM[1];syncVehicleOwner(m);assert(beginCarrierDock(m).ok);assert(authorizeVehicleDock(m));for(let i=0;i<400;i++)stepCarrierVisit(m,{},1/60);assert(carrierAction(m,'leave-seat').ok);
  Object.assign(m.carrierVisit,{mode:'carrier',x:-30.2,z:7.2});syncVehicleOwner(m);assert.equal(carrierTarget(m),'board-hovercar');
  const {cfg,pack,audio}=await activePack(m);assert(carrierAction(m,'board-hovercar').ok);syncVehicleOwner(m);assert.equal(m.vehicleControl.owner,'hovercar');
- const dt=1/60;let sample=null;
- async function run(input={},ready=true){const before=hoverAudioPosition(m);if(ready)stepCarrierVisit(m,input,dt);syncVehicleOwner(m);sample=ready?hoverAudioMotion(before,hoverAudioPosition(m),dt):null;audio.update(dt,{inside:true,hoverSourceReady:ready,hoverMotion:sample,flightControl:input,weather:vacuum});await tick();}
- for(let i=0;i<90;i++)await run();assert(ids(pack).includes(loop));assert.equal(pack.calls.filter(x=>x.id===loop).length,1);assert(ids(pack).includes('suit-breath-calm'));
+ const dt=1/60;let sample=null;let launchHolds=0,launchRestarts=0,launchWait=false;
+ async function run(input={},ready=true){
+  const before=hoverAudioPosition(m),priorT=m.carrierVisit.t,wasActive=ids(pack).includes(loop),starts=pack.calls.filter(x=>x.id===loop).length;
+  if(ready)stepCarrierVisit(m,input,dt);syncVehicleOwner(m);const after=hoverAudioPosition(m);sample=ready?hoverAudioMotion(before,after,dt):null;
+  const opts={inside:true,hoverSourceReady:ready,hoverMotion:sample,flightControl:input,weather:vacuum};audio.update(dt,opts);await tick();
+  const count=ids(pack).filter(id=>id===loop).length,demand=hoverMachineryDemand(m,opts),expected=cfg.sound&&cfg.masterVolume>0&&demand>0;
+  assert.equal(count,expected?1:0,'one internal loop only for actual accepted, source-ready motion');
+  assert.equal(pack.calls.filter(x=>x.id===loop).length-starts,expected&&!wasActive?1:0,'never restart a continuously active voice');
+  assert(!ids(pack).some(x=>['mars-wind','dust-hull-contact','cabin-ventilation','rover-cabin-drive'].includes(x)),'no exterior or unrelated ambience even during a transition');
+  // Outer shutter now genuinely holds the vehicle at a stationary safe point.
+  // A continuous launch may therefore contain two distinct movement intervals.
+  if(ready&&before?.mode==='hover-launch'&&after?.mode==='hover-launch'){
+   const door=m.carrierVisit.outerDoorProgress.garage;
+   if(sample?.linear===0&&sample?.angular===0){launchWait=true;launchHolds++;assert.deepEqual(before,after);assert.equal(m.carrierVisit.t,priorT);assert(door<.99999);assert.equal(count,0);}
+   else if(launchWait){launchWait=false;launchRestarts++;assert(door>=.99999,'restart only after actual outer shutter clearance');assert(demand>0);assert.equal(count,1);assert.equal(pack.calls.filter(x=>x.id===loop).length-starts,1);}
+  }
+ }
+ for(let i=0;i<90;i++)await run();assert(ids(pack).includes(loop));assert(launchHolds>0);assert.equal(launchRestarts,1);assert.equal(pack.calls.filter(x=>x.id===loop).length,1+launchRestarts);assert(ids(pack).includes('suit-breath-calm'));
  for(let i=0;i<100;i++)await run();assert.equal(m.carrierVisit.mode,'hover-flight');await run();assert(!ids(pack).includes(loop));
  const before=hoverAudioPosition(m);for(let i=0;i<12;i++)await run({forward:1,jump:true});assert(m.carrierVisit.hover.y>before.y);assert(ids(pack).includes(loop));assert(hoverMachineryDemand(m,{hoverSourceReady:true,hoverMotion:sample})>0);
  await run({forward:1},false);assert(!ids(pack).includes(loop));const still=hoverAudioPosition(m);await run({forward:1},false);assert.deepEqual(hoverAudioPosition(m),still);
