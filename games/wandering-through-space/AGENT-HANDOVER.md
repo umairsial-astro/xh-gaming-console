@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
-- Last heartbeat (UTC): 2026-12-28T17:17:06.758Z
+- Status: ACTIVE — owner approved .66; exact main updated, public Pages and ordinary gameplay verification pending.
+- Last heartbeat (UTC): 2026-12-28T17:24:25.997Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:47:06.758Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:54:25.997Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -91,3 +91,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T17:12:39.465Z | Dot | Isolated next .68 candidate `wts-gale-expanded-walk-05568` / `96f2b27f55a729d78832821c51882c8d6ebfc3bd`, 12 exact changed paths vs native-qualified .67, main untouched. Existing measured Gale crop now supports crew-only 800×800m square (±400 vs ±110), unchanged hull/ramp, pilot ±40m and source geometry. Actual root native 321,602 finite height samples and 1,768 render/collision rays across both source LODs; full 3,671.035m continuous walk and 151,905 fixed ticks EACH, source step height <.011m, far actual save/load and exact same ramp re-entry, permanent hull exclusion and owner preserved. Native ship/crew map label correct, equal X/Z metre scale, 100m crew/25m pilot, actual ramp spec and straight-line distance; cached terrain sample count 2304 and no ongoing resampling. Native targeted 4/4 + actual UI 3/3 + full opt-in walk 4/4. Expanded saves outside previous bounds require .68+, older saved data remains valid. Full native suite running. No new live release; .65 current, .66 awaiting owner decision, .67 exact native qualified separately. No invented or fully simulated Mars.
 
 - 2026-12-28T17:17:06.758Z | Dot heartbeat | .68 expanded measured Gale crew walk/map exact native-qualified future candidate `wts-gale-expanded-walk-05568` / `13c877c3667f3218950089a8650832c3742ec679`, 12 exact changed paths vs qualified .67; combined full native **979/979 pass, 0 fail** (276.308s), expanded route/source/cache/UI evidence as prior record. User approval/public gameplay and physical device verification still pending, expanded newer saves require .68+. Main remains .65; .66 owner decision pending, .67 independently native-qualified. New isolated inquiry: actual local Gale map waypoint click/clear behavior and context integrity; no frozen branch changes or publication.
+
+- 2026-12-28T17:24:25.997Z | Dot | Owner explicitly approved .66 only. Exact leased non-force update main `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c` successful, previous `d591f76596048fed1480776604648cfb01871ea8`. Public first check still served .65 index/module, new CSS 404: Pages propagation pending, do not call .66 live yet. Ordinary actual game HUD verification delegated after exact hashes match. Future .67/.68 and local marker work not approved or published.
