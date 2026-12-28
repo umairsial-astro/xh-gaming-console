@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .69 owner-approved public files verified; ordinary gameplay retest underway.
-- Last heartbeat (UTC): 2026-12-28T18:49:43.772Z
+- Status: ACTIVE — .69 owner-approved fully verified live; cumulative .75 native-qualified, separately unapproved.
+- Last heartbeat (UTC): 2026-12-28T19:02:12.531Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T19:19:43.772Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T19:32:12.531Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Live release / verification
 - Known live release: 0.10.55.69; main commit `17e61245c695c8d96be9c6820691dfed6600c20a`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.69&check=1849
-- Exact .69 Pages workflow 52361661437 success, 9/9 changed public runtime, entry and CSS hashes match. Owner received link. Actual ordinary browser .69 gameplay/markers/horizon/return pending; prior .66 ordinary flight/landing/ramp fully verified. No phone FPS or final-game claim.
-- Broad test comparison: unchanged .66 runtime requalified 968/968 after test-only modernization; .69 cumulative native 980/980, .70 effective 982/982, .71 full 983/983 and .72 full 984/984, zero failures. Newer candidates not public or physical-device verified.
+- Exact .69 Pages workflow 52361661437 success, 9/9 changed public runtime/entry/CSS hashes match. Ordinary .69 pilot markers/Atlas/manual 24.8m lift/return exact pad and crew walk beyond old 110m limit, crew markers/physical return/retract all actually passed. User received result, no save/settings changed. No phone hardware FPS or final-game claim.
+- Broad native: .69 full980/980; .73 985/985; .74 986/986; cumulative future .75 987/987. Newer candidates not approved/public/device verified.
 - Exterior enclosure/light corrections .63 and daylight source-based inspection .65 are live; still no final polished/full-game claim.
 
 ## Next work, in priority order
@@ -113,3 +113,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T18:48:13.217Z | Dot | Owner explicitly approved exact .69 only. Fresh main `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`, handover lease and .69 exact branch verified. Main non-force leased update to `17e61245c695c8d96be9c6820691dfed6600c20a` succeeded: 13 commits ahead, 0 behind and all 39 changed paths solely game folder; no .70+ publication. Public version still needs exact Pages asset and normal gameplay verification. Existing .66 last confirmed playable until propagation.
 
 - 2026-12-28T18:49:43.772Z | Dot | Owner-approved .69 exact public source verified: workflow52361661437 successful, all 9 changed runtime/index/styles hashes match (index 720f9339742f92a67c751dbf73640d908edb4cb8, marker85fc81a7f6fb5dc81a1741b8d1c2a38329f419e6). Owner received direct live link at18:49. Actual ordinary pilot/marker/flight/crew ground map/ramp QA in separate tab pending. .70–.75 not approved or live. Prior .66 user-saved state untouched, newly saved expanded .68+ positions not readable by old runtime.
+
+- 2026-12-28T19:02:12.531Z | Dot heartbeat | Full exact public .69 ordinary pilot/crew QA PASS: M tap X30.18 Z−11.98/typed−25,+10/clear, real source atlas and exact local state, W lift24.8m, manual X10.90 then return/align/S exact pad. Fresh bridge→three physical hatches→rear ramp→actual measured X−125.05 (beyond prior ±110), 800×800 chart, crew tap−222.34/+101.48 and typed−395/+395 reference only, clear, map freeze, physical W back to DECK−34.40/Z−4.56, E seal. Life support100, no console warnings/errors, no user save/settings; live actual distant relief source displayed explicitly visual-only. User informed both. Current main .69 exact `17e61245c695c8d96be9c6820691dfed6600c20a`. Future .73 exact native985/985, .74 986/986, cumulative .75 `wts-gale-crew-model-05575`/`ebabb63b8d547e3f4eb2538d4b740992048f2d02` tree `2969dadc7d2bb28cf091ed7a4ba8e307b1000d14`, exact8 changed paths vs .74 verified, full native987/987 (349.179s). Actual stale crew readout corrected10:30→10:34 in native accepted 600 ticks; no outdoor frames/fetches/sky/horizon during crew update, explicitly external representative model, return/pause/map preserved. Later candidates .70–.75 remain unapproved/unpublished. Next measured source feasibility for broader local pilot inspection area, only justified game-level clearance and source bounds; no real-world flight claims or arbitrary unsafe change.
