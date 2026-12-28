@@ -4,6 +4,7 @@ import {activeGroundFrame,activeGroundCoordinates,groundFrameRevision} from './m
 import {applySourceReflectance,localUVPhase,attachMarsTerrainBlend,applyMarsSurfaceMaps,SOURCE_SURFACE_PROVENANCE} from './mars-surface-material-v134.mjs';
 import {createCTXStreamer,ctxMosaicUV} from './mars-ctx-stream-v129.mjs';
 import {galeCoordinates} from './gale-measured-terrain-v118.mjs';
+import {GALE_CTX_EDGE,galeOpticalXY,galeOpticalEdge,galeCTXUV,galeCTXWeight,galeAtlasWeight,galeOpticalBounds} from './mars-gale-optical-frame-v245.mjs';
 import {atlasUV,GALE_ATLAS} from './mars-orbit-detail-v123.mjs';
 import {galeCoverage,galeMacroBrightness} from './gale-ortho-detail-v118.mjs';
 import {installAstraGeology} from './astra-geology-precision-v134.mjs';
@@ -16,14 +17,15 @@ import {ENV,terrainHeight,rawTerrain,SITES} from './surface-physics-core-mars-v1
 import {texturedMaterial,hash} from './surface-art-v07.mjs';
 export {fitHand,configureSurfaceLighting} from './surface-art-v07.mjs';
 export const MARDI_TILE_METRES=.448; // 896 source pixels × NASA 0.5mm image scale; effective optical detail is coarser.
-const CTX_EDGE=11856,OLD_EXTENT=11400;
+const CTX_EDGE=GALE_CTX_EDGE,OLD_EXTENT=11400;
 const C=REGION.tileM,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const low=new T.Color(0xb6aa91),high=new T.Color(0xe4d9bf),slopeColor=new T.Color(0xad987b);
-// Geographic containment is identical after rebase; only the old native CTX UVs
-// require the original chart. Whole tile must fit source coverage, not its centre.
+// Registered coverage and UV use native Gale coordinates in every chart.
+// Whole tile must fit source coverage, not its centre.
 export function selectMappedTerrainSource(bounds){
- const [l,t,r,b]=bounds,edge=Math.max(...bounds.map(Math.abs));
- if(!activeGroundFrame()&&edge<=CTX_EDGE)return edge>608?'ctx':false;
+ const [l,t,r,b]=bounds,remote=!!activeGroundFrame(),edge=galeOpticalBounds(bounds,activeGroundCoordinates,remote);
+ if(edge<=CTX_EDGE&&edge>608)return 'ctx';
+ if(!remote&&edge<=608)return false;
  const points=[[l,t],[l,b],[r,t],[r,b],[(l+r)/2,(t+b)/2]],a=GALE_ATLAS;
  return points.every(([x,z])=>{const q=activeGroundCoordinates(x,z);return Math.min(q.longitudeDeg-a.west,a.east-q.longitudeDeg,q.latitudeDeg-a.south,a.north-q.latitudeDeg)>.05;})?'atlas':'global';
 }
@@ -35,8 +37,8 @@ export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=fals
  // triangles. No duplicate vertical skirts, coplanar cracks or edge snapping.
  const base=new T.PlaneGeometry(size,size,segments,segments);base.rotateX(-Math.PI/2);const source=base.attributes.position,ids=base.index.array;
  const positions=[],uvs=[],rockUV=[],mixes=[],normals=[],colors=[],indices=[],vertex=new Map(),n=new T.Vector3(),col=new T.Color();
- const x0=ix*size,z0=iz*size,centerGeo=mapped==='global'?activeGroundCoordinates(x0+size/2,z0+size/2):null;
- function add(x,z,y){const key=x.toFixed(6)+':'+z.toFixed(6);if(vertex.has(key))return vertex.get(key);if(y===undefined)y=terrainHeight(x,z);const i=positions.length/3;vertex.set(key,i);positions.push(chunkLocal?x-x0:x,y,chunkLocal?z-z0:z);if(chunkLocal)uvs.push(...localUVPhase(x,z,x0,z0,MARDI_TILE_METRES));else uvs.push(x/MARDI_TILE_METRES,z/MARDI_TILE_METRES);if(mapped==='atlas'){const geo=activeGroundCoordinates(x,z),q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);rockUV.push(q.u,q.v);}else if(mapped==='global'){const geo=activeGroundCoordinates(x,z),dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;rockUV.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}else if(mapped)rockUV.push((x+12017.01875570187)/(14031.432304344808+12017.01875570187),1-(z+12179.098006741804)/(13869.353053304874+12179.098006741804));else rockUV.push((x*.72+z*.45)/8-(chunkLocal?Math.floor((x0*.72+z0*.45)/8):0),y/3.4+.014*(x-z)-(chunkLocal?Math.floor(.014*(x0-z0)):0));const dx=(terrainHeight(x-.3,z)-terrainHeight(x+.3,z))/.6,dz=(terrainHeight(x,z-.3)-terrainHeight(x,z+.3))/.6;n.set(dx,1,dz).normalize();normals.push(n.x,n.y,n.z);const w=rockMix(n.y,x,z);const d=Math.max(Math.abs(x),Math.abs(z));mixes.push(mapped==='global'?.82:mapped==='atlas'?.82*smooth((d-CTX_EDGE)/1000):mapped?.78*smooth((d-608)/180)*smooth((CTX_EDGE-d)/456):w);const coverage=activeGroundFrame()?0:galeCoverage(x,z),tone=mapped?.5:terrainTone(x,z)*(1-coverage)+.5*coverage;col.copy(low).lerp(high,tone).lerp(slopeColor,w*.26).multiplyScalar(activeGroundFrame()?1:galeMacroBrightness(x,z));applySourceReflectance(col,x,z,!!mapped);colors.push(col.r,col.g,col.b);return i;}
+ const x0=ix*size,z0=iz*size,remote=!!activeGroundFrame(),regional=!!mapped&&mapped!=='atlas'&&mapped!=='global',centerGeo=mapped==='global'?activeGroundCoordinates(x0+size/2,z0+size/2):null;
+ function add(x,z,y){const key=x.toFixed(6)+':'+z.toFixed(6);if(vertex.has(key))return vertex.get(key);if(y===undefined)y=terrainHeight(x,z);const i=positions.length/3;vertex.set(key,i);positions.push(chunkLocal?x-x0:x,y,chunkLocal?z-z0:z);if(chunkLocal)uvs.push(...localUVPhase(x,z,x0,z0,MARDI_TILE_METRES));else uvs.push(x/MARDI_TILE_METRES,z/MARDI_TILE_METRES);const geo=mapped==='atlas'||mapped==='global'||(regional&&remote)?activeGroundCoordinates(x,z):null,sourceXY=mapped==='atlas'||regional?galeOpticalXY(x,z,geo,remote):null;if(mapped==='atlas'){const q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);rockUV.push(q.u,q.v);}else if(mapped==='global'){const dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;rockUV.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}else if(regional)rockUV.push(...galeCTXUV(sourceXY));else rockUV.push((x*.72+z*.45)/8-(chunkLocal?Math.floor((x0*.72+z0*.45)/8):0),y/3.4+.014*(x-z)-(chunkLocal?Math.floor(.014*(x0-z0)):0));const dx=(terrainHeight(x-.3,z)-terrainHeight(x+.3,z))/.6,dz=(terrainHeight(x,z-.3)-terrainHeight(x,z+.3))/.6;n.set(dx,1,dz).normalize();normals.push(n.x,n.y,n.z);const w=rockMix(n.y,x,z);const d=sourceXY?galeOpticalEdge(sourceXY):Math.max(Math.abs(x),Math.abs(z));mixes.push(mapped==='global'?.82:mapped==='atlas'?galeAtlasWeight(d):regional?galeCTXWeight(d):w);const coverage=activeGroundFrame()?0:galeCoverage(x,z),tone=mapped?.5:terrainTone(x,z)*(1-coverage)+.5*coverage;col.copy(low).lerp(high,tone).lerp(slopeColor,w*.26).multiplyScalar(activeGroundFrame()?1:galeMacroBrightness(x,z));applySourceReflectance(col,x,z,!!mapped);colors.push(col.r,col.g,col.b);return i;}
  const points=[];for(let i=0;i<source.count;i++){const x=source.getX(i)+(ix+.5)*size,z=source.getZ(i)+(iz+.5)*size;points.push([x,z]);add(x,z);}
  const edge=(a,b)=>{const [ax,az]=points[a],[bx,bz]=points[b],outer=(Math.abs(ax-x0)<1e-6&&Math.abs(bx-x0)<1e-6)||(Math.abs(ax-x0-size)<1e-6&&Math.abs(bx-x0-size)<1e-6)||(Math.abs(az-z0)<1e-6&&Math.abs(bz-z0)<1e-6)||(Math.abs(az-z0-size)<1e-6&&Math.abs(bz-z0-size)<1e-6);const v=[a];if(outer&&segments<edgeSegments){const n=edgeSegments/segments;for(let j=1;j<n;j++)v.push(add(ax+(bx-ax)*j/n,az+(bz-az)*j/n));}return v;};
  for(let i=0;i<ids.length;i+=3){const a=ids[i],b=ids[i+1],c=ids[i+2];if(segments===edgeSegments){indices.push(a,b,c);continue;}const poly=[...edge(a,b),...edge(b,c),...edge(c,a)];if(poly.length===3){indices.push(a,b,c);continue;}const x=(points[a][0]+points[b][0]+points[c][0])/3,z=(points[a][1]+points[b][1]+points[c][1])/3,y=(positions[a*3+1]+positions[b*3+1]+positions[c*3+1])/3,mid=add(x,z,y);for(let j=0;j<poly.length;j++)indices.push(mid,poly[j],poly[(j+1)%poly.length]);}
@@ -68,7 +70,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  remote:()=>!!activeGroundFrame(),extent:ENV.extentM,quality,software,
  seamMaterialFor(bounds){const mapped=selectMappedTerrainSource(bounds);if(mapped==='ctx')requestMapped();else if(mapped==='atlas')requestAtlas();else if(mapped==='global')requestGlobal();return {mapped,material:mapped==='ctx'?mappedMat:mapped==='atlas'?atlasMat:mapped==='global'?globalMat:mat};},
  materialFor(bounds){
-   if(!activeGroundFrame()&&Math.max(...bounds.map(Math.abs))<=CTX_EDGE){requestMapped();return {material:mappedMat,mapped:'ctx'};}
+   if(galeOpticalBounds(bounds,activeGroundCoordinates,!!activeGroundFrame())<=CTX_EDGE){requestMapped();return {material:mappedMat,mapped:'ctx'};}
    const [l,t,r,b]=bounds,points=[[l,t],[l,b],[r,t],[r,b],[(l+r)/2,(t+b)/2]];
    const inside=points.every(([x,z])=>{const q=activeGroundCoordinates(x,z),a=GALE_ATLAS;return Math.min(q.longitudeDeg-a.west,a.east-q.longitudeDeg,q.latitudeDeg-a.south,a.north-q.latitudeDeg)>.05;});
    if(inside){requestAtlas();return {material:atlasMat,mapped:'atlas'};}

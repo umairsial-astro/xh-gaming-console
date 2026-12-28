@@ -706,3 +706,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual interactive profile-only options exhibit, slow opt-in replay/native range/step/hidden pause/teardown, no raw eager data, no current phase, fake 3D or new destination; actual source and previous guide focused7/7.
 - [x] Exact cumulative native1003/1003 passed, 0 failed (330.313s).
 - [ ] Explicit public approval and actual phone browser verification.
+
+### 0.10.55.87 (registered Gale optical source geography across rebases)
+- [x] Actual source coverage established from registered CTX/manifest and measured MOLA; protect honest source resolution.
+- [x] Rebased optical selection/UV/fade corrected, exact home geometry and native seam matches, remote/global paths/landing/EVA/lazy loading unchanged, root6/6.
+- [ ] Exact cumulative native regression and approved public gameplay/device verification.

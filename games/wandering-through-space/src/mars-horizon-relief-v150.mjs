@@ -4,6 +4,7 @@
 // distant-only tangent-plane projection and never changes collision elevations.
 import * as T from '../vendor/three/three.module.min.js';
 import {atlasUV} from './mars-orbit-detail-v123.mjs';
+import {galeOpticalXY,galeOpticalEdge,galeCTXUV,galeCTXWeight,galeAtlasWeight} from './mars-gale-optical-frame-v245.mjs';
 import {terrainTone} from './regional-geology-v091.mjs';
 import {galeCoverage,galeMacroBrightness} from './gale-ortho-detail-v118.mjs';
 import {applySourceReflectance,localUVPhase,attachMarsTerrainBlend} from './mars-surface-material-v134.mjs';
@@ -49,12 +50,13 @@ function ringMesh(inner,outer,nInner,nOuter,original,{heightAt,coordinateAt,mate
   const y=heightAt(x,z)-curvatureDrop(x,z,cx,cz,original),j=positions.length/3;cache.set(k,j);positions.push(x-cx,y-cy,z-cz);
   const h=(seamStage==='out'||seamStage==='match')&&radialFromInner(x,z,inner)<.00001?.3:Math.max(.3,Math.min(spacing*.35,150)),dx=(heightAt(x-h,z)-heightAt(x+h,z))/(2*h),dz=(heightAt(x,z-h)-heightAt(x,z+h))/(2*h),inv=1/Math.hypot(dx,1,dz);normals.push(dx*inv,inv,dz*inv);
   uvs.push(...localUVPhase(x,z,cx,cz,.448));
-  if(mapped==='atlas'){const geo=coordinateAt(x,z),q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);uv2.push(q.u,q.v);}
-  else if(mapped==='global'){const geo=coordinateAt(x,z),dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;uv2.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}
-  else if(mapped==='ctx'){uv2.push((x+12017.01875570187)/(14031.432304344808+12017.01875570187),1-(z+12179.098006741804)/(13869.353053304874+12179.098006741804));}
+  const geo=mapped==='atlas'||mapped==='global'||(mapped==='ctx'&&remote)?coordinateAt(x,z):null,sourceXY=mapped==='atlas'||mapped==='ctx'?galeOpticalXY(x,z,geo,remote):null;
+  if(mapped==='atlas'){const q=atlasUV((geo.longitudeDeg+180)/360,(geo.latitudeDeg+90)/180);uv2.push(q.u,q.v);}
+  else if(mapped==='global'){const dl=((geo.longitudeDeg-centerGeo.longitudeDeg+180)%360+360)%360-180;uv2.push((centerGeo.longitudeDeg+dl+180)/360,(geo.latitudeDeg+90)/180);}
+  else if(mapped==='ctx'){uv2.push(...galeCTXUV(sourceXY));}
   else uv2.push((x*.72+z*.45)/8-Math.floor((cx*.72+cz*.45)/8),y/3.4+.014*(x-z)-Math.floor(.014*(cx-cz)));
-  const w=colorAt(col,x,z,inv,mapped,remote),d=Math.max(Math.abs(x),Math.abs(z));
-  let weight=mapped==='global'?.82:mapped==='atlas'?.82*smooth(11856,12856,d):mapped==='ctx'?.78*smooth(608,788,d)*smooth(0,456,11856-d):w;
+  const w=colorAt(col,x,z,inv,mapped,remote),d=sourceXY?galeOpticalEdge(sourceXY):Math.max(Math.abs(x),Math.abs(z));
+  let weight=mapped==='global'?.82:mapped==='atlas'?galeAtlasWeight(d):mapped==='ctx'?galeCTXWeight(d):w;
   if(seamStage==='out'){
    // At the real streamed tile edge all optical attributes match the
    // neighboring material; at the outer edge all source groups fade to
