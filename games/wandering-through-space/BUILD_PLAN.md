@@ -694,3 +694,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Full native grid +10k interpolation hashes identical, actual fresh/long carrier no decode, native Surveyor recovery/remote landing/EVA/relaunch and Gale day/night parity, root4/4.
 - [x] Exact cumulative native1000/1000 passed, 0 failed (350.059s).
 - [ ] Approved actual public verification; no claimed network or hardware speedup.
+
+### 0.10.55.85 (truthful Surveyor manual atmospheric-flight HUD)
+- [x] Actual ordinary .76 physical boarding, explicit undock, manual source descent/landing and relaunch/ascent; dock return not claimed.
+- [x] Actual incorrect direction wording reproduced, narrow copy-only neutral phase and symmetric vertical controls. Preserve source state, owner, altitude, fuel/reserve, emergency and landing behavior.
+- [ ] Full exact cumulative native and approved public verification.
