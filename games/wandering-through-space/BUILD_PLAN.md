@@ -596,3 +596,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native chart marker scale at 540×360, 667×375, 320×520; close pilot extent unchanged, actual dock/crew map context, no mutation on map open/close. Native targeted4/4 plus 3/3 UI, opt-in full route4/4.
 - [x] Combined full native regression: 979/979 passed, 0 failed (276.308s).
 - [ ] Approved publication, actual public gameplay, computed mobile layout and device performance.
+
+### 0.10.55.69 (local map reference candidate)
+- [x] Reproduced stale local map controls and context on actual live .66, then native actual .68 class; no normal waypoint mutation found, legacy controls misleading/no-op.
+- [x] Native actual touch and desktop map marker set/clear, rejects unsafe/margins/drag, separate pilot/crew save/old-save validation, exact map rendering/scale/source and no changes to actual mission route/owner. Atlas active/back lifecycle and native deck restoration pass (not actual atlas rendering). Local E notice and warning corrected.
+- [ ] Combined full native regression and approved public gameplay/device verification.
