@@ -663,3 +663,4 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Existing compact exterior slot now renders actual game context and source marks, no second UI, no false local map. Fine-pointer desktop only; compact update coalesced, mobile/FPP/local/atlas untouched.
 - [x] Existing Proxima b/d game map markers clearly illustrative, official 2025 fit data and uncertainties, c not shown; source reference and game catalogue preserved. Root focused 5/5 native passed.
 - [ ] Full native regression and approved actual public verification.
+- [x] Two full runs 990/991, sole stale .78 fixture version corrected to actual .79 exact import-map target; independently reran original full map route assertion 1/1. Cumulative .80 full exact run pending.
