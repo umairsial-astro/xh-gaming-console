@@ -682,3 +682,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root actual native .81 differential and crew return2/2, exact changed-only source revision.
 - [x] Full exact cumulative native998/998 passed, 0 failed (335.992s).
 - [ ] Explicit approved public verification.
+
+### 0.10.55.83 (historical observed compact-object exhibit)
+- [x] Official 2017 EHT emission image exact source, source/uncertainty attribution, non-3D/not-live/not-destination label, original cinematic and model untouched.
+- [x] Exact image/hash/color/orientation and three native viewport fit; selection-only lifecycle, source failure/abort disposal and existing actual Webb guide regressions.
+- [ ] Full exact cumulative regression and approved actual public verification.

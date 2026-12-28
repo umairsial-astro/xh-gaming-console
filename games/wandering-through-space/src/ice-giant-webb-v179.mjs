@@ -29,3 +29,22 @@ export function frameWebbIceGiantPlate(model,camera,aspect,zoom=1){
  const h=model.userData.observation.height/model.userData.observation.width,t=Math.tan(T.MathUtils.degToRad(camera.fov/2)),a=Math.max(.25,aspect||1),d=Math.max(1/(t*a),h/t)*1.1*Math.max(.42,Math.min(2.2,zoom));
  camera.aspect=a;camera.up.set(0,1,0);camera.position.set(0,0,d);camera.lookAt(0,0,0);camera.near=.01;camera.far=Math.max(30,d*6);camera.updateProjectionMatrix();camera.updateMatrixWorld(true);return true;
 }
+export const SGRA_EHT_GUIDE=Object.freeze({
+ id:'sgra-eht',bodyId:'sgr-a-star-reference',name:'Sagittarius A* · EHT observation',asset:'eso2208-eht-mwa.jpg',width:1280,height:1280,
+ observed:'2017 April · released 12 May 2022',credit:'EHT Collaboration',url:'https://www.eso.org/public/images/eso2208-eht-mwa/',fixedPlate:true,
+ category:'Astronomy · historical radio reconstruction',fact:'Emission ring diameter 51.8 ± 2.3 µas (68% credible interval) · not the event horizon',
+ text:'Sagittarius A* is the compact source associated with the Milky Way central supermassive black hole, approximately 27,000 light-years away. The EHT combined 2017 radio data at 1.3 mm from eight observatories; this published image averages reconstructed emission around the black hole, not light from its interior. The dark central depression is associated with the shadow. The 2022 EHT analysis estimates a mass of 4.0 million solar masses (+1.1/−0.6 million) using an independent distance estimate. Neither the exact spin nor a current 3D view is measured by this plate.',
+ parts:['Historical 2017 EHT radio interferometric reconstruction · fixed 2D image','Bright emission ring with measured angular diameter and uncertainty','Assigned radio-intensity colors, not naked-eye appearance','No event-horizon surface, interior, live motion, or playable destination'],
+ source:'EHT Collaboration',links:[['EHT 2022 Paper I · emission ring','https://eventhorizontelescope.org/publications/first-sagittarius-event-horizon-telescope-results-i-shadow-supermassive-black-hole'],['EHT 2022 Paper IV · mass and morphology','https://eventhorizontelescope.org/publications/first-sagittarius-event-horizon-telescope-results-iv-variability-morphology-and'],['ESO reuse terms · CC BY 4.0','https://www.eso.org/public/copyright/']],
+ note:'Source image unchanged, exact ESO screensize JPEG. Display is magnified for study; there is no unseen hemisphere, current phase, or actual black-hole travel. Existing fictional story and explanatory model are separate.',
+ fixedCreditDetail:'2017 April · published 12 May 2022 · assigned radio-intensity colors · fixed historical observation'
+});
+export function sgrAEHTImageUrl(){return new URL('../assets/astronomy/'+SGRA_EHT_GUIDE.asset,import.meta.url).href;}
+export async function loadSgrAEHTPlate(spec,{textureLoader=url=>new T.TextureLoader().loadAsync(url)}={}){
+ if(spec?.id!==SGRA_EHT_GUIDE.id)throw Error('Unknown EHT observation');
+ let tex;
+ try{const fixed=SGRA_EHT_GUIDE;tex=await textureLoader(sgrAEHTImageUrl());const {width,height}=(tex?.image||{});if(width!==fixed.width||height!==fixed.height)throw Error('Unexpected historical source dimensions');
+ tex.colorSpace=T.SRGBColorSpace;tex.wrapS=tex.wrapT=T.ClampToEdgeWrapping;tex.minFilter=T.LinearFilter;tex.magFilter=T.LinearFilter;tex.generateMipmaps=false;tex.userData.orbitalBilinear=true;tex.needsUpdate=true;
+ const g=new T.Group(),plate=new T.Mesh(new T.PlaneGeometry(2,2*height/width),new T.MeshBasicMaterial({map:tex,color:0xffffff,side:T.FrontSide,toneMapped:false}));plate.name=fixed.id+' fixed original image';g.add(plate);g.name=fixed.name;g.userData.fixedHistoricalPlate=true;g.userData.observation={body:fixed.bodyId,observed:fixed.observed,credit:fixed.credit,source:fixed.url,width,height,referenceOnly:true};return g;
+ }catch(e){tex?.dispose();throw Error('Historical EHT source unavailable; no substitute shown. '+e.message);}
+}
