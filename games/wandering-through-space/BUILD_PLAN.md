@@ -581,4 +581,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.67 (isolated candidate)
 - [x] Historical test-only baseline full 968/968 pass; no production defect count implied.
 - [x] Native source horizon and lifecycle 4/4 target pass. Visual only, no additional traversable area.
-- [ ] Combined native regression with version pins, actual public gameplay and device performance.
+- [x] Combined native regression with version pins: 970/970 passed, 0 failed (286.131s).
+- [ ] Actual public gameplay, cold first-exterior responsiveness and physical device performance; cold optical compositing under separate investigation.
