@@ -478,3 +478,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual existing replacement source only; retain exact six original shutter materials and geometry/collision. Native two LOD parity and 1,200 rays, shared texture ownership; no discarded imports. Actual replacement HTTP503 fail/dispose and explicit retry pass, focused 3/3.
 - [ ] Integrated and actual public source readiness/flight/corridor/door checks. Browser hardware performance is unverified.
 - [x] Full native archive890/846 pass/44 same historical failures, no new named failure; focused actual source3/3.
+
+### 0.10.55.51 qualification (held)
+- [x] Accurate source provenance for Earth/Moon approximate centres; no coordinate changes; actual dated centre and old/extension source tests pass.
+- [x] Correct historical test expectations and strengthen actual native station movement, arrival, track and restore assertions (no production navigation change).
+- [ ] Broad current baseline comparison and actual public Atlas/navigation regression.
+- [x] Full native archive894/852 pass/42 historical failures, two old stale fixtures now strengthened and passing, no new candidate failure.

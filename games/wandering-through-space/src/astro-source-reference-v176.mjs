@@ -22,5 +22,10 @@ export function sourceAtlasSelection(id,layer,jd){
  if(extras[id])object=Object.freeze({...object,...extras[id]});
  const ms=atlasSolarEpochMs(jd),info=horizonsReferenceInfo(id,ms)||(ms>HORIZONS_REFERENCE.endMs?extendedMajorInfo(id,ms):null),xyz=atlasSolarPositionAU(id,jd).map(x=>x*AU_M);
  if(info)object=Object.freeze({...object,name:id==='earth'?'Earth':object.name,provenance:'NASA/JPL Horizons computed geometric body-center state at selected epoch, interpolated within declared source coverage. Physical attributes retained from numerical NASA/JPL sources.',source:'https://ssd.jpl.nasa.gov/horizons/'});
+ // Fallback geometry now includes separately estimated Earth and Moon
+ // centres. Keep the legacy physical catalogue object immutable, but do
+ // not display its obsolete barycentre/no-lunar-position descriptions.
+ else if(id==='earth')object=Object.freeze({...object,provenance:'Approximate catalogue Earth-centre estimate: the modeled Earth–Moon barycenter is corrected using a fixed mean lunar orbit. Outside dated Horizons coverage; not an observed or accuracy-certified position. Physical attributes are Earth.'});
+ else if(id==='moon')object=Object.freeze({...object,provenance:'Approximate lunar-centre estimate from the fixed mean lunar orbit relative to the modeled Earth centre. Outside dated Horizons coverage; no date-accurate lunar ephemeris is available here. Physical size remains source referenced.'});
  return {id,object,layer,xyz,distanceM:Math.hypot(...xyz),unit:'AU',frame:'Geometric Sun center, J2000 ecliptic',epoch:new Date(ms).toISOString(),referenceOnly:true,ephemerisSource:info?'horizons-dated':'approximate-catalogue',sourceInfo:info};
 }

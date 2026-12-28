@@ -27,14 +27,14 @@ test('physical MAIN retains destination, track, flown distance and zero ETA thro
   engage(f,lookup('earth'),get('earth'),{speed:10000,warp:100});
   const d=deck(),main=d.userData.bridgeConsole.screens.MAIN.ctx;
   updateAstraBridgeConsole(d,m);
-  assert.match(main.text.join('\n'),/NAV 01.*USE DESK/);
+  assert.match(main.text.join('\n'),/NAV 01 · E \/ LEGACY APPROX/);
   assert.match(main.text.join('\n'),/EARTH.*ETA/);
   for(let i=0;i<600&&f.route;i++)step(f,1,get,new Set());
   assert.equal(f.lock,'earth');assert.ok(f.coveredKm>0);
   updateAstraBridgeConsole(d,m);
-  const arrival=main.text.join('\n'),flown='FLOWN '+Math.round(f.coveredKm).toLocaleString('en')+' KM';
+  const arrival=main.text.join('\n'),flown='FLOWN '+Number(f.coveredKm).toLocaleString('en-US',{maximumFractionDigits:3})+' KM';
   assert.match(arrival,/EARTH.*ETA 0s/);assert.ok(arrival.includes(flown));
-  assert.match(arrival,/STATION KEEPING.*WARP ×100/);assert.ok(main.images>=2,'arrival retains the plotted track');
+  assert.match(arrival,/STATION KEEPING.*DEMO 10,000 KM\/S ×100/);assert.ok(main.images>=2,'arrival retains the plotted track');
   const rendered=main.images;
   updateAstraBridgeConsole(d,m);assert.equal(main.images,rendered,'identical hold does not redraw');
   const saved=new Map(),storage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
@@ -43,14 +43,14 @@ test('physical MAIN retains destination, track, flown distance and zero ETA thro
   updateAstraBridgeConsole(restoredDeck,resumed);
   const restored=restoredDeck.userData.bridgeConsole.screens.MAIN.ctx;
   assert.match(restored.text.join('\n'),/EARTH.*ETA 0s/);
-  assert.match(restored.text.join('\n'),/STATION KEEPING.*WARP ×100/);
-  assert.ok(restored.text.includes(flown));assert.equal(restored.images,1);
+  assert.match(restored.text.join('\n'),/STATION KEEPING.*DEMO 10,000 KM\/S ×100/);
+  assert.ok(restored.text.some(line=>line.includes(flown)));assert.equal(restored.images,1);
   assert.deepEqual(resumed.astraNavigation.track,f.track);
   resumed.astraNavigation.phase='Clearance hold';resumed.astraNavigation.coveredKm+=7;
   updateAstraBridgeConsole(restoredDeck,resumed);
   assert.match(restored.text.join('\n'),/CLEARANCE HOLD/);assert.equal(restored.images,2);
   release(resumed.astraNavigation);updateAstraBridgeConsole(restoredDeck,resumed);
-  assert.match(restored.text.join('\n'),/KM\/H/);
+  assert.match(restored.text.join('\n'),/KM\/S/);
   assert.doesNotMatch(restored.text.join('\n'),/EARTH.*ETA/);
  }finally{
   if(priorDocument===undefined)delete globalThis.document;else globalThis.document=priorDocument;
