@@ -615,3 +615,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Scoped real source surface/ramp classification, accepted signed ramp movement and measured foot target; 44.59m native route, ascent/descent/reverse/lateral/idle, unchanged original FPP/ordinary deck/orbital behavior and no state/collision mutations.
 - [x] Root final full native 983/983 passed, 0 failed (367.529s), one initial obsolete exact source-order fixture corrected and separately passed 3/3.
 - [ ] Approval and actual public gameplay/device verification.
+
+### 0.10.55.72 (source-synchronized terrain/ramp audio)
+- [x] Actual old ground terrain misrouted metal and stale stair/vacuum state; actual six fixed tick TPP source gait undercount confirmed.
+- [x] Local source surface class, final-surface accepted frame motion consumed once by original pose and audio, real FPP ramp context, explicit simulated microphone only, unchanged audio settings and existing source assets.
+- [x] Actual native route 135 ramp +18 regolith events, 153/153 cues, blocked0; 10/30/60Hz native frame gait/audio distance exact, original breath/mute/pause/reboard passed. Root targeted8/8, expanded original audio81/81.
+- [x] Combined full native 984/984 passed, 0 failed (348.976s).
+- [ ] Approval and actual public gameplay/device audio/performance verification.

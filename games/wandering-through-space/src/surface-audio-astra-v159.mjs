@@ -2,6 +2,7 @@
 // Routing uses actual game state, not the render camera. No measured mission audio.
 import {AstraAudioPack,SILENT_CONTEXT,canPlay} from './astra-audio-pack-v159.mjs';
 export {noiseBuffer} from './surface-audio-v09.mjs';
+import {astraGroundChapter,groundLanded} from './astra-ground-chapter-v226.mjs';
 import {foregroundSurveyAudio,surveyAudioFlags} from './surface-survey-audio-v184.mjs';
 import {gameAtmosphereWarning} from './astra-game-warning-v157.mjs';
 import {moonSortieActive,MOON_SORTIE} from './moon-sortie-state-v139.mjs';
@@ -66,10 +67,22 @@ export function primaryDeckPosition(m){
  if(!c||!['hab','ship'].includes(c.kind)||s.flight?.piloting||s.flight?.preparing||s.rover?.driving||m.spaceTravel||m.carrierVisit||moonSortieActive(m)||!(m.player?.healthPercent>0)||!Number.isFinite(c.x+c.z))return null;
  return {mode:c.kind,x:c.x,z:c.z,anchor:c};
 }
+// Ground inspection has an actual suited avatar and measured source contact,
+// unlike the read-only survey camera. Reuse original contact cues; the exterior
+// microphone is explicit and the sampled local game's weather is representative.
+export function galeCrewAudioState(m,opts={},settings={}){
+ const base={context:{...SILENT_CONTEXT},inside:false,driving:false,flying:false,suited:false,dust:false,walking:false,deckWalking:false,carrier:true,breathAllowed:false,gust:0,dustAmount:0,pressure:0,density:0};
+ const q=astraGroundChapter(m),kind=opts.galeCrewSurface,wx=opts.weather;
+ if(!q?.crewXZ||!q.outside||!groundLanded(m)||m.carrierVisit?.mode!=='carrier'||m.vehicleControl?.owner!=='astra-walk'||!['ramp','terrain'].includes(kind)||!wx||![wx.pressurePa,wx.densityKgM3,wx.gustMps].every(Number.isFinite))return base;
+ const alive=finite(m.player?.healthPercent)>0,oxygen=finite(m.player?.oxygenPercent),atmosphere=wx.pressurePa>.01,d=finite(opts.speed),walking=alive&&d>.15;
+ const ramp=kind==='ramp',context={...SILENT_CONTEXT,medium:atmosphere?'atmosphere':'vacuum',listener:'suit',externalMic:atmosphere&&settings.externalMic===true,groundContact:!ramp&&alive,hullContact:ramp&&alive};
+ return {...base,context,suited:true,walking:walking&&!ramp,deckWalking:walking&&ramp,breathAllowed:alive&&oxygen>0,gust:Math.max(0,wx.gustMps),pressure:Math.max(0,wx.pressurePa),density:Math.max(0,wx.densityKgM3)};
+}
 export function audioState(m={}, opts={},settings={}){
  const s=m.surface||{},carrier=m.carrierVisit,manual=m.manualSpace,space=!!m.spaceTravel,altitude=finite(manual?.positionM?.[1],finite(m.spaceTravel?.altitudeM,finite(s.flight?.altitudeM,0)));
  if(opts.paused)return {context:{...SILENT_CONTEXT},inside:false,driving:false,suited:false,dust:false,walking:false};
  if(moonSortieActive(m))return moonSortieAudioState(m,opts);
+ if(astraGroundChapter(m)?.crewXZ)return galeCrewAudioState(m,opts,settings);
  if(carrier)return carrierCabinSoundState(m,opts);
  // Space transition may still be within the illustrative thin atmosphere. No exterior wind above the visual boundary.
  const weather=opts.weather,atmosphere=!carrier&&(!space||altitude<SPACE_VISUAL_BOUNDARY_M)&&(!weather||finite(weather.pressurePa,1)>0.01);

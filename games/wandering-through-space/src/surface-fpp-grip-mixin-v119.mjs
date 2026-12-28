@@ -20,7 +20,7 @@ export function frameSourceHelmet(w,t=0,input=w.input(),carrierDistance=0,walkGa
   if(w.stage?.host)w.stage.host.dataset.sourceHelmet=fpp&&!root.userData.userRig?'awaiting source rig':'off';return false;
  }
  let gait=walkGait||w.gaitInput(input,carrierWalk||!!s.interior||s.grounded);
- if(!walkGait&&carrierWalk){gait={...gait,grounded:true,climbing:visit.mode==='carrier'&&root.position.y>.15,speed:w._carrierSpeed||0,strideDistance:carrierDistance,headYaw:angle(visit.yaw-w.bodyYaw),headPitch:visit.pitch};}
+ if(!walkGait&&carrierWalk){const ground=w.groundCrewPose?.();gait={...gait,grounded:true,climbing:ground?ground.kind==='ramp'&&carrierDistance>1e-6&&Math.abs(w._groundCrewDeltaX||0)>1e-6:visit.mode==='carrier'&&root.position.y>.15,speed:w._carrierSpeed||0,strideDistance:carrierDistance,headYaw:angle(visit.yaw-w.bodyYaw),headPitch:visit.pitch};}
  // Current equipped scanner is the source physical model, attached to the actual original wrist.
  // Standing still can naturally lift the source arm; stride animations remain controller driven.
  if(surfaceWalk&&!s.interior&&w.tpScanner&&gait.speed<.08&&m.player.stance==='stand'&&gait.gesture==='none'&&!root.userData.userRig.astraMotion?.pendingAction)gait.gesture='reach';

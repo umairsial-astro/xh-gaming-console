@@ -91,7 +91,10 @@ export class SurfaceWorld extends Base{
  stepSimulation(input,dt){
   if(this.planetSurface?.active)return stepPlanetSurface(this,input,dt);
   const ground=astraGroundChapter(this.m);this._groundCrewDeltaX=0;if(ground&&this.activeAstra()){if(!this.overlay&&this._astraGround&&this._carrierView?.deck){const motion=stepAstraGroundChapter(this.m,input,dt,{authorized:true});this._astraGroundSpeed=Math.hypot(motion?.speedGameMps||0,motion?.horizontalMps||0);}return null;}
-  if(ground&&this._astraGround){updateGroundHatch(this.m,dt);if(ground.crewXZ||(groundPortalAt(this.m)&&groundHatchReady(this.m))){const e=stepCarrierVisit(this.m,{...input,forward:0,right:0},dt);const motion=groundCrewMotion(this.m,input,dt,this._astraGround,this._astraGroundRamp);this._carrierSpeed=(motion?.distance||0)/dt;this._carrierDistance=motion?.distance||0;this._groundCrewDeltaX=motion?.rampDeltaX||0;if(this._deckAudioFrame)this._deckAudioFrame.distanceM+=motion?.distance||0;return e;}}
+  if(ground&&this._astraGround){updateGroundHatch(this.m,dt);if(ground.crewXZ||(groundPortalAt(this.m)&&groundHatchReady(this.m))){const e=stepCarrierVisit(this.m,{...input,forward:0,right:0},dt);const motion=groundCrewMotion(this.m,input,dt,this._astraGround,this._astraGroundRamp);this._carrierSpeed=(motion?.distance||0)/dt;this._carrierDistance=motion?.distance||0;this._groundCrewDeltaX=motion?.rampDeltaX||0;if(this._deckAudioFrame&&motion?.surfaceKind){
+    const a=this._deckAudioFrame;if(a.galeKind!==motion.surfaceKind){a.galeKind=motion.surfaceKind;a.distanceM=0;a.galeRampTravelM=0;a.galeRampDeltaX=0;}
+    a.distanceM+=motion.distance||0;a.galeRampTravelM+=Math.abs(motion.rampDeltaX||0);a.galeRampDeltaX+=motion.rampDeltaX||0;
+   }return e;}}
   if(!ground)stationFlight(this.m);
   if(this.crewDeck?.active){
    // Crew compartments share the native fixed simulation tick and controls.
@@ -112,6 +115,16 @@ export class SurfaceWorld extends Base{
  input(){const base=super.input();const active=this.m.carrierVisit?.mode==='hover-flight'&&!this.overlay&&!document.hidden&&!!this._carrierView?.hover;return {...base,hoverBoost:!!active&&this.keys.has('KeyB')};}
  cameraFrame(t=0,input=this.input()){
   if(this.overlay||document.hidden||!astraGroundChapter(this.m)?.crewXZ)this._groundCrewDeltaX=0;
+  // The fixed simulation can accept several steps per render frame. Give the
+  // visible source rig the same accumulated, final-surface travel as audio.
+  // Non-render or blocked ticks must not replay a stale stride.
+  const groundFrame=this._deckAudioFrame;
+  if(groundFrame&&!this.overlay&&!document.hidden&&(groundFrame.galeKind||astraGroundChapter(this.m)?.crewXZ)){
+   const consumed=groundFrame.galeRigConsumed===true;groundFrame.galeRigConsumed=true;
+   this._carrierDistance=consumed?0:groundFrame.distanceM||0;
+   this._carrierSpeed=this._carrierDistance/Math.max(.001,this.frameDt||0);
+   this._groundCrewDeltaX=consumed?0:groundFrame.galeRampDeltaX||0;
+  }
   this.audio?.setForegroundSurvey?.(this.planetSurface?.active?this.planetSurface:null);
   if(this.planetSurface?.active){framePlanetSurface(this);surfaceInstrument(this);return;}
   if(this.m.astraFlight?.cruiseHold&&(!this.activeAstra?.()||!this._carrierView?.deck||this.overlay||document.hidden))setAstraCruiseHold(this.m,false);

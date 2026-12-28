@@ -1,3 +1,4 @@
+import {astraGroundChapter} from './astra-ground-chapter-v226.mjs';
 import {acceptedSourceCadence} from './source-gait-cadence-v209.mjs';
 import {carrierFootY} from './carrier-state-v124-dock.mjs';
 import {onStairs} from './surface-physics-core-mars-v118.mjs';
@@ -29,6 +30,17 @@ export class SurfaceWorld extends Base{
    if(this.m.carrierVisit&&!this._carrierView?.deck)return update.call(this.audio,dt,{paused:true});
    if(this.m.carrierVisit?.mode?.startsWith('hover'))return update.call(this.audio,dt,{...opts,hoverSourceReady:!!this._carrierView?.hover,hoverMotion:this._hoverAudioMotion});
    if(opts.paused)return update.call(this.audio,dt,opts);
+   const ground=astraGroundChapter(this.m);
+   if(ground?.crewXZ){
+    const sample=this._astraGround?.presentation,pose=this.groundCrewPose?.(),a=this._deckAudioFrame;
+    if(!pose||!['ramp','terrain'].includes(pose.kind)||!sample?.representative||sample.live!==false)return update.call(this.audio,dt,{paused:true});
+    const distance=a.galeKind===pose.kind?a.distanceM:0,speed=distance/Math.max(.001,Number(dt)||0),climbing=pose.kind==='ramp'&&a.galeRampTravelM>1e-6,sourceReady=!!this.player?.userData?.userRig?.astraMotion;
+    // Same accepted displacement and representative climate used by the physical
+    // local chapter; no inherited stale orbital deck coordinates or camera speed.
+    const groundOpts={...opts,inside:false,grounded:true,sprint:false,galeCrewSurface:pose.kind,weather:sample.weather,speed,deckTravelM:pose.kind==='ramp'?distance:0,terrain:pose.kind==='ramp'?'metal':'fine'};
+    const cadence=acceptedSourceCadence(this.m,{...groundOpts,deckTravelM:distance,flightControl:{...groundOpts.flightControl,sprint:false}},sourceReady,climbing);
+    return update.call(this.audio,dt,{...groundOpts,...cadence});
+   }
    if(deckPosition(this.m))opts={...opts,deckTravelM:d,speed:d/Math.max(.001,Number(dt)||0),terrain:'metal'};
    const m=this.m,c=m.carrierVisit,s=m.surface,p=m.player,sourceReady=!!this.player?.userData?.userRig?.astraMotion;
    const climbing=sourceReady&&(c?.mode==='carrier'?carrierFootY(c,c.x,c.z)>.15:!c&&!m.spaceTravel&&!s?.interior&&!s?.flight?.piloting&&!s?.rover?.driving&&!!p?.positionM&&onStairs(m,p.positionM[0],p.positionM[2]));

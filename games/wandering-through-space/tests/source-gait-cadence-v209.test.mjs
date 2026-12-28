@@ -6,6 +6,7 @@ import {makeMission} from '../src/state-mars-v119.mjs';import {initializeAstraSt
 import {stepCarrierVisit,carrierFootY,carrierPosition,canWalkCarrier} from '../src/carrier-state-v124-dock.mjs';
 import {enrichAstraMotionInput} from '../src/astra-motion-input-v113.mjs';
 import {SurfaceAudio,carrierDeckPosition,primaryDeckPosition,hoverAudioPosition,hoverAudioMotion,desiredAudio} from '../src/surface-audio-astra-v159.mjs';
+import {astraGroundChapter} from '../src/astra-ground-chapter-v226.mjs';
 import {onStairs} from '../src/surface-physics-core-mars-v118.mjs';
 import {moonSortieActive} from '../src/moon-sortie-state-v139.mjs';
 import {SILENT_CONTEXT,canPlay} from '../src/astra-audio-pack-v159.mjs';
@@ -30,7 +31,7 @@ class Base {
  frame(){const d=this.stepSimulation(this.control,dt);if(this.visiblePose){const p=carrierPosition(this.m.carrierVisit),root=this.player;root.position.set(...p);root.rotation.y=this.m.player.bodyYawRad+Math.PI;poseUserAstronaut(root,enrichAstraMotionInput(this,{stance:this.m.player.stance,dt,speed:this.accepted/dt,strideDistance:this.accepted,grounded:true,sprint:this.control.sprint}));}this.audio.update(dt,{flightControl:this.control,inside:true,grounded:false,speed:0});return d;}
  stepSimulation(input,step){const p=carrierPosition(this.m.carrierVisit);const r=stepCarrierVisit(this.m,input,step),q=carrierPosition(this.m.carrierVisit);this.accepted=Math.hypot(q[0]-p[0],q[2]-p[2]);return r;}
 }
-const World=new Function('Base','moonSortieActive','deckPosition','hoverAudioPosition','hoverAudioMotion','acceptedSourceCadence','carrierFootY','onStairs','return class extends Base{'+methods+'}')(Base,moonSortieActive,deckPosition,hoverAudioPosition,hoverAudioMotion,acceptedSourceCadence,carrierFootY,onStairs);
+const World=new Function('Base','moonSortieActive','deckPosition','hoverAudioPosition','hoverAudioMotion','acceptedSourceCadence','carrierFootY','onStairs','astraGroundChapter','return class extends Base{'+methods+'}')(Base,moonSortieActive,deckPosition,hoverAudioPosition,hoverAudioMotion,acceptedSourceCadence,carrierFootY,onStairs,astraGroundChapter);
 async function fixture(stance,visiblePose){
  const m=makeMission();m.pendingAstraStart=true;initializeAstraStart(m);const c=m.carrierVisit;Object.assign(c,{mode:'carrier',x:-13,z:0,yaw:-Math.PI/2,seated:false});m.player.stance=stance;m.player.bodyYawRad=c.yaw;
  c.doors.Hatch_2=true;c.doorProgress.Hatch_2=1;c.doors.Hatch_3=true;c.doorProgress.Hatch_3=1;assert(canWalkCarrier(c,c.x,c.z));
