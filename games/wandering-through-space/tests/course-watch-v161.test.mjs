@@ -31,9 +31,9 @@ test('crew walking advances autopilot without taking control, pilot thrust cance
  assert.equal(w.notices.length,1);
 });
 
-test('pause, other screens and the computer do not double-step a course',()=>{
+test('genuine pause and other screens freeze the course; flight computer uses its one world-owned step',()=>{
  const w=crew(),original=structuredClone(w.m.astraNavigation);
- for(const overlay of ['inventory','map','navigation','pause']){
+ for(const overlay of ['inventory','map','pause']){
   advanceCourse({...w,overlay},walk,.05);
   assert.deepEqual(w.m.astraNavigation,original,overlay);
  }
@@ -51,6 +51,12 @@ test('pause, other screens and the computer do not double-step a course',()=>{
  assert.equal(w.notices.length,0);
  advanceCourse(w,walk,.05);
  assert.equal(w.m.astraNavigation.route.t,.05);
+ const old=structuredClone(w.m.astraNavigation),before=w.m.astraWorldPose;
+ w.activeAstra=()=>true;advanceCourse({...w,overlay:'navigation'},walk,.05);
+ assert.equal(w.m.astraNavigation.route.t,.10,'navigation remains live while walking keys cannot cancel');
+ assert.ok(w.m.astraNavigation.coveredKm>old.coveredKm);
+ assert.notDeepEqual(w.m.astraWorldPose.positionKm,before.positionKm);
+ assert.equal(w.notices.length,0);
 });
 
 test('each catalog route survives a mid-flight save and arrives once during a crew walk',()=>{

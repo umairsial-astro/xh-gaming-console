@@ -98,6 +98,7 @@ test('native frame advances crew movement, mission time and course once, with co
   document.fire('keydown',{code:'KeyW',target:$('world-host')});
   assert.equal(w.input().forward,1);assert.equal(w.overlay,null);
   w.last=1000;w.acc=0;w.lastHUD=1000;
+  await tick(1000);assert.equal(f.route.t,0,'course baseline frame does not advance');
   for(let i=1;i<=20;i++)await tick(1000+i*50);
   closeTo(distance(w.crewDeck.view.pose,before),1.45,'native standing pace over one second');
   closeTo(m.elapsedSimulationSeconds-beforeTime,LOCAL_SPACE.clockRate,'single mission clock advancement');
@@ -142,6 +143,7 @@ test('native input walks back through the passage without disposing the shared c
   const f=course(m),start=w.crewDeck.view.pose,time=m.elapsedSimulationSeconds,anchor=structuredClone(m.spaceTravel.anchor);
   assert.equal(w._carrierView.deck.parent,w.crewDeck.scene,'passage borrows the native visible deck');
   document.fire('keydown',{code:'KeyW',target:$('world-host')});w.last=1000;w.acc=0;w.lastHUD=1000;
+  await tick(1000);assert.equal(f.route.t,0,'course baseline frame does not advance');
   for(let i=1;i<=20;i++)await tick(1000+i*50);
   assert.equal(w.crewDeck.active,false);assert.equal(readCrewLocation(m),null);
   closeTo(m.carrierVisit.x,start.x,'native return x');closeTo(m.carrierVisit.z,start.z+1.45,'native return z');
@@ -171,5 +173,31 @@ test('a saved moving lift uses the native clock and freezes during overlays and 
   await tick(2500);await tick(3000);assert.deepEqual(m.crewLocation,paused);assert.equal(m.elapsedSimulationSeconds,timePaused);
   w.toggle(null);visible(false);await tick(3500);assert.deepEqual(m.crewLocation,paused);
   visible(true);
+ }finally{w.destroy();rafs.clear();document.hidden=false;}
+});
+
+test('actual native hide/show and overlay open/close with no RAF cannot bank paused route time',async()=>{
+ const h=await createWorld({area:'hall',index:0,room:0,x:0,z:0,yaw:0,pitch:0}),{w,m,tick}=h;
+ try {const f=course(m);w.last=1000;w.acc=0;await tick(1000);await tick(1050);closeTo(f.route.t,.05,'active initial motion');
+  const frozen=()=>structuredClone({flight:f,pose:m.astraWorldPose,missionTime:m.elapsedSimulationSeconds,owner:m.carrierVisit.mode,anchor:m.spaceTravel.anchor});
+  const before=frozen();visible(false);visible(true);await tick(11050);assert.deepEqual(frozen(),before,'ten seconds hidden without native RAF must not be banked');
+  await tick(11100);closeTo(f.route.t,.10,'fresh resumed real time only');
+  const beforeMap=frozen();w.toggle('map');w.toggle(null);await tick(21100);assert.deepEqual(frozen(),beforeMap,'map with no RAF must not bank route time');
+  await tick(21150);closeTo(f.route.t,.15,'fresh map resume interval');
+  const beforeInventory=frozen();w.toggle('inventory');w.toggle(null);await tick(31150);assert.deepEqual(frozen(),beforeInventory,'inventory with no RAF must not bank route or local clock time');
+  await tick(31200);closeTo(f.route.t,.20,'fresh inventory resume interval');
+  // The actual production navigation modal sets this same overlay value and
+  // explicitly delegates its route frame to the world (worldOwned=true).
+  // The fixture does not implement native shadow DOM, so assert the native
+  // world loop under precisely that screen state rather than fake a click.
+  const beforeNav=frozen(),loc=structuredClone(readCrewLocation(m));w.overlay='navigation';await tick(31250);await tick(31300);
+  closeTo(f.route.t,.30,'navigation computer uses one live world course clock');
+  assert.equal(m.elapsedSimulationSeconds,beforeNav.missionTime,'modal pauses local player walk/clock');
+  assert.deepEqual(readCrewLocation(m),loc);assert.ok(f.coveredKm>beforeNav.flight.coveredKm);
+  assert.notDeepEqual(m.astraWorldPose.positionKm,beforeNav.pose.positionKm);
+  assert.equal(m.carrierVisit.mode,beforeNav.owner);assert.deepEqual(m.spaceTravel.anchor,beforeNav.anchor);
+  w.overlay=null;w.last=0;w.acc=0;await tick(31350);
+  closeTo(f.route.t,.35,'closing flight computer preserves live course timeline');
+
  }finally{w.destroy();rafs.clear();document.hidden=false;}
 });

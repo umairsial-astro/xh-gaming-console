@@ -5,11 +5,21 @@ import * as T from '../vendor/three/three.module.min.js';
 import {fetchLocal} from './node-gltf-shim.mjs';
 import {PLANET_ASSET_IDS,loadPlanetModule,loadModel,releaseModel} from '../src/planetary-assets-v168.mjs';
 import {terrainHeightfield} from '../src/planet-heightfield-v168.mjs';
-import {canSurveySurface,deployPlanetSurface,stepPlanetSurface,framePlanetSurface,closePlanetSurface} from '../src/planet-surface-v168.mjs';
+import {canSurveySurface,deployPlanetSurface,stepPlanetSurface,framePlanetSurface,closePlanetSurface,usePlanetSurface} from '../src/planet-surface-v168.mjs';
 
+import {makeMission} from '../src/state-mars-v119.mjs';
+import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
+import {stationFlight} from '../src/station-world-v168.mjs';
+import {BODIES} from '../src/cosmos-data-v160.mjs';
+import {engage,validFlight} from '../src/navigation-flight-v160.mjs';
+import {advanceCourse} from '../src/astra-terminal-v160.mjs';
+import {isAstraPilot} from '../src/astra-pilot-state-v127.mjs';
+import {gameBodyCenter} from '../src/game-celestial-reference-v177.mjs';
+
+const originalTextureLoad=T.TextureLoader.prototype.load;let assetRequests=0;
 const originalFetch=globalThis.fetch,originalDocument=globalThis.document;
-before(()=>{globalThis.fetch=fetchLocal;globalThis.document={getElementById:()=>null};});
-after(()=>{globalThis.fetch=originalFetch;if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;});
+before(()=>{T.TextureLoader.prototype.load=function(url,done,progress,error){const t=new T.Texture();fetchLocal(url).then(r=>{if(!r.ok)throw Error('Texture unavailable: '+r.status);return r.blob();}).then(createImageBitmap).then(image=>{t.image=image;t.needsUpdate=true;done(t);}).catch(error);return t;};globalThis.fetch=(...args)=>{assetRequests++;return fetchLocal(...args);};globalThis.document={getElementById:()=>null};});
+after(()=>{T.TextureLoader.prototype.load=originalTextureLoad;globalThis.fetch=originalFetch;if(originalDocument===undefined)delete globalThis.document;else globalThis.document=originalDocument;});
 const solids=['mercury','venus','earth','mars','moon','pluto'];
 const near=(a,b,tolerance=.01)=>assert.ok(Math.abs(a-b)<=tolerance,`${a} differs from ${b}`);
 function assetURLs(value,path='profile',rows=[]){
@@ -69,14 +79,22 @@ for(const id of PLANET_ASSET_IDS)test(id+' globe loads through the production GL
  }finally{releaseModel(root);}
 });
 
-for(const id of solids)test(id+' terrain deploys from the real GLB with finite walking heights and survey physics',async t=>{
+for(const id of solids)test(id+' terrain deploys after the real game course with finite native walking heights and survey physics',async t=>{
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(),notices=[];
  scene.add(camera);
- const w={m:{astraNavigation:{lock:id}},scene,camera,settings:{quality:'low'},software:true,disposed:false,overlay:null,
+ const m=makeMission();m.pendingAstraStart=true;initializeAstraStart(m);const f=stationFlight(m),body=BODIES.find(b=>b.id===id),lookup=id=>BODIES.find(b=>b.id===id);
+ const w={m,activeAstra:()=>isAstraPilot(m),root:{hidden:false},scene,camera,settings:{quality:'low'},software:true,disposed:false,overlay:null,
   stage:{host:{dataset:{},focus(){}}},release(){},cameraFrame(){framePlanetSurface(this);},updateHUD(){},onNotice(message){notices.push(message);}};
  try{
+  // Exercise the actual optional accelerated game demo route, never fabricate arrival.
+  const owner=JSON.stringify(m.vehicleControl),anchor=JSON.stringify(m.spaceTravel);
+  assert(engage(f,body,gameBodyCenter(f,id),{speed:100000,warp:100000000}));
+  const deniedRequests=assetRequests;assert.equal(await deployPlanetSurface(w,id),false);assert.equal(assetRequests,deniedRequests);assert.match(notices.at(-1),/requires arrival and station keeping/);
+  for(let i=0;f.route&&i<10000;i++){advanceCourse(w,{},.05);assert(validFlight(f,lookup));}
+  assert.equal(f.phase,'Station keeping');assert.equal(f.lock,id);assert.equal(f.target,id);assert(!f.route);assert.equal(m.astraWorldPose.phase,'Station keeping');assert.deepEqual(m.astraWorldPose.positionKm,f.position);assert.equal(JSON.stringify(m.vehicleControl),owner);assert.equal(JSON.stringify(m.spaceTravel),anchor);const arrived=JSON.stringify(m);
   assert.equal(await deployPlanetSurface(w,id),true,notices.join('\n'));
   const v=w.planetSurface,field=v.field;finiteGeometry(v.root);
+  if(id==='mars'){assert(v.measured&&field.measuredSourceValidated);assert.equal(field.contextSourceExtentM,1536);assert(v.root.children.every(o=>o.material?.map?.image?.width>0));}
   await v.scene.userData.catalogueSky?.pending;
   assert.ok(v.active);
   assert.ok(field.size.x>1&&field.size.z>1&&field.size.y>=0);
@@ -94,16 +112,20 @@ for(const id of solids)test(id+' terrain deploys from the real GLB with finite w
    for(const key of ['temperatureK','pressurePa','windMps','windDirectionDeg'])assert.ok(Number.isFinite(v.weather[key]),id+' '+key);
   }
   if(id==='earth'){
-   const water=[];v.root.traverse(o=>{if(o.isMesh&&/water|seabed|shore_foam/i.test(o.name))water.push(o);});
-   assert.ok(water.length>=2,'Earth has liquid water geometry');
+   assert(v.measured&&field.measuredSourceValidated);assert.equal(field.siteName,'Ruby Beach, Washington');assert(Number.isFinite(field.sourceHeightAt(-100,0)));assert(Number.isNaN(field.heightAt(-100,0)));const retained=await loadModel(v.profile.retainedReconstructionUrl);try{
+   const water=[];retained.traverse(o=>{if(o.isMesh&&/water|seabed|shore_foam/i.test(o.name))water.push(o);});
+   assert.ok(water.length>=2,'Retained Earth reconstruction has liquid water geometry');
    const waterOnly=new T.Group();
    for(const mesh of water){assert.equal(mesh.userData.collision,false,mesh.name+' cannot be floor');waterOnly.add(mesh.clone());}
    assert.throws(()=>terrainHeightfield(waterOnly,32),/No walkable triangle coverage/);
    let gaps=0;for(const y of field.grid)if(!Number.isFinite(y))gaps++;
    assert.ok(gaps>field.grid.length*.1,'ocean area remains outside walkable ground');
    waterOnly.clear();
+   }finally{releaseModel(retained);}
   }
+  assert.equal(JSON.stringify(m),arrived);
   t.diagnostic(`terrain ${field.size.toArray().map(n=>n.toFixed(2)).join(' × ')} m; start ${Object.values(field.start).map(n=>n.toFixed(3)).join(', ')}`);
+  assert(usePlanetSurface(w));assert.equal(JSON.stringify(m),arrived);
  }finally{closePlanetSurface(w,true);}
  assert.equal(w.planetSurface,null);
  assert.equal(camera.parent,scene);

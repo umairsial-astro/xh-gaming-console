@@ -558,3 +558,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact updated source geometry/clearance and separately bounded cosmetic light overlays; actual native rotated explicit docking and original forward controls.
 - [ ] Final broad regression, exact public file and ordinary live gameplay review, hardware/mobile performance remains unverified.
 - [x] Combined broad main 896 and supplemental QA 59: effective 914/955, 41 prior failures, all four newly observed fixture issues re-tested successfully, no new unresolved cases. Local browser localhost refused; actual public browser remains pending.
+
+### 0.10.55.64 (future candidate)
+- [x] Actual fabricated pause/map/visibility elapsed repro fixed with narrow clock lifecycle; 9 native tests.
+- [x] Preserve actual source-only Astra visual/HYG and source-backed survey arrival test intent; five native world tests and 17 planet tests pass.
+- [ ] Broad combined native regression, exact public/browser validation after explicit qualified release.
