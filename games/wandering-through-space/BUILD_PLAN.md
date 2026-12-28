@@ -770,3 +770,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Separate station-keeping game selection, old illustrative Pluto remains; actual low/high source walk, clock/HUD/map, proximity-gated return exact carrier state, stale/failure/corrupt source cleanup.
 - [x] Native source raster four cardinal directions both tiers; historical resolution visibly coarse, no hardware claim; root 33/33 focused + broad old surface/nav tests.
 - [ ] Exact cumulative native and approved public/device verification.
+
+### 0.10.55.96 (Surveyor local approach and cabin map)
+- [x] Actual public ordinary short off-axis manual approach, E gate, visual docking/physical Surveyor cabin/stairs handoff into Astra, no saves or debug.
+- [x] Reproduce actual 68 m vertical-only label collision and preserve exact source X/Z/scale at 4 native layout sizes, truthful external Y/horizontal/3D legend.
+- [x] Actual native ship-cabin owner/geometry and map context match; normal Astra garage/atlas unaffected; original mission unchanged.
+- [ ] Exact full native cumulative and approved public/device verification.

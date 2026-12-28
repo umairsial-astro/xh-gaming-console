@@ -1,3 +1,4 @@
+import {surveyorTransitMarks} from './astra-local-chart-v153.mjs';
 import {requestBowFinish} from './station-bow-finish-v204.mjs';
 import {requestStationHullArt} from './station-hull-art-v202.mjs';
 import {requestStationCladding} from './station-cladding-v193.mjs';
@@ -73,6 +74,6 @@ export function frameManualSpace(view,m,camera,settings,software=false,sourceGro
 }
 export function drawManualMap(canvas,m,large=false){const q=manualStatus(m),ctx=canvas?.getContext('2d');if(!q||!ctx)return;const W=canvas.width,H=canvas.height,s=Math.min(W,H),scale=s/(Math.max(300,Math.hypot(q.relativeM[0],q.relativeM[2])*2.4,q.returnDistanceM*2.25));const x=W/2,y=H/2;ctx.clearRect(0,0,W,H);ctx.fillStyle='#071014';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#46585d';ctx.lineWidth=1;
  for(const frac of [.15,.3,.45]){ctx.beginPath();ctx.arc(x,y,s*frac,0,Math.PI*2);ctx.stroke();}ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- const point=(dx,dz,clr,label)=>{const [a,b]=manualMapPoint(dx,dz,x,y,scale);ctx.fillStyle=clr;ctx.beginPath();ctx.arc(a,b,large?6:4,0,Math.PI*2);ctx.fill();if(large){ctx.font='12px system-ui';ctx.fillText(label,a+8,b-4);}};
- point(-q.positionM[0],-q.positionM[2],'#8e9a9e','Emergency anchor');point(q.carrierRelativeM[0],q.carrierRelativeM[2],'#efc47c','Astra hull');point(q.relativeM[0],q.relativeM[2],'#8be1d3','Dock approach');ctx.strokeStyle='#b7e8e3';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.sin(q.heading)*s*.1,y+Math.cos(q.heading)*s*.1);ctx.stroke();point(0,0,'#fff','Surveyor');if(large){ctx.fillStyle='#e9eeee';ctx.font='13px system-ui';ctx.fillText('EAST +X / SOUTH +Z • Y altitude',10,19);ctx.fillText(`${Math.round(s/scale)} m across chart`,10,H-12);}
+ const point=(dx,dz)=>manualMapPoint(dx,dz,x,y,scale);
+ ctx.strokeStyle='#b7e8e3';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.sin(q.heading)*s*.1,y+Math.cos(q.heading)*s*.1);ctx.stroke();surveyorTransitMarks(ctx,[point(-q.positionM[0],-q.positionM[2]),point(q.carrierRelativeM[0],q.carrierRelativeM[2]),point(q.relativeM[0],q.relativeM[2]),point(0,0)],large);
 }

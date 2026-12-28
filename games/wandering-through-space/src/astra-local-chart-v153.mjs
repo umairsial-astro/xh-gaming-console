@@ -61,3 +61,15 @@ export function drawAstraLocalChart(canvas,p,targets,heading,velocity,large){
  if(large){ctx.font='600 13px system-ui';ctx.fillText('X/Z PROJECTION  ·  −Z ↑  /  +X →',9,17);}
  return {...l,labels};
 }
+
+export function surveyorTransitMarks(ctx,points,large){
+ const radii=large?[10,7,4]:[7,5,3],colors=['#aab4b5','#eab56b','#8bd3cf'];
+ // Distinct concentric rings keep true projected centers even if all overlap.
+ for(let i=0;i<3;i++){const [x,y]=points[i];ctx.strokeStyle=colors[i];ctx.lineWidth=large?1.5:1;ctx.beginPath();ctx.arc(x,y,radii[i],0,TAU);ctx.stroke();}
+ const [x,y]=points[3];ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x,y,large?2.5:2,0,TAU);ctx.fill();
+}
+export function surveyorTransitLegend(q,dynamic=false){
+ const span=dynamic?Math.max(250,Math.hypot(q.positionM[0],q.positionM[2]),Math.hypot(q.carrierRelativeM[0],q.carrierRelativeM[2]),Math.hypot(q.relativeM[0],q.relativeM[2]))*2.5:Math.max(300,Math.hypot(q.relativeM[0],q.relativeM[2])*2.4,q.returnDistanceM*2.25);
+ const describe=d=>chartDistance(Math.hypot(d[0],d[2]))+' horizontal; ΔY '+signed(d[1])+'; '+chartDistance(Math.hypot(...d))+' 3D';
+ return 'X/Z projection only (−Z ↑/+X →); '+Math.round(span)+' m across chart short axis; Y is out of plane. White dot = Surveyor; outer grey ring = emergency anchor X/Z; middle amber ring = Astra hull ('+describe(q.carrierRelativeM)+'); inner teal ring = dock approach ('+describe(q.relativeM)+'). Coincident rings retain their true projected centres. ';
+}

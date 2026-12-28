@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises
 import {equipmentIconURL,assignEquipmentIcon} from '../src/equipment-icon-demand-v241.mjs';import original from '../assets/equipment/equipment-icons-v110.mjs';
 const ids=['tank','water','ration','patches','med'];
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-for(const f of ['equipment-icon-demand-v241.mjs','inventory-ui-v138.mjs','surface-world-core-mars-v125.mjs','surface-world-machinery-mars-v125.mjs'])assert.equal(mapped['./src/'+f],'./src/'+f+'?rev=0.10.55.89');
+for(const f of ['equipment-icon-demand-v241.mjs','inventory-ui-v138.mjs','surface-world-core-mars-v125.mjs','surface-world-machinery-mars-v125.mjs'])assert.equal(mapped['./src/'+f],'./src/'+f+(f==='surface-world-core-mars-v125.mjs'?'?rev=0.10.55.96':'?rev=0.10.55.89'));
 
 for(const id of ids){const exact=Buffer.from(original[id].split(',')[1],'base64'),bytes=await readFile(new URL(equipmentIconURL(id)));assert.deepEqual(bytes,exact);const [a,b]=await Promise.all([createImageBitmap(new Blob([bytes])),createImageBitmap(new Blob([exact]))]);assert.equal(a.width,b.width);assert.equal(a.height,b.height);assert.deepEqual(a.data,b.data);console.log(id,bytes.length,a.width+'x'+a.height,createHash('sha256').update(bytes).digest('hex'));}
 const defer=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return {promise,resolve,reject}};
