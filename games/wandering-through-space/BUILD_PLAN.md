@@ -668,4 +668,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.80 (actual separate crew module accessibility context)
 - [x] Actual .76 live reproduction: valid suite/lift/hall rendering and walking, incorrect inherited host ARIA; fix scope current compartment label only.
 - [x] Native actual source route passage/crew/lift/room/return, conditional available suit interaction and native carrier restoration; content/state unchanged. New exact changed-only import-map revision with .79 cached unchanged modules.
-- [ ] Full cumulative regression and approved actual public verification.
+- [x] Final exact full cumulative native992/992 passed, 0 failed (413.097s).
+- [ ] Approved actual public verification.
