@@ -52,7 +52,15 @@ test('replacement asset request failure is explicit, original discarded geometry
   await assert.rejects(loadAstraCarrierDeck({software:true,replacementShell:true}),/Model unavailable: 503/);
   assert(disposed>0);assert(!imports.some(oldGeometry));
   const deck=await loadAstraCarrierDeck({software:true,replacementShell:true});
-  assert(deck.userData.stationV168?.hull);assert.equal(deck.userData.astra.triangles,121731);assert(!imports.some(oldGeometry));
+  assert(deck.userData.stationV168?.hull);
+  // Owner-approved original B and C component partitions, and new cosmetic wings,
+  // change the source render count, not the startup/retry or collision contract.
+  const source=deck.getObjectByName('XH_Supplied_Hull_White_Metal'),art=deck.getObjectByName('Astra decorative matched wing shells');assert(source&&art);
+  const sourceParts=['Mesh','Mesh_1'].map(n=>source.getObjectByName(n).geometry);
+  assert.equal(sourceParts.reduce((n,g)=>n+g.userData.stationDishHideV219.count,0),56);
+  assert.equal(sourceParts.reduce((n,g)=>n+g.userData.stationSideHideV220.count,0),1255);
+  let artTriangles=0;art.traverse(o=>{if(o.isMesh)artTriangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3;});
+  assert.equal(artTriangles,3352);assert.equal(deck.userData.astra.triangles,121731-56-1255+3352);assert(!imports.some(oldGeometry));
   disposeAstraCarrierDeck(deck);
  }finally{globalThis.fetch=fileFetch;T.BufferGeometry.prototype.dispose=dispose;}
 });

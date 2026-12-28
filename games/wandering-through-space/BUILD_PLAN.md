@@ -533,3 +533,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [ ] Broad native compare and ordinary public marker in near-Mars exterior after .55.59.
 - [x] Integrated full native909/868 pass/41 same historical failures, no new named regression.
 - [x] Previous .55.59 public ordinary source crate pickup and progression observed; exact constrained-rack live check continues independently.
+
+### 0.10.55.61 qualification (held)
+- [x] Actual exterior source visibility issue reproduced; optional dated locator bearings, source angular/range disclosure, occlusion and state invariants, current NAV and prior source marker fixtures5/5.
+- [ ] Broad archive and ordinary public exterior view verification after .55.60.
+- [x] Actual .55.60 public Gale toggle and exterior manual A/D with Mars/stars changed; hidden far-side site truthful. Native .61 low measured local terrain deferred, unauthorized gate zero requests, explicit survey/return exact source disposal and state.
+- [x] Owner-confirmed B/C exact source visual-only partitions; paired broad wings and accepted boost visual, real source mount/unchanged opposite hull/door/crew collision and source ownership native tests. Final retry test now verifies precise intentional triangle delta.
+- [ ] Combined full native archive + actual public owner-requested visual/steering/target locator/source-layer verification.
+- [x] Full native919/878 pass/41 unchanged historical failures; two added actual source steering/lazy terrain fixtures pass2/2 separately (effective921/880/41). Previous .59 original source rack and tight-camera carry transaction live verified; previous .60 A/D exterior and far-side marker verified.

@@ -1,3 +1,6 @@
+import {hideStationSideHousing} from './station-side-hide-v220.mjs';
+import {hideStationDish} from './station-dish-hide-v219.mjs';
+import {installStationWingArt} from './station-wing-art-v218.mjs';
 import {prepareCockpitPanelDetail,releaseCockpitPanelDetail} from './astra-cockpit-panel-material-v208.mjs';
 import {splitBow,releaseBowFinish} from './station-bow-finish-v204.mjs';
 import {splitHullArt,releaseStationHullArt} from './station-hull-art-v202.mjs';
@@ -47,7 +50,7 @@ export async function installStationDesign(deck){
  const failed=assets.find(r=>r.status==='rejected');if(failed){for(const r of assets)if(r.status==='fulfilled')releaseModel(r.value);throw failed.reason;}
  const [hull,detail]=assets.map(r=>r.value),owned=new Map();
  // Only existing exterior metals; GPU keeps authored GLB PBR unchanged.
- markStationExteriorMetal(hull);prepareStationCladding(hull);splitHullArt(hull);splitBow(hull);
+ markStationExteriorMetal(hull);prepareStationCladding(hull);splitHullArt(hull);splitBow(hull);installStationWingArt(hull);hideStationDish(hull);hideStationSideHousing(hull);
  for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices||(id==='crew'&&insideAuthoredCrewRoom(o)))return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);
