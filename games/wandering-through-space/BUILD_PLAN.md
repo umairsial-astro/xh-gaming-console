@@ -687,3 +687,4 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Official 2017 EHT emission image exact source, source/uncertainty attribution, non-3D/not-live/not-destination label, original cinematic and model untouched.
 - [x] Exact image/hash/color/orientation and three native viewport fit; selection-only lifecycle, source failure/abort disposal and existing actual Webb guide regressions.
 - [ ] Full exact cumulative regression and approved actual public verification.
+- [x] Initial full native997/999; two expected stale model-append/count fixtures corrected, original historical fingerprints and all behavioral regression assertions preserved. Re-run of both full original fixtures2/2 passed; cumulative .84 full exact retest pending.
