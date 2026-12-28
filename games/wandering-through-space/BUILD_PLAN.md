@@ -584,4 +584,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Combined native regression with version pins: 970/970 passed, 0 failed (286.131s).
 - [ ] Actual public gameplay, cold first-exterior responsiveness and physical device performance; cold optical compositing under separate investigation.
 - [x] Cold native hitch reproduced and responsive v229 variant verified in isolation; byte/geometry parity, queued timer ordering, source readback/row cancellation and exact re-request.
-- [ ] Final combined v229 regression and actual browser experience (not a real-device FPS claim).
+- [x] Final combined v229 native regression 972/972 passed, 0 failed (289.539s).
+- [ ] Actual browser experience and extra touch-control audit (not a real-device FPS claim).
