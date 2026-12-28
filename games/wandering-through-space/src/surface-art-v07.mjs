@@ -35,7 +35,7 @@ export function materialPixels(size=256,kind='regolith'){
  return {color,normal:height};
 }
 function dataTexture(bytes,size,colour){let tex=new T.DataTexture(bytes,size,size,T.RGBAFormat);tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.magFilter=T.LinearFilter;tex.minFilter=T.LinearMipMapLinearFilter;tex.generateMipmaps=true;tex.colorSpace=colour?T.SRGBColorSpace:T.NoColorSpace;tex.needsUpdate=true;tex.anisotropy=4;return tex;}
-export function texturedMaterial(kind,base=0xffffff){const size=256,p=materialPixels(size,kind),m=new T.MeshStandardMaterial({color:base,map:dataTexture(p.color,size,true),normalMap:dataTexture(p.normal,size,false),normalScale:new T.Vector2(.64,.64),roughness:kind==='metal'?.45:.88,metalness:kind==='metal'?.55:0});m.userData.cpuPattern=kind==='regolith';return m;}
+export function texturedMaterial(kind,base=0xffffff,sourcePixels=null){const size=256,p=sourcePixels?{color:sourcePixels.color.slice(),normal:sourcePixels.normal.slice()}:materialPixels(size,kind),m=new T.MeshStandardMaterial({color:base,map:dataTexture(p.color,size,true),normalMap:dataTexture(p.normal,size,false),normalScale:new T.Vector2(.64,.64),roughness:kind==='metal'?.45:.88,metalness:kind==='metal'?.55:0});m.userData.cpuPattern=kind==='regolith';return m;}
 
 const TILE_COUNT=8,TILE_SIZE=ENV.extentM*2/TILE_COUNT;
 export function createTerrainTile(ix,iz,segments=8){

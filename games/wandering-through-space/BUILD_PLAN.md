@@ -799,3 +799,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact cumulative native 1040/1040 passed, 0 failed (378.564s); corrected stale absolute-stage-path fixture, original forbidden asset path test preserved.
 - [ ] Approved actual public/device verification.
 
+
+### 0.10.55.100 (dated close-body moon context and exact fallback initialization)
+- [x] Reproduce actual dated moon local chart omission/parent mismatch at real source-relative game positions.
+- [x] Existing proximity threshold, actual satellite centre/radius/linear scale, parent 3D range and source epoch; parent/legacy outside and selected route unaffected.
+- [x] Three source dates including clamped endpoint, 15 moons each, 135 threshold cases and 270 native renders; original context regressions 10/10 focused.
+- [x] Eliminate five identical fallback pixel computations, exact original native arrays/maps/ownership and real source replacement; existing measured geometry/collision parity, repeated native timing only.
+- [x] Exact cumulative native 1044/1044 passed, 0 failed (432.124s).
+- [ ] Approved actual public/device verification.

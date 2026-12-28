@@ -10,7 +10,7 @@ import {buildLandscape,selectMappedTerrainSource,regionTile} from '../src/surfac
 import {galeOpticalXY,galeOpticalEdge,galeCTXUV,galeCTXWeight,galeAtlasWeight} from '../src/mars-gale-optical-frame-v245.mjs';
 const require=createRequire(import.meta.url),sharp=require('sharp');
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-for(const f of ['mars-gale-optical-frame-v245.mjs','surface-art-mars-hysteresis-v150.mjs','mars-horizon-relief-v150.mjs'])assert.equal(mapped['./src/'+f],'./src/'+f+(f==='surface-art-mars-hysteresis-v150.mjs'?'?rev=0.10.55.99':'?rev=0.10.55.87'));
+for(const f of ['mars-gale-optical-frame-v245.mjs','surface-art-mars-hysteresis-v150.mjs','mars-horizon-relief-v150.mjs'])assert.equal(mapped['./src/'+f],'./src/'+f+(f==='surface-art-mars-hysteresis-v150.mjs'?'?rev=0.10.55.100':'?rev=0.10.55.87'));
 
 const site=[-1064,2000],geo=galeCoordinates(...site),frameAt=(x,z)=>makeGroundFrame(beginGeodesic(x,z));
 const path=name=>new URL('../assets/mars-continuity/'+name,import.meta.url),manifest=JSON.parse(readFileSync(path('ctx-manifest.json'))),[west,south,east,north]=manifest.boundsWestSouthEastNorth;
