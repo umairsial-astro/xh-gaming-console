@@ -468,3 +468,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual source bridge native 180 frames exact RGBA/depth and physical Hatch_3/walking X guard; no FPP pilot E/X wait. Integrated focused 14/14.
 - [ ] Broad current baseline comparison and ordinary public gameplay verification pending.
 - [x] Exact native full archive 882/838 pass/44 same historical failures; no candidate-only failure, focused18/18. Prior .55.47 public manual game movement/pause/map regressions passed.
+
+### 0.10.55.49 qualification (held)
+- [x] Shared original stride/contact distance, actual native 71-bone walk and FPP/TPP audio cue parity; original rover exit check, 5/5 focused.
+- [ ] Integrated baseline comparison and live ordinary movement/audio verification after prior releases.
+- [x] Exact full archive native887/843 pass/44 same historical failures, no new candidate failure, focused5/5.

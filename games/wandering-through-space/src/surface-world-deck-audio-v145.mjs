@@ -1,3 +1,6 @@
+import {acceptedSourceCadence} from './source-gait-cadence-v209.mjs';
+import {carrierFootY} from './carrier-state-v124-dock.mjs';
+import {onStairs} from './surface-physics-core-mars-v118.mjs';
 import {frameVehicleNightLights} from './vehicle-night-lights-v159.mjs';
 import {habRestAtBunk,buildHabRestRow} from './hab-bunk-rest-v150.mjs';
 import {applyMissionClockHUD} from './mission-clock-hud-v149.mjs';
@@ -22,13 +25,14 @@ export class SurfaceWorld extends Base{
   if(moonSortieActive(this.m))return super.frame(t);
   const update=this.audio.update;this._deckAudioFrame={distanceM:0};
   this.audio.update=(dt,opts={})=>{const d=this._deckAudioFrame.distanceM;
-   const gait=this.player?.userData?.userRig?.motionDiagnostics;
-   if(gait?.clip==='walk'&&Number.isFinite(gait.strideM))opts={...opts,sourceStepM:gait.strideM*.5};
    if(opts.paused||!this._carrierView?.hover)this._hoverAudioMotion=null;
    if(this.m.carrierVisit&&!this._carrierView?.deck)return update.call(this.audio,dt,{paused:true});
    if(this.m.carrierVisit?.mode?.startsWith('hover'))return update.call(this.audio,dt,{...opts,hoverSourceReady:!!this._carrierView?.hover,hoverMotion:this._hoverAudioMotion});
-   if(opts.paused||!deckPosition(this.m))return update.call(this.audio,dt,opts);
-   return update.call(this.audio,dt,{...opts,deckTravelM:d,speed:d/Math.max(.001,Number(dt)||0),terrain:'metal'});
+   if(opts.paused)return update.call(this.audio,dt,opts);
+   if(deckPosition(this.m))opts={...opts,deckTravelM:d,speed:d/Math.max(.001,Number(dt)||0),terrain:'metal'};
+   const m=this.m,c=m.carrierVisit,s=m.surface,p=m.player,sourceReady=!!this.player?.userData?.userRig?.astraMotion;
+   const climbing=sourceReady&&(c?.mode==='carrier'?carrierFootY(c,c.x,c.z)>.15:!c&&!m.spaceTravel&&!s?.interior&&!s?.flight?.piloting&&!s?.rover?.driving&&!!p?.positionM&&onStairs(m,p.positionM[0],p.positionM[2]));
+   return update.call(this.audio,dt,{...opts,...acceptedSourceCadence(m,opts,sourceReady,climbing)});
   };
   try{return super.frame(t);}finally{this.audio.update=update;this._deckAudioFrame=null;}
  }

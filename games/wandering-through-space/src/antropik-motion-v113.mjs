@@ -1,3 +1,5 @@
+import {sourceMotionCycleM,standWalkStrideM} from './source-gait-cadence-v209.mjs';
+export {standWalkStrideM};
 import {decodeSourceArray} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {loadUserAstronaut as loadFallback,poseUserAstronaut as fallbackPose} from './antropik-astronaut-v100.mjs';
@@ -8,7 +10,6 @@ const decode=decodeSourceArray;
 // Distance per complete two-step walk cycle, an authored game animation scale.
 // Lower analog movement keeps smaller steps; full stand-walk near 1.3 m/cycle.
 // Original source walk clip cadence at 1.2 s and contacts retained.
-export const standWalkStrideM=speed=>clamp(.84+.32*Math.max(0,Number(speed)||0),.90,1.34);
 const SOURCE_WALK_STRIDE_M=.846;
 const damp=(a,b,dt,k=10)=>a+(b-a)*(1-Math.exp(-dt*k));
 const qA=new T.Quaternion(),qB=new T.Quaternion(),qD=new T.Quaternion(),qE=new T.Quaternion(),vA=new T.Vector3(),vB=new T.Vector3();
@@ -63,7 +64,7 @@ function choose(st,root,g,dt){
  const d=st.d,desired=['stand','crouch','prone'].includes(g.stance)?g.stance:'stand',speed=Math.max(0,Number(g.speed)||0),move=speed>.10;
  // Source clips measured from their authored stance displacement: .846 m walk, 1.76 m run;
  // stair cycle 2 actual game treads .5067m. Controller remains authoritative.
- const stride=g.climbing?.5067:desired==='prone'?.62:desired==='crouch'?.51:g.sprint?1.76:standWalkStrideM(speed);st.strideM=stride;
+ const stride=sourceMotionCycleM({stance:desired,speed,sprint:g.sprint,climbing:g.climbing});st.strideM=stride;
  const travel=Number.isFinite(g.strideDistance)?Math.max(0,g.strideDistance):speed*dt;st.phase=(st.phase+(move&&!g.reduced?travel/stride:0))%1;
  const yaw=root.rotation.y,turn=st.lastYaw===null?0:wrap(yaw-st.lastYaw);st.lastYaw=yaw;
  const y=Number(g.worldFootY??root.position.y);if(st.lastY!==null&&Math.abs(y-st.lastY)>.002)st.stairDirection=y>st.lastY?1:-1;st.lastY=y;if(g.stairsDirection===1||g.stairsDirection===-1)st.stairDirection=g.stairsDirection;

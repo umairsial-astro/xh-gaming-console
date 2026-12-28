@@ -284,7 +284,16 @@ export class SurfaceAudio{
   if(kind!==this.boundaryWarningKey){this.boundaryWarningKey=kind;if(kind)this.cue('game-atmosphere-boundary-warning',.75,{valid:()=>{const b=gameAtmosphereWarning(mission);return this.boundaryWarningKey===kind&&b?.active&&b.kind===kind;}});}
   const resource=gameResourceWarning(mission,opts);
   if(resource!==this.resourceWarningKey){this.resourceWarningKey=resource;if(resource)this.cue('game-resource-warning',.72,{valid:()=>this.resourceWarningKey===resource&&gameResourceWarning(mission,opts)===resource});}
-  if(q.walking||q.deckWalking){this.gait+=q.moon&&Number.isFinite(opts.moonTravelM)?Math.max(0,opts.moonTravelM):q.deckWalking&&Number.isFinite(opts.deckTravelM)?Math.max(0,opts.deckTravelM):Math.max(0,finite(dt))*Math.max(0,finite(opts.speed));const sourceStep=finite(opts.sourceStepM),stride=sourceStep>=.45&&sourceStep<=1.1?sourceStep:q.deckWalking?.58:opts.sprint?1.2:.72;const advances=Math.floor(this.gait/stride);if(advances){this.events+=advances;this.gait%=stride;this.fireFootstep(terrain,opts.sprint);}}else this.gait=0;
+  if(q.walking||q.deckWalking){
+   const d=q.moon&&Number.isFinite(opts.moonTravelM)?Math.max(0,opts.moonTravelM):q.deckWalking&&Number.isFinite(opts.deckTravelM)?Math.max(0,opts.deckTravelM):Math.max(0,finite(dt))*Math.max(0,finite(opts.speed));
+   const sourceStep=finite(opts.sourceStepM),source=opts.sourceCadence===true&&sourceStep>=.24&&sourceStep<=1.1;
+   // Normalized source step phase remains continuous when speed/stride changes;
+   // never reinterpret a distance remainder from a legacy/non-avatar route.
+   if(source!==!!this.sourceCadenceActive){this.gait=0;this.sourceCadenceActive=source;}
+   const stride=source?1:sourceStep>=.45&&sourceStep<=1.1?sourceStep:q.deckWalking?.58:opts.sprint?1.2:.72;
+   this.gait+=source?d/sourceStep:d;const advances=Math.floor(this.gait/stride);
+   if(advances){this.events+=advances;this.gait%=stride;this.fireFootstep(terrain,source?opts.sourceSprint:opts.sprint);}
+  }else{this.gait=0;this.sourceCadenceActive=false;}
  }
  step(){if(this.ready&&!this.dead)this.events++;}
  impact(severity=1){if(this.pack.context.medium==='atmosphere'&&this.pack.context.hullContact)this.cue('dust-hull-contact',.3+.2*clamp(severity));}
