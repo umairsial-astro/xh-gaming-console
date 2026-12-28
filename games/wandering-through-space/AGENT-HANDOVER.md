@@ -1,0 +1,36 @@
+# Wandering Through Space — shared agent handover
+
+This is the single coordination record for the development of X HORIZON's browser game. **This branch is for coordination only; never merge it into main.** Product source lives on main and isolated working branches. No credentials, private logs, user data, or secrets belong here.
+
+## Current lease / heartbeat
+- Coordinator: Dot
+- Status: ACTIVE — exterior integration and lighting tasks delegated, implementation in progress.
+- Last heartbeat (UTC): 2026-12-28T14:24:49Z (19:24:49 PKT)
+- Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
+- Lease expires: 2026-12-28T14:54:49Z (30 minutes after heartbeat; two missed checks).
+- On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
+- Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
+
+## Live release / verification
+- Known live release: 0.10.55.62; main commit `8b8c54167ebfcaf51fed1afb55cf58816b645b0e`; live link: https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.62
+- Source/public entry and critical modules matched commit; ordinary public test New Game → E pilot, forward Mars viewport, X TPP, wings/exhaust, A/D Mars/star motion, stop and pause all observed. No save/settings changed. Old circular saucer absent. Source layout, 105 room and 9 lift coverage, actual source collision, and docking tests qualified on native fixtures.
+- Broad test comparison: 934 tests initially 888 passed/46 failed; six newly failing cases corrected and separately rerun, one earlier collision failure fixed. Effective 894/934, 40 historical failures remain. Not a fresh all-tests-pass and not physical mobile hardware verification.
+- User's new feedback on .62 (28 Dec): exterior still has visibly separated parts/gaps and mismatched finishes. Do not mark polished or complete.
+
+## Next work, in priority order
+1. Continuous visually integrated spacecraft exterior, no unwanted exposed gaps between modules. Preserve the new nose, same-level horizontally curved wings, supplied source hull and functional doors, docking bay, garage, windows, room geometry, forward pilot/controls, and existing saves. Close only unwanted cosmetic seams; intentional portals/shutters cannot be covered. Consistent detailed silver-grey metallic PBR finish, not clay/flat palette. Inspect actual rendered front, sides, underside, rear, cockpit and exterior at multiple angles; test visual closure, source collision/clearance, LOD, and startup. Status: in progress.
+2. Add integrated exterior strip/tube illumination and tasteful distinct navigation/status lights; actual interior-lit windows, danger lights blink only while real game warning active, emergency turns red then resets on recovery. Keep source materials, avoid distracting giant light sources, do not impair mobile performance; test normal/warning/emergency/cleared states, pause and resume. No fake overlay, no real-world spacecraft engineering. Status: in progress separately.
+3. Integrate these two candidates against current main, no blanket merge of stale branches. Use independent regression checks, update README/BUILD_PLAN with measured results, actual source provenance. Run broad suite and compare historical failures, fix any new regression. Verify exact live GitHub Pages files after approved publication; fresh ordinary Desktop and mobile/touch if available. Only mark verified cases verified. Never claim browser compatibility renderer results as real device FPS.
+4. Continue previously requested science and exploration work only after Astra priorities: real measured source-backed planetary environments, staged terrain/LOD streaming, context-aware map, source sizes and coordinates, real visible *game-state* movement for manual and optional autopilot, honest simulated travel. No fictional data passed off as observation. Fix performance and remaining historical regressions incrementally.
+- Active candidates are local/isolated at creation. No new code published yet for these two tasks; if takeover occurs before a candidate branch is saved, re-read current main and begin from the actual available code, do not assume unpublished work exists.
+
+## Coordination protocol (all agents)
+1. Read this file at the start of every work session and before any release. Inspect latest main HEAD, actual game README/BUILD_PLAN and changed files, not just the recorded version. Check for newer candidate branches/commits and owner directions. Never overwrite another agent's work.
+2. If ACTIVE and fresh, do not take over as coordinator. Independent prep on a separate branch is fine only if explicitly assigned and clearly recorded. If READY_FOR_HANDOVER or 30 min stale, confirm no newer heartbeat/work is visible; attempt a conditional/leased update of this coordination branch based on the exact current branch HEAD. If it changed, stop and reread. Claim with agent name, current UTC heartbeat/expiry, scope, main HEAD, and working branch. Only one release coordinator at a time. No force pushes.
+3. Every 15 min when able, update this file on the coordination branch with a real heartbeat, current phase, exact working branch and candidate commit (or "not committed"), current main, tests and blockers; update after meaningful progress as well. Do not deploy just to make a heartbeat. If no heartbeat arrives, other authorized AI can take over only following rule 2. If previous agent resumes and another holds an active lease, it must coordinate or wait, not push competing changes. If stopping or quota blocked, write READY_FOR_HANDOVER and next executable steps before losing access if possible.
+4. Each release: use a separate working branch, narrow commit(s) only game folder, non-force expected-main lease, recheck exact latest main, required approval, reproducible tests, actual deployment and actual browser gameplay. If publication is blocked or not yet approved, note exact candidate and blocker, do not bypass. No unrelated website/Odoo, Firebase/admin, database, DNS, permission, billing or paid-plan changes. Do not delete source files/history or modify user's saved game/preferences. No blind mass changes, false claims, generic substitute models, unlicensed assets or copied music.
+5. Keep dated log entries below concise and include test commands/results, known limitations, commit and actual deployment URL/status, not personal credentials or private internal paths. The coordinator owns edits to this file, and should include committed candidate filenames/branch for anyone else to continue.
+
+## Dated progress log
+- 2026-12-28 14:19 UTC | Dot | .62 live verified as above.
+- 2026-12-28 14:24 UTC | Dot | Started exterior gap/metallic finish and integrated normal/danger/emergency lighting work; new requirements awaiting implementation and verification. Next action: inspect screenshot and source fit, implement in parallel, integrate/test, publish only qualified updates.
