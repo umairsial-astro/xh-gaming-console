@@ -1,0 +1,98 @@
+{
+  "geometryConvention": "x east, y up, z south; center sample origin, exact sphere radial source relative elevations; no vertical exaggeration",
+  "originLatLonDeg": [
+    -20.98145119508354,
+    170.34462690608873
+  ],
+  "originSourceElevationM": 2157.77685546875,
+  "originECEFM": [
+    -1095780.704435769,
+    186426.9166531066,
+    -426262.0919213087
+  ],
+  "basisColumnsEastUpSouth": [
+    [
+      -0.1677215774623324,
+      -0.9204700290422865,
+      0.35299348165148753
+    ],
+    [
+      -0.9858344041742237,
+      0.15660103220589935,
+      -0.06005534329682951
+    ],
+    [
+      0.0,
+      -0.3580656955740652,
+      -0.9336963947949359
+    ]
+  ],
+  "vertices": 16641,
+  "triangles": 32768,
+  "indexType": "little-endian Uint16",
+  "positions": "little-endian Float32 metre local tangent coordinates",
+  "uv": "little-endian Float32, optical pixel centres, row0 north and mesh v top",
+  "validSamples": 16641,
+  "missingSamples": 0,
+  "radialReconstructionMaxFloat32ErrorM": 0.00013402383774518967,
+  "boundsLocalM": {
+    "min": [
+      -18040.822865304464,
+      -2502.6149638668408,
+      -19222.201669322938
+    ],
+    "max": [
+      18071.220024490653,
+      805.984562723583,
+      19287.48929029814
+    ]
+  },
+  "sourceHeightM": {
+    "min": -182.13497924804688,
+    "max": 3085.441162109375,
+    "relief": 3267.576141357422
+  },
+  "triangleSlopeDeg": {
+    "0": 0.04834851794754879,
+    "10": 2.004327400732403,
+    "50": 7.549268664766702,
+    "90": 22.107329103692248,
+    "99": 35.69733903025902,
+    "100": 50.69484790887651
+  },
+  "triangleMinAreaM2": 41775.41944973118,
+  "northSouthCenterSpacingM": 301.94576255376654,
+  "eastWestCenterSpacingM": 282.5933202568373,
+  "displayStretch": "USGS 0.03344..0.99981 maps 1..255; north-up grayscale display only, not true color or calibrated per-pixel reflectance",
+  "geometryWarning": "Triangles are interpolation of 300m map postings. Local source effective resolution ~0.945\u20131.44km, vertical precision ~90\u2013230m; no claim of metre-scale microtopography, landing clearance, present-day weather, global coverage or exact pixelwise independent observation.",
+  "files": {
+    "dem-wright.f32le": {
+      "bytes": 66564,
+      "sha256": "67db2e2662863fac24d244cc416e68eb7f8f16bba1985eba5c977163cc2f8b5d"
+    },
+    "optical-wright.f32le": {
+      "bytes": 66564,
+      "sha256": "2874f6232ce8224bf7a805f8cdbf2ea3fbc6e6b0158f3ed2bfcfece79940f3a7"
+    },
+    "mesh-pos-enu-south.f32le": {
+      "bytes": 199692,
+      "sha256": "65d1dbfac78dd23ddce384bd211a818123ff631eda3e7434a4379092c2732fbb"
+    },
+    "mesh-index.u16le": {
+      "bytes": 196608,
+      "sha256": "540102cf8523c00637a0e756bb000473efb0637c00a68c07f34e653d78ffbf62"
+    },
+    "mesh-uv.f32le": {
+      "bytes": 133128,
+      "sha256": "cf99a3fc6044c9392fabc25b058f129065cbaddcc30de788b04bc856d68022de"
+    },
+    "joint-valid-mask.u8": {
+      "bytes": 16641,
+      "sha256": "cc14b008e2254671740ef4983ab8a3763cff252a9648f6451fd7b3928b7c37d1"
+    },
+    "optical-display.png": {
+      "bytes": 14749,
+      "sha256": "8fa05687703906d327dbbe8976270ad0dedf4f357a71bb45ab626d096b8d0cfb"
+    }
+  }
+}

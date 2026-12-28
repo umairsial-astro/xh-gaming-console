@@ -1,0 +1,121 @@
+{
+  "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif",
+  "sourceBytes": 619512743,
+  "metadataBytes": 100256,
+  "metadataSHA256": "2ab3bc56ca625b93f380cd252b117d2e0ccbd26555de8e69baf51451d4c6192c",
+  "scale": [
+    300.0,
+    300.0,
+    0.0
+  ],
+  "ties": [
+    0.0,
+    0.0,
+    0.0,
+    -3733200.0,
+    1866600.0,
+    0.0
+  ],
+  "nMatched": 903,
+  "maxAbsDifferenceM": 0.499755859375,
+  "rows": [
+    {
+      "row": 7608,
+      "range": [
+        378819431,
+        378819688
+      ],
+      "sha256": "13a642f6f7e8a68d9c02fd6c1918ba2e5849711205141ff57ab1f68b2a16d8c3",
+      "count": 129,
+      "maxAbsDifferenceM": 0.49627685546875,
+      "min16": 385,
+      "max16": 2409,
+      "equalTrunc": 65,
+      "equalNearest": 129
+    },
+    {
+      "row": 7640,
+      "range": [
+        380412263,
+        380412520
+      ],
+      "sha256": "7b7bad7a83a2681067d5fbdc83c09b07c5235c1447fb51e8993638e750c371b8",
+      "count": 129,
+      "maxAbsDifferenceM": 0.495849609375,
+      "min16": 613,
+      "max16": 2881,
+      "equalTrunc": 56,
+      "equalNearest": 129
+    },
+    {
+      "row": 7672,
+      "range": [
+        382005095,
+        382005352
+      ],
+      "sha256": "21cf9a7451833b2f694326c573f8238a8b162e240b0c5066b9ea4b173ad6f548",
+      "count": 129,
+      "maxAbsDifferenceM": 0.499267578125,
+      "min16": 629,
+      "max16": 2809,
+      "equalTrunc": 68,
+      "equalNearest": 129
+    },
+    {
+      "row": 7685,
+      "range": [
+        382652183,
+        382652440
+      ],
+      "sha256": "293f58c85dfa240db8e6505e772847429aa149191dd4a8bbb786f3a0ff8f4f60",
+      "count": 129,
+      "maxAbsDifferenceM": 0.48919677734375,
+      "min16": 470,
+      "max16": 2767,
+      "equalTrunc": 56,
+      "equalNearest": 129
+    },
+    {
+      "row": 7686,
+      "range": [
+        382701959,
+        382702216
+      ],
+      "sha256": "6a9d6c1f6a1580c28fea543debfac041cc9e0ecb972add5d87c4e4fda81e4e4a",
+      "count": 129,
+      "maxAbsDifferenceM": 0.499755859375,
+      "min16": 424,
+      "max16": 2678,
+      "equalTrunc": 63,
+      "equalNearest": 129
+    },
+    {
+      "row": 7704,
+      "range": [
+        383597927,
+        383598184
+      ],
+      "sha256": "25cc08fd883dc2bbccaeed0dc5ce02057cc0302279e0e858cebe67a8e6f056ac",
+      "count": 129,
+      "maxAbsDifferenceM": 0.489013671875,
+      "min16": 260,
+      "max16": 2460,
+      "equalTrunc": 65,
+      "equalNearest": 129
+    },
+    {
+      "row": 7736,
+      "range": [
+        385190759,
+        385191016
+      ],
+      "sha256": "afe6ff9db15acb46ac47bab3a608023346149758143bc0aa3357ac8db74da44e",
+      "count": 129,
+      "maxAbsDifferenceM": 0.48828125,
+      "min16": 226,
+      "max16": 2450,
+      "equalTrunc": 60,
+      "equalNearest": 129
+    }
+  ]
+}

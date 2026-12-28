@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {createRequire} from 'node:module';
+const {createCanvas,loadImage}=createRequire(import.meta.url)('@napi-rs/canvas');
+import {paintWrightOptical,mountWrightOptical,clearWrightOptical} from '../src/pluto-wright-optical-map-v237.mjs';
+import {applyPlanetSurfaceMapUI} from '../src/planet-surface-map-ui-v169.mjs';
+import {loadWrightSurveyTerrain} from '../src/pluto-wright-survey-v236.mjs';
+import * as T from '../vendor/three/three.module.min.js';
+const req=[],path=new URL('../assets/planetary/pluto/wright-west/optical-display.png',import.meta.url);
+const src=await readFile(path),im=await loadImage(src),canonical=createCanvas(129,129),cc=canonical.getContext('2d');cc.drawImage(im,0,0);
+const expected=cc.getImageData(0,0,129,129).data;
+assert.notDeepEqual(expected.slice(0,129*4),expected.slice(128*129*4));
+let decodes=0;
+const prepared=await loadWrightSurveyTerrain({software:true,fetchImpl:async u=>{req.push(u);return new Response(await readFile(new URL(u)));},textureLoader:async bytes=>{decodes++;assert.deepEqual(Buffer.from(bytes),src);return new T.Texture(await loadImage(Buffer.from(bytes)));}});
+const texture=prepared.root.children[0].material.map;
+const c=createCanvas(129,129);assert(paintWrightOptical(c,texture));assert.deepEqual(c.getContext('2d').getImageData(0,0,129,129).data,expected);
+assert.equal(decodes,1);assert.equal(req.length,5);
+const sourceContext=c.getContext('2d');const north=sourceContext.getImageData(0,0,129,1).data,south=sourceContext.getImageData(0,128,129,1).data;assert.notDeepEqual(north,south);
+class Element{constructor(tag){this.tag=tag;this.style={};this.attrs=new Map();this.children=[];this.handlers={};this.hidden=false;this.open=false;this.drawCalls=0;}getAttribute(k){return this.attrs.get(k);}setAttribute(k,v){this.attrs.set(k,v);}append(...nodes){for(const n of nodes){n.parentElement=this;this.children.push(n);}}insertAdjacentElement(where,n){assert.equal(where,'afterend');let p=this.parentElement;p.children.splice(p.children.indexOf(this)+1,0,n);n.parentElement=p;}remove(){if(this.parentElement){const p=this.parentElement;p.children=p.children.filter(n=>n!==this);this.parentElement=null;}}addEventListener(k,f){this.handlers[k]=f;}removeEventListener(k,f){if(this.handlers[k]===f)delete this.handlers[k];}getContext(){this.drawCalls++;return (this.native??=createCanvas(this.width,this.height)).getContext('2d');}}
+const panel=new Element('section'),ids=new Map();
+function elem(id){if(!ids.has(id)){const x=new Element('div');x.id=id;ids.set(id,x);panel.append(x);}return ids.get(id);}
+const doc={getElementById:elem,createElement:t=>new Element(t)};
+const v={id:'pluto',active:true,measured:true,profile:{name:'Pluto'},...prepared,position:new T.Vector3(0,0,2.3),anchor:new T.Vector3(0,0,0)},w={planetSurface:v};
+const before=JSON.stringify({position:v.position,anchor:v.anchor,field:v.field.start});
+const plate=()=>panel.children.filter(x=>x.id==='pluto-wright-optical-reference');
+assert(applyPlanetSurfaceMapUI(w,{local:false,doc}));assert.equal(plate().length,0);
+assert(applyPlanetSurfaceMapUI(w,{local:true,doc}));assert.equal(plate().length,1);let d=plate()[0],canvas=d.children.find(x=>x.tag==='canvas');
+assert(!d.open&&canvas.hidden&&canvas.drawCalls===0);assert.match(d.style.cssText,/max-width:100%/);assert.match(canvas.style.cssText,/width:100%;max-width:387px;height:auto/);assert.match(d.children[0].style.cssText,/min-height:44px/);
+assert.match(d.children[4].textContent,/38.7 × 38.7 km.*20.048460°S.*171.277618°E.*no player or return-beacon marker/);
+d.open=true;d.handlers.toggle();assert(!canvas.hidden);assert.equal(canvas.style.display,'block');assert.equal(canvas.drawCalls,1);assert.deepEqual(canvas.native.getContext('2d').getImageData(0,0,129,129).data,expected);
+d.open=false;d.handlers.toggle();d.open=true;d.handlers.toggle();assert.equal(canvas.drawCalls,1);assert(applyPlanetSurfaceMapUI(w,{local:true,doc}));assert.equal(plate().length,1);assert.equal(JSON.stringify({position:v.position,anchor:v.anchor,field:v.field.start}),before);assert.equal(req.length,5);assert.equal(decodes,1);
+w.atlasBridge={active:true};applyPlanetSurfaceMapUI(w,{local:true,doc});assert.equal(plate().length,0);assert(!d.handlers.toggle);
+w.atlasBridge.active=false;applyPlanetSurfaceMapUI(w,{local:true,doc});assert.equal(plate().length,1);d=plate()[0];assert(!d.open);clearWrightOptical(w);assert.equal(plate().length,0);assert(!d.handlers.toggle);
+v.field.siteId='old-pluto';assert(!mountWrightOptical(w,doc));assert.equal(plate().length,0);
+v.field.siteId='pluto-wright-west';mountWrightOptical(w,doc);d=plate()[0];canvas=d.children.find(x=>x.tag==='canvas');v.root.children[0].material.map.flipY=true;d.open=true;d.handlers.toggle();assert(canvas.hidden);assert.equal(canvas.style.display,'none');assert.match(d.children[2].textContent,/unavailable.*no substitute image/);clearWrightOptical(w);
+console.log('PASS actual 16,641 source pixels / north & south rows exact, lazy map disclosure, re-open no redraw, atlas cleanup, missing valid source no fallback, no new fetch/decode/pose changes; responsive style checks only.');

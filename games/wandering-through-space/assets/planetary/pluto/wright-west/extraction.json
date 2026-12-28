@@ -1,0 +1,128 @@
+{
+  "site": "Wright Mons western flank vicinity \u00b7 bounded historical source crop",
+  "siteIAU": "https://planetarynames.wr.usgs.gov/Feature/15835",
+  "row0": 7608,
+  "column0": 11712,
+  "samples": [
+    129,
+    129
+  ],
+  "radiusM": 1188300.0,
+  "postingProjectedM": 300.0,
+  "projection": "SimpleCylindrical, planetographic=planetocentric on source sphere, east-positive 0..360, central lon180, north-up",
+  "gridCellCenterBoundsProjectedM": [
+    -219450.0,
+    -454350.0,
+    -181050.0,
+    -415950.0
+  ],
+  "gridOuterBoundsProjectedM": [
+    -219600.0,
+    -454500.0,
+    -180900.0,
+    -415800.0
+  ],
+  "centerLatLonDeg": [
+    -20.98145119508354,
+    170.34462690608876
+  ],
+  "cellCenterBoundsLatLonDeg": [
+    -21.90720981382559,
+    169.4188682873467,
+    -20.05569257634149,
+    171.2703855248308
+  ],
+  "outerBoundsLatLonDeg": [
+    -21.914442303034516,
+    169.41163579813778,
+    -20.048460087132568,
+    171.27761801403972
+  ],
+  "nominalCenterSpherePostingM": [
+    280.10891843848077,
+    300.0
+  ],
+  "sourcePerPixel": {
+    "dem": {
+      "sourceURL": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Pluto/NewHorizons/ancillary/Pluto_NewHorizons_Global_DEM_300m_Jul2017_32bit.cub",
+      "sourceBytes": 1238940242,
+      "headerSHA256": "ec3e7be280b2394980b6b020b96a814bce2fdb0d7838fa79b361fb9921f750ad",
+      "tileRanges": [
+        {
+          "rowTile": 20,
+          "columnTile": 24,
+          "range": [
+            745932544,
+            746646975
+          ],
+          "rangeBytes": 714432,
+          "sha256": "6770c8ad350157693d5e6148ebd898f9d93078ad403261547c661e49b8d78ebe"
+        },
+        {
+          "rowTile": 21,
+          "columnTile": 24,
+          "range": [
+            782368576,
+            783083007
+          ],
+          "rangeBytes": 714432,
+          "sha256": "25422d207ef3a7b675861fd7dc4bc1232b3b175dbeb6ddacf257798f97dd6c3b"
+        }
+      ],
+      "cropSHA256": "67db2e2662863fac24d244cc416e68eb7f8f16bba1985eba5c977163cc2f8b5d",
+      "cropBytes": 66564,
+      "validSamples": 16641,
+      "min": -182.13497924804688,
+      "max": 3085.441162109375,
+      "units": "m source relative elevation"
+    },
+    "optical": {
+      "sourceURL": "https://asc-astropedia.s3.us-west-2.amazonaws.com/Pluto/NewHorizons/ancillary/Pluto_NewHorizons_Global_Mosaic_300m_Jul2017_32bit.cub",
+      "sourceBytes": 1238942917,
+      "headerSHA256": "6066ea45764635ba8b4a1d191bb81d3e6beb33bc5244dde0c5fc39037e548408",
+      "tileRanges": [
+        {
+          "rowTile": 20,
+          "columnTile": 24,
+          "range": [
+            745932544,
+            746646975
+          ],
+          "rangeBytes": 714432,
+          "sha256": "0b69107d087bd8080ce603237835dc3b486b4b8a83d3d209fdf7dd38850ef8dd"
+        },
+        {
+          "rowTile": 21,
+          "columnTile": 24,
+          "range": [
+            782368576,
+            783083007
+          ],
+          "rangeBytes": 714432,
+          "sha256": "230d5679b18f80a389e9ce4aa0cc6de38d047ae03d3b2f092c2362ce1273fc8a"
+        }
+      ],
+      "cropSHA256": "2874f6232ce8224bf7a805f8cdbf2ea3fbc6e6b0158f3ed2bfcfece79940f3a7",
+      "cropBytes": 66564,
+      "validSamples": 16641,
+      "min": 0.030417904257774353,
+      "max": 0.8833181858062744,
+      "units": "original grayscale mosaic floating values; not a true color or calibrated local reflectance interpretation",
+      "fractionAbove0_05": 0.9406886605372273
+    }
+  },
+  "totalRequestedTileBytes": 2857728,
+  "sourceHistory": {
+    "range": [
+      1238890624,
+      1238940241
+    ],
+    "sha256": "9b71aaac0d702f2c2b65c2eaaa59b00970ab90007d606312eac00f00eac8f7c7",
+    "historyStartByte1Based": 1238915370,
+    "historyBytes": 24873,
+    "finalEquation": "F1*1000",
+    "input": "Pluto_DEM.cub",
+    "output": "Pluto_NewHorizons_Global_DEM_300m_Jul2017.cub",
+    "unitDecision": "delivered cube already meter-converted; do not multiply again"
+  }
+}

@@ -1,0 +1,17 @@
+Object = fx
+  IsisVersion       = "3.5.0.7383 stable | 2017-01-25"
+  ProgramVersion    = 2016-10-13
+  ProgramPath       = /usgs/pkgs/isis3.5.0/isis/bin
+  ExecutionDateTime = 2017-07-14T14:22:41
+  HostName          = astrovm4.wr.usgs.gov
+  UserName          = thare
+  Description       = "Apply generalized arithmetic operations using multiple
+                       cube files"
+
+  Group = UserParameters
+    F1       = Pluto_DEM.cub
+    TO       = Pluto_NewHorizons_Global_DEM_300m_Jul2017.cub
+    EQUATION = F1*1000
+    MODE     = CUBES
+  End_Group
+End_Object

@@ -1,3 +1,4 @@
+import {mountWrightOptical,clearWrightOptical} from './pluto-wright-optical-map-v237.mjs';
 import {mountEuropaFom} from './europa-fom-map-v212.mjs';
 import {mountSurveyBodyOverview,clearSurveyBodyOverview} from './survey-body-overview-v190.mjs';
 import {mountVenusVeneraReference,clearVenusVeneraReference} from './venus-venera-history-v186.mjs';
@@ -11,7 +12,7 @@ export function planetSurfaceMapContext(world){
  return {localLabel:name+' terrain',description:name+' local survey terrain is read-only. Silver marker: return beacon. White marker: your position. The independent celestial atlas cannot change the survey or carrier return anchor.'};
 }
 export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.document}={}){
- const v=world.planetSurface;if(!v?.active)return false;if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
+ const v=world.planetSurface;if(!v?.active){clearWrightOptical(world);return false;}if(world.atlasBridge?.active||v.field?.siteId!=='pluto-wright-west')clearWrightOptical(world);if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
  const name=v.field.siteName||v.profile.name,$=id=>doc?.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value;};
  set('radar-caption',name.toUpperCase()+' TERRAIN');
@@ -24,10 +25,12 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
  set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+(v.measured?'measured crop':'source reconstruction')+(v.measured&&v.field.sourceEpoch?' · '+v.field.sourceEpoch:'')+metricSuffix);
  if(v.id==='moon'&&f.geographicSourceValidated===true){set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch+metricSuffix);}
  if(v.id==='europa')set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · ~180 m effective relief · historical '+f.sourceEpoch+' · equal X/Z metre scale');
- const grid=(v.id==='moon'||v.id==='europa')&&f.geographicSourceValidated===true?f.coordinateText?.(v.position.x,v.position.z):null;
- set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to Astra.':'Walk within 5 m of the beacon to return to Astra.')+' Local terrain map is read-only.'+(f.measuredSourceValidated===true?' Charcoal: unplotted samples or outside the source map; not a walkability indicator.':'')+(grid?' Game grid: '+grid+(v.id==='europa'?' (3-decimal approximate source display; not absolute location). ':' (4-decimal display, not accuracy). ')+(f.registeredUncertainty||'Relative vertical LE 0.77 m; LOLA RMS 1.81 m.')+' Not an exact hardware location.':''));
+ if(f.siteId==='pluto-wright-west')set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch);
+ const grid=(v.id==='moon'||v.id==='europa'||f.siteId==='pluto-wright-west')&&f.geographicSourceValidated===true?f.coordinateText?.(v.position.x,v.position.z):null;
+ set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to Astra.':'Walk within 5 m of the beacon to return to Astra.')+' Local terrain map is read-only.'+(f.measuredSourceValidated===true?' Charcoal: unplotted samples or outside the source map; not a walkability indicator.':'')+(grid?' Game grid: '+grid+(v.id==='europa'||f.siteId==='pluto-wright-west'?' (3-decimal approximate source display; not absolute location). ':' (4-decimal display, not accuracy). ')+(f.registeredUncertainty||'Relative vertical LE 0.77 m; LOLA RMS 1.81 m.')+' Not an exact hardware location.':''));
  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const el=$(id);if(el)el.hidden=true;}
  mountEuropaFom(world,doc);
+ mountWrightOptical(world,doc);
  mountSurveyBodyOverview(world,doc);
  mountGaleREMSReference(world,doc);
  mountVenusVeneraReference(world,doc);

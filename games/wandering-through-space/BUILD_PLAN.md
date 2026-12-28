@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.90 native-qualified, 0.10.55.91 and 0.10.55.92 in qualification. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.95 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -760,5 +760,13 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact once disposal including pending original decode, mounted/shared source untouched until proper retirement, actual resume owner/mission/source identity and saves preserved.
 - [x] Source-only exact native exterior pixel/depth parity, no device FPS or total memory claim.
 - [x] Actual registered Mercury source and native black sky, representative NASA mean distance solar angular disk, measured terrain occlusion/horizon/night, CPU pixel and high geometry contract; original source and owner unchanged.
+- [x] Optional closed historical optical plate in expanded map, original 16,641 pixels and north-up source projection, no fake marker or extra request, cleanup and actual return.
 - [x] Exact cumulative native1024/1024 passed, 0 failed (411.636s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.95 (registered measured Pluto Wright Mons flank)
+- [x] Authentic registered raw DEM + optical 16,641 samples from NASA/USGS primary source; exact source units verified by independent registered 16-bit metre samples; provenance, source bytes and reproducible range extraction.
+- [x] Physical local tangent triangles, three LODs, matching floor/ray tests, registered approximate world coordinates and honest non-data local map; no synthetic fine relief.
+- [x] Separate station-keeping game selection, old illustrative Pluto remains; actual low/high source walk, clock/HUD/map, proximity-gated return exact carrier state, stale/failure/corrupt source cleanup.
+- [x] Native source raster four cardinal directions both tiers; historical resolution visibly coarse, no hardware claim; root 33/33 focused + broad old surface/nav tests.
+- [ ] Exact cumulative native and approved public/device verification.
