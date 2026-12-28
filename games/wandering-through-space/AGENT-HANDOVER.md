@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .66 live and ordinary pilot HUD/motion verified; residual map-context labels under isolated repair.
-- Last heartbeat (UTC): 2026-12-28T17:26:58.941Z
+- Status: ACTIVE — .66 public ordinary flight/land/ramp PASS; local map reference isolated candidate native testing.
+- Last heartbeat (UTC): 2026-12-28T17:34:57.370Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:56:58.941Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T18:04:57.370Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -97,3 +97,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T17:25:42.378Z | Dot | Owner-approved .66 is now public, exact public HTML 23ef52b3cb5441a80370fdd97c62b07ac0d067ae, top module cd064ad8c50ce411fa438ad223a444a1e9775819, ground CSS e88cb8ca2cd60fa937a5b89bbbbb02121eae3879 all verified. User provided playable direct link. Actual ordinary browser layout and game control QA ongoing. .67 and .68 separately native-qualified, not approved or live; local marker isolated work continues only.
 
 - 2026-12-28T17:26:58.941Z | Dot | Actual ordinary public .66 fresh bridge→E/X pilot HUD visible: coordinates 191×16, objective/controls/telemetry/map/X and flight alt/speed/mode actual nonzero. W4s 15.93m lift, Space2.2s X+13.70 Z0, local controls/return labels correct; M actual Gale chart opens. Owner notified actual verified result. Residual stale inherited E notice, floor disclaimer/model card/Carrier plan tab and legacy waypoint/legend in map; .68 resolves local map tab, future isolated marker fix hides wrong-context controls; no unapproved deployment. Actual return and external labels additional test underway.
+
+- 2026-12-28T17:34:57.370Z | Dot heartbeat | FULL .66 actual public ordinary game route passed: map freezes actual X/Z/lift/clock; manual return near pad, E alignment, S lands exact X0 Z0 heading0 lift0/PADS100%, E same bridge, three real E hatches, rear ramp deployment; physical Mars surface walk X−56.35 Z−4.69 and W return same native dock aisle; HUD/GALE MAP/DECK MAP labels and life support100, console clean, no user save/settings. Owner already received real live link/result. Future .69 candidate `wts-gale-reference-05569` / `d725d47d34145493ff713234a54c3a96948e792c`, 11 exact changed paths vs native-qualified .68. Reproduced misleading stale Surveyor controls in local chart; separate explicit pilot/crew reference marks, CSS-adjusted projection, clear/save and atlas active/back, no ordinary waypoint/owner/flight/route mutation; actual native mobile+desktop tests and source pixels passed. Also local E notice and stale orbital floor disclaimer corrected. Full native run pending. .68 expanded save rollback compatibility test isolated; do not downgrade slots. .67/.68/.69 not approved or live.
