@@ -674,4 +674,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 ### 0.10.55.81 (source demand and ground crew map context)
 - [x] Existing genuine rover source gate waits for original body + authored cabin before install; deferred strict fresh Astra no cabin import, old eager modes preserved. Exact low/high asset parity and native save/resume/touch/failure/owner regressions.
 - [x] Actual public .76 ground separate room readout/return and map freeze verified; fixed actual mislabeled separate crew chart button without changing header, measured map or ownership.
-- [ ] Cumulative exact full native regression, approved public gameplay and physical phone performance verification.
+- [x] Cumulative exact full native regression 997/997 passed, 0 failed (339.884s).
+- [ ] Approved public gameplay and physical phone performance verification.
