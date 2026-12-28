@@ -744,4 +744,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Reproduce unreachable existing orbital texture retirement via actual top surface camera; preserve source on short survey.
 - [x] Reuse existing inactive 8 s disposal on foreground only; original local measured visuals/geometry and mission unchanged.
 - [x] Explicit beacon return, controlled failed first load then bounded exact original source retry; root 3/3 focused.
-- [ ] Full cumulative native and approved actual public verification.
+- [x] Exact cumulative native1018/1018 passed (370.025s), after exact revised import fixture correction.
+- [ ] Approved actual public verification.
