@@ -18,7 +18,7 @@ export function gameFlightMeasurements(f,body,centre,plan){
  return {xyz,centre:vector(centre)?centre.slice():null,bodyName:body?.name||null,range,radius,relativeRadius:radius!==null&&range!==null?range-radius:null,speed,
   accepted:r?.last?r.last.km/r.last.seconds:null,manual:{...(r?.manual||{km:0,seconds:0})},autopilot:{...(r?.autopilot||{km:0,seconds:0})},rate,ideal,planRemainingKm:finite(plan?.remainingKm)?plan.remainingKm:null,covered:finite(f?.coveredKm)?f.coveredKm:null};
 }
-export function gameMeasurementLines(m,{etaLabel}={}){
+export function gameMeasurementLines(m,{etaLabel,directEstimate=false}={}){
  const kilometers=n=>num(n,3)+' km', speed=n=>num(n,6)+' km/s',duration=n=>!finite(n)||n<0?'—':(n>0&&n<.000001?n.toExponential(4):num(n,6))+' s'+(n>=60&&etaLabel?' (≈ '+etaLabel(n)+')':'');
  return [
   'Game observer XYZ · heliocentric ecliptic km: '+(m.xyz?m.xyz.map(n=>num(n,3)).join(' / '):'—'),
@@ -30,7 +30,7 @@ export function gameMeasurementLines(m,{etaLabel}={}){
   'Recorded course distance: '+kilometers(m.covered)+' (since last course engagement)',
   'This session · manual: '+kilometers(m.manual.km)+' / '+num(m.manual.seconds,3)+' s',
   'This session · autopilot: '+kilometers(m.autopilot.km)+' / '+num(m.autopilot.seconds,3)+' s',
-  m.rate===null?'Constant-speed calculation: not available for Auto or invalid pace':'Game pace check: '+kilometers(m.planRemainingKm??(m.ideal===null?null:m.ideal*m.rate))+' ÷ '+speed(m.rate)+' = '+duration(m.ideal)+' at constant speed; planned route ETA shown separately.',
+  m.rate===null?'Constant-speed calculation: not available for Auto or invalid pace':'Game pace check: '+kilometers(m.planRemainingKm??(m.ideal===null?null:m.ideal*m.rate))+' ÷ '+speed(m.rate)+' = '+duration(m.ideal)+' at constant speed; '+(directEstimate?'direct estimate excludes game obstacle detours.':'planned route ETA shown separately.'),
   'Coordinates use the selected game catalogue epoch. Motion, speeds and pace are simulated; session time counts accepted flight steps only.'
  ];
 }

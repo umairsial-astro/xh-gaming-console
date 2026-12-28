@@ -216,11 +216,12 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
  function refreshSelectedPresentation(rows,selected,get,now){
   const b=body(f.target);
   const preview=selected.body.id!==f.target,plan=selectedCoursePresentation(flightPlan(f,selected.body,get(selected.body.id),draft()),f.target,selected.body.id);
+  const directEstimate=preview||(!f.route&&f.lock!==selected.body.id);
   drawTrajectory(plot,plan);
-  $('course').setAttribute('aria-label',preview?'Proposed path in gold from current ship position; previous course history excluded':'Recorded path in cyan and projected path in gold');
+  $('course').setAttribute('aria-label',preview?'Direct proposed leg in gold from current ship position; game obstacle detours not included; previous course history excluded':directEstimate?'Recorded path in cyan and direct proposed leg in gold; game obstacle detours not included':'Recorded path in cyan and projected path in gold');
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
-  $('summary').textContent=(preview?'Preview ETA ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\nTo go  '+dist(plan.remainingKm)+'\n'+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
-  if($('calculator').open){const lines=gameMeasurementLines(gameFlightMeasurements(f,selected.body,get(selected.body.id),plan),{etaLabel}).join('\n');if($('measurements').textContent!==lines)$('measurements').textContent=lines;}
+  $('summary').textContent=(directEstimate?'Direct ETA estimate ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\n'+(directEstimate?'Direct to go  ':'To go  ')+dist(plan.remainingKm)+'\n'+(directEstimate?'Game obstacle detours not included.\n':'')+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
+  if($('calculator').open){const lines=gameMeasurementLines(gameFlightMeasurements(f,selected.body,get(selected.body.id),plan),{etaLabel,directEstimate}).join('\n');if($('measurements').textContent!==lines)$('measurements').textContent=lines;}
   syncSurvey();refreshCeres();
   $('state').textContent=f.phase==='Clearance hold'
    ?b.name+' · Clearance hold · S to reverse'
