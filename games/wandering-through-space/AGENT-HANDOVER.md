@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — exterior integration and lighting tasks delegated, implementation in progress.
-- Last heartbeat (UTC): 2026-12-28T14:24:49Z (19:24:49 PKT)
+- Status: ACTIVE — rear closure and lighting code integrated into a local candidate; final collision regeneration and qualification in progress.
+- Last heartbeat (UTC): 2026-12-28T14:30:48.310Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T14:54:49Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T15:00:48.310Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -18,11 +18,11 @@ This is the single coordination record for the development of X HORIZON's browse
 - User's new feedback on .62 (28 Dec): exterior still has visibly separated parts/gaps and mismatched finishes. Do not mark polished or complete.
 
 ## Next work, in priority order
-1. Continuous visually integrated spacecraft exterior, no unwanted exposed gaps between modules. Preserve the new nose, same-level horizontally curved wings, supplied source hull and functional doors, docking bay, garage, windows, room geometry, forward pilot/controls, and existing saves. Close only unwanted cosmetic seams; intentional portals/shutters cannot be covered. Consistent detailed silver-grey metallic PBR finish, not clay/flat palette. Inspect actual rendered front, sides, underside, rear, cockpit and exterior at multiple angles; test visual closure, source collision/clearance, LOD, and startup. Status: in progress.
-2. Add integrated exterior strip/tube illumination and tasteful distinct navigation/status lights; actual interior-lit windows, danger lights blink only while real game warning active, emergency turns red then resets on recovery. Keep source materials, avoid distracting giant light sources, do not impair mobile performance; test normal/warning/emergency/cleared states, pause and resume. No fake overlay, no real-world spacecraft engineering. Status: in progress separately.
+1. Continuous visually integrated spacecraft exterior, no unwanted exposed gaps between modules. Preserve the new nose, same-level horizontally curved wings, supplied source hull and functional doors, docking bay, garage, windows, room geometry, forward pilot/controls, and existing saves. Close only unwanted cosmetic seams; intentional portals/shutters cannot be covered. Consistent detailed silver-grey metallic PBR finish, not clay/flat palette. Inspect actual rendered front, sides, underside, rear, cockpit and exterior at multiple angles; test visual closure, source collision/clearance, LOD, and startup. Status: rear fit, metallic shutter finish and native source geometry tests 17/17 passed; final combined collision pending.
+2. Add integrated exterior strip/tube illumination and tasteful distinct navigation/status lights; actual interior-lit windows, danger lights blink only while real game warning active, emergency turns red then resets on recovery. Keep source materials, avoid distracting giant light sources, do not impair mobile performance; test normal/warning/emergency/cleared states, pause and resume. No fake overlay, no real-world spacecraft engineering. Status: native source normal/danger/emergency, recovery and actual raster checks passed in isolation; root integration regression pending.
 3. Integrate these two candidates against current main, no blanket merge of stale branches. Use independent regression checks, update README/BUILD_PLAN with measured results, actual source provenance. Run broad suite and compare historical failures, fix any new regression. Verify exact live GitHub Pages files after approved publication; fresh ordinary Desktop and mobile/touch if available. Only mark verified cases verified. Never claim browser compatibility renderer results as real device FPS.
 4. Continue previously requested science and exploration work only after Astra priorities: real measured source-backed planetary environments, staged terrain/LOD streaming, context-aware map, source sizes and coordinates, real visible *game-state* movement for manual and optional autopilot, honest simulated travel. No fictional data passed off as observation. Fix performance and remaining historical regressions incrementally.
-- Active candidates are local/isolated at creation. No new code published yet for these two tasks; if takeover occurs before a candidate branch is saved, re-read current main and begin from the actual available code, do not assume unpublished work exists.
+- Active combined candidate is local only (not pushed yet). Rear exact source and tests staged, lighting helper and runtime hooks staged; final combined collision generation and regression pending. Main remains .62. Do not assume unpublished candidate available to another AI; if takeover before branch is recorded, begin from verified current main.
 
 ## Coordination protocol (all agents)
 1. Read this file at the start of every work session and before any release. Inspect latest main HEAD, actual game README/BUILD_PLAN and changed files, not just the recorded version. Check for newer candidate branches/commits and owner directions. Never overwrite another agent's work.
@@ -34,3 +34,5 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Dated progress log
 - 2026-12-28 14:19 UTC | Dot | .62 live verified as above.
 - 2026-12-28 14:24 UTC | Dot | Started exterior gap/metallic finish and integrated normal/danger/emergency lighting work; new requirements awaiting implementation and verification. Next action: inspect screenshot and source fit, implement in parallel, integrate/test, publish only qualified updates.
+
+- 2026-12-28T14:30:48.310Z | Dot heartbeat | Native rear fit test 17/17, 4,116 shutter sweep rays per tier and 192 open bay rays; isolated lighting native normal/danger/emergency and exact recovery passed; final integrated source, collision generation and final regression underway. Candidate not yet pushed; main .62 unchanged.
