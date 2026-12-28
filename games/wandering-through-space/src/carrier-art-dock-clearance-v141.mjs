@@ -1,3 +1,4 @@
+import {updateAstraNativeFixtures,applyAstraFixtureLight} from './astra-station-lighting-v225.mjs';
 import {requestCockpitPanelWhenVisible} from './astra-cockpit-panel-material-v208.mjs';
 import {requestBowFinish,releaseBowFinish} from './station-bow-finish-v204.mjs';
 import {requestStationHullArt,releaseStationHullArt} from './station-hull-art-v202.mjs';
@@ -116,6 +117,7 @@ function makeCabin(view,software,shipPose){
 const vec=(yaw,pitch)=>new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
 export function frameCarrierView(view,w,t,input){
  const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
+ const lighting=updateAstraNativeFixtures(view.deck,m,{reducedMotion:!!w.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});for(const l of view.lights||[]){l.userData.astraBaseIntensity??=l.intensity;applyAstraFixtureLight(l,lighting,l.userData.astraBaseIntensity);}w.stage.host.dataset.astraLighting=lighting.mode;
  if(!walk){requestBowFinish(view.deck);requestStationHullArt(view.deck);}if(!walk)requestStationCladding(view.deck);
  view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(pose.pitch||0,pose.yaw,pose.bank||0,'YXZ');view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=true;
  // In the independent cabin, keep actual exterior access pieces but not

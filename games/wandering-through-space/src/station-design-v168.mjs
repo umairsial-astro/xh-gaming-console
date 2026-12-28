@@ -1,3 +1,4 @@
+import {installAstraExteriorLighting} from './astra-station-lighting-v225.mjs';
 import {installCompactStationBody} from './station-compact-body-v222.mjs';
 import {reshapeStationEnclosure} from './station-enclosure-fairing-v221.mjs';
 import {hideStationSideHousing} from './station-side-hide-v220.mjs';
@@ -56,9 +57,19 @@ export async function installStationDesign(deck){
  // Owner requested no original ring fallback. The shell is still detached;
  // release all partially prepared source assets if any exact source gate fails.
  if(!prepareStationCladding(hull)||!reshapeStationEnclosure(hull)||!splitHullArt(hull)||!splitBow(hull)||!installStationWingArt(hull)||!hideStationDish(hull)||!hideStationSideHousing(hull)||!installCompactStationBody(hull)){releaseStationCladding(hull);releaseStationHullArt(hull);releaseBowFinish(hull);releaseModel(hull);releaseModel(detail);throw Error('Original compact Astra source unavailable; exterior preparation aborted');}
+ installAstraExteriorLighting(hull);
  for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices||(id==='crew'&&insideAuthoredCrewRoom(o)))return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
- if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);}else releaseModel(hull);
+ if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);
+ // Matching visual finish only on the actual armored shutter material
+ // clones. Keep native warning strips/lights, geometry, source material
+ // objects and per-leaf ownership intact. The source map can finish later
+ // on the original shared material, never on these exterior-only clones.
+ const sh=shell.getObjectByName('Astra exterior armored docking shutters'),compact=hull.getObjectByName('Astra compact central lower visual enclosure'),satin=compact?.children[0]?.material,graphite=compact?.children[1]?.material;
+ if(sh&&satin&&graphite){const finishes=new Map();sh.traverse(o=>{if(!o.isMesh)return;const m=o.material;if(!['AstraArmor','AstraTitanium','AstraGraphite','AstraShadow'].includes(m?.name))return;
+ if(!finishes.has(m)){const c=m.clone(),src=m.name==='AstraArmor'||m.name==='AstraTitanium'?satin:graphite;c.color.copy(src.color);if(m.name==='AstraTitanium')c.color.lerp(satin.color.clone().multiplyScalar(1.35),.75);if(m.name==='AstraShadow')c.color.multiplyScalar(.70);c.map=null;c.metalness=src.metalness;c.roughness=src.roughness;c.userData={...c.userData,stationExteriorMetal:true};c.needsUpdate=true;finishes.set(m,c);owned.set(c,c);}
+ o.material=finishes.get(m);});}
+ }else releaseModel(hull);
  const garage=state.loaded.get('garage');if(garage)garage.add(detail);else releaseModel(detail);
  let triangles=0;for(const group of state.loaded.values())group.traverse(o=>{if(o.isMesh)triangles+=(o.geometry?.index?.count||o.geometry?.attributes?.position?.count||0)/3;});state.triangles=triangles;
  deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);

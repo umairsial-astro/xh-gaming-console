@@ -551,3 +551,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Original source +X pilot rigid mount, real forward viewport, source hand/foot/contact and native actual top-world seat/flight/stopped exit, explicit side status-display read check and local saved-position recovery, original source exterior viewport.
 - [ ] Final integrated broad and actual fresh ordinary public verification of revised artwork, forward pilot, controls and steering. No hardware FPS or real-spaceflight claims.
 - [x] Initial broad comparison 934 tests, 888 pass/46 fail; six new failures corrected and individually re-tested, one historical failure corrected. Effective 894/934 with 40 prior failures, not a newly rerun all-pass suite. Actual public gameplay remains pending.
+
+### 0.10.55.63 (candidate)
+- [x] Continuous source-fit rear enclosure with actual garage/dock shutter apertures and metallic finish; both source tiers and exact closure/motion rays.
+- [x] Warm source tube strips, color markers, interior fixture emission and shared window practical; warning/danger/emergency, reduced-motion, pause/recovery native tests.
+- [x] Exact updated source geometry/clearance and separately bounded cosmetic light overlays; actual native rotated explicit docking and original forward controls.
+- [ ] Final broad regression, exact public file and ordinary live gameplay review, hardware/mobile performance remains unverified.
