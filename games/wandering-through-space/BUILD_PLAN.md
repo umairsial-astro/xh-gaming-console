@@ -737,4 +737,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Seven actual measured fields with equal X/Z source metres, 21 map layout cases, exact source masks, owner and marker parity; Europa and legacy map retained.
 - [x] Venus Ovda and Enceladus read-only projected source raster, 12 map layouts, source centre cross and truthful projected-vs-tangent UI.
 - [x] Repeated embedded exit action and direct links; actual native ground, Surveyor and orbital save/continue/quit desktop and controlled mobile widths, no unrequested writes.
-- [ ] Full cumulative native and approved actual public verification.
+- [x] Exact cumulative native1017/1017 passed, 0 failed (401.490s).
+- [ ] Approved actual public verification.
