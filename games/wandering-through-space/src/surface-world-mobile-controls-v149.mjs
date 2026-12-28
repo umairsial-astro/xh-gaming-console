@@ -187,7 +187,11 @@ export class SurfaceWorld extends Base{
   const tele=$('flight-telemetry');if(tele)tele.hidden=!active;
   const map=$('world-map');if(map)map.hidden=false;set('radar-caption',active||q.crewXZ?'GALE MAP':'DECK MAP');attr('world-map','aria-label',active||q.crewXZ?'Expand measured Gale local game map':'Expand native Astra deck map');
   const signed=(v,n=2)=>{const f=Number(v.toFixed(n));return (f>=0?'+':'−')+Math.abs(f).toFixed(n);},deg=q.heading*180/Math.PI,dist=Math.hypot(...q.offsetXZ),landed=groundLanded(this.m),aligned=groundPadAligned(q),canAlign=groundCanAlign(this.m)&&!q.aligning;
-  if(r.presentation){const {clock,weather}=r.presentation,hh=Math.floor(clock.hour),mm=Math.floor((clock.hour-hh)*60);set('weather-reading','GALE '+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' · '+Math.round(weather.temperatureK)+' K · '+Math.round(weather.pressurePa)+' Pa');attr('weather-reading','title','Representative local Gale daylight and environment, not current measured weather');}
+  // The separate crew-room camera intentionally skips outdoor framing. Read
+  // current simulated external conditions without touching the terrain/sky.
+  const crew=!!this.crewDeck?.active,environment=crew?this._astraGroundModule?.sampleAstraGaleEnvironment(r,{originM:[r.park.x+q.offsetXZ[0],r.park.y+q.liftM,r.park.z+q.offsetXZ[1]],elapsedSeconds:this.m.elapsedSimulationSeconds}):r.presentation;
+  if(environment){const {clock,weather}=environment,hh=Math.floor(clock.hour),mm=Math.floor((clock.hour-hh)*60);set('weather-reading',(crew?'GALE OUTSIDE MODEL ':'GALE ')+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+' · '+Math.round(weather.temperatureK)+' K · '+Math.round(weather.pressurePa)+' Pa');attr('weather-reading','title','Representative modeled external Gale conditions at carrier origin; not cabin measurements or live observed weather');}
+  else if(crew){set('weather-reading','GALE OUTSIDE MODEL · unavailable');attr('weather-reading','title','External environment model unavailable; no cabin measurement');}
   if(active){
    set('coordinates','X '+signed(q.offsetXZ[0])+' m · Z '+signed(q.offsetXZ[1])+' m · HDG '+signed(deg,1)+'°');
    attr('coordinates','title','Local game X/Z metres; heading 0° points along +X');

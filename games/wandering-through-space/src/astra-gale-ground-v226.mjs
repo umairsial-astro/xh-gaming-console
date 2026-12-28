@@ -50,16 +50,24 @@ function detach(rec){
  s.background=p.background;s.fog=p.fog;for(const k of ['sky','sunDirection','localSolar'])if(p[k]===undefined)delete s.userData[k];else s.userData[k]=p[k];
  for(const [o,visible]of p.hidden||[])o.visible=visible;restoreLight(p.view.sun,p.sun);restoreLight(p.view.ambient,p.ambient);rec.scene=null;rec.prior=null;
 }
+// Read-only external environment model at the actual local chapter origin.
+ // Does not attach scenery, allocate render assets, or update presentation state.
+export function sampleAstraGaleEnvironment(rec,{originM=rec?.park?[rec.park.x,rec.park.y,rec.park.z]:null,elapsedSeconds=0}={}){
+ if(!rec||rec.disposed||!Array.isArray(originM)||originM.length!==3||!originM.every(Number.isFinite))return null;
+ const ground=rec.field.heightAt(originM[0],originM[2]),geo=rec.field.geoAt(originM[0],originM[2]);if(!Number.isFinite(ground)||!geo)return null;
+ const elapsed=Math.max(0,Number.isFinite(elapsedSeconds)?elapsedSeconds:0),altitude=Math.max(0,originM[1]-ground),clock=marsSolarAt(elapsed,geo),weather=conditionsAt(elapsed,originM,altitude,geo);
+ return {elapsed,altitude,geo,clock,weather};
+}
 // Same native terrain root across existing carrier metre scene and pilot km
 // scene. Caller supplies actual chapter origin and existing light rig. No camera override.
 export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?[rec.park.x,rec.park.y,rec.park.z]:null,elapsedSeconds=0}={}){
- if(!rec||rec.disposed||!view?.scene||!camera||!(scale===1||scale===.001)||!Array.isArray(originM)||originM.length!==3||!originM.every(Number.isFinite))return false;
- const ground=rec.field.heightAt(originM[0],originM[2]),geo=rec.field.geoAt(originM[0],originM[2]);if(!Number.isFinite(ground)||!geo)return false;
+ if(!view?.scene||!camera||!(scale===1||scale===.001))return false;
+ const sample=sampleAstraGaleEnvironment(rec,{originM,elapsedSeconds});if(!sample)return false;
+ const {elapsed,altitude,geo,clock,weather}=sample;
  const s=view.scene;if(rec.scene!==s){detach(rec);rec.scene=s;rec.prior={view,background:s.background,fog:s.fog,sky:s.userData.sky,sunDirection:s.userData.sunDirection,localSolar:s.userData.localSolar,sun:lightState(view.sun),ambient:lightState(view.ambient),hidden:new Map(),catalogueSky:s.userData.catalogueSky,nightSkySource:s.userData.nightSkySource};
   const stars=rec.prior.catalogueSky?.asset?.mesh;if(stars){rec.prior.hidden.set(stars,stars.visible);stars.visible=false;}delete s.userData.catalogueSky;delete s.userData.nightSkySource;
   s.add(rec.root);if(rec.dome)s.add(rec.dome);s.fog=new T.FogExp2(0,.001);}
  rec.root.position.set(-originM[0]*scale,-originM[1]*scale,-originM[2]*scale);rec.root.scale.setScalar(scale);rec.metres.value=1/scale;rec.material.userData.astraGroundMetresPerUnit=1/scale;
- const elapsed=Math.max(0,Number.isFinite(elapsedSeconds)?elapsedSeconds:0),altitude=Math.max(0,originM[1]-ground),clock=marsSolarAt(elapsed,geo),weather=conditionsAt(elapsed,originM,altitude,geo);
  const optics=marsOptics(weather,{direction:clock.direction,day:clock.day});
  const sky={zenith:optics.zenith,horizon:optics.horizon,ground:optics.ground,day:clock.day,direction:clock.direction,hour:clock.hour,marsOptics:optics};
  s.background=sky.horizon;s.userData.sky=sky;s.userData.sunDirection=clock.direction;s.userData.localSolar=clock;s.fog.color.copy(sky.horizon);s.fog.density=weather.fogDensity/scale;

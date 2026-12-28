@@ -634,3 +634,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native scene source ownership, cancellation/previous catalogue restoration and exact unchanged elapsed orientation; root night/clock/camera3/3 pass.
 - [x] Full native 986/986 passed, 0 failed (405.627s).
 - [ ] Approved publication and actual public gameplay/device verification.
+
+### 0.10.55.75 (local crew representative external readout)
+- [x] Actual visible stale local crew model time reproduced; use same existing pure origin/time/source model without outdoor render or source requests, distinguish outside representative model from cabin.
+- [x] Actual 600 accepted native ticks10:30→10:34, zero outdoor frames/fetches/sky/horizon, unchanged mission/source and pause/map/hidden/return behavior. Root clock/night/crew targeted3/3.
+- [ ] Full native regression, approved publication and actual public gameplay/device verification.
