@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — qualification complete for .63; awaiting owner's specific publication approval.
-- Last heartbeat (UTC): 2026-12-28T14:41:26.106Z
+- Last heartbeat (UTC): 2026-12-28T14:46:00.693Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T15:11:26.106Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T15:16:00.693Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
