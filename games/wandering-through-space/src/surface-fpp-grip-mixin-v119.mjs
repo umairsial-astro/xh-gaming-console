@@ -25,7 +25,7 @@ export function frameSourceHelmet(w,t=0,input=w.input(),carrierDistance=0,walkGa
  // Standing still can naturally lift the source arm; stride animations remain controller driven.
  if(surfaceWalk&&!s.interior&&w.tpScanner&&gait.speed<.08&&m.player.stance==='stand'&&gait.gesture==='none'&&!root.userData.userRig.astraMotion?.pendingAction)gait.gesture='reach';
  poseUserAstronaut(root,gait);
- if(!applyAstronautFPP({root,camera:cam,enabled:true}))return false;
+ if(!applyAstronautFPP({root,camera:cam,enabled:true,allowBodyAperture:surfaceWalk&&!!s.interior}))return false;
  if(carrierWalk&&visit.mode==='carrier')alignCarrierTransitSourceEye(root,cam,visit);
  if(w.hand)w.hand.visible=false;
  if(w.nativeScanner)w.nativeScanner.visible=false;

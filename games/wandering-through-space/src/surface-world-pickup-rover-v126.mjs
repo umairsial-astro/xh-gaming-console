@@ -19,8 +19,10 @@ export class SurfaceWorld extends Base{
  startPickup(item,options){
   if(!this.canPickup()||this._pickup||!this.player?.parent){this.onNotice('Stand safely and wait for the source astronaut rig before picking up.');return false;}
   const actor=this.player;item.updateWorldMatrix(true,true);const local=actor.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3())),dx=local.x-actor.position.x,dz=local.z-actor.position.z;
-  if(Math.hypot(dx,dz)>options.maxDistance){this.onNotice('Move closer to the physical object before picking it up.');return false;}
-  const yaw=Math.atan2(dx,dz)-Math.PI;this.m.player.bodyYawRad=yaw;this.bodyYaw=yaw;actor.rotation.y=yaw+Math.PI;
+  const distance=Math.hypot(dx,dz);if(distance>options.maxDistance){this.onNotice(options.reachFailure||'Move closer to the physical object before picking it up.');return false;}
+  // The original rig reaches with its right arm. A moderate sideways stance
+  // brings that shoulder forward without moving the player's feet or object.
+  const yaw=Math.atan2(dx,dz)-Math.PI-(options.shelfWater&&distance>.73?Math.PI/4:0);this.m.player.bodyYawRad=yaw;this.bodyYaw=yaw;actor.rotation.y=yaw+Math.PI;
   this.release();this.gesture='none';this.gestureUntil=0;this._pickup=new PickupTransaction(actor,item,options);this._pickupStage='reach';this.updateHUD();this.onNotice('Reaching for '+options.label+' · Hold still');return true;
  }
  use(){if(this.pickupBusy()){this.onNotice('Pickup in progress · hold still');return;}if(!this.overlay&&!isLocalSpace(this.m)&&currentTarget(this.m)==='recover'){
@@ -59,6 +61,7 @@ export class SurfaceWorld extends Base{
   const token={};this._loadingPickup=token;inventoryFeedback(this,'Preparing physical supply pickup · no stock transferred yet.');if(this.overlay==='inventory')this.inventory();let item,temp=false;
   try{const fixtures=this.hab?.userData.equipmentFixtures?.userData.items;
    if(c.kind==='hab'){const key=id==='tank'?(fixtures?.tankR.visible?'tankR':'tankL'):id;item=fixtures?.[key];if(!item?.visible)item=null;}
+   if(!item&&c.kind==='hab'&&id==='water'&&target==='equipment-rack'){this._loadingPickup=null;inventoryFeedback(this,'Wait for the original water pouch to appear on the storage rack. No stock transferred.');if(this.overlay==='inventory')this.inventory();return;}
    if(!item){item=await loadEquipment(id,{T,quality:'low',software:this.software});temp=true;if(this.disposed||this._loadingPickup!==token){clearScene(item);return;}
     const station=c.kind==='hab'?(id==='tank'?CRADLE_SITE:RACK_SITE):CABINS.ship.racks?.find(s=>s.id===target);if(!station){clearScene(item);throw Error('Physical source station unavailable');}
     const dx=c.x-station.x,dz=c.z-station.z,n=Math.hypot(dx,dz)||1;
@@ -68,7 +71,9 @@ export class SurfaceWorld extends Base{
    if(this.disposed||this._loadingPickup!==token)return;
    this._loadingPickup=null;item.updateWorldMatrix(true,true);const local=this.player.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3()));
    const clip=local.y<.72?'pickup':'tool_use';
-   this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:1.20,contactRadius:.028,adaptive:true,temporary:temp,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
+   const shelfWater=c.kind==='hab'&&target==='equipment-rack'&&id==='water'&&!temp&&item===fixtures?.water;
+   const reachFailure=shelfWater?'Move closer to the open front of the rack, in line with the visible water pouch, then pack again.':null;
+   this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:shelfWater ? .86 : 1.20,contactRadius:.028,adaptive:true,temporary:temp,shelfWater,fixture:shelfWater?item.parent:null,reachFailure,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
   }catch(e){if(temp&&item){item.removeFromParent();clearScene(item);}if(this._loadingPickup!==token)return;this._loadingPickup=null;inventoryFeedback(this,'Could not reach the physical supply. Try again closer to the station.');if(this.overlay==='inventory')this.inventory();}
  }
  destroy(){this.cancelPickup();return super.destroy();}

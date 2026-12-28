@@ -807,3 +807,12 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Eliminate five identical fallback pixel computations, exact original native arrays/maps/ownership and real source replacement; existing measured geometry/collision parity, repeated native timing only.
 - [x] Exact cumulative native 1044/1044 passed, 0 failed (432.124s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.101 (Field Habitat storage, map and indoor FPP)
+- [x] Actual source-packed water ordinary inventory use; full health refusal, finite game air/health and one pouch consumption, cabin rack not debited again.
+- [x] Actual public story/kit/sampling/HAB deployment/airlock/Storage and pause/finite resources; actual water packing failure reproduced, no debit.
+- [x] Real source water contact at ordinary previously failing positions within unchanged exact28mm, physical occlusion/far/absent refusal, correct carry completion debit and pause rollback. Original other source pickups preserved.
+- [x] Actual HAB expanded label layer above source equipment/doors, 4 native dimensions and mini-map exact physical parity.
+- [x] Actual backward/diagonal FPP level gaze no source shoulder occlusion, exact source normal/down/TPP/lifetime restore; movement/ownership unchanged.
+- [x] Corrected legacy absent-pouch fixture with genuine asynchronous ration cancellation, focused1/1; exact cumulative native 1048/1048 passed, 0 failed (391.375s).
+- [ ] Approved actual public/device verification.

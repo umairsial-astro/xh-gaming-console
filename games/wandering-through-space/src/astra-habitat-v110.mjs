@@ -123,10 +123,23 @@ export function drawHabFloorPlan(canvas,s,c,large=false){
  const half=large?17:5.6,focus=large?-18.3:clamp(c.x,-32.5,-4.1),sc=Math.min((w-14)/(2*half),(h-20)/7),X=x=>w/2+(x-focus)*sc,Z=z=>h/2+z*sc;
  ctx.save();ctx.beginPath();ctx.rect(4,4,w-8,h-8);ctx.clip();
  for(const [n,a,b,width] of HAB_LAYOUT.zones){ctx.fillStyle='#242b33';ctx.fillRect(X(a),Z(-width/2),(b-a)*sc,width*sc);ctx.strokeStyle='#9ca7b2';ctx.strokeRect(X(a),Z(-width/2),(b-a)*sc,width*sc);
- if(large){ctx.fillStyle='#edf0f2';ctx.font=Math.max(8,Math.min(12,sc*.7))+'px sans-serif';ctx.textAlign='center';ctx.fillText(n==='Scan access'?'VIEW':n.toUpperCase(),X((a+b)/2),Z(-2.1));}}
+ }
  for(const [,p,d] of staticSolids){ctx.fillStyle='#4a5661';ctx.fillRect(X(p[0]-d[0]/2),Z(p[2]-d[2]/2),d[0]*sc,d[2]*sc);}
  for(const d of HAB_DOORS){const p=habDoorCentre(d,habDoorProgress(s,d.id));ctx.fillStyle=habDoorProgress(s,d.id)>.92?'#c6d8c0':'#e3a166';ctx.fillRect(X(p[0])-.75,Z(p[2]-d.size[2]/2),1.5,d.size[2]*sc);}
- ctx.beginPath();ctx.arc(X(c.x),Z(c.z),Math.max(2.5,sc*.16),0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
+ ctx.beginPath();ctx.arc(X(c.x),Z(c.z),Math.max(2.5,sc*.16),0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+ // Room names are a separate annotation layer above the full source footprint.
+ // The actual walls, equipment, openings, door states and crew marker never move.
+ if(large){
+  const font=Math.max(10,Math.min(15,w*.028)),used=[[],[],[]],labels=[];
+  ctx.font='600 '+font+'px system-ui';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  for(const [n,a,b] of HAB_LAYOUT.zones){const text=n==='Scan access'?'VIEW':n.toUpperCase(),anchor=X((a+b)/2),measured=ctx.measureText?.(text)?.width,tw=Number.isFinite(measured)?measured:text.length*font*.64;
+   if(tw>w-12)continue;const x=clamp(anchor,6+tw/2,w-6-tw/2),box=[x-tw/2,x+tw/2];
+   for(let lane=0;lane<used.length;lane++){const y=Z(-3)-11-lane*(font+7);if(y-font<5||used[lane].some(b=>b[0]<box[1]+4&&b[1]>box[0]-4))continue;used[lane].push(box);labels.push({text,x,y,anchor});break;}
+  }
+  ctx.strokeStyle='#74808b';ctx.lineWidth=1;for(const l of labels){ctx.beginPath();ctx.moveTo(l.x,l.y+3);ctx.lineTo(l.anchor,Z(-3)-2);ctx.stroke();}
+  ctx.fillStyle='#edf0f2';for(const l of labels)ctx.fillText(l.text,l.x,l.y);
+ }
+ ctx.restore();
 }
 
 // Full authored footprint for camera lines, including actual exterior framing overhang.

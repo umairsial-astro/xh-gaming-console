@@ -28,6 +28,20 @@ function nearestSurface(actor,item,p){
  const world=actor.localToWorld(p.clone()),tmp=new T.Vector3(),best=new T.Vector3();let d=Infinity;item.updateWorldMatrix(true,true);
  item.traverse(o=>{if(!o.isMesh)return;const g=o.geometry,a=g.attributes.position,ix=g.index;for(let i=0;i<(ix?.count||a.count);i+=3){const tri=new T.Triangle(...[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(a,ix?ix.getX(i+k):i+k).applyMatrix4(o.matrixWorld)));tri.closestPointToPoint(world,tmp);const q=tmp.distanceToSquared(world);if(q<d){d=q;best.copy(tmp);}}});return Number.isFinite(d)?actor.worldToLocal(best):null;
 }
+// A shelf grasp may not pass through its actual source rack or another
+// visible source supply. Check the physical articulated arm centreline.
+export function shelfContactClear(actor,item,fixture){
+ if(!fixture)return true;
+ actor.updateWorldMatrix(true,false);fixture.updateWorldMatrix(true,true);
+ const rig=actor.userData.userRig,lift=soleLift(T,rig),meshes=[];
+ function gather(o){if(o===item||o===actor||!o.visible)return;if(o.isMesh)meshes.push(o);for(const c of o.children)gather(c);}
+ gather(fixture);
+ const points=[24,25,27].map(i=>{const p=JP(rig,i);p.y+=lift;return actor.localToWorld(p);});
+ const palm=palmPoint(actor),target=nearestSurface(actor,item,palm);if(!target)return false;
+ points.push(actor.localToWorld(palm),actor.localToWorld(target));
+ for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],dir=b.clone().sub(a),dist=dir.length();if(dist<=.008)continue;const ray=new T.Raycaster(a,dir.normalize(),.004,dist-.004);if(ray.intersectObjects(meshes,false).length)return false;}
+ return true;
+}
 // Small shelf item: solve anatomically bounded arm to actual source mesh, preserving bone lengths.
 function targetArm(actor,item,blend,palmOverride){
  const rig=actor.userData.userRig,lift=soleLift(T,rig),a=JP(rig,24),b=JP(rig,25),c=JP(rig,27),p=palmPoint(actor),surface=palmOverride||nearestSurface(actor,item,p);if(!surface)return;
@@ -51,8 +65,8 @@ export function seatGroundItem(item,height){
  return true;
 }
 export class PickupTransaction{
- constructor(actor,item,{clip='pickup',commit,temporary=false,contactRadius=.15,adaptive=false,groundHeight=null}={}){
-  if(!actor?.userData.userRig?.astraMotion||!item?.parent||!item.visible)throw Error('source object or motion unavailable');this.actor=actor;this.item=item;this.clip=clip;this.duration=actor.userData.userRig.astraMotion.d.clips[clip].duration;this.commit=commit;this.temporary=temporary;this.contactRadius=contactRadius;this.adaptive=adaptive;this.groundHeight=typeof groundHeight==='function'?groundHeight:null;this.groundLift=!!this.groundHeight;if(this.groundLift)seatGroundItem(item,this.groundHeight);this.time=0;this.phase='reach';this.original={parent:item.parent,position:item.position.clone(),quaternion:item.quaternion.clone(),scale:item.scale.clone(),visible:item.visible};this.minDistance=Infinity;
+ constructor(actor,item,{clip='pickup',commit,temporary=false,contactRadius=.15,adaptive=false,groundHeight=null,fixture=null,reachFailure=null}={}){
+  if(!actor?.userData.userRig?.astraMotion||!item?.parent||!item.visible)throw Error('source object or motion unavailable');this.actor=actor;this.item=item;this.clip=clip;this.duration=actor.userData.userRig.astraMotion.d.clips[clip].duration;this.commit=commit;this.temporary=temporary;this.contactRadius=contactRadius;this.adaptive=adaptive;this.fixture=fixture;this.reachFailure=reachFailure;this.groundHeight=typeof groundHeight==='function'?groundHeight:null;this.groundLift=!!this.groundHeight;if(this.groundLift)seatGroundItem(item,this.groundHeight);this.time=0;this.phase='reach';this.original={parent:item.parent,position:item.position.clone(),quaternion:item.quaternion.clone(),scale:item.scale.clone(),visible:item.visible};this.minDistance=Infinity;
  }
  advance(dt){this.time=clamp(this.time+clamp(Number(dt)||0,0,.25),0,this.duration);}
  pose(){if(this.phase==='cancelled'||this.phase==='stored')return false;const actor=this.actor,item=this.item;poseAstraClip(actor,this.clip,this.time);actor.userData.motionClip=this.clip;
@@ -64,7 +78,7 @@ export class PickupTransaction{
   const hand=palmPoint(actor);
   if(this.phase==='reach'&&this.time>=(this.groundLift?.90:this.duration*.12)&&this.time<=this.duration*.72){
    const d=handDistance(actor,item);this.minDistance=Math.min(this.minDistance,d);
-   if(d<=this.contactRadius){actor.updateWorldMatrix(true,false);actor.attach(item);item.updateMatrix();this.offset=item.position.clone().sub(hand);this.contactTime=this.time;this.contactPalm=hand.clone();this.phase='carry';if(this.groundLift){this.lastCarryY=item.getWorldPosition(new T.Vector3).y;this.contactWorldBottom=new T.Box3().setFromObject(item).min.y;}}
+   if(d<=this.contactRadius&&shelfContactClear(actor,item,this.fixture)){actor.updateWorldMatrix(true,false);actor.attach(item);item.updateMatrix();this.offset=item.position.clone().sub(hand);this.contactTime=this.time;this.contactPalm=hand.clone();this.phase='carry';if(this.groundLift){this.lastCarryY=item.getWorldPosition(new T.Vector3).y;this.contactWorldBottom=new T.Box3().setFromObject(item).min.y;}}
   }
   if(this.phase==='carry'){
    item.position.copy(hand).add(this.offset);item.updateMatrix();
@@ -84,7 +98,7 @@ export class PickupTransaction{
      const result=this.commit?.();if(result?.ok){item.visible=false;this.restore(false);this.phase='stored';}else{this.restore();this.phase='cancelled';}return result||{ok:false,message:'Pickup cancelled'};
     }
     this.restore();const result=this.commit?.();this.phase=result?.ok?'stored':'cancelled';return result||{ok:false,message:'Pickup cancelled'};
-   }this.cancel();return {ok:false,message:'Hand did not reach object. Move closer and retry.'};}
+   }this.cancel();return {ok:false,message:this.reachFailure||'Hand did not reach object. Move closer and retry.'};}
   return null;
  }
  restore(visibility=this.original.visible){const a=this.original;this.item.removeFromParent();a.parent.add(this.item);this.item.position.copy(a.position);this.item.quaternion.copy(a.quaternion);this.item.scale.copy(a.scale);this.item.visible=visibility;this.item.updateMatrix();if(this.temporary)this.item.removeFromParent();}
