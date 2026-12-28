@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {poseAstraClip} from './antropik-motion-v113.mjs';
-import {ROVER_CABIN} from './rover-cabin-art-v118.mjs';
+import {ROVER_DRIVER_ROOT} from './rover-cabin-demand-v239.mjs';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const joint=(rig,i)=>new T.Vector3().setFromMatrixPosition(rig.correction.clone().multiply(rig.global[i]));
 function transformTree(rig,i,pivot,q){const m=new T.Matrix4().makeTranslation(pivot.x,pivot.y,pivot.z).multiply(new T.Matrix4().makeRotationFromQuaternion(q)).multiply(new T.Matrix4().makeTranslation(-pivot.x,-pivot.y,-pivot.z));const src=rig.correctionInverse.clone().multiply(m).multiply(rig.correction);for(const n of rig.astraMotion.descendants[i])rig.global[n].premultiply(src);}
@@ -11,7 +11,7 @@ function reskin(rig){for(let i=0;i<71;i++)rig.skin[i].copy(rig.correction).multi
 // from actual Astra seated clip; IK moves wrists to actual wheel rim.
 export function poseRoverDriver(actor,rover,assembly,time,headYaw=0,headPitch=0){
  const rig=actor?.userData?.userRig;if(!rig?.astraMotion)return false;
- actor.position.copy(new T.Vector3(...ROVER_CABIN.driverRoot).applyQuaternion(rover.quaternion).add(rover.position));actor.quaternion.copy(rover.quaternion);actor.updateWorldMatrix(true,true);
+ actor.position.copy(new T.Vector3(...ROVER_DRIVER_ROOT).applyQuaternion(rover.quaternion).add(rover.position));actor.quaternion.copy(rover.quaternion);actor.updateWorldMatrix(true,true);
  poseAstraClip(actor,'seated',time%rig.astraMotion.d.clips.seated.duration,{headYaw,headPitch});
  const pivot=assembly.cabin.userData.steering,metrics=[];pivot.updateWorldMatrix(true,true);actor.updateWorldMatrix(true,true);
  for(const side of [-1,1]){

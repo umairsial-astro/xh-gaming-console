@@ -2,7 +2,7 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import vm
 import {makeMission,DEFAULT_SETTINGS} from '../src/state-mars-v119.mjs';import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
 import {deferFreshBridgeHovercar} from '../src/carrier-hover-source-demand-v199.mjs';import * as state from '../src/carrier-state-v124-dock.mjs';import * as owner from '../src/vehicle-control-owner-v127.mjs';
 import {restoreLocalSpace,isLocalSpace} from '../src/local-space-state-v105.mjs';import {normalizeTravel} from '../src/travel-mode-v110.mjs';import * as physics from '../src/surface-physics-machinery-mars-v124.mjs';
-import {loadSEV,poseSEV} from '../src/lezalit-rover-v099.mjs';import {installRoverCabin} from '../src/rover-cabin-art-v118.mjs';import {emptyModelAnchor} from '../src/source-model-readiness-v134.mjs';import {clearScene} from '../src/render-stage-v051.mjs';import {loadAstraCarrierDeck} from '../src/astra-original-carrier-v116.mjs';
+import {loadSEV,poseSEV} from '../src/lezalit-rover-v099.mjs';import {installRoverCabin} from '../src/rover-cabin-art-v118.mjs';import {loadRoverCabinArt} from '../src/rover-cabin-demand-v239.mjs';import {emptyModelAnchor} from '../src/source-model-readiness-v134.mjs';import {clearScene} from '../src/render-stage-v051.mjs';import {loadAstraCarrierDeck} from '../src/astra-original-carrier-v116.mjs';
 import {buildLandscape} from '../src/surface-art-mars-hysteresis-v150.mjs';import {frameLocalGroundHandoff,releaseLocalGroundHandoff} from '../src/mars-local-handoff-v124.mjs';
 import {SoftwareRaster} from '../src/software-raster-source-occlusion-v149.mjs';
 const sharp=createRequire(import.meta.url)('sharp'),turn=()=>new Promise(r=>setImmediate(r)),deferred=()=>{let resolve,reject;const p=new Promise((a,b)=>{resolve=a;reject=b;});return{p,resolve,reject};};
@@ -20,12 +20,12 @@ async function nativeRover(textured=true){
  if(textured){globalThis.Image=class{};T.TextureLoader.prototype.load=function(url,ok,_progress,fail){const bytes=Buffer.from(url.split(',')[1],'base64');sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}).then(({data,info})=>ok(new T.DataTexture(new Uint8Array(data),info.width,info.height,T.RGBAFormat)),fail);return new T.Texture();};}else delete globalThis.Image;
  try{return await loadSEV({software:true});}finally{T.TextureLoader.prototype.load=old;globalThis.Image=oldImage;}
 }
-async function world(load,m=fresh()){
- const core=await exact('surface-world-core-mars-v125.mjs',{'./lezalit-rover-v099.mjs':{loadSEV:load,poseSEV},'./surface-physics-machinery-mars-v124.mjs':physics,'./source-model-readiness-v134.mjs':{emptyModelAnchor},'./render-stage-continuity-v124.mjs':{clearScene}});
+async function world(load,m=fresh(),artLoad=loadRoverCabinArt){
+ const core=await exact('surface-world-core-mars-v125.mjs',{'./lezalit-rover-v099.mjs':{loadSEV:load,poseSEV},'./rover-cabin-demand-v239.mjs':{loadRoverCabinArt:artLoad},'./surface-physics-machinery-mars-v124.mjs':physics,'./source-model-readiness-v134.mjs':{emptyModelAnchor},'./render-stage-continuity-v124.mjs':{clearScene}});
  class Base{loadCurrentMarsRover(){return core.SurfaceWorld.prototype.loadCurrentMarsRover.call(this);}activeScene(){return this.scene;}stepSimulation(){return null;}}
  const mod=await exact('surface-world-motion-carrier-mars-v125.mjs',{'./surface-world-machinery-mars-v125.mjs':{SurfaceWorld:Base},'./carrier-state-v124-dock.mjs':state,'./local-space-state-v105.mjs':{isLocalSpace},'./carrier-rest-v155.mjs':{cancelCarrierRest:()=>false}});
  const w=new mod.SurfaceWorld();const scene=new T.Scene(),rover=poseSEV(emptyModelAnchor(T,'Lezalit rover'),physics.roverState(m),physics.terrainHeight);scene.add(rover);
- Object.assign(w,{m,scene,rover,software:true,disposed:false,_deferredMarsRover:true,_marsRoverReady:false,_marsRoverPending:null,_carrierReady:true,_carrierView:{scene:new T.Scene(),deck:new T.Group(),hover:{}},stage:{host:{dataset:{}}},onNotice(msg){this.notices.push(msg);},notices:[],release(){},cameraFrame(){if(this.rover?.userData?.lezalit)assert(installRoverCabin(this.rover));},updateHUD(){},releaseCarrier(){this._carrierView=null;}});
+ Object.assign(w,{m,scene,rover,software:true,disposed:false,_deferredMarsRover:true,_marsRoverReady:false,_marsRoverPending:null,_carrierReady:true,_carrierView:{scene:new T.Scene(),deck:new T.Group(),hover:{}},stage:{host:{dataset:{}}},onNotice(msg){this.notices.push(msg);},notices:[],release(){},cameraFrame(){if(this.rover?.userData?.lezalit)assert(this.rover.userData.roverCabin,'native gate installed cabin before drawing');},updateHUD(){},releaseCarrier(){this._carrierView=null;}});
  return w;
 }
 test('actual initialized & normalized fresh gate only; saved, resume, cockpit walk, original Mars and changed view remain eager; scanner remains eager',()=>{
@@ -69,4 +69,12 @@ test('no preload for remote blocked dispatch; failure/partial source retry, dedu
  delete w.m.astraNavigation;const before=JSON.stringify(w.m);w.use();assert.equal(n,1);const failed=w._marsRoverPending;first.reject(Error('source unavailable'));await assert.rejects(failed);await turn();assert.equal(JSON.stringify(w.m),before);assert.equal(w.stage.host.dataset.roverSource,'failed');assert.equal(w._marsRoverPending,null);
  first=deferred();w.use();w.use();assert.equal(n,2);const partial=w._marsRoverPending,model=await nativeRover(false);let disposed=0;model.children[0].geometry.addEventListener('dispose',()=>disposed++);first.resolve(model);await assert.rejects(partial);assert(disposed>0);assert(!w._marsRoverReady);assert.equal(JSON.stringify(w.m),before);
  first=deferred();w.use();assert.equal(n,3);const late=w._marsRoverPending,original=await nativeRover();disposed=0;original.children[0].geometry.addEventListener('dispose',()=>disposed++);w.disposed=true;first.resolve(original);assert.equal(await late,false);await turn();assert(disposed>0);assert(!w._marsRoverReady);assert.notEqual(w.rover,original);assert.equal(JSON.stringify(w.m),before);
+});
+
+test('mandatory fitted cabin gate is independent, deduplicated, no bare body, failure cleanup and disposed completion',async()=>{
+ let calls=0,arts=0,body=deferred(),art=deferred();const w=await world(()=>{calls++;return body.p;},fresh(),()=>{arts++;return art.p;});const before=JSON.stringify(w.m),anchor=w.rover;
+ assert.equal(calls,0);assert.equal(arts,0);const first=w.loadCurrentMarsRover();assert.equal(w.loadCurrentMarsRover(),first);assert.equal(calls,1);assert.equal(arts,1);
+ let model=await nativeRover(),disposed=0;model.children[0].geometry.addEventListener('dispose',()=>disposed++);body.resolve(model);await turn();assert.equal(w.rover,anchor);assert(!model.parent);assert(!w._marsRoverReady);assert.equal(JSON.stringify(w.m),before);
+ art.reject(Error('controlled source cabin import unavailable'));await assert.rejects(first,/cabin import unavailable/);assert.equal(disposed,1);assert.equal(w.rover,anchor);assert(!w._marsRoverReady);assert.equal(w._marsRoverPending,null);assert.equal(w.stage.host.dataset.roverSource,'failed');
+ body=deferred();art=deferred();const late=w.loadCurrentMarsRover();model=await nativeRover();disposed=0;model.children[0].geometry.addEventListener('dispose',()=>disposed++);body.resolve(model);await turn();w.disposed=true;art.resolve(await loadRoverCabinArt());assert.equal(await late,false);assert.equal(disposed,1);assert.equal(w.rover,anchor);assert(!w._marsRoverReady);assert.equal(JSON.stringify(w.m),before);
 });

@@ -6,14 +6,13 @@ import {isLocalSpace} from './local-space-state-v105.mjs';
 import {poseUserAstronaut,poseAstraClip} from './antropik-motion-v113.mjs';
 import {applyAstronautFPP} from './astronaut-fpp-v117.mjs';
 import {wrapYaw,STANCES} from './stance-v096.mjs';
-import {installRoverCabin,poseRoverAccess,updateRoverCabin,roverCabinEye,ROVER_CABIN} from './rover-cabin-art-v118.mjs';
 import {poseRoverDriver} from './rover-driver-v118.mjs';
 import {roverCabinState,nearRoverRear,startRoverAccess,boardRoverCabin,leaveRoverSeat,takeRoverSeat,stepRoverCabin,ROVER_WALK} from './rover-cabin-state-v118.mjs';
 const $=id=>document.getElementById(id),angle=wrapYaw,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const worldPoint=(root,p)=>new T.Vector3(...p).applyQuaternion(root.quaternion).add(root.position);
 const dirFrom=(yaw,pitch)=>new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
 export class SurfaceWorld extends Base{
- roverAssembly(){return installRoverCabin(this.rover);}
+ roverAssembly(){return this.rover?.userData?.roverCabin||null;}
  roverVisit(){return roverCabinState(this.m);}
  // Rover local frame includes terrain tilt; surface walking uses an upright
  // world root. Restore the original source skin and controller domain before
@@ -60,8 +59,8 @@ export class SurfaceWorld extends Base{
  setStance(wanted){if(this.roverVisit()?.mode==='walk'){this.onNotice('Crouch required inside the low rover cabin.');return;}return super.setStance(wanted);}
  cameraFrame(t=0,input=this.input()){
   const priorVisit=this.roverVisit();if(this._roverCabinPoseMode&&(!priorVisit||priorVisit.mode==='access'||!this.m.surface.rover?.driving)&&!isLocalSpace(this.m)&&!this.m.surface.interior&&!this.m.surface.flight?.piloting)this.resetRoverSurfacePose();
-  super.cameraFrame(t,input);const r=this.m.surface?.rover,a=this.roverAssembly(),v=this.roverVisit(),cam=this.camera,p=this.player;if(!r||!a||!p||!cam)return;
-  poseRoverAccess(a,v?.door||0);updateRoverCabin(a.cabin,r);this.stage.host.dataset.roverCabin='fitted original source + authored cabin';this.stage.host.dataset.roverGlassFaces=String(a.glassFaces);this.stage.host.dataset.roverAccess=String(v?.door||0);
+  super.cameraFrame(t,input);const r=this.m.surface?.rover,a=this.roverAssembly(),v=this.roverVisit(),cam=this.camera,p=this.player;if(!r||!a||!p||!cam||!this._marsRoverCabinArt)return;
+  const {poseRoverAccess,updateRoverCabin,ROVER_CABIN}=this._marsRoverCabinArt;poseRoverAccess(a,v?.door||0);updateRoverCabin(a.cabin,r);this.stage.host.dataset.roverCabin='fitted original source + authored cabin';this.stage.host.dataset.roverGlassFaces=String(a.glassFaces);this.stage.host.dataset.roverAccess=String(v?.door||0);
   if(!v||v.mode==='access'||!r.driving||isLocalSpace(this.m)){this._roverCabinPoseMode=null;return;}
   this.rover.visible=true;this.dash.visible=false;this.hand.visible=false;this.flightDash.visible=false;const fpp=this.settings.camera==='first-person',priorPose=this._roverCabinPoseMode;this._roverCabinPoseMode=v.mode;
   if(v.mode==='drive'){

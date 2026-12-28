@@ -1,3 +1,4 @@
+import {loadRoverCabinArt} from './rover-cabin-demand-v239.mjs';
 import {deferFreshBridgeHovercar} from './carrier-hover-source-demand-v199.mjs';
 import {horizonCameraFar} from './mars-horizon-relief-v137.mjs';
 import {loadEquipment,updateScanner,poseEquipmentGrip,socketPlace,META,EQUIPMENT_NAMES} from './astra-equipment-material-v117.mjs';
@@ -49,7 +50,7 @@ export class SurfaceWorld{
   const rover=this.rover=poseSEV(emptyModelAnchor(T,'Lezalit rover'),roverState(this.m),terrainHeight);scene.add(rover);
   // Same strict new-FPP bridge gate as the parked craft. This rover belongs
   // to the separate original Mars terrain scene, not to the carrier.
-  this._deferredMarsRover=browser&&this.software&&deferFreshBridgeHovercar(this.m,settings,{resumeInMemory:this._resumeInMemory});this._marsRoverReady=false;this._marsRoverPending=null;
+  this._deferredMarsRover=browser&&this.software&&deferFreshBridgeHovercar(this.m,settings,{resumeInMemory:this._resumeInMemory});this._marsRoverReady=false;this._marsRoverPending=null;this._marsRoverCabinArt=null;
   this.stage.host.dataset.roverModel=this._deferredMarsRover?'Original Mars rover · deferred until local Surveyor dispatch':'current source loading';this.stage.host.dataset.roverSource=this._deferredMarsRover?'deferred · orbital bridge':'loading';this.stage.host.dataset.roverTriangles='0';
   if(this._deferredMarsRover)for(const key of ['roverCabin','roverGlassFaces','roverAccess','roverDriver','roverGripError','roverCabinPosition'])delete this.stage.host.dataset[key];
   if(browser&&!this._deferredMarsRover)required.push(this.loadCurrentMarsRover());
@@ -91,14 +92,21 @@ export class SurfaceWorld{
   if(this._marsRoverPending)return this._marsRoverPending;
   this.stage.host.dataset.roverSource='loading';this.stage.host.dataset.roverModel='current source loading';
   let installed=null;
-  const pending=loadSEV({software:this.software}).then(model=>{
-   if(this.disposed){clearScene(model);return false;}
+  // Both original source packages are mandatory and requested together.
+  // Do not expose a bare hull, premature cabin access or a fake fallback.
+  const pending=Promise.allSettled([loadSEV({software:this.software}),loadRoverCabinArt()]).then(([body,art])=>{
+   const model=body.status==='fulfilled'?body.value:null;
+   if(this.disposed){if(model)clearScene(model);return false;}
+   if(body.status==='rejected'||art.status==='rejected'){if(model)clearScene(model);throw body.status==='rejected'?body.reason:art.reason;}
    if(!model?.userData?.sev||this._deferredMarsRover&&model.userData.sev.material!=='Lezalit original source albedo + PBR textures'){if(model)clearScene(model);throw Error('Original Mars rover source unavailable');}
+   try{if(!art.value.installRoverCabin(model))throw Error('Original fitted rover cabin source unavailable');}catch(e){clearScene(model);throw e;}
+   this._marsRoverCabinArt=art.value;
    const prev=this.rover;this.scene.remove(prev);clearScene(prev);this.rover=poseSEV(model,roverState(this.m),terrainHeight);installed=this.rover;this.scene.add(installed);
    this.stage.host.dataset.roverModel='Lezalit source rover / '+model.userData.sev.material;this.stage.host.dataset.roverTriangles=String(model.userData.sev.triangles);this.cameraFrame();
    this._marsRoverReady=true;this.stage.host.dataset.roverSource='ready';return true;
   }).catch(e=>{
    if(!this.disposed){
+    this._marsRoverCabinArt=null;
     if(installed&&this.rover===installed){this.scene.remove(installed);clearScene(installed);this.rover=poseSEV(emptyModelAnchor(T,'Lezalit rover'),roverState(this.m),terrainHeight);this.scene.add(this.rover);}
     this.stage.host.dataset.roverModel='source unavailable';this.stage.host.dataset.roverSource='failed';this.stage.host.dataset.roverTriangles='0';
    }throw e;
