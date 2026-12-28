@@ -52,7 +52,7 @@ export function groundHorizonDemand(w,rec){
 export function requestGroundHorizon(w,rec){
  if(!groundHorizonDemand(w,rec)||rec.horizon||rec.horizonRequested)return rec?.horizonPromise??null;
  rec.horizonRequested=true;const current=()=>groundHorizonDemand(w,rec);
- let pending;pending=import('./astra-gale-horizon-v228.mjs').then(async mod=>{
+ let pending;pending=import('./astra-gale-horizon-v229.mjs').then(async mod=>{
   if(!current()){rec.horizonRequested=false;return null;}
   w._astraGroundHorizonModule=mod;const h=await mod.loadAstraGaleHorizon(rec,{isCurrent:current});
   if(!h||!current()){mod.releaseAstraGaleHorizon(rec);rec.horizonRequested=false;return null;}

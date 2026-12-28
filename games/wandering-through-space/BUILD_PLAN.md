@@ -583,3 +583,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native source horizon and lifecycle 4/4 target pass. Visual only, no additional traversable area.
 - [x] Combined native regression with version pins: 970/970 passed, 0 failed (286.131s).
 - [ ] Actual public gameplay, cold first-exterior responsiveness and physical device performance; cold optical compositing under separate investigation.
+- [x] Cold native hitch reproduced and responsive v229 variant verified in isolation; byte/geometry parity, queued timer ordering, source readback/row cancellation and exact re-request.
+- [ ] Final combined v229 regression and actual browser experience (not a real-device FPS claim).
