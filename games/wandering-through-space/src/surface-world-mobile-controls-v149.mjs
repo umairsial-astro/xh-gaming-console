@@ -20,7 +20,8 @@ import {gameAtmosphereWarning} from './astra-game-warning-v157.mjs';
 import {bindAstraDisplayInspection} from './astra-display-inspect-v155.mjs';
 import {applyAstraPilotHUD,resetAstraPilotHUD} from './astra-pilot-hud-v152.mjs';
 import {SurfaceWorld as Base} from './surface-world-deck-audio-v145.mjs';
-import {isLocalSpace} from './local-space-state-v105.mjs';
+import {isLocalSpace,LOCAL_SPACE} from './local-space-state-v105.mjs';
+import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
 import {isCarrierVisit,stepCarrierVisit} from './carrier-state-v124-dock.mjs';
 import {isPlanetExpedition} from './planet-expedition-state-v125.mjs';
 import {moonSortieActive} from './moon-sortie-state-v139.mjs';
@@ -90,7 +91,7 @@ export class SurfaceWorld extends Base{
  frame(t){if(!astraGroundChapter(this.m))tickStationCourse(this,t);this.audio?.setForegroundSurvey?.(this.planetSurface?.active?this.planetSurface:null);const prior=this.stage?.lastDrawAt;const result=super.frame(t);syncAstraMotionBlur(this,prior);return result;}
  stepSimulation(input,dt){
   if(this.planetSurface?.active)return stepPlanetSurface(this,input,dt);
-  const ground=astraGroundChapter(this.m);this._groundCrewDeltaX=0;if(ground&&this.activeAstra()){if(!this.overlay&&this._astraGround&&this._carrierView?.deck){const motion=stepAstraGroundChapter(this.m,input,dt,{authorized:true});this._astraGroundSpeed=Math.hypot(motion?.speedGameMps||0,motion?.horizontalMps||0);}return null;}
+  const ground=astraGroundChapter(this.m);this._groundCrewDeltaX=0;if(ground&&this.activeAstra()){if(!this.overlay&&!globalThis.document?.hidden&&!this.disposed&&this._astraGround&&this._carrierView?.deck){const motion=stepAstraGroundChapter(this.m,input,dt,{authorized:true});this._astraGroundSpeed=Math.hypot(motion?.speedGameMps||0,motion?.horizontalMps||0);if(motion){this.m.elapsedSimulationSeconds+=dt*LOCAL_SPACE.clockRate;this.m.solIndex=1+Math.floor(this.m.elapsedSimulationSeconds/SOLAR_DAY_SECONDS.mars);}}return null;}
   if(ground&&this._astraGround){updateGroundHatch(this.m,dt);if(ground.crewXZ||(groundPortalAt(this.m)&&groundHatchReady(this.m))){const e=stepCarrierVisit(this.m,{...input,forward:0,right:0},dt);const motion=groundCrewMotion(this.m,input,dt,this._astraGround,this._astraGroundRamp);this._carrierSpeed=(motion?.distance||0)/dt;this._carrierDistance=motion?.distance||0;this._groundCrewDeltaX=motion?.rampDeltaX||0;if(this._deckAudioFrame&&motion?.surfaceKind){
     const a=this._deckAudioFrame;if(a.galeKind!==motion.surfaceKind){a.galeKind=motion.surfaceKind;a.distanceM=0;a.galeRampTravelM=0;a.galeRampDeltaX=0;}
     a.distanceM+=motion.distance||0;a.galeRampTravelM+=Math.abs(motion.rampDeltaX||0);a.galeRampDeltaX+=motion.rampDeltaX||0;

@@ -622,3 +622,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native route 135 ramp +18 regolith events, 153/153 cues, blocked0; 10/30/60Hz native frame gait/audio distance exact, original breath/mute/pause/reboard passed. Root targeted8/8, expanded original audio81/81.
 - [x] Combined full native 984/984 passed, 0 failed (348.976s).
 - [ ] Approval and actual public gameplay/device audio/performance verification.
+
+### 0.10.55.73 (accepted local pilot clock)
+- [x] Actual .72 production ground pilot clock froze on accepted movement and stationary ticks; ordinary crew advanced.
+- [x] Same existing local game clock30× on valid pilot ticks; inherited source frame, slower frame, freeze/resume, representative night direct sun/ambient, sol rollover and saved mission normalization verified in isolated native test.
+- [ ] Root full native regression, approved publication and actual public gameplay/device verification.
