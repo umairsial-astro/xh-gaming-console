@@ -117,11 +117,11 @@ export class SurfaceWorld{
   });
   this.listen(document,'keyup',e=>{this.keyboardKeys.delete(e.code);if(![...this.holdPointers.values()].some(x=>x.key===e.code))this.keys.delete(e.code);});
   this.listen(window,'blur',()=>{this.release();this.audio.update(0,{paused:true});});this.listen(document,'visibilitychange',()=>{if(document.hidden){this.release();this.last=0;this.acc=0;this.audio.update(0,{paused:true});}});
-  this.listen(host,'pointerdown',e=>{if(this.overlay||e.button!==0)return;if(e.pointerType==='mouse'&&host.requestPointerLock){try{const p=host.requestPointerLock();p?.catch?.(()=>{});}catch{}}
-   this.pointer={id:e.pointerId,x:e.clientX,y:e.clientY};try{host.setPointerCapture(e.pointerId);}catch{}});
+  this.listen(host,'pointerdown',e=>{if(this.overlay||document.hidden||this.pointer||e.button!==0)return;if(e.pointerType==='mouse'&&host.requestPointerLock){try{const p=host.requestPointerLock();p?.catch?.(()=>{});}catch{}}
+   try{host.setPointerCapture(e.pointerId);}catch{return;}this.pointer={id:e.pointerId,x:e.clientX,y:e.clientY};});
   this.listen(host,'pointermove',e=>{if(document.pointerLockElement===host||this.overlay||!this.pointer||this.pointer.id!==e.pointerId)return;const dx=e.clientX-this.pointer.x,dy=e.clientY-this.pointer.y;this.pointer.x=e.clientX;this.pointer.y=e.clientY;this.look(dx,dy);});
   const end=e=>{if(this.pointer?.id===e.pointerId)this.pointer=null;};
-  this.listen(host,'pointerup',end);this.listen(host,'pointercancel',end);
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(host,event,end);
   this.listen(document,'mousemove',e=>{if(document.pointerLockElement===host&&!this.overlay)this.look(e.movementX,e.movementY);});
   this.listen(document,'pointerlockchange',()=>{const locked=document.pointerLockElement===host,was=this.wasLocked;this.wasLocked=locked;if(!locked){this.release();if(was&&!this.overlay&&!this.disposed)this.onPause();}});
   this.listen($('world-pause'),'click',()=>this.onPause());const spaceButton=$('local-space-button');if(spaceButton)this.listen(spaceButton,'click',()=>this.spaceCommand());const travelButton=$('travel-mode-button');if(travelButton)this.listen(travelButton,'click',()=>this.travelCommand());this.listen($('world-interact'),'click',()=>this.use());
@@ -137,7 +137,7 @@ export class SurfaceWorld{
   this.listen(joystick,'pointermove',e=>{if(e.pointerId===this.joystick)joy(e);});
   for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(joystick,event,e=>{if(e.pointerId===this.joystick){this.joystick=null;this.touch.forward=this.touch.right=0;$('stick').style.transform='';}});
   for(const b of root.querySelectorAll('[data-hold]')){
-   const key=b.dataset.hold;this.listen(b,'pointerdown',e=>{e.preventDefault();if(this.overlay||b.hidden||b.disabled||document.hidden)return;this.holdPointers.set(e.pointerId,{key,b});this.keys.add(key);try{b.setPointerCapture(e.pointerId);}catch{}b.classList.add('held');});
+   const key=b.dataset.hold;this.listen(b,'pointerdown',e=>{e.preventDefault();if(this.overlay||b.hidden||b.disabled||document.hidden||this.holdPointers.has(e.pointerId))return;try{b.setPointerCapture(e.pointerId);}catch{return;}this.holdPointers.set(e.pointerId,{key,b});this.keys.add(key);b.classList.add('held');});
    for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(b,event,e=>{const hold=this.holdPointers.get(e.pointerId);if(hold?.b!==b)return;this.holdPointers.delete(e.pointerId);if(!this.keyboardKeys.has(key)&&![...this.holdPointers.values()].some(x=>x.key===key))this.keys.delete(key);if(![...this.holdPointers.values()].some(x=>x.b===b))b.classList.remove('held');});
   }
  }

@@ -457,3 +457,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact source closed crew FPP; 360 + 14 rendering comparisons, portable 2/2 conservative tile bound tests. Original source and gameplay unchanged.
 - [ ] Integrated broad and public exact gameplay regression qualification prior to publication.
 - [x] Exact combined 275/275 and root integrated 360+14 source parity reproduced; no public/device FPS assertion.
+
+### 0.10.55.47 qualification (held)
+- [x] Narrow captured pointer ownership and lost-capture correction, isolated prior defects reproduced; controlled native 9/9 pass.
+- [ ] Exact integrated full archive baseline comparison and public ordinary-input verification pending. Physical mobile hardware not verified.
+- [x] Exact historical archive failure comparison: 44 same pre-existing failures on baseline and candidate, one local staging omission corrected and rerun pass; no new production regression. Separate native old mobile scripts reproduce same historical failures while earlier actual boost/Resume and Rover controls pass. Prior .55.46 exact public crew hatch regression passed.
