@@ -527,3 +527,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native tight TPP item hidden reproduced; minimal source FPP visibility, original rig contact, cancellation and unobstructed camera paths tested.
 - [ ] Broad and independent ordinary public pickup verification after .55.58.
 - [x] Full native907/866 pass/41 unchanged historical failures, no new. Previous public .55.58 repeat fresh game and source appearance verified.
+
+### 0.10.55.60 qualification (held)
+- [x] Native source map/aligned centre marker, real source hull occlusion, optional NAV and lifecycle invariants plus inherited map regressions10/10.
+- [ ] Broad native compare and ordinary public marker in near-Mars exterior after .55.59.
+- [x] Integrated full native909/868 pass/41 same historical failures, no new named regression.
+- [x] Previous .55.59 public ordinary source crate pickup and progression observed; exact constrained-rack live check continues independently.

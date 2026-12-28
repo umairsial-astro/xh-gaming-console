@@ -3,8 +3,8 @@ import * as T from '../vendor/three/three.module.min.js';
 import {makeGaleContextCollision} from './gale-context-collision-v177.mjs';
 import {loadMarsTile} from './mars-source-terrain-v119.mjs';
 import {attachMoonRegolith as attachSourceLuminance} from './moon-regolith-material-v140.mjs';
-const R=3396190,RAD=Math.PI/180,PROJ=[8144344,-272664],LAT=PROJ[1]/R,COS=Math.cos(LAT),DATUM=-4497.83203125;
-export const GALE_SOURCE=Object.freeze({name:'Gale Crater representative site',latitudeDeg:LAT/RAD,longitudeDeg:PROJ[0]/R/RAD,datumElevationM:DATUM,sourcePostingM:2,nativeDEMPostingM:1,nativeOpticalPostingM:.25,registrationAccuracyM:100});
+import {GALE_SURVEY_RADIUS_M as R,GALE_SURVEY_PROJECTED as PROJ,GALE_SURVEY_DATUM_M as DATUM,GALE_SOURCE} from './gale-survey-source-v218.mjs';
+export {GALE_SOURCE};const RAD=Math.PI/180,LAT=PROJ[1]/R,COS=Math.cos(LAT);
 export function createGaleSurvey(tile,{software=false,quality='balanced',context=null}={}){
  const m=tile?.meta,dem=m?.sourceDEM,opt=m?.sourceOptical;
  if(m?.id!=='mars-gale-reference-local'||m.sampleM!==2||m.extentM!==256||m.grid?.join()!=='128,128'||tile.height?.length!==16384||m.centerProjected?.join()!==PROJ.join()||m.datumElevationM!==DATUM||dem?.validFraction!==1||opt?.validFraction!==1||!tile.texture)throw Error('Gale registered source mismatch');
