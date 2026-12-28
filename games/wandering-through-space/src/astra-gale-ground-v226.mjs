@@ -5,6 +5,7 @@ import {releaseModel} from './planetary-assets-v168.mjs';
 import {conditionsAt} from './atmosphere-survival-mars-v119.mjs';
 import {marsSolarAt} from './mars-solar-context-v147.mjs';
 import {marsOptics} from './weather-art-mars-v135.mjs';
+import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const CONTACTS=[[-22.5,-8.2],[-22.5,8.2],[23.5,-7.2],[23.5,7.2]];
 // Fixed measured source footprint only, conservative 55m local box; no flat terrain.
 export function sampleAstraGalePark(field,localMesh,{x=0,z=0,yaw=0}={}){
@@ -34,12 +35,18 @@ export async function loadAstraGaleGround(options={}){
  if(!park){releaseModel(prepared.root);throw Error('Astra measured game site support contact could not be verified');}
  const material=prepared.root.children[0].material,metres={value:1};
  if(material.terrainCliffMap?.userData?.moonMicroDetail){const prior=material.onBeforeCompile,key=material.customProgramCacheKey;material.onBeforeCompile=shader=>{prior.call(material,shader);shader.uniforms.astraGroundMetres=metres;shader.fragmentShader='uniform float astraGroundMetres;\n'+shader.fragmentShader.replace('max(vViewPosition.z,0.0)','max(vViewPosition.z*astraGroundMetres,0.0)');};material.customProgramCacheKey=()=>key.call(material)+'-ground-metres-v226';material.needsUpdate=true;}
- return {...prepared,park,metres,material,dome:options.software?null:makeSky(),scene:null,prior:null,disposed:false};
+ return {...prepared,park,metres,material,dome:options.software?null:makeSky(),skyMobile:!!options.software||options.quality==='low',skyFetch:options.fetchImpl,nightSky:null,scene:null,prior:null,disposed:false};
 }
 const lightState=l=>l?{position:l.position.clone(),intensity:l.intensity,color:l.color.clone()}:null;
 const restoreLight=(l,q)=>{if(l&&q){l.position.copy(q.position);l.intensity=q.intensity;l.color.copy(q.color);}};
 function detach(rec){
  if(!rec?.scene)return;const s=rec.scene,p=rec.prior;rec.root.removeFromParent();rec.dome?.removeFromParent();
+ // Only release the catalogue created by this chapter; a previous orbit sky
+ // is borrowed/hidden, not disposed. Restore its record and source label.
+ if(rec.nightSky&&s.userData.catalogueSky===rec.nightSky)releaseCatalogueSky(s);
+ else if(rec.nightSky){rec.nightSky.disposed=true;const o=rec.nightSky.asset?.mesh;if(o){o.removeFromParent();o.geometry.dispose();o.material.dispose();}}
+ if(p.catalogueSky===undefined)delete s.userData.catalogueSky;else s.userData.catalogueSky=p.catalogueSky;
+ if(p.nightSkySource===undefined)delete s.userData.nightSkySource;else s.userData.nightSkySource=p.nightSkySource;rec.nightSky=null;
  s.background=p.background;s.fog=p.fog;for(const k of ['sky','sunDirection','localSolar'])if(p[k]===undefined)delete s.userData[k];else s.userData[k]=p[k];
  for(const [o,visible]of p.hidden||[])o.visible=visible;restoreLight(p.view.sun,p.sun);restoreLight(p.view.ambient,p.ambient);rec.scene=null;rec.prior=null;
 }
@@ -48,8 +55,9 @@ function detach(rec){
 export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?[rec.park.x,rec.park.y,rec.park.z]:null,elapsedSeconds=0}={}){
  if(!rec||rec.disposed||!view?.scene||!camera||!(scale===1||scale===.001)||!Array.isArray(originM)||originM.length!==3||!originM.every(Number.isFinite))return false;
  const ground=rec.field.heightAt(originM[0],originM[2]),geo=rec.field.geoAt(originM[0],originM[2]);if(!Number.isFinite(ground)||!geo)return false;
- const s=view.scene;if(rec.scene!==s){detach(rec);rec.scene=s;rec.prior={view,background:s.background,fog:s.fog,sky:s.userData.sky,sunDirection:s.userData.sunDirection,localSolar:s.userData.localSolar,sun:lightState(view.sun),ambient:lightState(view.ambient),hidden:new Map()};s.add(rec.root);if(rec.dome)s.add(rec.dome);s.fog=new T.FogExp2(0,.001);}
- const stars=s.userData.catalogueSky?.asset?.mesh;if(stars){if(!rec.prior.hidden.has(stars))rec.prior.hidden.set(stars,stars.visible);stars.visible=false;}
+ const s=view.scene;if(rec.scene!==s){detach(rec);rec.scene=s;rec.prior={view,background:s.background,fog:s.fog,sky:s.userData.sky,sunDirection:s.userData.sunDirection,localSolar:s.userData.localSolar,sun:lightState(view.sun),ambient:lightState(view.ambient),hidden:new Map(),catalogueSky:s.userData.catalogueSky,nightSkySource:s.userData.nightSkySource};
+  const stars=rec.prior.catalogueSky?.asset?.mesh;if(stars){rec.prior.hidden.set(stars,stars.visible);stars.visible=false;}delete s.userData.catalogueSky;delete s.userData.nightSkySource;
+  s.add(rec.root);if(rec.dome)s.add(rec.dome);s.fog=new T.FogExp2(0,.001);}
  rec.root.position.set(-originM[0]*scale,-originM[1]*scale,-originM[2]*scale);rec.root.scale.setScalar(scale);rec.metres.value=1/scale;rec.material.userData.astraGroundMetresPerUnit=1/scale;
  const elapsed=Math.max(0,Number.isFinite(elapsedSeconds)?elapsedSeconds:0),altitude=Math.max(0,originM[1]-ground),clock=marsSolarAt(elapsed,geo),weather=conditionsAt(elapsed,originM,altitude,geo);
  const optics=marsOptics(weather,{direction:clock.direction,day:clock.day});
@@ -58,6 +66,10 @@ export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?
  if(view.sun){view.sun.position.copy(clock.direction).multiplyScalar(300*scale);view.sun.intensity=3.15*clock.day*(1-.54*optics.dust);view.sun.color.set(0xffe9c8);}
  if(view.ambient){view.ambient.intensity=.13+1.07*clock.day*(1-.23*optics.dust);view.ambient.color.set(0xc1d2de).lerp(sky.horizon,.30+.32*optics.dust);}
  if(rec.dome){rec.dome.position.copy(camera.getWorldPosition(new T.Vector3()));rec.dome.scale.setScalar(Math.min(1800*scale,camera.far*.92));const u=rec.dome.material.uniforms;u.zenith.value.copy(sky.zenith);u.horizon.value.copy(sky.horizon);u.ground.value.copy(sky.ground);u.sunDir.value.copy(clock.direction);u.day.value=clock.day;u.pressure.value=optics.pressureVisual;u.twilight.value=optics.twilight;}
- rec.root.updateMatrixWorld(true);rec.presentation={site:GALE_SOURCE.name,sourceLabel:rec.sourceLabel,geo,clock,weather,altitudeM:altitude,coverageM:rec.field.contextPlayableExtentM,representative:true,live:false};return true;
+ // Same source-backed Mars night policy as the original terrain: no stars
+ // in daylight or dense modeled dust, and no catalogue request until dark.
+ const starVisibility=Math.max(0,1-(weather.dust||0)/.55)*Math.max(0,1-clock.day/.06);
+ if(!s.userData.catalogueSky||s.userData.catalogueSky===rec.nightSky){const r=updateCatalogueSky(s,camera,{body:'mars',seconds:elapsed,context:geo,visibility:starVisibility,upperOnly:true,mobile:rec.skyMobile,sceneRadius:camera.far*.96,...(rec.skyFetch?{fetchImpl:rec.skyFetch}:{})});if(r)rec.nightSky=r;}
+ rec.root.updateMatrixWorld(true);rec.presentation={starVisibility,site:GALE_SOURCE.name,sourceLabel:rec.sourceLabel,geo,clock,weather,altitudeM:altitude,coverageM:rec.field.contextPlayableExtentM,representative:true,live:false};return true;
 }
 export function releaseAstraGaleGround(rec){if(!rec||rec.disposed)return;detach(rec);rec.disposed=true;releaseModel(rec.root);if(rec.dome){rec.dome.geometry.dispose();rec.dome.material.dispose();}}

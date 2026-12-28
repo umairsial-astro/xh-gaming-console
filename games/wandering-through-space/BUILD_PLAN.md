@@ -628,3 +628,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Same existing local game clock30× on valid pilot ticks; inherited source frame, slower frame, freeze/resume, representative night direct sun/ambient, sol rollover and saved mission normalization verified in isolated native test.
 - [x] Root final full native 985/985 passed, 0 failed (459.012s), targeted3/3.
 - [ ] Approved publication and actual public gameplay/device verification.
+
+### 0.10.55.74 (clear-night existing catalogue)
+- [x] Real existing HYG source catalogue lazy dark/dust gate, initial daylight no demand, source orientation and upper horizon independently verified, sparse native render without depth changes.
+- [x] Native scene source ownership, cancellation/previous catalogue restoration and exact unchanged elapsed orientation; root night/clock/camera3/3 pass.
+- [x] Full native 986/986 passed, 0 failed (405.627s).
+- [ ] Approved publication and actual public gameplay/device verification.
