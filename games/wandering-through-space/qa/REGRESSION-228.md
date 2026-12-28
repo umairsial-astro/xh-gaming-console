@@ -10,3 +10,5 @@ Base: exact 0.10.55.66 candidate c99c39a3f4f6e08537ad5769d5be5ec7183daa9c, not y
 - Four native hovercar/rover cases: current outer shutter interlock holds four ticks on first departure; held craft unchanged; bounded actual 185-tick launch, 241-tick return, valid −58 m airborne saved position exact; unsafe legacy −48 m correctly recovers to −54.5 m preserving charge/yaw. Locked third-person camera and mobile controls remain verified.
 
 Combined targeted 7/7 + 3/3 pass; no game code modified, three remaining historical cases under investigation. This is not a new full green run or physical phone verification.
+
+Remaining three historical cases requalified: native route hatch waits for real deferred source and fresh explicit interaction; bridge controls use actual +X source pilot mount and real X camera with lazy exterior guard; native current Moon return world goes through actual source hatch readiness (including GLTF fixture support), all original physical positions/rooms/stairway and semantic action labels preserved. Targeted 3/3 passed, thus all original 13 historical failing cases have individually/integrated targeted passes; full native rerun pending.
