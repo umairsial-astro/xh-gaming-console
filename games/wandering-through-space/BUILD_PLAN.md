@@ -746,3 +746,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Explicit beacon return, controlled failed first load then bounded exact original source retry; root 3/3 focused.
 - [x] Exact cumulative native1018/1018 passed (370.025s), after exact revised import fixture correction.
 - [ ] Approved actual public verification.
+
+### 0.10.55.93 (circular measured radar and cinematic recovery)
+- [x] Actual source Earth/Ruby Beach ordinary public visit and coastline guard, map pause, proximity-gated return and exact original station state; source map charcoal meaning clarified.
+- [x] Actual Europa/Gale input routes reproduce whole player marker outside round crop; native metric inscribed source canvas fixed, same position and beacon, source bounds/no fake clamping, expanded map exact.
+- [x] Seven actual measured field corner-fit at mobile/desktop CSS ratios, source/cached/fallback parity and original source registration.
+- [x] Actual source cinematic late-frame draw error recovery: explicit pause/retry/skip, saved elapsed, 3 original chapters and post-crash native controls, no unintended saves.
+- [ ] Exact cumulative native and approved actual public verification.

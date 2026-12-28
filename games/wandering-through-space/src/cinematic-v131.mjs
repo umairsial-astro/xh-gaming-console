@@ -107,8 +107,8 @@ export function frameCinematicRecord(rec,camera,p,t,{cameraMode='first-person',r
 }
 export function disposeCinematicRecord(rec){if(!rec||rec.disposed)return;rec.disposed=true;if(rec.astronaut)releaseAstronautFPP(rec.astronaut,null);disposeFlightEffects(rec.flightFX);disposeAtmosphericFlow(rec.atmoFX);if(rec.scanner&&!rec.scanner.parent)clearScene(rec.scanner);if(rec.ship&&!rec.ship.parent)clearScene(rec.ship);for(const s of new Set(Object.values(rec.scenes)))clearScene(s);}
 export class Cinematic{
- constructor(host,plate,quality,onAdvance,onProgress,reduced=false,settings={},audioContext=null){
-  this.host=host;this.plate=plate;this.quality=quality;this.stage=new RenderStage(host,quality);this.onAdvance=onAdvance;this.onProgress=onProgress;this.reduced=reduced;this.settings=settings;this.camera=new T.PerspectiveCamera(45,1,.035,300);this.scene=new T.Scene;this.token=0;this.dead=false;this.raf=0;this.audio=new CinematicSound(audioContext,settings);this.elapsedMs=0;this.lastFrame=null;this.plate.className='cinematic-plate';this.visibility=()=>{this.lastFrame=null;if(document.hidden)this.audio.pause();};document.addEventListener('visibilitychange',this.visibility);
+ constructor(host,plate,quality,onAdvance,onProgress,reduced=false,settings={},audioContext=null,onRuntimeError=null){
+  this.host=host;this.plate=plate;this.quality=quality;this.stage=new RenderStage(host,quality);this.onAdvance=onAdvance;this.onProgress=onProgress;this.onRuntimeError=onRuntimeError;this.reduced=reduced;this.settings=settings;this.camera=new T.PerspectiveCamera(45,1,.035,300);this.scene=new T.Scene;this.token=0;this.dead=false;this.raf=0;this.audio=new CinematicSound(audioContext,settings);this.elapsedMs=0;this.lastFrame=null;this.plate.className='cinematic-plate';this.visibility=()=>{this.lastFrame=null;if(document.hidden)this.audio.pause();};document.addEventListener('visibilitychange',this.visibility);
  }
  alive(token){return !this.dead&&token===this.token;}
  async show(index,startMs=0){
@@ -117,12 +117,16 @@ export class Cinematic{
   if(index===1){hole=document.createElement('img');hole.className='blackhole-plate cinematic-hole';hole.alt='';hole.style.opacity='0';hole.src=(await import('../assets/cinematics/blackhole.mjs')).default;if(!this.alive(token))return;this.plate.append(hole);}
   let rec;try{rec=await prepareCinematicChapter(index,{stage:this.stage,software:this.stage.mode!=='webgl2',quality:this.quality});}catch(e){if(this.alive(token))throw e;return;}if(!this.alive(token)){disposeCinematicRecord(rec);return;}this.record=rec;const shot=SHOTS[index];let lastText='';this.host.dataset.cut='playing';
   // Render first frame immediately, not an empty black plate while waiting for RAF.
-  const update=now=>{if(!this.alive(token))return;const tick=cinemaTick(this.elapsedMs,this.lastFrame,now,document.hidden);this.elapsedMs=Math.min(shot.duration,tick.elapsed);this.lastFrame=tick.last;if(document.hidden){this.audio.pause();this.raf=requestAnimationFrame(update);return;}const t=this.elapsedMs,u=clamp(t/shot.duration),p=cinematicPlan(index,u,this.reduced),{scene,mode}=frameCinematicRecord(rec,this.camera,p,t,{cameraMode:this.settings.camera||'first-person',reduced:this.reduced});this.scene=scene;
+  const update=now=>{if(!this.alive(token))return;const tick=cinemaTick(this.elapsedMs,this.lastFrame,now,document.hidden);this.elapsedMs=Math.min(shot.duration,tick.elapsed);this.lastFrame=tick.last;if(document.hidden){this.audio.pause();this.raf=requestAnimationFrame(safeUpdate);return;}const t=this.elapsedMs,u=clamp(t/shot.duration),p=cinematicPlan(index,u,this.reduced),{scene,mode}=frameCinematicRecord(rec,this.camera,p,t,{cameraMode:this.settings.camera||'first-person',reduced:this.reduced});this.scene=scene;
    if(stars)stars.style.opacity=['earth','mars'].includes(mode)?'.75':mode==='hole'?'0':'0';if(hole){hole.style.opacity=mode==='hole'?'1':'0';hole.style.transform='scale('+(mode==='hole'?(p.holeScale||1.12):1)+')';}
    this.host.parentElement?.style?.setProperty('--cine-fade',String(p.fade||0));this.host.dataset.cinematicScene=mode;this.host.dataset.location=p.location;this.host.dataset.shipMaterial=rec.ship.userData.materialState;this.host.dataset.cinematicAudio=this.audio.enabled?p.listener:'muted';this.host.dataset.avatar=rec.astronaut?'Antropik source rig':rec.pilot?'Astra original cockpit + Antropik seated pilot':'source Surveyor';this.host.dataset.marsSource=rec.marsSource||'';
    this.audio.update(p.listener,index,u);this.stage.draw(scene,this.camera,now);let sub=shot.subtitles.filter(([when])=>t>=when).at(-1)?.[1]||'';this.onProgress?.(u,sub===lastText?null:sub,p.location);lastText=sub;
-   if(u>=1){this.host.dataset.cut='complete';this.onAdvance?.();return;}this.raf=requestAnimationFrame(update);
-  };update(performance.now()+35);
+   if(u>=1){this.host.dataset.cut='complete';this.onAdvance?.();return;}this.raf=requestAnimationFrame(safeUpdate);
+  };
+  // A later animation callback is outside show()'s awaited import/asset
+  // preparation. Recover here, retaining the last completed visible frame.
+  const safeUpdate=now=>{if(!this.alive(token))return;const elapsed=this.elapsedMs;try{update(now);}catch(error){if(!this.alive(token))return;this.elapsedMs=elapsed;this.lastFrame=null;cancelAnimationFrame(this.raf);this.raf=0;this.audio.pause();this.host.dataset.cut='rendering unavailable';this.onRuntimeError?.(error);}};
+  safeUpdate(performance.now()+35);
  }
  destroy(){this.dead=true;++this.token;cancelAnimationFrame(this.raf);this.audio.destroy();document.removeEventListener('visibilitychange',this.visibility);disposeCinematicRecord(this.record);this.record=null;this.stage.destroy();this.plate.replaceChildren();this.host.parentElement?.style?.removeProperty('--cine-fade');}
 }

@@ -5,10 +5,13 @@ const rasters=new WeakMap();
 const MAX_RASTERS=2,MAX_PIXELS=1024*1024;
 // Verified source-backed survey fields use a single physical X/Z metre scale.
 // Legacy unregistered reconstruction retains existing rendering.
-export function surveyLayout(v,W,H){
+export function surveyLayout(v,W,H,{roundMini=false}={}){
  const f=v.field;
  if(((v.id==='europa'&&f.geographicSourceValidated===true)||f.measuredSourceValidated===true)&&Number.isFinite(f.size.x)&&Number.isFinite(f.size.z)&&f.size.x>0&&f.size.z>0){
-  const scale=Math.min(W/f.size.x,H/f.size.z),w=f.size.x*scale,h=f.size.z*scale;
+  let scale=Math.min(W/f.size.x,H/f.size.z);
+  // Actual HUD radar is a circle; preserve whole measured crop and both marker radii.
+  if(roundMini)scale=Math.min(scale,Math.max(1,Math.min(W,H)-12)/Math.hypot(f.size.x,f.size.z));
+  const w=f.size.x*scale,h=f.size.z*scale;
   return {x:(W-w)/2,z:(H-h)/2,w,h,metric:true};
  }
  return {x:0,z:0,w:W,h:H,metric:false};
@@ -45,7 +48,7 @@ function cachedRaster(canvas,ctx,f,W,H,layout){
 }
 export function drawSurveyMap(v,canvas){
  if(!v?.active||!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
- const f=v.field,W=canvas.width,H=canvas.height,layout=surveyLayout(v,W,H);
+ const f=v.field,W=canvas.width,H=canvas.height,layout=surveyLayout(v,W,H,{roundMini:canvas.id==='mini-map'});
  if(!cachedRaster(canvas,ctx,f,W,H,layout))paintTerrain(ctx,f,W,H,layout);
  const mark=(p,color,r)=>{const x=layout.x+(p.x-f.bounds.min.x)/f.size.x*layout.w,z=layout.z+(p.z-f.bounds.min.z)/f.size.z*layout.h;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);ctx.fill();};
  mark(v.anchor,'#aab2ba',5);mark(v.position,'#ffffff',3);
