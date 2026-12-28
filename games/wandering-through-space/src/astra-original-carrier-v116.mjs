@@ -187,6 +187,22 @@ export function placeAstraDockedCraft(root,craft,kind='surveyor'){
  const d=kind==='surveyor'?layout.surveyor:kind==='hovercar'?{center:layout.hovercar.slot,yaw:layout.hovercar.yaw}:null;if(!d)return false;
  craft.position.set(...d.center);craft.rotation.set(0,d.yaw,0);craft.name='Astra docked '+kind;root.add(craft);return true;
 }
+// Active game view uses clearScene on its mounted source tree (including
+// decorative source-owned additions). Retire cached original materials/maps
+// replaced by the fitted station palette without disposing mounted resources
+// twice. Standalone deck disposal keeps its existing separate contract.
+export function releaseAstraDetachedSourceCaches(root){
+ const s=root?.userData?.astra;if(!s||s.detachedCachesReleased)return false;s.detachedCachesReleased=true;s.disposed=true;
+ const materials=new Set(),textures=new Set();
+ function mark(m){if(!m)return;materials.add(m);for(const v of Object.values(m))if(v?.isTexture)textures.add(v);}
+ root.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])mark(m);});
+ function retireTexture(t){if(t?.isTexture&&!textures.has(t)){textures.add(t);t.dispose();}}
+ function retireMaterial(m){if(!m?.isMaterial||materials.has(m))return;materials.add(m);for(const v of Object.values(m))retireTexture(v);m.dispose();}
+ const drain=()=>{for(const p of s.materialCache.values())Promise.resolve(p).then(retireMaterial).catch(()=>{});for(const p of s.textureCache.values())Promise.resolve(p).then(retireTexture).catch(()=>{});for(const m of s.originalMaterialCache.values())retireMaterial(m);if(s.originalMap)Promise.resolve(s.originalMap).then(retireTexture).catch(()=>{});};
+ const forget=()=>{s.materialCache.clear();s.textureCache.clear();s.originalMaterialCache.clear();s.originalMap=null;};
+ drain();if(s.pending.size)Promise.allSettled([...s.pending.values()]).then(()=>{drain();forget();});else forget();
+ return true;
+}
 export function disposeAstraCarrierDeck(root){
  const s=root?.userData.astra;if(!s)return;s.disposed=true;releaseStationMaterials(root);disposeAstraSleepChamber(s.sleepChamber);disposeAstraDressingRoom(s.dressingRoom);disposeAstraCrewServices(s.crewServices);for(const g of s.loaded.values()){g.traverse(o=>o.geometry?.dispose());g.removeFromParent()}
  for(const p of s.materialCache.values())p.then(m=>m.dispose()).catch(()=>{});for(const p of s.textureCache.values())p.then(t=>t.dispose()).catch(()=>{});for(const m of s.originalMaterialCache.values())m.dispose();s.originalMap?.then(t=>t?.dispose());s.loaded.clear();

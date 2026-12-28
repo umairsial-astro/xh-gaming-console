@@ -754,3 +754,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual source cinematic late-frame draw error recovery: explicit pause/retry/skip, saved elapsed, 3 original chapters and post-crash native controls, no unintended saves.
 - [x] Exact cumulative native1021/1021 passed, 0 failed (362.791s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.94 (detached original Astra cache ownership and Mercury solar disk)
+- [x] Actual native pilot/exterior/FPP/true world retirement demonstrates off-tree source cache leak; source release only on actual retirement.
+- [x] Exact once disposal including pending original decode, mounted/shared source untouched until proper retirement, actual resume owner/mission/source identity and saves preserved.
+- [x] Source-only exact native exterior pixel/depth parity, no device FPS or total memory claim.
+- [x] Actual registered Mercury source and native black sky, representative NASA mean distance solar angular disk, measured terrain occlusion/horizon/night, CPU pixel and high geometry contract; original source and owner unchanged.
+- [ ] Exact cumulative native and approved actual public verification.

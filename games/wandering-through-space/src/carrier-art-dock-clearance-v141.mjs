@@ -15,7 +15,7 @@ import {requestSurveyorLocker,updateSurveyorLocker} from './surveyor-locker-v136
 import * as T from '../vendor/three/three.module.min.js';
 import {makeStationOrbitScene,releaseStationOrbitScene} from './station-orbit-scene-v191.mjs';
 import {applyServiceDoors,disposeAstraCrewServices,nearCrewServices} from './astra-crew-services-v196.mjs';
-import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor,requestAstraCrewServices,requestAstraCrewRooms} from './astra-original-carrier-v116.mjs';
+import {loadAstraOriginalCarrier,ASTRA_LAYOUT,setAstraDoor,requestAstraCrewServices,requestAstraCrewRooms,releaseAstraDetachedSourceCaches} from './astra-original-carrier-v116.mjs';
 import {loadLionsharpHovercar,poseLionsharpHovercar} from './lionsharp-hovercar-v102.mjs';
 import {setJazooneAccess} from './jazoone-access-v103.mjs';
 import {makeInterior,syncDoors} from './interior-carrier-v117-dock.mjs';
@@ -200,5 +200,5 @@ export function releaseCarrierView(view,camera,player){
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
  view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
  // normal deck geometry/materials are owned by this view
- delete view.scene.userData.astraCrewFurnitureVisibility;releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
+ delete view.scene.userData.astraCrewFurnitureVisibility;releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);releaseAstraDetachedSourceCaches(view.deck);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
 }
