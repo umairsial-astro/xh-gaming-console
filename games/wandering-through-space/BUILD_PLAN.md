@@ -712,3 +712,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Rebased optical selection/UV/fade corrected, exact home geometry and native seam matches, remote/global paths/landing/EVA/lazy loading unchanged, root6/6.
 - [x] Exact cumulative native1007/1007 passed, 0 failed (329.619s).
 - [ ] Approved public gameplay/device verification.
+
+### 0.10.55.88 (optional historical Galactic compact-source reference)
+- [x] Published astrometry and adopted distances/error/epochs, ESA ICRS Galactic transform, equal linear source XY and numeric Z, symbolic only.
+- [x] Independent Cosmos atlas disclosure default closed/explicit lazy and native selection lifecycle, original actual game chart/mission/registry/marks unchanged, root22/22 focused native.
+- [ ] Exact cumulative native regression and approved actual public verification.
