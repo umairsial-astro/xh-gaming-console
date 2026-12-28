@@ -760,4 +760,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact once disposal including pending original decode, mounted/shared source untouched until proper retirement, actual resume owner/mission/source identity and saves preserved.
 - [x] Source-only exact native exterior pixel/depth parity, no device FPS or total memory claim.
 - [x] Actual registered Mercury source and native black sky, representative NASA mean distance solar angular disk, measured terrain occlusion/horizon/night, CPU pixel and high geometry contract; original source and owner unchanged.
-- [ ] Exact cumulative native and approved actual public verification.
+- [x] Exact cumulative native1024/1024 passed, 0 failed (411.636s).
+- [ ] Approved actual public verification.
