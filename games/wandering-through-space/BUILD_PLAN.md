@@ -729,4 +729,5 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual ordinary .76 Europa arrival/source regional survey/walk/map freeze/proximity-gated return to original Astra state.
 - [x] Active accelerated game rate explicitly labeled as fictional compression, ordinary rates and exact movement/state unchanged.
 - [x] Actual Yelland equal X/Z scale centered, source raster/beacon/position parity, other surface maps exact.
-- [ ] Full exact cumulative native and approved public verification.
+- [x] Exact cumulative native1014/1014 passed, 0 failed (363.505s).
+- [ ] Approved actual public verification.
