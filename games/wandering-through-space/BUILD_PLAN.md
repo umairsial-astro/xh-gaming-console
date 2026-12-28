@@ -664,3 +664,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Existing Proxima b/d game map markers clearly illustrative, official 2025 fit data and uncertainties, c not shown; source reference and game catalogue preserved. Root focused 5/5 native passed.
 - [ ] Full native regression and approved actual public verification.
 - [x] Two full runs 990/991, sole stale .78 fixture version corrected to actual .79 exact import-map target; independently reran original full map route assertion 1/1. Cumulative .80 full exact run pending.
+
+### 0.10.55.80 (actual separate crew module accessibility context)
+- [x] Actual .76 live reproduction: valid suite/lift/hall rendering and walking, incorrect inherited host ARIA; fix scope current compartment label only.
+- [x] Native actual source route passage/crew/lift/room/return, conditional available suit interaction and native carrier restoration; content/state unchanged. New exact changed-only import-map revision with .79 cached unchanged modules.
+- [ ] Full cumulative regression and approved actual public verification.

@@ -136,6 +136,11 @@ export function bindDecks(world){
   if(!scene)return false;
   const d=description(),get=id=>document.getElementById(id),set=(id,text)=>{const node=get(id);if(node)node.textContent=text;};
   set('objective',d.name+' · Explore Astra');set('objective-distance',d.detail);set('coordinates','ASTRA / '+d.name);
+  // Base carrier HUD describes the last native corridor position. Replace
+  // only the accessible name while this real compartment is active; normal
+  // carrier HUD resumes ownership when the passenger crosses back.
+  const host=get('world-host'),label='Walkable Astra · '+d.name+'; WASD or joystick moves, drag to look, '+(d.available?'E issues the crew suit and oxygen, ':'')+'M opens crew deck plan, Escape pauses.';
+  if(host&&host.getAttribute?.('aria-label')!==label)host.setAttribute('aria-label',label);
   set('world-controls','WASD walk · Mouse look · E use · C crouch · Z prone · M map · Esc pause');set('interaction-text',d.available?'E · Wear suit + oxygen':'');
   const button=get('world-interact');if(button){button.hidden=!d.available;button.disabled=!d.available;button.setAttribute('aria-label','Wear crew suit and oxygen');}
   set('map-title','Astra / '+d.name);set('map-subtitle','CREW DECK PLAN / METRES');set('radar-caption','CREW DECK PLAN');
