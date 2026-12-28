@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .65 live ground scenario verified; ground-only HUD candidate saved, full regression running.
-- Last heartbeat (UTC): 2026-12-28T15:58:50.217Z
+- Status: ACTIVE — .65 live; .66 HUD candidate fully qualified, awaiting release approval.
+- Last heartbeat (UTC): 2026-12-28T16:03:44.585Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T16:28:50.217Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T16:33:44.585Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -63,3 +63,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T15:55:10.497Z | Dot | .65 actual public HTML/menu/world/source hashes matched. Ordinary public fresh Mars daylight menu → real native bridge/E pilot/X visible actual measured Gale, landed pads1; W lift16, Space X13.9, S holds10 away, manual turn/return and explicit E align, S landed exact original X0/Y0/Z0 heading0, pads1. E native bridge, actual ordinary movement through three real inner hatches, E rear ramp deployed, actual walk onto measured Mars surface with pads visible, W up same ramp to physical dock aisle, health/ownership preserved, no source console errors or user save/settings. User received live link and result. **New genuine HUD issue**: legacy minimal orbital pilot CSS hides ground coords/telemetry/map/view/controls despite correct text, plus misleading deep-space toast and outside map/access labels. Scoped ground-only HUD and labels fix underway, preserve orbit layout. Separate distant MOLA/CTX visual-only horizon prototype available, not integrated. Source app remains .65 live, do not claim full Mars or real craft physics.
 
 - 2026-12-28T15:58:50.217Z | Dot | Actual unseeded native bridge-to-port path now test-covered: 50.97m collision-resolved fresh bridge walk, three actual E hatches and real ramp deployment. HUD candidate `wts-mars-ground-hud-05566` / `8df8e136846181ef896786a93be11e9a793d9038`, nine exact remote changed paths, native desktop/mobile and CSS scope tests pass. Local numeric coordinates/heading/lift/speed/pads/map/X view made visible with ground-only selectors, actual route prompts and exterior aria correct, normal orbital minimal CSS preserved. Full native regression running, no public .66. Current live .65. Next qualify exact candidate and verify actual public CSS if owner approves release; separate optional distant measured horizon not integrated.
+
+- 2026-12-28T16:03:44.585Z | Dot heartbeat | .66 final full native regression: 968 checks, 955 pass, 13 same historical failures from .65; no newly unresolved failures. Exact nine paths verified vs .65, qualified branch `wts-mars-ground-hud-05566` commit `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c`. Actual public CSS and gameplay pending approval/deploy. Current main .65 remains unchanged. Next: verify actual local HUD visible desktop/mobile layouts (device performance remains unverified), then consider measured distant-horizon source prototype independently.
