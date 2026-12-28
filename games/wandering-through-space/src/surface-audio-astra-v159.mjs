@@ -162,7 +162,10 @@ export function flightMachineryDemand(m,opts={}){
   if(m.carrierVisit.mode?.startsWith('hover'))return hoverMachineryDemand(m,opts);
   const a=m.astraFlight;
   if(a?.active!==true||a.energyPercent<=0||m.vehicleControl?.owner!=='astra-pilot'||m.vehicleControl.bridgeAuthorized!==true||m.planetExpedition)return 0;
-  return a.boost===true?1:input.jump||vertical>.02?.62:0;
+  // Accepted explicit manual cruise hold continues onboard machinery load without
+  // a held key. Course/observation/clearance cancellation remains authoritative.
+  const held=a.cruiseHold===true&&!m.astraNavigation?.route;
+  return a.boost===true?1:(input.jump||vertical>.02||held ? .62 : 0);
  }
  const f=m.surface?.flight,q=m.manualSpace;
  if(!f?.piloting||f.energyPercent<=0||f.preparing||f.landing)return 0;

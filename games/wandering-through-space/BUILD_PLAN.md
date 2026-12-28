@@ -785,3 +785,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Ordinary exact public .76 uninterrupted local Mars chapter Surveyor manual descent, settle, physical EVA, lift/ascent, actual precision approach, explicit docking and physical Astra return; no debug/user saves.
 - [x] Exact cumulative native1033/1033 passed, 0 failed (366.228s).
 - [ ] Approved actual public verification.
+
+### 0.10.55.98 (actual cruise machinery and original cinematic framing)
+- [x] Actual owned manual cruise hold with original equipment-pump source only, boost/coast/pause/mute/guard source behavior retained; no external vacuum ambience/music or asset change.
+- [x] Original Surveyor source hull fully framed in original fictional black-hole shot; 648 actual low/high bounds samples across 4 aspect ratios, original NASA backing and timing exact.
+- [ ] Exact full native cumulative and approved actual public verification.
