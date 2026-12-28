@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .66 exact public files live; ordinary gameplay HUD verification underway.
-- Last heartbeat (UTC): 2026-12-28T17:25:42.378Z
+- Status: ACTIVE — .66 live and ordinary pilot HUD/motion verified; residual map-context labels under isolated repair.
+- Last heartbeat (UTC): 2026-12-28T17:26:58.941Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-28T17:55:42.378Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-28T17:56:58.941Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -95,3 +95,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-28T17:24:25.997Z | Dot | Owner explicitly approved .66 only. Exact leased non-force update main `c99c39a3f4f6e08537ad5769d5be5ec7183daa9c` successful, previous `d591f76596048fed1480776604648cfb01871ea8`. Public first check still served .65 index/module, new CSS 404: Pages propagation pending, do not call .66 live yet. Ordinary actual game HUD verification delegated after exact hashes match. Future .67/.68 and local marker work not approved or published.
 
 - 2026-12-28T17:25:42.378Z | Dot | Owner-approved .66 is now public, exact public HTML 23ef52b3cb5441a80370fdd97c62b07ac0d067ae, top module cd064ad8c50ce411fa438ad223a444a1e9775819, ground CSS e88cb8ca2cd60fa937a5b89bbbbb02121eae3879 all verified. User provided playable direct link. Actual ordinary browser layout and game control QA ongoing. .67 and .68 separately native-qualified, not approved or live; local marker isolated work continues only.
+
+- 2026-12-28T17:26:58.941Z | Dot | Actual ordinary public .66 fresh bridge→E/X pilot HUD visible: coordinates 191×16, objective/controls/telemetry/map/X and flight alt/speed/mode actual nonzero. W4s 15.93m lift, Space2.2s X+13.70 Z0, local controls/return labels correct; M actual Gale chart opens. Owner notified actual verified result. Residual stale inherited E notice, floor disclaimer/model card/Carrier plan tab and legacy waypoint/legend in map; .68 resolves local map tab, future isolated marker fix hides wrong-context controls; no unapproved deployment. Actual return and external labels additional test underway.
