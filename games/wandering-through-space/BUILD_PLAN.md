@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.125 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.126 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -987,4 +987,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native E → Escape → Resume reproduced jump 30.347m/159.594° despite unchanged dock clock/owner; transient same-mission verified prelude cache restores bit-exact camera.
 - [x] Native actual resumed full approach/park and seat exit, exact slot bytes; low/high physical source ray and cold-save tests; independent 14 focused checks, root 6/6.
 - [x] Included in exact .125 cumulative native 1112/1112 pass; intermediate candidate not independently qualified or released.
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.126 (original pilot chair material)
+- [x] Restore only exact already-decoded source rear-chair base color; unchanged actual geometry, controls, collision, owner, no new network asset.
+- [x] Source-only mask 22,466/22,555 native low/high changed pixels, all chair; same depth/counters, existing pilot views and actual pause/resume ownership/texture disposal. Agent 15/15; root exact3/3.
+- [x] Exact cumulative native 1114/1114 passed, zero failures (452.438s).
 - [ ] Approved actual public/device verification.

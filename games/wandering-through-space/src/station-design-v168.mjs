@@ -26,6 +26,11 @@ export function neutralStationMaterial(source,{hallSourceDetail=false}={}){
  if(m.emissive){m.emissive.set(light?0xffffff:0);m.emissiveIntensity=light?1.8:0;}
  // Original hall atlas on GPU or explicitly selected High quality only.
  if(hallSourceDetail&&name==='hall__1___Default'&&source.map){m.map=source.map;m.color?.set(0xffffff);}
+ // Original user-provided pilot seat rear atlas. The source loader has
+ // already decoded this actual source map at both supported tiers; retain
+ // its UV/color instead of flattening the visible labels and cover markings.
+ // No new URL, geometry or material finish change on the original source.
+ if(name==='seat_ChairMain2_002'&&source.userData?.astraMaterial===name&&source.map?.image&&source.map.image.width===source.map.image.height&&[512,1024].includes(source.map.image.width)&&source.map.colorSpace===T.SRGBColorSpace){m.map=source.map;m.color.copy(source.color);m.userData.astraChairSourceAtlas=true;}
  m.needsUpdate=true;m.userData={...m.userData,xhNeutral:true};return m;
 }
 // Two registered native rooms carry their own complete authored PBR palette.
