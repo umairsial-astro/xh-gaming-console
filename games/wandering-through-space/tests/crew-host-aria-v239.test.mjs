@@ -19,8 +19,8 @@ const nativeFetch=globalThis.fetch;
 // Actual current HTML and modules, deterministic DOM/device fixture, not a physical phone.
 const buildHTML=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const mapped=JSON.parse(buildHTML.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-assert.equal(mapped['./src/decks-v160.mjs'],'./src/decks-v160.mjs?rev=0.10.55.80');
-assert.equal(mapped['./src/surface-world-mobile-controls-v149.mjs'],'./src/surface-world-mobile-controls-v149.mjs?rev=0.10.55.92');
+assert.equal(mapped['./src/decks-v160.mjs'],'./src/decks-v160.mjs?rev=0.10.55.132');
+assert.equal(mapped['./src/surface-world-mobile-controls-v149.mjs'],'./src/surface-world-mobile-controls-v149.mjs?rev=0.10.55.132');
 assert.equal(mapped['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.79');
 const headerBuild=buildHTML.match(/id="build-id">(0\.10\.55\.(\d+))<\/span>/),footerBuild=buildHTML.match(/<span>VER\. (0\.10\.55\.\d+)<\/span>/);assert(headerBuild&&footerBuild,'current development build and footer must be present');assert(Number(headerBuild[2])>=102,'source basis update or a later candidate is required');assert.equal(headerBuild[1],footerBuild[1],'visible build ID and footer agree');
 const markup=JSON.parse(execFileSync('python',['-c',`from lxml import html\nimport json,sys\nr=html.parse(sys.argv[1]).getroot()\ndef n(e):return {'tag':e.tag,'attrs':dict(e.attrib),'text':e.text or '', 'children':[n(c) for c in e if isinstance(c.tag,str)]}\nprint(json.dumps(n(r)))`,new URL('../index.html',import.meta.url).pathname],{encoding:'utf8',maxBuffer:2e6}));
@@ -123,4 +123,34 @@ test('crew map owns local title and legend while celestial atlas owns its indepe
   w.updateHUD();w.updateWaypoint();assert.equal($('map-title').textContent,'Celestial reference atlas');assert.match($('map-subtitle').textContent,/SOLAR SYSTEM/);
   w.atlasBridge.close({refresh:true});await pending;assert.equal($('map-title').textContent,'Astra / Bridge passage');assert.match($('waypoint-label').textContent,/White arrow/);assert.equal(JSON.stringify(m),before);
  }finally{w.destroy();rafs.clear();}
+});
+
+// Real atlas module and actual game overlay, with a scoped native DOM fixture
+// supporting its shadow markup. This verifies JS lifecycle/state, not browser
+// layout, hardware rendering or a physical touch device.
+test('mounted celestial reference selection and mark survive crew HUD refresh, without changing mission travel state',async()=>{
+ const h=await createWorld({area:'passage',index:0,room:0,x:3.2,z:-1.15,yaw:Math.PI,pitch:0});
+ const {w,m}=h,proto=El.prototype,prior=Object.getOwnPropertyDescriptor(proto,'innerHTML');
+ const parse=s=>JSON.parse(execFileSync('python',['-c',`from lxml import html
+import json,sys
+r=html.fragment_fromstring(sys.stdin.read(),create_parent='div')
+def n(e):return {'tag':e.tag,'attrs':dict(e.attrib),'text':e.text or '', 'children':[n(c) for c in e if isinstance(c.tag,str)]}
+print(json.dumps([n(c) for c in r if isinstance(c.tag,str)]))`],{input:s,encoding:'utf8',maxBuffer:2e6}));
+ const from=n=>{const e=new El(n.tag,n.attrs);e._atlasFixture=true;e.textContent=n.text;e.append(...n.children.map(from));return e;};
+ proto.attachShadow=function(){const shadow=new El('div');shadow._atlasFixture=true;this.shadowRoot=shadow;return shadow;};
+ proto.after=function(node){this.parent.insertBefore(node,this.parent.children[this.parent.children.indexOf(this)+1]??null);};
+ Object.defineProperty(proto,'innerHTML',{...prior,set(s){if(!this._atlasFixture)return prior.set.call(this,s);this._inner=s;this.replaceChildren(...parse(s).map(from));}});
+ try{
+  const before=structuredClone(m);w.toggle('map');assert.equal($('map-title').textContent,'Astra / Bridge passage');
+  assert.equal(await w.atlasBridge.open(),true,'actual atlas mounts with real module');
+  const mount=$('surface-map').querySelector('[data-astro-mount]'),shadow=mount.children[0].shadowRoot;assert.ok(shadow);
+  shadow.querySelector('[data-layer="neighbors"]').fire('click');
+  const list=shadow.querySelector('.list'),barnard=list.querySelector('[data-id="barnard"]');assert.ok(barnard);
+  list.fire('click',{target:barnard,detail:1});shadow.querySelector('.mark').fire('click');
+  assert.equal(m.astronomyReference.selected.neighbors,'barnard');assert.equal(m.astronomyReference.marks.neighbors,'barnard');
+  const reference=structuredClone(m.astronomyReference);w.updateHUD();w.updateWaypoint();
+  assert.equal($('map-title').textContent,'Celestial reference atlas');assert.match($('map-subtitle').textContent,/SOLAR SYSTEM/);assert.deepEqual(m.astronomyReference,reference);
+  w.atlasBridge.close({refresh:true});assert.equal($('map-title').textContent,'Astra / Bridge passage');assert.match($('waypoint-label').textContent,/White arrow/);
+  const after=structuredClone(m);delete after.astronomyReference;delete before.astronomyReference;assert.deepEqual(after,before);
+ }finally{w.destroy();rafs.clear();delete proto.attachShadow;delete proto.after;Object.defineProperty(proto,'innerHTML',prior);}
 });

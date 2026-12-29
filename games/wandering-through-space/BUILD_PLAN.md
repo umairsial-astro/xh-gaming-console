@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.129 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.132 native-qualified (independent from .129; .130/.131 transfer unavailable; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1012,3 +1012,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Six independent CSPICE date holdouts exact reproduced, root 99 independent date matrix/ET comparisons, actual low/high source projection and real source hull occlusion/owner frozen-date parity. Agent5/5, root5/5.
 - [x] Exact cumulative native 1123/1123 passed, zero failures (481.070s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.132 (crew deck map and celestial atlas ownership, isolated)
+- [x] Reproduce actual crew map title/legend issue; local crew panel is authoritative, independent atlas title protected during lazy load, actual mounted select/mark and HUD refresh; close returns exact compartment presentation. Crew position and full mission except intentional astronomy reference unchanged.
+- [x] Version and exact affected-module pins; repeat complete native suite: 1125/1125 zero failures, skips, cancellations (153.415 s), including QA fixtures. Original .129 plus crew/atlas recovery; unavailable earlier .130/.131 source not claimed.
+- [x] Separate low/high source software render audit confirms existing illuminated forward viewport and emergency recovery from front/quarter/full views; 414/138/4 normal visible practical pixels, 778/285/11 emergency difference, zero restored difference.
+- [ ] Recover interrupted .130/.131 work if available, independently qualify any integration. Ordinary candidate browser, actual mobile/GPU and approved public release validation remain pending. Main .81 unchanged.
