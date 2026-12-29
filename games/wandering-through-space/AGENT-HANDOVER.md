@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot 07:58 scheduled recovery and qualification pass; .81 live; .129 latest qualified.
-- Last heartbeat (UTC): 2026-12-29T07:57:52.349Z
+- Status: ACTIVE — .132 versioned isolated crew map candidate under exact native regression; .81 live, .129 latest qualified.
+- Last heartbeat (UTC): 2026-12-29T08:02:26.756Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T08:27:52.349Z (30 minutes after heartbeat).
+- Lease expires: 2026-12-29T08:32:26.756Z (30 minutes after heartbeat).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -266,3 +266,5 @@ This is the single coordination record for the development of X HORIZON's browse
 - 2026-12-29T07:48:48.574Z | Dot | Native render evidence additionally reviewed (5/5 source render tests): high-tier actual quarter/rear/front-facing/overhead/shadow exterior shows connected silver-grey wing/hull and distinct rear marker colors; interior emergency red original fixtures visible in bridge, dressing area, galley, garage and sleep area. Software images only, not device/GPU fidelity or complete lighting validation. End of current work session: lease released READY_FOR_HANDOVER; remote exact crew/atlas recovery snapshot 7aab3db26c5156fe5e88455e6f3844b245774a1a remains unqualified. Full native run in progress; if final summary unavailable rerun from exact remote tree, do not count partial. Next scheduled coordination check 07:58 UTC then every 15 min; whoever claims the lease should resume highest priority from recorded candidate, check main and available work, keep source and saves intact. No publication or other website changes.
 
 - 2026-12-29T07:57:52.349Z | Dot | Scheduled check, READY_FOR_HANDOVER verified; main exact .81 unchanged, remote crew/atlas recovery branch one ahead zero behind .129, no newer numbered candidate branch visible. Claiming lease to recover cumulative result, verify source and prepare appropriately versioned isolated candidate; no release approval seen.
+
+- 2026-12-29T08:02:26.756Z | Dot | Recovered final exact snapshot tree 0253fdcdb887b194cbd6b370d00e916fbb34f8c7 test summary: tests/*.test.mjs 1061/1061 zero failures (149.054s). Assigned independent next candidate .132 from .129+crew/atlas snapshot, not asserting missing .130/.131 source; index visible version and only two changed module pins revised. Combined first native+QA 1121/1124; one historical QA output parent missing (same room draw passed after mkdir), two old exact changed-module cache-pin assertions; made test-only output setup hermetic and updated only those literals, no behavior assertions weakened. Added actual native real mounted atlas module regression with scoped synthetic shadow DOM: choose Nearby stars/Barnard, mark, HUD and waypoint refresh retain atlas title/mark, close restores crew map, all mission bytes except intended astronomyReference exact. New mounted case 1/1. Exact combined final run started with both tests/*.test.mjs and qa/*.test.mjs; no partial result claim. Local browser QA attempt blocked by unavailable Chromium executable, official browser download 403 and separate cloud browser localhost connection refused; ordinary browser and real mobile verification still pending, no bypass. No main updates or unrelated site work. Candidate .132 not transferred yet, original exact recovery branch remains safe.
