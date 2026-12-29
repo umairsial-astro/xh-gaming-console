@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — .164 owner-approved LIVE; .165 clean held; .166 cumulative full qualification running.
-- Last heartbeat (UTC): 2026-12-29T20:31:12.615Z
+- Last heartbeat (UTC): 2026-12-29T20:46:01.931Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T21:01:12.615Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T21:16:01.931Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -446,3 +446,5 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-29T20:16:10.600Z | Dot | Exact .164 approved live unchanged; .166 exact isolated candidate unchanged. Full mixed native log stopped advancing at 372 passing entries (last written 19:48:25 UTC, no final footer, no observed test failure); original agent executor may be interrupted, investigating actual process/session before restarting. No full qualification claim or deployment. Independent .166 Eberswalde HOME physical full route evidence and exact QA-only branch remain valid. No external AI acknowledgment, no new owner approval. Preserve clean .165 held and .164 live while recovering exact .166 qualification.
 
 - 2026-12-29T20:31:12.615Z | Dot | Exact .164 owner-approved main unchanged; exact .166 isolated branch unchanged. Original stalled mixed suite explicitly interrupted (exit130), 372 passes partial only, preserved. Independently rehashed all 2,954 tracked game blobs against exact candidate, zero mismatches. Fresh root-managed cumulative native suite began20:17 UTC with same two workers and a ten-minute per-test watchdog; actively advancing, 585 passing entries/no observed failure, last log current. No final qualification or approval yet. .166 independent complete HOME return and source evidence preserved. No external AI acknowledgment, no duplicate suite or speculative changes competing with qualification. Continue exact verification before any owner release decision; no main/unrelated changes.
+
+- 2026-12-29T20:46:01.931Z | Dot | Actual .164 approved main and exact .166 unapproved isolated candidate unchanged. Restarted root native full .166 test still advancing normally, 900 passing entries/no observed failure, last output current. No final footer yet, no release claim. Prior exact source/landing/scan/HOME route evidence valid. No other AI acknowledgement or deployment. Continue exact full qualification and retain current .164 game for owner; no other changes.
