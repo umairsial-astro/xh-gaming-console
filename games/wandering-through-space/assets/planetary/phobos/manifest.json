@@ -1,0 +1,127 @@
+{
+  "id": "phobos-willner-2014",
+  "body": "Phobos",
+  "use": "Historical measured shape observation; neutral relief only. No landing/walking, actual trajectory or live appearance claim.",
+  "source": {
+    "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/dsk/satellites/phobos_2014_09_22.bds",
+    "metadata": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/dsk/satellites/phobos_2014_09_22.cmt",
+    "paper": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/dsk/satellites/willner_etal_phobos.pdf",
+    "credit": "Thomas Roatsch and Konrad Willner (DLR); Willner, Shi & Oberst (2014), ESA Mars Express HRSC and NASA Viking Orbiter stereo imagery; NASA/JPL NAIF archive. Derived radial display by X HORIZON, not original kernel.",
+    "rights": "Public NAIF data freely usable; acknowledge source and modification, no endorsement; https://naif.jpl.nasa.gov/naif/rules.html and https://naif.jpl.nasa.gov/naif/credit.html",
+    "sourceModelDate": "2014-09-22",
+    "sourceBytes": 10460160,
+    "sourceSHA256": "8f8fe4ea2dc97355d37279ee8136a974015a0d1b5f1199f43678ba5ad03fd2b6",
+    "vertices": 137439,
+    "triangles": 274874,
+    "bodyId": 401,
+    "frameId": 10021,
+    "frame": "IAU_PHOBOS",
+    "sourceCoordinateUnits": "km",
+    "sourceBoundsKm": [
+      [
+        -13.642,
+        -11.812,
+        -9.345
+      ],
+      [
+        12.497,
+        11.553,
+        10.159
+      ]
+    ],
+    "sourceRadiusRangeKm": [
+      8.001165915040133,
+      13.923082345515306
+    ],
+    "sourceLimit": "Published stereo DTM ~100m/pixel; this derived body mesh is bounded sparse angular resampling (not 100m local terrain). Source shape model itself is reconstructed from imagery, not direct every-vertex observations. Apparent shade chosen by exhibit, not optical spectrum or current lighting."
+  },
+  "coordinates": {
+    "projection": "No flattening; exact sampled IAU_PHOBOS body-fixed directions; right-handed glTF (X,Y,Z)=(IAU X, IAU Z, -IAU Y)\u00d71000",
+    "units": "metres",
+    "center": "Original DSK origin, never recentered",
+    "range": "Full angular sphere; one outside-in nearest source intersection per direction. Overhangs and sub-grid features cannot be retained. No invented textures or color."
+  },
+  "method": "spiceypy 8.0.0 CSPICE dskx02 native plate ray intersection; uniform latitude/longitude sampling, closed outward-wound mesh; native source vertices and every17th source plate centroid independently compared using derived triangle ray intersections. Errors are approximation relative to DSK, NOT actual physical ground accuracy.",
+  "tiers": [
+    {
+      "file": "phobos-relief-low.glb",
+      "bytes": 163568,
+      "gzipBytesForTransferEstimate": 126680,
+      "sha256": "46df112be17e2120531d30fb27dc73a93237fdccc9ce915a4bf594c31b2e7bba",
+      "vertices": 4514,
+      "triangles": 9024,
+      "boundsMetres": [
+        [
+          -13614.7939453125,
+          -9342.5947265625,
+          -11527.8056640625
+        ],
+        [
+          12478.84375,
+          10158.18359375,
+          11796.2421875
+        ]
+      ],
+      "tier": "low",
+      "longitudeCells": 96,
+      "latitudeCells": 48,
+      "angularSampleDegrees": 3.75,
+      "nativeVertexRadialError": {
+        "samples": 137439,
+        "rmsM": 27.77118733589839,
+        "medianAbsM": 13.261091560533345,
+        "p95AbsM": 57.97609548620915,
+        "maxAbsM": 277.7197709920447,
+        "signedMeanM": -9.491031611529634
+      },
+      "nativePlateCentroidRadialError": {
+        "samples": 16170,
+        "rmsM": 26.836882496727167,
+        "medianAbsM": 12.487536903757146,
+        "p95AbsM": 56.47917172306513,
+        "maxAbsM": 224.00012928582845,
+        "signedMeanM": -9.045397836667163
+      }
+    },
+    {
+      "file": "phobos-relief-high.glb",
+      "bytes": 657784,
+      "gzipBytesForTransferEstimate": 510235,
+      "sha256": "93ee81641fe92fcb2ab6bc01563c758d0d29595300f691196afd87ea60fc14a6",
+      "vertices": 18242,
+      "triangles": 36480,
+      "boundsMetres": [
+        [
+          -13614.7939453125,
+          -9342.791015625,
+          -11527.8056640625
+        ],
+        [
+          12478.84375,
+          10158.4091796875,
+          11796.2421875
+        ]
+      ],
+      "tier": "high",
+      "longitudeCells": 192,
+      "latitudeCells": 96,
+      "angularSampleDegrees": 1.875,
+      "nativeVertexRadialError": {
+        "samples": 137439,
+        "rmsM": 10.959300447331094,
+        "medianAbsM": 4.746955322779911,
+        "p95AbsM": 22.33568153694705,
+        "maxAbsM": 197.72607879883174,
+        "signedMeanM": -2.498950575460937
+      },
+      "nativePlateCentroidRadialError": {
+        "samples": 16170,
+        "rmsM": 9.87648357354219,
+        "medianAbsM": 4.050259847681481,
+        "p95AbsM": 20.054014686302768,
+        "maxAbsM": 130.9657042335868,
+        "signedMeanM": -2.221754374449204
+      }
+    }
+  ]
+}

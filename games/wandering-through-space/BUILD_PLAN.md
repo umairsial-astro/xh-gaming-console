@@ -847,3 +847,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Corrected obsolete pin/aria fixture, preserved physical assertions; exact cumulative native 1054/1054 passed, 0 failed (475.009s).
 - [ ] Approved actual public/device verification.
 
+
+### 0.10.55.106 (source-backed Phobos shape observation)
+- [x] Actual official source DSK hash, body/frame, native triangle intersections, scale/original origin, source/derived uncertainty and open-use provenance recorded. No optical/landing/route or live data claim.
+- [x] Bounded two quality tiers only on explicit Field Guide selection, integrity/source metadata, rotation/reset/retirement/cancellation and original native geometry view evidence.
+- [x] Root integrated selected source Phobos plus existing guide controls/Ganymede/HAB 4/4 passed after exact catalog count fixture update.
+- [x] Legacy registry suffix extended to exact nine sources, original fingerprint/filter/source identities preserved; final exact cumulative native 1055/1055 passed, 0 failed (569.550s).
+- [ ] Approved actual public/device verification.
