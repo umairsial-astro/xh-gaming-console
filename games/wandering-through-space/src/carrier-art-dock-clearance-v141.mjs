@@ -1,3 +1,4 @@
+import {parkedHovercarOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
 import {requestNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {requestWingCladding,releaseWingCladding} from './station-wing-cladding-v259.mjs';
 import {updateAstraNativeFixtures,applyAstraFixtureLight} from './astra-station-lighting-v225.mjs';
@@ -137,7 +138,7 @@ export function frameCarrierView(view,w,t,input){
   if(hover||s.mode==='carrier'&&(s.x>=-36&&s.x<=-25&&s.z>4||view.hoverDeferred&&(s.doors?.Hatch_3===true||s.x<7.4)))requestCarrierHovercar(view);
   else if(view.hoverDeferred&&w.stage.lastDrawAt>0&&w.stage.host.dataset.sourceModels==='ready')scheduleDeferredCarrierHovercar(view);
  }
- if(view.hover){view.hover.visible=true;if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001,boost:s.mode==='hover-flight'&&s.hover.boost===true&&!w.overlay&&!w.disposed});}
+ if(view.hover){view.hover.visible=!parkedHovercarOccludedFromBridge(m,w.software);if(view.hover.parent!==view.deck)view.deck.add(view.hover);poseLionsharpHovercar(view.hover,{x:s.hover.x,y:s.hover.y-(hover ? .001 : 0),z:s.hover.z,yaw:s.hover.yaw,hoverM:hover ? .001 : 0,time:t*.001,boost:s.mode==='hover-flight'&&s.hover.boost===true&&!w.overlay&&!w.disposed});}
  if(inside){const cabin=makeCabin(view,w.software,pose);cabin.add(c,w.player);syncDoors(cabin,{surface:{shipDoors:s.shipDoors,shipDoorProgress:s.shipDoorProgress,actualHatchProgress:s.hatch}});
  // Same original source cabinetry while docked; carrier's preexisting
  // interaction state is unchanged, so these displays honestly remain read-only.

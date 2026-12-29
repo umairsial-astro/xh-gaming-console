@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.134 native-qualified (independent .130 and .131 recoveries; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.135 native-qualified (source visibility and software traversal; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1032,3 +1032,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Original 49 entries and search/grouping fingerprints preserved, appended fiftieth historical source entry. Native Options rotate/reset and 330×480/844×390 fit, source-rich initial view visibly retains charcoal northern gap (15,923/78,254 pixels), source and registration caveats disclosed.
 - [x] Focused 12/12, initial and final complete native tests+QA 1133/1133 zero failures/skips/cancellations (final 174.783 s). No physical handset or GPU benchmark claim.
 - [ ] Ordinary candidate browser, actual hardware and approved public release validation remain pending. Main .81 unchanged, earlier exact approval not substituted.
+
+### 0.10.55.135 (closed bridge source visibility and measured native traversal reduction, isolated)
+- [x] Actual low/high original transit source required at a closed bridge aft view, lateral FPP/TPP and opening/aisle. 65/144 FPP and 83/144 TPP actual native paired views differ when wrongly hidden; permanent source-demand regression retains original wall and passage art, no risky deferral.
+- [x] Separate exact parked Hovercar software-only strict closed-bridge presentation guard: 288 actual native samples exact RGB/depth/fragments and 14.06% fewer scanned triangles; 16 permanent paired source tests incl pitch extremes avoid 196,945 scans of 1,207,587, actual original pilot clone and hatch/aisle restore, no source removal or mission/save mutation, GPU unaffected.
+- [x] Exact combined native test/QA 1137/1137, zero failures/skips/cancellations (192.426 s). No physical device or speed benchmark claim.
+- [ ] Docked Surveyor read-only 288-pair source audit (exact pixels/depth; 7.19% potential native scan reduction) held until source/access/collision and clone transitions proved independently. Ordinary candidate browser/device and approved publication still pending; main .81 unchanged.
