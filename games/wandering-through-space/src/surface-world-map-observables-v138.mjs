@@ -1,7 +1,7 @@
 import {SurfaceWorld as Base} from './surface-world-ground-continuity-v137.mjs';
 import {installGeologyReferencePanel,drawGeologyChart} from './mars-geology-landmarks-v150.mjs';
 import {drawMarsContextMap,releaseMarsReliefMap} from './mars-context-map-v138.mjs';
-import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance,surveyReferenceWaypointStatus,setSurveyReferenceWaypoint,clearSurveyReferenceWaypoint} from './mars-map-observables-v138.mjs';
+import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance,surveyReferenceWaypointStatus,setSurveyReferenceWaypoint,clearSurveyReferenceWaypoint,surveyReferenceHeadingCue} from './mars-map-observables-v138.mjs';
 import {elevationTierAtGeo,opticalAtCurrentTile,globalMapPixelM,ctxCoverageStatus} from './mars-coverage-v143.mjs';
 import {activeGroundFrame,groundFrameRevision} from './mars-ground-frame-v134.mjs';
 import {HERITAGE_SITES,projectHeritage} from './mars-heritage-state-v136.mjs';
@@ -65,7 +65,7 @@ export class SurfaceWorld extends Base{
   const m=this.m,el=$('objective-distance');if(!el?.parentElement)return;
   const active=globalAllowed(m)&&m.player.healthPercent>0,wp=active?waypointObservables(m):null;
   let row=this._waypointHud;if(!row){row=document.createElement('small');row.id='mars-waypoint-observable';row.style.cssText='display:block;font-size:10px;line-height:1.25;color:#e0bb77;white-space:normal;overflow-wrap:anywhere';el.parentElement.append(row);this._waypointHud=row;}
-  row.hidden=!wp;row.style.display=wp?'block':'none';if(wp)row.textContent='PIN · '+fmtDistance(wp.arcM)+' source arc'+(wp.gridDelta?' · grid Δ '+Math.round(wp.gridDelta[0])+' / '+Math.round(wp.gridDelta[1])+' m':'');
+  row.hidden=!wp;row.style.display=wp?'block':'none';if(wp){const cue=surveyReferenceHeadingCue(m),label='PIN · '+fmtDistance(wp.arcM)+' source arc'+(wp.gridDelta?' · grid Δ '+Math.round(wp.gridDelta[0])+' / '+Math.round(wp.gridDelta[1])+' m':'')+(cue?' · Survey reference '+cue.label+' (game ship heading)':'');if(row.textContent!==label)row.textContent=label;}
   if(chartAllowed(m)){const co=$('coordinates'),p=m.player.positionM,g=mapGeoForMission(m);if(co){const temperature=co.textContent.match(/ · [−-]?\d+°C$/)?.[0]||'';co.textContent='GAME '+coordinateLabel(g,4)+temperature;co.setAttribute('title','Projected game grid X '+Math.round(p[0])+' / −Z '+Math.round(-p[2])+' m; chart axes are not compass directions. Geographic display is not terrain measurement precision.');}
    if(activeGroundFrame()&&!m.surface.flight?.piloting&&!m.surface.flight?.preparing&&!m.surface.rover?.driving&&m.player.healthPercent>0){text('objective','Explore remote source chart');text('objective-distance','Home supplies and HAB remain at Gale');}
   }
