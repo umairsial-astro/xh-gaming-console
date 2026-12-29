@@ -1172,3 +1172,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native source entry/return/failed-corrupt-stale source retry, saved MOLA optical/UV, post-close physical reboard/lift/ascent; source byte budget, 3 tier source collision, actual native full-source preview and map.
 - [x] Exact final combined native focused 72/72; original seven CTX routes, marker/owner/route/cue/startup/native source checks, exact inherited original cargo/rover and live-map VM contract. Actual source budget bounded and preview honest grayscale geometry.
 - [ ] Full cumulative qualification, owner approval and public/physical-device verification.
+
+### 0.10.55.156 (HELD isolated transit material experiment; .155 remains next core base)
+- [x] Original seven side-panel existing source atlas restoration, exact source geometry/index/UV and generic/optimized pixel/depth parity, no added texture/lighting or owner/collision changes, existing High/GPU source unchanged.
+- [x] Actual native FPP restored original small artwork and preserved source owner/state/camera; warm/cold panel benchmark documented, potential cold burden and several warm regressions vs old neutral mean it is not a general performance improvement.
+- [x] Exact .155 inherited focused 72/72; panel/old-glass/preflight 7/7; actual original FPP source comparison, full native physical crew E/X/hatch/door/pause and 152 exact paired frames, cold actual glass 2934 calls /560648 fragments exact.
+- [ ] HOLD default adoption or core release lineage pending explicit owner-direction and stronger evidence. No publication, no physical browser/GPU/FPS promise.
