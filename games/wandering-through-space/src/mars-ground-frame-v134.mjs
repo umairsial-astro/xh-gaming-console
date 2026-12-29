@@ -1,3 +1,4 @@
+import {regional128Coverage} from './mars-regional-128-v286.mjs';
 import {activeMola16Elevation,mola16SourceRevision} from './mars-mola16-v144.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GALE_SITE,galeCoordinates,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
@@ -31,7 +32,7 @@ export function poseInFrame(frame,p){const radial=V(p.radial).normalize(),xy=rad
 export function rebaseGround(frame,pose,targetFrame=null){const p=canonicalPose(frame,pose),next=targetFrame||makeGroundFrame({version:1,radial:p.radial,east:p.east});return {frame:next,canonical:p,pose:poseInFrame(next,p)};}
 // Convert from canonical world direction into old Gale source chart only for
 // preserved native windows. Actual MOLA4 fallback is global, no fake relief.
-export function remoteSourceHeight(frame,x,z,oldGaleHeight){const g=groundCoordinates(frame,x,z),old=galeLocalOffset(g.latitudeDeg,g.longitudeDeg);if(Math.max(Math.abs(old[0]),Math.abs(old[1]))<=GLOBAL_FLIGHT.chartExtentM&&oldGaleHeight){const v=oldGaleHeight(...old);if(Number.isFinite(v))return v;}return activeMola16Elevation(g.latitudeDeg,g.longitudeDeg,globalMolaElevation(g.latitudeDeg,g.longitudeDeg))-GALE_SITE.datumElevationM;}
+export function remoteSourceHeight(frame,x,z,oldGaleHeight){const g=groundCoordinates(frame,x,z);if(regional128Coverage(g.latitudeDeg,g.longitudeDeg).weight>0)return activeMola16Elevation(g.latitudeDeg,g.longitudeDeg,globalMolaElevation(g.latitudeDeg,g.longitudeDeg))-GALE_SITE.datumElevationM;const old=galeLocalOffset(g.latitudeDeg,g.longitudeDeg);if(Math.max(Math.abs(old[0]),Math.abs(old[1]))<=GLOBAL_FLIGHT.chartExtentM&&oldGaleHeight){const v=oldGaleHeight(...old);if(Number.isFinite(v))return v;}return activeMola16Elevation(g.latitudeDeg,g.longitudeDeg,globalMolaElevation(g.latitudeDeg,g.longitudeDeg))-GALE_SITE.datumElevationM;}
 let active=null,revision=0,lastSourceRevision=mola16SourceRevision();
 export function activateGroundFrame(frame){const next=normalizeGroundFrame(frame),key=next?JSON.stringify(next):'home',old=active?JSON.stringify(active):'home';if(key!==old){active=next;radialCache=null;revision++;}return active;}
 export const activeGroundFrame=()=>active;

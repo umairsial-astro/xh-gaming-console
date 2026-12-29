@@ -1,3 +1,4 @@
+import {regional128Coverage} from './mars-regional-128-v286.mjs';
 import {activeMola16Coverage} from './mars-mola16-v144.mjs';
 // Source coverage/provenance only; never alters terrain, player position, settings,
 // or actual map resolution. Coordinates are game-source reference directions.
@@ -24,6 +25,7 @@ export function elevationTierAtGeo(g){if(!validGeo(g))return null;const high=act
  if(d<=11400)return tier('mola128','NASA Gale regional MOLA128',a.regionalDEM.spacingM);
  if(d<15400)return tier('mola128-32-seam','NASA MOLA128/MOLA32 source blend',a.continentalDEM.spacingM,'463m to 1.85km source transition.');
  if(continentalElevationAt(g.latitudeDeg,g.longitudeDeg)!==null){const [w,s,e,n]=a.continentalDEM.bounds,edge=Math.min(g.longitudeDeg-w,e-g.longitudeDeg,g.latitudeDeg-s,n-g.latitudeDeg);if(d<=CONTINENTAL.extentM||edge>=.9)return tier('mola32','NASA continental Gale MOLA32',a.continentalDEM.spacingM);return high.weight>0?tier('mola32-16-seam','NASA MOLA32/MOLA16 source transition',high.weight>=.999?3705:a.globalDEM.spacingM,'1.85km to 3.705km source; global MOLA4 also blended at loaded-region boundary.'):tier('mola32-4-seam','NASA MOLA32/MOLA4 edge blend',a.globalDEM.spacingM,'1.85km to 14.8km source transition.');}
+ const region=regional128Coverage(g.latitudeDeg,g.longitudeDeg);if(region.weight>=.999)return tier('mola128-regional','NASA MOLA128 · '+region.label,region.postingM,'Historical NASA MOLA gridded source, interpolated to game geometry; no metre-scale measured claim.');if(region.weight>0)return tier('mola128-regional-seam','NASA MOLA128 regional / coarse global blend',high.weight>=.999?3705:a.globalDEM.spacingM,'Source feather at regional window edge.');
  if(high.weight>=.999)return tier('mola16','NASA global MOLA16 · loaded region',3705,'Exact source bins, interpolated game relief; not new measured local detail.');if(high.weight>0)return tier('mola16-4-seam','NASA MOLA16/MOLA4 loaded-region blend',a.globalDEM.spacingM,'3.705km to 14.8km transition.');
  return tier('mola4','NASA global MOLA4',a.globalDEM.spacingM,'Coarse global gridded elevation, interpolated into game ground.');
 }

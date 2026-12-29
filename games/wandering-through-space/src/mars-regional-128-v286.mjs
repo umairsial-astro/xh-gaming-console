@@ -1,0 +1,19 @@
+// Historical NASA MGS MOLA measured grid. Never activated during current ground use.
+import META from '../assets/mars-regional-128ppd/index.mjs';
+export const REGIONAL128=Object.freeze(META),ids=Object.keys(META.regions),FEATHER=.24;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=x=>((x+180)%360+360)%360-180,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
+function edge(meta,lat,lon){lon=wrap(lon);const [w,s,e,n]=meta.boundsDeg;return Math.min(lon-w,e-lon,lat-s,n-lat);}
+export function regional128RegionAt(lat,lon){if(!Number.isFinite(lat+lon)||Math.abs(lat)>90)return null;return ids.find(id=>edge(META.regions[id],lat,lon)>.5)||null;}
+export function regional128URL(id){return ids.includes(id)?new URL('../assets/mars-regional-128ppd/'+META.regions[id].file,import.meta.url).href:null;}
+export function regional128WindowNear(id,lat,lon){return ids.includes(id)&&Number.isFinite(lat+lon)&&edge(META.regions[id],lat,lon)>-1;}
+const verified=new WeakSet();
+const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
+export async function decodeRegional128(id,bytes){if(!ids.includes(id))throw Error('Unknown MOLA128 region');const m=META.regions[id],buf=new Uint8Array(bytes);if(buf.length!==m.bytes||hex(await crypto.subtle.digest('SHA-256',buf))!==m.sha256)throw Error('MOLA128 regional checksum mismatch');const raw=new Uint8Array(await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer()),[W,H]=m.grid;if(raw.length!==W*H*2)throw Error('MOLA128 regional dimensions mismatch');const view=new DataView(raw.buffer),v=new Int16Array(W*H),exact=new DataView(raw.buffer);let lo=Infinity,hi=-Infinity;for(let y=0;y<H;y++){let h=0;for(let x=0;x<W;x++){const i=y*W+x;h+=view.getInt16(i*2,true);if(h<m.rangeM[0]||h>m.rangeM[1])throw Error('MOLA128 source range invalid');v[i]=h;exact.setInt16(i*2,h,true);lo=Math.min(lo,h);hi=Math.max(hi,h);}}if(lo!==m.rangeM[0]||hi!==m.rangeM[1]||hex(await crypto.subtle.digest('SHA-256',raw))!==m.rawSHA256)throw Error('MOLA128 decoded source verification failed');const tile={id,data:v,meta:m};verified.add(tile);return tile;}
+export async function prepareRegional128(id,fetchImpl=globalThis.fetch,signal){const url=regional128URL(id);if(!url)return {ok:false,reason:'Unknown regional source'};try{const r=await fetchImpl(url,{credentials:'omit',referrerPolicy:'no-referrer',signal});if(!r.ok)throw Error('MOLA128 source unavailable');const tile=await decodeRegional128(id,await r.arrayBuffer());if(signal?.aborted)throw Error('MOLA128 preparation canceled');return {ok:true,tile};}catch(e){return {ok:false,reason:e.message};}}
+export function sampleRegional128(tile,lat,lon){if(!tile||!Number.isFinite(lat+lon)||edge(tile.meta,lat,lon)<0)return null;const [W,H]=tile.meta.grid,[w,s,e,n]=tile.meta.boundsDeg,u=clamp((wrap(lon)-w)*W/(e-w)-.5,0,W-1),v=clamp((n-lat)*H/(n-s)-.5,0,H-1),x=Math.min(W-2,Math.floor(u)),y=Math.min(H-2,Math.floor(v)),a=u-x,b=v-y,k=y*W+x,d=tile.data;return (d[k]*(1-a)+d[k+1]*a)*(1-b)+(d[k+W]*(1-a)+d[k+W+1]*a)*b;}
+let active=null,revision=0;
+export const regional128Revision=()=>revision;
+export const activeRegional128ID=()=>active?.id??null;
+export function regional128Coverage(lat,lon){const d=active?edge(active.meta,lat,lon):-1,weight=smooth(d/FEATHER);return {id:weight>0?active.id:null,weight,postingM:active?.meta.nativeProjectedPostingM??META.nativeProjectedPostingM,label:weight>0?active.meta.label:null};}
+export function activeRegional128Sample(lat,lon,base){if(!active||!Number.isFinite(lat+lon))return base;const weight=smooth(edge(active.meta,lat,lon)/FEATHER);if(weight<=0)return base;const h=sampleRegional128(active,lat,lon);return Number.isFinite(h)?base+(h-base)*weight:base;}
+export function commitRegional128(tile,{terrainInactive=false}={}){if(!terrainInactive||tile&&!verified.has(tile))return false;if(active===tile||active?.id===tile?.id)return true;active=tile;revision++;return true;}

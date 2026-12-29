@@ -1,3 +1,4 @@
+import {OLYMPUS_GROUND_SITE,olympusGroundOffer,syncOlympusGroundPrompt} from './mars-olympus-ground-entry-v287.mjs';
 import {updateAstraGaleVisualShadow} from './astra-gale-shadow-v273.mjs';
 import {bindGroundMarkerUI,updateGroundMarkerUI,hideGroundMarkerUI} from './astra-ground-marker-v230.mjs';
 import {drawAstraGroundMap} from './astra-ground-map-v226.mjs';
@@ -13,7 +14,7 @@ import {updateCompactStationChart,clearCompactStationChart} from './astra-compac
 import {isRegionalObservation} from './venus-ovda-observation-v173.mjs';
 import {planetSurfaceMapContext,applyPlanetSurfaceMapUI} from './planet-surface-map-ui-v169.mjs';
 import {stationFlight,stationStepSnapshot,finishStationStep,frameStationWorld,releaseStationWorld} from './station-world-v168.mjs';
-import {stepPlanetSurface,framePlanetSurface,lookPlanetSurface,usePlanetSurface,closePlanetSurface,surfaceInstrument,surfaceMap} from './planet-surface-v168.mjs';
+import {deployPlanetSurface,stepPlanetSurface,framePlanetSurface,lookPlanetSurface,usePlanetSurface,closePlanetSurface,surfaceInstrument,surfaceMap} from './planet-surface-v168.mjs';
 import {bindPassage} from './bridge-passage-v166.mjs';
 import {bindTerminal,tickStationCourse,atNavDesk} from './astra-terminal-v160.mjs';
 import {bindDecks} from './decks-v160.mjs';
@@ -149,6 +150,7 @@ export class SurfaceWorld extends Base{
  }
  use(){
   if(this.planetSurface?.active)return usePlanetSurface(this);
+  if(olympusGroundOffer(this))return deployPlanetSurface(this,'mars',{site:OLYMPUS_GROUND_SITE});
   const ground=astraGroundChapter(this.m);if(ground&&!this.overlay&&this.activeAstra()&&!groundLanded(this.m)){if(beginGroundPadAlign(this.m,{authorized:true})){this.onNotice('Aligning with the marked local game landing pad. Movement cancels alignment.');this.updateHUD();}else this.onNotice('Return manually to the marked pad, lift ≥10m, before landing.');return;}if(ground&&!this.overlay&&!this.activeAstra()&&this._astraGround){if(ground.crewXZ){this.onNotice('Walk up the same deployed ramp to return aboard.');return;}if(groundPortalAt(this.m)){if(toggleGroundHatch(this.m)){this.onNotice(ground.hatchOpen?'Opening the native rear hatch and deploying the source-fit ramp.':'Retracting the ramp and sealing the native rear hatch.');this.updateHUD();return;}}}
   if(this.crewDeck?.active)return this.crewDeck.use();
   if(!this.overlay&&atNavDesk(this))return this.openFlightDesk();
@@ -156,7 +158,7 @@ export class SurfaceWorld extends Base{
  }
  // Ownership labels are refreshed by cameraFrame between periodic HUD
  // updates. The reachable desk must remain the final interaction owner there.
- writeOwnerHUD(){super.writeOwnerHUD();if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();if(astraGroundChapter(this.m))this.syncGroundHUD();if(this.crewDeck?.active)this.syncViewHint();}
+ writeOwnerHUD(){super.writeOwnerHUD();if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncOlympusGroundPrompt(this);}if(astraGroundChapter(this.m))this.syncGroundHUD();if(this.crewDeck?.active)this.syncViewHint();}
  syncViewHint(){const c=$('world-controls');if(c){const text=c.textContent.replace(/ · X view/g,'').replace(' · FPP / TPP in Options',''),next=text+(gameViewAvailable(this)?' · X view':'');if(c.textContent!==next)c.textContent=next;}}
  syncNavDeskPrompt(){
   if(this.disposed||this.overlay||this.crewDeck?.active||!atNavDesk(this)||isPlanetExpedition(this.m)||moonSortieActive(this.m))return;
@@ -179,7 +181,7 @@ export class SurfaceWorld extends Base{
  updateHUD(){clearAstraExteriorReadout(this);resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncAstraGameControls();
   const aboard=this.syncBridgePresentation();
   if(!astraGroundChapter(this.m))applyAstraExteriorReadout(this,aboard,$);
-  if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else this.syncNavDeskPrompt();this.syncGroundHUD();this.syncMobileCommands();this.syncViewHint();
+  if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncOlympusGroundPrompt(this);}this.syncGroundHUD();this.syncMobileCommands();this.syncViewHint();
  }
 
  syncGroundHUD(){

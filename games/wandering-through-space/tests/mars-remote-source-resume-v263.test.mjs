@@ -31,7 +31,10 @@ import {createHash} from 'node:crypto';
 import {buildLandscape} from '../src/surface-art-mars-hysteresis-v150.mjs';
 import {initializeEnvironment} from '../src/environment-mars-v119.mjs';
 const require=createRequire(new URL('../src/surface-art-mars-hysteresis-v150.mjs',import.meta.url));
-const ff=async url=>new Response(await readFile(new URL(url)),{status:200}),lat=18.65,lon=-133.8;
+// Preserve the original MOLA16 fallback case at this location even when the optional
+// new regional tile is available to ordinary players. Separate regional fixtures
+// verify positive MOLA128 activation and version2 save/reload.
+const ff=async url=>String(url).includes('/mars-regional-128ppd/')?new Response('',{status:404}):new Response(await readFile(new URL(url)),{status:200}),lat=18.65,lon=-133.8;
 const W=withMola16SurfaceWorld(SurfaceWorld),settings={...DEFAULT_SETTINGS,camera:'third-person',quality:'low'},events={onPause(){},onNotice(x){console.log('notice',x)}};
 const m=makeMission('2026-12-28T12:00:00Z');ensureSurface(m);m.phase='surface';
 let f=m.surface.flight;Object.assign(f,{piloting:true,x:12,z:17,altitudeM:170,heading:.6,climbMps:0,energyPercent:100});m.surface.travel={mode:'travel',blend:1,departureQueued:false};m.player.positionM=[12,terrainHeight(12,17)+170,17];assert(beginManualSpace(m,{terrainHeight,extentM:ENV.extentM,ceilingM:170,accessStowed:true}).ok);const q=m.manualSpace;q.geodesic=chart(lat,lon);const a=m.spaceTravel.anchor,old=geodesicChartXY(q.geodesic),h=globalMolaElevation(lat,lon)-GALE_SITE.datumElevationM,base=a.sourceGroundM;q.positionM=[old[0]-a.x,h-base+30000,old[1]-a.z];m.spaceTravel.altitudeM=q.positionM[1];m.spaceTravel.phase='ascent';q.velocityGameMps=[0,0,0];syncVehicleOwner(m);assert((await prepareMola16Mission(m,{fetchImpl:ff})).ok);

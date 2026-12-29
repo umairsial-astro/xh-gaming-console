@@ -1,5 +1,6 @@
 // NASA PDS source elevation; game terrain data only. No networking until an
 // explicit prepare() request. No collision change until a safe atomic commit.
+import {activeRegional128Sample,regional128Revision} from './mars-regional-128-v286.mjs';
 import META from '../assets/mars-global-16ppd/index.mjs';
 export const MOLA16=Object.freeze(META);
 const px=MOLA16.interiorPx,deg=MOLA16.tileDegrees,rows=MOLA16.tileRows,cols=MOLA16.tileCols,N=px+2,FADE=.25,POLAR_CAP=90-.5/16;
@@ -47,9 +48,9 @@ export function sampleMola16Blended(tiles,lat,lon,base){if(!Number.isFinite(base
  const a=clamp((Math.abs(lat)-POLAR_CAP)*32,0,1);if(a>0&&[...tiles.values()].some(t=>t.row===(lat>=0?0:rows-1)))result+=(poleMean(lat)-result)*a;return result;}
 export function mola16SourceAt(tiles,lat,lon){const c=mola16TileAt(lat,lon);if(!c)return {active:false,weight:0};const has=tiles.has(c.key),w=has?edgeWeight(tiles,c,lat,lon):0,a=clamp((Math.abs(lat)-POLAR_CAP)*32,0,1),polar=a>0&&[...tiles.values()].some(t=>t.row===(lat>=0?0:rows-1)),weight=polar?w+(1-w)*a:w;return {active:has||polar,weight,postingM:MOLA16.sourcePostingM,key:has?c.key:null,polarRingBlend:polar};}
 let activeStore=null,sourceRevision=0;
-export const mola16SourceRevision=()=>sourceRevision;
+export const mola16SourceRevision=()=>sourceRevision+regional128Revision();
 export const activeMola16Keys=()=>activeStore?.keys()||[];
-export function activeMola16Elevation(lat,lon,base){return activeStore?activeStore.sample(lat,lon,base):base;}
+export function activeMola16Elevation(lat,lon,base){return activeRegional128Sample(lat,lon,activeStore?activeStore.sample(lat,lon,base):base);}
 // Read-only source sample, independent of blended gameplay height. Null if the actual tile is not loaded.
 export function activeMola16RawElevation(lat,lon){return activeStore?.raw(lat,lon)??null;}
 export function activeMola16Coverage(lat,lon){return activeStore?.coverage(lat,lon)||{active:false,weight:0};}

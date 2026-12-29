@@ -1,3 +1,4 @@
+import {regional128Coverage} from './mars-regional-128-v286.mjs';
 import {activeGroundFrame} from './mars-ground-frame-v134.mjs';
 import {globalHandoffPose} from './mars-ground-handoff-v137.mjs';
 import {globalFlightFrame} from './mars-geodesic-flight-v133.mjs';
@@ -32,6 +33,7 @@ export function orbitalElevation(grid,lat,lon,wide=null){
  // The same already-resident, verified source hierarchy as the game ground.
  // No flat Gale datum while a duplicate global PNG is loading, no unrelated
  // reference DEM replacing an active source region. Legacy grid arg retained.
+ if(regional128Coverage(lat,lon).weight>0)return mola; // these registered source windows are disjoint from Gale
  let h=mola;if(r<REGION_PLAYABLE.extentM+80000){const extended=expandedGaleHeight(x,z);if(extended!==null){const sourceHeight=r<=REGION_PLAYABLE.extentM&&!activeGroundFrame()?terrainHeight(x,z):extended;h+=(SITE.datum+sourceHeight-h)*smooth((REGION_PLAYABLE.extentM+80000-r)/80000);}}
  if(wide){const w=wide.heightAt(x,z);if(w!==null){const [L,T,R,B]=wide.meta.heightBoundsRelativeM,k=smooth(Math.min(x-L,R-x,z-T,B-z)/900);h+=(w+SITE.datum-h)*k;}}
  if(r<750){const v=measuredGaleHeight(x,z);if(v!==null){const y=r<=608&&!activeGroundFrame()?terrainHeight(x,z):v,edge=smooth((750-r)/FADE);h+=(SITE.datum+y-h)*edge;}}
@@ -65,7 +67,7 @@ export function makeContinuityGlobe(grid,{software=false,radius=100,wide=null,an
  const X=unique(lons),Y=unique(lats,true),p=[],uv=[],ind=[],vec=new T.Vector3();
  for(const lat of Y)for(const lon of X){const h=orbitalElevation(grid,lat,lon,wide),r=radius*(1+h/PLANET_R),a=lat*RAD,b=lon*RAD;eastUpSouth(vec.set(r*Math.cos(a)*Math.sin(b),r*Math.sin(a),r*Math.cos(a)*Math.cos(b)));p.push(vec.x,vec.y,vec.z);uv.push((lon+180)/360,(lat+90)/180);}
  const N=X.length;for(let y=0;y<Y.length-1;y++)for(let x=0;x<N-1;x++){const a=y*N+x,b=a+1,c=a+N,d=c+1;if(y>0)ind.push(a,c,b);if(y<Y.length-2)ind.push(b,c,d);}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingSphere();const coverage=remoteFocus?activeMola16Coverage(remoteFocus.latitudeDeg,remoteFocus.longitudeDeg):null;g.userData={source:'NASA MGS MOLA / USGS Gale DEM',latAxis:Y,lonAxis:X,remoteFocus:remoteFocus?{...remoteFocus}:null,sourceRevision:mola16SourceRevision(),focusSourcePostingM:coverage?(coverage.weight>=.999?3705:14818.67):null,focusSourceCoverage:coverage};return g;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ind);g.computeVertexNormals();g.computeBoundingSphere();const coverage=remoteFocus?activeMola16Coverage(remoteFocus.latitudeDeg,remoteFocus.longitudeDeg):null;g.userData={source:'NASA MGS MOLA / USGS Gale DEM',latAxis:Y,lonAxis:X,remoteFocus:remoteFocus?{...remoteFocus}:null,sourceRevision:mola16SourceRevision(),focusSourcePostingM:remoteFocus&&regional128Coverage(remoteFocus.latitudeDeg,remoteFocus.longitudeDeg).weight>=.999?regional128Coverage(remoteFocus.latitudeDeg,remoteFocus.longitudeDeg).postingM:coverage?(coverage.weight>=.999?3705:14818.67):null,focusSourceCoverage:coverage};return g;
 }
 export function marsAtmosphericLook(altitudeM){
  // Authored visual optical-depth approximation only, not observed local weather.

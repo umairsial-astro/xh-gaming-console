@@ -1,0 +1,157 @@
+{
+  "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+  "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+  "sourceName": "NASA MGS MOLA MEGDR 128ppd (USGS COG reprojection)",
+  "sourceShape": [
+    46081,
+    23041
+  ],
+  "geotransform": [
+    -10669677.095995119,
+    463.0836,
+    0.0,
+    5334954.318897561,
+    0.0,
+    -463.08359999999993
+  ],
+  "radiusM": 3396190.0,
+  "nativeProjectedPostingM": 463.0836,
+  "elevationUnits": "metres relative to MOLA areoid; interpolated DEM, not every pixel an individual observation",
+  "license": "NASA MOLA/GSFC source; USGS astrogeology redistribution, credit NASA MGS MOLA Science Team and USGS",
+  "regions": {
+    "valles-melas": {
+      "label": "Melas Chasma / central Valles Marineris",
+      "sourceWindow": [
+        13376,
+        12519,
+        1024,
+        768
+      ],
+      "grid": [
+        1024,
+        768
+      ],
+      "boundsDeg": [
+        -75.5039004734762,
+        -13.800786988087015,
+        -67.50390003123775,
+        -7.800786656408172
+      ],
+      "rangeM": [
+        -5306,
+        5107
+      ],
+      "minSourcePixelLatLon": [
+        -10.976568081964748,
+        -69.75780640583325
+      ],
+      "maxSourcePixelLatLon": [
+        -8.507817945492722,
+        -68.64843134450722
+      ],
+      "bytes": 814908,
+      "sha256": "46ebebcebe50ceba6258c50824f12eef3914ceba0f9305df6748c05a2cabb367",
+      "rawSHA256": "0c5c08825f627491ae5e6d18240820331e92cb613b376f4d37bfcbc3a4bff8cb",
+      "file": "valles-melas.bin",
+      "centerLatLon": [
+        -10.8,
+        -71.5
+      ],
+      "validCount": 786432,
+      "encoding": "zlib / int16 little endian horizontal delta rows"
+    },
+    "hellas-north": {
+      "label": "Hellas Planitia northern basin and rim",
+      "sourceWindow": [
+        31552,
+        15040,
+        768,
+        768
+      ],
+      "grid": [
+        768,
+        768
+      ],
+      "boundsDeg": [
+        66.49610737625625,
+        -33.496100576840064,
+        72.49610770793508,
+        -27.496100245161223
+      ],
+      "rangeM": [
+        -7244,
+        -410
+      ],
+      "minSourcePixelLatLon": [
+        -31.98438174327255,
+        68.54688873962304
+      ],
+      "maxSourcePixelLatLon": [
+        -27.773444010492742,
+        70.11720132642961
+      ],
+      "bytes": 448938,
+      "sha256": "53b092da57ebc70e5e6b23171db624e2e57c5093113decc2ad24c45dd3353856",
+      "rawSHA256": "a400bc88a4186ccedb387d583c199ad6c925322669047f158f35aeb5222d20c0",
+      "file": "hellas-north.bin",
+      "centerLatLon": [
+        -30.5,
+        69.5
+      ],
+      "validCount": 589824,
+      "encoding": "zlib / int16 little endian horizontal delta rows"
+    },
+    "olympus-summit": {
+      "label": "Olympus Mons summit context",
+      "sourceWindow": [
+        5836,
+        3136,
+        257,
+        257
+      ],
+      "grid": [
+        257,
+        257
+      ],
+      "boundsDeg": [
+        -134.40625,
+        17.4921875,
+        -132.3984375,
+        19.5
+      ],
+      "rangeM": [
+        15592,
+        21140
+      ],
+      "minSourcePixelLatLon": [
+        19.49609375,
+        -134.40234375
+      ],
+      "maxSourcePixelLatLon": [
+        17.49609375,
+        -133.02734375
+      ],
+      "bytes": 61516,
+      "sha256": "17e3424b2c7743aed0a4a586db26b28d691929e27a60d0b1d8c68a8590c424b0",
+      "rawSHA256": "b4d5d30d0b5ec29a0d33f6fd23a6eca0efe2a880da7f8b025a4a7a95316c8ef1",
+      "file": "olympus-summit.bin",
+      "centerLatLon": [
+        18.49609375,
+        -133.40234375
+      ],
+      "validCount": 66049,
+      "encoding": "zlib / int16 little endian horizontal delta rows",
+      "nativeProjectedPostingM": 463.05766716974557,
+      "sourceURL": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44n180hb.img",
+      "sourceRecord": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+      "sourceName": "NASA PDS MGS MOLA MEGDR 128ppd exact archived crop",
+      "sourceRange": [
+        72253440,
+        78174719
+      ],
+      "sourceRangeSHA256": "f0ddaca7d773710920e1fe081e620a16e8c9d2ac247df989c671d5f19e93522c",
+      "sourceLabelSHA256": "7baf5c98a89bd903b81f654c4f7b79274b32d24d64e3eb98694cd44865afdbdf",
+      "sourceProjection": "simple cylindrical planetocentric, positive east. PDS label sphere 3396.0 km nominal; areoid metres, no radial elevation claim."
+    }
+  }
+}

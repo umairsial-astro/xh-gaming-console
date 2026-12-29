@@ -1,0 +1,193 @@
+{
+  "id": "mars-olympus-summit-ctx-mola-v286",
+  "name": "Olympus Mons summit/caldera vicinity \u00b7 historical source survey",
+  "sourceEpoch": "USGS CTX product released April 2023; MRO historical optical stereo observations; NASA MOLA MEGDR March 2003",
+  "credit": "NASA MRO CTX mission; USGS Astrogeology Laura, Adoram-Kershner, Meyer, Wheeler, Bauck, Fergason (2023), DOI 10.5066/P9JKVWR3; NASA MGS MOLA science team / D. E. Smith; no endorsement",
+  "license": "USGS controlled CTX STAC collection CC0-1.0; public NASA PDS MOLA science archive",
+  "siteReference": "https://planetarynames.wr.usgs.gov/Feature/4453",
+  "projection": {
+    "name": "Mars (2015) sphere / ocentric / Equirectangular, clon=0; east-positive; north-up",
+    "radiusM": 3396190,
+    "standardParallelDeg": 0,
+    "centralMeridianDeg": 0,
+    "sourceTransform": [
+      -7928252.516526282,
+      20.152587246652377,
+      0.0,
+      1119368.0450493041,
+      0.0,
+      -20.152587246652377
+    ],
+    "sourceShape": [
+      4259,
+      1830
+    ],
+    "cropRowColZeroBased": [
+      855,
+      914
+    ],
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      -7907243.444321646,
+      1099547.9754922215
+    ],
+    "centerLatLonDeg": [
+      18.550039417069826,
+      226.60002033392752
+    ],
+    "cellCenterProjectedBoundsM": [
+      -7909822.975489218,
+      1096968.44432465,
+      -7904663.913154075,
+      1102127.506659793
+    ],
+    "outerPixelProjectedBoundsM": [
+      -7909833.051782842,
+      1096958.3680310268,
+      -7904653.836860452,
+      1102137.5829534163
+    ],
+    "centerApproxEastScale": 0.9480461747355384,
+    "projectedPostingM": 20.152587246652377,
+    "localApproxSpacingM": [
+      19.105583250212984,
+      20.152587246652377
+    ],
+    "localApproxExtentM": [
+      4891.029312054524,
+      5159.062335143009
+    ],
+    "coordinateNote": "Use equal physical local axes x\u2248projected X \u00d7 cos(center latitude), z points south. Constant centre-latitude tangent scale approximation; geographic inverse from corresponding source projected coordinate. Source areoid elevation, not radial sphere height."
+  },
+  "datumElevationM": 17944.841796875,
+  "relativeHeightRangeM": [
+    -47.138671875,
+    143.3828125
+  ],
+  "actualElevationRangeM": [
+    17897.703125,
+    18088.224609375
+  ],
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "opticalStretch": {
+    "sourceIFRange": [
+      0.5018410086631775,
+      0.7315764427185059
+    ],
+    "1to99Percentile": [
+      0.5699384903907776,
+      0.66052583694458
+    ],
+    "output": "grayscale linear percentile stretch clipped to 1..255, no invented detail; original I/F preserved"
+  },
+  "intersectionErrorRangeM": [
+    0.050648704171180725,
+    6.639349460601807
+  ],
+  "intersectionErrorMeanM": 1.9630188941955566,
+  "sourceQA": {
+    "original": "\t--> Setting number of processing threads to: 4\n\tFound input nodata value for DEM: -32767\nMax difference:       89.252 meters\nMin difference:       -168.267 meters\nMean difference:      -28.9243 meters\nStdDev of difference: 20.4357 meters\nMedian difference:    -27.0317 meters\nWriting difference file: aligned/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W-QuadAligned_FINAL_geodiff-diff.csv\n",
+    "meanDifferenceM": -28.9243,
+    "stdDifferenceM": 20.4357,
+    "note": "Full source CTX\u2212MOLA shot comparison; regional offset/tilt and matching errors, not local positional or calibrated absolute accuracy."
+  },
+  "crosscheckMola128": {
+    "samples": 64,
+    "meanCtxMinusBilinearMolaM": -47.12648378595378,
+    "stdM": 21.607988001003484,
+    "minMaxM": [
+      -124.41555342628271,
+      -13.157722833264415
+    ],
+    "note": "Independent coarse MOLA128 source interpolation; terrain detail and datum/control differences expected. No offset silently applied."
+  },
+  "sourceResolutionNote": "20.1526 m projected CTX posts; effective relief is coarser (~150\u2013300 m feature scale may be incomplete), no metre-scale terrain claim. Published typical vertical stereo precision ~3\u20135m; supplied QA full swath CTX/MOLA mean -28.9m, SD20.4m. Crop-specific matching/registration errors are not landing-level measurements. Original optical historical illumination, no live weather.",
+  "sourceAssets": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W_dtm.tif",
+      "first65536SHA256": "180b68863a7d8c36a2be7d25c0c888a6cfb7b1fcd33d14decf83464ce4de2f2f",
+      "sourceSize": 11146698
+    },
+    "orthoimage": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W_orthoimage.tif",
+      "first65536SHA256": "ec9d4f3efde756b24de5e9466b91b644bfcf7216c3e9370877713c9a192b6b96",
+      "sourceSize": 20228338
+    },
+    "intersection_error": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W/P21_009317_1983_XN_18N133W__P18_007959_1984_XN_18N133W_intersection_error.tif",
+      "first65536SHA256": "821f51e868debcc57b72ea89886af81a3b6fc3270da9429d9426c58ab16f35c2",
+      "sourceSize": 22468984
+    }
+  },
+  "mola128": {
+    "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg128/megt44n180hb.img",
+    "sourceRange": [
+      72253440,
+      78174719
+    ],
+    "sourceRangeSHA256": "f0ddaca7d773710920e1fe081e620a16e8c9d2ac247df989c671d5f19e93522c",
+    "cropSHA256": "b4d5d30d0b5ec29a0d33f6fd23a6eca0efe2a880da7f8b025a4a7a95316c8ef1",
+    "row0": 3136,
+    "column0": 5836,
+    "shape": [
+      257,
+      257
+    ],
+    "sourceGrid": [
+      5632,
+      11520
+    ],
+    "degreePosting": 0.0078125,
+    "centerLatLon": [
+      18.49609375,
+      226.59765625
+    ],
+    "cellCenterBoundsLatLon": [
+      17.49609375,
+      225.59765625,
+      19.49609375,
+      227.59765625
+    ],
+    "minMaxM": [
+      15592,
+      21140
+    ],
+    "centerElevationM": 18004,
+    "labelSHA256": "7baf5c98a89bd903b81f654c4f7b79274b32d24d64e3eb98694cd44865afdbdf",
+    "projection": "simple cylindrical planetocentric, positive east. PDS label sphere 3396.0 km nominal; areoid metres, no radial elevation claim."
+  },
+  "files": {
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "56e9712f5eaf6d1d6ee261340f50475af5ccff018b6439b6deb4995f3e6b4463"
+    },
+    "dem-areoid.f32le": {
+      "bytes": 264196,
+      "sha256": "d8ce47ef2de349f0d6c1d73b3eb95cd1a825cdcb6de03b3ac9fcb1ae05c871ee"
+    },
+    "optical-if.f32le": {
+      "bytes": 264196,
+      "sha256": "5d8968578bc33d9ead747e72c1421cfc22a304fc208080c6d5853fa7f2f1e146"
+    },
+    "intersection-error.f32le": {
+      "bytes": 264196,
+      "sha256": "9eec8c01c09e1e4bfd249a93f85cab1aa2ac97e29796d628156d175e276125cb"
+    },
+    "valid-mask.u8": {
+      "bytes": 66049,
+      "sha256": "e7d62ac3c5cdc188d28e28ce4438208a7291a2fdb31b7600b7084c1ee1b46f40"
+    },
+    "ortho.png": {
+      "bytes": 45274,
+      "sha256": "c3cfe89716d6832d4acff15fa0e62a25e3400c3bf84b076554d92ad0256d45e3"
+    },
+    "mola128-summit.i16le": {
+      "bytes": 132098,
+      "sha256": "b4d5d30d0b5ec29a0d33f6fd23a6eca0efe2a880da7f8b025a4a7a95316c8ef1"
+    }
+  }
+}
