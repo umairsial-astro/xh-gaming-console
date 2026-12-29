@@ -1,0 +1,152 @@
+{
+  "id": "mars-hellas-north-ctx-v290",
+  "name": "Northern Hellas Planitia basin slope \u00b7 historical local survey",
+  "sourceEpoch": "USGS CTX controlled product released April 2023; historical MRO stereo optical observations",
+  "credit": "NASA MRO CTX mission; USGS Astrogeology Laura, Adoram-Kershner, Meyer, Wheeler, Bauck, Fergason (2023), DOI 10.5066/P9JKVWR3; NASA MGS MOLA Science Team corroboration",
+  "license": "USGS controlled CTX STAC collection CC0-1.0; NASA MOLA public science archive",
+  "siteReference": "https://planetarynames.wr.usgs.gov/Feature/2432",
+  "projection": {
+    "name": "Mars (2015) sphere / ocentric / Equirectangular, clon=0; east-positive; north-up",
+    "radiusM": 3396190,
+    "standardParallelDeg": 0,
+    "centralMeridianDeg": 0,
+    "sourceTransform": [
+      4119799.958376105,
+      20.449488552644663,
+      0.0,
+      -1681281.792898132,
+      0.0,
+      -20.449488552644663
+    ],
+    "sourceShape": [
+      4045,
+      1933
+    ],
+    "cropRowColZeroBased": [
+      2294,
+      963
+    ],
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      4142120.5751313167,
+      -1730820.6789169137
+    ],
+    "centerLatLonDeg": [
+      -29.199991754261966,
+      69.88007949770939
+    ],
+    "cellCenterProjectedBoundsM": [
+      4139503.0405965783,
+      -1733438.2134516523,
+      4144738.109666055,
+      -1728203.1443821753
+    ],
+    "outerPixelProjectedBoundsM": [
+      4139492.8158523017,
+      -1733448.4381959285,
+      4144748.334410331,
+      -1728192.919637899
+    ],
+    "centerApproxEastScale": 0.8729221474802591,
+    "projectedPostingM": 20.449488552644663,
+    "localApproxSpacingM": [
+      17.850811462247556,
+      20.449488552644663
+    ],
+    "localApproxExtentM": [
+      4569.807734335374,
+      5235.069069477034
+    ],
+    "coordinateNote": "Physical local x\u2248projected X\u00d7cos(center latitude), z south. Constant centre tangent approximation; geographic inverse from corresponding original source pixel coordinates. Source areoid elevation, not radial sphere height."
+  },
+  "datumElevationM": -6214.77392578125,
+  "relativeHeightRangeM": [
+    -72.25830078125,
+    272.57275390625
+  ],
+  "actualElevationRangeM": [
+    -6287.0322265625,
+    -5942.201171875
+  ],
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "opticalStretch": {
+    "sourceIFRange": [
+      0.33994168043136597,
+      0.9487273097038269
+    ],
+    "1to99Percentile": [
+      0.44166395425796506,
+      0.7829762363433836
+    ],
+    "output": "grayscale linear percentile stretch; original I/F preserved"
+  },
+  "intersectionErrorRangeM": [
+    0.01864706166088581,
+    5.195115566253662
+  ],
+  "intersectionErrorMeanM": 1.4573825597763062,
+  "sourceQA": {
+    "original": "\t--> Setting number of processing threads to: 4\n\tFound input nodata value for DEM: -32767\nMax difference:       125.349 meters\nMin difference:       -107.348 meters\nMean difference:      21.6158 meters\nStdDev of difference: 19.3457 meters\nMedian difference:    20.9221 meters\nWriting difference file: aligned/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W-QuadAligned_FINAL_geodiff-diff.csv\n",
+    "meanDifferenceM": 21.6158,
+    "stdDifferenceM": 19.3457,
+    "note": "Full source CTX minus MOLA shot comparison; not local absolute accuracy."
+  },
+  "crosscheckMola128": {
+    "samples": 64,
+    "meanCtxMinusBilinearMolaM": 2.9483744190320635,
+    "stdM": 37.375315107844685,
+    "minMaxM": [
+      -66.01065596610715,
+      74.16301341706094
+    ],
+    "note": "Independent 463m MOLA128 source interpolation; not forced match or hidden offsets."
+  },
+  "sourceResolutionNote": "20.449 m projected CTX posts; effective terrain resolution coarser, around 150\u2013300m features may be incomplete. Published typical stereo vertical precision 3\u20135m, full swath CTX\u2212MOLA mean +21.6158m/SD19.3457m. Crop matching/registration uncertain; not landing accuracy. Historical grayscale optical, no live weather.",
+  "sourceAssets": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W_dtm.tif",
+      "sourceSize": 13364184,
+      "first65536SHA256": "2bb8df22da5b7bc8bdd0a1b9120a6efdc016c82a8377d7bdd7a74aafd3247712"
+    },
+    "orthoimage": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W_orthoimage.tif",
+      "sourceSize": 20976685,
+      "first65536SHA256": "9e748bf02ff1b2172bcb5d46be01dd3a22219ec7234ef18edb59c5c2ea2dfeea"
+    },
+    "intersection_error": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W/P20_008756_1507_XN_29S290W__P20_008967_1507_XN_29S290W_intersection_error.tif",
+      "sourceSize": 22185187,
+      "first65536SHA256": "5f2c861da9d7535e57be50e1f3febc3f1633fff150037beae3205a48d8151852"
+    }
+  },
+  "files": {
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "4299cc3a9bf271cf5086d2dba31352bce0cff83d46fdff80549825bf80b294fb"
+    },
+    "dem-areoid.f32le": {
+      "bytes": 264196,
+      "sha256": "0db34d073b18d92bcbb46850bd22d95d89779c85166f8135cc47332d5c9f0b11"
+    },
+    "optical-if.f32le": {
+      "bytes": 264196,
+      "sha256": "b0bc40def872707c2eed46566c673840751caf469aca9eeff551a06337a0de5d"
+    },
+    "intersection-error.f32le": {
+      "bytes": 264196,
+      "sha256": "e020a0e48909773cc2c6d6e980c4da14fe35b05174d30c7b765e4996e50285e8"
+    },
+    "valid-mask.u8": {
+      "bytes": 66049,
+      "sha256": "e7d62ac3c5cdc188d28e28ce4438208a7291a2fdb31b7600b7084c1ee1b46f40"
+    },
+    "ortho.png": {
+      "bytes": 45732,
+      "sha256": "d314d485badc87f49b2b8fcb5a18c051dbe861cbfb226180ea47efc1f30c336c"
+    }
+  }
+}
