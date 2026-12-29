@@ -1,3 +1,4 @@
+import {MARS_CTX_GROUND_SITES} from './mars-ctx-ground-sites-v289.mjs';
 // IAU-approved nomenclature via USGS Gazetteer: named feature centres,
 // approximate geographic reference points, not landing sites or waypoints.
 import {activeGroundFrame,groundOffset,groundFrameRevision} from './mars-ground-frame-v134.mjs';
@@ -15,9 +16,11 @@ export const MARS_GEOLOGY=Object.freeze([
  site('gale','Gale crater','Impact crater',-5.37,137.81,2071,'Crater centre, distinct from Curiosity’s historic landing point and fictional home.'),
  site('jezero','Jezero crater','Impact crater',18.41,77.69,14300,'Gazetteer crater reference centre, distinct from Perseverance’s historic touchdown or current rover.')
 ]);
-export const geologyRecord=id=>MARS_GEOLOGY.find(s=>s.id===id)||null;
+export const MARS_CTX_REFERENCES=Object.freeze(MARS_CTX_GROUND_SITES.map(s=>Object.freeze({...s,id:s.siteId,sourceCrop:true})));
+export const MARS_MAP_REFERENCES=Object.freeze([...MARS_GEOLOGY,...MARS_CTX_REFERENCES]);
+export const geologyRecord=id=>MARS_MAP_REFERENCES.find(s=>s.id===id)||null;
 export function projectGeologyRecord(record,frame=activeGroundFrame()){if(!record||!Number.isFinite(record.lat+record.lon)||Math.abs(record.lat)>90)return null;const xy=groundOffset(frame,record.lat,record.lon);return xy?.every(Number.isFinite)?{...record,x:xy[0],z:xy[1]}:null;}
-export const geologyCoordinates=record=>Math.abs(record.lat).toFixed(2)+'° '+(record.lat<0?'S':'N')+' · '+record.lonEast.toFixed(2)+'° E (planetocentric)';
+export const geologyCoordinates=record=>Math.abs(record.lat).toFixed(record.sourceCrop?4:2)+'° '+(record.lat<0?'S':'N')+' · '+record.lonEast.toFixed(record.sourceCrop?4:2)+'° E (planetocentric)';
 export function geologySourceSample(record,{raw=activeMola16RawElevation,coverage=activeMola16Coverage}={}){
  if(!record)return null;const h=raw(record.lat,record.lon);if(!Number.isFinite(h))return null;
  // Exact 3×3 nearby native cell centres, not a feature-wide min/max; no requests.
@@ -27,11 +30,11 @@ export function geologySourceSample(record,{raw=activeMola16RawElevation,coverag
 }
 export function chartGeologyMarkers(m,mode,W,H,{frame=activeGroundFrame()}={}){
  const {half,cx,cz,yaw}=mapSpec(m,true,mode),scale=Math.min(W,H)/(2*half),limit=Math.min(W,H)/2-8;
- const result=[];for(const record of MARS_GEOLOGY){const site=projectGeologyRecord(record,frame);if(!site)continue;const [px,py]=projectRadar(site.x,site.z,cx,cz,yaw,scale,W,H);if(Math.abs(px-W/2)>limit||Math.abs(py-H/2)>limit)continue;result.push({...site,px,py});}return result;
+ const result=[];for(const record of MARS_MAP_REFERENCES){const site=projectGeologyRecord(record,frame);if(!site)continue;const [px,py]=projectRadar(site.x,site.z,cx,cz,yaw,scale,W,H);if(Math.abs(px-W/2)>limit||Math.abs(py-H/2)>limit)continue;result.push({...site,px,py});}return result;
 }
 export function drawGeologyChart(canvas,m,mode,selectedId){
  const ctx=canvas?.getContext?.('2d');if(!ctx?.beginPath||!ctx?.save)return;const W=canvas.width,H=canvas.height;ctx.save();for(const s of chartGeologyMarkers(m,mode,W,H)){
-  const selected=s.id===selectedId,r=selected?7:4.5;ctx.strokeStyle=selected?'#e2fbff':'#8edbe8';ctx.lineWidth=selected?2:1.5;ctx.fillStyle='rgba(13,27,33,.75)';ctx.beginPath();ctx.moveTo(s.px,s.py-r);ctx.lineTo(s.px-r,s.py+r);ctx.lineTo(s.px+r,s.py+r);ctx.closePath?.();ctx.fill?.();ctx.stroke();
+  const selected=s.id===selectedId,r=selected?7:4.5;ctx.strokeStyle=s.sourceCrop?'#d6b5ff':selected?'#e2fbff':'#8edbe8';ctx.lineWidth=selected?2:1.5;ctx.fillStyle='rgba(13,27,33,.75)';ctx.beginPath();ctx.moveTo(s.px,s.py-r);if(s.sourceCrop){ctx.lineTo(s.px-r,s.py);ctx.lineTo(s.px,s.py+r);ctx.lineTo(s.px+r,s.py);}else{ctx.lineTo(s.px-r,s.py+r);ctx.lineTo(s.px+r,s.py+r);}ctx.closePath?.();ctx.fill?.();ctx.stroke();
   if(selected&&ctx.fillText){ctx.font='600 11px system-ui';ctx.textAlign=s.px>W*.65?'right':'left';const tx=s.px+(s.px>W*.65?-9:9);ctx.lineWidth=3;ctx.strokeStyle='#101418';const ty=Math.max(12,s.py-8);ctx.strokeText?.(s.name,tx,ty);ctx.fillStyle='#e2fbff';ctx.fillText(s.name,tx,ty);}
  }ctx.restore();}
 const element=(doc,name,text)=>{const n=doc.createElement(name);if(text!==undefined)n.textContent=text;return n;};
@@ -39,15 +42,15 @@ const meter=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('en-US')+
 // Session-only UI, not mission/saved state; selection never moves, marks or requests tiles.
 export function installGeologyReferencePanel({host,before=null,doc=globalThis.document,onChange=()=>{}}={}){
  if(!host||!doc?.createElement)return null;const panel=element(doc,'details');panel.id='mars-geology-reference';panel.style.cssText='margin:8px 0;padding:8px;background:#12191c;border:1px solid #45616a;border-radius:7px;color:#d8eef0;overflow-wrap:anywhere';
- const title=element(doc,'summary','Geology overlay • 8 landmarks');title.style.cssText='font-weight:650;min-height:42px;cursor:pointer;display:list-item;align-content:center';panel.append(title);
- const caption=element(doc,'p','Open to show cyan geology reference triangles on large maps. Select one to highlight its published centre. No waypoint, automatic travel, or asset loading.');caption.style.cssText='font-size:12px;line-height:1.45;margin:5px 0 8px';panel.append(caption);
+ const title=element(doc,'summary','Geology overlay • 8 landmarks + 2 registered source crops');title.style.cssText='font-weight:650;min-height:42px;cursor:pointer;display:list-item;align-content:center';panel.append(title);
+ const caption=element(doc,'p','Open for cyan IAU reference triangles and pale violet CTX source-crop diamonds. Select a record for its actual geographic centre. No waypoint, automatic travel, or asset loading.');caption.style.cssText='font-size:12px;line-height:1.45;margin:5px 0 8px';panel.append(caption);
  const label=element(doc,'label','Landmark reference');label.htmlFor='mars-geology-select';label.style.cssText='display:block;font-size:12px;color:#bcd8dd';const select=element(doc,'select');select.id='mars-geology-select';select.style.cssText='width:100%;max-width:100%;box-sizing:border-box;min-height:42px;padding:6px;border:1px solid #68929b;border-radius:6px;background:#1b2428;color:#edf5f5';select.setAttribute('aria-label','Select geology reference, not waypoint');
- const blank=element(doc,'option','All landmarks / choose for details');blank.value='';select.append(blank);for(const s of MARS_GEOLOGY){const opt=element(doc,'option',s.name);opt.value=s.id;select.append(opt);}panel.append(label,select);
+ const blank=element(doc,'option','All landmarks / choose for details');blank.value='';select.append(blank);for(const s of MARS_MAP_REFERENCES){const opt=element(doc,'option',s.name);opt.value=s.id;select.append(opt);}panel.append(label,select);
  const info=element(doc,'div');info.style.cssText='padding:8px 0;font-size:12px;line-height:1.45';info.setAttribute('aria-live','polite');const description=element(doc,'p');description.style.margin='5px 0';const elevation=element(doc,'p');elevation.style.margin='5px 0';const source=element(doc,'a','IAU / USGS Gazetteer record ↗');source.target='_blank';source.rel='noopener noreferrer';source.style.cssText='color:#a8e3ef;display:block;margin:5px 0';source.hidden=true;const molaLink=element(doc,'a','NASA PDS MOLA16 source ↗');molaLink.href=MOLA16.label;molaLink.target='_blank';molaLink.rel='noopener noreferrer';molaLink.style.cssText='color:#a8e3ef;display:block;margin:5px 0';molaLink.hidden=true;info.append(description,elevation,source,molaLink);panel.append(info);if(before&&host.insertBefore)host.insertBefore(panel,before);else host.append(panel);
  let selected='',revision=-1,disposed=false,lastText='';
  const update=()=>{if(disposed||!panel.open)return;const s=geologyRecord(selected),rev=groundFrameRevision();if(rev===revision&&lastText)return;revision=rev;if(!s){description.textContent='Select a landmark to inspect its source centre and available MOLA16 elevation.';elevation.textContent='';source.hidden=molaLink.hidden=true;lastText='blank';return;}
-  description.textContent=s.kind+' · '+geologyCoordinates(s)+'. '+s.note+' Published catalogue centre; boundaries/control-network positions approximate.';
-  source.href=s.source;source.hidden=false;molaLink.hidden=false;
+  description.textContent=s.kind+' · '+geologyCoordinates(s)+'. '+s.note+(s.sourceCrop?' Historical 20m-class CTX source posting, effective relief coarser.':' Published catalogue centre; boundaries/control-network positions approximate.');
+  source.href=s.source;source.textContent=s.sourceCrop?'NASA/USGS controlled CTX source collection ↗':'IAU / USGS Gazetteer record ↗';source.hidden=false;molaLink.hidden=false;
   const v=geologySourceSample(s);
   lastText=v?'Loaded NASA MOLA16 centre sample ≈ '+meter(v.centerM)+' relative to Mars areoid. '+(v.rangeM?'Nearby 3×3 native-cell range '+meter(v.rangeM[0])+' to '+meter(v.rangeM[1])+'. ':'Nearby full 3×3 range unavailable. ')+'3.705 km nominal native equatorial posting; source interpolation and local grid only, not game collision elevation, feature extrema or landing-height precision.':'MOLA16 source tile not loaded at this reference centre. No elevation estimate displayed; opening this record does not fetch terrain.';elevation.textContent=lastText;
  };

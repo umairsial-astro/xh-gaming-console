@@ -1,5 +1,5 @@
 import {MARS_HISTORICAL_SITES,NASA_LANDING_SITE_SOURCE,mapProject,fitGlobalViewport,mapGeoForMission,markerGeo,savedWaypoint,coordinateLabel} from './mars-map-observables-v138.mjs';
-import {MARS_GEOLOGY} from './mars-geology-landmarks-v150.mjs';
+import {MARS_MAP_REFERENCES} from './mars-geology-landmarks-v150.mjs';
 import {groundCoordinates} from './mars-ground-frame-v134.mjs';
 export {MARS_HISTORICAL_SITES,NASA_LANDING_SITE_SOURCE,mapProject,mapGeoForMission,coordinateLabel};
 let image=null,loaded=false,failed=false,reliefImage=null,reliefLoaded=false,reliefFailed=false;
@@ -22,6 +22,6 @@ export function drawMarsContextMap(canvas,m,{geology=null,layer='optical',onRead
  // Prioritize game pins, then the two precise interactive history records, then rounded GISS sites.
  mark(geo,'#83f4da','Game position','cross');const waypoint=markerGeo(savedWaypoint(m));mark(waypoint,'#f3ce7e','Saved waypoint','diamond');const a=m.spaceTravel?.anchor;if(a)mark(groundCoordinates(a.groundFrame||null,a.x,a.z),'#c6c9ce','Emergency anchor','diamond');
  for(const s of MARS_HISTORICAL_SITES)mark({latitudeDeg:s.lat,longitudeDeg:s.lon},'#f0b078',s.name);
- if(relief||geology?.enabled)for(const s of MARS_GEOLOGY){const selected=geology?.selectedId===s.id;mark({latitudeDeg:s.lat,longitudeDeg:s.lon},selected?'#e6ffff':'#8edbe8',(selected||relief)?s.name:null,selected?'geology-selected':'geology');}
+ if(relief||geology?.enabled)for(const s of MARS_MAP_REFERENCES){const selected=geology?.selectedId===s.id;mark({latitudeDeg:s.lat,longitudeDeg:s.lon},s.sourceCrop?'#d6b5ff':selected?'#e6ffff':'#8edbe8',(selected||relief)?s.name:null,s.sourceCrop?'diamond':selected?'geology-selected':'geology');}
  ctx.restore?.();if(!(relief?reliefLoaded:loaded)&&detailed){ctx.font='11px system-ui';ctx.fillStyle='#eee';ctx.fillText((relief?reliefFailed:failed)?'Source image unavailable · reference grid only':relief?'Loading NASA MOLA topography…':'Loading Viking optical image…',left+8,top+13);}return geo;
 }
