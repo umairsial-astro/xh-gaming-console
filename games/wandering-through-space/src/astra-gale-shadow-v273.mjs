@@ -63,29 +63,42 @@ function rasterMask(projected){
  }
  return {pixels,coverage};
 }
-function drape(terrain,bounds,field){
- const [l,t,r,b]=bounds,p=[],uv=[],ind=[],matrix=new T.Matrix4().copy(terrain.matrixWorld).invert(),world=new T.Matrix4(),v=new T.Vector3();
- // Use exactly the local measured and context mesh triangles intersecting
- // the mask, with their original diagonal/height, not a floating flat quad.
+// Cache only the current drape, with the exact contributing measured mesh
+// identities, renderer attribute versions and relative transform. No extra
+// terrain vertex cache, approximate matrix comparison, or unbounded history.
+function drapeSources(terrain,bounds,field){
+ const [l,t,r,b]=bounds,sources=[],matrix=new T.Matrix4(),world=new T.Matrix4();
  terrain.updateWorldMatrix(true,true);matrix.copy(terrain.matrixWorld).invert();
  terrain.traverse(o=>{
-  // The coarse registered context mesh is the measured playable source
-  // too; it deliberately lacks the local terrain-detail material flag.
-  // Admit that exact validated source by identity/name, never a horizon.
+  // The registered playable context ring is also measured; horizon art is not.
   const context=!!(field.contextCollision&&o.name==='GALE_REGISTERED_VISUAL_CONTEXT_12M'&&o.userData.sourcePlayableContext===true&&o.userData.sourceVisualOnly===false);
   if(!o.isMesh||!(o.material?.userData?.receiverTerrain||context)||!o.geometry?.attributes.position)return;
   const local=field.localBounds;
-  // The context is a non-overlapping ring around the exact local mesh;
-  // no need to scan its much larger triangle set for a wholly local mask.
   if(context&&local&&l>local.min.x&&r<local.max.x&&t>local.min.z&&b<local.max.z)return;
   if(!context&&local&&(r<local.min.x||l>local.max.x||b<local.min.z||t>local.max.z))return;
   const g=o.geometry,a=g.attributes.position,ix=g.index;world.multiplyMatrices(matrix,o.matrixWorld);
-  const pts=[];for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(world);pts.push(v.x,v.y,v.z);}
-  for(let i=0;i<(ix?.count??a.count);i+=3){
-   const ids=[0,1,2].map(j=>(ix?ix.getX(i+j):i+j)*3),x=ids.map(k=>pts[k]),z=ids.map(k=>pts[k+2]);if(Math.min(...x)>r||Math.max(...x)<l||Math.min(...z)>b||Math.max(...z)<t)continue;
-   for(const k of ids){ind.push(p.length/3);p.push(pts[k],pts[k+1]+.008,pts[k+2]);uv.push((pts[k]-l)/(r-l),(pts[k+2]-t)/(b-t));}
-  }
+  sources.push({o,g,a,ix,array:a.array,indexArray:ix?.array,version:a.version,indexVersion:ix?.version,count:a.count,indexCount:ix?.count,itemSize:a.itemSize,normalized:a.normalized,world:world.clone()});
  });
+ return sources;
+}
+function sameDrape(old,terrain,field,bounds,sources){
+ const prior=old?.drape;
+ return !!(prior&&prior.terrain===terrain&&prior.field===field&&bounds.every((v,i)=>v===prior.bounds[i])&&sources.length===prior.sources.length&&sources.every((q,i)=>{
+  const p=prior.sources[i];return q.o===p.o&&q.g===p.g&&q.a===p.a&&q.ix===p.ix&&q.array===p.array&&q.indexArray===p.indexArray&&q.version!==undefined&&q.version===p.version&&(!q.ix||q.indexVersion!==undefined&&q.indexVersion===p.indexVersion)&&q.count===p.count&&q.indexCount===p.indexCount&&q.itemSize===p.itemSize&&q.normalized===p.normalized&&q.world.equals(p.world);
+ }));
+}
+function drape(bounds,sources){
+ const [l,t,r,b]=bounds,p=[],uv=[],ind=[],v=new T.Vector3();
+ // Preserve original traversal, triangle order, double precision transform
+ // and final Float32 positions/UVs. Avoid temporary arrays per triangle.
+ for(const {a,ix,world} of sources){
+  const pts=new Float64Array(a.count*3);for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(world);const k=i*3;pts[k]=v.x;pts[k+1]=v.y;pts[k+2]=v.z;}
+  for(let i=0;i<(ix?.count??a.count);i+=3){
+   const i0=(ix?ix.getX(i):i)*3,i1=(ix?ix.getX(i+1):i+1)*3,i2=(ix?ix.getX(i+2):i+2)*3;
+   if(Math.min(pts[i0],pts[i1],pts[i2])>r||Math.max(pts[i0],pts[i1],pts[i2])<l||Math.min(pts[i0+2],pts[i1+2],pts[i2+2])>b||Math.max(pts[i0+2],pts[i1+2],pts[i2+2])<t)continue;
+   for(let j=0;j<3;j++){const k=j===0?i0:j===1?i1:i2;ind.push(p.length/3);p.push(pts[k],pts[k+1]+.008,pts[k+2]);uv.push((pts[k]-l)/(r-l),(pts[k+2]-t)/(b-t));}
+  }
+ }
  if(!p.length)return null;
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ind);g.computeBoundingSphere();return g;
 }
@@ -100,15 +113,16 @@ export function updateAstraGaleVisualShadow(rec,source,{originM,scale,sun,day=0,
  const projected=sourceProject(source,rec.field,originM,scale,sun);
  if(!projected){if(old){old.valid=false;old.mesh.visible=false;old.last=now;}return false;}
  const {pixels,coverage}=rasterMask(projected);if(!coverage){if(old){old.valid=false;old.mesh.visible=false;old.last=now;}return false;}
- const geom=drape(rec.root,projected.bounds,rec.field);if(!geom){if(old){old.valid=false;old.mesh.visible=false;old.last=now;}return false;}
+ const sources=drapeSources(rec.root,projected.bounds,rec.field),reuse=sameDrape(old,rec.root,rec.field,projected.bounds,sources);
+ const geom=reuse?old.mesh.geometry:drape(projected.bounds,sources);if(!geom){if(old){old.valid=false;old.mesh.visible=false;old.last=now;}return false;}
  let record=old;
  if(!record){
   const map=new T.DataTexture(pixels,SIZE,SIZE,T.RGBAFormat);map.colorSpace=T.SRGBColorSpace;map.userData.sourceTopUV=true;map.minFilter=map.magFilter=T.LinearFilter;map.generateMipmaps=false;map.needsUpdate=true;
   const material=new T.MeshBasicMaterial({color:0xffffff,map,transparent:true,opacity,depthWrite:false,side:T.DoubleSide,toneMapped:false});
   const mesh=new T.Mesh(geom,material);mesh.name=mark;mesh.renderOrder=15;rec.root.add(mesh);record={mesh,map,key:k,last:now,source,updates:0};rec.visualShadow=record;
  }else{
-  record.mesh.geometry.dispose();record.mesh.geometry=geom;record.map.image.data=pixels;record.map.needsUpdate=true;
+  if(!reuse){record.mesh.geometry.dispose();record.mesh.geometry=geom;}record.map.image.data=pixels;record.map.needsUpdate=true;
  }
- record.valid=true;record.key=k;record.last=now;record.source=source;record.updates++;record.coverage=coverage;record.vertexCount=projected.vertexCount;record.triangleCount=projected.triangleCount;record.bounds=projected.bounds;record.mesh.visible=true;record.mesh.material.opacity=opacity;return true;
+ record.drape={terrain:rec.root,field:rec.field,bounds:projected.bounds,sources};record.valid=true;record.key=k;record.last=now;record.source=source;record.updates++;record.coverage=coverage;record.vertexCount=projected.vertexCount;record.triangleCount=projected.triangleCount;record.bounds=projected.bounds;record.mesh.visible=true;record.mesh.material.opacity=opacity;return true;
 }
 export function releaseAstraGaleVisualShadow(rec){const q=rec?.visualShadow;if(!q)return;delete rec.visualShadow;q.mesh.removeFromParent();q.mesh.geometry.dispose();q.mesh.material.dispose();q.map.dispose();}

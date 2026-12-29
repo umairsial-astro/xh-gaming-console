@@ -49,6 +49,26 @@ for(const software of [true,false])test((software?'low':'high')+' native source 
   assert(ground.field.contextCollision);
   const farOrigin=[origin[0]+250,origin[1]+10,origin[2]];assert(updateAstraGaleVisualShadow(ground,root,{...args,originM:farOrigin,pads:0,ramp:0,now:2500}));assert(mesh.visible);assert(sh.bounds[0]>ground.field.localBounds.max.x);
   const far=mesh.geometry.attributes.position;for(let i=0;i<far.count;i++){const y=ground.field.heightAt(far.getX(i),far.getZ(i));assert(Number.isFinite(y));assert(Math.abs(far.getY(i)-y-.008)<.003,'exact measured contextual drape');}
+  // A changed silhouette need not rebuild the identical measured drape.
+  // Exercise real local and context terrain, actual pilot transforms and
+  // quantized bounds, and enforce source-version invalidation/disposal.
+  for(const base of [0,250]){
+   let reuseCount=0,changeCount=0;
+   for(let i=0;i<16;i++){
+    const originM=[origin[0]+base+i*.8,origin[1]+i*.15,origin[2]],prev=sh.mesh.geometry,bounds=sh.bounds.slice(),mask=map.image.data.slice(),before=sh.updates,priorVersions=sh.drape.sources.map(q=>q.world.clone());let disposed=0;const onDispose=()=>disposed++;prev.addEventListener('dispose',onDispose);
+    assert(frameAstraGaleGround(ground,{view:pilot.space,camera:cam,scale:.001,originM,elapsedSeconds:0}));
+    assert(updateAstraGaleVisualShadow(ground,root,{...args,originM,pads:0,now:3000+(base+i)*250}));
+    prev.removeEventListener('dispose',onDispose);assert.equal(sh.updates,before+1);
+    if(mesh.geometry===prev){reuseCount++;assert.deepEqual(sh.bounds,bounds);assert.equal(disposed,0);assert(sh.drape.sources.every((q,i)=>q.world.equals(priorVersions[i])));assert.notDeepEqual(map.image.data,mask);}
+    else{changeCount++;assert.equal(disposed,1);}
+   }
+   assert(reuseCount>0&&changeCount>0,'same-bounds reuse and changed-bounds rebuild on both measured domains');
+   const originM=[origin[0]+base+15*.8,origin[1]+15*.15,origin[2]],last=mesh.geometry,previousBounds=sh.bounds.slice(),positions=last.attributes.position.array.slice(),uv=last.attributes.uv.array.slice(),index=last.index.array.slice();
+   // Renderer-visible position version change, even with identical values:
+   // old geometry must be released and rebuilt rather than trusted.
+   sh.drape.sources[0].a.needsUpdate=true;let disposed=0;last.addEventListener('dispose',()=>disposed++);
+   assert(updateAstraGaleVisualShadow(ground,root,{...args,originM,pads:.1,now:3000+(base+16)*250}));assert.notEqual(mesh.geometry,last);assert.equal(disposed,1);assert.deepEqual(sh.bounds,previousBounds);assert.deepEqual(mesh.geometry.attributes.position.array,positions);assert.deepEqual(mesh.geometry.attributes.uv.array,uv);assert.deepEqual(mesh.geometry.index.array,index);
+  }
   const dispose={g:0,m:0,t:0};mesh.geometry.addEventListener('dispose',()=>dispose.g++);mesh.material.addEventListener('dispose',()=>dispose.m++);map.addEventListener('dispose',()=>dispose.t++);releaseAstraGaleVisualShadow(ground);releaseAstraGaleVisualShadow(ground);assert.deepEqual(dispose,{g:1,m:1,t:1});assert(!mesh.parent);
   console.log(software?'low':'high','shadow changed native RGB',changed,'nonterrain contact-edge pixels',other,'source triangles',sh.triangleCount,'overlay source triangles',sh.mesh.geometry.index.count/3);
  }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
