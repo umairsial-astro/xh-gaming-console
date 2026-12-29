@@ -22,7 +22,7 @@ export class SurfaceWorld extends Base{
   const distance=Math.hypot(dx,dz);if(distance>options.maxDistance){this.onNotice(options.reachFailure||'Move closer to the physical object before picking it up.');return false;}
   // The original rig reaches with its right arm. A moderate sideways stance
   // brings that shoulder forward without moving the player's feet or object.
-  const yaw=Math.atan2(dx,dz)-Math.PI-(options.shelfWater&&distance>.73?Math.PI/4:0);this.m.player.bodyYawRad=yaw;this.bodyYaw=yaw;actor.rotation.y=yaw+Math.PI;
+  const yaw=Math.atan2(dx,dz)-Math.PI-(options.shelfPatch?Math.PI/6:options.shelfWater&&distance>.73?Math.PI/4:0);this.m.player.bodyYawRad=yaw;this.bodyYaw=yaw;actor.rotation.y=yaw+Math.PI;
   this.release();this.gesture='none';this.gestureUntil=0;this._pickup=new PickupTransaction(actor,item,options);this._pickupStage='reach';this.updateHUD();this.onNotice('Reaching for '+options.label+' · Hold still');return true;
  }
  use(){if(this.pickupBusy()){this.onNotice('Pickup in progress · hold still');return;}if(!this.overlay&&!isLocalSpace(this.m)&&currentTarget(this.m)==='recover'){
@@ -61,7 +61,7 @@ export class SurfaceWorld extends Base{
   const token={};this._loadingPickup=token;inventoryFeedback(this,'Preparing physical supply pickup · no stock transferred yet.');if(this.overlay==='inventory')this.inventory();let item,temp=false;
   try{const fixtures=this.hab?.userData.equipmentFixtures?.userData.items;
    if(c.kind==='hab'){const key=id==='tank'?(fixtures?.tankR.visible?'tankR':'tankL'):id;item=fixtures?.[key];if(!item?.visible)item=null;}
-   if(!item&&c.kind==='hab'&&id==='water'&&target==='equipment-rack'){this._loadingPickup=null;inventoryFeedback(this,'Wait for the original water pouch to appear on the storage rack. No stock transferred.');if(this.overlay==='inventory')this.inventory();return;}
+   if(!item&&c.kind==='hab'&&(id==='water'||id==='patches')&&target==='equipment-rack'){this._loadingPickup=null;const unavailable=id==='patches'&&this.hab?.userData.equipmentFixtures?.userData.patchSource==='unavailable';inventoryFeedback(this,unavailable?'Original repair pack source unavailable. No stock transferred. Reload the mission to retry.':'Wait for the original '+(id==='water'?'water pouch':'repair pack')+' to appear on the storage rack. No stock transferred.');if(this.overlay==='inventory')this.inventory();return;}
    if(!item){item=await loadEquipment(id,{T,quality:'low',software:this.software});temp=true;if(this.disposed||this._loadingPickup!==token){clearScene(item);return;}
     const station=c.kind==='hab'?(id==='tank'?CRADLE_SITE:RACK_SITE):CABINS.ship.racks?.find(s=>s.id===target);if(!station){clearScene(item);throw Error('Physical source station unavailable');}
     const dx=c.x-station.x,dz=c.z-station.z,n=Math.hypot(dx,dz)||1;
@@ -72,8 +72,9 @@ export class SurfaceWorld extends Base{
    this._loadingPickup=null;item.updateWorldMatrix(true,true);const local=this.player.parent.worldToLocal(new T.Box3().setFromObject(item).getCenter(v3()));
    const clip=local.y<.72?'pickup':'tool_use';
    const shelfWater=c.kind==='hab'&&target==='equipment-rack'&&id==='water'&&!temp&&item===fixtures?.water;
-   const reachFailure=shelfWater?'Move closer to the open front of the rack, in line with the visible water pouch, then pack again.':null;
-   this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:shelfWater ? .86 : 1.20,contactRadius:.028,adaptive:true,temporary:temp,shelfWater,fixture:shelfWater?item.parent:null,reachFailure,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
+   const shelfPatch=c.kind==='hab'&&target==='equipment-rack'&&id==='patches'&&!temp&&item===fixtures?.patches;
+   const reachFailure=shelfWater||shelfPatch?'Move closer to the open front of the rack, in line with the visible '+(shelfWater?'water pouch':'repair pack')+', then pack again.':null;
+   this.toggle(null);if(!this.startPickup(item,{label:EQUIPMENT_NAMES[id],clip,maxDistance:shelfWater||shelfPatch ? .86 : 1.20,contactRadius:.028,adaptive:true,temporary:temp,shelfWater,shelfPatch,fixture:shelfWater||shelfPatch?item.parent:null,reachFailure,commit:()=>{if(currentTarget(m)!==target)return {ok:false,message:'Supply station changed; item returned'};return packEquipment(m,id,target);}})){if(temp){item.removeFromParent();clearScene(item);}}
   }catch(e){if(temp&&item){item.removeFromParent();clearScene(item);}if(this._loadingPickup!==token)return;this._loadingPickup=null;inventoryFeedback(this,'Could not reach the physical supply. Try again closer to the station.');if(this.overlay==='inventory')this.inventory();}
  }
  destroy(){this.cancelPickup();return super.destroy();}
