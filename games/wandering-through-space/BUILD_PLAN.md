@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.136 native-qualified (source-specific closed bridge traversal; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.137 native-qualified (original garage viewport and actual warning practicals; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1044,3 +1044,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Final actual native 288 paired FPP/TPP frames exact RGB/depth/visible triangles/fragments at 480×330, 1,213,398 of 16,886,617 scans avoided (7.19%). Permanent 16 pairs include pitch extremes, representative TPP camera ray equivalence, normal pilot exterior source clone, actual Hatch_3 open/walk and original hatch/stair/cabin board/exit route. Guard negatives and unchanged slots pass.
 - [x] Full exact native tests+QA 1138/1138, zero failures/skips/cancellations (193.179 s). No physical handset/GPU/FPS claim.
 - [ ] Pending ordinary candidate browser/device and exact approved public release. Main .81 unchanged; approval not substituted.
+
+### 0.10.55.137 (original garage viewport optical clearance, isolated)
+- [x] Low/high original glass and actual source rays demonstrated four decorative panels masking genuine garage lights. Clip only exact lining around the glass, preserve source-derived trim and material, no new window/hull/door or game-state change.
+- [x] Actual native 560×360 low/high garage view: normal 3,871 changed RGB pixels, real emergency and danger pulse 260 each, exact restoration. Steady navigation/strip materials and forward view retained. Full actual source-ready native world with both parked craft and real E→X/pause→resume: 186 warning pixels, unchanged slots and exact restore.
+- [x] 420,860 original native source containment checks, unchanged 20,000 simulated sweep outcomes; 224 derived triangle count increase independently measured. Final exact native tests+QA 1140/1140 zero failures/skips/cancellations (233.010 s).
+- [ ] Ordinary candidate browser/device and exact owner-approved release verification still pending; main .81 unchanged.

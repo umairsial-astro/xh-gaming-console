@@ -1,3 +1,4 @@
+import {trimAstraGarageWindow} from './station-garage-window-art-v270.mjs';
 import {prepareNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {releaseWingCladding} from './station-wing-cladding-v259.mjs';
 import {installAstraExteriorLighting} from './astra-station-lighting-v225.mjs';
@@ -77,7 +78,7 @@ export async function installStationDesign(deck){
  if(!finishes.has(m)){const c=m.clone(),src=m.name==='AstraArmor'||m.name==='AstraTitanium'?satin:graphite;c.color.copy(src.color);if(m.name==='AstraTitanium')c.color.lerp(satin.color.clone().multiplyScalar(1.35),.75);if(m.name==='AstraShadow')c.color.multiplyScalar(.70);c.map=null;c.metalness=src.metalness;c.roughness=src.roughness;c.userData={...c.userData,stationExteriorMetal:true};c.needsUpdate=true;finishes.set(m,c);owned.set(c,c);}
  o.material=finishes.get(m);});}
  }else releaseModel(hull);
- const garage=state.loaded.get('garage');if(garage)garage.add(detail);else releaseModel(detail);
+ const garage=state.loaded.get('garage');if(garage){trimAstraGarageWindow(detail,garage);garage.add(detail);}else releaseModel(detail);
  let triangles=0;for(const group of state.loaded.values())group.traverse(o=>{if(o.isMesh)triangles+=(o.geometry?.index?.count||o.geometry?.attributes?.position?.count||0)/3;});state.triangles=triangles;
  deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);
 }
