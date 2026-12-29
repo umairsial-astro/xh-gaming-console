@@ -839,3 +839,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated actual map scope/input/atlas/MDIM focused 21/21 passed (2.558s).
 - [x] Corrected three stale source-pin fixtures; exact cumulative native 1053/1053 passed, 0 failed (409.903s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.105 (actual Hovercar exterior context)
+- [x] Actual public .76 physical garage departure, independent motion/boost, pause, explicit repeat return and crew ownership passed; old exterior chart stale walking route and illegible cabin labels reproduced.
+- [x] Current actual hover chart title/legend, exact existing garage berth/range and unchanged physical source layout/ownship/markers/doors; no incorrect cabin labels. Actual crew chart pixel parity and unchanged anchor.
+- [x] Root integrated actual physical hover map and existing return/outer-world/atlas focused 11/11 passed (19.907s).
+- [x] Corrected obsolete pin/aria fixture, preserved physical assertions; exact cumulative native 1054/1054 passed, 0 failed (475.009s).
+- [ ] Approved actual public/device verification.
+
