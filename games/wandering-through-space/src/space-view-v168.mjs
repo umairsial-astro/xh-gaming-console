@@ -4,6 +4,8 @@ import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,positionKm} from './cosmos-data-v160.mjs';
 import {acquireEnceladusOuterMap,enceladusOuterVisualStatus,shouldLoadEnceladusOuter} from './enceladus-orbital-v186.mjs';
 import {acquireGanymedeOuterMap,ganymedeOuterVisualStatus,shouldLoadGanymedeOuter} from './ganymede-orbital-v189.mjs';
+import {acquireIoOuterMap,ioOuterVisualStatus,shouldLoadIoOuter} from './io-orbital-v261.mjs';
+import {ioSourceToGame,ioOrientationEpochValid} from './io-orbit-orientation-v261.mjs';
 import {acquireEuropaOuterMap,europaOuterVisualStatus,shouldLoadEuropaOuter} from './europa-orbital-v216.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {PHOBOS_OUTER,phobosShapeEpochValid,phobosOuterStatus,loadPhobosOuterShape,framePhobosOuterShape,phobosGeometryBytes} from './phobos-outer-shape-v258.mjs';
@@ -181,7 +183,7 @@ const fragmentShader=`
  * accepts extracted/uploaded equirectangular maps or Three Texture objects.
  * GLB geometry is handled by the planet/station asset modules, not this sky.
  */
-export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true,streamingAssets=false,textureLoader=null,enceladusTextureLoader=null,ganymedeTextureLoader=null,europaTextureLoader=null}={}){
+export function createSpaceView({scene,camera,mobile=false,software=false,bodyIds=SPACE_BODY_IDS,lookup=positionKm,fetchImpl=globalThis.fetch,loadDefaults=true,streamingAssets=false,textureLoader=null,enceladusTextureLoader=null,ganymedeTextureLoader=null,europaTextureLoader=null,ioTextureLoader=null}={}){
  if(!scene?.isScene||!camera?.isCamera)throw new TypeError('Space view needs a Three scene and camera');
  const previous={background:scene.background,fog:scene.fog};
  const background=new T.Color(0x000000);scene.background=background;scene.fog=null;
@@ -221,7 +223,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    }
    fallback.visible=false;group.add(fallback);
   }
-  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0,ganymedeState:id==='ganymede'?'unrequested':null,ganymedeLease:null,ganymedeRetryAt:0,europaState:id==='europa'?'unrequested':null,europaLease:null,europaRetryAt:0,...(id==='phobos'?{phobosState:'unrequested',phobosLoad:null,phobosShape:null,phobosEpoch:null,phobosMode:'sphere',phobosReason:'historical source epoch not set',phobosLastNeeded:0,phobosRetryAt:0}:null),...(id==='deimos'?{deimosState:'unrequested',deimosLoad:null,deimosShape:null,deimosEpoch:null,deimosMode:'sphere',deimosReason:'historical source epoch not set',deimosLastNeeded:0,deimosRetryAt:0}:null)});
+  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0,ganymedeState:id==='ganymede'?'unrequested':null,ganymedeLease:null,ganymedeRetryAt:0,europaState:id==='europa'?'unrequested':null,europaLease:null,europaRetryAt:0,...(id==='io'?{ioState:'unrequested',ioLease:null,ioEpoch:null,ioActive:false,ioLastNeeded:0,ioRetryAt:0}:null),...(id==='phobos'?{phobosState:'unrequested',phobosLoad:null,phobosShape:null,phobosEpoch:null,phobosMode:'sphere',phobosReason:'historical source epoch not set',phobosLastNeeded:0,phobosRetryAt:0}:null),...(id==='deimos'?{deimosState:'unrequested',deimosLoad:null,deimosShape:null,deimosEpoch:null,deimosMode:'sphere',deimosReason:'historical source epoch not set',deimosLastNeeded:0,deimosRetryAt:0}:null)});
  }
  function loadTexture(value){
   if(value?.isTexture)return Promise.resolve(value);
@@ -356,7 +358,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   return Promise.all(jobs);
  }
  function retireSpecialMoon(id,r){
-  if(!['enceladus','ganymede','europa'].includes(id))return;
+  if(!['enceladus','ganymede','europa','io'].includes(id))return;
   const key=id+'Lease',lease=r[key];if(!lease)return;
   r[key]=null;lease.release();clearTextureLayers(id,r);r[id+'State']='unrequested';evictions++;
  }
@@ -374,6 +376,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const [id,r]of records){
    if(id==='phobos'&&now-r.phobosLastNeeded>STREAM_GRACE_MS)retirePhobos(r);
    if(id==='deimos'&&now-r.deimosLastNeeded>STREAM_GRACE_MS)retireDeimos(r);
+   if(id==='io'&&now-r.ioLastNeeded>STREAM_GRACE_MS)retireSpecialMoon(id,r);
    if(demand.has(id)){r.streamLastNeeded=now;continue;}
    if(now-(r.streamLastNeeded??now)>STREAM_GRACE_MS){retireStream(id,r);retireSpecialMoon(id,r);}
   }
@@ -389,7 +392,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function streamInventory(){
   if(disposed)return {resident:[],loading:[],retry:[],requests,evictions,pending:streamJobs.size,decodedBytes:0,ownedTextureCount:0,ownedDecodedBytes:0,ownedPhobosGeometryBytes:0,ownedDeimosGeometryBytes:0,lastDemandMs};
   const resident=[],loading=[],retry=[],textures=new Set();
-  for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready'||r.europaState==='ready'||r.phobosState==='ready'||r.deimosState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading'||r.europaState==='loading'||r.phobosState==='loading'||r.deimosState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
+  for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready'||r.europaState==='ready'||r.ioState==='ready'||r.phobosState==='ready'||r.deimosState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading'||r.europaState==='loading'||r.ioState==='loading'||r.phobosState==='loading'||r.deimosState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
   return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,ownedTextures.size-1),ownedDecodedBytes:[...ownedTextures].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),ownedPhobosGeometryBytes:phobosGeometryBytes(records.get('phobos')?.phobosShape),ownedDeimosGeometryBytes:deimosGeometryBytes(records.get('deimos')?.deimosShape),lastDemandMs};
  }
  if(loadDefaults&&loader){
@@ -397,7 +400,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -433,6 +436,21 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(r.fallback){const m=r.fallback.userData.globe.material;m.map=texture;m.color.set(0xffffff);m.needsUpdate=true;}
    r.europaState='ready';
   }).catch(()=>{if(r.europaLease===lease){lease.release();r.europaLease=null;if(!disposed){r.europaState='unavailable';r.europaRetryAt=Date.now()+30000;}}});
+ }
+ function maybeLoadIo(r,bounds,s,selectedBodyId,samples,now){
+  if(!streamingAssets||!ioOrientationEpochValid(r.ioEpoch)||!shouldLoadIoOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='io'}))return;
+  for(const other of samples){if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm||other.id==='phobos'||other.id==='deimos')continue;const [a,b]=visualAxes(other.body),min=Math.min(a,b);if(other.rangeKm<=Math.max(a,b))continue;const separation=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));if(other.rangeKm+min<s.rangeKm-s.body.radiusKm&&separation+s.angularRadiusRad<=Math.asin(min/other.rangeKm))return;}
+  r.ioActive=true;r.ioLastNeeded=now;
+  if(streamJobs.size>=STREAM_CONCURRENT||r.ioLease||(!loader&&!ioTextureLoader)||now<r.ioRetryAt||!shouldLoadIoOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='io'}))return;
+  const lease=acquireIoOuterMap(software||mobile,ioTextureLoader?{textureLoader:ioTextureLoader}:undefined);r.ioLease=lease;r.ioState='loading';requests++;
+  const pending=lease.promise.then(texture=>{
+   if(disposed||r.ioLease!==lease)return;
+   // The official NASA Trek Io CRS84 mosaic is north-up,
+   // east-increasing, with 0° at texture centre; ordinary sphere UV is exact.
+   r.uniforms.uMap.value=texture;r.uniforms.uHasMap.value=1;r.uniforms.uOffset.value=0;r.uniforms.uCassiniSourceUV.value=0;
+   if(r.fallback){const m=r.fallback.userData.globe.material;m.map=texture;m.color.set(0xffffff);m.needsUpdate=true;}
+   r.ioState='ready';
+  }).catch(()=>{if(r.ioLease===lease){lease.release();r.ioLease=null;if(!disposed){r.ioState='unavailable';r.ioRetryAt=Math.max(now,lastDemandMs)+30000;}}}).finally(()=>streamJobs.delete(pending));streamJobs.add(pending);
  }
  // A shape's maximum physical radius (not a visual enlargement) supplies
  // its conservative screen bounds; existing mean-radius navigation stays.
@@ -504,7 +522,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   }).catch(()=>{if(r.deimosLoad===controller){r.deimosLoad=null;r.deimosState='unavailable';r.deimosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
   streamJobs.add(pending);
  }
- function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
+ function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -516,7 +534,10 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const [order,s] of samples.entries()){
    const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
    const period=Math.abs(s.body.siderealHours||24)*3600000;
-   if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,Number.isFinite(marsMapEpochMs)?marsMapEpochMs:unixMs,bodyQ,spinQ);
+   if(s.id==='io')r.ioActive=false;
+   if(s.id==='io'&&!ioOrientationEpochValid(ioEpochMs)){retireSpecialMoon('io',r);r.ioEpoch=null;}
+   if(s.id==='io'&&ioOrientationEpochValid(ioEpochMs)){r.ioEpoch=ioEpochMs;ioSourceToGame(ioEpochMs,bodyQ);}
+   else if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,Number.isFinite(marsMapEpochMs)?marsMapEpochMs:unixMs,bodyQ,spinQ);
    else{bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
    spinQ.setFromAxisAngle(localY,((unixMs%period)/period)*TAU*Math.sign(s.body.siderealHours||1));bodyQ.multiply(spinQ);}
    bodyQ.premultiply(basisQ);inverseBodyQ.copy(bodyQ).invert();
@@ -526,7 +547,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    r.mesh.visible=!s.visualInside&&!software;if(r.fallback)r.fallback.visible=!s.visualInside;
    if(s.id==='phobos'){framePhobos(r,s,samples,phobosEpochMs,order,assetNowMs);s.visualSource=visualSource(s.id);}
    if(s.id==='deimos'){frameDeimos(r,s,samples,phobosEpochMs,order,assetNowMs);s.visualSource=visualSource(s.id);}
-   if(s.id==='enceladus'||s.id==='ganymede'||s.id==='europa')s.visualSource=visualSource(s.id);
+   if(s.id==='enceladus'||s.id==='ganymede'||s.id==='europa'||s.id==='io')s.visualSource=visualSource(s.id);
    if(streamingAssets&&s.id===selectedBodyId)demand.set(s.id,Infinity);
    if(s.visualInside)continue;
    // Prefetch a nearby large globe even behind the camera; ordinary distant
@@ -538,6 +559,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='enceladus'){maybeLoadEnceladus(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
    if(s.id==='ganymede'){maybeLoadGanymede(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
    if(s.id==='europa'){maybeLoadEuropa(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
+   if(s.id==='io'){maybeLoadIo(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
    if(streamingAssets&&!demand.has(s.id))demand.set(s.id,ratio*outer);
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
@@ -579,7 +601,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.ioLease?.release();r.ioLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;

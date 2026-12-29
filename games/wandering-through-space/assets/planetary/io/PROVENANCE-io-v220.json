@@ -1,0 +1,398 @@
+{
+  "schema": "xh-io-orbital-v220",
+  "historicalOnly": true,
+  "source": "NASA Galileo SSI / Voyager spacecraft imagery, processed by USGS Astrogeology and distributed by NASA Solar System Treks",
+  "sourceProduct": "Io Galileo SSI / Voyager Color Merged Global Mosaic 1km",
+  "sourceRecord": "https://astrogeology.usgs.gov/search/map/io_galileo_ssi_voyager_color_merged_global_mosaic_1km",
+  "trek": "https://trek.nasa.gov/io/",
+  "tileCapabilities": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/WMTSCapabilities.xml",
+  "capabilitiesSHA256": "2ad547b36352e7b8c7f0cd135fc0c0e00dee21ba84a469cbd7141cff4eb8a40f",
+  "trekDefaultBasemapSHA256": "d5b5da0f308ba29a0f0a0435ee4aeddd77f27ec31d94a629d4e4e1484c9cff1a",
+  "trekMetadata": "https://trek.nasa.gov/io/TrekWS/rest/cat/metadata/fgdc/html?label=Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km",
+  "trekMetadataSHA256": "109fe982fa7877114a2c4c0eb4f460d30ecb55f9d263fff4fd96b9a9bd9557b1",
+  "trekAbstractSHA256": "59350dd4cc2632fb986ee1be5d9c16953ae1b6c06a5bbf2187ccc3a5c7a6e4d5",
+  "license": "US federal NASA/USGS public-domain historical scientific imagery; preserve credit, no endorsement, USGS copyright policy",
+  "copyrightPolicy": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "sourceNativeMappedPostingM": 1000,
+  "underlyingMergedResolutionKm": [
+    1,
+    10
+  ],
+  "underlyingColorResolutionKmAtEquator": [
+    1.3,
+    21
+  ],
+  "underlyingMosaicCoverageRef": "https://fdp.astrogeology.usgs.gov/fdp/jupiter/",
+  "underlyingMosaicDocumentedLatitudeDeg": [
+    -85,
+    85
+  ],
+  "sourceProcessing": "Published USGS registered merge: Galileo assigned near-IR/green/violet color ratios applied to higher-resolution monochrome Galileo/Voyager; no direct natural color or same-date volcanism claim. Historic surface changes between Voyager 1979 and Galileo eras may create color/structure mismatch (e.g. Kanehekili).",
+  "sourceStudy": "https://www.lpi.usra.edu/meetings/lpsc2005/pdf/1862.pdf",
+  "mapProjection": "IAU2000::50100 global WMTS CRS84 north-up east-increasing \u2212180/+180, ordinary equirectangular",
+  "tileMatrix": "default028mm matrix2, 8\u00d74 tiles each256px, NW \u2212180,+90",
+  "gameMeanReferenceRadiusKm": 1821.49,
+  "browserPostingKmEquator": [
+    5.588261330651633,
+    11.176522661303267
+  ],
+  "sourceLimitations": [
+    "Original published map is a historical merged assigned-color product, not natural calibrated colors nor contemporaneous activity.",
+    "Source resolution varied, thin deposits and activity not current. Some nominal ~1km registration in favorable regions, weaker near 320\u201320\u00b0E; no subpixel absolute precision claim.",
+    "NASA WMTS source returns opaque polar stretched display; underlying scientific data inventory reports \u00b185\u00b0 coverage. Conservative unavailable polar cap retained explicitly; no extrapolated or painted terrain.",
+    "No measured global terrain/elevation, surface landing, live volcano weather/emission or observed instantaneous body-fixed attitude. Nominal historical IAU_IO runtime orientation described separately; game centre/radius independent and phase representative."
+  ],
+  "mask": {
+    "rule": "Literal source RGBA opacity with additional conservative symmetric \u00b185\u00b0 latitude documented coverage cap; fully opaque source RGB copied, zero alpha wholly dark slate (no fill), partial if present literal alpha over slate only. All source WMTS tiles actually RGBA fully opaque; no alpha seam. Low tier exact integer 2\u00d72 BOX including mask, no invented surface. Source coverage alpha stored separately, not runtime load.",
+    "rgb": [
+      31,
+      37,
+      43
+    ],
+    "nativeWMTSFullyOpaque": 2097152,
+    "retainedFullyCovered": 1982464,
+    "partiallyCovered": 0,
+    "whollyMasked": 114688,
+    "totalHighPixels": 2097152
+  },
+  "orientationChecks": {
+    "Pele": {
+      "gazetteer": "https://planetarynames.wr.usgs.gov/Feature/4638",
+      "sourceWestLonDeg": 255.28,
+      "eastLongitudeDeg": 104.72,
+      "latDeg": -18.71,
+      "expectedPixel": [
+        1619,
+        618
+      ],
+      "mirrorPixel": [
+        428,
+        618
+      ],
+      "expected": {
+        "redHaloMinusCenter": 8.77181102362205,
+        "brightnessHaloMinusCenter": 27.333493516399713
+      },
+      "mirror": {
+        "redHaloMinusCenter": -2.7439269433426112,
+        "brightnessHaloMinusCenter": -15.705270785659792
+      }
+    },
+    "LokiPatera": {
+      "gazetteer": "https://planetarynames.wr.usgs.gov/Feature/3459",
+      "sourceWestLonDeg": 308.8,
+      "eastLongitudeDeg": 51.19999999999999,
+      "latDeg": 12.97,
+      "expectedPixel": [
+        1315,
+        438
+      ],
+      "mirrorPixel": [
+        732,
+        438
+      ],
+      "expected": {
+        "redHaloMinusCenter": 8.46469243976082,
+        "brightnessHaloMinusCenter": 16.459679633867268
+      },
+      "mirror": {
+        "redHaloMinusCenter": 0.0018276004973074578,
+        "brightnessHaloMinusCenter": -6.415598779557598
+      }
+    },
+    "note": "Known historical reddish Pele ring/dark center and Loki dark center at expected east-positive location vs mirrored patch; approximate source orientation proof, not current state or exact absolute registration."
+  },
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/0.png",
+      "sha256": "df34a95f3970b44d835e107beb1b2e19c14313f1c2d0cf9b922de01f7fcac414",
+      "bytes": 94634,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/1.png",
+      "sha256": "a0978419ca2781ba5a061098d0cd375b76fce47ee1136ec1dbcdaee199c1fc00",
+      "bytes": 88968,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/2.png",
+      "sha256": "273d61038f37ba50ca6afad5e2716473381fc99c30809b5a7f0e7a0d1a435e5c",
+      "bytes": 79163,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/3.png",
+      "sha256": "b28630fc736ad01b91f09944bb28681ba59d774cae2dd8c0bfd2bf81fa7e869a",
+      "bytes": 58637,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/4.png",
+      "sha256": "d7becfa3e1b6aa71042b8b0dd97a28c110b473540d675a89d73d61d65827ed7e",
+      "bytes": 73419,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/5.png",
+      "sha256": "ad5d03fc0e5fd065562e906fc3eb8f18641fd4644975319dea35ea592fda4040",
+      "bytes": 69253,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/6.png",
+      "sha256": "5002f7b7ed448a6ec7dea67edf66cb7fb75437c3d36c98456a9f89597760a329",
+      "bytes": 83476,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/0/7.png",
+      "sha256": "d677ee3f97f0fc0c5c541ad2783565caca04ca903d9c14a7abfb7318dc69faad",
+      "bytes": 89507,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/0.png",
+      "sha256": "fb769b2cec65d8e2aad46292754f464227bb2c20b12988e1e2c31e2b1297e1a5",
+      "bytes": 114948,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/1.png",
+      "sha256": "33c1018f5e302e374d5ba223f142f0382579d64eaeed6809815534fdc03a699d",
+      "bytes": 120644,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/2.png",
+      "sha256": "7f10f943b8b1d0effbfaec469a592f4b78afec07972bd28196267a364e6cd82a",
+      "bytes": 107966,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/3.png",
+      "sha256": "32f54d001a3baeb90708f6de1d8171074525cfd11c3c790532d68ff86f5c7749",
+      "bytes": 91559,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/4.png",
+      "sha256": "df334b3295a1b1269bbe6a4226410ad5d71f509064b8252d4a286e778cc99820",
+      "bytes": 87579,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/5.png",
+      "sha256": "dfb47e2c8cdd1e155694c3d570bb9de01a1e94a13b336fc4a820d9044c314573",
+      "bytes": 92346,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/6.png",
+      "sha256": "7eccffa26ec6ed42c68597158edd66980b48d94d11ef87e939dd02a41208d5ed",
+      "bytes": 112001,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/1/7.png",
+      "sha256": "0dbc2f1ae0f5880adfeefe5be99542072ab5809c9ae886f0adb48f83d4da84be",
+      "bytes": 114448,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/0.png",
+      "sha256": "5ab58cacf97f8972c464314381a6fe5b8903135264e2ffb0ffda8b6018a959a2",
+      "bytes": 114359,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/1.png",
+      "sha256": "a1988a6eb101307730a7e0df17903091cf83b78fd465eaa6fd2959b33f828c98",
+      "bytes": 122773,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/2.png",
+      "sha256": "8c5fc9f3a1db99d794208123bba96b693dffae984776bd41acb87bf746719808",
+      "bytes": 112395,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/3.png",
+      "sha256": "b98634e093dd261fac2de0b0ed13db1f9acdb4572501123a0ab278fae73a1a0b",
+      "bytes": 98298,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/4.png",
+      "sha256": "17232aa5badcfb110a8fa0f659fda3bcb49e7351c0a3e7a00d2370271c95260c",
+      "bytes": 95532,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/5.png",
+      "sha256": "a4b0095681566c7bb253f1559a4e1c33cde9160acc9bcc5bf5a29dd0ea6e1be3",
+      "bytes": 96702,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/6.png",
+      "sha256": "78d1dc9983cf85feb55e8a0cd4ae2156e08af97855478ee15a715082bd3fbdf1",
+      "bytes": 100828,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/2/7.png",
+      "sha256": "5a8d8d053928ffe2b23f494d7d2bac7a0c46f1e012e467b13e4929d4218e0651",
+      "bytes": 110532,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/0.png",
+      "sha256": "8a3c0dd72c53577ed77ecea9e4c4ac95c627151a25fc164d0b53751fb10440e6",
+      "bytes": 106921,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/1.png",
+      "sha256": "f9a1cf1903b4c646be6d4c2f2ed9229b16febc08eec664f8d70a39ae41b410d0",
+      "bytes": 95886,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/2.png",
+      "sha256": "0235cc5042a1c8406f913c7a9904692279a254319a96a855975930a53bcf675d",
+      "bytes": 81881,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/3.png",
+      "sha256": "3d04c9cf3d05ac6327d7476e754bd4a5fc964d7fdaf9f32290263916a50aa77a",
+      "bytes": 75714,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/4.png",
+      "sha256": "628514c305d8406a0c6e9ef671e987caa2c296aa1ab2833e11d825581bf30c08",
+      "bytes": 69766,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/5.png",
+      "sha256": "bb171b504a35408f7732872c0143e1641eb58cb296fe586ef953aef0a3aedf4a",
+      "bytes": 74370,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/6.png",
+      "sha256": "2b5e6bc04c2c260a5c75db8d184b38a38e71565a4fcf9c35022bc20bae92238a",
+      "bytes": 84318,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Io/EQ/Io_GalileoSSI_Voyager_Global_Mosaic_ClrMerge_1km/1.0.0/default/default028mm/2/3/7.png",
+      "sha256": "a9e272bb1e61914ce00c97fc1ac9c30a19449b7c495d7885cd12f48b95a2140d",
+      "bytes": 96877,
+      "fullyOpaque": 65536
+    }
+  ],
+  "files": {
+    "galileo-voyager-merged-high.webp": {
+      "sha256": "8f65d5c1968cb0af1393eb2a7fd157c70cf1eb90366f4ed0799e5a415354f873",
+      "bytes": 1908194,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    },
+    "galileo-voyager-merged-low.webp": {
+      "sha256": "92e7172dca00b7b544bba8263520f7237bc2fd99f93b1be51b08b91df001b2fa",
+      "bytes": 547744,
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    "source-coverage-alpha.webp": {
+      "sha256": "351c5ae3138b895e3c208334a53b60564db95a67d6dc8e9b70a5128a36bb1148",
+      "bytes": 136,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    }
+  },
+  "runtimeOrientationV261": {
+    "game": "Historical body-fixed rendering only at the same frozen, dated Galilean game centre epoch. Ordinary source equirectangular UV axes north +Y, prime meridian +X, east longitude towards -Z.",
+    "sourcePCK": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "pckSHA256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "sourceLSK": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "lskSHA256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "frame": "IAU_IO",
+    "limits": "Nominal IAU rotational model, not a measured instantaneous apparent orientation or actual activity. Colour mosaic historic composite; phase is representative. Legacy/invalid dated source epoch uses prior untextured game reference."
+  }
+}

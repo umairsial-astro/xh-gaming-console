@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.115 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.116 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -920,4 +920,12 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Correct actual visible NAV independent cockpit view / preserved exterior preset and true route target, FPP range to current target, actual X back to original exterior tracking. Same 300 game km accepted inner flight, exact owner/map/return anchor/route; no flight or navigation computation changes.
 - [x] Root native source and NAV shadow DOM/current readout & mobile FPP 4/4 (1.129s); original exact source reproduced both new failures. Agent existing course/visual/readout regressions passed.
 - [x] Exact independently run cumulative native 1078/1078 passed, 0 failed (572.004s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.116 (true historical Io exterior / permanent native touch rotation)
+- [x] Original USGS Galileo/Voyager 32 historical PNG tile source, verified provenance/coverage, source no-data polar caps, exact three asset reproduction; low/high unique demand, no fabricated current natural color, terrain or activity.
+- [x] Official nominal historical IAU orientation 99 independent CSPICE matrices; actual native far/near/offscreen/occlusion, source silhouette/depth, existing carrier opaque hull and owner unchanged, cached grace not falsely marked active. Existing source moons and lifecycle preserved.
+- [x] Actual source test root 20/20 native (8.000s), original 32 tile inputs independently reproduced all three exact source asset SHA.
+- [x] Permanent native actual mobile portrait/landscape touch, Astra and Surveyor boost/rotation/pause/map/inventory/view. Root 844×390 1/1 (10.214s), 667×375 1/1 (14.691s), no real user saves. Physical device unverified.
+- [x] Exact independently run cumulative native 1083/1083 passed, 0 failed (533.410s).
 - [ ] Approved actual public/device verification.
