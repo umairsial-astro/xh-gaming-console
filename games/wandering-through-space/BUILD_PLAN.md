@@ -816,3 +816,34 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual backward/diagonal FPP level gaze no source shoulder occlusion, exact source normal/down/TPP/lifetime restore; movement/ownership unchanged.
 - [x] Corrected legacy absent-pouch fixture with genuine asynchronous ration cancellation, focused1/1; exact cumulative native 1048/1048 passed, 0 failed (391.375s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.102 (remote source chart and save/load QA)
+- [x] Actual private active remote chart basis reused only for unchanged exact chart components; independent origin output, identity/mutation/activation/retirement and inactive/public source semantics covered.
+- [x] Exact optical/depth/source geometry/mission/owner across actual native Olympus descent and dateline; warmed isolated source workload speed, no claim of whole-world or hardware FPS.
+- [x] Independent actual native desktop/mobile-layout save/load and physical interrupted/confirmed water transaction, HAB and measured source walk; portable regression, disposable storage only.
+- [x] Root integrated focused actual remote-source and HAB/surface menu regression 2/2 passed.
+- [ ] Exact cumulative native and approved public/device verification.
+
+### 0.10.55.103 (source-derived rover tire marks)
+- [x] Actual ordinary rover full physical journey, steering/reverse/brake/exit/return. Real rear hatch/roof diagnostics; no false geometry or camera correction.
+- [x] Original Lezalit tire radial source mask, warm translucent regolith tread with actual source geometry/indices/contact and save fields unchanged; honest illustrative visual art and source credits.
+- [x] Actual source wheel steer/roll including reverse and exact retained path restore/disposal; one lazy 32KiB map, same triangles. Native visual comparison and +0.86ms median matched software renderer cost, not device FPS.
+- [x] Root integrated focused 13/13 passed (5.280s).
+- [ ] Exact cumulative native and approved actual public/device verification.
+
+### 0.10.55.104 (actual global Mars chart pin integrity)
+- [x] Reproduce active inherited machinery overriding read-only global protection and silently replacing/clamping original saved pin.
+- [x] Exact pointer/form/clear guards in active and core; genuine local valid ranges, map scopes/CSS mapping and only explicit local clear preserved. No projection/source/owner changes.
+- [x] Root integrated actual map scope/input/atlas/MDIM focused 21/21 passed (2.558s).
+- [ ] Exact cumulative native and approved public/device verification.
+
+### 0.10.55.105 (actual Hovercar exterior context)
+- [x] Actual public .76 physical garage departure, independent motion/boost, pause, explicit repeat return and crew ownership passed; old exterior chart stale walking route and illegible cabin labels reproduced.
+- [x] Current actual hover chart title/legend, exact existing garage berth/range and unchanged physical source layout/ownship/markers/doors; no incorrect cabin labels. Actual crew chart pixel parity and unchanged anchor.
+- [ ] Root focused and exact cumulative native, approved actual public/device verification.
+
+### 0.10.55.106 (source-backed Phobos shape observation)
+- [x] Actual official source DSK hash, body/frame, native triangle intersections, scale/original origin, source/derived uncertainty and open-use provenance recorded. No optical/landing/route or live data claim.
+- [x] Bounded two quality tiers only on explicit Field Guide selection, integrity/source metadata, rotation/reset/retirement/cancellation and original native geometry view evidence.
+- [x] Root integrated selected source Phobos plus existing guide controls/Ganymede/HAB 4/4 passed after exact catalog count fixture update.
+- [ ] Exact cumulative native and approved public/device verification.
