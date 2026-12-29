@@ -1,0 +1,509 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "id": "P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W",
+  "properties": {
+    "start_datetime": "2023-04-18T12:00:00.000000Z",
+    "end_datetime": "2023-04-18T12:00:00.000000Z",
+    "title": "DTM: P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W",
+    "description": "This is a digital terrain model (DTM) extracted from Context Camera (CTX) stereo images from the Mars Reconnaissance Orbiter mission. This data product is a DTM from stereo images acquired at approximately 6 meters/pixel resolution, which allows an output DTM resolution of 20 meters/pixel. The DTM was generated using the Ames Stereo Pipeline software (https://github.com/NeoGeographyToolkit/StereoPipeline)and using automated methods. All MRO CTX images were relatively controlled to one another before DTM generation. The final DTM is absolutely aligned to MOLA. Therefore,these are absolutely controlled DTMs and orthoimages. The isis_provenance and asp_provenance metadata files provide reproducible workflows for the generation of these DTM products. Input data were first relatively aligned and photogrammetrically controlled at the Mars quad level. Next, community sensor model (CSM) Image Support Data (ISDs) were created to support processing using the CSM in ASP. Low resolution, 100mpp DTMs were then generated for each stereopair and used to seed the generation of a high resolution DTM. This high resolution DTM was aligned to MOLA using a two step pc_align process. Fro the aligned point cloud the final DEM was extracted at the described post spacing and a final adjustment made to align with the Mars aeroid (geoid). All products for release were then converted to cloud optimized geotiffs (COGs) and appropriate metadata generated.",
+    "missions": [
+      "Mars Reconnaissance Orbiter (MRO)"
+    ],
+    "instruments": [
+      "Context Camera (CTX)"
+    ],
+    "gsd": 20.311841566472214,
+    "license": "CC0-1.0",
+    "proj:epsg": null,
+    "proj:wkt2": "PROJCS[\"Mars (2015) - Sphere / Ocentric / Equirectangular, clon = 0\",GEOGCS[\"Mars (2015) - Sphere / Ocentric\",DATUM[\"Mars (2015) - Sphere\",SPHEROID[\"Mars (2015) - Sphere\",3396190,0]],PRIMEM[\"Reference Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",0],PARAMETER[\"central_meridian\",0],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "proj:projjson": {
+      "$schema": "https://proj.org/schemas/v0.5/projjson.schema.json",
+      "type": "ProjectedCRS",
+      "name": "Mars (2015) - Sphere / Ocentric / Equirectangular, clon = 0",
+      "base_crs": {
+        "name": "Mars (2015) - Sphere / Ocentric",
+        "datum": {
+          "type": "GeodeticReferenceFrame",
+          "name": "Mars (2015) - Sphere",
+          "ellipsoid": {
+            "name": "Mars (2015) - Sphere",
+            "radius": 3396190
+          },
+          "prime_meridian": {
+            "name": "Reference Meridian",
+            "longitude": 0
+          }
+        },
+        "coordinate_system": {
+          "subtype": "ellipsoidal",
+          "axis": [
+            {
+              "name": "Latitude",
+              "abbreviation": "lat",
+              "direction": "north",
+              "unit": "degree"
+            },
+            {
+              "name": "Longitude",
+              "abbreviation": "lon",
+              "direction": "east",
+              "unit": "degree"
+            }
+          ]
+        }
+      },
+      "conversion": {
+        "name": "Equidistant Cylindrical",
+        "method": {
+          "name": "Equidistant Cylindrical",
+          "id": {
+            "authority": "EPSG",
+            "code": 1028
+          }
+        },
+        "parameters": [
+          {
+            "name": "Latitude of 1st standard parallel",
+            "value": 0,
+            "unit": "degree",
+            "id": {
+              "authority": "EPSG",
+              "code": 8823
+            }
+          },
+          {
+            "name": "Latitude of natural origin",
+            "value": 0,
+            "unit": {
+              "type": "Unit",
+              "name": "",
+              "conversion_factor": 1
+            },
+            "id": {
+              "authority": "EPSG",
+              "code": 8801
+            }
+          },
+          {
+            "name": "Longitude of natural origin",
+            "value": 0,
+            "unit": "degree",
+            "id": {
+              "authority": "EPSG",
+              "code": 8802
+            }
+          },
+          {
+            "name": "False easting",
+            "value": 0,
+            "unit": "metre",
+            "id": {
+              "authority": "EPSG",
+              "code": 8806
+            }
+          },
+          {
+            "name": "False northing",
+            "value": 0,
+            "unit": "metre",
+            "id": {
+              "authority": "EPSG",
+              "code": 8807
+            }
+          }
+        ]
+      },
+      "coordinate_system": {
+        "subtype": "Cartesian",
+        "axis": [
+          {
+            "name": "Easting",
+            "abbreviation": "",
+            "direction": "east",
+            "unit": "metre"
+          },
+          {
+            "name": "Northing",
+            "abbreviation": "",
+            "direction": "north",
+            "unit": "metre"
+          }
+        ]
+      }
+    },
+    "proj:bbox": [
+      -33.92923197936125,
+      -24.450355376921262,
+      -33.30848256119822,
+      -23.1687441643568
+    ],
+    "proj:centroid": {
+      "lat": -23.811740201819816,
+      "lon": -33.61941501164301
+    },
+    "proj:shape": [
+      3707,
+      1784
+    ],
+    "proj:transform": [
+      -2010784.9561099156,
+      20.311841566472214,
+      0,
+      -1373792.3107123703,
+      0,
+      -20.311841566472214
+    ],
+    "cube:dimensions": {
+      "x": {
+        "type": "spatial",
+        "axis": "x",
+        "extent": [
+          -33.92923197936125,
+          -33.30848256119822
+        ]
+      },
+      "y": {
+        "type": "spatial",
+        "axis": "y",
+        "extent": [
+          -24.450355376921262,
+          -23.1687441643568
+        ]
+      }
+    },
+    "ssys:targets": [
+      "Mars"
+    ],
+    "datetime": "2023-04-18T12:00:00Z",
+    "created": "2023-04-20T16:03:40.947Z",
+    "updated": "2023-04-20T16:03:40.947Z"
+  },
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -33.46729119419615,
+          -23.178176038964363
+        ],
+        [
+          -33.45597038909932,
+          -23.26546368538705
+        ],
+        [
+          -33.44462616618546,
+          -23.352772989571545
+        ],
+        [
+          -33.43316177159892,
+          -23.440112972471415
+        ],
+        [
+          -33.42205089293623,
+          -23.52752699589355
+        ],
+        [
+          -33.410359925662874,
+          -23.61473679387824
+        ],
+        [
+          -33.39830983011956,
+          -23.70195640180456
+        ],
+        [
+          -33.386776439688674,
+          -23.789259652979606
+        ],
+        [
+          -33.37541167263532,
+          -23.876566332805464
+        ],
+        [
+          -33.36424370764985,
+          -23.963892688235966
+        ],
+        [
+          -33.3529857737941,
+          -24.05126688074902
+        ],
+        [
+          -33.341568970207106,
+          -24.138576746273745
+        ],
+        [
+          -33.33030375908112,
+          -24.225907017294507
+        ],
+        [
+          -33.319285894134055,
+          -24.313273408745626
+        ],
+        [
+          -33.30848256119822,
+          -24.400719847924456
+        ],
+        [
+          -33.37114669793738,
+          -24.407509462920405
+        ],
+        [
+          -33.451772830576374,
+          -24.416192287814038
+        ],
+        [
+          -33.5327678383058,
+          -24.424862549183374
+        ],
+        [
+          -33.61374057283041,
+          -24.433479727562183
+        ],
+        [
+          -33.69424949768154,
+          -24.442000267432565
+        ],
+        [
+          -33.773584422908925,
+          -24.450355376921262
+        ],
+        [
+          -33.77608806455737,
+          -24.43100588655401
+        ],
+        [
+          -33.78679905469971,
+          -24.343670901940648
+        ],
+        [
+          -33.79807540904483,
+          -24.25637765363651
+        ],
+        [
+          -33.80900545717202,
+          -24.16905984802802
+        ],
+        [
+          -33.820397826390604,
+          -24.08175621778828
+        ],
+        [
+          -33.831584172153214,
+          -23.994419032530256
+        ],
+        [
+          -33.84259722045368,
+          -23.9071189799381
+        ],
+        [
+          -33.8537609424024,
+          -23.81983725584579
+        ],
+        [
+          -33.864853451808074,
+          -23.73250879841697
+        ],
+        [
+          -33.87588919834917,
+          -23.645190251117175
+        ],
+        [
+          -33.88676776449057,
+          -23.557925592475552
+        ],
+        [
+          -33.89797904795989,
+          -23.47050602733916
+        ],
+        [
+          -33.90902332405824,
+          -23.38316572793073
+        ],
+        [
+          -33.92008518427235,
+          -23.295794829782324
+        ],
+        [
+          -33.92923197936125,
+          -23.222908648699992
+        ],
+        [
+          -33.89251874737943,
+          -23.218640557899498
+        ],
+        [
+          -33.8070070385192,
+          -23.208673698824615
+        ],
+        [
+          -33.7199783856077,
+          -23.19848141953659
+        ],
+        [
+          -33.62902237521439,
+          -23.187751334061694
+        ],
+        [
+          -33.54370968185964,
+          -23.17768763152576
+        ],
+        [
+          -33.468522069415314,
+          -23.1687441643568
+        ],
+        [
+          -33.46729119419615,
+          -23.178176038964363
+        ]
+      ]
+    ]
+  },
+  "links": [
+    {
+      "rel": "self",
+      "type": "application/geo+json",
+      "href": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_ctx_controlled_usgs_dtms/items/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W"
+    },
+    {
+      "rel": "parent",
+      "type": "application/json",
+      "href": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_ctx_controlled_usgs_dtms"
+    },
+    {
+      "rel": "collection",
+      "type": "application/json",
+      "href": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_ctx_controlled_usgs_dtms"
+    },
+    {
+      "rel": "root",
+      "type": "application/json",
+      "href": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod"
+    }
+  ],
+  "assets": {
+    "image": {
+      "roles": [
+        "data",
+        "overview"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W_hillshade.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Hillshade",
+      "raster:bands": [
+        {
+          "data_type": "uint8",
+          "nodata": 0,
+          "statistics": {
+            "mean": 136.839,
+            "maximum": 255,
+            "stddev": 36.963,
+            "minimum": 1
+          }
+        }
+      ],
+      "key": "image"
+    },
+    "thumbnail": {
+      "roles": [
+        "thumbnail"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W.jpg",
+      "type": "image/jpeg",
+      "title": "Thumbnail",
+      "key": "thumbnail"
+    },
+    "orthoimage": {
+      "roles": [
+        "data"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W_orthoimage.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Orthoimage",
+      "raster:bands": [
+        {
+          "data_type": "float32",
+          "nodata": -32767,
+          "statistics": {
+            "mean": 0.432,
+            "maximum": 1.317,
+            "stddev": 0.127,
+            "minimum": -0.083
+          }
+        }
+      ],
+      "key": "orthoimage"
+    },
+    "qa_metrics": {
+      "roles": [
+        "metadata"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/qa_metrics.txt",
+      "type": "text/plain",
+      "title": "ASP Generated Quality Assurance Metrics",
+      "key": "qa_metrics"
+    },
+    "dtm": {
+      "roles": [
+        "data"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W_dtm.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Digital Terrain Model",
+      "raster:bands": [
+        {
+          "data_type": "float32",
+          "nodata": -32767,
+          "statistics": {
+            "mean": -816.193,
+            "maximum": 350.921,
+            "stddev": 444.031,
+            "minimum": -1633.447
+          }
+        }
+      ],
+      "key": "dtm"
+    },
+    "mola_csv": {
+      "roles": [
+        "metadata"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W_mola_shots.csv",
+      "type": "text/plain",
+      "title": "MOLA Spot Observations Used for initial pc-align",
+      "key": "mola_csv"
+    },
+    "intersection_error": {
+      "roles": [
+        "metadata"
+      ],
+      "href": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W/P01_001336_1560_XI_24S033W__P01_001534_1559_XI_24S033W_intersection_error.tif",
+      "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+      "title": "Intersection Error",
+      "raster:bands": [
+        {
+          "data_type": "float32",
+          "nodata": -32767,
+          "statistics": {
+            "mean": 1.117,
+            "maximum": 4.799,
+            "stddev": 0.823,
+            "minimum": 0
+          }
+        }
+      ],
+      "key": "intersection_error"
+    }
+  },
+  "bbox": [
+    -33.92923197936125,
+    -24.450355376921262,
+    -33.30848256119822,
+    -23.1687441643568
+  ],
+  "stac_extensions": [
+    "https://stac-extensions.github.io/projection/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/datacube/v1.0.0/schema.json",
+    "https://raw.githubusercontent.com/thareUSGS/ssys/main/json-schema/schema.json"
+  ],
+  "collection": "mro_ctx_controlled_usgs_dtms"
+}

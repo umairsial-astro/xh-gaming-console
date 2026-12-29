@@ -42,7 +42,7 @@ export function beginFlight(m){
  f.preparing=false;f.seatRoute=null;f.seatProgress=1;f.piloting=true;f.landing=false;f.vx=f.vz=f.climbMps=f.speedMps=f.yawRate=f.bank=f.pitch=f.plume=0;s.interior=null;
  m.player.yawRad=wrap(f.heading+Math.PI);m.player.pitchRad=0;m.player.positionM=[f.x,terrainHeight(f.x,f.z),f.z];return true;
 }
-export function finishFlight(m){const f=m.surface.flight;if(!f.piloting||f.altitudeM>.015)return false;f.piloting=false;f.landing=false;f.vx=f.vz=f.speedMps=f.climbMps=f.bank=f.pitch=f.plume=0;m.player.positionM=[f.x,terrainHeight(f.x,f.z),f.z];enterCabin(m,'ship');const c=m.surface.interior;if(c){c.x=0;c.z=-2.44;m.player.yawRad=0;m.player.bodyYawRad=0;}return true;}
+export function finishFlight(m){const f=m.surface.flight;if(!f.piloting||f.altitudeM>.015)return false;/* Accepted settled park uses the same zero-clearance state as restored parked saves and crew terrain. */f.altitudeM=0;f.piloting=false;f.landing=false;f.vx=f.vz=f.speedMps=f.climbMps=f.bank=f.pitch=f.plume=0;m.player.positionM=[f.x,terrainHeight(f.x,f.z),f.z];enterCabin(m,'ship');const c=m.surface.interior;if(c){c.x=0;c.z=-2.44;m.player.yawRad=0;m.player.bodyYawRad=0;}return true;}
 export function flightAction(m){const f=m.surface.flight;
  if(f.preparing)return cancelPilot(m)?'Pilot preparation cancelled':'';
  if(!f.piloting)return '';if(f.altitudeM<=.015){finishFlight(m);return 'Surveyor parked · pilot deck';}

@@ -7,7 +7,7 @@ const make=(siteId,name,short,title,regional128,lat,lonEast,postingM,datumElevat
  source:'https://doi.org/10.5066/P9JKVWR3',
  note:'Source crop centre, separate registered terrain survey after ordinary landed Surveyor EVA. This is not a waypoint, a real landing location or the entire IAU-named feature.'
 });
-export const OLYMPUS_GROUND_SITE='mars-olympus-ctx', MELAS_GROUND_SITE='mars-melas-ctx', HELLAS_GROUND_SITE='mars-hellas-ctx', AEOLIS_GROUND_SITE='mars-aeolis-ctx', GUSEV_GROUND_SITE='mars-gusev-ctx', ELYSIUM_MONS_GROUND_SITE='mars-elysium-mons-ctx', JEZERO_GROUND_SITE='mars-jezero-ctx', ARGYRE_GROUND_SITE='mars-argyre-ctx', UTOPIA_GROUND_SITE='mars-utopia-ctx';
+export const OLYMPUS_GROUND_SITE='mars-olympus-ctx', MELAS_GROUND_SITE='mars-melas-ctx', HELLAS_GROUND_SITE='mars-hellas-ctx', AEOLIS_GROUND_SITE='mars-aeolis-ctx', GUSEV_GROUND_SITE='mars-gusev-ctx', ELYSIUM_MONS_GROUND_SITE='mars-elysium-mons-ctx', JEZERO_GROUND_SITE='mars-jezero-ctx', ARGYRE_GROUND_SITE='mars-argyre-ctx', UTOPIA_GROUND_SITE='mars-utopia-ctx', EBERSWALDE_GROUND_SITE='mars-eberswalde-ctx';
 export const MARS_CTX_GROUND_SITES=Object.freeze([
  make(OLYMPUS_GROUND_SITE,'Olympus Mons CTX caldera vicinity','Olympus','OLYMPUS MONS', 'olympus-summit',18.550039417069826,226.60002033392752,20.152587246652377,17944.841796875),
  make(MELAS_GROUND_SITE,'Melas Chasma CTX southern interior','Melas','MELAS CHASMA', 'valles-melas',-11.99992264596742,289.02016348311855,20.062106281182512,-3630.393310546875),
@@ -17,7 +17,8 @@ export const MARS_CTX_GROUND_SITES=Object.freeze([
  make(ELYSIUM_MONS_GROUND_SITE,'Elysium Mons western upper-slope CTX source crop','Elysium Mons','ELYSIUM MONS','elysium-mons-west',24.99996063052664,146.84995785761797,20.184095496130162,11884.25390625),
  make(JEZERO_GROUND_SITE,'Jezero crater western delta CTX source crop','Jezero delta','JEZERO DELTA','jezero-delta',18.440139238634654,77.4001167374767,20.379785481915548,-2481.72802734375),
  make(ARGYRE_GROUND_SITE,'Argyre Planitia NW inner basin margin CTX source crop','Argyre margin','ARGYRE PLANITIA','argyre-nw-margin',-44.90006491651195,312.30005046402783,20.461945114466054,-2152.091796875),
- make(UTOPIA_GROUND_SITE,'Utopia Planitia western lowland plains CTX source crop','Utopia plains','UTOPIA PLANITIA','utopia-west-plains',46.64009509796535,89.09981297866783,23.996581408112203,-4573.4287109375)
+ make(UTOPIA_GROUND_SITE,'Utopia Planitia western lowland plains CTX source crop','Utopia plains','UTOPIA PLANITIA','utopia-west-plains',46.64009509796535,89.09981297866783,23.996581408112203,-4573.4287109375),
+ make(EBERSWALDE_GROUND_SITE,'Eberswalde crater western delta CTX source crop','Eberswalde delta','EBERSWALDE DELTA','eberswalde-west-delta',-23.83515350250146,326.3809638853722,20.311841566472214,-1346.5904541015625)
 ]);
 export const ctxGroundSite=id=>MARS_CTX_GROUND_SITES.find(s=>s.siteId===id)||null;
 // Separate source choice at almost the same registered Jezero crop centre.
