@@ -1,0 +1,24 @@
+{
+  "source": "NASA Viking imagery / NASA Ames colorized / USGS MDIM2.1, historical processed color",
+  "sourceURL": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+  "sourceAsset": "assets/mars-globe/Mars-MDIM21-high.webp",
+  "sourceSHA256": "3bb70781e6d9c5d0f6ebdb8fe84309ce98d518b1a62020a2e336e676d8c43a3e",
+  "sourceSize": [
+    2048,
+    1024
+  ],
+  "pixelBounds": [
+    425,
+    539,
+    485,
+    571
+  ],
+  "size": [
+    60,
+    32
+  ],
+  "sha256": "b48b0cd0dc9bb686afea3f75c9180b6307bb8235516adf8bb503f654b7b87ba9",
+  "bytes": 5207,
+  "sourcePostingDeg": 0.17578125,
+  "note": "Exact lossless RGB crop of existing decoded WebP, no resampling, no new generated colour; displayed map context ~10.4 km equatorial pixels, not native 232m source and not fine surface texture."
+}

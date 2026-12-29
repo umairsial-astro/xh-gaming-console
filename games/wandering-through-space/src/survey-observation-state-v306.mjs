@@ -7,7 +7,7 @@ const finite=Number.isFinite;
 const validText=(x,max)=>typeof x==='string'&&x.length>0&&x.length<=max;
 export function normalizeSurveyObservation(row){
  const site=marsGroundSurveySite(row?.siteId);
- if(!site||!validText(row.sourceEpoch,280)||!validText(row.uncertainty,360)||row.datum!=='Mars areoid elevation'||row.sourceUrl!==site.source||
+ if(!site||site.sourceScannerSupported===false||!validText(row.sourceEpoch,280)||!validText(row.uncertainty,360)||row.datum!=='Mars areoid elevation'||row.sourceUrl!==site.source||
  ![row.latitudeDeg,row.longitudeDeg,row.xM,row.zM,row.elevationM,row.sourceSpacingM,row.displaySpacingM,row.missionGameSeconds,row.surveyElapsedSeconds].every(finite)||
  Math.abs(row.latitudeDeg)>90||row.longitudeDeg<0||row.longitudeDeg>=360||Math.abs(row.xM)>4000||Math.abs(row.zM)>4000||Math.abs(row.elevationM)>30000||
  row.elevationM%10!==0||Math.abs(row.sourceSpacingM-site.postingM)>1e-7||row.displaySpacingM<row.sourceSpacingM||row.displaySpacingM>row.sourceSpacingM*8+1e-6||row.missionGameSeconds<0||row.surveyElapsedSeconds<0||

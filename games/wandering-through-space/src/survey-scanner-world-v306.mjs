@@ -6,7 +6,7 @@ import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 import {surveySourceReading,appendSurveyObservation,surveyJournal,observationCoordinates,observationSummary} from './survey-observation-state-v306.mjs';
 import {writeScannerLines} from './astra-equipment-material-v117.mjs';
 const $=id=>globalThis.document?.getElementById(id);
-function valid(w){const v=w.planetSurface;return !!(v?.active&&v.measured&&v.field?.measuredSourceValidated&&v.field?.geographicSourceValidated&&marsGroundSurveySite(v.field.siteId)&&sameCtxGroundEntry(w,v.groundEntry,{active:true}));}
+function valid(w){const v=w.planetSurface;return !!(v?.active&&v.measured&&v.field?.measuredSourceValidated&&v.field?.geographicSourceValidated&&v.field.sourceScannerSupported!==false&&marsGroundSurveySite(v.field.siteId)&&sameCtxGroundEntry(w,v.groundEntry,{active:true}));}
 function stationary(w){const i=w.input?.()||{};return !i.jump&&Math.abs(i.forward||0)<.001&&Math.abs(i.right||0)<.001;}
 function original(w){return w._marsScannerReady===true&&w.nativeScanner?.userData?.equipment?.id==='scanner'&&w.nativeScanner.parent===w.hand&&w.hand.parent===w.camera&&w.nativeScanner.getObjectByName('LIVE source screen')?.isMesh&&!!w.nativeScanner.userData.liveScreen?.texture;}
 export function clearSurveyScanner(w){const v=w.planetSurface,a=v?._sourceScannerAnchor;if(a){w.hand.position.copy(a.position);w.hand.quaternion.copy(a.quaternion);w.hand.scale.copy(a.scale);w.hand.visible=a.visible;w.nativeScanner.visible=a.scannerVisible;delete v._sourceScannerAnchor;}if(v)delete v.sourceScannerRaised;for(const id of ['survey-scanner-toggle','survey-scanner-log']){const b=$(id);if(b){b.hidden=true;b.disabled=true;}}}
