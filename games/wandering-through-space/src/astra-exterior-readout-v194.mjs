@@ -20,7 +20,7 @@ export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementBy
  if(!aboard||w.overlay||w.disposed||w.root?.hidden||globalThis.document?.hidden||!w.activeAstra?.()||!w._carrierView?.deck||w.planetSurface?.active||w.crewDeck?.active||!Array.isArray(f?.position)||!Array.isArray(f?.velocity))return false;
  const host=w.stage?.host?.dataset,exterior=w.settings?.camera==='third-person',automatic=exterior&&w._stationExteriorTracking!==false&&host?.stationTargetTracking?.startsWith('automatic');
  const contact=automatic&&host?.stationViewContact?BODIES.find(b=>b.id===host.stationViewContact&&!b.region):null;
- const id=w._stationExteriorTracking===false?f.target:contact?.id||w._stationViewTarget||f.target,body=BODIES.find(b=>b.id===id)||BODIES.find(b=>b.id===f.target);if(!body)return false;
+ const id=!exterior||w._stationExteriorTracking===false?f.target:contact?.id||w._stationViewTarget||f.target,body=BODIES.find(b=>b.id===id)||BODIES.find(b=>b.id===f.target);if(!body)return false;
  const routeName=BODIES.find(b=>b.id===f.target)?.name||f.target;
  const centre=gameBodyCenter(f,body.id,now),m=gameFlightMeasurements(f,body,centre),source=gameCelestialSource(f,body.id);
  if(!m.xyz||m.range===null||m.speed===null)return false;
@@ -30,7 +30,7 @@ export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementBy
  const phase=f.route?'AUTOPILOT':f.lock?'STATION KEEPING':w.m.astraFlight?.boost?'MANUAL BOOST':w.m.astraFlight?.cruiseHold?'MANUAL HOLD':'MANUAL';
  const tag=get('flight-tag'),range=get('flight-alt'),speed=get('flight-speed'),mode=get('flight-mode'),coords=get('coordinates'),distance=get('objective-distance');
  const viewName=exterior?(host?.stationTargetTracking==='manual chase'?'CHASE':host?.stationTargetTracking==='manual orbit'?'FREE ORBIT':automatic?'TRACKING':null):null;
- write(tag,'ASTRA · '+(viewName?viewName+' · ':'')+sourceShort);write(range,body.name+' centre '+num(m.range)+' km');saveTitle(range,(contact?'Camera contact':'Selected')+' game range to '+body.name+' centre (not terrain altitude). '+source.label);
+ write(tag,'ASTRA · '+(viewName?viewName+' · ':'')+sourceShort);write(range,body.name+' centre '+num(m.range)+' km');saveTitle(range,(contact?'Camera contact game range':!exterior?'Current game target range':'Selected game range')+' to '+body.name+' centre (not terrain altitude). '+source.label);
  write(speed,num(m.speed,4)+(m.compressedCourse?' game km/s · fictional demo':' km/s'));saveTitle(speed,m.compressedCourse?'Fictional compressed demo rate in game distance per simulation second. Not physical craft speed. Last accepted game step: '+num(m.accepted,6)+' game km/s average.':'Actual game velocity magnitude: '+num(m.speed*1000,3)+' m/s. Last accepted movement step: '+num(m.accepted,6)+(m.acceptedCompressed?' game km/s average · fictional compressed demo.':' km/s average.')+' Simulated craft speed.');
  write(mode,(travel&&!f.route?travel+' · ':'')+phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
  write(coords,'Game XYZ '+m.xyz.map(n=>num(n)).join(' / ')+' km');

@@ -46,7 +46,7 @@ export function regionTile(ix,iz,segments=16,{size=C,edgeSegments=16,mapped=fals
 }
 function photo(url,color){return new Promise((resolve,reject)=>new T.TextureLoader().load(url,t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;resolve(t);},undefined,reject));}
 export const attachTerrainBlend=attachMarsTerrainBlend;
-export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUntilGround=false,sourceGround=null}={}){
+export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUntilGround=false,sourceGround=null,initialLOD=[0,0,0]}={}){
  const ground=sourceGround||new T.Group();ground.name='Explorable seamless streamed regional heightfield';if(!ground.parent)scene.add(ground);
  // The source group's identity and parent are available to the orbital camera
  // for its original Mars sky/fog continuity, without allocating any hidden
@@ -55,8 +55,8 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  if(deferUntilGround){
   let active=null,disposed=false;
   const empty=new Map();
-  const materialize=()=>{if(disposed)return null;if(!active)active=buildLandscape(scene,quality,software,{onlineCTX,sourceGround:ground});return active;};
-  return {ground,get tiles(){return active?.tiles||empty;},get horizon(){return active?.horizon||null;},updateLOD(x,z,altitude=0){return materialize()?.updateLOD(x,z,altitude);},updateView(camera){return active?.updateView(camera)||false;},dispose(){if(disposed)return;disposed=true;active?.dispose();},ctxStats:()=>active?.ctxStats()||null};
+  const materialize=(x,z,altitude)=>{if(disposed)return null;if(!active)active=buildLandscape(scene,quality,software,{onlineCTX,sourceGround:ground,initialLOD:[x,z,altitude]});return active;};
+  return {ground,get tiles(){return active?.tiles||empty;},get horizon(){return active?.horizon||null;},updateLOD(x,z,altitude=0){if(disposed)return;if(active)return active.updateLOD(x,z,altitude);materialize(x,z,altitude);},updateView(camera){return active?.updateView(camera)||false;},dispose(){if(disposed)return;disposed=true;active?.dispose();},ctxStats:()=>active?.ctxStats()||null};
  }
  // All five terrain fallback materials use the exact same generated pixels.
  // Keep independent texture objects and independent byte arrays, generate once.
@@ -136,7 +136,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  }
  function updateView(camera){const next=captureMarsView(camera,viewState);if(!next)return false;const changed=next.token!==viewState?.token;viewState=next;if(changed){updateLOD(...lastLOD);return true;}return false;}
  scene.userData.terrainViewUpdate=updateView;
- updateLOD(0,0);
+ updateLOD(...initialLOD);
  if(typeof Image!=='undefined'){(async()=>{try{const g=await photo((await (software?import('../assets/terrain/mardi-gale-cpu-detail-v134.mjs'):import('../assets/terrain/mardi-gale-detail-v134.mjs'))).default,true),r=await photo((await import('../assets/terrain/cliff-albedo-v063.mjs')).default,true);if(!ground.parent){g.dispose();r.dispose();return;}const materials=[mat,mappedMat,atlasMat,streamMat,globalMat];applyMarsSurfaceMaps(materials,{albedo:g,software});attachTerrainBlend(mat,r);scene.userData.surfaceTexture=SOURCE_SURFACE_PROVENANCE.micro;scene.userData.surfaceReflectance=SOURCE_SURFACE_PROVENANCE.macro;scene.userData.cliffTexture='NASA/JPL-Caltech/MSSS PIA21044 Murray Buttes · source-photo material, not mapped exact cliff';if(!software){const [normal,roughness]=await Promise.all([photo((await import('../assets/terrain/mardi-gale-normal-proxy-v118.mjs')).default,false),photo((await import('../assets/terrain/mardi-gale-rough-proxy-v134.mjs')).default,false)]);if(!ground.parent){normal.dispose();roughness.dispose();return;}applyMarsSurfaceMaps(materials,{albedo:g,normal,roughness,software:false});}}catch{if(!mat.terrainCliffMap)scene.userData.surfaceTexture='procedural fallback; source texture unavailable';}})();}
  return {ground,tiles,horizon,updateLOD,updateView,dispose(){if(scene.userData.terrainViewUpdate===updateView)delete scene.userData.terrainViewUpdate;geometryCache.clear();horizon.dispose();streamer?.dispose();},ctxStats:()=>streamer?.stats()||null};
 }
