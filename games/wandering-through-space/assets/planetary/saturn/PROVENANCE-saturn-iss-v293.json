@@ -1,0 +1,107 @@
+{
+  "source": "https://atmos.nmsu.edu/PDS/data/PDS4/co_iss_global-maps/data_derived/Cassini_ISS_RGB_Saturn_global_color_map_original.fits",
+  "sourceDOI": "10.17189/rkkb-6y30",
+  "sourceLicense": "CC0-1.0, DataCite registered rights",
+  "sourceRightsURL": "https://api.datacite.org/dois/10.17189/rkkb-6y30",
+  "sourceCredit": "Li, Liming; West, Robert; Jiang, Xun; Knowles, Benjamin (2023), Cassini ISS Global Maps of Jupiter and Saturn, NASA Planetary Data System. Cassini NASA/ESA/ASI mission.",
+  "sourceSHA256": "32a62eca9b82255c7dd763ba0752cee1664ae73d5ec4d5d5260227deecd422af",
+  "sourceSizeBytes": 77829120,
+  "sourceShape": [
+    3601,
+    1801,
+    3
+  ],
+  "sourcePostingDeg": 0.1,
+  "sourceOpticalResolutionKm": 161,
+  "sourceUTCWindow": [
+    "2011-08-11T03:05:09.695Z",
+    "2011-08-11T11:40:11.412Z"
+  ],
+  "coordinates": {
+    "projection": "equirectangular",
+    "latitude": "planetocentric, north up in output",
+    "longitude": "positive east from 0 to 360 left to right (= source west 360 to 0)",
+    "sourceReferenceAxesKm": [
+      60268,
+      60268,
+      54364
+    ]
+  },
+  "sourceValidPixelCount": 5340283,
+  "sourcePixelCount": 6485401,
+  "sourceOrientationValidation": {
+    "headerConflict": "LAT_C says -90:0.1:90, but raw row0 north is independently established by same PDS browse (axis labels), paper Southern shadow, and raw-to-browse RGB comparison. No flip of FITS array. East increases from 0 to 360.",
+    "browseURL": "https://atmos.nmsu.edu/PDS/data/PDS4/co_iss_global-maps/browse/Browse_Cassini_ISS_RGB_Saturn_global_color_map_original.png",
+    "browseSHA256": "0b572f70ddc6620fd11f3c39a2e38b62c9e0006aece82da1d1ed328db8736bd7",
+    "browseCompareResults": {
+      "reverseY=False,reverseX=False": {
+        "allPixelMAE": 2.5560431752400654,
+        "maskAgreement": 0.9908649676603659,
+        "validRGB_MAE": 0.7741659528953547
+      },
+      "reverseY=False,reverseX=True": {
+        "allPixelMAE": 3.071476338254809,
+        "maskAgreement": 0.9908649676603659,
+        "validRGB_MAE": 1.4047797109971918
+      },
+      "reverseY=True,reverseX=False": {
+        "allPixelMAE": 38.54306030113999,
+        "maskAgreement": 0.8310476160621925,
+        "validRGB_MAE": 4.277879717465693
+      },
+      "reverseY=True,reverseX=True": {
+        "allPixelMAE": 38.541924843874625,
+        "maskAgreement": 0.8310476160621925,
+        "validRGB_MAE": 4.276339995229695
+      }
+    }
+  },
+  "sourceAllLongitudesNoDataLatitudeIntervalsDeg": [
+    [
+      79.0,
+      90.0
+    ],
+    [
+      -0.6,
+      0.2
+    ],
+    [
+      -17.1,
+      -5.4
+    ],
+    [
+      -90.0,
+      -82.1
+    ]
+  ],
+  "noDataRGB": [
+    38,
+    43,
+    53
+  ],
+  "note": "Historical stitched RGB cloud appearance, not live weather, current globe or solid terrain. No-data includes pole gaps, ring obstruction and shadow; slate signals no observation. The dataset-registered CC0 license applies to this scientific FITS, not the separate research article figure. No historical phase geometry applied to game.",
+  "outputs": {
+    "saturn-iss-2011-1800.webp": {
+      "width": 1800,
+      "height": 900,
+      "postingDeg": 0.2,
+      "validPixelCount": 1335600,
+      "totalPixels": 1620000,
+      "sourceSampleIndexStep": 2,
+      "bytes": 933736,
+      "sha256": "79fb816bc75732aca740f7af0407198504c077560bb2184f01d34f47a3a8df4e",
+      "decodedRGB_SHA256": "4c316aacd34ea69fd2aab0592bd122ab57ad6e70121ba5ab2ef9784db1f1d18d"
+    },
+    "saturn-iss-2011-900.webp": {
+      "width": 900,
+      "height": 450,
+      "postingDeg": 0.4,
+      "validPixelCount": 332100,
+      "totalPixels": 405000,
+      "sourceSampleIndexStep": 4,
+      "bytes": 277362,
+      "sha256": "b83fb51c95604f70e95d7fc129a1637445955e8c93063de8cb3cdced3d9dd4bc",
+      "decodedRGB_SHA256": "ce823abe1b994fb73a00a2cc389425431215ee49904c9b28ff06e8cd69d8f288"
+    }
+  }
+}
