@@ -1110,3 +1110,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Entire registered MOLA16 global elevation chart from all 288 source tiles with accurate geographic feature centers, chart-only shading and on-demand layer; no invented mountains.
 - [x] Original current Astra authored PBR body/fairing source-fit material package, actual assembled native and Blender comparisons; no added geometry or broad source redraw, no physical GPU claim.
 - [ ] Exact cumulative native qualification and approved public actual game verify. Regional high-resolution source terrain beyond Gale (Olympus, Valles/Hellas) active separately.
+
+### 0.10.55.147 (combined recovery candidate)
+- [x] Source-truthful 3 geographically registered MOLA128 regions and explicit Olympus CTX historical local survey; actual route / rollback / exact reboard and legacy fallbacks passed.
+- [x] Exact seated head/camera sampling and original visible source warning trim; actual default and overhead warning changed pixels and exact restoration; full manual 250m flight / physical ramp / pause / save path passed.
+- [x] Cumulative native runtime 1166/1171 initial; 5 stale test expectations corrected and all pass on focused reruns, no production runtime modifications during corrections. The result is combined, not a single clean cumulative run.
+- [ ] Exact owner approved release then real deployed browser FPP/TPP and manual/origin/target/terrain routes; hardware GPU and physical phone FPS not represented by native checks.
+- [ ] .148 independent Melas CTX, original cabin source PBR, measured angular movement presentation and optional Syrtis/Elysium optical coverage integration; do not conflate future WIP with this .147.
