@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.113 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.114 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -905,4 +905,12 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Additional physical hovercar shutter/launch explicit save/quit/load/boost/pause/return on actual controlled desktop and touch fixture; no demonstrated user-facing camera defect or production camera rewrite.
 - [x] Integrated focused 3/3 (28.723s), explicit desktop 1/1 (24.449s), agent inherited raster/source geometry 16/16.
 - [x] Exact independently run cumulative native 1074/1074 passed, 0 failed (597.807s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.114 (actual destination first terrain demand)
+- [x] Reproduce original valid distant mapped Surveyor climb and descent; real deferred origin work 160 unrelated Gale tiles and redundant optical request.
+- [x] First demanded x/z/altitude used directly, no unrelated origin tiles or retirement operations; normal Gale, lifecycle/return, final exact native RGB/depth, actual source collision and mission/owner preserved. Original global/coarse and fine regional source scope remains labelled.
+- [x] Root focused source demand 1/1 (11.820s), integrated actual Gale/MOLA16/mobile LOD and new regression 12/12 (13.117s). Original exact stale build-revision fixture updated only.
+- [x] Independent 12 native terrain tests and permanent 10-case edge regression: 490 actual rays, 89,981 exactly equal shared edges, max floor difference 0.913 mm. Root new test 1/1 (7.662s).
+- [x] Exact independently run cumulative native 1076/1076 passed, 0 failed (553.264s).
 - [ ] Approved actual public/device verification.
