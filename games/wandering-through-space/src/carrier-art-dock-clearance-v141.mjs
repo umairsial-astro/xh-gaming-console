@@ -1,3 +1,4 @@
+import {requestBodyPBR,releaseBodyPBR} from './station-body-pbr-v275.mjs';
 import {parkedHovercarOccludedFromBridge,dockedSurveyorOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
 import {requestNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {requestWingCladding,releaseWingCladding} from './station-wing-cladding-v259.mjs';
@@ -121,7 +122,7 @@ const vec=(yaw,pitch)=>new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pit
 export function frameCarrierView(view,w,t,input){
  const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
  const lighting=updateAstraNativeFixtures(view.deck,m,{reducedMotion:!!w.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});for(const l of view.lights||[]){l.userData.astraBaseIntensity??=l.intensity;applyAstraFixtureLight(l,lighting,l.userData.astraBaseIntensity);}w.stage.host.dataset.astraLighting=lighting.mode;
- if(!walk){requestBowFinish(view.deck);requestStationHullArt(view.deck);}if(!walk)requestStationCladding(view.deck);if(!walk)requestNosePodFinish(view.deck);if(!walk)requestWingCladding(view.deck);
+ if(!walk){requestBowFinish(view.deck);requestStationHullArt(view.deck);}if(!walk)requestStationCladding(view.deck);if(!walk)requestBodyPBR(view.deck);if(!walk)requestNosePodFinish(view.deck);if(!walk)requestWingCladding(view.deck);
  view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(pose.pitch||0,pose.yaw,pose.bank||0,'YXZ');view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=!dockedSurveyorOccludedFromBridge(m,pose,w.software);
  // In the independent cabin, keep actual exterior access pieces but not
  // the source solid hull enclosing camera. External view keeps full source.
@@ -210,5 +211,5 @@ export function releaseCarrierView(view,camera,player){
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
  view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
  // normal deck geometry/materials are owned by this view
- delete view.scene.userData.astraCrewFurnitureVisibility;releaseNosePodFinish(view.deck);releaseWingCladding(view.deck);releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);releaseAstraDetachedSourceCaches(view.deck);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);view.interiorAmbient?.removeFromParent();for(const l of view.lights||[])l.removeFromParent();
+ delete view.scene.userData.astraCrewFurnitureVisibility;releaseBodyPBR(view.deck);releaseNosePodFinish(view.deck);releaseWingCladding(view.deck);releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);releaseAstraDetachedSourceCaches(view.deck);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);view.interiorAmbient?.removeFromParent();for(const l of view.lights||[])l.removeFromParent();
 }

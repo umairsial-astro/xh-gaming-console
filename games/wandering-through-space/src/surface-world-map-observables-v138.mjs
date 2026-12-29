@@ -1,6 +1,6 @@
 import {SurfaceWorld as Base} from './surface-world-ground-continuity-v137.mjs';
 import {installGeologyReferencePanel,drawGeologyChart} from './mars-geology-landmarks-v150.mjs';
-import {drawMarsContextMap} from './mars-context-map-v138.mjs';
+import {drawMarsContextMap,releaseMarsReliefMap} from './mars-context-map-v138.mjs';
 import {mapGeoForMission,coordinateLabel,sourceCoverageForGeo,savedWaypoint,waypointObservables,fmtDistance} from './mars-map-observables-v138.mjs';
 import {elevationTierAtGeo,opticalAtCurrentTile,globalMapPixelM,ctxCoverageStatus} from './mars-coverage-v143.mjs';
 import {activeGroundFrame,groundFrameRevision} from './mars-ground-frame-v134.mjs';
@@ -19,7 +19,7 @@ export class SurfaceWorld extends Base{
   const rev=groundFrameRevision();if(this._heritageFrameRevision!==undefined&&this._heritageFrameRevision!==rev)releaseHeritage(this);this._heritageFrameRevision=rev;super.cameraFrame(t,input);
  }
  markHeritage(site){if(!chartAllowed(this.m))return false;const p=projectHeritage(site);if(!Number.isFinite(p.x+p.z))return false;const local=Math.max(Math.abs(p.x),Math.abs(p.z))<=ENV.extentM-2;if(local){setWaypoint(this.m,p.x,p.z);this.mapMode=smallestScopeForPoint(this.m,p);}else{const mark={id:'local-waypoint',worldId:this.m.worldId||this.m.surface?.id||ENV.id,x:p.x,z:p.z,canonical:radialFromGeo(site.lat,site.lon).toArray()};this.m.markers=(this.m.markers||[]).filter(q=>q?.id!==mark.id||q.worldId!==mark.worldId);this.m.markers.push(mark);this.mapMode='global';}this.updateWaypoint();this.atlasBridge?.refreshContext?.();this.map($('large-map'),true);this.onNotice(site.name+' historical waypoint set. Travel remains manual.');return true;}
- map(c,large){const geology=large&&!this.atlasBridge?.active?this._geologyPanel?.state:null;if(large&&this.mapMode==='global'&&globalAllowed(this.m)&&!this.atlasBridge?.active){drawMarsContextMap(c,this.m,{geology});return;}super.map(c,large);if(geology?.enabled&&chartAllowed(this.m))drawGeologyChart(c,this.m,this.mapMode,geology.selectedId);}
+ map(c,large){const geology=large&&!this.atlasBridge?.active?this._geologyPanel?.state:null;if(large&&this.mapMode==='global'&&globalAllowed(this.m)&&!this.atlasBridge?.active){drawMarsContextMap(c,this.m,{geology,layer:this._marsGlobalRefLayer||'optical',onReady:()=>{if(!this.disposed&&this.overlay==='map'&&this.mapMode==='global'&&!this.atlasBridge?.active)this.map(c,true);}});return;}super.map(c,large);if(geology?.enabled&&chartAllowed(this.m))drawGeologyChart(c,this.m,this.mapMode,geology.selectedId);}
  updateWaypoint(){
   super.updateWaypoint();if(this.atlasBridge?.active)return;const m=this.m,global=this.mapMode==='global'&&globalAllowed(m),local=chartAllowed(m);
   // When a global view is no longer valid (inside a cabin/carrier), reset only
@@ -27,8 +27,12 @@ export class SurfaceWorld extends Base{
   if(this.mapMode==='global'&&!global){this.mapMode='local';this.atlasBridge?.refreshContext?.();}
   const canvas=$('large-map');if(canvas?.width&&canvas?.height){if(global){if(canvas.height!==270)canvas.height=270;}else if(canvas.height!==360)canvas.height=360;}
   const reference=$('mars-context-reference'),contextCanvas=$('mars-context-map');if(reference)reference.hidden=!global;if(contextCanvas)contextCanvas.hidden=true;
+  const layer=$('mars-reference-layer'),legend=$('mars-relief-legend');
+  if(layer&&!this._marsGlobalLayerBound&&typeof this.listen==='function'){this._marsGlobalLayerBound=true;this.listen(layer,'change',()=>{if(this.overlay!=='map'||this.atlasBridge?.active||this.mapMode!=='global'||!globalAllowed(this.m))return;this._marsGlobalRefLayer=layer.value==='relief'?'relief':'optical';if(this._marsGlobalRefLayer!=='relief')releaseMarsReliefMap();this.updateWaypoint();const c=$('large-map');if(c)this.map(c,true);});}
+  const relief=global&&this._marsGlobalRefLayer==='relief';if(layer)layer.value=relief?'relief':'optical';if(legend)legend.hidden=!relief;if(!global){this._marsGlobalRefLayer='optical';releaseMarsReliefMap();}
+
   if(global){
-   text('map-title','Global Mars reference');text('map-subtitle','VIKING OPTICAL MOSAIC / HISTORICAL TOUCHDOWN RECORDS');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])hide(id,true);
+   text('map-title','Global Mars reference');text('map-subtitle',relief?'MOLA ELEVATION / MEASURED GLOBAL TOPOGRAPHY':'VIKING OPTICAL MOSAIC / HISTORICAL TOUCHDOWN RECORDS');for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale'])hide(id,true);
    text('waypoint-label','Read-only global map. Historical orange points, teal game position, amber saved waypoint. Open geology overlay for cyan reference centres. Select a local scope to set a chart pin. No movement is automatic.');
    const g=mapGeoForMission(m);text('mars-context-coordinates',coordinateLabel(g));
   }else if(local){
@@ -50,7 +54,7 @@ export class SurfaceWorld extends Base{
  updateMapSourceCue(global,local){const label=$('waypoint-label');if(!label?.parentElement)return;let cue=this._mapSourceCue;if(!cue){cue=document.createElement('p');cue.id='mars-map-source-observables';cue.style.cssText='font-size:12px;line-height:1.5;color:#bbc8cb;margin:8px 0;padding:8px;background:#13191c;border-left:2px solid #8c9b9d;border-radius:4px';label.parentElement.insertBefore(cue,label.nextSibling);this._mapSourceCue=cue;}cue.hidden=!global&&!local;if(cue.hidden)return;
   const g=mapGeoForMission(this.m),wp=waypointObservables(this.m),elev=elevationTierAtGeo(g),elevation=elev?'Elevation source at game location: '+elev.label+' · nominal sample '+fmtDistance(elev.spacingM)+'. '+elev.detail:'Elevation source not identified.';
   const put=value=>{if(cue.textContent!==value)cue.textContent=value;};
-  if(global){put('Global reference image: NASA/USGS Viking MDIM2.1 · game copy 2048×1024 (~'+fmtDistance(globalMapPixelM())+' equatorial pixels), not its 232m source posting. '+elevation+' Historical coordinates are fixed reference records, not live rovers or terrain resolution; four GISS markers are rounded; InSight and Viking records use the supplied scientific/PDS sources without asserting absolute accuracy.'+(wp?' Saved waypoint '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' reference-sphere arc.':'')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true));return;}
+  if(global&&this._marsGlobalRefLayer==='relief'){put('Global topographic chart: NASA MOLA16 exact source cells, native 3.705 km nominal equatorial posting, mean 2×2 display pixels ~7.41 km. Colors and shaded relief depict areoid-relative elevation, not observed optical color. '+elevation+' No changes to terrain, waypoints or movement.');return;}if(global){put('Global reference image: NASA/USGS Viking MDIM2.1 · game copy 2048×1024 (~'+fmtDistance(globalMapPixelM())+' equatorial pixels), not its 232m source posting. '+elevation+' Historical coordinates are fixed reference records, not live rovers or terrain resolution; four GISS markers are rounded; InSight and Viking records use the supplied scientific/PDS sources without asserting absolute accuracy.'+(wp?' Saved waypoint '+coordinateLabel(wp.target)+' · '+fmtDistance(wp.arcM)+' reference-sphere arc.':'')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true));return;}
   const s=mapSpec(this.m,true,this.mapMode),f=this.m.surface?.flight,p=this.m.player?.positionM,optical=opticalAtCurrentTile(this.landscape,f?.piloting?f.x:p?.[0],f?.piloting?f.z:p?.[2],g);
   put('Game location '+coordinateLabel(g)+' · '+elevation+' Optical layer on current ground tile: '+(optical?optical.label+(Number.isFinite(optical.spacingM)?' · ~'+fmtDistance(optical.spacingM)+' equatorial output pixel':'')+'. '+optical.detail:'Not confirmed loaded.')+' '+ctxCoverageStatus(g,this.settings?.onlineCTX===true)+' Chart span '+fmtDistance(s.half*2)+'. Mesh interpolation and representative materials are not new measurements; geographic reference arc uses the 3,396.19 km game source sphere.');
  }
@@ -65,5 +69,5 @@ export class SurfaceWorld extends Base{
   }
  }
  updateHUD(){super.updateHUD();this.updateWaypointHud();if(!this._mapSourceCue||this.overlay!=='map'||this.atlasBridge?.active)return;const global=this.mapMode==='global'&&globalAllowed(this.m),local=chartAllowed(this.m);this.updateMapSourceCue(global||!!(this.m.manualSpace?.geodesic&&!this.m.carrierVisit),local);this._geologyPanel?.refresh();}
- destroy(){this._geologyPanel?.destroy();this._mapSourceCue?.remove();this._waypointHud?.remove();return super.destroy();}
+ destroy(){releaseMarsReliefMap();this._geologyPanel?.destroy();this._mapSourceCue?.remove();this._waypointHud?.remove();return super.destroy();}
 }

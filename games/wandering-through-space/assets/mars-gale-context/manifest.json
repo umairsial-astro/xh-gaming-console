@@ -124,31 +124,37 @@
       -4.600006603033128
     ],
     "tileGrid": [
-      128,
-      128
+      768,
+      768
     ],
-    "pixelSizeM": 12,
+    "pixelSizeM": 2,
     "validFraction": 1.0,
     "nativeNoData": 0.0,
     "sourceBandType": "Byte",
-    "minimum": 29.0,
-    "maximum": 217.0,
-    "resampling": "nearest, no interpolation beyond native product"
+    "minimum": 16,
+    "maximum": 241,
+    "resampling": "nearest 2m sample of native 0.25m posted orthophoto; original sourceWindow and projectedBounds unchanged"
   },
   "credit": "Timothy Parker / Fred J. Calef III; NASA/JPL-Caltech / USGS Astrogeology Science Center / University of Arizona. USGS product use constraints none; credit authors.",
   "sourcePages": [
     "https://astrogeology.usgs.gov/search/map/mars_msl_gale_merged_dem_1m",
     "https://astrogeology.usgs.gov/search/map/mars_msl_gale_merged_orthophoto_mosaic_25cm"
   ],
-  "limitations": "Same NASA/USGS mixed instrument mosaics as inner tile. Nearest sampled 12m for context from posted 1m DEM and 0.25m orthomosaic; not continuous fine-detail map. Grayscale optical and baked lighting; any color tint is artistic. Common datum and projected origin with inner tile; separate bounds preserve source grid differences. Coverage only 1536m local window; outside use separately labeled fallback.",
+  "limitations": "Same NASA/USGS mixed instrument mosaics as inner tile. Elevation nearest sampled 12m from posted 1m DEM; optical nearest sampled 2m from 0.25m orthomosaic; not continuous fine-detail map. Grayscale optical and baked lighting; any color tint is artistic. Common datum and projected origin with inner tile; separate bounds preserve source grid differences. Coverage only 1536m local window; outside use separately labeled fallback.",
   "files": {
     "height.bin": {
       "bytes": 65536,
       "sha256": "066955608effa08b2d1850f7486ad8fec9e0b45d70548b95f93dd02a6a22a4b3"
     },
     "ortho.webp": {
-      "bytes": 7030,
-      "sha256": "7ed8288703f864fb0404efe297d722d1d80d3f2ec338d6724d267407319f393e"
+      "bytes": 416848,
+      "sha256": "44519594ca79f780e707602c20852a90c279144d3b8ac42b26ca4716982fa331",
+      "decodedGreySHA256": "c558916ae858e90c3b61749aa76ecdc415b0c1a78ff90e35ff82d4507356afe9",
+      "grid": [
+        768,
+        768
+      ],
+      "pixelSizeM": 2
     }
   }
 }

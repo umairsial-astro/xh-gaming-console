@@ -143,6 +143,7 @@ export function stationTrackingSummary(world){
  }
  if(world?._stationExteriorTracking===false){const local=nearbyStationCameraTarget(world),near=local?' Nearby '+name(local.id)+' · '+Math.round(local.rangeKm).toLocaleString('en')+' km (game range).':'';return (world._stationExteriorMode==='chase'?'Manual ship-following view · steering turns the sky.':'Manual exterior orbit · route '+name(f?.target)+' unchanged.')+near+' Frame nearby body to restore auto tracking.';}
  if(host?.stationTargetTracking?.startsWith('automatic nearby'))return 'Camera follows nearby '+name(id)+' · route target '+name(f?.target)+' unchanged.';
+ if(host?.stationTargetTracking?.startsWith('automatic distant'))return 'Camera follows actual '+name(id||f?.target)+' target bearing; its true angular disk may be too small to resolve. Drag to orbit freely; no size inflation.';
  if(host?.stationTargetTracking?.startsWith('automatic'))return 'Camera tracks '+name(id||f?.target)+' · drag to orbit freely.';
  const nearest=availableSamples(world).filter(s=>!s.visualInside&&bodyRadius(s.id)&&Number.isFinite(s.rangeKm)).reduce((a,b)=>!a||b.rangeKm<a.rangeKm?b:a,null);const nearestText=nearest?' Nearest contact: '+name(nearest.id)+' · '+Math.round(nearest.rangeKm).toLocaleString('en')+' km (game range).':'';
  return 'Deep-space exterior · no nearby useful disk.'+nearestText+' Distant contacts keep true angular size; game radar shows their bearings.';
@@ -160,10 +161,16 @@ export function trackStationExterior(world,root,epoch=Date.now()){
   const target=selectedStationDirection(f,root,epoch,explicit),radius=bodyRadius(explicit);
   if(target&&radius&&target.rangeKm>radius)look={...target,id:explicit,nearby:false};
  }
- if(!explicit)look=automaticContact(world,root,epoch);
+ if(!explicit){
+  look=automaticContact(world,root,epoch);
+  // Between useful nearby disks, keep the existing automatic course camera
+  // pointed along the current actual target bearing, not a stale past orbit.
+  // The target may still be subpixel at its real size; never enlarge it.
+  if(!look&&f.route){const distant=localContact(world,root,epoch,f.target,0);if(distant)look={...distant,distant:true};}
+ }
  if(!look){world._stationLocalViewId=null;if(host){host.stationTargetTracking=availableSamples(world).length?'distant contact':'waiting for contact';delete host.stationViewContact;}return false;}
  world._stationLocalViewId=look.id;
  aimExterior(q,look,look.id);
- if(host){host.stationViewContact=look.id;host.stationTargetTracking=look.nearby?'automatic nearby · '+look.id:'automatic · '+look.id;}
+ if(host){host.stationViewContact=look.id;host.stationTargetTracking=look.distant?'automatic distant · '+look.id:look.nearby?'automatic nearby · '+look.id:'automatic · '+look.id;}
  return true;
 }

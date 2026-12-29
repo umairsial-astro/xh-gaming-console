@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';import crypto from 'node:crypto';import * as T from '../vendor/three/three.module.min.js';
 import * as mars from '../src/planetary/mars.mjs';
 import {loadMarsTile} from '../src/mars-source-terrain-v119.mjs';
@@ -6,7 +7,7 @@ import {surveyClock,sampleSurfaceWeather,stepPlanetSurface} from '../src/planet-
 import {SurfaceAudio,desiredAudio} from '../src/surface-audio-astra-v159.mjs';
 import {AstraAudioPack,SILENT_CONTEXT,canPlay} from '../src/astra-audio-pack-v159.mjs';
 const read=async url=>new Response(await fs.readFile(new URL(url)));
-const textureLoader=async()=>new T.DataTexture(new Uint8Array([255,255,255,255]),1,1,T.RGBAFormat);
+const textureLoader=async url=>{const bytes=await fs.readFile(new URL(url));const raw=execFileSync('python',['-c','import io,sys,struct;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert("RGBA");sys.stdout.buffer.write(struct.pack("<II",*im.size)+im.tobytes())'],{input:bytes,maxBuffer:8*1024*1024});return new T.DataTexture(new Uint8Array(raw.subarray(8)),raw.readUInt32LE(0),raw.readUInt32LE(4),T.RGBAFormat);};
 const settings=()=>({sound:true,masterVolume:65,externalMic:true});
 const tick=()=>new Promise(r=>setImmediate(r));
 const manifest=JSON.parse(await fs.readFile(new URL('../assets/audio/manifest.json',import.meta.url),'utf8'));

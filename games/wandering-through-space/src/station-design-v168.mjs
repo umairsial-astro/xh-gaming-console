@@ -1,3 +1,4 @@
+import {prepareBodyPBR,releaseBodyPBR} from './station-body-pbr-v275.mjs';
 import {trimAstraGarageWindow} from './station-garage-window-art-v270.mjs';
 import {prepareNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {releaseWingCladding} from './station-wing-cladding-v259.mjs';
@@ -65,7 +66,7 @@ export async function installStationDesign(deck){
  // Owner requested no original ring fallback. The shell is still detached;
  // release all partially prepared source assets if any exact source gate fails.
  if(!prepareStationCladding(hull)||!reshapeStationEnclosure(hull)||!splitHullArt(hull)||!splitBow(hull)||!installStationWingArt(hull)||!hideStationDish(hull)||!hideStationSideHousing(hull)||!installCompactStationBody(hull)){releaseWingCladding(hull);releaseStationCladding(hull);releaseStationHullArt(hull);releaseBowFinish(hull);releaseModel(hull);releaseModel(detail);throw Error('Original compact Astra source unavailable; exterior preparation aborted');}
- prepareNosePodFinish(hull);installAstraExteriorLighting(hull);
+ prepareNosePodFinish(hull);prepareBodyPBR(hull,{software:state.software});installAstraExteriorLighting(hull);
  for(const [id,group] of state.loaded){if(id==='shell')continue;if(id==='transit')restoreAstraCargoMaterial(group,{software:state.software,hallSourceDetail:state.hallSourceDetail});group.traverse(o=>{if(!o.isMesh||o.userData?.astraSourceCargoAtlas||o.userData?.astraNativeServices||(id==='crew'&&insideAuthoredCrewRoom(o)))return;const map=m=>{if(!owned.has(m))owned.set(m,neutralStationMaterial(m,{hallSourceDetail:state.hallSourceDetail===true}));return owned.get(m);};o.material=Array.isArray(o.material)?o.material.map(map):map(o.material);if(/hall__1.*Default/i.test(o.material?.name||'')){const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,colors=new Float32Array(p.count*3);for(let i=0;i<p.count;i++){const floor=n?.getY(i)>.55&&p.getY(i)+o.position.y<.2,v=floor?.075:1;colors.set([v,v,v],i*3);}o.geometry.setAttribute('color',new T.BufferAttribute(colors,3));o.material.vertexColors=true;o.material.needsUpdate=true;}});}
  const shell=state.loaded.get('shell');
  if(shell){for(const child of [...shell.children])if(child.name!=='Astra exterior armored docking shutters'){child.removeFromParent();child.traverse(o=>o.geometry?.dispose());}shell.add(hull);
@@ -82,4 +83,4 @@ export async function installStationDesign(deck){
  let triangles=0;for(const group of state.loaded.values())group.traverse(o=>{if(o.isMesh)triangles+=(o.geometry?.index?.count||o.geometry?.attributes?.position?.count||0)/3;});state.triangles=triangles;
  deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);
 }
-export function releaseStationMaterials(deck){releaseCockpitPanelDetail(deck);const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseNosePodFinish(s.hull);releaseWingCladding(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}
+export function releaseStationMaterials(deck){releaseCockpitPanelDetail(deck);const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseBodyPBR(s.hull);releaseNosePodFinish(s.hull);releaseWingCladding(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}

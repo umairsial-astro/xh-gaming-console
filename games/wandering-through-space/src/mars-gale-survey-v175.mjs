@@ -28,7 +28,7 @@ export function createGaleSurvey(tile,{software=false,quality='balanced',context
  const safe=(x,z)=>{const y=heightAt(x,z);return Number.isFinite(y)&&[[3,0],[-3,0],[0,3],[0,-3],[2.3,2.3],[-2.3,2.3],[0,2.3]].every(([a,b])=>Math.abs(heightAt(x+a,z+b)-y)<.5)?{x,y,z}:null;};
  let start=null;for(let radius=0;radius<=80&&!start;radius+=5)for(let angle=0;angle<8&&!start;angle++)start=safe(radius*Math.cos(angle*Math.PI/4),radius*Math.sin(angle*Math.PI/4));
  if(!start)throw Error('Gale return beacon has no verified stable source footprint');
- const spacing=stride*2,sourceLabel='Gale Crater · NASA/USGS · '+spacing+' m '+(stride===1?'retained':'decimated')+' mesh · historical grayscale optical / representative Mars hue';
+ const spacing=stride*2,sourceLabel='Gale Crater · NASA/USGS · '+spacing+' m '+(stride===1?'retained':'decimated')+' mesh · historical grayscale optical '+(tile.opticalPostingM??opt.pixelSizeM)+' m/post / representative Mars hue';
  const field={bounds,size,resolution:n,grid,heightAt,geoAt,start,sourceLabel,sourceSpacingM:2,displaySpacingM:spacing,siteName:GALE_SOURCE.name,sourceEpoch:'MSL Gale merged v3 historical orbital mosaics',environmentLabel:'Representative Martian weather, not current observations; not rover touchdown',coordinatePrecision:4,measuredSourceValidated:true};
  if(context){
   const surround=makeGaleContext(context,geo,n,{software,quality}),collision=makeGaleContextCollision(surround,bounds);
@@ -40,7 +40,7 @@ export function createGaleSurvey(tile,{software=false,quality='balanced',context
   // small local grid with the new expanded map bounds.
   const mapN=128,mapGrid=new Float32Array(mapN*mapN);
   for(let j=0;j<mapN;j++)for(let i=0;i<mapN;i++){const x=allBounds.min.x+i/(mapN-1)*allSize.x,z=allBounds.min.z+j/(mapN-1)*allSize.z;const y=combinedHeight(x,z);if(!Number.isFinite(y))throw Error('Gale playable context has a floor gap');mapGrid[j*mapN+i]=y;}
-  Object.assign(field,{localBounds,localResolution:n,bounds:allBounds,size:allSize,resolution:mapN,grid:mapGrid,heightAt:combinedHeight,geoAt:combinedGeo,contextSourceExtentM:1536,contextPlayableExtentM:[allSize.x,allSize.z],contextCollision:collision,sourceLabel:sourceLabel+' + 12 m context source ('+Math.ceil(collision.maxRadialSpacingM)+' m max radial display spacing)',environmentLabel:field.environmentLabel+' · source context walkable; no terrain outside measured crop'});
+  Object.assign(field,{localBounds,localResolution:n,bounds:allBounds,size:allSize,resolution:mapN,grid:mapGrid,heightAt:combinedHeight,geoAt:combinedGeo,contextSourceExtentM:1536,contextPlayableExtentM:[allSize.x,allSize.z],contextCollision:collision,sourceLabel:sourceLabel+' + '+(context.opticalPostingM??context.meta.sourceOptical.pixelSizeM)+' m/post context optical; 12 m elevation source ('+Math.ceil(collision.maxRadialSpacingM)+' m max radial display spacing)',environmentLabel:field.environmentLabel+' · source context walkable; no terrain outside measured crop'});
  }
  return {root,field,measured:true,sourceLabel:field.sourceLabel};
 }
@@ -78,5 +78,5 @@ async function addGalePhotoDetail(prepared,software,textureLoader){
  return prepared;
 }
 export async function loadGaleSurveyTerrain({software=false,quality='balanced',fetchImpl=globalThis.fetch,textureLoader,releaseModel}={}){
- let tile,context;try{tile=await loadMarsTile('local',{fetchImpl,...(textureLoader?{textureLoader}:{})});context=await loadMarsTile('context',{fetchImpl,...(textureLoader?{textureLoader}:{})});const prepared=createGaleSurvey(tile,{software,quality,context});try{return await addGalePhotoDetail(prepared,software,textureLoader);}catch{return prepared;}}catch(e){tile?.dispose();context?.dispose();throw e;}
+ let tile,context;try{tile=await loadMarsTile('local',{opticalTier:!software&&quality==='high'?'high':'low',fetchImpl,...(textureLoader?{textureLoader}:{})});context=await loadMarsTile('context',{fetchImpl,...(textureLoader?{textureLoader}:{})});const prepared=createGaleSurvey(tile,{software,quality,context});try{return await addGalePhotoDetail(prepared,software,textureLoader);}catch{return prepared;}}catch(e){tile?.dispose();context?.dispose();throw e;}
 }

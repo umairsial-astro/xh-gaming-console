@@ -2,12 +2,17 @@ import {MARS_HISTORICAL_SITES,NASA_LANDING_SITE_SOURCE,mapProject,fitGlobalViewp
 import {MARS_GEOLOGY} from './mars-geology-landmarks-v150.mjs';
 import {groundCoordinates} from './mars-ground-frame-v134.mjs';
 export {MARS_HISTORICAL_SITES,NASA_LANDING_SITE_SOURCE,mapProject,mapGeoForMission,coordinateLabel};
-let image=null,loaded=false,failed=false;
-export function drawMarsContextMap(canvas,m,{geology=null}={}){
+let image=null,loaded=false,failed=false,reliefImage=null,reliefLoaded=false,reliefFailed=false;
+export const MARS_RELIEF_MAP=Object.freeze({url:new URL('../assets/mars-global-16ppd/relief/mars-mola16-relief.webp',import.meta.url).href,source:'NASA MGS MOLA MEGDR 16ppd',display:'2880×1440',nativePostingM:3705,displayPostingM:7410});
+export function releaseMarsReliefMap(){if(reliefImage){reliefImage.onload=null;reliefImage.onerror=null;}reliefImage=null;reliefLoaded=false;reliefFailed=false;}
+export function marsReliefMapStatus(){return reliefLoaded?'ready':reliefFailed?'unavailable':reliefImage?'loading':'idle';}
+export function drawMarsContextMap(canvas,m,{geology=null,layer='optical',onReady=null}={}){
  const geo=mapGeoForMission(m);if(!canvas||canvas.closest?.('[hidden]'))return geo;
  const ctx=canvas.getContext?.('2d');if(!ctx)return geo;const W=canvas.width,H=canvas.height,{x:left,y:top,width:w,height:h}=fitGlobalViewport(W,H),point=(lat,lon)=>mapProject(lat,lon,w,h).map((v,i)=>v+(i?top:left));
- if(!image&&!failed&&typeof Image!=='undefined'){image=new Image();image.onload=()=>{loaded=true;};image.onerror=()=>{failed=true;};image.src=new URL('../assets/mars-globe/Mars-MDIM21-high.webp',import.meta.url).href;}
- ctx.fillStyle='#101315';ctx.fillRect(0,0,W,H);ctx.fillStyle='#29201c';ctx.fillRect(left,top,w,h);if(loaded)ctx.drawImage(image,left,top,w,h);
+ const relief=layer==='relief';
+ if(relief&&!reliefImage&&!reliefFailed&&typeof Image!=='undefined'){const request=new Image();reliefImage=request;request.onload=()=>{if(reliefImage===request){reliefLoaded=true;onReady?.();}};request.onerror=()=>{if(reliefImage===request){reliefFailed=true;onReady?.();}};request.src=MARS_RELIEF_MAP.url;}
+ if(!relief&&!image&&!failed&&typeof Image!=='undefined'){image=new Image();image.onload=()=>{loaded=true;};image.onerror=()=>{failed=true;};image.src=new URL('../assets/mars-globe/Mars-MDIM21-high.webp',import.meta.url).href;}
+ ctx.fillStyle='#101315';ctx.fillRect(0,0,W,H);ctx.fillStyle='#29201c';ctx.fillRect(left,top,w,h);if(relief?reliefLoaded:loaded)ctx.drawImage(relief?reliefImage:image,left,top,w,h);
  const detailed=w>=360&&h>=180;ctx.save?.();ctx.beginPath();ctx.rect?.(left,top,w,h);if(ctx.rect)ctx.clip?.();
  ctx.strokeStyle='rgba(240,235,226,.25)';ctx.lineWidth=.7;for(let lat=-60;lat<=60;lat+=30){const [,y]=point(lat,0);ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+w,y);ctx.stroke();}
  for(let lon=-150;lon<=150;lon+=30){const [x]=point(0,lon);ctx.beginPath();ctx.moveTo(x,top);ctx.lineTo(x,top+h);ctx.stroke();}
@@ -17,6 +22,6 @@ export function drawMarsContextMap(canvas,m,{geology=null}={}){
  // Prioritize game pins, then the two precise interactive history records, then rounded GISS sites.
  mark(geo,'#83f4da','Game position','cross');const waypoint=markerGeo(savedWaypoint(m));mark(waypoint,'#f3ce7e','Saved waypoint','diamond');const a=m.spaceTravel?.anchor;if(a)mark(groundCoordinates(a.groundFrame||null,a.x,a.z),'#c6c9ce','Emergency anchor','diamond');
  for(const s of MARS_HISTORICAL_SITES)mark({latitudeDeg:s.lat,longitudeDeg:s.lon},'#f0b078',s.name);
- if(geology?.enabled)for(const s of MARS_GEOLOGY){const selected=geology.selectedId===s.id;mark({latitudeDeg:s.lat,longitudeDeg:s.lon},selected?'#e6ffff':'#8edbe8',selected?s.name:null,selected?'geology-selected':'geology');}
- ctx.restore?.();if(!loaded&&detailed){ctx.font='11px system-ui';ctx.fillStyle='#eee';ctx.fillText(failed?'Source image unavailable · reference grid only':'Loading Viking optical image…',left+8,top+13);}return geo;
+ if(relief||geology?.enabled)for(const s of MARS_GEOLOGY){const selected=geology?.selectedId===s.id;mark({latitudeDeg:s.lat,longitudeDeg:s.lon},selected?'#e6ffff':'#8edbe8',(selected||relief)?s.name:null,selected?'geology-selected':'geology');}
+ ctx.restore?.();if(!(relief?reliefLoaded:loaded)&&detailed){ctx.font='11px system-ui';ctx.fillStyle='#eee';ctx.fillText((relief?reliefFailed:failed)?'Source image unavailable · reference grid only':relief?'Loading NASA MOLA topography…':'Loading Viking optical image…',left+8,top+13);}return geo;
 }

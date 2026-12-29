@@ -1,0 +1,83 @@
+{
+  "source": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.img",
+  "credit": "NASA MGS MOLA Science Team / David E. Smith (GSFC) / NASA PDS Geosciences Node",
+  "sourceId": "NASA-MGS-MOLA-MEGDR16-v144",
+  "tileCount": 288,
+  "nativeGrid": [
+    5760,
+    2880
+  ],
+  "nativePostingM": 3705,
+  "sourceReindexedSHA256": "d1cb5b51cdd356c30f7aab224d3f6fc3c98d1bb6b3d7f03b6d283aeb771d21b4",
+  "displayGrid": [
+    2880,
+    1440
+  ],
+  "displayPostingMEquatorial": 7410,
+  "projection": "North-up equirectangular, planetocentric east-longitude, -180..180; each output pixel is mean of 2\u00d72 exact registered MOLA16 source cells.",
+  "meaning": "Elevation relative to Mars areoid; synthetic shaded relief and hypsometric colors, not photograph or measured detail finer than source. Source interpolated unsampled bins retained. Chart only; no collision or movement.",
+  "rangeM": [
+    -8177,
+    21171
+  ],
+  "paletteLevelsM": [
+    -8200,
+    -5000,
+    -2500,
+    0,
+    2500,
+    5000,
+    10000,
+    15000,
+    21200
+  ],
+  "paletteRGB": [
+    [
+      17,
+      25,
+      59
+    ],
+    [
+      37,
+      62,
+      100
+    ],
+    [
+      65,
+      117,
+      140
+    ],
+    [
+      129,
+      114,
+      92
+    ],
+    [
+      159,
+      115,
+      83
+    ],
+    [
+      193,
+      134,
+      85
+    ],
+    [
+      219,
+      176,
+      115
+    ],
+    [
+      230,
+      218,
+      181
+    ],
+    [
+      250,
+      250,
+      241
+    ]
+  ],
+  "webpSHA256": "037f8af22d4ee7cfdef1efe3042a3f0383bb4e1bf571e6a92faf65101c164016",
+  "bytes": 232378
+}

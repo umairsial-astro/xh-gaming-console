@@ -1,3 +1,4 @@
+import {requestBodyPBR} from './station-body-pbr-v275.mjs';
 import {requestNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {requestWingCladding} from './station-wing-cladding-v259.mjs';
 import {astraGroundChapter} from './astra-ground-chapter-v226.mjs';
@@ -47,6 +48,23 @@ export function showPilotSections(rec,exterior){
  for(const {o}of rec.groups)if(o.visible&&o.parent!==rec.root)rec.root.add(o);
  rec.sectionMode=mode;
 }
+// Extra visual-only turn feedback, on a parent of the existing source art.
+// Keep root's established game basis, source sky, owner and accepted motion
+// untouched. The existing accepted game bank is already smoothed by the
+// game loop, so the presentation cannot bank again while paused or stalled.
+export function applyAstraPresentationBank(rec,world,exterior,ground){
+ const q=world.m.astraFlight,root=rec.root;
+ const amount=!ground&&exterior&&!world.settings.reducedMotion&&globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches!==true?T.MathUtils.clamp((q.bank||0)*1.5,-.32,.32):0;
+ if(!rec.turnPresentation&&Math.abs(amount)>1e-8){
+  const pivot=new T.Group();pivot.name='Astra exterior turn presentation';rec.space.scene.add(pivot);pivot.add(root);rec.turnPresentation=pivot;
+ }
+ if(rec.turnPresentation){
+  if(Math.abs(amount)>1e-8){const axis=new T.Vector3(1,0,0).applyQuaternion(root.quaternion).normalize();rec.turnPresentation.quaternion.setFromAxisAngle(axis,amount);}
+  else rec.turnPresentation.quaternion.identity();
+  rec.turnPresentation.updateMatrixWorld(true);
+ }
+ return amount;
+}
 export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){const m=world.m,q=m.astraFlight,p=astraPosition(m),space=rec.space,cam=world.camera,exterior=world.settings.camera==='third-person';
  // The actual game observer and station attitude are applied by
  // frameStationWorld after this source camera. Never allocate the separate
@@ -56,10 +74,10 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  // nor the original deck is in this scene. Defer CanvasTexture updates and
  // console clone refresh until the first actual cockpit frame. Flight state
  // remains authoritative and is never paused or modified.
- const source=world._carrierView?.deck;const lighting=updateAstraNativeFixtures(source,m,{reducedMotion:!!world.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});if(rec.practicalFill){rec.practicalFill.visible=!exterior;applyAstraFixtureLight(rec.practicalFill,lighting,28e-6);}world.stage.host.dataset.astraLighting=lighting.mode;if(source&&exterior){requestBowFinish(source);requestStationHullArt(source);}if(source&&exterior)requestNosePodFinish(source);if(source&&exterior)requestWingCladding(source);if(source&&exterior)requestStationCladding(source);if(source&&!exterior){requestCockpitPanelWhenVisible(world,source,{near:true});syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}}if(source)world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';
- const root=rec.root,ground=astraGroundChapter(m);space.scene.userData.cabinExposureActive=!exterior;root.visible=true;if(ground)root.rotation.set(0,ground.heading||0,0,'YXZ');else root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);if(exterior)syncPilotHoverSource(rec,world._carrierView);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
+ const source=world._carrierView?.deck;const lighting=updateAstraNativeFixtures(source,m,{reducedMotion:!!world.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});if(rec.practicalFill){rec.practicalFill.visible=!exterior;applyAstraFixtureLight(rec.practicalFill,lighting,28e-6);}world.stage.host.dataset.astraLighting=lighting.mode;if(source&&exterior){requestBowFinish(source);requestStationHullArt(source);}if(source&&exterior)requestBodyPBR(source);if(source&&exterior)requestNosePodFinish(source);if(source&&exterior)requestWingCladding(source);if(source&&exterior)requestStationCladding(source);if(source&&!exterior){requestCockpitPanelWhenVisible(world,source,{near:true});syncAstraBridgeConsole(source,m,{near:true,isDisposed:()=>world.disposed||world._carrierView?.disposed});const sourceControl=source.userData.astra.loaded.get('control'),cloneControl=rec.groups.find(g=>g.id==='control')?.o;if(cloneControl&&sourceControl){for(const name of [BRIDGE_CONSOLE_NAME,BRIDGE_SIGN_NAME]){const original=sourceControl.getObjectByName(name),copy=cloneControl.getObjectByName(name);if(original&&!copy)cloneControl.add(cloneShared(original));if(!original&&copy)copy.removeFromParent();}}}if(source)world.stage.host.dataset.astraBridgeSource=source.userData.bridgeSourceState||'not loaded';
+ const root=rec.root,ground=astraGroundChapter(m);space.scene.userData.cabinExposureActive=!exterior;root.visible=true;if(ground)root.rotation.set(0,ground.heading||0,0,'YXZ');else root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);if(exterior)syncPilotHoverSource(rec,world._carrierView);showPilotSections(rec,exterior);const artBank=applyAstraPresentationBank(rec,world,exterior,ground);world.stage.host.dataset.astraVisualBankDeg=((ground?0:q.bank+artBank)*180/Math.PI).toFixed(2);root.updateMatrixWorld(true);
  setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o,pilotMount=bridgePilotMount(pilotControl)||pilotControl,pilotFrame=pilotMount||root;poseAstraBridgeControls(pilotMount,input,world.frameDt,{updateMatrices:!exterior});const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
- cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
+ cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:74;let actual=false;
  if(!ground&&beginStationManualChase(world,input))world.onNotice?.('MANUAL CHASE · camera follows Astra heading. N → Frame nearby body to track again.');if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);if(!ground)trackStationExterior(world,root);const orbit=ground?{yaw:q.cameraYaw,elevation:q.cameraElevation}:stationExteriorOrbitAngles(world,root);if(ground&&world._astraGround){delete world._stationInspectionFrame;frameGaleSafeOrbit({root,camera:cam,azimuth:orbit.yaw,elevation:orbit.elevation,quality:world.settings.quality,record:world._astraGround,chapter:ground,frame:frameAstraExteriorCamera});}else{
    const inspect=!ground&&world._stationExteriorMode==='orbit'&&world._stationExteriorTracking===false&&world._stationCameraRelative===true&&!world.settings.reducedMotion&&globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches!==true;
    let fitInspection=null;
@@ -84,4 +102,4 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=actual;world.stage.host.dataset.astraPilotGrip=actual?'source-contact':'not visible / exterior';world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
 function releaseBridgeActor(rec){if(!rec?.actor)return;clearAstraBridgeActor(rec.actor,rec.camera,rec.actorParent);rec.actor=null;rec.actorParent=null;}
 export function hideAstraPilotVisual(rec){if(rec?.root){resetAstraSternVisual(rec.stern);resetAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);if(rec.practicalFill)rec.practicalFill.visible=false;rec.root.visible=false;rec.space.scene.userData.cabinExposureActive=false;}}
-export function releaseAstraPilotVisual(rec){if(!rec)return;releaseAstraSternVisual(rec.stern);releaseAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);rec.space.scene.userData.cabinExposureActive=false;rec.root.removeFromParent();releaseAstraFrontViewport(rec.groups.find(g=>g.id==='front-viewport')?.o);rec.root.clear();releaseStationOrbitScene(rec.space);} // shared source geometry/materials are not owned.
+export function releaseAstraPilotVisual(rec){if(!rec)return;releaseAstraSternVisual(rec.stern);releaseAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);rec.space.scene.userData.cabinExposureActive=false;rec.root.removeFromParent();rec.turnPresentation?.removeFromParent();releaseAstraFrontViewport(rec.groups.find(g=>g.id==='front-viewport')?.o);rec.root.clear();releaseStationOrbitScene(rec.space);} // shared source geometry/materials are not owned.

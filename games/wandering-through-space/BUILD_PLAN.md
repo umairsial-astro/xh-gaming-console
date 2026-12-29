@@ -1097,3 +1097,16 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native source eight actual matched camera metrics exact before/after: 972,677/972,760 matched-depth/receiver RGB equal across crew/pilot; 83 residual samples across independently posed views retained. Actual low/high source six old/new light-visibility same-scene images per tier exact RGB/depth/receiver; nearby point lights, original authored materials, route/save state unchanged. GPU contract only, no actual GPU image claim.
 - [x] Final exact combined native tests+QA 1153/1153 zero failures/skips/cancellations (185.796 s).
 - [ ] Ordinary .144 candidate browser/device and exact .144 owner approval; current live .121 separately owner-approved and verified. Next audit authentic Pluto MVIC historical map already used by exterior and current source provenance in Options, shared source lifecycle only if useful and safe; preserve original optical coverage, no invented backside or extra physics.
+
+### 0.10.55.145 (urgent actual-play recovery)
+- [x] Authentic registered Gale visual distant horizon on the ordinary Mars survey; existing measured local terrain/collision, actual walk and return, source cancellation/failure unchanged.
+- [x] Stronger visible fictional exterior banking synced to existing accepted game motion, source/owner/route and camera fit preserved, actual left/right opposite roll and neutral release.
+- [ ] Included in the later .146 combined native qualification; no independent .145 release. Actual browser/device validation remains pending.
+
+### 0.10.55.146 (combined urgent actual-play recovery)
+- [x] Actual current source banking and ordinary Earth route target camera/root movement proof; honest tiny-disk contact and visible real near Earth exterior/FPP, manual visual motion, controls/owner/save unchanged.
+- [x] Physical cockpit new seat framing preserves existing saved gaze, real screens now visible, honest remaining source material limits.
+- [x] Real measured Gale ordinary survey horizon plus higher-resolution official registered local/context optical maps, exact source collision/geometry/coordinates and actual walk/return.
+- [x] Entire registered MOLA16 global elevation chart from all 288 source tiles with accurate geographic feature centers, chart-only shading and on-demand layer; no invented mountains.
+- [x] Original current Astra authored PBR body/fairing source-fit material package, actual assembled native and Blender comparisons; no added geometry or broad source redraw, no physical GPU claim.
+- [ ] Exact cumulative native qualification and approved public actual game verify. Regional high-resolution source terrain beyond Gale (Olympus, Valles/Hellas) active separately.

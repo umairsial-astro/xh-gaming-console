@@ -20,13 +20,15 @@ export function decodeMarsTile(meta,buffer){
  return {meta,height,contains,heightAt,uvAt,absoluteElevationAt:(x,z)=>{const q=heightAt(x,z);return q===null?null:q+meta.datumElevationM;}};
 }
 const defaultTexture=(url,signal)=>new Promise((ok,fail)=>{if(signal?.aborted){fail(new DOMException('Aborted','AbortError'));return;}const abort=()=>fail(new DOMException('Aborted','AbortError'));signal?.addEventListener('abort',abort,{once:true});new T.TextureLoader().load(url,map=>{signal?.removeEventListener('abort',abort);if(signal?.aborted){map.dispose();return;}map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.ClampToEdgeWrapping;map.anisotropy=4;ok(map);},undefined,e=>{signal?.removeEventListener('abort',abort);fail(e);});});
-export async function loadMarsTile(kind='local',{base=new URL('../assets/',import.meta.url),fetchImpl=globalThis.fetch,textureLoader=defaultTexture,signal}={}){
+export async function loadMarsTile(kind='local',{base=new URL('../assets/',import.meta.url),fetchImpl=globalThis.fetch,textureLoader=defaultTexture,signal,opticalTier='low'}={}){
  const dir=MARS_TILE_DIRS[kind];if(!dir)throw Error('Unknown Mars window');
  const root=new URL(dir+'/',base),read=async name=>{const r=await fetchImpl(new URL(name,root).href,{signal});if(!r.ok)throw Error('Missing local Mars data: '+name);return r;};
  let texture=null;try{
   const meta=await(await read('manifest.json')).json(),tile=decodeMarsTile(meta,await(await read('height.bin')).arrayBuffer());
-  texture=await textureLoader(new URL('ortho.webp',root).href,signal);
-  if(signal?.aborted)throw new DOMException('Aborted','AbortError');return {...tile,texture,dispose:()=>texture?.dispose()};
+  const opticalFile=opticalTier==='high'&&meta.files?.['ortho-high.webp']?'ortho-high.webp':'ortho.webp';
+  texture=await textureLoader(new URL(opticalFile,root).href,signal);
+  const expected=meta.files?.[opticalFile]?.grid;if(expected&&texture.image&&(texture.image.width!==expected[0]||texture.image.height!==expected[1]))throw Error('Mars source optical dimensions mismatch');
+  if(signal?.aborted)throw new DOMException('Aborted','AbortError');return {...tile,texture,opticalFile,opticalPostingM:meta.files?.[opticalFile]?.pixelSizeM??meta.sourceOptical?.pixelSizeM,dispose:()=>texture?.dispose()};
  }catch(err){texture?.dispose();throw err;}
 }
 // Educational/render-only source patch mesh. Exact sample spacing and relative
