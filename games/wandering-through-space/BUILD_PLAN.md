@@ -1218,3 +1218,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - Native full gameplay route evidence in cargo docs. Actual mobile landscape native controls and source logic, not physical handset rendering/FPS. No broader cumulative or publication claim.
 
 Integrated exact .162 focused native 30/30; separate source fit/lifecycle, original no-cargo limit, fresh Hellas complete return, fresh Argyre limited safe landing and native landscape physical cargo load/stow all passed. No physical-device FPS certification.
+
+### .163 explicit optional extended expedition game pace (isolated WIP; not deployed)
+
+Exact .162 core with independent candidate f4997b211e600772c06b446ca1eed886ffa97788. Separate explicit 30× horizontal fictional game-distance choice, default OFF, retained 20× option and ordinary controls. Same per-play-second drain, game resources, manual actual coordinate movement and existing clearance/active moved-carrier/precision/vertical/low-reserve gates; no automatic thrust, resupply or teleport. Finite original HAB cassette capacity remains 14,400 game air seconds / 80 power points. Both button titles retain the full prior finite parked cabin transfer/no fuel/suit-only warning. Bound mobile rail uses the original layout; physical handset clipping/FPS remains unverified. Exact source test and route evidence in docs/expedition-extended-v305.md.
+
+Focused integrated native 35/35 early and final narrow 31/31. Full .163 manual route validation includes actual native desktop and landscape 30× Argyre finite cargo roundtrip (394.682 m original Gale landing, energy20.70895%, suit91.41204%, crew100/hull37, cargo spent); unchanged 20× Hellas full return and 20× Argyre limited safe local landing, and old no-cargo actual disabled both controls with no state mutation. Source data and assets unchanged. These are game-only fictional travel controls, not real spacecraft engineering.
