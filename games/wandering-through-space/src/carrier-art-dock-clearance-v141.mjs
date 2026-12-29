@@ -110,8 +110,8 @@ export async function makeCarrierView({source,software,quality,deferHovercar=fal
  if(!software){
   for(const [x,y,z,w] of [[-31,6.5,0,60],[-23,6.5,0,65],[-13,2.7,0,25],[-4,2.8,0,24],[3,2.8,0,24],[12,2.7,0,28],[-30,2.9,8.6,28]]){const l=new T.PointLight(0xd5e9fa,w,13,2);l.position.set(x,y,z);bg.scene.add(l);lights.push(l);}
  }
- const ambient=new T.AmbientLight(0xdfe5e8,.68);bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
- const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);const view={bg,scene:bg.scene,deck,survey,hover:null,hoverSoftware:software||quality==='low',hoverAttempts:0,hoverDeferred:deferHovercar===true,hoverStatus:deferHovercar?'deferred · parked bay closed':'not loaded',hoverError:null,hoverPending:null,hoverRetryAt:0,cabin:null,lights,reflections,shadow,disposed:false};if(!deferHovercar)await requestCarrierHovercar(view);return view;
+ const ambient=new T.AmbientLight(0xdfe5e8,.68);ambient.name='Astra interior ambient fill';bg.scene.add(ambient);bg.scene.userData.sunDirection=new T.Vector3(-.4,1,.45).normalize();
+ const reflections=software?null:interiorReflections(),shadow=footShadow();bg.scene.add(shadow);const view={bg,scene:bg.scene,deck,survey,hover:null,hoverSoftware:software||quality==='low',hoverAttempts:0,hoverDeferred:deferHovercar===true,hoverStatus:deferHovercar?'deferred · parked bay closed':'not loaded',hoverError:null,hoverPending:null,hoverRetryAt:0,cabin:null,lights,interiorAmbient:ambient,reflections,shadow,disposed:false};if(!deferHovercar)await requestCarrierHovercar(view);return view;
 }
 function makeCabin(view,software,shipPose){
  if(!view.cabin){view.cabin=makeInterior('ship',software);view.scene.add(view.cabin);}
@@ -149,7 +149,14 @@ export function frameCarrierView(view,w,t,input){
  }
  else{view.scene.add(c,w.player);if(view.cabin)view.cabin.visible=false;}
  c.up.copy(up);c.near=.045;c.far=700;c.fov=walk?69:60;c.updateProjectionMatrix();w.hand.visible=w.dash.visible=w.flightDash.visible=false;
- const outsideGround=!!w.groundCrewPose?.();view.scene.userData.interiorActive=walk&&!outsideGround;w._astraCameraClipped=false;
+ const outsideGround=!!w.groundCrewPose?.();
+ // The carrier-only fill is uniform across the entire scene in WebGL.
+ // On the measured independent Gale surface it must not brighten terrain
+ // and hull beyond the pilot's same local solar ambient. Keep original
+ // source practicals and nearby interior point lights, and restore the
+ // existing fill immediately on return to the native deck.
+ if(view.interiorAmbient)view.interiorAmbient.visible=!outsideGround;
+ view.scene.userData.interiorActive=walk&&!outsideGround;w._astraCameraClipped=false;
  view.scene.environment=walk&&!outsideGround?view.reflections:null;view.scene.environmentIntensity=.60;
  view.shadow.visible=false;
  if(inside&&s.seated){
@@ -203,5 +210,5 @@ export function releaseCarrierView(view,camera,player){
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
  view.hover?.removeFromParent();if(view.hover)clearScene(view.hover);
  // normal deck geometry/materials are owned by this view
- delete view.scene.userData.astraCrewFurnitureVisibility;releaseNosePodFinish(view.deck);releaseWingCladding(view.deck);releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);releaseAstraDetachedSourceCaches(view.deck);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);for(const l of view.lights||[])l.removeFromParent();
+ delete view.scene.userData.astraCrewFurnitureVisibility;releaseNosePodFinish(view.deck);releaseWingCladding(view.deck);releaseBowFinish(view.deck);releaseStationHullArt(view.deck);releaseStationCladding(view.deck);view.deck.removeFromParent();disposeAstraCrewServices(view.deck.userData.astra?.crewServices);releaseAstraDetachedSourceCaches(view.deck);clearScene(view.deck);releaseStationOrbitScene(view.bg,camera);view.interiorAmbient?.removeFromParent();for(const l of view.lights||[])l.removeFromParent();
 }
