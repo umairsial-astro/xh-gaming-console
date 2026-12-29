@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.119 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.120 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -951,3 +951,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Permanent actual remote native source landing/cabin/EVA/save/refusal/restore/reboarding/pilot/ascent/reload. Correct existing coarse MOLA16/source tile keys and frame, independently loaded optical state, exact collision and owner; no real user saves or fake remote rover. Root combined source/audio5/5 (8.323s).
 - [x] Exact independently run cumulative native 1091/1091 passed, 0 failed (563.451s).
 - [ ] Approved actual public/device verification, including first warning and recovery after real embedded Gaming Console Play click under default browser audio policy; compare direct Pages, preserve quieter breathing.
+
+### 0.10.55.120 (authentic historical Callisto source map)
+- [x] Original 32 official USGS/NASA grayscale source tiles, exact source and derived assets, documented real variable data, actual partial/absent coverage withheld (no invented poles).
+- [x] Nominal official IAU historical orientation 99 independent CSPICE matrices, true angular size/radius, actual native source-visible demand, no far/offscreen/undated/Jupiter-occluded fetch, preexisting source sky/owner intact.
+- [x] Root integrated 24/24 native actual source and prior moons/stream (18.976s); independent offline all three exact WebPs recreated from source.
+- [x] Independent actual projected Valhalla/Asgard source reference test with held CSPICE orientation, correct UV and native unlit source RGB strongly distinguished from mirrors/offsets (1/1, 0.441s).
+- [x] Exact independently run cumulative native 1096/1096 passed, 0 failed (541.910s).
+- [ ] Approved actual public/device verification.

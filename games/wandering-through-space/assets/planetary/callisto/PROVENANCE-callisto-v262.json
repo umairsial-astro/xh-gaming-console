@@ -1,0 +1,374 @@
+{
+  "schema": "xh-callisto-v262",
+  "historicalOnly": true,
+  "sourceRecord": "https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km",
+  "sourceProduct": "Callisto_Voyager_GalileoSSI_global_mosaic_1km",
+  "source": "NASA Galileo SSI and Voyager 1/2 spacecraft images, processed by USGS Astrogeology Science Center; NASA Solar System Treks default equirectangular layer",
+  "license": "USGS product metadata public domain; no use constraints; acknowledge original source/no endorsement",
+  "copyrightPolicy": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "sourceInventory": "https://fdp.astrogeology.usgs.gov/fdp/jupiter/",
+  "sourceInventoryCoverage": "Global nominal map; literal WMTS alpha reveals absent/partially covered source, including both polar gaps. No independent finer polar claims.",
+  "trek": "https://trek.nasa.gov/callisto/",
+  "tileCapabilities": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/WMTSCapabilities.xml",
+  "capabilitiesSHA256": "79ba6ca2cf4aba88a3b799d7bea79425492e577571b06a34f1a7e9f6ff899a7a",
+  "trekDefaultBasemap": "https://trek.nasa.gov/callisto/configs/callisto_basemaps.json",
+  "trekDefaultBasemapSHA256": "e32dcb8d0ba2454f7f8b8f13efd8c8dcf60b621c0d65aac589c52f60669a04e0",
+  "layerUUID": "92c0614a-0031-422e-8bff-f64b8939008f",
+  "trekMetadata": "https://trek.nasa.gov/callisto/TrekWS/rest/cat/metadata/fgdc/html?label=Callisto_Voyager_GalileoSSI_global_mosaic_1km",
+  "trekMetadataSHA256": "42ca820080b4cbfa1a63d22ab39e92957b7fcae1c6ecae4338a3b6e4363b7515",
+  "sourceNativeMappedPostingM": 1000,
+  "underlyingInputResolutionM": [
+    400,
+    60000
+  ],
+  "meanInputResolutionM": 1000,
+  "sourceFrame": "USGS Callisto body-fixed controlled mosaic, IAU2000 nominal sphere 2409.3km; west-positive source cartography reprojected by published NASA Trek IAU2000::50400 north-up east-positive -180/+180 matrix2; not manual flip",
+  "tileMatrix": "8x4 256px; northwest -180,90; exact source service positions",
+  "gameRadiusKm": 2410.3,
+  "browserPostingKmEquator": [
+    7.394707786081522,
+    14.789415572163044
+  ],
+  "sourceLimitations": [
+    "Historical grayscale only, not natural color or contemporaneous geological activity. Image quality, lighting and sun-angle conditions vary across source composite. No live observations, no measured elevation/landing/terrain.",
+    "Original 1km nominal map registration is not resolution or absolute position accuracy; observed gap fill as coarse as 60km. Source tile alpha identifies actual available map pixels, not physical voids."
+  ],
+  "mask": {
+    "rgb": [
+      31,
+      37,
+      43
+    ],
+    "rule": "Literal service pixels alpha=255 only; partial or absent source masked dark slate. Low tier 2x2 integer BOX only when all four high pixels fully valid, otherwise slate. No fabricated cap or source gap fill. Separate binary alpha for evidence only, not runtime load.",
+    "fullyOpaque": 2003684,
+    "partiallyCovered": 19742,
+    "whollyAbsent": 73726,
+    "lowValid": 498903,
+    "lowMasked": 25385
+  },
+  "orientationChecks": {
+    "Valhalla": {
+      "gazetteer": "https://planetarynames.wr.usgs.gov/Feature/6284",
+      "westLongitudeDeg": 56,
+      "latitudeDeg": 14.7,
+      "eastLongitudeDeg": -56,
+      "pixel": [
+        705,
+        428
+      ],
+      "mirrorPixel": [
+        1342,
+        428
+      ],
+      "mean32x32Brightness": 108.5517578125,
+      "mirroredMean32x32Brightness": 72.2919921875
+    },
+    "Asgard": {
+      "gazetteer": "https://planetarynames.wr.usgs.gov/Feature/420",
+      "westLongitudeDeg": 139.9,
+      "latitudeDeg": 32.2,
+      "eastLongitudeDeg": -139.9,
+      "pixel": [
+        228,
+        328
+      ],
+      "mirrorPixel": [
+        1819,
+        328
+      ],
+      "mean32x32Brightness": 135.0341796875,
+      "mirroredMean32x32Brightness": 71.30859375
+    }
+  },
+  "runtimeOrientation": {
+    "model": "nominal IAU_CALLISTO at same frozen dated JPL Galilean centre epoch; source local X prime meridian, Y north, east longitude toward -Z; representative illumination, not apparent/instantaneous observed orientation",
+    "sourcePCK": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "pckSHA256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "sourceLSK": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "lskSHA256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b"
+  },
+  "tiles": [
+    {
+      "row": 0,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/0.png",
+      "sha256": "8e41231086b24d88437cf803aaa7ad5bd1726bcc25c29999b44d52d914c4625b",
+      "bytes": 37375,
+      "fullyOpaque": 64948
+    },
+    {
+      "row": 0,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/1.png",
+      "sha256": "11d5fbb494f6ca8f783f4c2772a43c12a6dd0fe6ad4d9ef0e00bbff5b7a784c8",
+      "bytes": 51522,
+      "fullyOpaque": 64838
+    },
+    {
+      "row": 0,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/2.png",
+      "sha256": "368c1deaaa5b493d29880bddf9cf019dae79ed135a28fd7591ea8d65096d0bc1",
+      "bytes": 51243,
+      "fullyOpaque": 64225
+    },
+    {
+      "row": 0,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/3.png",
+      "sha256": "a0880df69cdb9b4c458b485787991c9d43be2de0b4ac78626dbeeae28a250cf0",
+      "bytes": 51371,
+      "fullyOpaque": 64177
+    },
+    {
+      "row": 0,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/4.png",
+      "sha256": "5fcd2fc3bb915bfd3b738c16699d95805342c583435bdcda0d874232d742f157",
+      "bytes": 49454,
+      "fullyOpaque": 62405
+    },
+    {
+      "row": 0,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/5.png",
+      "sha256": "87c5ca8df975c1feaffa8d4f9a03e2f5118efcc948864d672113962d3acb9cd2",
+      "bytes": 32642,
+      "fullyOpaque": 57553
+    },
+    {
+      "row": 0,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/6.png",
+      "sha256": "aa2c9f64700af210d46f1b099b4fccae9631bb3b29cb8b1a343990a12c6945d4",
+      "bytes": 41485,
+      "fullyOpaque": 64836
+    },
+    {
+      "row": 0,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/0/7.png",
+      "sha256": "9dea234714a362093fbabb02d0e8cc48c1da52c097d5f46dd89a43c8c14392d9",
+      "bytes": 38473,
+      "fullyOpaque": 65024
+    },
+    {
+      "row": 1,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/0.png",
+      "sha256": "4987b43ee9f484fe5b55fbb9816869afe6244a57684df6b01f302772004e93b3",
+      "bytes": 54147,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/1.png",
+      "sha256": "56cc201e55ad8b18edb28e55aaaf9cee11f2ae9898cfc23108e901880b9538eb",
+      "bytes": 54021,
+      "fullyOpaque": 65532
+    },
+    {
+      "row": 1,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/2.png",
+      "sha256": "86e067bec319d94a553737bd5edf83fc31c9b8b7b580d74517ea690ace48e4db",
+      "bytes": 59212,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/3.png",
+      "sha256": "d10e1d9ef6f19d7522a571023782f0d0047a5da404e1abf1aa0b362f595dda63",
+      "bytes": 48174,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/4.png",
+      "sha256": "df662b64e8a4d46550462e69b77585fc329a3a8f2974e453bda9cbfe1f1ba74e",
+      "bytes": 52606,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/5.png",
+      "sha256": "6fb760b610dde5578edb1d1147c1e3db174b346991372c16795b7d3112f3628f",
+      "bytes": 48966,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 1,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/6.png",
+      "sha256": "3ff01e490adcdcacb3c969918d8e52d425f1cfbdf4fb6f6a5dd0101efc96f634",
+      "bytes": 47789,
+      "fullyOpaque": 65522
+    },
+    {
+      "row": 1,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/1/7.png",
+      "sha256": "5e3daf0f77ffa114e79132c5ee96513218eb6a51664b2aa15e6ca11d14ddbb6c",
+      "bytes": 53001,
+      "fullyOpaque": 65532
+    },
+    {
+      "row": 2,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/0.png",
+      "sha256": "32c325446a3ec539c1016c672292a8f755f82110afaaddc79733787b124cdf0b",
+      "bytes": 52913,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/1.png",
+      "sha256": "2ec9ef29129de1f135115b27824f325487a28d0f0947226a1850da5b1067aec0",
+      "bytes": 45636,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/2.png",
+      "sha256": "90ba5415fa816069889a43253f624bbd84bf9099ed407fbadf8a96fcaf530e68",
+      "bytes": 58208,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/3.png",
+      "sha256": "60d987459b4ec963e1201d956318ab3cc187cd5d5f8005af56ca07d6aff8b6bf",
+      "bytes": 53467,
+      "fullyOpaque": 65532
+    },
+    {
+      "row": 2,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/4.png",
+      "sha256": "c9867c50b73ddb91c62fec6398c037e9330f0529fd947494624cc36d4becbd50",
+      "bytes": 54045,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/5.png",
+      "sha256": "d5656a1fceda0fdde94d166a265757ce5559eee72284e6bdfc89df25af92580e",
+      "bytes": 52092,
+      "fullyOpaque": 65534
+    },
+    {
+      "row": 2,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/6.png",
+      "sha256": "ef7dd4e9112d9b2062cdad7eebed264486193f3ab78b924cd80e028c4c382169",
+      "bytes": 46233,
+      "fullyOpaque": 65536
+    },
+    {
+      "row": 2,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/2/7.png",
+      "sha256": "59e1897243b1edce7203cc699eb2f3fb37359ff6f042fff0a40074b6a008e0e7",
+      "bytes": 53351,
+      "fullyOpaque": 65531
+    },
+    {
+      "row": 3,
+      "col": 0,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/0.png",
+      "sha256": "5c4d4e3363f9a3cb33bb5fa8346e63e3bc8f2aa156eea4e7d2b8d6a222d87b1c",
+      "bytes": 24766,
+      "fullyOpaque": 41946
+    },
+    {
+      "row": 3,
+      "col": 1,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/1.png",
+      "sha256": "adf7cdada916964a018dcd57df0f8cd29af95cf4dcff0966d58e80d180a2e956",
+      "bytes": 46932,
+      "fullyOpaque": 53799
+    },
+    {
+      "row": 3,
+      "col": 2,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/2.png",
+      "sha256": "b463ace4606f81473e76d2a0be40e8108038569511ae3aa3aed079561af7ceab",
+      "bytes": 58500,
+      "fullyOpaque": 61565
+    },
+    {
+      "row": 3,
+      "col": 3,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/3.png",
+      "sha256": "cd9950bab3651fad77d88037218ae23c6a092f8c398806db731974d73088d2a1",
+      "bytes": 54163,
+      "fullyOpaque": 62780
+    },
+    {
+      "row": 3,
+      "col": 4,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/4.png",
+      "sha256": "2e163e0af822b86eec2f722328e3c144627816b92fce5a86f4a11b111bcfc54c",
+      "bytes": 35003,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 3,
+      "col": 5,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/5.png",
+      "sha256": "8e3ce3d75cd58ee63eeb3d268943b5cc4ae973bc2a467d0b0c170bacebd5af78",
+      "bytes": 38769,
+      "fullyOpaque": 65280
+    },
+    {
+      "row": 3,
+      "col": 6,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/6.png",
+      "sha256": "bd268b3d4f6ab5123fddcbc4f74072ead52ce8ceb8ae04d0cbe140b5475d5d22",
+      "bytes": 33787,
+      "fullyOpaque": 57924
+    },
+    {
+      "row": 3,
+      "col": 7,
+      "url": "https://trek.nasa.gov/tiles/Callisto/EQ/Callisto_Voyager_GalileoSSI_global_mosaic_1km/1.0.0/default/default028mm/2/3/7.png",
+      "sha256": "d59d8c5f1083fe48d123b437a8bd7f032cab87b2122b2ed329b41c340e6c9520",
+      "bytes": 27321,
+      "fullyOpaque": 38561
+    }
+  ],
+  "files": {
+    "galileo-voyager-high.webp": {
+      "sha256": "09d6221ec414a25ff9baef99286d4486daa17dda3e1e4e040cf64c9bfe145fb2",
+      "bytes": 1355172,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    },
+    "galileo-voyager-low.webp": {
+      "sha256": "4bb22f333f22e7020a8f4b753f788335ffbd0aeec327bf5fbb3c0828dcf4ca30",
+      "bytes": 336176,
+      "dimensions": [
+        1024,
+        512
+      ]
+    },
+    "source-coverage-alpha.webp": {
+      "sha256": "38d7c89bb2c5022ef2a83642b60ede3ce4236de6945344b8d6fc7eb32d50dd4d",
+      "bytes": 1730,
+      "dimensions": [
+        2048,
+        1024
+      ]
+    }
+  }
+}
