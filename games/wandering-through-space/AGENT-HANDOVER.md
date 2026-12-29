@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .126 qualified; .127 scanner demand native cumulative running.
-- Last heartbeat (UTC): 2026-12-29T03:16:49.511Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .127 latest qualified; .128 Triton historical source cumulative active.
+- Last heartbeat (UTC): 2026-12-29T03:25:30.254Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:46:49.511Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:55:30.254Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -246,3 +246,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:16:49.511Z: scheduled 03:15 check. Exact public main .81 unchanged; no new approval. .127 candidate source demand focused root11/11 (13.621s), agent8/8, original scanner source module avoided on fresh compatibility Astra bridge 63,121 bytes, two screens, 2552 triangles and 166120 typed geometry bytes deferred. Actual source-ready bridge same-camera pixel/depth and mission exact, scanner source/live screens exact, real E/E/R pending preserves owner/position, next E after source readiness same394-tick physical dispatch owner, late/partial cleanup once. Correct narrow existing gate, normal eager source paths unchanged. Cold actual paired timing variable, no guaranteed device speed claim. Exact combined .127 cumulative underway. No public change.
+
+
+- 2026-12-29T03:25:30.254Z: exact .127 qualified `wts-scanner-demand-055127` commit `2e047b8dde2c3a056b9325c4832c64f6c28c7bcc` tree `df9879961e04063fdc329a08fbf1332b4366c328`; native1118/1118 zero failures (465.760s), .126→.127 1ahead0behind11 game-only. Actual source optimization preserves scanner geometry/readout, bridge pixels/state and explicit local owner dispatch. No device speed promise. .128 historical Triton map exact official NASA PIA18668 and USGS registered metadata, original JPEG SHA and four exact reproducible derivatives, ~66.8% source-mask area not direct resolved coverage, explicit no-data north and historical color, illustrative spin until nominal model validated. Root native direct3/3 and production actual station1/1; real opaque original hull8065 identical pixels, 12747 visible background, actual source resident, exact owner/route/anchor. Cumulative running. Separate actual source wall panel art held due variable close-up CPU cost, not included. Next nominal body orientation source audit if independently verified. .121 approval picker outstanding, .81 live, no new publication or unrelated edits.
