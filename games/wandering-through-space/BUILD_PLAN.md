@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.117 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.118 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -936,4 +936,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native actual paired RGB source images from five source views, same depth/counters and no requests, bounded native timing, no physical GPU/FPS claim.
 - [x] Root new source tests2/2 (9.162s), inherited original room/lighting/service17/17 (9.348s). Exact original reproduced both failures, no speculative recoloring.
 - [x] Exact independently run cumulative native 1085/1085 passed, 0 failed (529.696s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.118 (interactive Io historical source in Options)
+- [x] Exact existing .116 original USGS historical Io map with genuine source provenance, body-fixed geographic viewer, real radius fact but normalized inspection sphere; no game route, live/terrain claims or extra atlas.
+- [x] Root actual native guide 78,255 source pixels, rotate/reset exact, 330×480 and844×390 full source fit, explicit shared source lease/cancel/stale/failure/dispose; 37+10 prior registry order and identities preserved, now48.
+- [x] Root 4/4 focused, full guide/source/MOLA/Io exterior20/20, independent final viewport1/1. Updated prior exact module revision assertions only.
+- [x] Exact independently run cumulative native 1086/1086 passed, 0 failed (559.788s).
 - [ ] Approved actual public/device verification.

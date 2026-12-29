@@ -9,7 +9,7 @@ import {performance} from 'node:perf_hooks';
 const own=new URL('../',import.meta.url),path=fileURLToPath(import.meta.url),fixture=pathToFileURL(realpathSync(fileURLToPath(new URL('tests/astra-game-cruise-mobile-world-v157.test.mjs',own)))),actualRoot=new URL('../',fixture),hash=x=>createHash('sha256').update(x).digest('hex'),digest=x=>hash(JSON.stringify(x));
 const html=readFileSync(new URL('index.html',own),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 for(const name of ['mars-global-mola4-v132.mjs','mars-global-source-v129.mjs'])assert.equal(mapped['./src/'+name],'./src/'+name+'?rev=0.10.55.84');
-assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.112');
+assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.118');
 
 if(process.argv[2]==='--child'){
  const eager=process.argv[3]==='eager',stats={};
