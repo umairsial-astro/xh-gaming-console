@@ -67,7 +67,7 @@ test('current crouch adaptation and variable actual stride use normalized step p
 });
 test('source gait options match stand/run/stairs, and isolated non-walking/legacy routes remain unchanged',()=>{
  const m=makeMission();m.pendingAstraStart=true;initializeAstraStart(m);m.player.stance='stand';const o={speed:1.45,deckTravelM:.025,flightControl:{sprint:true}};
- assert.equal(acceptedSourceCadence(m,o,true).sourceStepM,.88);assert.equal(acceptedSourceCadence(m,o,true,true).sourceStepM,.25335);assert.equal(acceptedSourceCadence(m,{...o,flightControl:{}},true).sourceStepM,standWalkStrideM(1.45)*.5);
+ assert.equal(acceptedSourceCadence(m,o,true).sourceStepM,standWalkStrideM(1.45)*.5);assert.equal(acceptedSourceCadence(m,o,true).sourceSprint,false);assert.equal(acceptedSourceCadence(m,o,true,true).sourceStepM,.25335);assert.equal(acceptedSourceCadence(m,{...o,flightControl:{}},true).sourceStepM,standWalkStrideM(1.45)*.5);
  assert.deepEqual(acceptedSourceCadence(m,{...o,paused:true},true),{});assert.deepEqual(acceptedSourceCadence(m,{...o,speed:0},true),{});assert.deepEqual(acceptedSourceCadence(m,o,false),{});
  m.carrierVisit.seated=true;assert.deepEqual(acceptedSourceCadence(m,o,true),{});m.carrierVisit.seated=false;m.carrierVisit.mode='hover-flight';assert.deepEqual(acceptedSourceCadence(m,o,true),{});
  delete m.carrierVisit;delete m.spaceTravel;m.surface.rover.driving=true;assert.deepEqual(acceptedSourceCadence(m,{...o,grounded:true},true),{});
@@ -78,4 +78,14 @@ test('stand analog speed changes retain exact normalized source-contact phase an
  const f=await fixture('stand',true);let phase=0;for(let i=0;i<180;i++){f.world.control={forward:i%24<12?.4:1};f.world.frame();await tick();const o=f.captured.at(-1);assert.equal(o.sourceStepM,f.rig.motionDiagnostics.strideM*.5);phase+=f.world.accepted/o.sourceStepM;}assert.equal(f.audio.events,Math.floor(phase));f.audio.destroy();
  const m=f.m;Object.assign(m.carrierVisit,{mode:'carrier',x:-26,z:4,seated:false});const wet={deckTravelM:.024,speed:1.44,flightControl:{sprint:false}},a=desiredAudio(m,wet,{sound:true,externalMic:true});assert.equal(a.breathDemand,1.44/2.7);assert.equal(a.q.context.medium,'vacuum');assert(!a.loops.has('mars-wind'));assert.equal(a.loops.get('suit-breath-calm'),.17+.03*a.breathDemand);
  assert.equal(desiredAudio(m,{...wet,speed:0,deckTravelM:0},{sound:true}).breathDemand,0);assert.deepEqual(acceptedSourceCadence(m,{...wet,speed:0,deckTravelM:0},true),{});
+});
+
+test('actual accepted carrier Shift uses exact walk source pose and existing foot cue cadence, never a false run',async()=>{
+ const A=await fixture('stand',true),B=await fixture('stand',true);const start=A.c.x;
+ A.world.control={forward:1};B.world.control={forward:1,sprint:true};let travel=0,phase=0;for(let i=0;i<180;i++){
+  A.world.frame();B.world.frame();await tick();assert.equal(A.world.accepted,B.world.accepted);assert.equal(A.c.x,B.c.x);assert.equal(A.c.z,B.c.z);travel+=A.world.accepted;
+  const a=A.captured.at(-1),b=B.captured.at(-1);assert.deepEqual({sourceCadence:a.sourceCadence,sourceStepM:a.sourceStepM,sourceSprint:a.sourceSprint},{sourceCadence:b.sourceCadence,sourceStepM:b.sourceStepM,sourceSprint:b.sourceSprint});assert.equal(a.sourceSprint,false);assert.equal(A.rig.motionDiagnostics.clip,'walk');assert.equal(B.rig.motionDiagnostics.clip,'walk');assert.equal(A.rig.gait.phase,B.rig.gait.phase);assert.deepEqual(A.rig.astraMotion.output,B.rig.astraMotion.output);assert.deepEqual(A.rig.motionDiagnostics.support,B.rig.motionDiagnostics.support);phase+=A.world.accepted/a.sourceStepM;
+ }
+ assert(Math.abs(travel-1.45*3)<1e-7);assert.equal(A.audio.events,B.audio.events);assert.equal(A.audio.events,Math.floor(phase));assert.equal(A.pack.calls.filter(x=>x.id==='metal-deck-contact').length,B.pack.calls.filter(x=>x.id==='metal-deck-contact').length);assert.equal(A.c.x,B.c.x);assert(A.c.x!==start);A.audio.destroy();B.audio.destroy();
+ console.log('same accepted 4.35m carrier Shift and ordinary, original source walk output and metal foot cues exact');
 });

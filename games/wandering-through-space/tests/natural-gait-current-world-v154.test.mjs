@@ -42,4 +42,13 @@ let phases=[],contacts=[];let model=w.player.userData.userRig;assert(model?.astr
 for(let i=0;i<90;i++){w.frameDt=1/60;w.stepSimulation({forward:1},1/60);w.cameraFrame(i*1000/60,{forward:1});const d=model.motionDiagnostics;phases.push(model.gait.phase);contacts.push(d?.clip);}
 assert(Math.abs(m.carrierVisit.x-before-1.45*1.5)<1e-8);
 assert.equal(model.motionDiagnostics.clip,'walk');assert(Math.abs(model.motionDiagnostics.strideM-1.304)<1e-9);assert(phases.some((v,i)=>i&&v<phases[i-1]));assert(model.astraMotion.stance==='stand');
-console.log('Actual mobile top world: source rig walk, 2.175m in 1.5s, distance-driven phase',phases.at(-1));w.destroy();
+console.log('Actual mobile top world: source rig walk, 2.175m in 1.5s, distance-driven phase',phases.at(-1));
+// Shift doesn't accelerate the actual connected carrier controller. Check
+// the full native source TPP body, in a legal unobstructed corridor, without
+// disturbing the preceding FPP source contract or changing saved settings.
+w.settings.camera='third-person';const c=m.carrierVisit;Object.assign(c,{x:-4,z:0,yaw:-Math.PI/2,seated:false});c.doors.Hatch_2=true;c.doorProgress.Hatch_2=1;c.doors.Hatch_3=true;c.doorProgress.Hatch_3=1;m.player.bodyYawRad=c.yaw;
+assert(canWalkCarrier(c,c.x,c.z));const owner=JSON.stringify(m.vehicleControl),saved=new Map(mem);let visibleFrames=0;
+for(let i=0;i<45;i++){w.frameDt=1/60;w.stepSimulation({},1/60);w.cameraFrame(i*1000/60,{});}
+const shiftStart=c.x;for(let i=0;i<90;i++){const inp={forward:1,sprint:true};w.frameDt=1/60;w.stepSimulation(inp,1/60);w.cameraFrame(i*1000/60,inp);assert(canWalkCarrier(c,c.x,c.z));if(w.player.visible)visibleFrames++;}
+assert(Math.abs(c.x-shiftStart-1.45*1.5)<1e-8);assert.equal(model.motionDiagnostics.clip,'walk');assert.equal(model.motionDiagnostics.strideM,1.304);assert(visibleFrames>60);assert.equal(JSON.stringify(m.vehicleControl),owner);assert.deepEqual(mem,saved);
+console.log('Actual mobile top: Shift still accepted 2.175m at 1.45m/s, visible native source walk and no ownership/storage changes',visibleFrames);w.destroy();
