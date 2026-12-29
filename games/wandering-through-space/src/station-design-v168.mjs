@@ -1,3 +1,4 @@
+import {prepareCockpitSurround,releaseCockpitSurround} from './astra-cockpit-surround-pbr-v288.mjs';
 import {prepareBodyPBR,releaseBodyPBR} from './station-body-pbr-v275.mjs';
 import {trimAstraGarageWindow} from './station-garage-window-art-v270.mjs';
 import {prepareNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
@@ -81,6 +82,6 @@ export async function installStationDesign(deck){
  }else releaseModel(hull);
  const garage=state.loaded.get('garage');if(garage){trimAstraGarageWindow(detail,garage);garage.add(detail);}else releaseModel(detail);
  let triangles=0;for(const group of state.loaded.values())group.traverse(o=>{if(o.isMesh)triangles+=(o.geometry?.index?.count||o.geometry?.attributes?.position?.count||0)/3;});state.triangles=triangles;
- deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);
+ deck.userData.stationV168={hull,detail,materials:[...owned.values()],palette:'white / silver / charcoal / white lights',source:'user supplied model rebuilt with Blender'};deck.name='X HORIZON Astra / neutral metallic station';prepareCockpitPanelDetail(deck);prepareCockpitSurround(deck);
 }
-export function releaseStationMaterials(deck){releaseCockpitPanelDetail(deck);const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseBodyPBR(s.hull);releaseNosePodFinish(s.hull);releaseWingCladding(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}
+export function releaseStationMaterials(deck){releaseCockpitSurround(deck);releaseCockpitPanelDetail(deck);const s=deck?.userData?.stationV168;if(!s)return;releaseBowFinish(s.hull);releaseStationHullArt(s.hull);releaseBodyPBR(s.hull);releaseNosePodFinish(s.hull);releaseWingCladding(s.hull);releaseStationCladding(s.hull);releaseModel(s.hull);releaseModel(s.detail);for(const m of s.materials||[])m?.dispose();}
