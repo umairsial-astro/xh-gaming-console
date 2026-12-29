@@ -1,3 +1,4 @@
+import {cargoState} from './expedition-cargo-state-v303.mjs';
 import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic,basisFor,insideMappedChart} from './mars-geodesic-flight-v133.mjs';
@@ -46,7 +47,7 @@ export function surveyReferenceWaypointStatus(m,id){
  if(!projected?.every(Number.isFinite))return null;
  const chosen=marker?.surveyReferenceId===id&&geo&&referenceArcM(target,geo)<.01;
  const cab=m.surface?.cabins?.ship,f=m.surface?.flight;const reserve=[cab?.airSeconds,cab?.powerPercent,f?.energyPercent].every(Number.isFinite)?{airSeconds:Math.max(0,cab.airSeconds),powerPercent:Math.max(0,cab.powerPercent),energyPercent:Math.max(0,f.energyPercent)}:null;
- return {site,target,projected,rangeM:referenceArcM(mapGeoForMission(m),target),chosen:!!chosen,replaces:!!marker&&!chosen,reserve};
+ return {site,target,projected,rangeM:referenceArcM(mapGeoForMission(m),target),chosen:!!chosen,replaces:!!marker&&!chosen,reserve,cargo:cargoState(m)};
 }
 export function setSurveyReferenceWaypoint(m,id){
  const state=surveyReferenceWaypointStatus(m,id);if(!state||state.chosen)return false;

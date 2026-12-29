@@ -1210,3 +1210,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Three changed source pins only; original current .160 manual motion/guard and mobile module contents, original nine historical source/raster and High room materials unchanged.
 - [ ] Full cumulative qualification, owner approval, live browser and physical-device layout verification. Existing bounded scrolling retained; no unsupported layout claims.
 - [x] Final exact focused 37/37, initial22/22, actual strengthened desktop and native landscape warning/return 1/1 each. Original full outbound, actual reserve/disabled gate and finite suit-only refill, actual safe landing, prior source/marker/controls retained.
+
+### .162 finite expedition logistics (isolated WIP; no public release)
+
+- Exact .161 parent, original .160-parent source-fit art 8b7bb40c42e50645991a847526e73274065caa78 and runtime 6991c197768381df0ad141b7ad63d009dcd9c15b; original source provenance preserved. Current reserves, saved waypoint, source ownership/geometry and original .160 manual pace guards unchanged. Optional cassette only physically loaded/stowed and explicitly transferred while parked, normal caps and exact remainder, no automatic or flight-energy resupply.
+- Source readiness failure and stale destroyed-world deferred load are fail-closed; lifecycle regression uses actual source HAB and native GLB, exact state/no debit and new source owner only. Low/high source fit original support/contact and actual clearance/disposal verified. Import-map revisions restricted to seven new/changed modules; prior .161 no-cargo warning test preserves actual stronger legacy reserve assertions.
+- Native full gameplay route evidence in cargo docs. Actual mobile landscape native controls and source logic, not physical handset rendering/FPS. No broader cumulative or publication claim.
+
+Integrated exact .162 focused native 30/30; separate source fit/lifecycle, original no-cargo limit, fresh Hellas complete return, fresh Argyre limited safe landing and native landscape physical cargo load/stow all passed. No physical-device FPS certification.
