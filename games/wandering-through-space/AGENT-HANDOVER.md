@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .120 qualified; .121 full suite restarted after interrupted executor; isolated docking continuity and wing finish under review.
-- Last heartbeat (UTC): 2026-12-29T02:46:41.292Z
+- Status: ACTIVE — .81 live; exact .121 native-qualified and owner approval requested; combined .125 candidate full native tests underway.
+- Last heartbeat (UTC): 2026-12-29T02:56:36.706Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:16:41.292Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:26:36.706Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -231,3 +231,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T02:46:41.292Z: .81 exact main unchanged. .121 previous native run interrupted before completion; restarted from exact staged source rather than counting a partial run. Independent actual detached Surveyor chapter continuity test reproduces hidden station observer movement over 106 km; candidate 34 native checks passed, root integration pending. Original fitted wing satin cladding candidate is isolated; modest native visual improvement, not a complete exterior/physical-device performance fix. .120 remains latest fully qualified, no later deployment without exact approval.
+
+
+- 2026-12-29T02:56:36.706Z: .121 exact native-qualified branch `wts-callisto-guide-055121`, commit `9e38f17695ff1f5c917d2625d0a361cdc52f9b67`, tree `71939a18b0faf82b0f0c1ade95a3e77677ff847c`, 1097/1097 zero failures (486.304s), .120→.121 1ahead0behind11 game-only paths; from .81 59ahead0behind214 paths all game-only. Owner asked exact .121 live approval (not yet granted); .81 still main. Isolated .122 real detached observer/dock clock continuity fix 16/16 root; .123 source-derived historical Titan Cassini visible color, 4/4 root actual native source and exact TIFF reproduction; .124 original fitted satin wing/nose/decorative housing art 6/6 root, low/high original geometry/depth unchanged, modest visually inspected detail and no physical FPS claim. .124 cumulative found obsolete exact cache-revision assertion; corrected only that literal in .125, CSS behavior retained. .125 reproduced genuine pause→Resume 30.347m/159.594° camera jump during actual physical dock; transient same mission source-clear prelude camera preserved bit-for-bit, actual dock/seat exit, exact save bytes and low/high ray checks; root6/6 agent14/14. Combined .125 exact full native running. Earlier intermediate builds not qualified/approved; no claim they are live. Actual browser iframe warning audio and hardware/mobile FPS still future gates. No unrelated changes.
