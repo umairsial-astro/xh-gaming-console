@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .126 latest qualified; cold starter scanner optimization under verification.
-- Last heartbeat (UTC): 2026-12-29T03:14:31.989Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .126 qualified; .127 scanner demand native cumulative running.
+- Last heartbeat (UTC): 2026-12-29T03:16:49.511Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:44:31.989Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:46:49.511Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -243,3 +243,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:14:31.989Z: exact .126 latest qualified `wts-chair-source-055126` commit `391115a2c042b38fce8b405c64cd53dfee5aa39c`, tree `da2dcc7888b014070032a5d42f275897a3da9bbe`, native1114/1114 zero failures (452.438s), .125→.126 1ahead0behind6 game-only. Exact supplied chair source map restored, same geometry, source texture already decoded, actual source-only mask and native menu lifecycle. .121 exact live approval remains unanswered; .81 main unchanged (no substitute). Independent actual cold software FPP fresh Astra bridge scanner optimization found truly unused hidden handheld roots; current candidate import1→0, canvases2→0, 2552 triangles and 166120 geometry bytes deferred; isolated later source 14.43ms, exact source geometry/live display and bridge RGB/depth unchanged; no hardware time claim. Failure/late/dedupe and actual dispatch test pending. Source performance work stays isolated. No public/other site changes.
+
+
+- 2026-12-29T03:16:49.511Z: scheduled 03:15 check. Exact public main .81 unchanged; no new approval. .127 candidate source demand focused root11/11 (13.621s), agent8/8, original scanner source module avoided on fresh compatibility Astra bridge 63,121 bytes, two screens, 2552 triangles and 166120 typed geometry bytes deferred. Actual source-ready bridge same-camera pixel/depth and mission exact, scanner source/live screens exact, real E/E/R pending preserves owner/position, next E after source readiness same394-tick physical dispatch owner, late/partial cleanup once. Correct narrow existing gate, normal eager source paths unchanged. Cold actual paired timing variable, no guaranteed device speed claim. Exact combined .127 cumulative underway. No public change.
