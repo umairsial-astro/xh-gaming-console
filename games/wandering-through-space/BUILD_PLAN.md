@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.118 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.119 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -944,3 +944,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root 4/4 focused, full guide/source/MOLA/Io exterior20/20, independent final viewport1/1. Updated prior exact module revision assertions only.
 - [x] Exact independently run cumulative native 1086/1086 passed, 0 failed (559.788s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.119 (original internal Astra warning and remote Mars source save roundtrip)
+- [x] Actual existing owned-game clearance/low resource/critical state omitted original internal cue; genuine local ground chapter false orbital alert. Match existing HUD/fixture conditions only, same original one-shot audio asset, no real guidance or music.
+- [x] Native once-only warning priority, overlapping alias protection, pause/mute and pending decode guards, valid fresh transitions, original vehicle and real source footsteps unchanged. Root focused new four passed, original four failures reproduced; total inherited/current audio138/138.
+- [x] Permanent actual remote native source landing/cabin/EVA/save/refusal/restore/reboarding/pilot/ascent/reload. Correct existing coarse MOLA16/source tile keys and frame, independently loaded optical state, exact collision and owner; no real user saves or fake remote rover. Root combined source/audio5/5 (8.323s).
+- [x] Exact independently run cumulative native 1091/1091 passed, 0 failed (563.451s).
+- [ ] Approved actual public/device verification, including first warning and recovery after real embedded Gaming Console Play click under default browser audio policy; compare direct Pages, preserve quieter breathing.

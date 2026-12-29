@@ -188,14 +188,36 @@ export function suitBreathDemand(q,opts={}){
 }
 // Only already-defined game resource failure/warning states. No inferred
 // real-world hazard, atmosphere threshold or operational engineering guidance.
-export function gameResourceWarning(m,opts={}){
- if(opts.paused||moonSortieActive(m)||m?.planetExpedition||!(m?.player?.healthPercent>0))return null;
- const owner=m.vehicleControl?.owner,c=m.carrierVisit,s=m.surface;
- if(owner==='surveyor'&&!c&&s?.flight?.piloting&&m.manualSpace?.lowReserve===true&&!m.manualSpace.emergency)return 'surveyor-existing-low-reserve';
- if(owner==='hovercar'&&opts.hoverSourceReady===true&&c?.mode==='hover-return'&&c.hover?.charge<2)return 'hovercar-existing-depleted-return';
- if(owner==='rover'&&!c&&s?.rover?.driving&&s.rover.chargePercent<=0)return 'rover-existing-depleted';
- return null;
+const aboardAstra=m=>{
+ const r=m?.vehicleControl,c=m?.carrierVisit;
+ return r?.docked===true&&c?.mode==='carrier'&&!astraGroundChapter(m)?.crewXZ&&(
+  r.owner==='astra-walk'||r.owner==='astra-bridge'&&r.bridgeAuthorized===true||
+  r.owner==='astra-pilot'&&r.bridgeAuthorized===true&&m.astraFlight?.active===true);
+};
+function audibleAstraBoundary(m){
+ // Same existing scene-guard warning as HUD; the grounded Gale chapter has
+ // its own game chapter, never an orbital atmosphere warning.
+ return aboardAstra(m)&&m.vehicleControl.owner==='astra-pilot'&&!astraGroundChapter(m)&&!!gameAtmosphereWarning(m)?.active;
 }
+export function gameResourceWarnings(m,opts={}){
+ if(opts.paused||moonSortieActive(m)||m?.planetExpedition)return [];
+ const owner=m?.vehicleControl?.owner,c=m?.carrierVisit,s=m?.surface,p=m?.player,q=m?.astraFlight,f=m?.astraNavigation;
+ if(aboardAstra(m)){
+  // Read the existing station practical red/amber states and HUD low-O2
+  // criterion. This reports game status only, never a real hazard prediction.
+  const warnings=[];
+  if((Number.isFinite(q?.energyPercent)&&q.energyPercent<=0)||(Number.isFinite(p?.healthPercent)&&p.healthPercent<=0)||(Number.isFinite(p?.oxygenPercent)&&p.oxygenPercent<=0))warnings.push('astra-existing-emergency');
+  if(Number.isFinite(p?.oxygenPercent)&&p.oxygenPercent<20)warnings.push('astra-existing-low-oxygen');
+  if(!astraGroundChapter(m)&&f?.phase==='Clearance hold'&&f.clearanceBody)warnings.push('astra-existing-clearance-hold');
+  return warnings;
+ }
+ if(!(p?.healthPercent>0))return [];
+ if(owner==='surveyor'&&!c&&s?.flight?.piloting&&m.manualSpace?.lowReserve===true&&!m.manualSpace.emergency)return ['surveyor-existing-low-reserve'];
+ if(owner==='hovercar'&&opts.hoverSourceReady===true&&c?.mode==='hover-return'&&c.hover?.charge<2)return ['hovercar-existing-depleted-return'];
+ if(owner==='rover'&&!c&&s?.rover?.driving&&s.rover.chargePercent<=0)return ['rover-existing-depleted'];
+ return [];
+}
+export function gameResourceWarning(m,opts={}){return gameResourceWarnings(m,opts)[0]??null;}
 export function desiredAudio(m,opts,settings={},survey=null){
  if(survey?.active===true)return foregroundSurveyAudio(survey,settings,opts);
  const q=audioState(m,opts,settings),loops=new Map(),speed=finite(opts.speed),density=atmosphericGain(q),terrain=q.deckWalking?'metal':opts.terrain==='coarse'?'coarse':opts.terrain==='compacted'?'compacted':'fine';
@@ -221,13 +243,13 @@ const flags=m=>{
  return {scope:'primary',hatch,doors:'',doorFlags:{...Object.fromEntries(Object.entries(s.habHatches||{}).map(([k,v])=>['hab/'+k,v])),...Object.fromEntries(Object.entries(s.shipDoors||{}).map(([k,v])=>['ship/'+k,v]))},seat:!!(c?.seated||s.flight?.preparing),mode:String(c?.mode||s.travel?.mode||''),actions:finite(s.machinery?.attempts),machineLog:finite(s.machinery?.logs?.at?.(-1)?.time,-1)};
 };
 export class SurfaceAudio{
- constructor(settings,mission=null,{pack=null}={}){this.settings=settings;this.mission=mission;this.enabled=settings.sound===true&&settings.masterVolume>0;this.dead=false;this.events=0;this.cabinSound=false;this.pack=pack||new AstraAudioPack({maxCached:8,maxVoices:10});this.loops=new Map();this.pending=new Map();this.eventPending=new Map();this.walking=false;this.stepEpoch=0;this.stepAsset=null;this.stepPending=null;this.lastVolume=null;this.serial=0;this.ready=false;this.starting=null;this.gait=0;this.breathEffort=0;this.breathRate=1;this.flags=flags(mission);this.foregroundSurvey=null;this.contextKey='';this.wanted=new Map();this.boundaryWarningKey=null;this.resourceWarningKey=null;}
+ constructor(settings,mission=null,{pack=null}={}){this.settings=settings;this.mission=mission;this.enabled=settings.sound===true&&settings.masterVolume>0;this.dead=false;this.events=0;this.cabinSound=false;this.pack=pack||new AstraAudioPack({maxCached:8,maxVoices:10});this.loops=new Map();this.pending=new Map();this.eventPending=new Map();this.walking=false;this.stepEpoch=0;this.stepAsset=null;this.stepPending=null;this.lastVolume=null;this.serial=0;this.ready=false;this.starting=null;this.gait=0;this.breathEffort=0;this.breathRate=1;this.flags=flags(mission);this.foregroundSurvey=null;this.contextKey='';this.wanted=new Map();this.boundaryWarningKey=null;this.resourceWarningKeys=new Set();this.warningEpoch=0;}
  get ctx(){return this.pack.audioContext;}
  setForegroundSurvey(view){
   if(this.dead)return;const next=view?.active===true?view:null;if(next===this.foregroundSurvey)return;
   // Scope transitions stop every old voice and invalidate in-flight decodes.
   // Keep this render-scene reference outside the mission/save object.
-  this.foregroundSurvey=next;this.stopLoops();if(this.ready)this.pack.setContext(SILENT_CONTEXT);this.contextKey='';this.flags=next?surveyAudioFlags(next):flags(this.mission);this.gait=0;this.cabinSound=false;this.boundaryWarningKey=this.resourceWarningKey=null;
+  this.foregroundSurvey=next;this.stopLoops();if(this.ready)this.pack.setContext(SILENT_CONTEXT);this.contextKey='';this.flags=next?surveyAudioFlags(next):flags(this.mission);this.gait=0;this.cabinSound=false;this.boundaryWarningKey=null;this.resourceWarningKeys.clear();this.warningEpoch++;
  }
  activate(){
   this.enabled=this.settings.sound===true&&this.settings.masterVolume>0;if(!this.enabled||this.dead)return;
@@ -294,12 +316,21 @@ export class SurfaceAudio{
   if(next.scope==='primary'&&next.mode!==this.flags.mode&&this.flags.mode)this.cue('control-toggle',.44);
   if(next.actions!==this.flags.actions||next.machineLog!==this.flags.machineLog)this.cue('equipment-relay',.42);
   this.flags=next;
-  // One advisory pulse only on an actual owned game-warning transition. No
-  // repeating beeps. A missing/inactive source or pause must not produce a cue.
-  const boundary=gameAtmosphereWarning(mission),kind=boundary?.active?boundary.kind:null;
-  if(kind!==this.boundaryWarningKey){this.boundaryWarningKey=kind;if(kind)this.cue('game-atmosphere-boundary-warning',.75,{valid:()=>{const b=gameAtmosphereWarning(mission);return this.boundaryWarningKey===kind&&b?.active&&b.kind===kind;}});}
-  const resource=gameResourceWarning(mission,opts);
-  if(resource!==this.resourceWarningKey){this.resourceWarningKey=resource;if(resource)this.cue('game-resource-warning',.72,{valid:()=>this.resourceWarningKey===resource&&gameResourceWarning(mission,opts)===resource});}
+  // The two aliases share the same original short source file. On a fresh
+  // simultaneous entry choose one resource warning, never overlap/repeat it
+  // when another already-active condition clears. A newer critical event
+  // supersedes the old one-shot, invalidating any unfinished decode.
+  const kind=audibleAstraBoundary(mission)?'astra-atmosphere-edge':null;
+  const resources=gameResourceWarnings(mission,opts),newResource=resources.find(r=>!this.resourceWarningKeys.has(r));
+  const newBoundary=kind&&kind!==this.boundaryWarningKey;
+  this.boundaryWarningKey=kind;this.resourceWarningKeys=new Set(resources);
+  if(newResource||(newBoundary&&!resources.length)){
+   const epoch=++this.warningEpoch;
+   for(const id of ['game-atmosphere-boundary-warning','game-resource-warning'])this.eventPending.delete(id);
+   for(const voice of this.pack.voices)if(['game-atmosphere-boundary-warning','game-resource-warning'].includes(voice.asset?.id))voice.stop(0);
+   if(newResource)this.cue('game-resource-warning',.72,{valid:()=>this.warningEpoch===epoch&&this.resourceWarningKeys.has(newResource)&&gameResourceWarnings(mission,opts).includes(newResource)});
+   else this.cue('game-atmosphere-boundary-warning',.75,{valid:()=>this.warningEpoch===epoch&&this.boundaryWarningKey===kind&&audibleAstraBoundary(mission)});
+  }
   if(q.walking||q.deckWalking){
    const d=q.moon&&Number.isFinite(opts.moonTravelM)?Math.max(0,opts.moonTravelM):q.deckWalking&&Number.isFinite(opts.deckTravelM)?Math.max(0,opts.deckTravelM):Math.max(0,finite(dt))*Math.max(0,finite(opts.speed));
    const sourceStep=finite(opts.sourceStepM),source=opts.sourceCadence===true&&sourceStep>=.24&&sourceStep<=1.1;
