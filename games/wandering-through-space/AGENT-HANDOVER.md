@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — owner-approved .81 live; .120 latest qualified; .121 Options cumulative active; new source/lifecycle audits underway.
-- Last heartbeat (UTC): 2026-12-29T02:42:52.915Z
+- Status: ACTIVE — .81 live; .120 qualified; .121 full suite restarted after interrupted executor; isolated docking continuity and wing finish under review.
+- Last heartbeat (UTC): 2026-12-29T02:46:41.292Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:12:52.915Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:16:41.292Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -228,3 +228,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T02:42:52.915Z: exact .120 native-qualified `wts-callisto-orbit-055120` commit `9c3067f789f951c30c70e3ca534027a581f7bff7` tree `0c7deb43571e33fb8ad84ccff09585116a9e548e`; independent full1096/1096 zero failures (541.910s), .119→.120 1ahead0behind17 game-only paths. Historical authentic Callisto grayscale optical source and actual independent rendered Valhalla/Asgard geography, no false pole or natural color, true size/owner/source unchanged. .121 actual source-sharing Options guide root focused4/4, guide/registry/actual source/cache/landmark22/22 (24.051s), cumulative active. Public .81 additionally actual unsaved orbital New Astra E pilot, M Solar System context and close body Mars12,880.1km, Phobos/Deimos same epoch, optional six actual JPL read-only references, X source Mars exterior, A/Space manual chase changes Mars visibly to right and actual measured game range12,879.883km / distance0.29km speed0.0806km/s, all vitals100%, no game-source warnings/errors or saves/settings. Existing live .81 remains exact. Further isolated audits: representative historical Cassini Titan visible haze source (no false IR surface or wrapped portrait), authored fictional source-aligned wing satin material if truly visual gain, and detached game-chapter station clock risk under existing explicit local boundary; exact proposals only if evidence, no real operational guidance. Next approval will be exact qualified candidate only; no newer main changes or unrelated site. Hardware/device FPS and embedded audio playback remain distinct unverified gates.
+
+
+- 2026-12-29T02:46:41.292Z: .81 exact main unchanged. .121 previous native run interrupted before completion; restarted from exact staged source rather than counting a partial run. Independent actual detached Surveyor chapter continuity test reproduces hidden station observer movement over 106 km; candidate 34 native checks passed, root integration pending. Original fitted wing satin cladding candidate is isolated; modest native visual improvement, not a complete exterior/physical-device performance fix. .120 remains latest fully qualified, no later deployment without exact approval.
