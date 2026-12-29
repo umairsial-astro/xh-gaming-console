@@ -1,3 +1,4 @@
+import {fmtDistance} from './mars-map-observables-v138.mjs';
 import {MARS_CTX_GROUND_SITES} from './mars-ctx-ground-sites-v289.mjs';
 // IAU-approved nomenclature via USGS Gazetteer: named feature centres,
 // approximate geographic reference points, not landing sites or waypoints.
@@ -40,20 +41,34 @@ export function drawGeologyChart(canvas,m,mode,selectedId){
 const element=(doc,name,text)=>{const n=doc.createElement(name);if(text!==undefined)n.textContent=text;return n;};
 const meter=v=>(v>=0?'+':'−')+Math.round(Math.abs(v)).toLocaleString('en-US')+' m';
 // Session-only UI, not mission/saved state; selection never moves, marks or requests tiles.
-export function installGeologyReferencePanel({host,before=null,doc=globalThis.document,onChange=()=>{}}={}){
+export function installGeologyReferencePanel({host,before=null,doc=globalThis.document,onChange=()=>{},waypointStatus=null,onSetWaypoint=null,onClearWaypoint=null}={}){
  if(!host||!doc?.createElement)return null;const panel=element(doc,'details');panel.id='mars-geology-reference';panel.style.cssText='margin:8px 0;padding:8px;background:#12191c;border:1px solid #45616a;border-radius:7px;color:#d8eef0;overflow-wrap:anywhere';
  const title=element(doc,'summary','Geology overlay • 8 landmarks + '+MARS_CTX_REFERENCES.length+' registered source crops');title.style.cssText='font-weight:650;min-height:42px;cursor:pointer;display:list-item;align-content:center';panel.append(title);
- const caption=element(doc,'p','Open for cyan IAU reference triangles and pale violet CTX source-crop diamonds. Select a record for its actual geographic centre. No waypoint, automatic travel, or asset loading.');caption.style.cssText='font-size:12px;line-height:1.45;margin:5px 0 8px';panel.append(caption);
+ const caption=element(doc,'p','Open for cyan IAU reference triangles and pale violet CTX source-crop diamonds. Select a record for its actual geographic centre. Only the explicit survey-reference button saves a game waypoint; no automatic travel or asset loading.');caption.style.cssText='font-size:12px;line-height:1.45;margin:5px 0 8px';panel.append(caption);
  const label=element(doc,'label','Landmark reference');label.htmlFor='mars-geology-select';label.style.cssText='display:block;font-size:12px;color:#bcd8dd';const select=element(doc,'select');select.id='mars-geology-select';select.style.cssText='width:100%;max-width:100%;box-sizing:border-box;min-height:42px;padding:6px;border:1px solid #68929b;border-radius:6px;background:#1b2428;color:#edf5f5';select.setAttribute('aria-label','Select geology reference, not waypoint');
  const blank=element(doc,'option','All landmarks / choose for details');blank.value='';select.append(blank);for(const s of MARS_MAP_REFERENCES){const opt=element(doc,'option',s.name);opt.value=s.id;select.append(opt);}panel.append(label,select);
- const info=element(doc,'div');info.style.cssText='padding:8px 0;font-size:12px;line-height:1.45';info.setAttribute('aria-live','polite');const description=element(doc,'p');description.style.margin='5px 0';const elevation=element(doc,'p');elevation.style.margin='5px 0';const source=element(doc,'a','IAU / USGS Gazetteer record ↗');source.target='_blank';source.rel='noopener noreferrer';source.style.cssText='color:#a8e3ef;display:block;margin:5px 0';source.hidden=true;const molaLink=element(doc,'a','NASA PDS MOLA16 source ↗');molaLink.href=MOLA16.label;molaLink.target='_blank';molaLink.rel='noopener noreferrer';molaLink.style.cssText='color:#a8e3ef;display:block;margin:5px 0';molaLink.hidden=true;info.append(description,elevation,source,molaLink);panel.append(info);if(before&&host.insertBefore)host.insertBefore(panel,before);else host.append(panel);
+ const info=element(doc,'div');info.style.cssText='padding:8px 0;font-size:12px;line-height:1.45';info.setAttribute('aria-live','polite');const description=element(doc,'p');description.style.margin='5px 0';const elevation=element(doc,'p');elevation.style.margin='5px 0';const source=element(doc,'a','IAU / USGS Gazetteer record ↗');source.target='_blank';source.rel='noopener noreferrer';source.style.cssText='color:#a8e3ef;display:block;margin:5px 0';source.hidden=true;const molaLink=element(doc,'a','NASA PDS MOLA16 source ↗');molaLink.href=MOLA16.label;molaLink.target='_blank';molaLink.rel='noopener noreferrer';molaLink.style.cssText='color:#a8e3ef;display:block;margin:5px 0';molaLink.hidden=true;info.append(description,elevation,source,molaLink);
+ const wpInfo=element(doc,'p');wpInfo.id='mars-survey-waypoint-status';wpInfo.style.cssText='margin:8px 0;color:#e9cc91;line-height:1.45';wpInfo.hidden=true;
+ const setPin=element(doc,'button','Set survey reference waypoint');setPin.id='mars-survey-waypoint-set';setPin.type='button';setPin.style.cssText='width:100%;box-sizing:border-box;min-height:44px;margin:6px 0;padding:8px;white-space:normal';setPin.hidden=true;
+ const clearPin=element(doc,'button','Clear survey reference waypoint');clearPin.id='mars-survey-waypoint-clear';clearPin.type='button';clearPin.style.cssText=setPin.style.cssText;clearPin.hidden=true;
+ info.append(wpInfo,setPin,clearPin);panel.append(info);if(before&&host.insertBefore)host.insertBefore(panel,before);else host.append(panel);
  let selected='',revision=-1,disposed=false,lastText='';
- const update=()=>{if(disposed||!panel.open)return;const s=geologyRecord(selected),rev=groundFrameRevision();if(rev===revision&&lastText)return;revision=rev;if(!s){description.textContent='Select a landmark to inspect its source centre and available MOLA16 elevation.';elevation.textContent='';source.hidden=molaLink.hidden=true;lastText='blank';return;}
+ function updatePin(s){
+  const state=!panel.hidden&&s?.sourceCrop&&waypointStatus?.(s.id);
+  wpInfo.hidden=setPin.hidden=!state;clearPin.hidden=!state?.chosen;
+  if(!state){setPin.disabled=true;clearPin.disabled=true;return;}
+  setPin.disabled=!!state.chosen;clearPin.disabled=!state.chosen;
+  const message='Target '+state.site.lat.toFixed(6)+'° planetocentric, '+state.site.lonEast.toFixed(6)+'° E (registered crop centre, not landing precision). Game reference range ≈ '+fmtDistance(state.rangeM)+' along the source reference sphere. '+(state.chosen?'Selected survey reference saved.':state.replaces?'Setting this will replace your current saved waypoint.':'No waypoint set for this crop.')+' Travel remains manual; this is not a landing target.';
+  if(wpInfo.textContent!==message)wpInfo.textContent=message;
+ }
+ const update=()=>{if(disposed||!panel.open)return;const s=geologyRecord(selected),rev=groundFrameRevision();updatePin(s);if(rev===revision&&lastText)return;revision=rev;if(!s){description.textContent='Select a landmark to inspect its source centre and available MOLA16 elevation.';elevation.textContent='';source.hidden=molaLink.hidden=true;lastText='blank';return;}
   description.textContent=s.kind+' · '+geologyCoordinates(s)+'. '+s.note+(s.sourceCrop?' Historical 20m-class CTX source posting, effective relief coarser.':' Published catalogue centre; boundaries/control-network positions approximate.');
   source.href=s.source;source.textContent=s.sourceCrop?'NASA/USGS controlled CTX source collection ↗':'IAU / USGS Gazetteer record ↗';source.hidden=false;molaLink.hidden=false;
   const v=geologySourceSample(s);
   lastText=v?'Loaded NASA MOLA16 centre sample ≈ '+meter(v.centerM)+' relative to Mars areoid. '+(v.rangeM?'Nearby 3×3 native-cell range '+meter(v.rangeM[0])+' to '+meter(v.rangeM[1])+'. ':'Nearby full 3×3 range unavailable. ')+'3.705 km nominal native equatorial posting; source interpolation and local grid only, not game collision elevation, feature extrema or landing-height precision.':'MOLA16 source tile not loaded at this reference centre. No elevation estimate displayed; opening this record does not fetch terrain.';elevation.textContent=lastText;
  };
+ setPin.addEventListener('click',()=>{const s=geologyRecord(selected),state=s?.sourceCrop&&!panel.hidden&&panel.open&&waypointStatus?.(s.id);if(state&&!state.chosen&&onSetWaypoint?.(s.id))update();});
+ clearPin.addEventListener('click',()=>{const s=geologyRecord(selected),state=s?.sourceCrop&&!panel.hidden&&panel.open&&waypointStatus?.(s.id);if(state?.chosen&&onClearWaypoint?.(s.id))update();});
  const changed=()=>{revision=-1;lastText='';update();onChange();};select.addEventListener('change',()=>{selected=geologyRecord(select.value)?.id||'';changed();});panel.addEventListener('toggle',changed);
  return {element:panel,get state(){return {enabled:!disposed&&panel.open&&!panel.hidden,selectedId:selected};},refresh:()=>update(),show(v){panel.hidden=!v;},destroy(){disposed=true;panel.remove();}};
 }
