@@ -75,3 +75,27 @@ test('bounded low-res actual native canvas copy and non-fabricated movement poli
  const durations=[];for(let i=0;i<200;i++){const t=performance.now();dst.clearRect(0,0,240,165);dst.drawImage(from,0,0,240,165);durations.push(performance.now()-t);}
  durations.sort((a,b)=>a-b);console.log('native 760x522 → 240x165 actual copy median/p95 ms',durations[100],durations[190]);assert(durations.every(t=>Number.isFinite(t)&&t>=0));
 });
+
+test('accepted yaw/pitch at zero translation alone enables past native source frame; independent camera look, unchanged heading and low quality do not',async()=>{
+ const {scene,draw}=await nativeScene();const {w,list,canvas}=fixture(scene),f=w.m.astraNavigation;f.velocity=[0,0,0];f.yaw=0;f.pitch=0;
+ // Actual previous/current source camera frames; no synthetically generated
+ // streak or new image, and no alpha until accepted game direction differs.
+ draw(canvas,11.2,-1.73);
+ for(let i=0;i<5;i++)assert.equal(completed(w,{move:0}),0);
+ assert.equal(list.length,0);
+ for(let i=0;i<4;i++){f.yaw+=.015;assert.equal(completed(w,{move:0}),0);}
+ assert.equal(list.length,2);
+ draw(canvas,11.34,-1.60);f.yaw+=.015;const rotation=completed(w,{move:0});assert(rotation>0&&rotation<=.1);
+ const prev=list.find(c=>+c.style.opacity>0);assert(prev);
+ f.pitch+=.015;assert(completed(w,{move:0})>0,'accepted pure pitch at the same observer position');
+ // Independent look moves the actual native scene pixels, but because the
+ // accepted game heading is constant it cannot create a blur overlay.
+ draw(canvas,11.5,-1.65);assert.equal(completed(w,{move:0}),0);assert(list.every(c=>c.style.opacity==='0'));
+ for(const reason of ['pause','resize','low','hidden','lock','quality','view','slow','gap']){
+  resetAstraMotionBlur(w);w.settings={...DEFAULT_SETTINGS};w.stage.drawMs=12;w.stage.width=1363;w.overlay=null;document.hidden=false;f.lock=null;
+  completed(w,{move:0});for(let i=0;i<5;i++){f.yaw+=.015;completed(w,{move:0});}assert(list.some(c=>+c.style.opacity>0));
+  if(reason==='pause')w.overlay='map';if(reason==='resize')w.stage.width=900;if(reason==='low')w.settings.quality='low';if(reason==='hidden')document.hidden=true;if(reason==='lock')f.lock='mars';if(reason==='quality')w.settings.reducedMotion=true;if(reason==='view')w.settings.camera='third-person';if(reason==='slow')w.stage.drawMs=32;
+  f.yaw+=.015;assert.equal(completed(w,{move:0,gap:reason==='gap'?60:33}),0,reason);assert(list.every(c=>c.style.opacity==='0'));
+ }
+ assert.equal(astraExposureAlpha([0,0,0],33,0),0);assert(astraExposureAlpha([0,0,0],33,.015)>0);assert.equal(astraExposureAlpha([0,0,0],500,.015),0);
+});
