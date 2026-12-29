@@ -9,7 +9,7 @@ export function astraLightingState(m,{now=Date.now(),reducedMotion=false}={}){
  const mode=depleted?'emergency':danger?'danger':caution?'caution':'normal',clock=Number.isFinite(m?.elapsedSimulationSeconds)?Math.max(0,m.elapsedSimulationSeconds)/30:0;
  const pulse=reducedMotion||mode==='normal'||mode==='caution'?1:.60+.40*Math.cos(clock*Math.PI*2/1.4);return{mode,pulse,color:mode==='emergency'?0xff221a:mode==='danger'?0xff9a26:mode==='caution'?0xffca8c:0xffe8bd};
 }
-const decks=new WeakMap(),authoredPracticalSets=new WeakMap();
+const decks=new WeakMap(),authoredPracticalSets=new WeakMap(),pilotAnnunciators=new WeakMap();
 // These are original authored lamps, not warning decals, nav lamps, screen
 // text or shiny white structure. Preserve the exact authored normal finish.
 function updateAuthoredPracticals(deck,source,state){
@@ -32,10 +32,19 @@ function updateAuthoredPracticals(deck,source,state){
  }
  rec.mode=state.mode;rec.pulse=state.pulse;
 }
+// The supplied pilot assembly has original green translucent indicator trim.
+// Use only that visible existing physical source trim as a local game annunciator,
+// retaining its exact neutral finish in normal mode; no screen or geometry overlay.
+function updatePilotAnnunciators(deck,control,state){
+ let rec=pilotAnnunciators.get(deck);if(!rec||rec.control!==control){const materials=new Map();control?.traverse(o=>{const m=o.material;if(o.isMesh&&m?.isMeshStandardMaterial&&m.name==='seat_Translucent_Plastic_004'&&m.userData?.astraMaterial==='seat_Translucent_Plastic_004')materials.set(m,{color:m.color.clone(),emissive:m.emissive.clone(),intensity:m.emissiveIntensity});});rec={control,materials,mode:null,pulse:null};pilotAnnunciators.set(deck,rec);}
+ if(rec.mode===state.mode&&rec.pulse===state.pulse)return;
+ for(const [mat,normal] of rec.materials){if(state.mode==='normal'){mat.color.copy(normal.color);mat.emissive.copy(normal.emissive);mat.emissiveIntensity=normal.intensity;}else{mat.color.set(state.color);mat.emissive.set(state.color);mat.emissiveIntensity=1.1*state.pulse;}}
+ rec.mode=state.mode;rec.pulse=state.pulse;
+}
 export function updateAstraNativeFixtures(deck,m,opts={}){
  if(!deck)return astraLightingState(m,opts);const sections=deck.userData?.astra?.loaded;if(!sections)return astraLightingState(m,opts);
  let rec=decks.get(deck);if(!rec||rec.count!==sections.size){const mats=new Map();for(const id of ['control','dock','transit','garage','crew'])for(const o of sections.get(id)?.children||[]){const n=o.material?.name||'';if(o.isMesh&&o.geometry?.index?.count&&o.material?.isMeshStandardMaterial&&/^(ice|amber)$/i.test(n))mats.set(o.material,n.toLowerCase());}rec={count:sections.size,mats};decks.set(deck,rec);}
- const s=astraLightingState(m,opts);for(const [mat,name] of rec.mats){const c=s.mode==='normal'?(name==='ice'?0xffecd0:0xffb551):s.color;mat.color.set(c);mat.emissive.set(c);mat.emissiveIntensity=(name==='ice'?1.6:.85)*s.pulse;mat.metalness=.05;mat.roughness=.36;}updateAuthoredPracticals(deck,deck.userData.astra,s);return s;
+ const s=astraLightingState(m,opts);for(const [mat,name] of rec.mats){const c=s.mode==='normal'?(name==='ice'?0xffecd0:0xffb551):s.color;mat.color.set(c);mat.emissive.set(c);mat.emissiveIntensity=(name==='ice'?1.6:.85)*s.pulse;mat.metalness=.05;mat.roughness=.36;}updateAuthoredPracticals(deck,deck.userData.astra,s);updatePilotAnnunciators(deck,sections.get('control'),s);return s;
 }
 export function applyAstraFixtureLight(light,state,base=1){if(!light?.isLight)return;light.color.set(state.color);light.intensity=base*state.pulse;}
 export function makeAstraPilotFill(){const l=new T.PointLight(0xffe8bd,28e-6,.013,2);l.name='Astra native bridge practical fill';l.position.set(12,2.7,0);return l;}
