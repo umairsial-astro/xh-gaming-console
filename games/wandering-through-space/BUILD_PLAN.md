@@ -1158,3 +1158,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact touched import-map pins and actual startup preflight verifies revised raster URL; no extra source fetch/quality change.
 - [x] Exact integrated native focused 75/75; full 152+120 exact paired source frames and 2934 per-call cold source exactness, independent generic 717-channel pre-existing first transit difference reproduced without depth/receiver/count discrepancy. Actual source-specific blend timings improve on host but full-frame cost variable; no broad FPS claim.
 - [ ] Full cumulative qualification, owner approval and real public browser/physical-device performance.
+
+### 0.10.55.154 (unqualified geographic source candidate)
+- [x] Restore passive game survey reference cue in actual ordinary bounded local-chart manual Surveyor scene; original geodesic cue, valid frame, owner/controls and save unchanged; no automatic route or landing.
+- [x] Seventh historical registered Jezero western delta CTX source plus exact original MOLA128 regional context, no hidden elevation adjustment, correct global source feather and all previous source metadata retained.
+- [x] Exact source marker and explicit reference waypoint, distinct from original named feature/2021 touchdown, ground survey E native source contract and blocked invalid source.
+- [x] Exact combined native 65/65, ordinary fresh unseeded Gale→manual flight→Aeolis source survey/return, seven actual native registered source routes and 1029 regional collision rays; both native landscape and desktop seven explicit waypoint controls, exact source-owned save/return.
+- [ ] Full cumulative qualification, owner approval and actual public deployment/physical-device evaluation.

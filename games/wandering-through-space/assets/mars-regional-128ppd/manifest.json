@@ -296,6 +296,54 @@
       "featherDegrees": 0.035,
       "activateInsetDegrees": 0.05,
       "sourceContext": "Exact independent 32x32 MOLA128 raw crop outside continental Gale and all existing protected regions. Bounded feather against actual global MOLA16/MOLA4 fallback."
+    },
+    "jezero-delta": {
+      "label": "Jezero crater western delta context",
+      "sourceWindow": [
+        32931,
+        9144,
+        32,
+        32
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "boundsDeg": [
+        77.2695454718098,
+        18.31640228734487,
+        77.51954548562973,
+        18.56640230116483
+      ],
+      "rangeM": [
+        -2679,
+        -1739
+      ],
+      "minSourcePixelLatLon": [
+        18.32030853756081,
+        77.5156392354138
+      ],
+      "maxSourcePixelLatLon": [
+        18.41405854274329,
+        77.27345172202574
+      ],
+      "bytes": 1183,
+      "sha256": "2f163f0c5d408adb4339c4de429b79df56ca76c13c248b7e8374e8aea8fdd8ef",
+      "rawSHA256": "c6bc25eab995ae9b484a60eccddac8865ce76c7276dc47b5c2538fc534c1d5cd",
+      "file": "jezero-delta.bin",
+      "centerLatLon": [
+        18.440139238634654,
+        77.4001167374767
+      ],
+      "validCount": 1024,
+      "encoding": "zlib / int16 little endian horizontal delta rows",
+      "nativeProjectedPostingM": 463.0836,
+      "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+      "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "sourceName": "NASA MGS MOLA MEGDR 128ppd (USGS COG reprojection)",
+      "featherDegrees": 0.035,
+      "activateInsetDegrees": 0.05,
+      "sourceContext": "Exact independent 32x32 MOLA128 raw crop outside continental Gale and all existing protected regions. Bounded feather against actual global MOLA16/MOLA4 fallback."
     }
   }
 }
