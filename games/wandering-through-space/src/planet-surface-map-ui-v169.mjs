@@ -1,4 +1,4 @@
-import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
+import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 import {mountWrightOptical,clearWrightOptical} from './pluto-wright-optical-map-v237.mjs';
 import {mountEuropaFom} from './europa-fom-map-v212.mjs';
 import {mountSurveyBodyOverview,clearSurveyBodyOverview} from './survey-body-overview-v190.mjs';
@@ -20,14 +20,14 @@ export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.docume
  const radar=$('world-map'),aria='Expand '+name+' local terrain map';
  if(radar&&radar.getAttribute('aria-label')!==aria)radar.setAttribute('aria-label',aria);
  if(!local||world.atlasBridge?.active)return true;
- const f=v.field,dest=ctxGroundSite(f.siteId)?'your preserved Surveyor ground location':'Astra',range=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z);
+ const f=v.field,dest=marsGroundSurveySite(f.siteId)?'your preserved Surveyor ground location':'Astra',range=Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z);
  set('map-title',name+' / local terrain');
  const metricSuffix=v.id!=='europa'&&f.measuredSourceValidated===true?' · equal X/Z metre scale':'';
  set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+(v.measured?'measured crop':'source reconstruction')+(v.measured&&v.field.sourceEpoch?' · '+v.field.sourceEpoch:'')+metricSuffix);
  if(v.id==='moon'&&f.geographicSourceValidated===true){set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch+metricSuffix);}
  if(v.id==='europa')set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · ~180 m effective relief · historical '+f.sourceEpoch+' · equal X/Z metre scale');
- if(f.siteId==='pluto-wright-west'||ctxGroundSite(f.siteId))set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch);
- const grid=(v.id==='moon'||v.id==='europa'||f.siteId==='pluto-wright-west'||ctxGroundSite(f.siteId))&&f.geographicSourceValidated===true?f.coordinateText?.(v.position.x,v.position.z):null;
+ if(f.siteId==='pluto-wright-west'||marsGroundSurveySite(f.siteId))set('map-subtitle',Math.round(f.size.x)+' × '+Math.round(f.size.z)+' m · '+f.mapSourceLabel+' · '+f.sourceEpoch);
+ const grid=(v.id==='moon'||v.id==='europa'||f.siteId==='pluto-wright-west'||marsGroundSurveySite(f.siteId))&&f.geographicSourceValidated===true?f.coordinateText?.(v.position.x,v.position.z):null;
  set('waypoint-label','White: your position. Silver: return beacon · '+range.toFixed(1)+' m away. '+(range<5?'Close map and use E / Interact to return to '+dest+'.':'Walk within 5 m of the beacon to return to '+dest+'.')+' Local terrain map is read-only.'+(f.measuredSourceValidated===true?' Charcoal: unplotted samples or outside the source map; not a walkability indicator.':'')+(grid?' Game grid: '+grid+(v.id==='europa'||f.siteId==='pluto-wright-west'?' (3-decimal approximate source display; not absolute location). ':' (4-decimal display, not accuracy). ')+(f.registeredUncertainty||'Relative vertical LE 0.77 m; LOLA RMS 1.81 m.')+' Not an exact hardware location.':''));
  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale','mars-context-reference']){const el=$(id);if(el)el.hidden=true;}
  mountEuropaFom(world,doc);

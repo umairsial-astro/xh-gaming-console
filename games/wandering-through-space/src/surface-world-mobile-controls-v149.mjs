@@ -1,4 +1,5 @@
-import {ctxGroundOffer,syncCtxGroundPrompt} from './mars-olympus-ground-entry-v287.mjs';
+import {JEZERO_HIRISE_GROUND_SITE} from './mars-ctx-ground-sites-v289.mjs';
+import {ctxGroundOffer,syncCtxGroundPrompt,syncHiriseGroundPrompt} from './mars-olympus-ground-entry-v287.mjs';
 import {updateAstraGaleVisualShadow} from './astra-gale-shadow-v273.mjs';
 import {bindGroundMarkerUI,updateGroundMarkerUI,hideGroundMarkerUI} from './astra-ground-marker-v230.mjs';
 import {drawAstraGroundMap} from './astra-ground-map-v226.mjs';
@@ -144,7 +145,7 @@ export class SurfaceWorld extends Base{
   }
   const result=super.cameraFrame(t,input);this._groundCrewDeltaX=0;if(astraGroundChapter(this.m))this.frameGroundChapter();else frameStationWorld(this);if(this.root?.dataset)this.root.dataset.bridgeDisplay=this._astraDisplayFocus||'';return result;
  }
- bind(){super.bind();bindGroundMarkerUI(this);this.listen(document,'visibilitychange',()=>{this._astraCourseClock=null;});bindTerminal(this);bindDecks(this);bindPassage(this);bindAstraDisplayInspection(this);const speed=$('astra-speed-select'),cruise=$('astra-cruise-hold');if(speed)this.listen(speed,'change',()=>{if(this.overlay||astraGroundChapter(this.m)||!this.activeAstra?.()||!this._carrierView?.deck)return;selectAstraManualPace(this.m,speed.value);this.updateHUD();});const toggle=()=>{if(this.overlay||astraGroundChapter(this.m)||!this.activeAstra?.()||!this._carrierView?.deck)return;setAstraCruiseHold(this.m,!this.m.astraFlight.cruiseHold);this.updateHUD();};if(cruise)this.listen(cruise,'click',toggle);this.listen(document,'keydown',e=>{if(e.code!=='KeyV'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.matches?.('input,select,textarea,button')||this.overlay||!this.activeAstra?.())return;e.preventDefault();e.stopImmediatePropagation?.();toggle();},{capture:true});const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(!view.disabled)toggleGameView(this);});
+ bind(){super.bind();bindGroundMarkerUI(this);const closeup=$('jezero-hirise-closeup');if(closeup)this.listen(closeup,'click',()=>{if(ctxGroundOffer(this,{site:JEZERO_HIRISE_GROUND_SITE}))return deployPlanetSurface(this,'mars',{site:JEZERO_HIRISE_GROUND_SITE});});this.listen(document,'visibilitychange',()=>{this._astraCourseClock=null;});bindTerminal(this);bindDecks(this);bindPassage(this);bindAstraDisplayInspection(this);const speed=$('astra-speed-select'),cruise=$('astra-cruise-hold');if(speed)this.listen(speed,'change',()=>{if(this.overlay||astraGroundChapter(this.m)||!this.activeAstra?.()||!this._carrierView?.deck)return;selectAstraManualPace(this.m,speed.value);this.updateHUD();});const toggle=()=>{if(this.overlay||astraGroundChapter(this.m)||!this.activeAstra?.()||!this._carrierView?.deck)return;setAstraCruiseHold(this.m,!this.m.astraFlight.cruiseHold);this.updateHUD();};if(cruise)this.listen(cruise,'click',toggle);this.listen(document,'keydown',e=>{if(e.code!=='KeyV'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.matches?.('input,select,textarea,button')||this.overlay||!this.activeAstra?.())return;e.preventDefault();e.stopImmediatePropagation?.();toggle();},{capture:true});const view=$('mobile-view-control'),light=$('mobile-cabin-light');if(view)this.listen(view,'click',()=>{if(!view.disabled)toggleGameView(this);});
   this.listen(document,'keydown',e=>{if(e.code!=='KeyX'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.isContentEditable||e.target?.matches?.('input,select,textarea')||!gameViewAvailable(this))return;e.preventDefault();e.stopImmediatePropagation?.();toggleGameView(this);},{capture:true});
   if(light)this.listen(light,'click',()=>{if(this.overlay||!mobile()||this.disposed||light.hidden)return;activatePilotInstrument(this,'light');this.updateHUD();});
  }
@@ -158,7 +159,7 @@ export class SurfaceWorld extends Base{
  }
  // Ownership labels are refreshed by cameraFrame between periodic HUD
  // updates. The reachable desk must remain the final interaction owner there.
- writeOwnerHUD(){super.writeOwnerHUD();if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncCtxGroundPrompt(this);}if(astraGroundChapter(this.m))this.syncGroundHUD();if(this.crewDeck?.active)this.syncViewHint();}
+ writeOwnerHUD(){super.writeOwnerHUD();if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncCtxGroundPrompt(this);}syncHiriseGroundPrompt(this);if(astraGroundChapter(this.m))this.syncGroundHUD();if(this.crewDeck?.active)this.syncViewHint();}
  syncViewHint(){const c=$('world-controls');if(c){const text=c.textContent.replace(/ · X view/g,'').replace(' · FPP / TPP in Options',''),next=text+(gameViewAvailable(this)?' · X view':'');if(c.textContent!==next)c.textContent=next;}}
  syncNavDeskPrompt(){
   if(this.disposed||this.overlay||this.crewDeck?.active||!atNavDesk(this)||isPlanetExpedition(this.m)||moonSortieActive(this.m))return;
@@ -181,7 +182,7 @@ export class SurfaceWorld extends Base{
  updateHUD(){clearAstraExteriorReadout(this);resetAstraPilotHUD(this);super.updateHUD();applyAstraPilotHUD(this);this.syncAstraGameControls();
   const aboard=this.syncBridgePresentation();
   if(!astraGroundChapter(this.m))applyAstraExteriorReadout(this,aboard,$);
-  if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncCtxGroundPrompt(this);}this.syncGroundHUD();this.syncMobileCommands();this.syncViewHint();
+  if(this.planetSurface?.active)surfaceInstrument(this);else if(this.crewDeck?.active)this.crewDeck.hud();else{this.syncNavDeskPrompt();syncCtxGroundPrompt(this);}syncHiriseGroundPrompt(this);this.syncGroundHUD();this.syncMobileCommands();this.syncViewHint();
  }
 
  syncGroundHUD(){

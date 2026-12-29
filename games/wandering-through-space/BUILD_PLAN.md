@@ -1165,3 +1165,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact source marker and explicit reference waypoint, distinct from original named feature/2021 touchdown, ground survey E native source contract and blocked invalid source.
 - [x] Exact combined native 65/65, ordinary fresh unseeded Gale→manual flight→Aeolis source survey/return, seven actual native registered source routes and 1029 regional collision rays; both native landscape and desktop seven explicit waypoint controls, exact source-owned save/return.
 - [ ] Full cumulative qualification, owner approval and actual public deployment/physical-device evaluation.
+
+### 0.10.55.155 (unqualified optional source candidate)
+- [x] Separate registered Jezero HiRISE historical close-up using exact measured DTM and original historical RED optical crop, distinct original CTX and MOLA source states, no invented seam/offset or other source-region/geology changes.
+- [x] Explicit separate source choice only in physically eligible standing crew footprint; old ordinary E still CTX, original marker/owner/flight/save preserved; no eager high-res fetch.
+- [x] Actual native source entry/return/failed-corrupt-stale source retry, saved MOLA optical/UV, post-close physical reboard/lift/ascent; source byte budget, 3 tier source collision, actual native full-source preview and map.
+- [x] Exact final combined native focused 72/72; original seven CTX routes, marker/owner/route/cue/startup/native source checks, exact inherited original cargo/rover and live-map VM contract. Actual source budget bounded and preview honest grayscale geometry.
+- [ ] Full cumulative qualification, owner approval and public/physical-device verification.

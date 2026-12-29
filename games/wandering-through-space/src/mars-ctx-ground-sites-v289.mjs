@@ -18,6 +18,12 @@ export const MARS_CTX_GROUND_SITES=Object.freeze([
  make(JEZERO_GROUND_SITE,'Jezero crater western delta CTX source crop','Jezero delta','JEZERO DELTA','jezero-delta',18.440139238634654,77.4001167374767,20.379785481915548,-2481.72802734375)
 ]);
 export const ctxGroundSite=id=>MARS_CTX_GROUND_SITES.find(s=>s.siteId===id)||null;
+// Separate source choice at almost the same registered Jezero crop centre.
+// Not an eighth CTX map waypoint: it is a bounded optional ground survey.
+export const JEZERO_HIRISE_GROUND_SITE='mars-jezero-hirise';
+export const JEZERO_HIRISE_CLOSEUP=Object.freeze({...make(JEZERO_HIRISE_GROUND_SITE,'Jezero western delta HiRISE close-up','Jezero HiRISE','JEZERO DELTA CLOSE-UP','jezero-delta',18.44013763329613,77.40011705697113,1.0165533020257713,-2512.636962890625),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Separate local source crop, not continuous CTX refinement or a waypoint.'});
+export const marsGroundSurveySite=id=>id===JEZERO_HIRISE_GROUND_SITE?JEZERO_HIRISE_CLOSEUP:ctxGroundSite(id);
+
 export function ctxProjectedOffset(g,s){
  if(!s||!g||!Number.isFinite(g.latitudeDeg+g.longitudeDeg))return null;
  const cos=Math.cos(s.lat*rad),x=wrap(g.longitudeDeg-s.lonEast)*rad*R*cos,z=(s.lat-g.latitudeDeg)*rad*R;

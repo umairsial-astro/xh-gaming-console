@@ -1,0 +1,529 @@
+{
+  "id": "mars-jezero-hirise-v296",
+  "sourceId": "DTEEC_045994_1985_046060_1985_U01",
+  "sourceEpoch": "Historical HiRISE stereo ESP_045994_1985 / ESP_046060_1985; USGS ARD 2023 (STAC datetime is archive-wide and not image acquisition time)",
+  "license": "CC0-1.0",
+  "citation": "NASA MRO HiRISE / University of Arizona; USGS Astrogeology Analysis Ready Data, https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/",
+  "sourceUrl": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_hirise_socet_dtms/items/DTEEC_045994_1985_046060_1985_U01",
+  "projection": {
+    "radiusM": 3396190,
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      4587868.526820458,
+      1093033.5805017638
+    ],
+    "centerDeg": [
+      18.44013763329613,
+      77.40011705697113
+    ],
+    "projectedPostingM": 1.0165533020257713,
+    "localApproxExtentM": [
+      246.8756538970711,
+      260.23764531859746
+    ],
+    "boundsProjectedM": [
+      4587738.407997798,
+      1092903.4616791045,
+      4587998.645643117,
+      1093163.6993244232
+    ],
+    "cropRowColZeroBased": [
+      6185,
+      849
+    ],
+    "sourceTransform": [
+      4586874.845967728,
+      1.0165533020257713,
+      0.0,
+      1099451.5897741036,
+      0.0,
+      -1.0165533020257713
+    ],
+    "sourceShape": [
+      14175,
+      6864
+    ]
+  },
+  "sourceRegistration": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/DTEEC_045994_1985_046060_1985_U01.tif",
+      "transform": [
+        4586874.845967728,
+        1.0165533020257713,
+        0.0,
+        1099451.5897741036,
+        0.0,
+        -1.0165533020257713
+      ],
+      "shape": [
+        14175,
+        6864
+      ],
+      "cropRowCol": [
+        6185,
+        849
+      ],
+      "cropShape": [
+        257,
+        257
+      ],
+      "noData": -3.4028226550889045e+38,
+      "postingM": 1.0165533020257713,
+      "minMax": [
+        -2523.382568359375,
+        -2502.6240234375
+      ],
+      "scale": null,
+      "offset": null,
+      "sourceHeaderRange": "bytes 0-16383/157098530",
+      "headerSHA256": "0845ff7ac75bf5e056b68e9e50a09d04d0f1d53708d449775fdc550d240d46b8",
+      "independentChecks": [
+        [
+          0,
+          0,
+          -2503.263427734375
+        ],
+        [
+          256,
+          0,
+          -2517.08447265625
+        ],
+        [
+          0,
+          256,
+          -2506.588134765625
+        ],
+        [
+          256,
+          256,
+          -2523.357421875
+        ],
+        [
+          128,
+          128,
+          -2512.636962890625
+        ]
+      ]
+    },
+    "fom": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/DTFEC_045994_1985_046060_1985_U01.tif",
+      "transform": [
+        4586874.845967728,
+        1.0165533020257713,
+        0.0,
+        1099451.5897741036,
+        0.0,
+        -1.0165533020257713
+      ],
+      "shape": [
+        14175,
+        6864
+      ],
+      "cropRowCol": [
+        6185,
+        849
+      ],
+      "cropShape": [
+        257,
+        257
+      ],
+      "noData": 0.0,
+      "postingM": 1.0165533020257713,
+      "minMax": [
+        42.0,
+        255.0
+      ],
+      "scale": null,
+      "offset": null,
+      "sourceHeaderRange": "bytes 0-16383/145165248",
+      "headerSHA256": "9b584dca53d4133df90bde9a84646e2bea59f22f6d1b8627c2a9f540ae89f497",
+      "independentChecks": [
+        [
+          0,
+          0,
+          128.0
+        ],
+        [
+          256,
+          0,
+          97.0
+        ],
+        [
+          0,
+          256,
+          128.0
+        ],
+        [
+          256,
+          256,
+          133.0
+        ],
+        [
+          128,
+          128,
+          113.0
+        ]
+      ]
+    },
+    "ortho_1": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_045994_1985_ESP_046060_1985/ESP_046060_1985_RED_A_01_ORTHO.tif",
+      "transform": [
+        4586876.54522392,
+        0.2541382261019006,
+        0.0,
+        1099450.2009349486,
+        0.0,
+        -0.2541382261019006
+      ],
+      "shape": [
+        56700,
+        27456
+      ],
+      "cropRowCol": [
+        24735,
+        3390
+      ],
+      "cropShape": [
+        1027,
+        1027
+      ],
+      "noData": 0.0,
+      "postingM": 0.2541382261019006,
+      "minMax": [
+        2.0,
+        240.0
+      ],
+      "scale": 0.0002236927682384,
+      "offset": 0.0638340614709856,
+      "sourceHeaderRange": "bytes 0-16383/970702906",
+      "headerSHA256": "f620f56d719e754bf91373dfdafb4601b196635c4f58f280b7043f48665143ca",
+      "independentChecks": [
+        [
+          0,
+          0,
+          77.0
+        ],
+        [
+          1026,
+          0,
+          65.0
+        ],
+        [
+          0,
+          1026,
+          90.0
+        ],
+        [
+          1026,
+          1026,
+          92.0
+        ],
+        [
+          513,
+          513,
+          107.0
+        ]
+      ]
+    }
+  },
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "datumElevationM": -2512.636962890625,
+  "originalHeightRangeM": [
+    -2523.382568359375,
+    -2502.6240234375
+  ],
+  "relativeHeightRangeM": [
+    -10.74560546875,
+    10.012939453125
+  ],
+  "opticalUVBounds": [
+    0.0012804116727563547,
+    0.0015041684201949146,
+    0.9983596721708876,
+    0.9985834289183262
+  ],
+  "opticalShape": [
+    1027,
+    1027
+  ],
+  "opticalOriginalDNStretchPercentiles": [
+    51.0,
+    165.0
+  ],
+  "sourceFOMCounts": {
+    "42": 1,
+    "51": 3,
+    "53": 1,
+    "55": 2,
+    "59": 2,
+    "60": 3,
+    "61": 2,
+    "62": 1,
+    "63": 3,
+    "64": 5,
+    "65": 2,
+    "66": 6,
+    "67": 9,
+    "68": 9,
+    "69": 8,
+    "70": 16,
+    "71": 13,
+    "72": 18,
+    "73": 12,
+    "74": 19,
+    "75": 33,
+    "76": 27,
+    "77": 34,
+    "78": 35,
+    "79": 38,
+    "80": 53,
+    "81": 49,
+    "82": 75,
+    "83": 68,
+    "84": 86,
+    "85": 84,
+    "86": 102,
+    "87": 103,
+    "88": 133,
+    "89": 141,
+    "90": 172,
+    "91": 162,
+    "92": 195,
+    "93": 181,
+    "94": 244,
+    "95": 227,
+    "96": 265,
+    "97": 356,
+    "98": 369,
+    "99": 426,
+    "100": 420,
+    "101": 443,
+    "102": 551,
+    "103": 594,
+    "104": 770,
+    "105": 824,
+    "106": 935,
+    "107": 942,
+    "108": 1114,
+    "109": 1093,
+    "110": 1123,
+    "111": 1474,
+    "112": 1432,
+    "113": 1768,
+    "114": 1724,
+    "115": 2076,
+    "116": 2039,
+    "117": 2241,
+    "118": 1953,
+    "119": 2018,
+    "120": 2230,
+    "121": 2042,
+    "122": 2123,
+    "123": 1895,
+    "124": 2060,
+    "125": 1743,
+    "126": 1655,
+    "127": 1211,
+    "128": 1045,
+    "129": 1162,
+    "130": 1511,
+    "131": 1373,
+    "132": 1406,
+    "133": 1221,
+    "134": 1168,
+    "135": 986,
+    "136": 989,
+    "137": 695,
+    "138": 660,
+    "139": 755,
+    "140": 552,
+    "141": 575,
+    "142": 517,
+    "143": 495,
+    "144": 377,
+    "145": 369,
+    "146": 307,
+    "147": 245,
+    "148": 251,
+    "149": 212,
+    "150": 203,
+    "151": 169,
+    "152": 188,
+    "153": 142,
+    "154": 115,
+    "155": 112,
+    "156": 114,
+    "157": 93,
+    "158": 118,
+    "159": 112,
+    "160": 97,
+    "161": 106,
+    "162": 101,
+    "163": 89,
+    "164": 125,
+    "165": 96,
+    "166": 73,
+    "167": 93,
+    "168": 90,
+    "169": 84,
+    "170": 93,
+    "171": 72,
+    "172": 87,
+    "173": 83,
+    "174": 67,
+    "175": 66,
+    "176": 85,
+    "177": 60,
+    "178": 67,
+    "179": 61,
+    "180": 75,
+    "181": 60,
+    "182": 53,
+    "183": 79,
+    "184": 66,
+    "185": 66,
+    "186": 54,
+    "187": 72,
+    "188": 71,
+    "189": 55,
+    "190": 52,
+    "191": 47,
+    "192": 59,
+    "193": 56,
+    "194": 62,
+    "195": 55,
+    "196": 38,
+    "197": 39,
+    "198": 34,
+    "199": 34,
+    "200": 46,
+    "201": 42,
+    "202": 44,
+    "203": 40,
+    "204": 45,
+    "205": 34,
+    "206": 25,
+    "207": 28,
+    "208": 29,
+    "209": 40,
+    "210": 27,
+    "211": 20,
+    "212": 23,
+    "213": 26,
+    "214": 19,
+    "215": 16,
+    "216": 19,
+    "217": 16,
+    "218": 13,
+    "219": 10,
+    "220": 15,
+    "221": 15,
+    "222": 7,
+    "223": 6,
+    "224": 9,
+    "225": 5,
+    "226": 9,
+    "227": 8,
+    "228": 9,
+    "229": 4,
+    "230": 7,
+    "231": 2,
+    "232": 2,
+    "233": 5,
+    "234": 3,
+    "235": 4,
+    "236": 4,
+    "238": 1,
+    "239": 1,
+    "240": 3,
+    "241": 1,
+    "242": 1,
+    "243": 4,
+    "244": 2,
+    "247": 2,
+    "248": 2,
+    "249": 1,
+    "250": 1,
+    "251": 1,
+    "253": 2,
+    "254": 2,
+    "255": 4
+  },
+  "sourceFOMNote": "Original nonzero FOM pixel provenance retained; nonzero is NOT proof of high match confidence; contains edited/interpolated and possible artifacts.",
+  "sourceDatum": "Mars areoid (MOLA controlled independent source)",
+  "ctxComparison": {
+    "samples": 81,
+    "meanM": -28.747019073109566,
+    "stdM": 2.4807207176191777,
+    "minM": -34.091796875,
+    "maxM": -22.6533203125,
+    "method": "actual collocated HiRISE grid values minus bilinear v295 CTX; no alignment or offset applied"
+  },
+  "files": {
+    "fom.u8": {
+      "bytes": 66049,
+      "sha256": "0e2f7de6bd82c532cb18d7166862d1318684e4d06ad0438d67432b4a86ac7367"
+    },
+    "dem-areoid.f32le": {
+      "bytes": 264196,
+      "sha256": "d0f40ad7cb0fd80232b81838c995abaec9067109d91c7bec39f83f42f6c18057"
+    },
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "1a51ef6fb62e4d0ddeacec472e6c1f5496891be8b38506e85bb0210a6b7f1094"
+    },
+    "ortho.png": {
+      "bytes": 559217,
+      "sha256": "a9b02dbe036b6d99c0e80af575e7121ffcf891ad2be2315cb776cca8403bc83d"
+    },
+    "hirise-stac.json": {
+      "bytes": 13756,
+      "sha256": "6ccfe958ab8d3b95fa3f15f655650fc104306b3b646e4c76df61aed810c227a4"
+    },
+    "optical-dn-part00.u16le.gz": {
+      "bytes": 109232,
+      "sha256": "5df1ad9ab85f5ba5952276862a43d220b093ecb7bbf3a0021c530262bbd3d969"
+    },
+    "optical-dn-part01.u16le.gz": {
+      "bytes": 108226,
+      "sha256": "a9a2be499ed4c02212992c40e281a2ee54a58e6d4a4200cafcb910b3ccd8b2b4"
+    },
+    "optical-dn-part02.u16le.gz": {
+      "bytes": 108339,
+      "sha256": "3080759007f3d0905b88431b96313973d298aa16a2dcf9405267dbecb93b13ac"
+    },
+    "optical-dn-part03.u16le.gz": {
+      "bytes": 109216,
+      "sha256": "42541b05e7539bfde53e50e54c210251d011cf28328d63d3e24164110a240ed2"
+    },
+    "optical-dn-part04.u16le.gz": {
+      "bytes": 110430,
+      "sha256": "24af68ebeee270daf8eae2e022d90179012f80d81bc1f22238a9e9275f122f0e"
+    },
+    "optical-dn-part05.u16le.gz": {
+      "bytes": 109514,
+      "sha256": "70c65293a8ea7dcb655a04bdc12c58e137bedeabb8c58c60cf531444ef745f05"
+    },
+    "optical-dn-part06.u16le.gz": {
+      "bytes": 106406,
+      "sha256": "d66f4310ab9b5d68cc8aac5fa53686274f4904561139fc486051802b815633ea"
+    },
+    "optical-dn-part07.u16le.gz": {
+      "bytes": 107032,
+      "sha256": "d52b85c61bcc23a741e33f32169bb2cf10a3bd6f5d475599f750088f17d540c5"
+    },
+    "optical-dn-part08.u16le.gz": {
+      "bytes": 5583,
+      "sha256": "f77313ae9271776779f187089cabfcb2d38e5c7f424a172e144ef025954c3a7a"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1274,
+      "sha256": "7e2e47c8548784ce0b52474f76eb37f33d113f0bfcbb45b5b441a1020be21e7c"
+    }
+  },
+  "rawOpticalEncoding": "Concatenate gunzip optical-dn-partNN.u16le.gz in lexical order; original UInt16 little-endian native raster."
+}

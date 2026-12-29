@@ -29,10 +29,11 @@ test('rotation cancellation during actual native pending imports retains one imp
  assert.equal((await second).initializeAstraStart,init.initializeAstraStart);assert.equal(imports.filter(u=>u===urls[0].href).length,1);assert.equal(imports.filter(u=>u===urls.at(-1).href).length,1);assert.equal(imports.filter(u=>u===astraURL.href).length,1);
 });
 
-test('actual .154 import map and renderer preflight resolve the same revised glass kernel, while source cue imports retain exact revised paths',async()=>{
+test('actual .155 import map and renderer preflight resolve the same revised glass kernel, while source cue imports retain exact revised paths',async()=>{
  const {readFile}=await import('node:fs/promises'),html=await readFile(new URL('../index.html',import.meta.url),'utf8'),raw=html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1],imports=JSON.parse(raw).imports,doc={querySelector:()=>({textContent:raw})};
  for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.153');
- for(const name of ['mars-map-observables-v138.mjs','mars-ctx-ground-sites-v289.mjs','planet-surface-v168.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.154');
+ for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.154');
+ for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','planet-surface-v168.mjs','planet-surface-map-ui-v169.mjs','surface-world-mobile-controls-v149.mjs','mars-jezero-hirise-source-v296.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.155');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.153');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });
