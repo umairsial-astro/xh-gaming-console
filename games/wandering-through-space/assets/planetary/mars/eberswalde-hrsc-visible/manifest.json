@@ -1,0 +1,265 @@
+{
+  "id": "mars-eberswalde-hrsc-visible-v302",
+  "kind": "Optional independent historical visible-filter context only; no CTX terrain/image replacement",
+  "license": "CC BY-SA 3.0 IGO",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+  "licenseEvidence": "https://www.dlr.de/en/research-and-transfer/projects-and-missions/mars-express/data-and-scientific-objectives",
+  "credit": "ESA/DLR/FU Berlin (G. Neukum), Mars Express HRSC; NASA PDS Geosciences Node archive mirror",
+  "sourceDataset": "MEX-M-HRSC-4-REFDR-MAPPROJECT-EXT3-V4.0, Roatsch and HRSC Team, 2022; released 2023",
+  "sourceDirectory": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7208/",
+  "instrumentCalibrationDocument": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/document/hrsc_eaicd.pdf",
+  "documentSHA256": "c2ad9091cd317c7e91968a80e70b5ff315dc37780361b40b2ac137d5fc089cea",
+  "sourceEpoch": "2009-08-15, orbit7208 segment0001, near-simultaneous visible filters; exact band interval in metadata",
+  "orbitContext": "https://www.esa.int/ESA_Multimedia/Images/2011/09/Features_in_Eberswalde_crater",
+  "registration": {
+    "sourceTransform": [
+      -81256.25,
+      50.0,
+      0.0,
+      -1106718.75,
+      0.0,
+      -50.0
+    ],
+    "cropRowCol": [
+      6056,
+      889
+    ],
+    "shape": [
+      129,
+      129
+    ],
+    "sourceShape": [
+      10850,
+      2441
+    ],
+    "projectionWKT": "PROJCS[\"SINUSOIDAL MARS\",GEOGCS[\"GCS_MARS\",DATUM[\"D_MARS\",SPHEROID[\"MARS\",3396000,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Sinusoidal\"],PARAMETER[\"longitude_of_center\",327],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+    "radiusM": 3396000.0,
+    "centerLongitudeDeg": 327,
+    "postingM": 50,
+    "pixelOuterBoundsM": [
+      -36806.25,
+      -1415968.75,
+      -30356.25,
+      -1409518.75
+    ]
+  },
+  "bands": {
+    "R": {
+      "sourceUrl": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7208/h7208_0001_re4.img",
+      "productId": "H7208_0001_RE4.IMG",
+      "startUTC": "2009-08-15T17:43:28.314Z",
+      "stopUTC": "2009-08-15T17:46:17.435Z",
+      "wavelengthNm": 748.0,
+      "bandwidthNm": 48.0,
+      "DNRange": [
+        29,
+        104
+      ],
+      "reflectanceScale": 0.000267688,
+      "reflectanceOffset": 0.0615306,
+      "radianceScale": 0.00244075,
+      "radianceOffset": 0.561029,
+      "reflectanceRange": [
+        0.069293552,
+        0.089370152
+      ],
+      "sourceLabelRange": "bytes 0-12204",
+      "labelSHA256": "c4fa168bf87efac587e49b16849a6f1f425ecb0bd6dcc92e63f0cc3bbcdf1423",
+      "independentByteRange": [
+        14802224,
+        15117112
+      ],
+      "directRowsSHA256": "7c3d6f410f9aa8b13d73f060c9b98cf7a9dc15a6f98a5da6bdf28d6fad4f8409",
+      "sourceNoData": 0,
+      "sourceValidFraction": 1,
+      "centerDN": 60
+    },
+    "G": {
+      "sourceUrl": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7208/h7208_0001_gr4.img",
+      "productId": "H7208_0001_GR4.IMG",
+      "startUTC": "2009-08-15T17:42:41.141Z",
+      "stopUTC": "2009-08-15T17:45:13.827Z",
+      "wavelengthNm": 538.0,
+      "bandwidthNm": 88.0,
+      "DNRange": [
+        53,
+        138
+      ],
+      "reflectanceScale": 0.000128505,
+      "reflectanceOffset": 0.0366698,
+      "radianceScale": 0.00310564,
+      "radianceOffset": 0.886216,
+      "reflectanceRange": [
+        0.043480565,
+        0.05440349
+      ],
+      "sourceLabelRange": "bytes 0-12204",
+      "labelSHA256": "05b79b0ee1e7ef4d4e27762b40df0f095a9007c69215e76b18d95e39f27e674b",
+      "independentByteRange": [
+        14802224,
+        15117112
+      ],
+      "directRowsSHA256": "33352c76fee77af957870d91a24250687315c6a4457c5de6f055e35394fbadcd",
+      "sourceNoData": 0,
+      "sourceValidFraction": 1,
+      "centerDN": 98
+    },
+    "B": {
+      "sourceUrl": "https://pds-geosciences.wustl.edu/mex/mex-m-hrsc-4-refdr-mapproject-ext3-v4/mexhrs_6003/data/7208/h7208_0001_bl4.img",
+      "productId": "H7208_0001_BL4.IMG",
+      "startUTC": "2009-08-15T17:42:56.324Z",
+      "stopUTC": "2009-08-15T17:45:34.013Z",
+      "wavelengthNm": 444.0,
+      "bandwidthNm": 76.0,
+      "DNRange": [
+        93,
+        162
+      ],
+      "reflectanceScale": 7.46975e-05,
+      "reflectanceOffset": 0.0192595,
+      "radianceScale": 0.00151276,
+      "radianceOffset": 0.39004,
+      "reflectanceRange": [
+        0.0262063675,
+        0.031360495
+      ],
+      "sourceLabelRange": "bytes 0-12204",
+      "labelSHA256": "56b79efb1dc4527b2d9233af08cb5924330d17583dcc4af3095f317854b4ab2d",
+      "independentByteRange": [
+        14802224,
+        15117112
+      ],
+      "directRowsSHA256": "a8e3628052d8f825d2b5dd11e5145fbdc3e8c33145db865028ae930df1033ed1",
+      "sourceNoData": 0,
+      "sourceValidFraction": 1,
+      "centerDN": 140
+    }
+  },
+  "ctxReference": {
+    "siteId": "mars-eberswalde-delta-ctx-v301",
+    "centerLatLonDeg": [
+      -23.83515350250146,
+      326.3809638853722
+    ],
+    "sourcePostingM": 20.311841566472214,
+    "originalCTxHeightSHA256": "2c6e0db355c2083dd9eca20f90005099fa6ed68615e5b6202b890e840ae8b996",
+    "originalCTxOpticalSHA256": "b4bb66476179f18341d289ae0af65eadf2655ed6a2198c8c7b3689e0960508e3",
+    "sourceGeoUVChecks": [
+      {
+        "latLonDeg": [
+          -23.879015653286558,
+          326.33710173458707
+        ],
+        "hrscProjectedM": [
+          -35927.68462821783,
+          -1415342.2441882512
+        ],
+        "uv": [
+          0.1362116855476232,
+          0.902867316007939
+        ]
+      },
+      {
+        "latLonDeg": [
+          -23.79129135171636,
+          326.33710173458707
+        ],
+        "hrscProjectedM": [
+          -35951.99463654198,
+          -1410142.7036520347
+        ],
+        "uv": [
+          0.13244269200899506,
+          0.09673700031546457
+        ]
+      },
+      {
+        "latLonDeg": [
+          -23.879015653286558,
+          326.4248260361573
+        ],
+        "hrscProjectedM": [
+          -31173.212930992337,
+          -1415342.2441882512
+        ],
+        "uv": [
+          0.8733390804663044,
+          0.902867316007939
+        ]
+      },
+      {
+        "latLonDeg": [
+          -23.79129135171636,
+          326.4248260361573
+        ],
+        "hrscProjectedM": [
+          -31194.305886847556,
+          -1410142.7036520347
+        ],
+        "uv": [
+          0.8700688547523169,
+          0.09673700031546457
+        ]
+      },
+      {
+        "latLonDeg": [
+          -23.83515350250146,
+          326.3809638853722
+        ],
+        "hrscProjectedM": [
+          -33561.80935509664,
+          -1412742.473920143
+        ],
+        "uv": [
+          0.5030140534733897,
+          0.4998021581617018
+        ]
+      }
+    ]
+  },
+  "colorMapping": {
+    "R": "Actual 748nm RE4 (long red wavelength, near human visibility edge)",
+    "G": "Actual HRSC GR4 visible filter",
+    "B": "Actual HRSC BL4 visible filter",
+    "linearReflectance": "DN*REFLECTANCE_SCALING_FACTOR + MEX:REFLECTANCE_OFFSET; label radiance scale/offset ratio independently agrees",
+    "displayWhiteReflectance": 0.15,
+    "transfer": "Standard sRGB OETF after common exposure; no per-channel stretch, no artificial white balance, no IR/nadir or fabricated channel",
+    "note": "Approximate historical observed visible-channel composite, NOT calibrated human-eye natural color, current surface albedo or live weather. Native 50m projected color pixels coarser than CTX; never claim CTX/HiRISE color detail or pan-sharpened pixels. Separate optional context."
+  },
+  "sourceCaveats": "Independent HRSC source registration, same planetographic/planetocentric latitude on source sphere; numerical coordinate mapping exact, not proven pixel-level cross-sensor alignment. HRSC level4 map-projected data, actual calibration and different source epoch; shadows/atmospheric dust may differ from CTX. Preserve existing CTX terrain+grayscale and asset identity. Source-only hold for review. A coordinate-computed overlay is not a photometric/feature-match registration claim; preserve visible RGB view as optional independent observation.",
+  "files": {
+    "gr4-pds-label.lbl": {
+      "bytes": 12205,
+      "sha256": "05b79b0ee1e7ef4d4e27762b40df0f095a9007c69215e76b18d95e39f27e674b"
+    },
+    "bl4-dn.u8": {
+      "bytes": 16641,
+      "sha256": "f13582acdad0a375ed54e11edc260c7854dc9be7c92f8ca477e78acba067162a"
+    },
+    "re4-dn.u8": {
+      "bytes": 16641,
+      "sha256": "4aeab899d24810b59b61d3408eb282920626fe26bf8042d2986618dd5a6d51ed"
+    },
+    "visible-rgb-context.png": {
+      "bytes": 11496,
+      "sha256": "db530fadeafaa9e003460d98538f4242ce350a629814070ea283aee817c0f2ed"
+    },
+    "gr4-dn.u8": {
+      "bytes": 16641,
+      "sha256": "7e5083ab96024f1f2c703d327484694aa410e6eb96ff531e72eedcf3c5c63ed2"
+    },
+    "re4-pds-label.lbl": {
+      "bytes": 12205,
+      "sha256": "c4fa168bf87efac587e49b16849a6f1f425ecb0bd6dcc92e63f0cc3bbcdf1423"
+    },
+    "bl4-pds-label.lbl": {
+      "bytes": 12205,
+      "sha256": "56b79efb1dc4527b2d9233af08cb5924330d17583dcc4af3095f317854b4ab2d"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1955,
+      "sha256": "8bf4a71522e0baca8f42b0c79c5441e27392881646f9ddd15e45f08cde1c01c1"
+    }
+  },
+  "visualReview": "Actual native side-by-side using identical CTX geometry and no render illumination: historical HRSC color is substantially flatter/coarser-looking than CTX grayscale. Hold runtime activation; use only distinct educational source context if ever approved, never replace or pan-sharpen existing CTX imagery."
+}

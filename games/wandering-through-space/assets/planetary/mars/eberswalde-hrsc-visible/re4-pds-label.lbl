@@ -1,0 +1,196 @@
+PDS_VERSION_ID                    = PDS3
+
+/* FILE DATA ELEMENTS */
+
+RECORD_TYPE                       = FIXED_LENGTH
+RECORD_BYTES                      = 2441
+FILE_RECORDS                      = 10858
+LABEL_RECORDS                     = 5
+
+/* POINTERS TO DATA OBJECTS */
+
+^IMAGE_HEADER                     = 6
+^IMAGE                            = 9
+
+/* IDENTIFICATION DATA ELEMENTS */
+
+FILE_NAME                         = "H7208_0001_RE4.IMG"
+DATA_SET_ID                       = "MEX-M-HRSC-4-REFDR-MAPPROJECT-EXT3-V4.0"
+DATA_SET_NAME                     = "MARS EXPRESS HRSC MAP PROJECTED REFDR 
+                                     EXTENSION3 V4.0"
+DETECTOR_ID                       = MEX_HRSC_RED
+EVENT_TYPE                        = "MARS-LOCAL-CARTOGRAPHY-Im-Fl-Lc"
+INSTRUMENT_HOST_ID                = MEX
+INSTRUMENT_HOST_NAME              = "MARS EXPRESS"
+INSTRUMENT_ID                     = HRSC
+INSTRUMENT_NAME                   = "HIGH RESOLUTION STEREO CAMERA"
+MISSION_NAME                      = "MARS EXPRESS"
+MISSION_PHASE_NAME                = ME_Phase_18
+PROCESSING_LEVEL_ID               = 4
+PRODUCT_CREATION_TIME             = 2023-02-01T22:33:16.000Z
+PRODUCT_ID                        = "H7208_0001_RE4.IMG"
+RELEASE_ID                        = 0002
+REVISION_ID                       = 0000
+
+/* QUALITY DATA ELEMENTS */
+
+DATA_QUALITY_ID                   = 1
+DATA_QUALITY_DESC                 = "Data calculated based on original 
+                                     SPICE kernels"
+
+/* TIME DATA ELEMENTS */
+
+SPACECRAFT_CLOCK_START_COUNT      = "1/0198438124.08263"
+SPACECRAFT_CLOCK_STOP_COUNT       = "1/0198438390.56687"
+START_TIME                        = 2009-08-15T17:43:28.314Z
+STOP_TIME                         = 2009-08-15T17:46:17.435Z
+
+/* ORBITAL DATA ELEMENTS */
+
+ASCENDING_NODE_LONGITUDE          = 80.0
+MAXIMUM_RESOLUTION                = 0.083 <m/pixel>
+FOOTPRINT_POINT_LATITUDE          = (-18.6766,-18.6806,-18.6858,-18.6904,
+                                     -18.6939,-18.6966,-18.698,-18.6996,
+                                     -18.6997,-18.6858,-19.0173,-19.3538,
+                                     -19.6933,-20.0383,-20.3772,-20.8069,
+                                     -21.1526,-21.3282,-21.5042,-21.6803,
+                                     -21.945,-22.1233,-22.3013,-22.4785,
+                                     -22.6594,-22.9288,-23.1086,-23.292,
+                                     -23.4726,-23.6538,-23.8382,-24.0244,
+                                     -24.2107,-24.3986,-24.6776,-24.8618,
+                                     -25.0489,-25.2349,-25.4203,-25.7067,
+                                     -25.9949,-26.1869,-26.3803,-26.5756,
+                                     -26.8689,-27.0696,-27.2802,-27.4767,
+                                     -27.6757,-27.7754,-27.7888,-27.7872,
+                                     -27.7852,-27.7798,-27.7737,-27.7673,
+                                     -27.7583,-27.7481,-27.7473,-27.7458,
+                                     -27.5466,-27.3479,-27.0489,-26.8529,
+                                     -26.5576,-26.3607,-26.1669,-25.8769,
+                                     -25.6869,-25.4961,-25.3054,-25.1166,
+                                     -24.9283,-24.7406,-24.555,-24.3687,
+                                     -24.1824,-23.9988,-23.8146,-23.6302,
+                                     -23.4489,-23.2665,-22.9945,-22.8154,
+                                     -22.5473,-22.3688,-22.1055,-21.9264,
+                                     -21.7493,-21.5741,-21.3988,-21.0485,
+                                     -20.701,-20.4403,-20.0984,-19.8418,
+                                     -19.2454,-18.7458,-18.6625,-18.6766)
+FOOTPRINT_POINT_LONGITUDE         = (327.52,327.331,327.057,326.767,326.494
+                                     ,326.223,326.037,325.716,325.699,
+                                     325.692,325.681,325.67,325.66,325.65,
+                                     325.638,325.623,325.611,325.604,325.598
+                                     ,325.592,325.583,325.576,325.57,325.563
+                                     ,325.557,325.546,325.54,325.533,325.525
+                                     ,325.518,325.511,325.504,325.497,325.49
+                                     ,325.479,325.471,325.462,325.454,
+                                     325.445,325.433,325.421,325.412,325.404
+                                     ,325.396,325.383,325.376,325.37,325.361
+                                     ,325.352,325.347,325.347,325.768,326.05
+                                     ,326.379,326.78,327.064,327.491,327.848
+                                     ,327.872,327.88,327.869,327.859,327.846
+                                     ,327.836,327.823,327.814,327.806,
+                                     327.792,327.783,327.774,327.766,327.758
+                                     ,327.749,327.741,327.732,327.724,
+                                     327.717,327.709,327.701,327.694,327.687
+                                     ,327.68,327.669,327.662,327.651,327.644
+                                     ,327.633,327.627,327.621,327.615,
+                                     327.609,327.598,327.588,327.581,327.571
+                                     ,327.563,327.55,327.536,327.533,327.52)
+ORBIT_NUMBER                      = 7208
+ORBITAL_ECCENTRICITY              = 0.575
+ORBITAL_INCLINATION               = 86.81
+ORBITAL_SEMIMAJOR_AXIS            = 8768.3
+PERIAPSIS_ALTITUDE                = 333.24
+PERIAPSIS_ARGUMENT_ANGLE          = 173.77
+PERIAPSIS_TIME                    = 2009-08-15T17:36:17.000Z
+SPACECRAFT_ORIENTATION            = (0.0,-1.0,0.0)
+^MEX_ORIENTATION_DESC             = "MEX_ORIENTATION_DESC.TXT"
+SPACECRAFT_POINTING_MODE          = ACROSSTRACK
+^MEX_POINTING_DESC                = "MEX_POINTING_DESC.TXT"
+RIGHT_ASCENSION                   = -1e+32
+DECLINATION                       = -1e+32
+OFFSET_ANGLE                      = 0.35
+SPACECRAFT_SOLAR_DISTANCE         = 2.19224e+08
+TARGET_NAME                       = MARS
+
+/* CAMERA DATA ELEMENTS */
+
+DETECTOR_TEMPERATURE              = 20.8173 <degC>
+FOCAL_PLANE_TEMPERATURE           = 8.3794 <degC>
+INST_CMPRS_NAME                   = "DISCRETE COSINE TRANSFORMATION (DCT)"
+INST_CMPRS_RATIO                  = 12.5305
+INST_CMPRS_QUALITY                = 0
+INST_CMPRS_QUANTZ_TBL_ID          = 0
+INSTRUMENT_TEMPERATURE            = 13.4769 <degC>
+LENS_TEMPERATURE                  = 8.5833 <degC>
+MACROPIXEL_SIZE                   = 4
+MISSING_FRAMES                    = 0
+PIXEL_SUBSAMPLING_FLAG            = N
+SIGNAL_CHAIN_ID                   = 2
+
+/* RADIOMETRIC DATA ELEMENTS */
+
+BANDWIDTH                         = 48.0 <nm>
+CENTER_FILTER_WAVELENGTH          = 748.0 <nm>
+RADIANCE_OFFSET                   = 0.561029 <W*m**-2*sr**-1>
+RADIANCE_SCALING_FACTOR           = 0.00244075 <W*m**-2*sr**-1>
+REFLECTANCE_SCALING_FACTOR        = 0.000267688
+MEX:REFLECTANCE_OFFSET            = 0.0615306
+
+/* IMAGE OBJECT DEFINITIONS */
+
+OBJECT                            = IMAGE
+  INTERCHANGE_FORMAT              = BINARY
+  LINES                           = 10850
+  LINE_SAMPLES                    = 2441
+  SAMPLE_TYPE                     = UNSIGNED_INTEGER
+  SAMPLE_BITS                     = 8
+  BANDS                           = 1
+  BAND_STORAGE_TYPE               = BAND_SEQUENTIAL
+  MAXIMUM                         = 255
+  MEAN                            = 87.4034
+  MINIMUM                         = 1
+  STANDARD_DEVIATION              = 25.8443
+END_OBJECT                        = IMAGE
+
+/* MAP OBJECT DEFINITIONS */
+
+OBJECT                            = IMAGE_MAP_PROJECTION
+  ^DATA_SET_MAP_PROJECTION_CATALOG= "DSMAP.CAT"
+  A_AXIS_RADIUS                   = 3396.0 <km>
+  B_AXIS_RADIUS                   = 3396.0 <km>
+  C_AXIS_RADIUS                   = 3396.0 <km>
+  CENTER_LATITUDE                 = 0.0
+  CENTER_LONGITUDE                = 327.0
+  COORDINATE_SYSTEM_NAME          = PLANETOGRAPHIC
+  COORDINATE_SYSTEM_TYPE          = "BODY-FIXED ROTATING"
+  EASTERNMOST_LONGITUDE           = 327.88
+  FIRST_STANDARD_PARALLEL         = "N/A"
+  LINE_FIRST_PIXEL                = 1
+  LINE_LAST_PIXEL                 = 10850
+  LINE_PROJECTION_OFFSET          = -22134.875
+  MAP_PROJECTION_ROTATION         = 0.0
+  MAP_PROJECTION_TYPE             = SINUSOIDAL
+  MAP_RESOLUTION                  = 1185.42760773333 <pixel/degree>
+  MAP_SCALE                       = 0.05 <km/pixel>
+  MAXIMUM_LATITUDE                = -18.6625
+  MINIMUM_LATITUDE                = -27.7888
+  POSITIVE_LONGITUDE_DIRECTION    = EAST
+  REFERENCE_LATITUDE              = "N/A"
+  REFERENCE_LONGITUDE             = "N/A"
+  SAMPLE_FIRST_PIXEL              = 1
+  SAMPLE_LAST_PIXEL               = 2441
+  SAMPLE_PROJECTION_OFFSET        = 1624.625
+  SECOND_STANDARD_PARALLEL        = "N/A"
+  WESTERNMOST_LONGITUDE           = 325.347
+END_OBJECT                        = IMAGE_MAP_PROJECTION
+
+/* IMAGE HEADER DATA ELEMENTS */
+
+OBJECT                         = IMAGE_HEADER
+ HEADER_TYPE                   = VICAR2
+ INTERCHANGE_FORMAT            = ASCII
+ BYTES                         = 7323
+ ^DESCRIPTION                  = "VICAR2.TXT"
+END_OBJECT                     = IMAGE_HEADER
+END
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
