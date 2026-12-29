@@ -1172,3 +1172,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native source entry/return/failed-corrupt-stale source retry, saved MOLA optical/UV, post-close physical reboard/lift/ascent; source byte budget, 3 tier source collision, actual native full-source preview and map.
 - [x] Exact final combined native focused 72/72; original seven CTX routes, marker/owner/route/cue/startup/native source checks, exact inherited original cargo/rover and live-map VM contract. Actual source budget bounded and preview honest grayscale geometry.
 - [ ] Full cumulative qualification, owner approval and public/physical-device verification.
+
+### 0.10.55.157 (unqualified optional protected Gale source candidate; based on .155)
+- [x] Separate measured historical original Gale HiRISE crop, source provenance/datum/coverage and no FOM claim; no merge or automatic refinement of original story ground, no held .156 transit experiment.
+- [x] Explicit native button within actual eligible ordinary grounded crew source footprint only; old story interactions, original seven CTX markers, existing Jezero optional source chapter, owner/controls/save retained.
+- [x] Actual fresh unseeded native New Story registered source walk, no eager source, 404/corrupt/stale authorization retry, actual source collision/stride/guard, exact return to original scene and 13 original objects; physical original Surveyor reboard/lift prior saved mission.
+- [ ] Full cumulative qualification, owner approval, public and physical-device verification.
+- [x] Final combined native focused 74/74 in one clean invocation; inherited Jezero HiRISE, registered sources, original manual route, renderer/source startup, crew/rover and source markers preserved.

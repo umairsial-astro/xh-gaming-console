@@ -22,7 +22,9 @@ export const ctxGroundSite=id=>MARS_CTX_GROUND_SITES.find(s=>s.siteId===id)||nul
 // Not an eighth CTX map waypoint: it is a bounded optional ground survey.
 export const JEZERO_HIRISE_GROUND_SITE='mars-jezero-hirise';
 export const JEZERO_HIRISE_CLOSEUP=Object.freeze({...make(JEZERO_HIRISE_GROUND_SITE,'Jezero western delta HiRISE close-up','Jezero HiRISE','JEZERO DELTA CLOSE-UP','jezero-delta',18.44013763329613,77.40011705697113,1.0165533020257713,-2512.636962890625),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Separate local source crop, not continuous CTX refinement or a waypoint.'});
-export const marsGroundSurveySite=id=>id===JEZERO_HIRISE_GROUND_SITE?JEZERO_HIRISE_CLOSEUP:ctxGroundSite(id);
+export const GALE_HIRISE_GROUND_SITE='mars-gale-hirise';
+export const GALE_HIRISE_CLOSEUP=Object.freeze({...make(GALE_HIRISE_GROUND_SITE,'Gale Aeolis Palus HiRISE close-up','Gale HiRISE','GALE REFERENCE CLOSE-UP',null,-4.599999120892271,137.39999146547297,1.0117630165416043,-4485.9521484375),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Separate historical source crop at the original game reference area. Not an exact landing site or the built story scene.'});
+export const marsGroundSurveySite=id=>id===JEZERO_HIRISE_GROUND_SITE?JEZERO_HIRISE_CLOSEUP:id===GALE_HIRISE_GROUND_SITE?GALE_HIRISE_CLOSEUP:ctxGroundSite(id);
 
 export function ctxProjectedOffset(g,s){
  if(!s||!g||!Number.isFinite(g.latitudeDeg+g.longitudeDeg))return null;
