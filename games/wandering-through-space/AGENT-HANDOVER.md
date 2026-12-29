@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .129 latest qualified; .131 combined exterior resume and Triton guide tests.
-- Last heartbeat (UTC): 2026-12-29T03:42:46.857Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .129 latest qualified; .131 cumulative restarted after environment interruption.
+- Last heartbeat (UTC): 2026-12-29T03:46:49.640Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T04:12:46.857Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T04:16:49.641Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -255,3 +255,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:42:46.857Z: exact .129 branch `wts-triton-orientation-055129` commit `ad5c306be68cc5c3c389b379ab873159ac4245c6` tree `4733e4884f7fab4303397050fd043d0807ae1920`, native1123/1123 zero failures (481.070s), .128→.129 1ahead0behind14 game-only. Complete nominal IAU model and 99 independent date matrices, actual source geographic rendering; 2024 Bland comparison historical map feature displacement ~0.7° (not uniform correction/global uncertainty), source documentation recorded. .130 actual ordinary exterior pause/Resume camera reset48.06m/30.689° reproduced, now 0/0 after exact same-mission transient preset restores; actual manual boost0.3081735game km, Mars camera bearing10.5348° and range changed, explicit Mars camera target while real Earth game course continued; cold Continue neutral and exact slot bytes. .131 actual Options Triton guide shared exact source atlas with outer controller, no extra image/request, explicit registration caveat, source view/rotate/reset/native portrait and landscape, last owner release once, actual source lifecycle retained. Root combined focused13/13 (9.956s), original registry fingerprint intact now50. Exact combined native suite underway. Main .81 still exact, .121 picker outstanding, no substituted approval. No unrelated changes or physical-device FPS claim.
+
+
+- 2026-12-29T03:46:49.640Z: 03:45 scheduled check; .81 exact main unchanged, .121 approval outstanding. Environment interruption left .131 partial suite 606 checks logged without final summary; restarted exact full, no count claimed. Actual native crew passage M local map incorrectly uses generic Carrier plan/garage legend, and opening independent atlas, selecting/marking Barnard, then HUD frame overwrites atlas title with crew compartment. Agent preparing narrow map context ownership patch; no physical coordinate or marker state change. Separate read-only cold transit source audit finds 930,719B source initially hidden (48 actual native gaze pairs exact RGB/depth) but other reachable camera/hatch/TPP/clone contexts not proven safe, held, no production change. .129 latest qualified. No other site changes.
