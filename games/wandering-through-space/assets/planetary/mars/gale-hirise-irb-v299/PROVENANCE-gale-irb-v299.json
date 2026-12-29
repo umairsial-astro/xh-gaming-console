@@ -1,0 +1,429 @@
+{
+  "sourceId": "ESP_018920_1755_IRB_A_01_ORTHO",
+  "dtmId": "DTEEC_018854_1755_018920_1755_U01",
+  "sourceURL": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018920_1755_IRB_A_01_ORTHO.tif",
+  "sourceLabelURL": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_018854_1755_ESP_018920_1755/ESP_018920_1755_IRB_A_01_ORTHO.LBL",
+  "sourceHeaderSHA256": "544ad09512110b10e005ea1adaf355cb5917ae38a5825187c5440b57251c2d93",
+  "sourceHeaderRange": "bytes 0-16383/444900638",
+  "sourceLabelSHA256": "e6ae4d428d1ee8f77e2f512b92fc8a74bb68b65d58382d0a748f75f3f6bc0129",
+  "sourceRawInterleavedUInt16LECropSHA256": "a01165873182d113d2da8a763873862c019ff61a1ad341b10c595de952216dd7",
+  "sourceLicense": "CC0-1.0 (USGS ARD STAC), HiRISE public-domain imagery policy",
+  "sourceCredit": "NASA/JPL-Caltech/UArizona \u00b7 USGS Astrogeology Science Center",
+  "sourceAcquiredDate": "2010-08-09",
+  "sourceObservationPage": "https://www.uahirise.org/ESP_018920_1755",
+  "sourceDataset": "https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/",
+  "sourceStac": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_hirise_socet_dtms/items/DTEEC_018854_1755_018920_1755_U01",
+  "sourceColorMethodReference": "https://www.uahirise.org/pdf/color-products.pdf",
+  "sourceGeometry": {
+    "projection": "Mars 2015 sphere ocentric equirectangular, local source PDS center meridian 137.4E transformed by USGS COG to longitude0 origin, north-up",
+    "radiusM": 3396190,
+    "transform": [
+      8142562.35738203,
+      0.25294075413540845,
+      0.0,
+      -264484.3378022648,
+      0.0,
+      -0.25294075413540845
+    ],
+    "sourceShape": [
+      58339,
+      12024,
+      3
+    ],
+    "nativePixelProjectedM": 0.25294075413540845,
+    "sourceWindowRowCol": [
+      31824,
+      6527
+    ],
+    "sourceWindowShape": [
+      1025,
+      1025,
+      3
+    ],
+    "imageBoundsProjectedM": [
+      8144213.3016842725,
+      -272793.1886348588,
+      8144472.565957261,
+      -272533.92436187004
+    ],
+    "terrainVertexBoundsProjectedM": [
+      8144213.428154649,
+      -272793.06216448115,
+      8144472.439486884,
+      -272534.05083224655
+    ],
+    "terrainCenterLatLon": [
+      -4.599999120892271,
+      137.39999146547297
+    ],
+    "terrainApproxExtentM": [
+      258.17702557103166,
+      259.0113322346507
+    ],
+    "terrainUVTopLeftBounds": [
+      0.00048780487677483545,
+      0.00048780487587679177,
+      0.9995121951195567,
+      0.9995121951195567
+    ]
+  },
+  "sourceData": {
+    "sourceDNType": "UInt16 COG from 8-bit original PDS DN",
+    "bands": [
+      "NEAR-INFRARED 900nm",
+      "RED 700nm",
+      "BLUE-GREEN 500nm"
+    ],
+    "IFScale": 0.0006720737013377,
+    "IFOffset": 0.0382479342352873,
+    "nodata": 0,
+    "validPixelCount": 1050625,
+    "totalPixelCount": 1050625,
+    "dnMin": [
+      91,
+      56,
+      3
+    ],
+    "dnMax": [
+      240,
+      178,
+      49
+    ],
+    "independentSamples": [
+      {
+        "sourceWindowColumnRow": [
+          0,
+          0
+        ],
+        "dn": [
+          194,
+          142,
+          35
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          1024,
+          0
+        ],
+        "dn": [
+          179,
+          130,
+          31
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          0,
+          1024
+        ],
+        "dn": [
+          201,
+          149,
+          39
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          1024,
+          1024
+        ],
+        "dn": [
+          198,
+          144,
+          36
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          512,
+          512
+        ],
+        "dn": [
+          189,
+          136,
+          33
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          321,
+          700
+        ],
+        "dn": [
+          186,
+          132,
+          33
+        ]
+      },
+      {
+        "sourceWindowColumnRow": [
+          700,
+          321
+        ],
+        "dn": [
+          192,
+          139,
+          34
+        ]
+      }
+    ]
+  },
+  "display": "Historical assigned false-color IRB, NOT calibrated human-visible RGB, not current ground or live weather. Source I/F derived exactly using label scale/offset; common sRGB transfer clips 0..1, no arbitrary tint, per-band contrast, color balance or inferred pixels. Original grayscale RED layer remains untouched; this is optional source-only data. Observation source original image scale28.5cm/pixel with features about86cm across resolved in original RED; color CCDs can be coarser/resampled, cannot claim 0.253m effective color detail. Source shadows/illumination are historical.",
+  "outputs": {
+    "gale-esp018920-irb-1025.webp": {
+      "width": 1025,
+      "height": 1025,
+      "sourceBoundsProjectedM": [
+        8144213.3016842725,
+        -272793.1886348588,
+        8144472.565957261,
+        -272533.92436187004
+      ],
+      "projectedPixelM": 0.25294075413540845,
+      "bytes": 325322,
+      "sha256": "4f2713a9080d9e943b40536d497d227222b66f39ffc39a2649ec23c0ec9eaaf4",
+      "decodedRGB_SHA256": "82b0cf29b7c7f32bf5a655e7607fe7a3dacf95d7ad923afbcf477a8fc9d1c30d",
+      "displayRGBMin": [
+        89,
+        78,
+        57
+      ],
+      "displayRGBMax": [
+        123,
+        111,
+        75
+      ],
+      "sampleMethod": "exact native source nearest pixel to output center; no interpolation or invented color",
+      "sampleChecks": [
+        {
+          "outputColumnRow": [
+            0,
+            0
+          ],
+          "sourceWindowColumnRow": [
+            0,
+            0
+          ],
+          "dn": [
+            194,
+            142,
+            35
+          ],
+          "rgb": [
+            114,
+            102,
+            70
+          ]
+        },
+        {
+          "outputColumnRow": [
+            1024,
+            0
+          ],
+          "sourceWindowColumnRow": [
+            1024,
+            0
+          ],
+          "dn": [
+            179,
+            130,
+            31
+          ],
+          "rgb": [
+            111,
+            99,
+            69
+          ]
+        },
+        {
+          "outputColumnRow": [
+            0,
+            1024
+          ],
+          "sourceWindowColumnRow": [
+            0,
+            1024
+          ],
+          "dn": [
+            201,
+            149,
+            39
+          ],
+          "rgb": [
+            116,
+            104,
+            72
+          ]
+        },
+        {
+          "outputColumnRow": [
+            1024,
+            1024
+          ],
+          "sourceWindowColumnRow": [
+            1024,
+            1024
+          ],
+          "dn": [
+            198,
+            144,
+            36
+          ],
+          "rgb": [
+            115,
+            103,
+            71
+          ]
+        },
+        {
+          "outputColumnRow": [
+            512,
+            512
+          ],
+          "sourceWindowColumnRow": [
+            512,
+            512
+          ],
+          "dn": [
+            189,
+            136,
+            33
+          ],
+          "rgb": [
+            113,
+            101,
+            70
+          ]
+        }
+      ]
+    },
+    "gale-esp018920-irb-512.webp": {
+      "width": 512,
+      "height": 512,
+      "sourceBoundsProjectedM": [
+        8144213.3016842725,
+        -272793.1886348588,
+        8144472.565957261,
+        -272533.92436187004
+      ],
+      "projectedPixelM": 0.5063755331812376,
+      "bytes": 114972,
+      "sha256": "01e0439856cb931aa03e4663244e2939704ae04baab79ae2d0dac251f7f10644",
+      "decodedRGB_SHA256": "96c671ba1690e84c51c9534d4166f6cb1f906c349601db46b427e8638649424d",
+      "displayRGBMin": [
+        89,
+        78,
+        57
+      ],
+      "displayRGBMax": [
+        123,
+        110,
+        75
+      ],
+      "sampleMethod": "exact native source nearest pixel to output center; no interpolation or invented color",
+      "sampleChecks": [
+        {
+          "outputColumnRow": [
+            0,
+            0
+          ],
+          "sourceWindowColumnRow": [
+            1,
+            1
+          ],
+          "dn": [
+            194,
+            142,
+            35
+          ],
+          "rgb": [
+            114,
+            102,
+            70
+          ]
+        },
+        {
+          "outputColumnRow": [
+            511,
+            0
+          ],
+          "sourceWindowColumnRow": [
+            1023,
+            1
+          ],
+          "dn": [
+            179,
+            129,
+            31
+          ],
+          "rgb": [
+            111,
+            99,
+            69
+          ]
+        },
+        {
+          "outputColumnRow": [
+            0,
+            511
+          ],
+          "sourceWindowColumnRow": [
+            1,
+            1023
+          ],
+          "dn": [
+            201,
+            149,
+            38
+          ],
+          "rgb": [
+            116,
+            104,
+            71
+          ]
+        },
+        {
+          "outputColumnRow": [
+            511,
+            511
+          ],
+          "sourceWindowColumnRow": [
+            1023,
+            1023
+          ],
+          "dn": [
+            198,
+            145,
+            36
+          ],
+          "rgb": [
+            115,
+            103,
+            71
+          ]
+        },
+        {
+          "outputColumnRow": [
+            256,
+            256
+          ],
+          "sourceWindowColumnRow": [
+            513,
+            513
+          ],
+          "dn": [
+            188,
+            137,
+            33
+          ],
+          "rgb": [
+            113,
+            101,
+            70
+          ]
+        }
+      ]
+    }
+  }
+}
