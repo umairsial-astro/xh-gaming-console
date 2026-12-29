@@ -1,6 +1,6 @@
 import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import * as T from '../vendor/three/three.module.min.js';
-import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic} from './mars-geodesic-flight-v133.mjs';
+import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic,basisFor} from './mars-geodesic-flight-v133.mjs';
 import {activeGroundFrame,activeGroundCoordinates,activeGroundOffset,groundCoordinates,groundOffset} from './mars-ground-frame-v134.mjs';
 import {galeCoordinates,galeLocalOffset} from './gale-measured-terrain-v118.mjs';
 import {playableCoverageAt} from './gale-wide-height-v126.mjs';
@@ -55,4 +55,27 @@ export function setSurveyReferenceWaypoint(m,id){
 export function clearSurveyReferenceWaypoint(m,id){
  if(!surveyReferenceWaypointStatus(m,id)?.chosen)return false;
  const marker=savedWaypoint(m);m.markers=(m.markers||[]).filter(v=>v!==marker);return true;
+}
+
+// Passive game HUD hint using the same transported tangent axes as the
+// accepted Surveyor scene motion. This is not a compass, real navigation,
+// route command, safe landing guidance or camera aiming.
+export function surveyReferenceHeadingCue(m){
+ const q=m?.manualSpace;
+ if(q?.version!==1||q.emergency||m.spaceTravel?.phase==='descent'||!isLocalSpace(m)||m.vehicleControl?.owner!=='surveyor'||m.carrierVisit||m.surface?.interior||m.planetExpedition||!(m.player?.healthPercent>0)||!validGeodesic(q.geodesic)||!Number.isFinite(q.heading))return null;
+ const marker=savedWaypoint(m),id=marker?.surveyReferenceId;
+ if(!id)return null;const site=ctxGroundSite(id);
+ if(!site||!Array.isArray(marker.canonical)||marker.canonical.length!==3||!marker.canonical.every(Number.isFinite))return null;
+ const target=radialFromGeo(site.lat,site.lon),pin=new T.Vector3(...marker.canonical).normalize();
+ // Only the actual saved crop centre is eligible; a legacy/custom pin with
+ // copied metadata must never acquire this cue.
+ if(pin.distanceTo(target)>1e-9)return null;
+ const t=basisFor(q.geodesic),east=target.dot(t.east),south=target.dot(t.south),horizontal=Math.hypot(east,south);
+ // A coincident or antipodal reference has no unique tangent direction.
+ if(horizontal<1/GLOBAL_FLIGHT.referenceRadiusM)return null;
+ const bearing=Math.atan2(east,south),delta=Math.atan2(Math.sin(bearing-q.heading),Math.cos(bearing-q.heading)),degrees=Math.abs(delta)*180/Math.PI,kind=degrees<3?'ahead':degrees>177?'behind':delta>0?'left':'right';
+ // A/left increases native heading; D/right decreases it. Never output
+ // control input, velocity, descent path or a location change.
+ const label=kind==='ahead'?'Ahead':kind==='behind'?'Behind (either turn)':(kind==='left'?'Left ':'Right ')+Math.round(degrees)+'°';
+ return {id,kind,degrees,label};
 }
