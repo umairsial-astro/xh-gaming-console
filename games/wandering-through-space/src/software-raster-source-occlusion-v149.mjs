@@ -201,6 +201,34 @@ export class DepthBuffer {
   if(wroteDepth)this.markDepthTiles(x0,x1,y0,y1);if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
  }
 
+ // Actual Astra FPP original visor and source window: no textured/fogged
+ // fragments or depth writes. Retain exact generic triangle coverage, depth
+ // test, reciprocal interpolation, alpha blending and already-shaded PBR.
+ // Invalid/changed source material state uses the established generic path.
+ astraClearGlassTriangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null,sourceDepthScale=1,sourceEmission=null){
+  const det=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  if(!this.depthTilesEnabled||tex||second||receiver||depthWrite!==false||globeOptics||clipMode!==null||earthCloud||sourceEmission||!(alpha===.072||alpha===.085)||a[8]!==0||b[8]!==0||c[8]!==0||!Number.isFinite(fog[0]+fog[1]+fog[2])||!Number.isFinite(det)||Math.abs(det)<64||!(Math.min(a[2],b[2],c[2])>Math.max(1e-100,Math.max(a[2],b[2],c[2])*.0001))||Math.max(a[2],b[2],c[2])>=1e100)return this.triangle(a,b,c,tex,fog,alpha,receiver,second,depthWrite,globeOptics,clipMode,earthCloud,sourceDepthScale,sourceEmission);
+  const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1];
+  const x0=Math.max(0,Math.ceil(Math.min(ax,bx,cx)-.5)),x1=Math.min(W-1,Math.floor(Math.max(ax,bx,cx)-.5));
+  const y0=Math.max(0,Math.ceil(Math.min(ay,by,cy)-.5)),y1=Math.min(H-1,Math.floor(Math.max(ay,by,cy)-.5));if(x1<x0||y1<y0)return false;
+  const inv=1/det,du=(cy-ay)*inv,dv=-(by-ay)*inv,eu=-(cx-ax)*inv,ev=(bx-ax)*inv;
+  const q0=a[2],q1=b[2]-q0,q2=c[2]-q0,pixels=this.pixels,z=this.depth,ia=1-alpha;
+  const r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7];
+  const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;let fragments=0;
+  for(let y=y0;y<=y1;y++){
+   const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;let l=x0,rgt=x1;
+   if(useSpan){if(du>0)l=Math.max(l,x0+Math.ceil((-eps-u0)*idu)-1);else if(du<0)rgt=Math.min(rgt,x0+Math.floor((-eps-u0)*idu)+1);
+    if(dv>0)l=Math.max(l,x0+Math.ceil((-eps-v0)*idv)-1);else if(dv<0)rgt=Math.min(rgt,x0+Math.floor((-eps-v0)*idv)+1);
+    if(sd>0)rgt=Math.min(rgt,x0+Math.floor((1+eps-u0-v0)*ids)+1);else if(sd<0)l=Math.max(l,x0+Math.ceil((1+eps-u0-v0)*ids)-1);}
+   if(l>rgt)continue;let u=u0+(l-x0)*du,v=v0+(l-x0)*dv,idx=y*W+l;
+   for(let x=l;x<=rgt;x++,idx++,u+=du,v+=dv){if(u<-eps||v<-eps||u+v>1+eps)continue;const q=q0+q1*u+q2*v;if(q<=z[idx]||q<=0)continue;
+    const d=1/q,k=idx*4,r=(a[5]+r1*u+r2*v)*d*255,g=(a[6]+g1*u+g2*v)*d*255,bv=(a[7]+b1*u+b2*v)*d*255;
+    pixels[k]=r*alpha+pixels[k]*ia;pixels[k+1]=g*alpha+pixels[k+1]*ia;pixels[k+2]=bv*alpha+pixels[k+2]*ia;pixels[k+3]=255;fragments++;
+   }
+  }
+  if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
+ }
+
  // Only chosen in the existing interior depth-tile context. The original
  // exterior triangle method and its loop remain byte-identical.
  cabinTriangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null,sourceDepthScale=1){
@@ -436,7 +464,8 @@ export class SoftwareRaster {
    let earthCloud=null;if(ct){const step=ct.width*2,phase=Math.round(ec.phase*step)/step;let cache=this.earthCloudCache.get(ec.map);if(!cache||cache.base!==tex||cache.cloud!==ct||cache.phase!==phase||cache.opacity!==ec.opacity){cache={base:tex,cloud:ct,phase,opacity:ec.opacity,levels:new WeakMap(),allocatedBytes:0};this.earthCloudCache.set(ec.map,cache);}earthCloud={tex:ct,phase,opacity:ec.opacity,cache};}
    const stationMetal=material.userData.stationExteriorMetal===true&&!localInterior;
    const sourceEmission=material.userData.jazooneSourceEmission>0&&tex&&material.emissiveMap?{tex:this.texture(material.emissiveMap),intensity:material.userData.jazooneSourceEmission}:null;
-   const drawMeshTriangle=sourceEmission?.tex?buf.triangle.bind(buf):rasterTriangle;
+   const nativeAstraGlass=!!exposure.astra&&material.transparent&&material.depthWrite===false&&((material.opacity===.072&&material.name==='Antropik actual curved visor / interior glass'&&material.userData.cpuGlass===true)||(material.opacity===.085&&material.userData.astraGlass===true));
+   const drawMeshTriangle=sourceEmission?.tex?buf.triangle.bind(buf):nativeAstraGlass?buf.astraClearGlassTriangle.bind(buf):rasterTriangle;
    const receive=material.userData.receiverTerrain,sourceDepthScale=material.userData.astraGroundMetresPerUnit??(receive&&material.userData.marsHandoffClipMode===1?sourceViewM:1),pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    cache.lastUsed=revision;

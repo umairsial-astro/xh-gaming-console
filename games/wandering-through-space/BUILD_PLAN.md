@@ -1151,3 +1151,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Explicit existing mission game waypoint action only from registered CTX reference, canonical coordinates, clear/replacement semantics, preserve body/route/owner/anchor/slots. Map selection alone remains read-only.
 - [x] Exact fresh combined focused 51/51, native all six source paths and 882 original rendered floor rays, preserved existing global background read-only and local pin controls, desktop and landscape native actual source waypoint GUI/route/owner/save checks.
 - [ ] Full cumulative qualification, owner approval and actual public browser/physical-device verification.
+
+### 0.10.55.153 (unqualified source and compatibility candidate)
+- [x] Passive explicit source waypoint relative cue scoped to actual manual Surveyor game scene only; no route/owner/pose/input modification, two-sided native Olympus approach/descent/actual physical EVA/source E and guarded exact return.
+- [x] Narrow source-identity-gated original visor/Astra cabin glass compatibility blend kernel; exact generic fallback, replay and cold per-call equivalence; original independent generic cold cache discrepancy remains unchanged, no blanket optimization or hardware FPS promise.
+- [x] Exact touched import-map pins and actual startup preflight verifies revised raster URL; no extra source fetch/quality change.
+- [x] Exact integrated native focused 75/75; full 152+120 exact paired source frames and 2934 per-call cold source exactness, independent generic 717-channel pre-existing first transit difference reproduced without depth/receiver/count discrepancy. Actual source-specific blend timings improve on host but full-frame cost variable; no broad FPS claim.
+- [ ] Full cumulative qualification, owner approval and real public browser/physical-device performance.
