@@ -111,6 +111,9 @@ export function coveredCrewHallCell(buf,o,camera,viewMat,fx,fy,W,H,box){
  if(l>r||t>d||!Number.isFinite(maxQ))return false;
  return buf.coveredByOpaqueDepth(l,r,t,d,maxQ+Math.max(1e-10,maxQ*.001));
 }
+// Source texture values are sRGB, while emissive intensity is linear.
+const linearByte=v=>{v=clamp(v/255,0,1);return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);};
+const SOURCE_EMISSION_LINEAR=Float32Array.from({length:256},(_,i)=>linearByte(i));
 export class DepthBuffer {
  constructor(W,H,pixels){this.W=W;this.H=H;this.pixels=pixels;this.depth=new Float32Array(W*H);this.receivers=new Uint8Array(W*H);this.rgb0=[0,0,0];this.rgb1=[0,0,0];this.rgba0=[0,0,0,0];this.rgba1=[0,0,0,0];this.nearFilterBudget=Math.min(9000,Math.ceil(W*H*.04));this.triangles=0;this.fragments=0;this.depthCols=Math.ceil(W/8);this.depthRows=Math.ceil(H/8);this.depthTileMin=new Float32Array(this.depthCols*this.depthRows);this.depthTileDirty=new Uint8Array(this.depthTileMin.length);this.depthTileRejects=0;this.depthTilesEnabled=true;}
  reset(pixels){this.pixels=pixels;this.depth.fill(0);this.receivers.fill(0);this.nearFilterBudget=Math.min(9000,Math.ceil(this.W*this.H*.04));this.triangles=0;this.fragments=0;this.depthTileMin.fill(0);this.depthTileDirty.fill(0);this.depthTileRejects=0;}
@@ -126,7 +129,7 @@ export class DepthBuffer {
    if(dirty[j]){let m=Infinity;const y1=Math.min(H,(ty+1)*8),x1=Math.min(W,(tx+1)*8);for(let y=ty*8;y<y1;y++){const row=y*W;for(let x=tx*8;x<x1;x++){if(depth[row+x]<m)m=depth[row+x];}}min[j]=m;dirty[j]=0;}if(min[j]<q)return false;}
   this.depthTileRejects++;return true;
  }
- triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null,sourceDepthScale=1){
+ triangle(a,b,c,tex=null,fog=[0,0,0],alpha=1,receiver=false,second=null,depthWrite=true,globeOptics=null,clipMode=null,earthCloud=null,sourceDepthScale=1,sourceEmission=null){
   if(typeof globeOptics==='number'&&clipMode===null){clipMode=globeOptics;globeOptics=null;}const clip=clipMode!==null?this.marsHandoffMask:null;
   const W=this.W,H=this.H,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],det=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
   if(Math.abs(det)<.00005||!Number.isFinite(det))return false;
@@ -137,6 +140,7 @@ export class DepthBuffer {
   const u1=b[3]-a[3],u2=c[3]-a[3],v1=b[4]-a[4],v2=c[4]-a[4],r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7],f1=b[8]-a[8],f2=c[8]-a[8];
   tex=chooseMip(tex,a,b,c);const cloud=tex&&earthCloud?cloudMip(tex,chooseMip(earthCloud.tex,a,b,c),earthCloud):null,cloudData=cloud?.data;
   const tw=tex?.width,th=tex?.height,td=tex?.data,s=tex?.repeatS,t=tex?.repeatT,opaqueTex=tex?.opaque===true;
+  const emission=sourceEmission?chooseMip(sourceEmission.tex,a,b,c):null,ed=emission?.data;
   const t2=second&&a.length>9?(second.marsAtlas?second:chooseMip(second,a,b,c,9)):null,td2=t2?.data,uu1=td2?b[9]-a[9]:0,uu2=td2?c[9]-a[9]:0,vv1=td2?b[10]-a[10]:0,vv2=td2?c[10]-a[10]:0,m1=td2?b[11]-a[11]:0,m2=td2?c[11]-a[11]:0;
   const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;
   const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0,trackDepthTiles=this.depthTilesEnabled;let fragments=0,wroteDepth=false;
@@ -178,7 +182,16 @@ export class DepthBuffer {
      if(regionalPixel){cr+=(regionalPixel[0]-cr)*regionalAlpha;cg+=(regionalPixel[1]-cg)*regionalAlpha;cb+=(regionalPixel[2]-cb)*regionalAlpha;}
      if(localPixel){cr+=(localPixel[0]-cr)*localAlpha;cg+=(localPixel[1]-cg)*localAlpha;cb+=(localPixel[2]-cb)*localAlpha;}
      if(cloudData){if(!cloudData[k+3])fillCloudTexel(cloud,xx,yy,k);cr=cloudData[k];cg=cloudData[k+1];cb=cloudData[k+2];}
-     r*=cr;g*=cg;bv*=cb;if(!opaqueTex){pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;}
+     r*=cr;g*=cg;bv*=cb;
+     // Original Surveyor emission atlas: independently add the actual emitted
+     // color to its textured surface, after albedo, before fog/alpha. No
+     // invented lights or uniform white emission; black texels are exact.
+     if(ed){const ex=wrap(Math.floor(U*emission.width),emission.width,emission.repeatS),ey=wrap(Math.floor((emission.sourceTopUV?V:1-V)*emission.height),emission.height,emission.repeatT),ei=(ey*emission.width+ex)*4,k=sourceEmission.intensity;
+      if(ed[ei])r=255*srgb(linearByte(r)+SOURCE_EMISSION_LINEAR[ed[ei]]*k);
+      if(ed[ei+1])g=255*srgb(linearByte(g)+SOURCE_EMISSION_LINEAR[ed[ei+1]]*k);
+      if(ed[ei+2])bv=255*srgb(linearByte(bv)+SOURCE_EMISSION_LINEAR[ed[ei+2]]*k);
+     }
+     if(!opaqueTex){pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;}
     }else{r*=255;g*=255;bv*=255;}
     if(clip&&clipMode===1&&pixelAlpha<.028)continue;const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
     if((writeOpaque&&!clip)||pixelAlpha===1){pixels[k]=r;pixels[k+1]=g;pixels[k+2]=bv;}else{const ia=1-pixelAlpha;pixels[k]=r*pixelAlpha+pixels[k]*ia;pixels[k+1]=g*pixelAlpha+pixels[k+1]*ia;pixels[k+2]=bv*pixelAlpha+pixels[k+2]*ia;}pixels[k+3]=255;
@@ -421,6 +434,8 @@ export class SoftwareRaster {
    const ec=material.userData.earthOrbitalCloud,ct=ec&&tex&&ec.opacity>0?this.earthCloudSource(ec.map):null;
    let earthCloud=null;if(ct){const step=ct.width*2,phase=Math.round(ec.phase*step)/step;let cache=this.earthCloudCache.get(ec.map);if(!cache||cache.base!==tex||cache.cloud!==ct||cache.phase!==phase||cache.opacity!==ec.opacity){cache={base:tex,cloud:ct,phase,opacity:ec.opacity,levels:new WeakMap(),allocatedBytes:0};this.earthCloudCache.set(ec.map,cache);}earthCloud={tex:ct,phase,opacity:ec.opacity,cache};}
    const stationMetal=material.userData.stationExteriorMetal===true&&!localInterior;
+   const sourceEmission=material.userData.jazooneSourceEmission>0&&tex&&material.emissiveMap?{tex:this.texture(material.emissiveMap),intensity:material.userData.jazooneSourceEmission}:null;
+   const drawMeshTriangle=sourceEmission?.tex?buf.triangle.bind(buf):rasterTriangle;
    const receive=material.userData.receiverTerrain,sourceDepthScale=material.userData.astraGroundMetresPerUnit??(receive&&material.userData.marsHandoffClipMode===1?sourceViewM:1),pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
    cache.lastUsed=revision;
@@ -521,10 +536,10 @@ export class SoftwareRaster {
       // depth above that extrapolation and Float32 comparison roundoff.
       const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
-     shade(ai);shade(bi);shade(ci);rasterTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale);continue;}
+     shade(ai);shade(bi);shade(ci);drawMeshTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
-    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;rasterTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale);}
+    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}
   }

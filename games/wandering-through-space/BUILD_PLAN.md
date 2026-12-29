@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.112 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.113 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -897,4 +897,12 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Options-only source guide actual native draw, portrait/landscape bounds, rotation, exact reset, lazy cancellation/disposal/failed source no substitute; original 37+9 source registry identity preserved.
 - [x] Focused original/current guide registry 14/14 (3.845s); integrated source/exterior/current guide 7/7 (2.609s).
 - [x] Initial one stale exact revision fixture; corrected native MOLA source/cache/flight 1/1 (10.216s), exact independently run cumulative 1071/1071 passed, 0 failed (569.608s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.113 (original Surveyor source emission and hovercar state regression)
+- [x] Original JazOone exact source geometry, all source texture maps and UV/material partitions; genuine omitted emissive atlas restored CPU only, five native source views, exact original non-emission/depth/counters and high/GPU source unchanged. No speculative palette or new asset.
+- [x] Actual native FPP unchanged, exterior only source texels, actual menu pause/return atlas lifetime exact, existing owner/flight/clock/save untouched; measured native timing, no physical device FPS claim.
+- [x] Additional physical hovercar shutter/launch explicit save/quit/load/boost/pause/return on actual controlled desktop and touch fixture; no demonstrated user-facing camera defect or production camera rewrite.
+- [x] Integrated focused 3/3 (28.723s), explicit desktop 1/1 (24.449s), agent inherited raster/source geometry 16/16.
+- [x] Exact independently run cumulative native 1074/1074 passed, 0 failed (597.807s).
 - [ ] Approved actual public/device verification.
