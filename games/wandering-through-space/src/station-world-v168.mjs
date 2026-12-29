@@ -1,3 +1,4 @@
+import {tritonVoyagerAsset} from './triton-voyager-render-v265.mjs';
 import {updateBodyLocator,hideBodyLocator,clearBodyLocator} from './body-reference-marker-v221.mjs';
 import {updateGaleMarker,hideGaleMarker,clearGaleMarker} from './gale-survey-globe-reference-v218.mjs';
 import {plutoMvicAsset} from './pluto-mvic-render-v203.mjs';
@@ -79,6 +80,7 @@ export function frameStationWorld(w){
  // The prior software scene selected the real mobile HYG catalogue on its
  // legacy first frame. Preserve that actual tier without constructing it.
  if(!controller){controller=createSpaceView({scene,camera:w.camera,mobile:w.software||w.settings.quality==='low',software:w.software,loadDefaults:false,streamingAssets:true,bodyIds:[...SPACE_BODY_IDS,'ross128',...(gameHasDatedMarsMoons(f)?['phobos','deimos']:[]),...(gameHasDatedGalileanMoons(f)?['io','europa','ganymede','callisto']:[]),...(gameHasDatedOuterMoons(f)?['titan','enceladus','triton']:[]),...(gameHasDatedUranianMoons(f)?['ariel','umbriel','titania','oberon','miranda']:[])],lookup:(id,ms)=>gameBodyCenter(w.m.astraNavigation,id,ms)});w._stationSkyViews.set(scene,controller);
+  if(gameHasDatedOuterMoons(f))controller.setPlanetAssets({triton:tritonVoyagerAsset(w.software,w.settings.quality)});
   controller.setPlanetAssets({sol:{map:new URL('../assets/astronomy/sun-v164.webp',import.meta.url).href}});
   for(const id of PLANET_ASSET_IDS)loadPlanetModule(id).then(({profile:p})=>{if(controller.disposed)return;return controller.setPlanetAssets({[id]:{map:p.globeTextureUrl,cloudMap:id==='venus'?undefined:p.cloudTextureUrl,ringMap:p.ringTextureUrl,profile:p,cloudOpacity:.65,cloudWindMps:id==='earth'?12:id==='mars'?20:0,source:p.provenance||p.sources,...(id==='mars'?marsMdimAsset(w.settings.quality):{}),...(id==='pluto'?plutoMvicAsset(w.software,w.settings.quality):{})}});}).catch(e=>{scene.userData.planetAssetError=String(e.message);});
  }
