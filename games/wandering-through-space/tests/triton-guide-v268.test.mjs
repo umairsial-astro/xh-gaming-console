@@ -20,7 +20,7 @@ const count=()=>{let n=0;for(let i=3;i<(pixels?.length||0);i+=4)if(pixels[i])n++
 const details={scrollTop:88};w.info={querySelector:s=>s==='.object-info'?details:null};
 w.extra=new El();
 
-const id=triton.TRITON_GUIDE.id;assert(mod.namespace.OBJECTS.includes(triton.TRITON_GUIDE));assert.deepEqual(mod.namespace.OBJECTS.slice(-3).map(x=>x.id),[io.IO_GUIDE.id,callisto.CALLISTO_GUIDE.id,triton.TRITON_GUIDE.id]);assert.equal(requests.length,0);
+const id=triton.TRITON_GUIDE.id;assert(mod.namespace.OBJECTS.includes(triton.TRITON_GUIDE));assert.deepEqual(mod.namespace.OBJECTS.slice(-4,-1).map(x=>x.id),[io.IO_GUIDE.id,callisto.CALLISTO_GUIDE.id,triton.TRITON_GUIDE.id]);assert.equal(requests.length,0);
 const epoch=Date.parse('2026-12-27T17:15:00Z'),outerScene=new T.Scene(),outerCamera=new T.PerspectiveCamera(62,4/3,.01,700);outerCamera.lookAt(-1,0,0);
 const outer=createSpaceView({scene:outerScene,camera:outerCamera,software:true,mobile:true,streamingAssets:true,loadDefaults:false,bodyIds:['triton'],lookup:id=>id==='triton'?[0,0,0]:[1e5,0,0],textureLoader:new T.TextureLoader(),fetchImpl:async()=>new Response('',{status:404})});
 await outer.setPlanetAssets({triton:tritonVoyagerAsset(true)});assert.equal(requests.length,0);

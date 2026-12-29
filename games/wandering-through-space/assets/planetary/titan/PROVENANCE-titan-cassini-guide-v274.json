@@ -1,0 +1,21 @@
+{
+  "source": "https://science.nasa.gov/photojournal/hazy-orange-orb/",
+  "sourceFile": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14602/PIA14602.tif",
+  "sourceSha256": "5e20f385ebe73cd3aad3ad9f69b2cc9ac855bca90230a2438ec89064ea1bd4e0",
+  "sourceBytes": 3150060,
+  "published": "2012-04-02",
+  "observed": "2012-01-30",
+  "instrument": "Cassini Imaging Science Subsystem wide-angle camera",
+  "credit": "NASA/JPL-Caltech/Space Science Institute",
+  "use": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "derivative": "cassini-pia14602.png",
+  "derivativeSha256": "ce798b5fc89e3268d065b3b27e920fa0381122fbdc6ebf5f395d44e36b4abf4a",
+  "derivativeBytes": 275107,
+  "rgbSha256": "6638b42ff170726191d55c69e6dcba8084c71dd4fddce7c7715e1f5b425a5d68",
+  "dimensions": [
+    1024,
+    1024
+  ],
+  "transform": "Lossless RGB PNG encoding of the exact complete source pixels; no crop, hue, rescale, contrast, orientation, or sample changes.",
+  "scope": "Fixed historical natural-color RGB-filter image; no unseen hemisphere, live weather, surface texture, measured terrain or extra physical model. Separate from illustrative color-only orbital haze."
+}

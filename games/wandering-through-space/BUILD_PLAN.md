@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.140 native-qualified (equivalent Gale shadow refresh; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.141 native-qualified (actual Cassini Titan observation; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1073,3 +1073,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] .139 baseline vs new actual native low/high: 144 identical mask/geometry samples and 18 same-camera RGB/depth/receiver pairs per tier; warm 72→62 drape allocations. Clean native median low 6.38→3.49 ms, high 15.46→5.30 ms; p90 14.00→3.84 and 24.80→7.12 ms. Five actual native pilot/crew route frames match exactly, original pads/ramp, slots and health intact. Native performance only, not GPU/device FPS.
 - [x] Final exact combined native tests+QA 1148/1148, zero failures/skips/cancellations (187.561 s). No main change.
 - [ ] Ordinary candidate browser/device and owner-approved exact public release. Next source-backed exploration: audit existing Titan historical visible haze and Options field-guide provenance/actual source display; only improve demonstrated missing or inconsistent source access, never invent surface terrain.
+
+### 0.10.55.141 (actual historical Titan source photograph, isolated)
+- [x] Cassini PIA14602 exact official TIFF hash, complete 1024² RGB bytes and lossless PNG hash, source provenance/reproduction and credit. Distinct fixed historical observation, not a surface map or new orbital model.
+- [x] 51 Options records (all prior 50 untouched), actual search/selection/zoom/reset and atmosphere-return state, lazy load, correct Cassini credit/ARIA, no fake substitute/late disposal/retry. Native render sampled RGB MAE 1.39/1.93 at two layouts; three fit sizes. Existing Titan dated exterior/haze and original source carrier tests pass.
+- [x] Initial combined 1148/1149 (old Callisto suffix expectation), precise corrected fixture passed. Final exact combined native tests+QA 1149/1149 zero failures/skips/cancellations (180.984 s). No hardware/browser/live claim.
+- [ ] Actual candidate browser/device and exact owner-approved public release still pending. Next explore Ceres registered Dawn global optical/DTM source availability and geographic registration; actual existing Atlas VTAD visualization and reference-only locator retained independently, no false physical route/terrain.
