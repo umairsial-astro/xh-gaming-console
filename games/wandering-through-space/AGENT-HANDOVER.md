@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — exact owner-approved .121 live and verified; .143 remains isolated; Gale source lighting parity audit remains separate.
-- Last heartbeat (UTC): 2026-12-29T11:32:51.530Z
+- Status: ACTIVE — exact .121 live and verified, isolated .144 qualified local, verifying exact branch transfer; no live substitution.
+- Last heartbeat (UTC): 2026-12-29T11:35:20.535Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T12:02:51.530Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T12:05:20.535Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -343,3 +343,5 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T11:32:51.530Z | Dot | Owner approved exact .121; conditionally fast-forwarded main from exact .81 to `9e38f17695ff1f5c917d2625d0a361cdc52f9b67` only (59 ahead, zero behind, 214 changes all game-only); workflow 52511177939 success. Public exact smoke asset hashes 8/8, ordinary live Options source globe and rotate/reset tested, no save/settings changes. Owner received verified .121 link. No higher candidate deployed. Previous notes saying approval outstanding are historical. Separate .143 audit may continue from exact tested isolated source, no live substitution; official device/GPU FPS and actual embedded warning audio remain distinct unverified checks.
+
+- 2026-12-29T11:35:20.535Z | Dot | Confirmed parallel owner-approved exact .121 public release already recorded; main exact 9e38f17695ff1f5c917d2625d0a361cdc52f9b67, .143 branch unchanged and 19 ahead/zero behind current main. Separate .144 audit local native-qualified 1153/1153; ambient scope only, preparing exact isolated transfer. No main change from audit; preserve recorded .121 verification.
