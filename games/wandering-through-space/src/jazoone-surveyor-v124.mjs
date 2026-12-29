@@ -1,3 +1,4 @@
+import {prepareSurveyorLandingFinish,requestSurveyorLandingWhenVisible} from './surveyor-landing-finish-v289.mjs';
 import {decodeSourceArray,queueSourceImage} from './source-array-decode-v151.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {placeSurveyor,retireSurveyor} from './surveyor-v062.mjs';
@@ -42,7 +43,7 @@ export async function loadJazooneShip(software=false){
   if(maps.slice(1).every(x=>x.status==='fulfilled')){[mat.normalMap,mat.roughnessMap,mat.metalnessMap,mat.emissiveMap]=maps.slice(1).map(x=>x.value);mat.roughness=mat.metalness=1;mat.emissive.set(0xffffff);mat.emissiveIntensity=software?0:.4;mat.userData.jazooneSourceEmission=software ? .4 : 0;mat.normalScale.set(.62,.62);}else for(const x of maps.slice(1))if(x.status==='fulfilled')x.value.dispose();
   mat.needsUpdate=true;
  })();
- const [root]=await Promise.all([loadJazooneHullAccess({software,sourceMaterial:mat}),loadTextures]);root.name='Surveyor / actual source hull with folding access';const supports=crewAccess(root,root.userData.hullMesh);supports.name='Surface-anchored retractable fictional landing pads';root.userData.gear=supports;partitionJazooneMaterials(root,software);root.userData.materialState=materialState+' / source PBR metal, coating and dielectric partitions / integrated hinged source skin';root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);root.userData.setGear=v=>{supports.visible=v>.015;supports.scale.y=Math.max(.02,v);supports.position.y=(1-v)*1.5;};return root;
+ const [root]=await Promise.all([loadJazooneHullAccess({software,sourceMaterial:mat}),loadTextures]);root.name='Surveyor / actual source hull with folding access';const supports=crewAccess(root,root.userData.hullMesh);supports.name='Surface-anchored retractable fictional landing pads';root.userData.gear=supports;prepareSurveyorLandingFinish(supports,software);partitionJazooneMaterials(root,software);root.userData.materialState=materialState+' / source PBR metal, coating and dielectric partitions / integrated hinged source skin';root.userData.setAccess=(d,p)=>setJazooneAccess(root,d,p);root.userData.setGear=v=>{supports.visible=v>.015;supports.scale.y=Math.max(.02,v);supports.position.y=(1-v)*1.5;if(v>.015)requestSurveyorLandingWhenVisible(supports);};return root;
 }
 export function makeSurveyor124(software=false){
  const root=new T.Group();root.name='Surveyor / current source loading';root.userData.materialState='Awaiting JazOone original source';root.userData.sourcePending=true;
