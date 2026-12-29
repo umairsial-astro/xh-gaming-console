@@ -1,3 +1,4 @@
+import {prepareWingCladding} from './station-wing-cladding-v259.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {verifiedBowCameraSignature} from './station-bow-finish-v204.mjs';
 // Original fictional visual artwork. Existing source hull/dock/crew geometry and simulation are untouched.
@@ -51,5 +52,5 @@ export function installStationWingArt(hull){
  const src=hull.getObjectByName('XH_Supplied_Hull_White_Metal');if(!src||!supported.has(verifiedBowCameraSignature(src)))return null;
  const white=src.getObjectByName('Mesh')?.material,silver=src.getObjectByName('Mesh_1')?.material;let dark=null;hull.traverse(o=>{if(o.isMesh&&o.material?.name==='XH_Charcoal_Deck')dark=o.material;});
  if(!white?.isMeshStandardMaterial||!silver?.isMeshStandardMaterial||!dark?.isMeshStandardMaterial)return null;
- const graphite=silver.clone();graphite.name='XH original decorative graphite satin';graphite.color.copy(dark.color).lerp(silver.color,.28);graphite.roughness=.36;graphite.metalness=.76;graphite.userData={...silver.userData,stationExteriorMetal:true};const root=new T.Group();root.name=WING_ART;addWing(root,-1,[white,silver,dark,graphite]);addWing(root,1,[white,silver,dark,graphite]);hull.add(root);return root;
+ const graphite=silver.clone();graphite.name='XH original decorative graphite satin';graphite.color.copy(dark.color).lerp(silver.color,.28);graphite.roughness=.36;graphite.metalness=.76;graphite.userData={...silver.userData,stationExteriorMetal:true};const root=new T.Group();root.name=WING_ART;addWing(root,-1,[white,silver,dark,graphite]);addWing(root,1,[white,silver,dark,graphite]);prepareWingCladding(root);hull.add(root);return root;
 }

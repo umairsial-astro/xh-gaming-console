@@ -15,6 +15,15 @@ export function captureExternalDockCamera(world){
  if(!offset.toArray().every(Number.isFinite)||offset.length()<=7.96||offset.length()>180||!Number.isFinite(cam.fov))return null;
  return {offset:offset.toArray(),quaternion:rotation.toArray(),fov:cam.fov};
 }
+// View continuity only: no saved game schema or serialized camera changes.
+// Pause disposes the renderer but keeps the same in-memory mission. Match
+// the validated prelude's exact pose and elapsed time; a cold load cannot
+// inherit a stale view. All existing physical source ray guards run again.
+const pausedDockViews=new WeakMap(),stamp=p=>JSON.stringify([p.start,p.rotation,p.duration,p.elapsed]);
+export function rememberDockEntryCamera(world,entry){
+ const m=world.m,v=world._carrierView,p=m.carrierVisit?.dockPrelude;
+ pausedDockViews.delete(m);if(v)v.dockEntryCamera=p&&entry?entry:null;
+}
 function entryCameraPose(view,visit,result){
  const entry=view.dockEntryCamera,prelude=visit.dockPrelude;if(!entry||!prelude)return null;
  const p=carrierShipPose(visit),t=Math.max(0,Math.min(1,prelude.elapsed/prelude.duration)),u=t*t*(3-2*t),prior=new T.Vector3(...entry.offset).add(new T.Vector3(p.x,p.y,p.z));
@@ -26,4 +35,12 @@ function entryCameraPose(view,visit,result){
  const target=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().lookAt(result.position,result.anchor,new T.Vector3(0,1,0))),rotation=new T.Quaternion(...entry.quaternion).slerp(target,u);
  return {position:desired,rotation,fov:entry.fov+(60-entry.fov)*u};
 }
-export function applyDockCamera(world){const s=world.m.carrierVisit,v=world._carrierView;if(!v||!s||!['approach','departing','securing'].includes(s.mode))return false;const result=chooseDockCamera(v,s);if(!result)return false;v.scene.add(world.camera);const entry=entryCameraPose(v,s,result);world.camera.up.set(0,1,0);if(entry){world.camera.position.copy(entry.position);world.camera.quaternion.copy(entry.rotation);world.camera.fov=entry.fov;world.camera.updateProjectionMatrix();}else{v.dockEntryCamera=null;world.camera.position.copy(result.position);world.camera.lookAt(result.anchor);}world.camera.updateMatrixWorld(true);world.stage.host.dataset.dockCameraClear=String(result.clear);world.stage.host.dataset.dockCameraDistance=world.camera.position.distanceTo(result.anchor).toFixed(2);return true;}
+export function applyDockCamera(world){const m=world.m,s=m.carrierVisit,v=world._carrierView,p=s?.mode==='approach'?s.dockPrelude:null;
+ if(!p)pausedDockViews.delete(m);
+ if(!v||!s||!['approach','departing','securing'].includes(s.mode))return false;
+ const result=chooseDockCamera(v,s);if(!result)return false;v.scene.add(world.camera);
+ if(p&&!v.dockEntryCamera&&world._resumeInMemory===true){const saved=pausedDockViews.get(m);if(saved?.stamp===stamp(p))v.dockEntryCamera=saved.entry;}
+ const entry=entryCameraPose(v,s,result);world.camera.up.set(0,1,0);
+ if(entry){pausedDockViews.set(m,{stamp:stamp(p),entry:v.dockEntryCamera});world.camera.position.copy(entry.position);world.camera.quaternion.copy(entry.rotation);world.camera.fov=entry.fov;world.camera.updateProjectionMatrix();}
+ else{pausedDockViews.delete(m);v.dockEntryCamera=null;world.camera.position.copy(result.position);world.camera.lookAt(result.anchor);}
+ world.camera.updateMatrixWorld(true);world.stage.host.dataset.dockCameraClear=String(result.clear);world.stage.host.dataset.dockCameraDistance=world.camera.position.distanceTo(result.anchor).toFixed(2);return true;}

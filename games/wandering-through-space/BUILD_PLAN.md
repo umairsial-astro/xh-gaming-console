@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.121 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.125 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -965,4 +965,26 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native actual guide first78,255 source pixels, rotate/reset exact, portrait/landscape source whole model, independent exterior source shared lease retained, last disposal once, failure/cancel/stale no substitute. Prior37+11 registry order/identities retained, now49.
 - [x] Root focused4/4, current guide/registry/MOLA/exterior/landmarks22/22, agent native6/6.
 - [x] Exact cumulative native 1097/1097 passed, zero failures (486.304s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.122 (detached chapter continuity)
+- [x] Existing game-only station source observer is held during independent detached local chapter and actual docking approach; no hidden distance advance, no clock catch-up, legitimate onboard route stays active.
+- [x] Root focused 16/16 native checks, independent agent 34; true local anchor, owner, source, saves and existing controls unchanged.
+- [x] Included in exact .125 cumulative native 1112/1112 pass; intermediate candidate not independently qualified or released.
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.123 (historical Titan visible haze)
+- [x] Official Cassini historical color ratio sampled and both raw TIFF hashes, 4 exact source medians verified; no runtime map, fake surface/halo, or live atmosphere claim.
+- [x] Actual dated native near Titan color, same true radius, projected depth/silhouette, station hull, mission/owner; offscreen and occultation truthful. Prior celestial regressions pass.
+- [ ] Exact cumulative and approved actual public/device verification.
+
+### 0.10.55.124 (Astra exterior satin finish)
+- [x] Original source-fitted wing, nose and decorative housing artwork with two small original WebP atlases, no new geometry, exact prior silhouette/depth/doors/pads/lighting/ownership.
+- [x] Agent paired actual low/high rendered views, strict 3/3 and inherited 17/17 for combined finish, 4116 shutter sweep rays. Root exact combined focused 6/6 and inspected before/after native screenshots; genuine modest detail improvement, no claim of hardware FPS or full realism.
+- [ ] Exact cumulative and approved actual public/device verification.
+
+### 0.10.55.125 (ordinary docking pause/resume camera)
+- [x] Actual native E → Escape → Resume reproduced jump 30.347m/159.594° despite unchanged dock clock/owner; transient same-mission verified prelude cache restores bit-exact camera.
+- [x] Native actual resumed full approach/park and seat exit, exact slot bytes; low/high physical source ray and cold-save tests; independent 14 focused checks, root 6/6.
+- [x] Included in exact .125 cumulative native 1112/1112 pass; intermediate candidate not independently qualified or released.
 - [ ] Approved actual public/device verification.

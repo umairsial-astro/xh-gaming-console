@@ -96,7 +96,7 @@ export class SurfaceWorld extends Base{
   const a=carrierPosition(this.m.carrierVisit),mode=this.m.carrierVisit.mode;const event=stepCarrierVisit(this.m,input,dt);
   if(isCarrierVisit(this.m)&&this.m.carrierVisit.mode===mode){const b=carrierPosition(this.m.carrierVisit);if(mode==='carrier')this._carrierStairDeltaZ=b[2]-a[2];this._carrierDistance=(this._carrierDistance||0)+Math.hypot(a[0]-b[0],a[2]-b[2]);this._carrierSpeed=dt>0?Math.hypot(a[0]-b[0],a[2]-b[2])/dt:0;this._carrierVertSpeed=dt>0?(b[1]-a[1])/dt:0;}
   else{this._carrierDistance=0;this._carrierSpeed=0;this._carrierVertSpeed=0;}
-  if(event&&notices[event]){this.onNotice(notices[event]);if(!event.startsWith('rest-'))this.release();if(event==='astra-undocked')this.releaseCarrier();}
+  if(event&&notices[event]){this.onNotice(event==='astra-undocked'&&this.m.astraNavigation?'Surveyor clear of Astra · independent Mars local chapter; native station observer held. R returns to the preserved terrain anchor.':notices[event]);if(!event.startsWith('rest-'))this.release();if(event==='astra-undocked')this.releaseCarrier();}
   return event;
  }
  activeScene(){if(isCarrierVisit(this.m)&&this._carrierView)return this._carrierView.scene;return super.activeScene();}

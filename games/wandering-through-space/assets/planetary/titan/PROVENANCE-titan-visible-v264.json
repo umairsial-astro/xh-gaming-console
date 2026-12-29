@@ -1,0 +1,133 @@
+{
+  "id": "titan-visible-haze-v264",
+  "scope": "Representative historical visible atmospheric RGB ratios only; no image texture, no measured surface, atmospheric structure/height, physical phase model, current weather, observed instantaneous orientation or flight/landing. Mean game radius 2574.76 km unchanged.",
+  "sourceCredit": "NASA/JPL(-Caltech)/Space Science Institute, Cassini Imaging Science Subsystem. Original NASA Photojournal scientific image public use with source credit; no endorsement.",
+  "sourceUseRules": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+  "sources": [
+    {
+      "id": "PIA14602",
+      "date": "2012-01-30",
+      "url": "https://science.nasa.gov/photojournal/hazy-orange-orb/",
+      "fileURL": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia14/pia14602/PIA14602.tif",
+      "sha256": "5e20f385ebe73cd3aad3ad9f69b2cc9ac855bca90230a2438ec89064ea1bd4e0",
+      "bytes": 3150060,
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "scaleKmPerPixelReported": 11,
+      "approxDisplayCenterPx": [
+        520,
+        525
+      ],
+      "approxNominalRadiusPx": 234.06909090909093,
+      "sampleMethod": "7x7 channel median centered at integer xy, interior and near lit limb within approximate nominal projected radius. Image is a processed display composite, not calibrated reflectance. No exact phase, center, or atmosphere shell fit inferred.",
+      "filters": "red green blue",
+      "samples": [
+        {
+          "xy": [
+            610,
+            434
+          ],
+          "medianRGB": [
+            235,
+            200,
+            99
+          ],
+          "minRGB": [
+            230,
+            195,
+            96
+          ],
+          "maxRGB": [
+            240,
+            206,
+            104
+          ]
+        },
+        {
+          "xy": [
+            730,
+            520
+          ],
+          "medianRGB": [
+            177,
+            144,
+            84
+          ],
+          "minRGB": [
+            170,
+            138,
+            82
+          ],
+          "maxRGB": [
+            182,
+            149,
+            87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PIA06230",
+      "date": "2005-04-16",
+      "url": "https://science.nasa.gov/photojournal/cassinis-view-of-titan-natural-color-composite/",
+      "fileURL": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia06/pia06230/PIA06230.tif",
+      "sha256": "91231d7ae872d1e7441c439d4494e77b04dd08f66b2796d40e1b78ca05f3ea0b",
+      "bytes": 1744168,
+      "dimensions": [
+        758,
+        766
+      ],
+      "scaleKmPerPixelReported": 10,
+      "phaseDegReported": 56,
+      "filters": "red green violet",
+      "sampleMethod": "Independent color confirmation only; not used in runtime",
+      "samples": [
+        {
+          "xy": [
+            220,
+            383
+          ],
+          "medianRGB": [
+            249,
+            209,
+            80
+          ],
+          "minRGB": [
+            242,
+            205,
+            78
+          ],
+          "maxRGB": [
+            253,
+            216,
+            83
+          ]
+        },
+        {
+          "xy": [
+            140,
+            383
+          ],
+          "medianRGB": [
+            236,
+            193,
+            81
+          ],
+          "minRGB": [
+            227,
+            184,
+            77
+          ],
+          "maxRGB": [
+            242,
+            199,
+            84
+          ]
+        }
+      ]
+    }
+  ],
+  "method": "PIA14602 interior median RGB for representative disk. Convert sRGB display bytes to game linear colors; normalize near-limb sample by red channel to match interior maximum, preserving relative chromaticity not observed exposure. Smooth interpolation across approximate projected radius .55-.90 (illustrative), existing game phase intensity unchanged; no external halo, actual source radius and collision unchanged. CPU vertex interpolation and GPU shader use same inputs. Actual thin blue haze beyond nominal body radius seen in source but deliberately not generated due angular size and physical profile uncertainty. No runtime source image fetch."
+}

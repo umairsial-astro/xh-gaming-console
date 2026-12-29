@@ -91,7 +91,11 @@ export function publishStationPose(m,f,epoch=Date.now()){
 }
 export function tickStationCourse(w,t){
  if(!Number.isFinite(t))return;
- const blocked=w.disposed||w.root?.hidden||globalThis.document?.hidden||(w.overlay&&w.overlay!=='navigation');
+ // The Surveyor Mars local chapter is not registered to the native
+ // heliocentric carrier scene. Keep its saved outer observer unchanged while
+ // physically detached or approaching the dock; completed docking restarts the clock,
+ // never banks the detached interval. Onboard crew/route/survey remain live.
+ const blocked=w.disposed||w.root?.hidden||globalThis.document?.hidden||(w.overlay&&w.overlay!=='navigation')||w.m.carrierVisit?.mode==='approach'||(!isCarrierVisit(w.m)&&!w.activeAstra?.());
  if(blocked){w._astraCourseClock=null;return;}
  const prior=w._astraCourseClock;w._astraCourseClock=t;
  if(!Number.isFinite(prior)||t<=prior||!w.m.astraNavigation)return;

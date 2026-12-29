@@ -23,7 +23,7 @@ import {BODIES} from '../src/cosmos-data-v160.mjs';
 const imageBytes=readFileSync(new URL(web.sgrAEHTImageUrl()));
 assert.equal(imageBytes.length,62877);assert.equal(createHash('sha256').update(imageBytes).digest('hex'),'43bef2802a78a06ca7dc41089dff623d59da63640a9898c8807f483f9ea84879');
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
-assert.equal(mapped['./src/ice-giant-webb-v179.mjs'],'./src/ice-giant-webb-v179.mjs?rev=0.10.55.83');assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.121');assert.equal(mapped['./src/surface-world-manual-continuity-v124.mjs'],'./src/surface-world-manual-continuity-v124.mjs?rev=0.10.55.96');
+assert.equal(mapped['./src/ice-giant-webb-v179.mjs'],'./src/ice-giant-webb-v179.mjs?rev=0.10.55.83');assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.121');assert.equal(mapped['./src/surface-world-manual-continuity-v124.mjs'],'./src/surface-world-manual-continuity-v124.mjs?rev=0.10.55.122');
 const spec=web.SGRA_EHT_GUIDE;assert(mod.namespace.OBJECTS.includes(spec));assert.equal(web.WEBB_GUIDE_OBJECTS.length,2);
 const beforeBodies=JSON.stringify(BODIES);assert(!BODIES.some(b=>b.id===spec.id||b.id===spec.bodyId));assert.match(spec.fact,/51\.8 ± 2\.3 µas/);assert.match(spec.fact,/not the event horizon/);
 let loads=0;const normal=T.TextureLoader.prototype.load;T.TextureLoader.prototype.load=function(...args){if(args[0].endsWith('/eso2208-eht-mwa.jpg'))loads++;return normal.apply(this,args);};

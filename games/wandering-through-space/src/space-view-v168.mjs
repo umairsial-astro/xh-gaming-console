@@ -1,3 +1,4 @@
+import {TITAN_HAZE_VISUAL,TITAN_DISK_LINEAR,TITAN_LIMB_LINEAR,titanHazeMix,titanHazeSourceStatus} from './titan-visible-haze-v264.mjs';
 import {plutoMvicVisualStatus} from './pluto-mvic-render-v203.mjs';
 import {MARS_MDIM,marsVisualRotation,applyMdimFallbackUV} from './mars-mdim-render-v198.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -104,7 +105,8 @@ const fragmentShader=`
  uniform mat4 uInverseProjection;
  uniform mat3 uCameraRotation;
  uniform mat3 uBodyFromScene;
- uniform vec3 uCentre,uSun,uColour,uRadii,uRingColour;
+ uniform vec3 uCentre,uSun,uColour,uRadii,uRingColour,uTitanLimbColour;
+ uniform float uTitanHaze;
  uniform sampler2D uMap,uCloudMap;
  uniform float uHasMap,uHasClouds,uCloudOpacity,uCloudPhase,uStar,uRingCount,uOffset,uCassiniSourceUV,uMarsMdimSourceUV;
  uniform vec4 uRingBands[32];
@@ -140,6 +142,7 @@ const fragmentShader=`
    // Most supplied maps follow north-at-top equirectangular convention.
    uv.y=1.0-uv.y;
    vec3 surface=uHasMap>.5?texture2D(uMap,uv).rgb:uColour;
+   if(uTitanHaze>.5&&uHasMap<.5){float muView=clamp(dot(normal,-ray),0.0,1.0);float radial=sqrt(max(0.0,1.0-muView*muView));surface=mix(surface,uTitanLimbColour,smoothstep(.55,.90,radial));}
    if(uHasClouds>.5){
     vec4 cloud=texture2D(uCloudMap,vec2(fract(uv.x+uCloudPhase),uv.y));
     surface=mix(surface,cloud.rgb,cloud.a*uCloudOpacity);
@@ -206,7 +209,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   const count=bands.length;while(bands.length<32)bands.push(new T.Vector4());
   const uniforms={uRect:{value:new T.Vector4(-1,-1,1,1)},uInverseProjection:{value:new T.Matrix4()},uCameraRotation:{value:new T.Matrix3()},
    uBodyFromScene:{value:new T.Matrix3()},uCentre:{value:new T.Vector3()},uSun:{value:new T.Vector3()},uRadii:{value:new T.Vector3()},
-   uColour:{value:new T.Color(body.color||0xb6aca1)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
+   uColour:{value:id==='titan'?new T.Color(...TITAN_DISK_LINEAR):new T.Color(body.color||0xb6aca1)},uTitanHaze:{value:id==='titan'?1:0},uTitanLimbColour:{value:id==='titan'?new T.Color(...TITAN_LIMB_LINEAR):new T.Color(0)},uMap:{value:white},uCloudMap:{value:white},uHasMap:{value:0},uHasClouds:{value:0},
    uCloudOpacity:{value:.6},uCloudPhase:{value:0},uOffset:{value:0},uCassiniSourceUV:{value:0},uMarsMdimSourceUV:{value:0},uStar:{value:body.star?1:0},
    uRingCount:{value:count},uRingBands:{value:bands},uRingColour:{value:new T.Color(id==='saturn'?0xd8c7a8:0x302c28)},uRingMap:{value:white},uHasRingMap:{value:0},uRingRange:{value:new T.Vector2(1,3)}};
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,transparent:true,depthWrite:false,depthTest:true,fog:false,toneMapped:false});
@@ -217,7 +220,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    // actual low-poly globe with catalogue texture and solar-phase vertex
    // colours there; no invented replacement background or enlarged planet.
    const geo=cpuGlobeGeometry(24,16);
-   const globe=new T.Mesh(geo,new T.MeshBasicMaterial({color:body.color||0xb6aca1,vertexColors:true}));
+   const globe=new T.Mesh(geo,new T.MeshBasicMaterial({color:id==='titan'?0xffffff:body.color||0xb6aca1,vertexColors:true}));
    fallback=new T.Group();fallback.name=body.name+' / CPU orbital view';fallback.add(globe);fallback.userData.globe=globe;
    for(const [a,b,opacity] of rings[id]||[]){
     const ring=new T.Mesh(new T.RingGeometry(a,b,48),new T.MeshBasicMaterial({color:id==='saturn'?0xd8c7a8:0x89919b,transparent:true,opacity,side:T.DoubleSide,depthWrite:false}));
@@ -318,7 +321,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function clearTextureLayers(id,r){
   for(const [key,uniform,enabled]of textureFields){r.uniforms[uniform].value=white;r.uniforms[enabled].value=0;
    if(id==='earth'&&key==='cloudMap'&&r.fallback)delete r.fallback.userData.globe.material.userData.earthOrbitalCloud;
-   if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=null;mat.color.set(r.body.color||0xb6aca1);mat.needsUpdate=true;}
+   if(key==='map'&&r.fallback){const mat=r.fallback.userData.globe.material;mat.map=null;mat.color.set(id==='titan'?0xffffff:r.body.color||0xb6aca1);mat.needsUpdate=true;}
    if(id==='mars'&&key==='map'){r.uniforms.uMarsMdimSourceUV.value=0;releaseMarsCpuLOD(r);applyMdimFallbackUV(r.fallback?.userData.globe,false);}
    if(id==='saturn'&&key==='ringMap')applySaturnFallbackRings(r,null);
    if(id==='jupiter'&&key==='map'){r.uniforms.uCassiniSourceUV.value=0;applyCassiniFallbackUV(r,false);}
@@ -403,7 +406,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):id==='callisto'?callistoOuterVisualStatus(r?.callistoState==='ready'&&!r.callistoActive?'resident':r?.callistoState||'absent',r?.callistoEpoch??null):null;}
+ function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='titan')return titanHazeSourceStatus(!!r?.titanVisible);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):id==='callisto'?callistoOuterVisualStatus(r?.callistoState==='ready'&&!r.callistoActive?'resident':r?.callistoState||'absent',r?.callistoEpoch??null):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -552,6 +555,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const [order,s] of samples.entries()){
    const r=records.get(s.id),u=r.uniforms,[eq,polar]=visualAxes(s.body),ratio=eq/Math.max(s.rangeKm,1e-12);
    const period=Math.abs(s.body.siderealHours||24)*3600000;
+   if(s.id==='titan'){r.titanVisible=false;s.visualSource=visualSource('titan');}
    if(s.id==='io')r.ioActive=false;
    if(s.id==='io'&&!ioOrientationEpochValid(ioEpochMs)){retireSpecialMoon('io',r);r.ioEpoch=null;}
    if(s.id==='callisto')r.callistoActive=false;
@@ -583,6 +587,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='io'){maybeLoadIo(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
    if(s.id==='callisto'){maybeLoadCallisto(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
+   if(s.id==='titan'){r.titanVisible=!samples.some(other=>{if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm||other.id==='phobos'||other.id==='deimos')return false;const [a,b]=visualAxes(other.body),min=Math.min(a,b);if(other.rangeKm<=Math.max(a,b))return false;const sep=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));return other.rangeKm+min<s.rangeKm-s.body.radiusKm&&sep+s.angularRadiusRad<=Math.asin(min/other.rangeKm);});s.visualSource=visualSource('titan');}
    if(streamingAssets&&!demand.has(s.id))demand.set(s.id,ratio*outer);
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
    u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
@@ -601,9 +606,10 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     if(s.id==='mars')updateMarsCpuLOD(r,ratio);const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
     const earthCloud=globe.material.userData.earthOrbitalCloud;if(earthCloud){earthCloud.phase=u.uCloudPhase.value;earthCloud.opacity=u.uCloudOpacity.value;}
     const normals=globe.geometry.attributes.normal,colours=globe.geometry.attributes.color;
+    const titanHaze=s.id==='titan'&&!globe.material.map, titanView=titanHaze?u.uCentre.value.clone().applyQuaternion(inverseBodyQ):null;
     for(let i=0;i<normals.count;i++){
      vector.fromBufferAttribute(normals,i);vector.y/=(oblate[s.id]||1);vector.normalize();
-     const k=s.body.star?1:.004+1.22*Math.max(0,vector.dot(u.uSun.value));colours.setXYZ(i,k,k,k);
+     const k=s.body.star?1:.004+1.22*Math.max(0,vector.dot(u.uSun.value));if(titanHaze){const nDotCentre=vector.dot(titanView),muView=clamp((-nDotCentre-ratio)/Math.sqrt(Math.max(1e-12,1+2*ratio*nDotCentre+ratio*ratio)),0,1),radial=Math.sqrt(Math.max(0,1-muView*muView)),mix=titanHazeMix(radial);colours.setXYZ(i,(TITAN_DISK_LINEAR[0]+(TITAN_LIMB_LINEAR[0]-TITAN_DISK_LINEAR[0])*mix)*k,(TITAN_DISK_LINEAR[1]+(TITAN_LIMB_LINEAR[1]-TITAN_DISK_LINEAR[1])*mix)*k,(TITAN_DISK_LINEAR[2]+(TITAN_LIMB_LINEAR[2]-TITAN_DISK_LINEAR[2])*mix)*k);}else colours.setXYZ(i,k,k,k);
     }colours.needsUpdate=true;
    }
    if(r.phobosMode==='shape'){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;}

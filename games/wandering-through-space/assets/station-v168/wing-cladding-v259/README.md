@@ -1,0 +1,6 @@
+# Astra swept wing satin finish (v259)
+Original fictional X HORIZON game-art atlas, authored for the existing generated wing panels (station-wing-art-v218.mjs), not the user-supplied exterior model or real spacecraft hardware. The original replacement hull GLB has no texture maps; this is a distinct original illustrated surface finish, not a recovered source texture or simulation of physical material properties.
+
+The 256×512 lossless WebP is authored by asset-tools/draw-wing-satin-v259.py with unique, restrained seam and access-plate artwork, longitudinal satin streaks and a leading-edge strip. Coordinates follow each of the 8 existing wing loft stations and local chord. Both wings use the same mirrored, symmetric design. Exact original positions, normals, indices, materials' PBR values, openings, collision, and exterior lights stay untouched; the 6 selected authored wing-panel meshes get only UV coordinates and a material clone sharing one optional texture.
+
+Source authorship: original artwork made for X HORIZON; no third-party texture/image/model incorporated. Does not alter upstream source credit or claim source license. Lazy on the existing exterior or close-by station view; local missing/retry leaves original plain satin mesh intact, and last owner disposes the single shared texture.
