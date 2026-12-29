@@ -876,3 +876,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated actual nearby catalogue and existing route/context/close-moon tests 8/8 passed (5.057s).
 - [x] Exact cumulative native 1062/1062 passed, 0 failed (404.739s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.110 (true-scale near Phobos exterior reference)
+- [x] Actual native dated nearby/far baseline, official historical source body-fixed orientation at frozen source epoch verified 99 independent CSPICE samples, no optical/live or routing claims.
+- [x] Real original mesh source only when useful visible angular size, exact source geometry and no enlargement; native actual carrier hull and nearer celestial occlusion, far/tiny/offscreen no fetch, async stale/failure/retry/retirement, original state/mean radius unchanged. Compatibility low, conservative GPU fallback unverified hardware.
+- [x] Root integrated actual source orientation/exterior and prior celestial/clip/lazy tests 12/12 passed (2.595s).
+- [x] Exact cumulative native 1066/1066 passed, 0 failed (386.366s).
+- [ ] Approved actual public/device verification.
+
