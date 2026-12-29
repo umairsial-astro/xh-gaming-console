@@ -1,0 +1,139 @@
+{
+  "sourceProject": "HST OPAL, PI Amy Simon GO13937, NASA/ESA/STScI/AURA",
+  "sourceDOI": "https://doi.org/10.17909/T9G593",
+  "sourceArchive": "https://archive.stsci.edu/hlsp/opal/opal-uranus-cycle-22",
+  "sourceLicense": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+  "sourceLicenseStatement": "https://archive.stsci.edu/hlsp/opal",
+  "sourceDataUse": "https://archive.stsci.edu/publishing/data-use",
+  "sourceEpochUTC": [
+    "2014-11-09T05:27:00Z",
+    "2014-11-09T18:55:00Z"
+  ],
+  "sourceCalibrationReadme": {
+    "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014_all_v2_readme.txt",
+    "sha256": "2afaaae8a90e701c7c6474bcf3b902fdc479208a2782f0b53b6b0632abeb00f3"
+  },
+  "sourcePreviewOnlyForOrientation": {
+    "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014b_f467m-f547m-f658n_v1_globalmap.tif",
+    "sha256": "33f9b4a6a15343f74aa1c3bcbf2c1c09ce58fe306687c9a4d5abe595444dce8c",
+    "comparison": {
+      "reverseY=False,reverseX=False": {
+        "validMaskAgreement": 0.9855156542352304,
+        "channelCorrelation": [
+          0.9787036517317574,
+          0.9929989010293772,
+          0.990775868005046
+        ]
+      },
+      "reverseY=False,reverseX=True": {
+        "validMaskAgreement": 0.9814661846235415,
+        "channelCorrelation": [
+          0.9303614979798981,
+          0.7686238010903925,
+          0.7484125116995302
+        ]
+      },
+      "reverseY=True,reverseX=False": {
+        "validMaskAgreement": 0.6851863947041851,
+        "channelCorrelation": [
+          -0.695388818909868,
+          -0.14342562964077427,
+          -0.04747532332928845
+        ]
+      },
+      "reverseY=True,reverseX=True": {
+        "validMaskAgreement": 0.6851863947041851,
+        "channelCorrelation": [
+          -0.6972626195242996,
+          -0.14358857223817265,
+          -0.049619013721303645
+        ]
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "filter": "F658N",
+      "filename": "hlsp_opal_hst_wfc3-uvis_uranus-2014b_f658n_v1_globalmap.fits",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014b_f658n_v1_globalmap.fits",
+      "sha256": "5043814aa208e34ae84e211ac0b759320b8198a3589131ea2fa8d11bb6082633",
+      "bytes": 1045440,
+      "IF_scale": 0.00127,
+      "Minnaert_k": 0.57
+    },
+    {
+      "filter": "F547M",
+      "filename": "hlsp_opal_hst_wfc3-uvis_uranus-2014b_f547m_v1_globalmap.fits",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014b_f547m_v1_globalmap.fits",
+      "sha256": "d27fd531dcdcf54d622395f203e0f8566ea14806f6ecb32505f27ef4371138b4",
+      "bytes": 1045440,
+      "IF_scale": 0.0026,
+      "Minnaert_k": 0.8
+    },
+    {
+      "filter": "F467M",
+      "filename": "hlsp_opal_hst_wfc3-uvis_uranus-2014b_f467m_v1_globalmap.fits",
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/opal/cycle22/uranus/hlsp_opal_hst_wfc3-uvis_uranus-2014b_f467m_v1_globalmap.fits",
+      "sha256": "5f2ecd9270fe23a4fd01ef973c140c94bdd5a5bbef7ce8fe964515c634aa627f",
+      "bytes": 1045440,
+      "IF_scale": 0.00325,
+      "Minnaert_k": 0.85
+    }
+  ],
+  "sourceGrid": [
+    721,
+    361
+  ],
+  "sourceAngularPostingDeg": 0.5,
+  "sourcePostingOversamplesOpticalResolution": true,
+  "sourceCoordinates": "north-up planetographic latitude +90 to -90, east longitude 0 to 360, duplicated longitudinal endpoint",
+  "sourceAxesKm": [
+    25559,
+    25559,
+    24973
+  ],
+  "sourceCommonFinitePositiveCount": 217430,
+  "sourceGridCount": 260281,
+  "sourceMinimumConservativePlanetographicLatitude": -35,
+  "maskReason": "All longitudes >= -35 planetographic have complete three-band coverage. Southern limb progressively darkens and becomes incomplete; all south of -35 deliberately withheld. Slate is excluded/no robust observed common data, NOT physical shadow or cloud. No invented fill.",
+  "sourceIFMedianLinearRGB": [
+    0.22705373779296878,
+    0.6028310821533203,
+    0.7392510719299316
+  ],
+  "outputCoordinates": "north up planetocentric latitude, east longitude 0..360, output angular pixel centers. Ellipsoid geodetic map conversion phi_graphic=atan2(a*a*sin(phi_c),b*b*cos(phi_c)). Nearest source sample, no geographic extrapolation.",
+  "displayColor": "Assigned R/G/B from visible F658N/F547M/F467M, calibrated archive I/F then common sRGB transfer, clipped at [0,1]. Approximate three-band reflectance display, no true colorimetry or radiometric scene brightness implied. No balancing, contrast enhancement, image interpolation or extra tone mapping.",
+  "maskRGB": [
+    38,
+    43,
+    53
+  ],
+  "outputs": {
+    "uranus-opal-2014b-720.webp": {
+      "width": 720,
+      "height": 360,
+      "postingDeg": 0.5,
+      "validPixelCount": 178560,
+      "totalPixels": 259200,
+      "bytes": 33856,
+      "sha256": "ec650935067f7421cb67a8165d04bea435867a6dbf316f161fd6188a34467e1f",
+      "decodedRGB_SHA256": "34358af8a2470114416207c260ac49610110eb024436ee8e18cad572eb4714d3",
+      "clippedValidChannels": 0,
+      "northmostValidLatitudeCenterPlanetocentricDeg": 89.75,
+      "southmostValidLatitudeCenterPlanetocentricDeg": -33.75
+    },
+    "uranus-opal-2014b-360.webp": {
+      "width": 360,
+      "height": 180,
+      "postingDeg": 1.0,
+      "validPixelCount": 44640,
+      "totalPixels": 64800,
+      "bytes": 14930,
+      "sha256": "ac9dbcdaa7adb224b32b9cc25b1ef375a4309f86daddce1ada9d1c3d0fec0b6d",
+      "decodedRGB_SHA256": "fddbcb87e2a0809de4fb8a7ee167b8efc09167cb1616908e2c7b7323d3f34b4b",
+      "clippedValidChannels": 0,
+      "northmostValidLatitudeCenterPlanetocentricDeg": 89.5,
+      "southmostValidLatitudeCenterPlanetocentricDeg": -33.5
+    }
+  }
+}
