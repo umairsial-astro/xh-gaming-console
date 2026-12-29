@@ -869,3 +869,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact independently run integrated native 1060/1060 passed, 0 failed (747.920s), only previous stale parent registry fixture resolved.
 - [x] Parent .107 independently qualified 1056/1056.
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.109 (fixed nearby catalogue references)
+- [x] Six actual omitted nearby star references already in verified catalogue; official source rows/distance uncertainties and fixed frame/epoch/unresolved binary limitations, no new route or body models.
+- [x] Galaxy-only default-off explicit toggle, original map deep-equal/scale/markers and actual local/solar transition, independent Atlas, no mission state change. Three native canvas sizes exact and six source links.
+- [x] Root integrated actual nearby catalogue and existing route/context/close-moon tests 8/8 passed (5.057s).
+- [x] Exact cumulative native 1062/1062 passed, 0 failed (404.739s).
+- [ ] Approved actual public/device verification.
