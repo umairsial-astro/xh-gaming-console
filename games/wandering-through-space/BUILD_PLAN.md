@@ -1203,3 +1203,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [ ] Full cumulative qualification, owner approval, real public browser and physical device verification.
 - [x] Exact fresh unseeded desktop and native landscape routes from original physical story/Surveyor to actual geodesic source chart, ~7,723km→389m Argyre, actual saved selected pace/position/velocity and map pause; actual ordinary descent/landing/EVA/registered CTX walk and exact return. Genuine mobile-layout command rail and combined pointer hold/release tested; no physical hardware claims.
 - [x] Exact combined focused 56/56 clean, initial native26/26, both exact final unseeded high-pace desktop/landscape routes. Old map pin corrected only to actual revised module; no runtime changes for test. Full cumulative and owner approval remain pending.
+
+### 0.10.55.161 (unqualified warning-only Surveyor expedition reserves)
+- [x] Exact verified presentation-only reserve warning: manual source marker actual rounded current vehicle air/power/energy and one-way caveat; existing voluntary 20× control warns and shows actual low disabled reserves. No route/resource/pace/drain/owner/save changes.
+- [x] Actual native fresh outbound Argyre source study/physical reboard demonstrates existing zero cabin air/power, finite emergency suit refill only, second actual high-altitude gate refusal, ordinary manual inbound attempt and safe source-covered re-landing. No invented remote resupply.
+- [x] Three changed source pins only; original current .160 manual motion/guard and mobile module contents, original nine historical source/raster and High room materials unchanged.
+- [ ] Full cumulative qualification, owner approval, live browser and physical-device layout verification. Existing bounded scrolling retained; no unsupported layout claims.
+- [x] Final exact focused 37/37, initial22/22, actual strengthened desktop and native landscape warning/return 1/1 each. Original full outbound, actual reserve/disabled gate and finite suit-only refill, actual safe landing, prior source/marker/controls retained.
