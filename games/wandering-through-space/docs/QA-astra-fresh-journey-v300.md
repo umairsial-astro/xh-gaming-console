@@ -1,0 +1,23 @@
+# Astra ordinary fresh orbital journey — isolated native game regression
+
+Test-only candidate against exact `.55.159` parent `ddbbe6f9b60b46d0d7c705c6712da8ef5a2f3ae4`. No game production, source, settings, terrain, renderer, main, deployment or navigation changes. This is a native Node fixture with the actual current menu, world, navigation, source meshes/textures and software raster. It is not a real browser or physical phone/GPU FPS result. No seeded player/ship position or direct course engagement, no persisted mission or settings, no real spacecraft flight/trajectory claim.
+
+From repository `games/wandering-through-space/`, run:
+
+```sh
+node tests/astra-fresh-source-journey-v300.mjs
+```
+
+Requirements match existing native fixtures: Node, Python lxml, sharp and @napi-rs/canvas available. Optional `WTS_QA_OUTPUT=/path/to/empty/folder` saves private native source frame screenshots; no screenshots or logs included in this branch. The fixture instruments only DOM/RAF/asset transport and frame observation, holds the test `Date.now` epoch in the existing dated catalogue range, uses actual menu `New Game`, actual physical E seat interaction, X camera and N navigation UI. Mission is ordinary new and not seeded or loaded. Native canvas/state fixture accepts actual production controls, not direct `engage()` or manually edited flight fields.
+
+## Observed
+
+- Actual source-ready parked Mars FPP visually displays the textured disk. First X correctly triggers the deferred original hovercar source gate (existing notice), second ordinary X after source-ready enters TPP; same Mars source retained.
+- Actual N native navigation console chose Earth and explicitly selected Accelerated demo, 100,000 game km/s ×100 fictional game compression, then pressed Engage autopilot. These are **game-only pacing controls**, not real spacecraft speed/route guidance. Actual game position advanced through successive accepted clock ticks. No hidden teleport or fake star motion.
+- Representative exact run: after 4,000,000 game km covered, range135,491,591.752km, target actual angular diameter19.4 arcseconds, renderer-local target offset12.605°. Existing marker appeared in TPP (`TARGET CONTACT · Earth · ... · 19.4″ · in view`). Midpoint 63,000,000 covered and range76,491,591.752km, actual diameter34.4 arcseconds. Such distant planets are legitimately subpixel; target marker/range gives truthful motion context rather than enlarging body.
+- Actual menu Escape pause destroyed current view and resumed by normal menu, preserving exact game coordinates, covered distance, velocity and mission elapsed through 9 seconds paused and first resume frame. Continuing ticks resumed accepted trajectory.
+- Earth station keeping: 139,467,381.920 game km covered, actual range24,209.832km, angular radius0.266294rad exactly asin(reference radius/range), full apparent diameter≈30.515°. Velocity zero, target lock Earth and independent original Surveyor return anchor unchanged. Actual source Earth 2048px globe and cloud material verified in FPP/TPP; historical mapped imagery visibly rendered with expected night side because actual game reference illumination fraction0.262764 (26.28% lit). Darkness is legitimate source phase, not failed texture or frozen scene. Body is not enlarged.
+- Manual A/D (actual ordinary held 120 accepted frames each) independently changed renderer-local target direction from12.605°→47.941°→16.519°; native source frames show real Earth disk moved from center-left to partly off left edge then back. No translation under steering-only, owner preserved. Genuine source camera projection, not raw heliocentric direction compared in mismatched local coordinates.
+- Zero local terrain source reads (actual requests 14 native asset reads and 95 texture requests; no Ruby/Nathair/HiRISE/Gale etc terrain while arriving). Orbital globe map residency is expected independently of local terrain; not every distant object needs local terrain. No user saved game/settings writes. Source frame screenshots generated privately from actual source renderer at 480×330. All assertions passed.
+
+Frozen source phase/range depend on fresh mission date, so numbers above are one observed run, not hardcoded output or current observations. The regression tests invariants, exact source map/residency, true angular size, station state, no phantom movement, accepted manual view change, and no local terrain load. It does not represent real celestial motion, real entry/landing, a full solar-system traversal, real device performance, or new game functionality. Existing production remains unchanged.
