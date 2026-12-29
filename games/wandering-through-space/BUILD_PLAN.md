@@ -1050,3 +1050,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual native 560×360 low/high garage view: normal 3,871 changed RGB pixels, real emergency and danger pulse 260 each, exact restoration. Steady navigation/strip materials and forward view retained. Full actual source-ready native world with both parked craft and real E→X/pause→resume: 186 warning pixels, unchanged slots and exact restore.
 - [x] 420,860 original native source containment checks, unchanged 20,000 simulated sweep outcomes; 224 derived triangle count increase independently measured. Final exact native tests+QA 1140/1140 zero failures/skips/cancellations (233.010 s).
 - [ ] Ordinary candidate browser/device and exact owner-approved release verification still pending; main .81 unchanged.
+
+### 0.10.55.137 follow-up (QA only)
+- [x] 1,722 actual visible source side rays (861 per tier) confirm dark upper garage recess already backed by opaque central body. Original viewport and 216 independent rear mouth samples retained. Scratch patches rejected for visual discontinuity or containment regression; no runtime changes.
+- [x] Exact combined native tests+QA 1142/1142 zero failures/skips/cancellations (187.249 s). Runtime remains .137; main .81 unchanged. Ordinary candidate browser/device and exact release approval pending.
+- [ ] Read-only idle exterior framing audit found fixed maximum decorative streak reserve responsible for most spare framing. Explore a narrow presentation-only state-aware solution only with continuous view, actual visible-source fit, active/fading effects and existing measured ground/ownership/pause constraints verified. No per-frame source triangle scanning or speculative production change.
