@@ -830,7 +830,8 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Original Lezalit tire radial source mask, warm translucent regolith tread with actual source geometry/indices/contact and save fields unchanged; honest illustrative visual art and source credits.
 - [x] Actual source wheel steer/roll including reverse and exact retained path restore/disposal; one lazy 32KiB map, same triangles. Native visual comparison and +0.86ms median matched software renderer cost, not device FPS.
 - [x] Root integrated focused 13/13 passed (5.280s).
-- [ ] Exact cumulative native and approved actual public/device verification.
+- [x] Exact cumulative native 1052/1052 passed, 0 failed (395.267s).
+- [ ] Approved actual public/device verification.
 
 ### 0.10.55.104 (actual global Mars chart pin integrity)
 - [x] Reproduce active inherited machinery overriding read-only global protection and silently replacing/clamping original saved pin.
