@@ -29,15 +29,16 @@ test('rotation cancellation during actual native pending imports retains one imp
  assert.equal((await second).initializeAstraStart,init.initializeAstraStart);assert.equal(imports.filter(u=>u===urls[0].href).length,1);assert.equal(imports.filter(u=>u===urls.at(-1).href).length,1);assert.equal(imports.filter(u=>u===astraURL.href).length,1);
 });
 
-test('actual .159 import map and renderer preflight resolve the same revised exact source raster, with inherited source cue and high room pins',async()=>{
+test('actual .160 import map and renderer preflight resolve the same revised exact source raster, with inherited source cue and high room pins',async()=>{
  const {readFile}=await import('node:fs/promises'),html=await readFile(new URL('../index.html',import.meta.url),'utf8'),raw=html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1],imports=JSON.parse(raw).imports,doc={querySelector:()=>({textContent:raw})};
  for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.159':'?rev=0.10.55.153'));
  for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.154');
  for(const name of ['planet-surface-map-ui-v169.mjs','mars-jezero-hirise-source-v296.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.155');
- for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','planet-surface-v168.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(['mars-ctx-ground-sites-v289.mjs','planet-surface-v168.mjs'].includes(name)?'?rev=0.10.55.159':'?rev=0.10.55.157'));
+ for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','planet-surface-v168.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.160':['mars-ctx-ground-sites-v289.mjs','planet-surface-v168.mjs'].includes(name)?'?rev=0.10.55.159':'?rev=0.10.55.157'));
  for(const name of ['mars-argyre-ctx-source-v298.mjs','mars-utopia-ctx-source-v299.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.159');
  assert.equal(imports['./assets/mars-regional-128ppd/index.mjs'],'./assets/mars-regional-128ppd/index.mjs?rev=0.10.55.159');
  for(const name of ['astra-sleep-chamber-v153.mjs','astra-sleep-room-pbr-v292.mjs','carrier-art-dock-clearance-v141.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.158');
+ for(const name of ['manual-space-state-v124.mjs','manual-space-state-v127.mjs','surface-world-controls-v126.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.160');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.159');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });

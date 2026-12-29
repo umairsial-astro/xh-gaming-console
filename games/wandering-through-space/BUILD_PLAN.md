@@ -1195,3 +1195,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact .158 room-only High GPU demand and low/default compatibility unchanged; no held .156 art, no owner/control or save changes.
 - [ ] Full cumulative qualification, owner approval, real public browser and physical device verification.
 - [x] Final exact native combined focused 86/86, all nine real-source marker/route/context tests and 1,323 physical regional floor rays. Independent actual raster native route proofs all 366 paired full frames/472 calls exact, existing High room gate and original story unchanged.
+
+### 0.10.55.160 (unqualified optional fictional Surveyor expedition pace)
+- [x] Default OFF explicit 20× horizontal game-distance option at same ordinary game reserve and clock drain; no automatic steering/thrust or real physical flight claim, local/precision/vertical controls unchanged.
+- [x] Actual moved carrier existing game docking source proximity, source/state validity guard, mapped clearance and reserve, actual chart transition recheck, valid save/coast preserved and invalid flagged high-speed restore rejected. Legacy default controls/source path unchanged.
+- [x] Source branch exact file hashes verified; actual changed four module pins only, original nine historical source/raster and optional High room revisions retained.
+- [ ] Full cumulative qualification, owner approval, real public browser and physical device verification.
+- [x] Exact fresh unseeded desktop and native landscape routes from original physical story/Surveyor to actual geodesic source chart, ~7,723km→389m Argyre, actual saved selected pace/position/velocity and map pause; actual ordinary descent/landing/EVA/registered CTX walk and exact return. Genuine mobile-layout command rail and combined pointer hold/release tested; no physical hardware claims.
+- [x] Exact combined focused 56/56 clean, initial native26/26, both exact final unseeded high-pace desktop/landscape routes. Old map pin corrected only to actual revised module; no runtime changes for test. Full cumulative and owner approval remain pending.
