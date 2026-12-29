@@ -837,13 +837,16 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Reproduce active inherited machinery overriding read-only global protection and silently replacing/clamping original saved pin.
 - [x] Exact pointer/form/clear guards in active and core; genuine local valid ranges, map scopes/CSS mapping and only explicit local clear preserved. No projection/source/owner changes.
 - [x] Root integrated actual map scope/input/atlas/MDIM focused 21/21 passed (2.558s).
-- [ ] Exact cumulative native and approved public/device verification.
+- [x] Corrected three stale source-pin fixtures; exact cumulative native 1053/1053 passed, 0 failed (409.903s).
+- [ ] Approved actual public/device verification.
 
 ### 0.10.55.105 (actual Hovercar exterior context)
 - [x] Actual public .76 physical garage departure, independent motion/boost, pause, explicit repeat return and crew ownership passed; old exterior chart stale walking route and illegible cabin labels reproduced.
 - [x] Current actual hover chart title/legend, exact existing garage berth/range and unchanged physical source layout/ownship/markers/doors; no incorrect cabin labels. Actual crew chart pixel parity and unchanged anchor.
-- [x] Root integrated source multi-body lifetime and existing Earth/Pluto native regression 4/4 passed (12.551s).
-- [ ] Exact cumulative native and approved actual public/device verification.
+- [x] Root integrated actual physical hover map and existing return/outer-world/atlas focused 11/11 passed (19.907s).
+- [x] Corrected obsolete pin/aria fixture, preserved physical assertions; exact cumulative native 1054/1054 passed, 0 failed (475.009s).
+- [ ] Approved actual public/device verification.
+
 
 ### 0.10.55.106 (source-backed Phobos shape observation)
 - [x] Actual official source DSK hash, body/frame, native triangle intersections, scale/original origin, source/derived uncertainty and open-use provenance recorded. No optical/landing/route or live data claim.
