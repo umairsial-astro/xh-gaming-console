@@ -18,7 +18,7 @@ test('Elysium Mons exact native context, no continental override, both charts an
  const store=createMola16Store({fetchImpl:ff}),base=await store.prepareAround(lat,lon,0);assert(base.ok);assert(store.commit(base,{terrainInactive:true}).ok);
  try{
  const worlds=[];for(let x=-16000;x<=16000;x+=500)for(let z=-16000;z<=16000;z+=500){if(Math.max(Math.abs(x),Math.abs(z))<=15400)worlds.push([x,z,expandedGaleHeight(x,z),rawTerrain(x,z)]);}assert(worlds.length>3000);
- const previous=MARS_CTX_GROUND_SITES.filter(r=>r.regional128!==id).map(r=>[r.siteId,r.lat,r.lonEast,regional128RegionAt(r.lat,r.lonEast),expandedGaleHeight(...galeLocalOffset(r.lat,r.lonEast))]);assert.equal(previous.length,6);
+ const previous=MARS_CTX_GROUND_SITES.filter(r=>r.regional128!==id).map(r=>[r.siteId,r.lat,r.lonEast,regional128RegionAt(r.lat,r.lonEast),expandedGaleHeight(...galeLocalOffset(r.lat,r.lonEast))]);assert.equal(previous.length,8);
  const pts=[[lat,lon],[lat,w],[lat,w-.001],[lat,w+.001],[lat,w+.01],[lat,w+.0175],[lat,w+.0349],[lat,w+.0351],[s+.016,lon],[n-.016,lon],[lat,e-.02]];
  const fallbacks=pts.map(([a,b])=>{assert.equal(continentalElevationAt(a,b),null);return activeMola16Elevation(a,b,globalMolaElevation(a,b));});
  const q=await prepareRegional128(id,ff);assert(q.ok);for(let i=0;i<W*H;i++){const y=Math.floor(i/W),x=i%W,la=n-(y+.5)*(n-s)/H,lo=w+(x+.5)*(e-w)/W;assert.equal(q.tile.data[i],source.readInt16LE(2*i));near(sampleRegional128(q.tile,la,lo),source.readInt16LE(2*i),1e-5);}

@@ -1,0 +1,282 @@
+{
+  "id": "mars-utopia-plains-ctx-v299",
+  "name": "Utopia Planitia western lowland plains \u00b7 historical local survey",
+  "sourceEpoch": "USGS CTX controlled product released April 2023; historical MRO stereo optical observations",
+  "credit": "NASA MRO CTX mission; USGS Astrogeology Laura, Adoram-Kershner, Meyer, Wheeler, Bauck, Fergason (2023), DOI 10.5066/P9JKVWR3; NASA MGS MOLA Science Team corroboration",
+  "license": "USGS controlled CTX STAC collection CC0-1.0; NASA MOLA public science archive",
+  "siteReference": "https://planetarynames.wr.usgs.gov/Feature/6260",
+  "separateBroadFeatureMarker": {
+    "name": "Utopia Planitia",
+    "legacyIAUCenterLatLonDeg": [
+      49.67,
+      118.0
+    ],
+    "note": "Broad named-feature reference is NOT local CTX crop center; approximate named extents only."
+  },
+  "regionalGeologyReference": "https://pubs.usgs.gov/publication/70023533",
+  "projection": {
+    "name": "Mars (2015) sphere / ocentric / Equirectangular, clon=0; east-positive; north-up",
+    "radiusM": 3396190,
+    "standardParallelDeg": 0,
+    "centralMeridianDeg": 0,
+    "sourceTransform": [
+      5263331.032765493,
+      23.996581408112203,
+      0.0,
+      2792857.5005795937,
+      0.0,
+      -23.996581408112203
+    ],
+    "sourceShape": [
+      1819,
+      2130
+    ],
+    "cropRowColZeroBased": [
+      1050,
+      623
+    ],
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      5281364.46369369,
+      2764577.5293901335
+    ],
+    "centerLatLonDeg": [
+      46.64009509796535,
+      89.09981297866783
+    ],
+    "cellCenterProjectedBoundsM": [
+      5278292.901273451,
+      2761505.966969895,
+      5284436.026113927,
+      2767649.0918103717
+    ],
+    "outerPixelProjectedBoundsM": [
+      5278280.902982746,
+      2761493.968679191,
+      5284448.024404632,
+      2767661.090101076
+    ],
+    "centerApproxEastScale": 0.6865788918502291,
+    "projectedPostingM": 23.996581408112203,
+    "localApproxSpacingM": [
+      16.47554627137549,
+      23.996581408112203
+    ],
+    "localApproxExtentM": [
+      4217.739845472125,
+      6143.124840476724
+    ],
+    "coordinateNote": "Physical local x\u2248projected X\u00d7cos(center latitude), z south. Constant centre tangent approximation; geographic inverse from corresponding original source pixel coordinates. Source areoid elevation, not radial sphere height."
+  },
+  "datumElevationM": -4573.4287109375,
+  "relativeHeightRangeM": [
+    -19.3916015625,
+    68.48681640625
+  ],
+  "actualElevationRangeM": [
+    -4592.8203125,
+    -4504.94189453125
+  ],
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "opticalStretch": {
+    "sourceIFRange": [
+      0.20392754673957825,
+      0.6697114706039429
+    ],
+    "1to99Percentile": [
+      0.2387576448917389,
+      0.550186243057251
+    ],
+    "output": "grayscale linear percentile stretch; original I/F preserved"
+  },
+  "intersectionErrorRangeM": [
+    0.028115438297390938,
+    5.340025901794434
+  ],
+  "intersectionErrorMeanM": 1.1525858640670776,
+  "sourceQA": {
+    "original": "\t--> Setting number of processing threads to: 4\n\tFound input nodata value for DEM: -32767\nMax difference:       16.8763 meters\nMin difference:       -58.9894 meters\nMean difference:      -25.4074 meters\nStdDev of difference: 7.76757 meters\nMedian difference:    -25.0729 meters\nWriting difference file: aligned/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W-QuadAligned_FINAL_geodiff-diff.csv\n",
+    "meanDifferenceM": -25.4074,
+    "stdDifferenceM": 7.76757,
+    "note": "Full source CTX minus MOLA shot comparison; not local absolute accuracy."
+  },
+  "crosscheckMola128": {
+    "samples": 64,
+    "meanCtxMinusBilinearMolaM": -19.08773434651735,
+    "stdM": 6.1281058815511,
+    "minMaxM": [
+      -29.035277722329738,
+      -6.409475690828003
+    ],
+    "note": "Independent 463m MOLA128 source interpolation; not forced match or hidden offsets."
+  },
+  "sourceResolutionNote": "23.997 m projected CTX posts; effective terrain resolution coarser, around 150\u2013300m features may be incomplete. Published typical stereo vertical precision 3\u20135m, full swath CTX\u2212MOLA mean \u221225.4074m/SD7.76757m. Crop matching/registration uncertain; not landing accuracy. Historical grayscale optical, no live weather.",
+  "sourceAssets": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W_dtm.tif",
+      "sourceSize": 7034685,
+      "first65536SHA256": "6b86471f4e5cc9e29ea0132be5c15b42789bcb7efa67b736d71716eeb6a3c31c",
+      "independentChecks": [
+        [
+          0,
+          0,
+          -4576.68603515625
+        ],
+        [
+          256,
+          0,
+          -4563.478515625
+        ],
+        [
+          0,
+          256,
+          -4507.216796875
+        ],
+        [
+          256,
+          256,
+          -4507.99267578125
+        ],
+        [
+          128,
+          128,
+          -4573.4287109375
+        ]
+      ]
+    },
+    "orthoimage": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W_orthoimage.tif",
+      "sourceSize": 11260178,
+      "first65536SHA256": "967752e81a9cd847abd08a2f3b699895ef48ea29985cd7d10fe8f6b6136dee9c",
+      "independentChecks": [
+        [
+          0,
+          0,
+          0.26326924562454224
+        ],
+        [
+          256,
+          0,
+          0.28135037422180176
+        ],
+        [
+          0,
+          256,
+          0.48032161593437195
+        ],
+        [
+          256,
+          256,
+          0.444609671831131
+        ],
+        [
+          128,
+          128,
+          0.440925270318985
+        ]
+      ]
+    },
+    "intersection_error": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W/D22_035602_2270_XN_47N270W__D22_035945_2270_XN_47N270W_intersection_error.tif",
+      "sourceSize": 12912157,
+      "first65536SHA256": "7aefb1ecc4785fa4d5c3f290f77e329598f4076947f8166f5d45c4f15a9b6e3b",
+      "independentChecks": [
+        [
+          0,
+          0,
+          0.4907212257385254
+        ],
+        [
+          256,
+          0,
+          0.7486210465431213
+        ],
+        [
+          0,
+          256,
+          0.9933456182479858
+        ],
+        [
+          256,
+          256,
+          0.6673633456230164
+        ],
+        [
+          128,
+          128,
+          0.3623734712600708
+        ]
+      ]
+    }
+  },
+  "molaReference": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+    "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+    "sourceTransform": [
+      -10669677.095995119,
+      463.0836,
+      0.0,
+      5334954.318897561,
+      0.0,
+      -463.08359999999993
+    ],
+    "sourceWindowRowCol": [
+      5534,
+      34429
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "boundsDeg": [
+      88.97267111875627,
+      46.51952884640815,
+      89.22267113257622,
+      46.7695288602281
+    ],
+    "rangeM": [
+      -4590,
+      -4477
+    ],
+    "postingM": 463.0836,
+    "note": "Independent true native MOLA128 crop; all valid. Not claimed active game global tier."
+  },
+  "files": {
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "a5467c78d2bbc383539e3d8ca06afb02f19fb8bdfd4bc03f67bb731e1126ef02"
+    },
+    "dem-areoid.f32le": {
+      "bytes": 264196,
+      "sha256": "9922c1004ff00bd73b470658629ccfef54f164e1cb4d87947633f560fe844378"
+    },
+    "optical-if.f32le": {
+      "bytes": 264196,
+      "sha256": "dd41eb85e466965cf4b7ecc96976a025dd60cf021072c1fcc9e18e3701bbb274"
+    },
+    "intersection-error.f32le": {
+      "bytes": 264196,
+      "sha256": "3a3261107564b7799292e74ff91a7383baac44b0223553eb558fb3c8004e4d43"
+    },
+    "valid-mask.u8": {
+      "bytes": 66049,
+      "sha256": "e7d62ac3c5cdc188d28e28ce4438208a7291a2fdb31b7600b7084c1ee1b46f40"
+    },
+    "ortho.png": {
+      "bytes": 33882,
+      "sha256": "43d6d670f05c1da77a979a4a497a4d2b1d139492f3855e71658abe072a93f2d2"
+    },
+    "mola128-reference.i16le": {
+      "bytes": 2048,
+      "sha256": "eef010828e62c3f35a3b18c964b5ea02dbfa6b4995662c6e69c73ead9a13c263"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1012,
+      "sha256": "de3cfd054a41d5ea1ef64dcbeab73ba22947e48b7fc37b5c66017015b00e1416"
+    }
+  }
+}

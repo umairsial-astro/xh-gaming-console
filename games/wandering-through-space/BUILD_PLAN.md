@@ -1187,3 +1187,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native production carrier frame physical hatch/room route and source identity; original compatibility pixels/depth/receivers unchanged; High three-map objects and repeated disposal verified. No actual physical GPU/phone FPS claims.
 - [ ] Full cumulative qualification, owner approval, actual public browser and physical device checks.
 - [x] Final exact focused native 32/32 plus independent source-gate lifecycle fixture.
+
+### 0.10.55.159 (unqualified measured Mars / exact source raster)
+- [x] Two additional independently registered original historical Argyre NW inner margin and Utopia western lowland source terrains with real exact 32² MOLA128 context, truthful low/high relief, exact source centres and separate broad IAU references; prior seven source entries and protected Gale unchanged.
+- [x] Actual native accepted prior approach/manual descent/EVA/explicit E source chapter, bounded real walk/guard/exact return, unavailable/corrupt/stale retry, original parked native source save/restore and reboard/manual lift/ascent. No automatic travel, global high-res claim, source adjustment or invented scenery.
+- [x] Exact verified original source-only Gale HiRISE software raster narrow kernel, actual raw1027 and existing Canvas1024 compatibility source path unchanged resolution, pixel/depth/receiver/counter fallback and actual source proofs. No generalized story/hardware FPS claim.
+- [x] Exact .158 room-only High GPU demand and low/default compatibility unchanged; no held .156 art, no owner/control or save changes.
+- [ ] Full cumulative qualification, owner approval, real public browser and physical device verification.
+- [x] Final exact native combined focused 86/86, all nine real-source marker/route/context tests and 1,323 physical regional floor rays. Independent actual raster native route proofs all 366 paired full frames/472 calls exact, existing High room gate and original story unchanged.
