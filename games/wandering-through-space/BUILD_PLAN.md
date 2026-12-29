@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.132 native-qualified (independent from .129; .130/.131 transfer unavailable; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.133 native-qualified (independent .130 camera recovery; .131 transfer unavailable; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1018,3 +1018,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Version and exact affected-module pins; repeat complete native suite: 1125/1125 zero failures, skips, cancellations (153.415 s), including QA fixtures. Original .129 plus crew/atlas recovery; unavailable earlier .130/.131 source not claimed.
 - [x] Separate low/high source software render audit confirms existing illuminated forward viewport and emergency recovery from front/quarter/full views; 414/138/4 normal visible practical pixels, 778/285/11 emergency difference, zero restored difference.
 - [ ] Recover interrupted .130/.131 work if available, independently qualify any integration. Ordinary candidate browser, actual mobile/GPU and approved public release validation remain pending. Main .81 unchanged.
+
+### 0.10.55.133 (exterior camera resume and forward-window regression, isolated)
+- [x] Actual menu reproduces 50.495 game m / 27.545° unintended exterior camera jump. Separate same-mission transient view hint restores manual orbit and camera-only target; no slot/settings writes or change to game navigation state, and cold/invalid/ground guards.
+- [x] Native actual 844×390 and 667×375 touch layout routes: zero position jump, ~0.00000242° floating comparison, exact camera angles, explicit Mars camera-only target retained, actual Surveyor existing slot remains functional. Not physical handset testing.
+- [x] Permanent low/high source window actual software render checks normal vs hidden 414/138/4 RGB pixels, emergency 778/285/11, exact recovery zero; original geometry/material/section ownership intact.
+- [x] Final exact combined tests + QA 1129/1129 zero failures/skips/cancellations (181.616 s); initial one compatibility-budget exact-source contract corrected by separate hint lifecycle without relaxing assertion. Existing budget path preserved.
+- [ ] Independently recover interrupted .131 Triton source-sharing Options guide. Approved live/browser/device verification remains pending, main .81 unchanged.

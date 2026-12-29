@@ -63,7 +63,20 @@ const beforeMap=snapshot(m);tap('world-map');assert.equal(w.overlay,'map');asser
 rotate('portrait-secondary',390,844);assert.equal(screen(),'pause-menu');assert.equal($('surface-map').hidden,true);assert.deepEqual(snapshot(m),beforeMap);
 rotate('landscape-primary',W,H);tap('resume');w=await readyWorld();m=w.m;assert.deepEqual(snapshot(m),beforeMap);assert.equal(w.overlay,null);assert(!$('mobile-command-rail').hidden);
 let beforeView=snapshot(m);tap('mobile-view-control');if(w.settings.camera!=='third-person'){await wait(()=>w._carrierView?.hover);tap('mobile-view-control');}
-assert.equal(w.settings.camera,'third-person');assert.deepEqual(snapshot(m),beforeView);assert.equal($('mobile-view-control').getAttribute('aria-label'),'Switch to Astra cockpit view without interrupting flight');tap('mobile-view-control');assert.equal(w.settings.camera,'first-person');assert.deepEqual(snapshot(m),beforeView);
+assert.equal(w.settings.camera,'third-person');assert.deepEqual(snapshot(m),beforeView);assert.equal($('mobile-view-control').getAttribute('aria-label'),'Switch to Astra cockpit view without interrupting flight');
+// Actual exterior orbit input and ordinary menu Pause/Resume, not a seeded camera state.
+w.look(156,37);w.cameraFrame();assert.equal(w._stationExteriorMode,'orbit');const viewPos=w.camera.position.clone(),viewRot=w.camera.quaternion.clone(),viewYaw=m.astraFlight.cameraYaw,viewElev=m.astraFlight.cameraElevation;
+const beforeExterior=JSON.stringify(snapshot(m)),oldWorld=w;tap('world-pause');assert.equal(screen(),'pause-menu');tap('resume');w=await readyWorld();m=w.m;w.cameraFrame();
+const cameraJump=w.camera.position.distanceTo(viewPos),rotationJump=w.camera.quaternion.angleTo(viewRot);console.log('native actual exterior resume delta game metres/degrees',cameraJump*1000,rotationJump*180/Math.PI);
+assert.notEqual(w,oldWorld);assert.equal(JSON.stringify(snapshot(m)),beforeExterior);assert.equal(w._stationExteriorMode,'orbit');assert.equal(m.astraFlight.cameraYaw,viewYaw);assert.equal(m.astraFlight.cameraElevation,viewElev);assert(cameraJump<1e-9);assert(rotationJump<1e-7);assert.deepEqual(mem,initialBytes);
+// An explicit camera-only reference must remain distinct from the game's
+// navigation target across the same-session rebuild.
+const {faceStationTarget}=await import('../src/astra-target-view-v190.mjs');
+const target=faceStationTarget(w,Date.now(),'mars');assert(target);w.cameraFrame();assert.equal(w._stationViewTarget,'mars');assert.equal(w._stationExteriorMode,'target');
+const referenceTarget=m.astraNavigation.target,referencePose=JSON.stringify(snapshot(m));tap('world-pause');tap('resume');w=await readyWorld();m=w.m;w.cameraFrame();
+assert.equal(w._stationExteriorMode,'target');assert.equal(w._stationViewTarget,'mars');assert.equal(w._stationCameraRelative,false);assert.equal(m.astraNavigation.target,referenceTarget);assert.equal(JSON.stringify(snapshot(m)),referencePose);assert.deepEqual(mem,initialBytes);
+
+tap('mobile-view-control');assert.equal(w.settings.camera,'first-person');assert.deepEqual(snapshot(m),beforeView);
 tap('world-map');assert.equal(w.overlay,'map');tap('map-close');assert.equal(w.overlay,null);assert.deepEqual(snapshot(m),beforeView);
 assert.deepEqual(mem,initialBytes);tap('world-pause');assert.equal(screen(),'pause-menu');tap('pause-quit');tap('exit-link');assert.equal(screen(),'menu');assert.deepEqual(mem,initialBytes);
 

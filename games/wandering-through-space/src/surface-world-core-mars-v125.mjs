@@ -41,8 +41,8 @@ const $=id=>document.getElementById(id),bound=(x,a,b)=>Math.max(a,Math.min(b,x))
 const labels={recover:'Recover habitat kit',deploy:'Deploy habitat',refill:'Refill oxygen',inspect:'Inspect Surveyor',rover:'Board rover','rover-exit':'Exit rover','ship-enter':'Enter Surveyor','hab-enter':'Enter habitat','cabin-exit':'Cycle airlock / exit','oxygen':'Refill suit oxygen','ship-oxygen':'Refill emergency oxygen','water':'Drink water ration','food':'Eat meal ration','rest':'Rest one hour','science':'Read surface survey','diagnostics':'Inspect flight systems','ship-locker':'Apply service pack',pilot:'Take pilot seat','repair-equipment':'Patch suit / helmet','pilot-cancel':'Cancel launch preparation','ship-access-open':'Open hatch / deploy stairs','ship-access-wait':'Deploying stairs','ship-climb':'Walk up stairs','cabin-access-open':'Open hatch / deploy stairs','flight-land':'Land / return to cabin'};
 const place=(o,x,z,y=0)=>{o.position.set(x,terrainHeight(x,z)+y,z);return o;};
 export class SurfaceWorld{
- constructor(root,mission,settings,{onPause,onNotice,resumeInMemory=false,onRetry,compatibilityResume=null}){
-  this._resumeInMemory=resumeInMemory===true;this.root=root;this.m=ensureSurface(mission);restoreLocalSpace(this.m,transitOptions);normalizeTravel(this.m);this.spaceView=null;this.settings=settings;this.onPause=onPause;this.onNotice=onNotice;this.onRetry=onRetry;this.stage=new RenderStage($('world-host'),settings.quality);if(resumeInMemory&&compatibilityResume)this.stage.prepareCompatibilityResume(compatibilityResume);
+ constructor(root,mission,settings,{onPause,onNotice,resumeInMemory=false,onRetry,compatibilityResume=null,stationViewResume=null}){
+  this._resumeInMemory=resumeInMemory===true;this.root=root;this.m=ensureSurface(mission);restoreLocalSpace(this.m,transitOptions);normalizeTravel(this.m);this.spaceView=null;this.settings=settings;this.onPause=onPause;this.onNotice=onNotice;this.onRetry=onRetry;this.restoreStationExteriorResume(stationViewResume);this.stage=new RenderStage($('world-host'),settings.quality);if(resumeInMemory&&compatibilityResume)this.stage.prepareCompatibilityResume(compatibilityResume);
   this.scene=new T.Scene();this.cabinScene=null;this.camera=new T.PerspectiveCamera(69,1,.08,190);configureSurfaceLighting(this.scene,this.stage);this.audio=new SurfaceAudio(settings,this.m);this.radar=new Radar();this.mapMode='local';this.stage.host.dataset.audioState=this.audio.enabled?'awaiting-gesture':'muted';
   const scene=this.scene;this.software=this.stage.mode!=='webgl2';this.landscape=buildLandscape(scene,settings.quality,this.software,{onlineCTX:settings.onlineCTX===true,deferUntilGround:isLocalSpace(this.m)&&!!this.m.carrierVisit});this.trackLayer=makeTrackLayer(scene);this.bodyYaw=this.m.player.bodyYawRad;this.eyeM=STANCES[this.m.player.stance].eyeM;this.centreM=STANCES[this.m.player.stance].centreM;this.gestureUntil=0;this.gesture="none";this.motionDX=0;this.motionDZ=0;this.frameDt=.033;
   const q=shipSite(this.m),ship=this.ship=placeSurveyorLevel(makeSurveyor103(this.software),terrainHeight,q.x,q.z,q.yaw);scene.add(ship);this.flightFX=makeFlightEffects(ship,scene,this.software);ship.userData.materialsReady?.then(()=>{if(!this.disposed&&this.spaceView)attachTravelOrbitModel(this.spaceView,this.ship);});this.atmoFX=makeAtmosphericFlow(scene,this.software,settings.quality);this.lastDamageNotice='';
@@ -87,6 +87,21 @@ export class SurfaceWorld{
   const start=()=>{if(this.disposed)return false;this._inputLoading=false;this.bind();$('world-host').focus({preventScroll:true});this.updateHUD();this.cameraFrame();this.stage.draw(this.activeScene(),this.camera,performance.now()+35);this.raf=requestAnimationFrame(t=>this.frame(t));return true;};
   if(browser){const gate=showSourceGate(this);if(this._deferredMarsRover)gate.caption.textContent='Loading original Surveyor and astronaut. The separate Mars rover and handheld scanner are deferred until local dispatch.';if(scanner)required.push(scanner);this.sourceModelsReady=startWithSourceModels(this,gate,required,start);}
   else{this.sourceModelsReady=Promise.resolve(true);start();}
+ }
+ // Only a disposable same-mission presentation hint; never serialized into a
+ // slot or applied on a cold Continue. Mission camera angles remain authoritative.
+ captureStationExteriorResume(){
+  if(!this.activeAstra?.()||!this._astraPilotVisual?.root||this.m?.astraGroundChapter)return null;
+  const mode=this._stationExteriorMode,tracking=mode==='target';
+  if(!['target','orbit','chase'].includes(mode)||this._stationExteriorTracking!==tracking||this._stationCameraRelative!==!tracking)return null;
+  return {mode,tracking,relative:!tracking,target:tracking?this._stationViewTarget??null:null,contact:tracking?this._stationLocalViewId??null:null};
+ }
+ restoreStationExteriorResume(hint){
+  if(!this._resumeInMemory||!this.m?.astraFlight?.active||this.m?.vehicleControl?.owner!=='astra-pilot'||this.m?.vehicleControl?.bridgeAuthorized!==true||this.m?.astraGroundChapter||!hint||!['target','orbit','chase'].includes(hint.mode))return false;
+  const tracking=hint.mode==='target';if(hint.tracking!==tracking||hint.relative!==!tracking)return false;
+  this._stationExteriorMode=hint.mode;this._stationExteriorTracking=tracking;this._stationCameraRelative=!tracking;
+  this._stationViewTarget=tracking&&typeof hint.target==='string'?hint.target:null;
+  this._stationLocalViewId=tracking&&typeof hint.contact==='string'?hint.contact:null;return true;
  }
  // Only the exact existing source loader is used, including the normal
  // pose and fitted cabin. A pending promise is not a ready rover.
