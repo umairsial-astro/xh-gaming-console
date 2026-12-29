@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.116 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.117 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -928,4 +928,12 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual source test root 20/20 native (8.000s), original 32 tile inputs independently reproduced all three exact source asset SHA.
 - [x] Permanent native actual mobile portrait/landscape touch, Astra and Surveyor boost/rotation/pause/map/inventory/view. Root 844×390 1/1 (10.214s), 667×375 1/1 (14.691s), no real user saves. Physical device unverified.
 - [x] Exact independently run cumulative native 1083/1083 passed, 0 failed (533.410s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.117 (original Astra room fixture danger/emergency)
+- [x] Original authored source garage, berth, dressing and service lights omitted from existing warning color path. Native original failures reproduced in both low/high; preserve full original source labels/geometry and normal exact material values.
+- [x] Existing real clearance/energy/oxygen state and clock; authentic lazy source fixtures update immediately, same paused clock and reduced motion, normal restoration, original collision/room/nav lights/owner untouched, source disposal once.
+- [x] Native actual paired RGB source images from five source views, same depth/counters and no requests, bounded native timing, no physical GPU/FPS claim.
+- [x] Root new source tests2/2 (9.162s), inherited original room/lighting/service17/17 (9.348s). Exact original reproduced both failures, no speculative recoloring.
+- [x] Exact independently run cumulative native 1085/1085 passed, 0 failed (529.696s).
 - [ ] Approved actual public/device verification.
