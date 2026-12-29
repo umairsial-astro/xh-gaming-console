@@ -824,3 +824,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated focused actual remote-source and HAB/surface menu regression 2/2 passed.
 - [x] Stale exact footer fixture corrected, current header/footer and original source pins preserved; exact cumulative native 1050/1050 passed, 0 failed (395.664s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.103 (source-derived rover tire marks)
+- [x] Actual ordinary rover full physical journey, steering/reverse/brake/exit/return. Real rear hatch/roof diagnostics; no false geometry or camera correction.
+- [x] Original Lezalit tire radial source mask, warm translucent regolith tread with actual source geometry/indices/contact and save fields unchanged; honest illustrative visual art and source credits.
+- [x] Actual source wheel steer/roll including reverse and exact retained path restore/disposal; one lazy 32KiB map, same triangles. Native visual comparison and +0.86ms median matched software renderer cost, not device FPS.
+- [x] Root integrated focused 13/13 passed (5.280s).
+- [x] Exact cumulative native 1052/1052 passed, 0 failed (395.267s).
+- [ ] Approved actual public/device verification.
