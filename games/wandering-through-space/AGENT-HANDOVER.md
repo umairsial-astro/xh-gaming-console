@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .128 latest qualified; .129 dated Triton orientation cumulative active.
-- Last heartbeat (UTC): 2026-12-29T03:33:34.957Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .129 latest qualified; .131 combined exterior resume and Triton guide tests.
+- Last heartbeat (UTC): 2026-12-29T03:42:46.857Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T04:03:34.957Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T04:12:46.857Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -252,3 +252,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:33:34.957Z: 03:30 scheduled check. Main exact .81 unchanged, no new release approval. Exact .128 branch `wts-triton-orbit-055128` commit `0f803dd298ae77f232643312a520a0bcf73a2352` tree `cbdda60b0ba315cd1b79d1831e152c5d72486ed5`; native1122/1122 zero failures (418.371s), .127→.128 1ahead0behind18 game-only, actual historical source map and opaque hull preserved. .129 complete nominal IAU_TRITON PCK00011 nine-harmonic retrograde model at existing frozen center epoch, six independent CSPICE dates reproduced exactly and root99 held matrix max error3.604e−12, ET1.1921e−7s. Actual native source map geography and original source hull8065 exact occlusion, source backdrop12711, frozen quaternion with wall time unchanged, actual center/owner/route/anchor preserved. Focused root5/5, agent5/5; exact full .129 underway. Source-author geographic registration independently confirmed. No measured live attitude or hardware FPS claims. Costly source wall panels held. No production or unrelated site change.
+
+
+- 2026-12-29T03:42:46.857Z: exact .129 branch `wts-triton-orientation-055129` commit `ad5c306be68cc5c3c389b379ab873159ac4245c6` tree `4733e4884f7fab4303397050fd043d0807ae1920`, native1123/1123 zero failures (481.070s), .128→.129 1ahead0behind14 game-only. Complete nominal IAU model and 99 independent date matrices, actual source geographic rendering; 2024 Bland comparison historical map feature displacement ~0.7° (not uniform correction/global uncertainty), source documentation recorded. .130 actual ordinary exterior pause/Resume camera reset48.06m/30.689° reproduced, now 0/0 after exact same-mission transient preset restores; actual manual boost0.3081735game km, Mars camera bearing10.5348° and range changed, explicit Mars camera target while real Earth game course continued; cold Continue neutral and exact slot bytes. .131 actual Options Triton guide shared exact source atlas with outer controller, no extra image/request, explicit registration caveat, source view/rotate/reset/native portrait and landscape, last owner release once, actual source lifecycle retained. Root combined focused13/13 (9.956s), original registry fingerprint intact now50. Exact combined native suite underway. Main .81 still exact, .121 picker outstanding, no substituted approval. No unrelated changes or physical-device FPS claim.
