@@ -1,0 +1,62 @@
+{
+  "gale-context-modulation.webp": {
+    "source": "mars-gale-context/ortho.webp",
+    "sourceSha256": "44519594ca79f780e707602c20852a90c279144d3b8ac42b26ca4716982fa331",
+    "oldMacroSha256": "4f0bdf7122dbd8ed3655746c62de5773d7dede912572fb9b1e4d39bb05acd68a",
+    "grid": [
+      768,
+      768
+    ],
+    "boundsRelativeM": [
+      -772.0,
+      -768.0,
+      764.0,
+      768.0
+    ],
+    "sourcePostingM": 2.0,
+    "bytes": 498852,
+    "sha256": "d5712c6e4dcc8d475b1a2dd99e8e4b28e91282492bd9989f4c8cfd8dd3fd445e",
+    "decodedSHA256": "86964495254dbc6fc64706f087e3d98109ad39614d986c6e1356f85c2fbe2b08",
+    "meanAbsGain": 0.0659197101180633
+  },
+  "gale-local-modulation-low.webp": {
+    "source": "mars-gale-local/ortho.webp",
+    "sourceSha256": "31834669431e0083094545fc37efaf41dafd7b95f8188ec54f918b76babd9a21",
+    "oldMacroSha256": "087648f75c2bff369a7a0cd80962d7609933b4455924ff006c34486a748ad762",
+    "grid": [
+      512,
+      512
+    ],
+    "boundsRelativeM": [
+      -128.0,
+      -128.0,
+      128.0,
+      128.0
+    ],
+    "sourcePostingM": 0.5,
+    "bytes": 203456,
+    "sha256": "b180bd7cde4e6bb74c9d28a3ef895f12909779006927709cf318daa7dcdd927b",
+    "decodedSHA256": "707312e61656bfc87eb01dae0224450dd47f947bcc7d43c0cfe7a4690204a45d",
+    "meanAbsGain": 0.044943765200918154
+  },
+  "gale-local-modulation-high.webp": {
+    "source": "mars-gale-local/ortho-high.webp",
+    "sourceSha256": "9d6e833cb2b5077c835b7fd049df858e627963011b38f008093f69582ceda516",
+    "oldMacroSha256": "087648f75c2bff369a7a0cd80962d7609933b4455924ff006c34486a748ad762",
+    "grid": [
+      1024,
+      1024
+    ],
+    "boundsRelativeM": [
+      -128.0,
+      -128.0,
+      128.0,
+      128.0
+    ],
+    "sourcePostingM": 0.25,
+    "bytes": 655968,
+    "sha256": "57928ba42f78dcbb842803a80364a0278dc2f39b6ebf9b1a94cc66860f145696",
+    "decodedSHA256": "eec9bdafae976dafc679b09424c648dafb134ad24e15e73981e38c5807577ac7",
+    "meanAbsGain": 0.04481058046295965
+  }
+}
