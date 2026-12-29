@@ -28,7 +28,7 @@ class Base{
 }
 const ctx=vm.createContext({document:doc,console});
 const modules=new Map;
-const actual=new Set(['survey-solar-clock-v175.mjs','planet-solar-time-v147.mjs','astra-pilot-hud-v152.mjs','planet-survey-map-raster-v172.mjs','planet-surface-map-ui-v169.mjs','planet-surface-v168.mjs','mars-olympus-ground-entry-v287.mjs','europa-fom-map-v212.mjs','surface-world-mobile-controls-v149.mjs','map-atlas-bridge-v135.mjs']);
+const actual=new Set(['survey-solar-clock-v175.mjs','planet-solar-time-v147.mjs','astra-pilot-hud-v152.mjs','planet-survey-map-raster-v172.mjs','planet-surface-map-ui-v169.mjs','planet-surface-v168.mjs','mars-olympus-ground-entry-v287.mjs','mars-ctx-ground-sites-v289.mjs','europa-fom-map-v212.mjs','surface-world-mobile-controls-v149.mjs','map-atlas-bridge-v135.mjs']);
 function module(name,importer=null){
  if(modules.has(name))return modules.get(name);
  let m;if(actual.has(name)){const text=load(resolve(name==='map-atlas-bridge-v135.mjs'?source:stage,'src',name));m=new vm.SourceTextModule(text,{context:ctx,identifier:name});}
@@ -41,7 +41,7 @@ async function boot(){const top=module('surface-world-mobile-controls-v149.mjs')
 const canvas={width:320,height:320,getContext(){return this.ctx;},ctx:{marks:[],fillRect(){},beginPath(){},arc(x,z,r){this.marks.push([this.fillStyle,x,z,r]);},fill(){}}};
 if(typeof vm.SourceTextModule!=='function'){test('run exact survey map VM regression with Node VM modules enabled',()=>{const r=spawnSync(process.execPath,['--experimental-vm-modules','--test',fileURLToPath(import.meta.url)],{encoding:'utf8'});assert.equal(r.status,0,r.stdout+'\n'+r.stderr);});}else test('exact active survey map and current atlas bridge: Earth, Moon, inactive carrier; atlas header stable while minimap paints',async()=>{
  const html=load(resolve(source,'index.html'));
- assert.match(html,/<script type="module" src="src\/menu-v142\.mjs(?:\?rev=0\.10\.55\.\d+)?"/);assert.match(html,/"\.\/src\/surface-world-mobile-controls-v149.mjs": "\.\/src\/surface-world-mobile-controls-v149.mjs\?rev=0\.10\.55\.147"/);assert.match(html,/"\.\/src\/map-atlas-bridge-v135.mjs":/);
+ assert.match(html,/<script type="module" src="src\/menu-v142\.mjs(?:\?rev=0\.10\.55\.\d+)?"/);assert.match(html,/"\.\/src\/surface-world-mobile-controls-v149.mjs": "\.\/src\/surface-world-mobile-controls-v149.mjs\?rev=0\.10\.55\.148"/);assert.match(html,/"\.\/src\/map-atlas-bridge-v135.mjs":/);
  const [World,install]=await boot();const w=new World();w.m={carrierVisit:{mode:'carrier'},anchor:[1,2,3]};w.root={dataset:{}};w._carrierView={deck:true,scene:{add(){}}};w.settings={camera:'first-person'};w.syncAstraGameControls=()=>{};w.syncMobileCommands=()=>{};w.updateHUD();assert.equal(w.root.dataset.bridgeView,'pilot');assert.match(nodes['world-host'].getAttribute('aria-label'),/Astra manual pilot/);assert.equal(nodes['flight-telemetry'].hidden,false);
  const before=JSON.stringify(w.m);
  w.planetSurface={active:true,profile:{name:'Earth'},field:{size:{x:100,z:100},bounds:{min:{x:-50,z:-50}},resolution:2,grid:[1,2,3,4]},position:{x:8,z:0},anchor:{x:0,z:0},measured:true};

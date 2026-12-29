@@ -1,5 +1,5 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
-import {MARS_GEOLOGY,geologyRecord,geologyCoordinates,projectGeologyRecord,geologySourceSample,chartGeologyMarkers,drawGeologyChart,installGeologyReferencePanel} from '../src/mars-geology-landmarks-v150.mjs';
+import {MARS_GEOLOGY,MARS_CTX_REFERENCES,geologyRecord,geologyCoordinates,projectGeologyRecord,geologySourceSample,chartGeologyMarkers,drawGeologyChart,installGeologyReferencePanel} from '../src/mars-geology-landmarks-v150.mjs';
 import {makeGroundFrame,activateGroundFrame,groundCoordinates} from '../src/mars-ground-frame-v134.mjs';
 import {beginGeodesic} from '../src/mars-geodesic-flight-v133.mjs';import {galeLocalOffset} from '../src/gale-measured-terrain-v118.mjs';
 import {createMola16Store} from '../src/mars-mola16-v144.mjs';
@@ -23,8 +23,8 @@ test('large projected map scopes and global marker layer use distinct geometry w
 });
 class Element{constructor(tag){this.tagName=tag;this.children=[];this.events={};this.style={};this.attrs={};this.hidden=false;this.open=false;this.textContent='';this.value='';}append(...a){this.children.push(...a);}setAttribute(k,v){this.attrs[k]=v;}addEventListener(k,v){this.events[k]=v;}remove(){this.removed=true;}find(id){if(this.id===id)return this;for(const x of this.children){const r=x.find(id);if(r)return r;}return null;}}
 test('actual reference panel native details and accessible select keep map display state separate',()=>{
- const host=new Element('host'),doc={createElement:t=>new Element(t)};let changes=0;const panel=installGeologyReferencePanel({host,doc,onChange:()=>changes++});assert.equal(panel.state.enabled,false);assert.equal(panel.element.tagName,'details');const select=panel.element.find('mars-geology-select');assert.equal(select.children.length,9);assert.equal(select.attrs['aria-label'],'Select geology reference, not waypoint');assert.match(select.style.cssText,/width:100%;max-width:100%/);
- panel.element.open=true;panel.element.events.toggle();assert(panel.state.enabled);select.value='olympus';select.events.change();assert.equal(panel.state.selectedId,'olympus');const info=panel.element.children.at(-1);assert.match(info.children[0].textContent,/18.65° N.*226.20° E/);assert.match(info.children[1].textContent,/not loaded/);assert.match(info.children[2].href,/4453/);assert(!info.children[2].hidden);panel.show(false);assert.equal(panel.state.enabled,false);assert.equal(changes,2);panel.destroy();assert(panel.element.removed);
+ const host=new Element('host'),doc={createElement:t=>new Element(t)};let changes=0;const panel=installGeologyReferencePanel({host,doc,onChange:()=>changes++});assert.equal(panel.state.enabled,false);assert.equal(panel.element.tagName,'details');const select=panel.element.find('mars-geology-select');assert.equal(select.children.length,11);assert.deepEqual(select.children.slice(1,9).map(x=>x.value),MARS_GEOLOGY.map(x=>x.id));assert.deepEqual(select.children.slice(9).map(x=>x.value),MARS_CTX_REFERENCES.map(x=>x.id));assert.equal(select.attrs['aria-label'],'Select geology reference, not waypoint');assert.match(select.style.cssText,/width:100%;max-width:100%/);
+ panel.element.open=true;panel.element.events.toggle();assert(panel.state.enabled);select.value='olympus';select.events.change();assert.equal(panel.state.selectedId,'olympus');const info=panel.element.children.at(-1);assert.match(info.children[0].textContent,/18.65° N.*226.20° E/);assert.match(info.children[1].textContent,/not loaded/);assert.match(info.children[2].href,/4453/);assert(!info.children[2].hidden);select.value='mars-melas-ctx';select.events.change();assert.equal(panel.state.selectedId,'mars-melas-ctx');assert.match(info.children[0].textContent,/11.9999° S.*289.0202° E/);assert.match(info.children[0].textContent,/Source crop centre/);assert.match(info.children[2].href,/10.5066\/P9JKVWR3/);panel.show(false);assert.equal(panel.state.enabled,false);assert.equal(changes,3);panel.destroy();assert(panel.element.removed);
 });
 test('all eight catalogue centres reproduce independently sampled original PDS raster values when their exact source tile is prepared',async()=>{
  const expected=[20037.84,17940.59,-4710.116,-6041.13,-2695.5844,-4929.4004,-451.8052,-2645.7172];const s=createMola16Store({fetchImpl:async u=>new Response(await readFile(new URL(u)))});
@@ -38,4 +38,13 @@ test('active world panel hook redraws large map only; no mission mutation and sc
  const m={markers:[{x:3,z:4}],manualSpace:{positionM:[1,2,3]}};const before=JSON.stringify(m),calls=[],world={m,atlasBridge:{active:false},map:(c,large)=>calls.push([c,large])};
  SurfaceWorld.prototype.updateGeologyPanel.call(world,true);const p=world._geologyPanel;assert(!p.state.enabled);p.element.open=true;p.element.events.toggle();const sel=p.element.find('mars-geology-select');sel.value='valles';sel.events.change();assert.equal(calls.length,2);assert(calls.every(c=>c[0]===canvas&&c[1]));assert.equal(JSON.stringify(m),before);
  SurfaceWorld.prototype.updateGeologyPanel.call(world,false);assert(!p.state.enabled);p.destroy();globalThis.document=oldDoc;
+});
+
+test('registered CTX source crop markers are actual projected centres, distinct from IAU landmarks, and never mutate saved waypoint',()=>{
+ for(const rec of MARS_CTX_REFERENCES){
+  activateGroundFrame(frame(rec.lat,rec.lon));const p=projectGeologyRecord(rec),m={player:{positionM:[p.x,0,p.z],yawRad:0},surface:{},markers:[{id:'local-waypoint',worldId:'mars',x:44,z:77}],worldId:'mars'};
+  const before=JSON.stringify(m),site=chartGeologyMarkers(m,'local',540,360).find(x=>x.id===rec.id);assert(site?.sourceCrop);assert(Math.abs(site.px-270)<.002);assert(Math.abs(site.py-180)<.002);
+  const global=mapFixture();drawMarsContextMap(global.canvas,m,{geology:{enabled:true,selectedId:rec.id}});assert(global.labels.includes(rec.name));assert.equal(JSON.stringify(m),before);
+ }
+ assert(Math.abs(geologyRecord('mars-melas-ctx').lat+11.99992264596742)<1e-12);assert(Math.abs(geologyRecord('mars-melas-ctx').lon+70.97983651688145)<1e-12);activateGroundFrame(null);
 });

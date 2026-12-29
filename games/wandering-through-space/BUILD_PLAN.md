@@ -1117,3 +1117,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Cumulative native runtime 1166/1171 initial; 5 stale test expectations corrected and all pass on focused reruns, no production runtime modifications during corrections. The result is combined, not a single clean cumulative run.
 - [ ] Exact owner approved release then real deployed browser FPP/TPP and manual/origin/target/terrain routes; hardware GPU and physical phone FPS not represented by native checks.
 - [ ] .148 independent Melas CTX, original cabin source PBR, measured angular movement presentation and optional Syrtis/Elysium optical coverage integration; do not conflate future WIP with this .147.
+
+### 0.10.55.148 (unqualified combined candidate)
+- [x] Actual registered Melas CTX chapter, exact source marker, source-ground ownership/return and original MOLA saved state; preserve .147 Olympus and coarse global/regional source fallback.
+- [x] Integrate original source-fit cockpit surround art and guarded accepted-heading motion history; preserve .147 seated head, real source warning trim, source camera, original controls and route.
+- [x] Selectively load bounded source optical Syrtis/Elysium regions with actual native texture/coordinate proof; preserve existing MOLA physics/collision and online-CTX precedence.
+- [x] Focused combined native tests 37/37 plus independent actual source sky/optical route probes. Dedicated opaque source kernel confirmed; detailed CPU material finish adds measured raster cost. No automatic user-settings changes.
+- [ ] Exact cumulative qualification, owner approval then actual public PC/mobile browser, physical-device GPU/mobile performance and further geographically measured surface detail; do not confuse this WIP with approved .147.

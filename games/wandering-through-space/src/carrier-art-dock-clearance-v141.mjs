@@ -1,3 +1,4 @@
+import {requestCockpitSurroundWhenVisible} from './astra-cockpit-surround-pbr-v288.mjs';
 import {requestBodyPBR,releaseBodyPBR} from './station-body-pbr-v275.mjs';
 import {parkedHovercarOccludedFromBridge,dockedSurveyorOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
 import {requestNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
@@ -133,7 +134,7 @@ export function frameCarrierView(view,w,t,input){
   a.stairs.visible=s.stairs>.002;
  }if(o.name==='Surface-anchored retractable fictional landing pads'&&inside)o.visible=false;});
  for(const [id,value]of Object.entries(s.doorProgress))setAstraDoor(view.deck,id,value);const crewSource=view.deck.userData.astra;if(crewSource.deferCrewRooms&&!crewSource.sleepChamber&&!crewSource.crewRoomsPending&&s.mode==='carrier'&&s.x<9.6&&performance.now()>=(crewSource.crewRoomsRetryAt||0))requestAstraCrewRooms(view.deck);if(nearCrewServices(s)&&!crewSource.crewServices&&!crewSource.crewServicesPending&&performance.now()>=(crewSource.crewServicesRetryAt||0))requestAstraCrewServices(view.deck);applyServiceDoors(crewSource.crewServices,s.crewServices?.progress);crewSource.crewServiceProgress=s.crewServices?.progress;w.stage.host.dataset.astraCrewServices=crewSource.crewServicesStatus;setAstraOuterDoors(view.deck,s);w.stage.host.dataset.astraOuterDock=(s.outerDoorProgress?.dock||0).toFixed(3);w.stage.host.dataset.astraOuterGarage=(s.outerDoorProgress?.garage||0).toFixed(3);
- if(s.mode==='carrier'&&s.x>=10.5)requestCockpitPanelWhenVisible(w,view.deck,{near:true});
+ if(s.mode==='carrier'&&s.x>=10.5){requestCockpitSurroundWhenVisible(w,view.deck,{near:true});requestCockpitPanelWhenVisible(w,view.deck,{near:true});}
  if(s.mode==='carrier'&&(s.x>4.2||view.deck.userData.bridgeConsole)){syncAstraBridgeConsole(view.deck,m,{near:s.x>4.2,isDisposed:()=>view.disposed||w.disposed});w.stage.host.dataset.astraBridgeSource=view.deck.userData.bridgeSourceState||'not loaded';}
  if(!view.hover){
   if(hover||s.mode==='carrier'&&(s.x>=-36&&s.x<=-25&&s.z>4||view.hoverDeferred&&(s.doors?.Hatch_3===true||s.x<7.4)))requestCarrierHovercar(view);
