@@ -1,10 +1,11 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {gameAtmosphereWarning} from './astra-game-warning-v157.mjs';
+import {astraGroundChapter} from './astra-ground-chapter-v226.mjs';
 export const LIGHT_ART='Astra source-mounted decorative light tubes and marker rings';
 export function astraLightingState(m,{now=Date.now(),reducedMotion=false}={}){
  const q=m?.astraFlight,f=m?.astraNavigation,p=m?.player,aboard=!!m?.carrierVisit;
  const depleted=aboard&&((Number.isFinite(q?.energyPercent)&&q.energyPercent<=0)||(Number.isFinite(p?.healthPercent)&&p.healthPercent<=0)||(Number.isFinite(p?.oxygenPercent)&&p.oxygenPercent<=0));
- const danger=aboard&&f?.phase==='Clearance hold'&&!!f.clearanceBody,caution=aboard&&!!gameAtmosphereWarning(m,now);
+ const danger=aboard&&!astraGroundChapter(m)&&f?.phase==='Clearance hold'&&!!f.clearanceBody,caution=aboard&&!!gameAtmosphereWarning(m,now);
  const mode=depleted?'emergency':danger?'danger':caution?'caution':'normal',clock=Number.isFinite(m?.elapsedSimulationSeconds)?Math.max(0,m.elapsedSimulationSeconds)/30:0;
  const pulse=reducedMotion||mode==='normal'||mode==='caution'?1:.60+.40*Math.cos(clock*Math.PI*2/1.4);return{mode,pulse,color:mode==='emergency'?0xff221a:mode==='danger'?0xff9a26:mode==='caution'?0xffca8c:0xffe8bd};
 }

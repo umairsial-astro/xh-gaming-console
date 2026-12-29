@@ -19,3 +19,20 @@ test('legacy and fresh same Mars local guard preserved, actual route/non-Mars an
  const high=mission();high.astraFlight.positionM[1]=127000;assert.equal(gameAtmosphereWarning(high,now),null);
  const inactive=mission();inactive.vehicleControl.owner='crew';assert.equal(gameAtmosphereWarning(inactive,now),null);
 });
+
+import {makeMission} from '../src/state-mars-v119.mjs';
+import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
+import {authorizeBridgePilot,syncVehicleOwner} from '../src/vehicle-control-owner-v127.mjs';
+import {beginAstraPilot} from '../src/astra-pilot-state-v127.mjs';
+import {astraLightingState} from '../src/astra-station-lighting-v225.mjs';
+import {stationFlight} from '../src/station-world-v168.mjs';
+test('actual optional Gale ground chapter never displays legacy orbital warning or clearance, but real resource emergency and recovery still apply',()=>{
+ const m=initializeAstraStart({...makeMission(),pendingAstraStart:true,pendingAstraGroundStart:true});
+ assert(authorizeBridgePilot(m));assert(beginAstraPilot(m));assert.equal(syncVehicleOwner(m).owner,'astra-pilot');assert.equal(m.startMode,'astra-ground-inspection');const f=stationFlight(m);
+ assert(m.astraFlight.atmosphereWarning,'legacy old staging pose deliberately retained');assert.equal(m.astraGroundChapter.liftM,0);
+ const before=JSON.stringify(m);assert.equal(localMarsGuardContext(m,now),false);assert.equal(gameAtmosphereWarning(m,now),null);assert.equal(astraLightingState(m,{now}).mode,'normal');assert.equal(JSON.stringify(m),before);
+ f.phase='Clearance hold';f.clearanceBody='mars';const stale=JSON.stringify(m);assert.equal(astraLightingState(m,{now}).mode,'normal');assert.equal(JSON.stringify(m),stale);
+ m.astraFlight.energyPercent=0;assert.equal(astraLightingState(m,{now,reducedMotion:true}).mode,'emergency');m.astraFlight.energyPercent=100;m.player.oxygenPercent=0;assert.equal(astraLightingState(m,{now}).mode,'emergency');m.player.oxygenPercent=100;assert.equal(astraLightingState(m,{now}).mode,'normal');
+ const old=structuredClone(m);delete old.astraGroundChapter;assert.equal(astraLightingState(old,{now}).mode,'danger');f.phase='Manual station flight';delete f.clearanceBody;
+ const previous=structuredClone(m);delete previous.astraGroundChapter;delete previous.astraNavigation;assert(gameAtmosphereWarning(previous,now)?.active);assert.equal(astraLightingState(previous,{now}).mode,'caution');
+});

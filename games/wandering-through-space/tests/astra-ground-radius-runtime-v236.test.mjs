@@ -53,10 +53,39 @@ const key=(code,down)=>document.fire(down?'keydown':'keyup',{code,repeat:false})
 key('KeyE',true);key('KeyE',false);assert.equal(m.vehicleControl.owner,'astra-pilot');
 assert.equal($('crash').dataset.groundInspection,'pilot');assert(!$('flight-telemetry').hidden);assert(!$('world-map').hidden);assert.equal($('radar-caption').textContent,'GALE MAP');assert.equal($('coordinates').textContent,'X +0.00 m · Z +0.00 m · HDG +0.0°');assert.equal($('flight-alt').textContent,'0.00 m');assert.equal($('flight-mode').textContent,'LANDED · PADS 100%');assert(/Q\/F strafe/.test($('world-controls').textContent));assert.equal($('mobile-view-control').parentElement.id,mobile?'mobile-command-rail':'flight-telemetry');
 
+// Real optional menu→ground pilot scene. Seed only this isolated fixture's
+// modeled local clock, not user settings/slots. Compare original source
+// materials and same-camera native normal/emergency/recovered frames.
+const {gameAtmosphereWarning}=await import('../src/astra-game-warning-v157.mjs');
+const {astraLightingState,LIGHT_ART}=await import('../src/astra-station-lighting-v225.mjs');
+const {SOLAR_DAY_SECONDS}=await import('../src/planet-solar-time-v147.mjs');
+const {SoftwareRaster:NightRaster}=await import('../src/software-raster-source-occlusion-v149.mjs');
+const {renderMarsSkyPixels}=await import('../src/mars-sky-raster-v135.mjs');
+const oldClock=m.elapsedSimulationSeconds,oldEnergy=m.astraFlight.energyPercent,oldYaw=m.astraFlight.cameraYaw,oldElevation=m.astraFlight.cameraElevation,groundBefore=JSON.stringify(q);
+assert.equal(gameAtmosphereWarning(m),null);assert.equal(astraLightingState(m).mode,'normal');assert(m.astraFlight.atmosphereWarning);
+m.elapsedSimulationSeconds=(22-10.5)*SOLAR_DAY_SECONDS.mars/24;w.cameraFrame(t,{});w.updateHUD();assert.equal(rec.presentation.clock.day,0);assert.equal(astraLightingState(m).mode,'normal');
+const drawNight=(cam=w.camera)=>{const W=560,H=360,scene=w.activeScene();cam.updateProjectionMatrix();scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);const a=renderMarsSkyPixels(cam,scene.userData.sky,W,H),r=new NightRaster();r.draw(scene,cam,{data:a,width:W,height:H},W,H);return {a,depth:r.buffer.depth.slice()};};
+const changed=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++;return n;};
+const ice=w._carrierView.deck.userData.astra.loaded.get('control').children.find(o=>o.material?.name==='Ice').material;assert.equal(ice.emissive.getHex(),0xffecd0);
+const checkNight=(label,cam=w.camera)=>{const normal=drawNight(cam);m.astraFlight.energyPercent=0;w.cameraFrame(t,{});assert.equal(astraLightingState(m).mode,'emergency');assert.equal(ice.emissive.getHex(),0xff221a);const emergency=drawNight(cam);m.astraFlight.energyPercent=oldEnergy;w.cameraFrame(t,{});assert.equal(astraLightingState(m).mode,'normal');assert.equal(ice.emissive.getHex(),0xffecd0);const recovered=drawNight(cam);assert.deepEqual(normal.a,recovered.a);assert.deepEqual(normal.depth,emergency.depth);const n=changed(normal.a,emergency.a);console.log('actual native night warning RGB',label,n);return n;};
+assert(checkNight('pilot bridge')>25);
+key('KeyX',true);key('KeyX',false);assert.equal(w.settings.camera,'third-person');w.cameraFrame(t,{});const shell=w._astraPilotVisual.root.getObjectByName(LIGHT_ART),steady=shell.children.map(o=>o.material.color.getHex());assert(shell);
+const sens=w.settings.sensitivity||1;
+let exteriorChanges=0;for(const yaw of [0,Math.PI/2,-Math.PI/2]){const delta=Math.atan2(Math.sin(yaw-m.astraFlight.cameraYaw),Math.cos(yaw-m.astraFlight.cameraYaw));w.look(-delta/(.003*sens),0);w.cameraFrame(t,{});exteriorChanges+=checkNight('source exterior '+yaw);assert.deepEqual(shell.children.map(o=>o.material.color.getHex()),steady);}
+assert(exteriorChanges>0);
+// Same actual source-ready exterior scene, separate read-only close optical
+// inspection camera; not a claim that the ordinary orbit can get this close.
+const inspection=new T.PerspectiveCamera(45,560/360,.00005,100);
+for(const [label,p,look] of [['garage',[-.030,.0025,.025],[-.030,.0016,.0115]],['forward',[.024,.0015,0],[.016,.0015,0]]]){inspection.position.set(...p);inspection.lookAt(...look);assert(checkNight(label+' optical source close',inspection)>100);assert.deepEqual(shell.children.map(o=>o.material.color.getHex()),steady);}
+assert(!rec.visualShadow?.mesh.visible);assert.equal(JSON.stringify(q),groundBefore);assert.deepEqual(mem,before);
+click('world-map');assert.match($('map-title').textContent,/Gale night/);click('map-close');assert.equal(JSON.stringify(q),groundBefore);
+key('KeyX',true);key('KeyX',false);assert.equal(w.settings.camera,'first-person');
+m.astraFlight.cameraYaw=oldYaw;m.astraFlight.cameraElevation=oldElevation;m.elapsedSimulationSeconds=oldClock;w.cameraFrame(t,{});w.updateHUD();assert.equal(rec.presentation.clock.day,1);assert.equal(astraLightingState(m).mode,'normal');
+
 function ticks(seconds){for(let i=0;i<Math.round(seconds*10);i++){t+=100;frame(t);}}
 const hold=(code,seconds)=>{key(code,true);ticks(seconds);key(code,false);};
 hold('Space',1);assert.deepEqual(q.offsetXZ,[0,0]);
-hold('KeyW',3);assert(q.liftM>10);assert.equal(q.pads,0);assert.equal(q.mode,'lifted');
+hold('KeyW',3);assert(q.liftM>10);assert.equal(q.pads,0);assert.equal(q.mode,'lifted');assert.equal(gameAtmosphereWarning(m),null);assert.equal(astraLightingState(m).mode,'normal');
 console.log('LIFT',q.liftM,q.pads,q.offsetXZ);
 assert.equal($('flight-alt').textContent,q.liftM.toFixed(2)+' m');assert.equal($('flight-speed').textContent,'4.00 m/s');assert.equal($('flight-mode').textContent,'PAD ALIGNED · PADS 0%');assert.match($('interaction-text').textContent,/Hold S/);assert(!$('flight-telemetry').hidden);
 
@@ -97,10 +126,13 @@ key('KeyE',true);key('KeyE',false);assert(q.hatchOpen);
 const tickNative=(seconds)=>{for(let i=0;i<Math.round(seconds*60);i++)w.stepSimulation(w.input(),1/60);w.cameraFrame(t+=16.7);w.updateHUD();};
 tickNative(3);assert(groundHatchReady(m));assert.equal(q.ramp,1);
 const rampArt=w._carrierView.deck.getObjectByName('Astra native rear-port access ramp');assert(rampArt?.visible);assert(rec.visualShadow?.mesh.visible&&rec.visualShadow.source===w._carrierView.deck);
+// Second isolated modeled night clock checkpoint, then ordinary held ramp
+// traversal and return; no geometry, source lighting or save changes.
+m.elapsedSimulationSeconds=(22-10.5)*SOLAR_DAY_SECONDS.mars/24;w.cameraFrame(t,{});w.updateHUD();assert.equal(rec.presentation.clock.day,0);assert(!rec.visualShadow?.mesh.visible);assert.equal(astraLightingState(m).mode,'normal');assert(rampArt.visible);
 key('KeyW',true);tickNative(15);key('KeyW',false);
 assert(q.outside&&q.crewXZ);assert.equal($('crash').dataset.groundInspection,'outside');assert.match($('coordinates').textContent,/X −/);assert.equal($('radar-caption').textContent,'GALE MAP');assert(!$('world-map').hidden);assert.match($('world-host').getAttribute('aria-label'),/Measured Gale exterior walk/);assert.match($('objective-distance').textContent,/Return aboard via the open rear ramp/);assert(q.crewXZ[0]<-52,JSON.stringify(q.crewXZ));assert.equal(groundCrewSurface(m,rec,w._astraGroundRamp,...q.crewXZ).kind,'terrain');assert.equal(m.vehicleControl.owner,'astra-walk');console.log('ACTUAL seeded rear port→ramp→measured terrain',q.crewXZ,w.groundCrewPose());
-const outsideMap=structuredClone(q);click('world-map');assert.equal(w.overlay,'map');assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Gale terrain');assert.match($('map-subtitle').textContent,/±400 M X\/Z/);assert.match($('waypoint-label').textContent,/±400/);click('map-close');assert.deepEqual(q,outsideMap);
+const outsideMap=structuredClone(q);assert.equal(rec.presentation.clock.day,0);click('world-map');assert.equal(w.overlay,'map');assert.match($('map-title').textContent,/Gale night/);assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Gale terrain');assert.match($('map-subtitle').textContent,/±400 M X\/Z/);assert.match($('waypoint-label').textContent,/±400/);click('map-close');assert.deepEqual(q,outsideMap);
 key('KeyS',true);tickNative(15);key('KeyS',false);
-assert.equal(q.outside,false);assert.equal(q.crewXZ,null);assert(groundPortalAt(m));key('KeyE',true);key('KeyE',false);assert.equal(q.hatchOpen,false);tickNative(3);assert.equal(q.ramp,0);assert.equal(m.carrierVisit.outerDoorProgress.dock,0);console.log('ACTUAL terrain→ramp→native rear port return and seal',m.carrierVisit.x,m.carrierVisit.z);
+assert.equal(q.outside,false);assert.equal(q.crewXZ,null);assert.equal(rec.presentation.clock.day,0);assert.equal(astraLightingState(m).mode,'normal');assert(groundPortalAt(m));key('KeyE',true);key('KeyE',false);assert.equal(q.hatchOpen,false);tickNative(3);assert.equal(q.ramp,0);assert.equal(m.carrierVisit.outerDoorProgress.dock,0);console.log('ACTUAL terrain→ramp→native rear port return and seal',m.carrierVisit.x,m.carrierVisit.z);
 const snapshot=structuredClone(m.astraGroundChapter);click('world-pause');assert.equal(screen(),'pause-menu');assert.deepEqual(mem,before);click('resume');await wait(()=>ready()&&!$('world-hud').hidden);frame(t+=100);assert.deepEqual(activeWorld.m.astraGroundChapter,snapshot);
 assert.deepEqual(mem,before);const saved=saveTo(2);assert.deepEqual(saved.astraGroundChapter,snapshot);for(const [k,v]of before)assert.equal(mem.get(k),v);console.log('PASS actual ground menu, measured source, pilot E, gated lift and local move/alignment, landing and pause/resume, explicit save exact');process.exit(0);

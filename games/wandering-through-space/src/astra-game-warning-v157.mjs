@@ -3,6 +3,7 @@
 // or guidance for real flight. The warning never alters vehicle controls.
 import {BODIES} from './cosmos-data-v160.mjs';
 import {gameBodyCenter} from './game-celestial-reference-v177.mjs';
+import {astraGroundChapter} from './astra-ground-chapter-v226.mjs';
 export const ASTRA_GAME_EDGE=Object.freeze({enterGameM:125000,clearGameM:126000});
 export function updateAstraGameWarning(q){if(!q||!Number.isFinite(q.positionM?.[1]))return false;const altitude=q.positionM[1];q.atmosphereWarning=q.atmosphereWarning===true?altitude<ASTRA_GAME_EDGE.clearGameM:altitude<=ASTRA_GAME_EDGE.enterGameM;return q.atmosphereWarning;}
 // This display warning belongs only to the original fictional local Mars
@@ -13,6 +14,10 @@ export function updateAstraGameWarning(q){if(!q||!Number.isFinite(q.positionM?.[
 // it does not model Mars's atmosphere or any real vehicle constraint.
 const mars=BODIES.find(b=>b.id==='mars');
 export function localMarsGuardContext(m,now=Date.now()){
+ // The optional measured ground chapter is an independent local game
+ // inspection, not the older orbital staging scene. Its legacy pilot
+ // pose retains an orbital altitude that must not light an active warning.
+ if(astraGroundChapter(m))return false;
  const f=m?.astraNavigation;
  if(!f)return true; // legacy local-only mission
  if(f.route||f.target!=='mars'||(f.lock&&f.lock!=='mars'))return false;
