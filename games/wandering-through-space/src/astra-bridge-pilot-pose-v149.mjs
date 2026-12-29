@@ -48,7 +48,7 @@ function settleBoot(rig,actor,j){
 export function poseAstraBridgeActor(actor,root,control,time,lookYaw=0,lookPitch=0){
  const rig=actor?.userData.userRig;if(!rig?.astraMotion||!control)return false;
  root.add(actor);actor.position.set(...BRIDGE_SEAT.root);actor.rotation.set(0,0,0,'YXZ');actor.updateWorldMatrix(true,true);
- poseAstraClip(actor,'seated',time%rig.astraMotion.d.clips.seated.duration,{headYaw:clamp(-lookYaw,-.75,.75),headPitch:clamp(lookPitch,-.38,.32)});
+ poseAstraClip(actor,'seated',time%rig.astraMotion.d.clips.seated.duration,{headYaw:clamp(-lookYaw,-.75,.75),headPitch:clamp(lookPitch,-.38,.32),exactHead:true});
  // Reuse source pelvis and independently authored upper torso bones. A modest
  // seated lean closes the surveyed low-profile joystick reach without scaling.
  const pivot=joint(rig,0),lean=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),BRIDGE_SEAT.lean);
