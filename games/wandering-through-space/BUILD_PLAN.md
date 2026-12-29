@@ -854,3 +854,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated selected source Phobos plus existing guide controls/Ganymede/HAB 4/4 passed after exact catalog count fixture update.
 - [x] Legacy registry suffix extended to exact nine sources, original fingerprint/filter/source identities preserved; final exact cumulative native 1055/1055 passed, 0 failed (569.550s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.107 (owned survey decoded image lifetime)
+- [x] Actual measured native multi-body source leak reproduced, including replaced Apollo original map and stale/authorization-aborted loading.
+- [x] Exclusive per-survey source image ownership; one close per unique owned decoded bitmap, old exact renderer disposal, shared/cache/independent source untouched; exact 14 frames, measured collision/owner/route.
+- [x] Root integrated source multi-body lifetime and existing Earth/Pluto native regression 4/4 passed (12.551s).
+- [x] Exact cumulative native 1056/1056 passed, 0 failed (396.264s).
+- [ ] Approved actual public/device verification.

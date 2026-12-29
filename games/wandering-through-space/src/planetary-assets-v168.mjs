@@ -17,6 +17,26 @@ export async function loadModel(url){
  const response=await fetch(url);if(!response.ok)throw new Error('Model unavailable: '+response.status);
  const gltf=await new GLTFLoader().parseAsync(await response.arrayBuffer(),new URL('.',url).href);return gltf.scene;
 }
+// Only exclusive survey GLTF parses own their original decoded bitmaps.
+// Keep ownership separately from mutable material slots: Apollo high optical
+// replaces the old source map while the survey is still active.
+const surveyBitmapOwners=new WeakMap(),retiredSurveyRoots=new WeakSet();
+export async function loadSurveyModel(url){
+ const exclusive=!T.Cache.enabled,root=await loadModel(url),Bitmap=globalThis.ImageBitmap;
+ // An enabled global Three cache could share decoded external images. Never
+ // claim or close a shared/cache-owned image, even if it is an ImageBitmap.
+ if(!exclusive||T.Cache.enabled||typeof Bitmap!=='function')return root;
+ const images=new Set();root.traverse(o=>{for(const m of Array.isArray(o.material)?o.material:o.material?[o.material]:[])for(const t of Object.values(m)){const image=t?.isTexture?t.image:null;if(image instanceof Bitmap)images.add(image);}});
+ if(images.size)surveyBitmapOwners.set(root,images);
+ return root;
+}
+export function releaseSurveyModel(root){
+ if(!root||retiredSurveyRoots.has(root))return;
+ const images=new Set();retiredSurveyRoots.add(root);root.traverse(o=>{const owned=surveyBitmapOwners.get(o);if(!owned)return;surveyBitmapOwners.delete(o);retiredSurveyRoots.add(o);for(const image of owned)images.add(image);});
+ // Release renderer-side resources first. Native GLTFLoader ImageBitmaps are
+ // caller-owned and Texture.dispose() alone does not close their decoded data.
+ try{releaseModel(root);}finally{for(const image of images)image.close();}
+}
 /** Synchronous handle, deferred bytes. Each owner disposes only its own model. */
 export function makePlanetGlobe(id){
  const body=BODIES.find(b=>b.id===id),g=new T.Group(),axis=new T.Group();
