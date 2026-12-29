@@ -3,7 +3,7 @@ import META from '../assets/mars-regional-128ppd/index.mjs';
 export const REGIONAL128=Object.freeze(META),ids=Object.keys(META.regions),FEATHER=.24;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=x=>((x+180)%360+360)%360-180,smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 function edge(meta,lat,lon){lon=wrap(lon);const [w,s,e,n]=meta.boundsDeg;return Math.min(lon-w,e-lon,lat-s,n-lat);}
-export function regional128RegionAt(lat,lon){if(!Number.isFinite(lat+lon)||Math.abs(lat)>90)return null;return ids.find(id=>edge(META.regions[id],lat,lon)>.5)||null;}
+export function regional128RegionAt(lat,lon){if(!Number.isFinite(lat+lon)||Math.abs(lat)>90)return null;return ids.find(id=>edge(META.regions[id],lat,lon)>(META.regions[id].activateInsetDegrees??.5))||null;}
 export function regional128URL(id){return ids.includes(id)?new URL('../assets/mars-regional-128ppd/'+META.regions[id].file,import.meta.url).href:null;}
 export function regional128WindowNear(id,lat,lon){return ids.includes(id)&&Number.isFinite(lat+lon)&&edge(META.regions[id],lat,lon)>-1;}
 const verified=new WeakSet();
@@ -14,6 +14,6 @@ export function sampleRegional128(tile,lat,lon){if(!tile||!Number.isFinite(lat+l
 let active=null,revision=0;
 export const regional128Revision=()=>revision;
 export const activeRegional128ID=()=>active?.id??null;
-export function regional128Coverage(lat,lon){const d=active?edge(active.meta,lat,lon):-1,weight=smooth(d/FEATHER);return {id:weight>0?active.id:null,weight,postingM:active?.meta.nativeProjectedPostingM??META.nativeProjectedPostingM,label:weight>0?active.meta.label:null};}
-export function activeRegional128Sample(lat,lon,base){if(!active||!Number.isFinite(lat+lon))return base;const weight=smooth(edge(active.meta,lat,lon)/FEATHER);if(weight<=0)return base;const h=sampleRegional128(active,lat,lon);return Number.isFinite(h)?base+(h-base)*weight:base;}
+export function regional128Coverage(lat,lon){const d=active?edge(active.meta,lat,lon):-1,weight=smooth(d/(active?.meta.featherDegrees??FEATHER));return {id:weight>0?active.id:null,weight,postingM:active?.meta.nativeProjectedPostingM??META.nativeProjectedPostingM,label:weight>0?active.meta.label:null};}
+export function activeRegional128Sample(lat,lon,base){if(!active||!Number.isFinite(lat+lon))return base;const weight=smooth(edge(active.meta,lat,lon)/(active.meta.featherDegrees??FEATHER));if(weight<=0)return base;const h=sampleRegional128(active,lat,lon);return Number.isFinite(h)?base+(h-base)*weight:base;}
 export function commitRegional128(tile,{terrainInactive=false}={}){if(!terrainInactive||tile&&!verified.has(tile))return false;if(active===tile||active?.id===tile?.id)return true;active=tile;revision++;return true;}

@@ -33,7 +33,8 @@ export function orbitalElevation(grid,lat,lon,wide=null){
  // The same already-resident, verified source hierarchy as the game ground.
  // No flat Gale datum while a duplicate global PNG is loading, no unrelated
  // reference DEM replacing an active source region. Legacy grid arg retained.
- if(regional128Coverage(lat,lon).weight>0)return mola; // these registered source windows are disjoint from Gale
+ const region=regional128Coverage(lat,lon);if(region.id==='aeolis-upper'){const h=expandedGaleHeight(x,z);if(Number.isFinite(h))return SITE.datum+h;}
+ if(region.weight>0)return mola; // these registered source windows are disjoint from protected Gale
  let h=mola;if(r<REGION_PLAYABLE.extentM+80000){const extended=expandedGaleHeight(x,z);if(extended!==null){const sourceHeight=r<=REGION_PLAYABLE.extentM&&!activeGroundFrame()?terrainHeight(x,z):extended;h+=(SITE.datum+sourceHeight-h)*smooth((REGION_PLAYABLE.extentM+80000-r)/80000);}}
  if(wide){const w=wide.heightAt(x,z);if(w!==null){const [L,T,R,B]=wide.meta.heightBoundsRelativeM,k=smooth(Math.min(x-L,R-x,z-T,B-z)/900);h+=(w+SITE.datum-h)*k;}}
  if(r<750){const v=measuredGaleHeight(x,z);if(v!==null){const y=r<=608&&!activeGroundFrame()?terrainHeight(x,z):v,edge=smooth((750-r)/FADE);h+=(SITE.datum+y-h)*edge;}}

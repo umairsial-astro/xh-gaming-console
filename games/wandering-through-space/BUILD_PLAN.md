@@ -1130,3 +1130,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Existing original Surveyor physical support finish limited to sixteen authored meshes; no supplied hull, geometry/part, pivot, collision, actual owner or flight changes; source artwork native renderer and actual low-altitude pause/resume verified.
 - [x] Exact focused native 17/17 plus actual desktop source support runtime; source-only and full terrain+gear native timing variable, not hardware performance.
 - [ ] Exact cumulative qualification, owner approval, actual public PC/mobile browser and physical device FPS; continued real source terrain expansion and optional explicit original cabin-finish choice remain separate.
+
+### 0.10.55.150 (unqualified source candidate)
+- [x] Distinct Aeolis historical CTX interior upper-slope and exact independent bounded 32² MOLA128 source context; preserve original Gale source samples, real continental feather and both existing coordinate frames.
+- [x] Actual native manually flown source arrival, physical Surveyor hatch/stairs, source registration, guarded local survey/E return, unavailable/corrupt/stale load safe, exact saved MOLA state/reboard/lift. Four distinct source markers, previous regions retained.
+- [x] Actual outer-view provenance readiness reporting only, including partial ring source failure, no false authentic/historical texture claims or geometry/physics changes.
+- [x] Exact combined focused native 30/30, all four source/return routes, regional source/old Gale invariance, corrected original source startup, native CPU/GPU material status and prior Jupiter/Saturn source tests.
+- [ ] Exact cumulative qualification and owner-approved release, real deployed PC/mobile browser and physical hardware FPS. Further measured global terrain coverage remains incomplete.

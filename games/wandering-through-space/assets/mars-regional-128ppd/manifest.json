@@ -152,6 +152,54 @@
       "sourceRangeSHA256": "f0ddaca7d773710920e1fe081e620a16e8c9d2ac247df989c671d5f19e93522c",
       "sourceLabelSHA256": "7baf5c98a89bd903b81f654c4f7b79274b32d24d64e3eb98694cd44865afdbdf",
       "sourceProjection": "simple cylindrical planetocentric, positive east. PDS label sphere 3396.0 km nominal; areoid metres, no radial elevation claim."
+    },
+    "aeolis-upper": {
+      "label": "Aeolis Mons upper-slope context",
+      "sourceWindow": [
+        40662,
+        12170,
+        32,
+        32
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "boundsDeg": [
+        137.66798631062366,
+        -5.324224019504281,
+        137.91798632444363,
+        -5.0742240056843375
+      ],
+      "rangeM": [
+        -1369,
+        217
+      ],
+      "minSourcePixelLatLon": [
+        -5.320317769288344,
+        137.6718925608396
+      ],
+      "maxSourcePixelLatLon": [
+        -5.320317769288344,
+        137.8203300690452
+      ],
+      "bytes": 1423,
+      "sha256": "548723ce5259c22195ebf219790e34eaef2eb2c73613c9a1e4c651d072ba324a",
+      "rawSHA256": "b7971e213ca81bb0a85d198100409dd605da4106b8fdaf8a43edc4db23973fdc",
+      "file": "aeolis-upper.bin",
+      "centerLatLon": [
+        -5.200140323933415,
+        137.79992084368465
+      ],
+      "validCount": 1024,
+      "encoding": "zlib / int16 little endian horizontal delta rows",
+      "nativeProjectedPostingM": 463.0836,
+      "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+      "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "sourceName": "NASA MGS MOLA MEGDR 128ppd (USGS COG reprojection)",
+      "featherDegrees": 0.035,
+      "activateInsetDegrees": 0.05,
+      "sourceContext": "Exact independent 32x32 MOLA128 source raw crop; bounded geographic source footprint disjoint from the original protected local Gale and legacy 463m Gale region. Feather transitions to the existing MOLA32 continental ground only."
     }
   }
 }

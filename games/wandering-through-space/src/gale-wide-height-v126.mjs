@@ -1,3 +1,4 @@
+import {regional128Coverage,activeRegional128Sample} from './mars-regional-128-v286.mjs';
 import {decodeSourceArray} from "./source-array-decode-v151.mjs";
 import {activeMola16Elevation} from './mars-mola16-v144.mjs';
 import {BROAD_MARS,globalMolaElevation} from './mars-global-mola4-v132.mjs';
@@ -31,7 +32,13 @@ function originalGaleHeight(x,z){
 export function expandedGaleHeight(x,z){
  if(!Number.isFinite(x+z))return null;const d=Math.max(Math.abs(x),Math.abs(z)),old=originalGaleHeight(x,z);
  if(d<=11400&&old!==null)return old;
- const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);const low=activeMola16Elevation(geo.latitudeDeg,geo.longitudeDeg,globalMolaElevation(geo.latitudeDeg,geo.longitudeDeg));if(low===null)return old;
+ const geo=galeCoordinates(x,z),b=continentalElevationAt(geo.latitudeDeg,geo.longitudeDeg);
+ // This compact, independently registered Aeolis tile lies inside the existing
+ // continental MOLA32 chapter but outside the protected original Gale source.
+ // Its boundary feathers against that actual existing source, never against
+ // a substituted MOLA16 fallback or the original local/context terrain.
+ if(d>=15400&&d<=CONTINENTAL.extentM&&b!==null&&regional128Coverage(geo.latitudeDeg,geo.longitudeDeg).id==='aeolis-upper')return activeRegional128Sample(geo.latitudeDeg,geo.longitudeDeg,b)-GALE_SITE.datumElevationM;
+ const low=activeMola16Elevation(geo.latitudeDeg,geo.longitudeDeg,globalMolaElevation(geo.latitudeDeg,geo.longitudeDeg));if(low===null)return old;
  const global=low-GALE_SITE.datumElevationM;
  if(b===null)return global;
  // The native 32ppd window covers 22 degrees. Retain the entire old 1000km
