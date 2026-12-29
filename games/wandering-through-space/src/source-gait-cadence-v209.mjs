@@ -15,7 +15,9 @@ export function acceptedSourceCadence(m,opts={},sourceReady=false,climbing=false
  let sprint=false;
  if(c){
   if(c.seated||!['carrier','ship-cabin'].includes(c.mode)||!(opts.deckTravelM>0))return {};
-  sprint=stance==='stand'&&!!opts.flightControl?.sprint;
+  // Same accepted carrier pace even with Shift held. This keeps the
+  // actual source foot cues aligned with the visual walk contact cycle.
+  sprint=false;
  }else{
   if(m.spaceTravel||s.flight?.piloting||s.flight?.preparing||s.rover?.driving||opts.flying||opts.driving)return {};
   if(s.interior){if(!['hab','ship'].includes(s.interior.kind)||!(opts.deckTravelM>0))return {};}
