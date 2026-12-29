@@ -1,0 +1,384 @@
+{
+  "source": "Caltech Murray Lab CTX Beta01 global uncontrolled optical mosaic, NASA/JPL/MSSS/Caltech Murray Lab/Esri; Viking MDIM21 NASA/USGS assigned color reference",
+  "sourceMetadata": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer?f=pjson",
+  "sourceTileLevel": 11,
+  "sourceTilePx": 512,
+  "sourceMapCRS": "GCS Mars_2000 Sphere, radius3396190, east longitude, origin \u2212180,+90; resolution0.000171661376953125 degrees/pixel",
+  "processing": "Exact 3\u00d73 source PNG array, no invented relief; source grayscale luminance ratio relative to mosaic median multiplies actual georegistered low/high Viking MDIM21 colorized image; outer 12.5% fades to same reference. Low 2\u00d72 area-average, high native source posting, WebP quality92. Historic optical, uncontrolled registration and assigned color, not natural visual ground measurements or mapped subpixel objects. Existing DEM/collision unchanged.",
+  "regions": [
+    {
+      "id": "syrtis",
+      "center": [
+        8.5,
+        69.5
+      ],
+      "bounds": {
+        "west": 69.345703125,
+        "east": 69.609375,
+        "north": 8.61328125,
+        "south": 8.349609375
+      },
+      "files": {
+        "low": {
+          "file": "syrtis-low.webp",
+          "dimensions": [
+            768,
+            768
+          ],
+          "bytes": 7800,
+          "sha256": "99e1d1c16fb3c559ba5a8f239f719ab27d76218ec1b9863ea31f910b5dd1f398",
+          "postingM": 20.350352390661467,
+          "decodedRGBSHA256": "28a57033adc7b6579cf1f2bb9ae0a999ce8b880d42e2dcc8efd6ef97ce3c352d",
+          "minRGB": [
+            41,
+            40,
+            51
+          ],
+          "maxRGB": [
+            89,
+            86,
+            111
+          ]
+        },
+        "high": {
+          "file": "syrtis-high.webp",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "bytes": 33424,
+          "sha256": "aac1b51e4144b2a9ac3b9e7f33d356688f78bb64d99731c586de6fa295d857d2",
+          "postingM": 10.175176195330733,
+          "decodedRGBSHA256": "b3e004920110f333521ca1e64c942bd304b1307bec2d44a1e685cffeaaf38d62",
+          "minRGB": [
+            37,
+            34,
+            42
+          ],
+          "maxRGB": [
+            105,
+            96,
+            119
+          ]
+        }
+      },
+      "sourceTiles": [
+        {
+          "site": "syrtis",
+          "row": 926,
+          "column": 2837,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/926/2837",
+          "bytes": 77345,
+          "sha256": "82f96701233065696556942559ffd9df14fdddbfbacd0ec1e9fd8cac532cc789",
+          "validAlpha": 1.0,
+          "range": [
+            97,
+            184
+          ],
+          "variance": 4.921484150745207
+        },
+        {
+          "site": "syrtis",
+          "row": 926,
+          "column": 2838,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/926/2838",
+          "bytes": 72470,
+          "sha256": "56ac0e798e7d6a3c5f375bb9892ae1b0c7c1c2ca1e572a5380a57df7f57116b2",
+          "validAlpha": 1.0,
+          "range": [
+            100,
+            175
+          ],
+          "variance": 3.7318864857019296
+        },
+        {
+          "site": "syrtis",
+          "row": 926,
+          "column": 2839,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/926/2839",
+          "bytes": 69075,
+          "sha256": "3aee15feb3b8a1849c42663ea5845f714ff843f1a428bfff675a52b239c46958",
+          "validAlpha": 1.0,
+          "range": [
+            106,
+            154
+          ],
+          "variance": 3.070108422286711
+        },
+        {
+          "site": "syrtis",
+          "row": 927,
+          "column": 2837,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/927/2837",
+          "bytes": 77238,
+          "sha256": "f6b4cb567c0f67632753cd5f3314fb45164911c116ba1d086ae3bee801c726f8",
+          "validAlpha": 1.0,
+          "range": [
+            69,
+            181
+          ],
+          "variance": 5.582410308967113
+        },
+        {
+          "site": "syrtis",
+          "row": 927,
+          "column": 2838,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/927/2838",
+          "bytes": 70647,
+          "sha256": "ca4925b9b10aaebc9a546c69bc7e4909821c794699629ca8bac93ef15b569bca",
+          "validAlpha": 1.0,
+          "range": [
+            99,
+            162
+          ],
+          "variance": 3.5952344239965357
+        },
+        {
+          "site": "syrtis",
+          "row": 927,
+          "column": 2839,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/927/2839",
+          "bytes": 67994,
+          "sha256": "12ab26f350aae1216291e6d6ec6d33b5edb3049419d94acd0e70daa22260fa7d",
+          "validAlpha": 1.0,
+          "range": [
+            87,
+            186
+          ],
+          "variance": 3.1603114792276514
+        },
+        {
+          "site": "syrtis",
+          "row": 928,
+          "column": 2837,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/928/2837",
+          "bytes": 76016,
+          "sha256": "fff29e820f36705e1a091088b9bbea0b948641f39f6fbf5b39a78e65b9be2aa7",
+          "validAlpha": 1.0,
+          "range": [
+            99,
+            192
+          ],
+          "variance": 4.693964261202614
+        },
+        {
+          "site": "syrtis",
+          "row": 928,
+          "column": 2838,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/928/2838",
+          "bytes": 68433,
+          "sha256": "1ee489ce30ef580ab0afe140c963d9ff22a88937a3c47386d77d2c34edc5068a",
+          "validAlpha": 1.0,
+          "range": [
+            106,
+            160
+          ],
+          "variance": 2.7839807454268586
+        },
+        {
+          "site": "syrtis",
+          "row": 928,
+          "column": 2839,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/928/2839",
+          "bytes": 66095,
+          "sha256": "5ace0f57edfffaf8326b2370b8bca80903782e3c3991a77efe3dd9c8d9537a12",
+          "validAlpha": 1.0,
+          "range": [
+            90,
+            169
+          ],
+          "variance": 4.933852577389353
+        }
+      ],
+      "medianGrey": 132.0,
+      "sourceGraySHA256": "d440d0a5292dc3f7345e5bf002455fd2469f486641b145edee3ce47637f6b96f"
+    },
+    {
+      "id": "elysium-east",
+      "center": [
+        7.5,
+        170.0
+      ],
+      "bounds": {
+        "west": 169.892578125,
+        "east": 170.15625,
+        "north": 7.646484375,
+        "south": 7.3828125
+      },
+      "files": {
+        "low": {
+          "file": "elysium-east-low.webp",
+          "dimensions": [
+            768,
+            768
+          ],
+          "bytes": 35950,
+          "sha256": "fe31cd34ae31084a9c2d64607479e80cf28c262c19237a1b64410ff1921a2f3f",
+          "postingM": 20.350352390661467,
+          "decodedRGBSHA256": "b32fd03c1f89b09503d41e405be171c77f3f857f4129f2ed886fc38c8c757668",
+          "minRGB": [
+            33,
+            25,
+            24
+          ],
+          "maxRGB": [
+            162,
+            123,
+            118
+          ]
+        },
+        "high": {
+          "file": "elysium-east-high.webp",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "bytes": 148974,
+          "sha256": "3dee825818040fe13af63f5ec0a57b979687dbc54f6ab37534098373db3b1a42",
+          "postingM": 10.175176195330733,
+          "decodedRGBSHA256": "3039c964fe08b5437f8e1ca872502d4e67734b7043a5de7d24d9f3748eae1ad2",
+          "minRGB": [
+            24,
+            18,
+            17
+          ],
+          "maxRGB": [
+            168,
+            127,
+            122
+          ]
+        }
+      },
+      "sourceTiles": [
+        {
+          "site": "elysium-east",
+          "row": 937,
+          "column": 3981,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/937/3981",
+          "bytes": 112056,
+          "sha256": "dbcc4f96c917e301a44ff808a443de6f20c686a823c18ada9f2540a1c9562c46",
+          "validAlpha": 1.0,
+          "range": [
+            9,
+            195
+          ],
+          "variance": 5.690507422932223
+        },
+        {
+          "site": "elysium-east",
+          "row": 937,
+          "column": 3982,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/937/3982",
+          "bytes": 105872,
+          "sha256": "e6a889195a8147bfff15646f6067ab984a13d003b25409638d098489a3cbe2cd",
+          "validAlpha": 1.0,
+          "range": [
+            43,
+            162
+          ],
+          "variance": 3.696196528160159
+        },
+        {
+          "site": "elysium-east",
+          "row": 937,
+          "column": 3983,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/937/3983",
+          "bytes": 112287,
+          "sha256": "e2d0001c46c4b177fe04185357040fe047c07a30a9c82b87a4695d5646ce95b9",
+          "validAlpha": 1.0,
+          "range": [
+            49,
+            162
+          ],
+          "variance": 4.103513060807948
+        },
+        {
+          "site": "elysium-east",
+          "row": 938,
+          "column": 3981,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/938/3981",
+          "bytes": 115927,
+          "sha256": "c5c1534ab04a47a0e7452ac1576b8ca3a55b3a00bdded13cb0e123f64e1ee9d7",
+          "validAlpha": 1.0,
+          "range": [
+            31,
+            180
+          ],
+          "variance": 5.0507862384810505
+        },
+        {
+          "site": "elysium-east",
+          "row": 938,
+          "column": 3982,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/938/3982",
+          "bytes": 113230,
+          "sha256": "a7f0109bf8c3935eb72ab774031ac1824026ffddcbc2a40b575c8bad2e40202f",
+          "validAlpha": 1.0,
+          "range": [
+            51,
+            174
+          ],
+          "variance": 4.723617419909659
+        },
+        {
+          "site": "elysium-east",
+          "row": 938,
+          "column": 3983,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/938/3983",
+          "bytes": 102605,
+          "sha256": "d142e05962bf51fa6931399af06049983406dfe08c37b2a073a7f19efb94bd81",
+          "validAlpha": 1.0,
+          "range": [
+            52,
+            157
+          ],
+          "variance": 3.4126542442357035
+        },
+        {
+          "site": "elysium-east",
+          "row": 939,
+          "column": 3981,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/939/3981",
+          "bytes": 119274,
+          "sha256": "5416541510098961ab904015340806b730f60f39650ec98e725ae9555b98497f",
+          "validAlpha": 1.0,
+          "range": [
+            22,
+            186
+          ],
+          "variance": 6.234527238034665
+        },
+        {
+          "site": "elysium-east",
+          "row": 939,
+          "column": 3982,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/939/3982",
+          "bytes": 112197,
+          "sha256": "e10e40384fcf66b69c38cd3d6c76b3356cb5e5296bfd909bebf654ac72502b1a",
+          "validAlpha": 1.0,
+          "range": [
+            48,
+            169
+          ],
+          "variance": 4.465043657828025
+        },
+        {
+          "site": "elysium-east",
+          "row": 939,
+          "column": 3983,
+          "url": "https://astro.arcgis.com/arcgis/rest/services/OnMars/CTX/MapServer/tile/11/939/3983",
+          "bytes": 108002,
+          "sha256": "7507032f545ff1ef178856e70d8847ed911e015cf648c26d741f688bf36952fa",
+          "validAlpha": 1.0,
+          "range": [
+            43,
+            169
+          ],
+          "variance": 4.5795550993771
+        }
+      ],
+      "medianGrey": 132.0,
+      "sourceGraySHA256": "1b04b320d1a37b5185d2b61274cf493fe51052f1eaf8ec5dddeb132539a558b5"
+    }
+  ]
+}

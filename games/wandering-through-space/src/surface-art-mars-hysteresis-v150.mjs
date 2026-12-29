@@ -1,3 +1,4 @@
+import {createRemoteOptical} from './mars-remote-optical-v290.mjs';
 import {captureMarsView,planMarsViewTiles,marsViewPlanKey} from './mars-view-stream-v150.mjs';
 import {MarsGeometryCache} from './mars-stream-geometry-cache-v145.mjs';
 import {activeGroundFrame,activeGroundCoordinates,groundFrameRevision} from './mars-ground-frame-v134.mjs';
@@ -96,22 +97,31 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  }
  });
  const tiles=new Map(),geometryCache=new MarsGeometryCache(software?32:48,software?1048576:1572864);let key='',frameRevision=-1,streamNeeded=false,viewState=null,lastLOD=[0,0,0],highMode=false; const MACRO=4*C;
- function applyStreamTile(t,mosaic){if(t.mapped!=='atlas'&&t.mapped!=='global')return;const fallback=t.mapped==='global'?globalMat:atlasMat;
-  if(t.streamKey===mosaic?.key)return;
+ function applyStreamTile(t,mosaic,material=streamMat){if(t.mapped!=='atlas'&&t.mapped!=='global')return false;const fallback=t.mapped==='global'?globalMat:atlasMat;
+  if(t.streamKey===mosaic?.key)return true;
   const geom=t.root.geometry,a=geom.attributes.terrainCliffUV,p=geom.attributes.position;
-  if(!mosaic){if(t.streamKey&&t.sourceUV){a.array.set(t.sourceUV);a.needsUpdate=true;t.root.material=fallback;t.streamKey=null;}return;}
+  if(!mosaic){if(t.streamKey&&t.sourceUV){a.array.set(t.sourceUV);a.needsUpdate=true;t.root.material=fallback;t.streamKey=null;}return false;}
   const uv=new Float32Array(p.count*2);
-  for(let i=0;i<p.count;i++){const geo=activeGroundCoordinates(p.getX(i)+t.root.position.x,p.getZ(i)+t.root.position.z),q=ctxMosaicUV(mosaic.bounds,geo.latitudeDeg,geo.longitudeDeg);if(!q){if(t.streamKey&&t.sourceUV){a.array.set(t.sourceUV);a.needsUpdate=true;t.root.material=fallback;t.streamKey=null;}return;}uv[i*2]=q[0];uv[i*2+1]=q[1];}
-  t.sourceUV??=a.array.slice();a.array.set(uv);a.needsUpdate=true;t.root.material=streamMat;t.streamKey=mosaic.key;
+  for(let i=0;i<p.count;i++){const geo=activeGroundCoordinates(p.getX(i)+t.root.position.x,p.getZ(i)+t.root.position.z),q=ctxMosaicUV(mosaic.bounds,geo.latitudeDeg,geo.longitudeDeg);if(!q){if(t.streamKey&&t.sourceUV){a.array.set(t.sourceUV);a.needsUpdate=true;t.root.material=fallback;t.streamKey=null;}return false;}uv[i*2]=q[0];uv[i*2+1]=q[1];}
+  t.sourceUV??=a.array.slice();a.array.set(uv);a.needsUpdate=true;t.root.material=material;t.streamKey=mosaic.key;return true;
  }
- if(onlineCTX===true&&typeof Image!=='undefined'&&typeof document!=='undefined')streamer=createCTXStreamer({onReady(mosaic){if(!ground.parent){streamer?.dispose();return;}attachTerrainBlend(streamMat,mosaic.texture,{optical:true});if(groundFrameRevision()===frameRevision)for(const t of tiles.values())applyStreamTile(t,mosaic);},onStatus(text){scene.userData.continentalOptical=text;}});
+ if(onlineCTX===true&&typeof Image!=='undefined'&&typeof document!=='undefined')streamer=createCTXStreamer({onReady(mosaic){if(!ground.parent){streamer?.dispose();return;}attachTerrainBlend(streamMat,mosaic.texture,{optical:true});if(groundFrameRevision()===frameRevision)for(const t of tiles.values())applyAvailableOptical(t);},onStatus(text){scene.userData.continentalOptical=text;}});
+ let offlineMat=null;
+ function syncOfflineBase(){if(!offlineMat)return;offlineMat.map=globalMat.map;offlineMat.normalMap=globalMat.normalMap;offlineMat.roughnessMap=globalMat.roughnessMap;offlineMat.normalScale.copy(globalMat.normalScale);offlineMat.color.copy(globalMat.color);offlineMat.roughness=globalMat.roughness;offlineMat.metalness=globalMat.metalness;offlineMat.needsUpdate=true;}
+ const offline=typeof Image!=='undefined'?createRemoteOptical({software,quality,onChange(mosaic){
+  if(mosaic&&ground.parent){if(!offlineMat){offlineMat=new T.MeshStandardMaterial({vertexColors:true});offlineMat.userData.receiverTerrain=true;}syncOfflineBase();attachTerrainBlend(offlineMat,mosaic.texture,{optical:true});}
+  if(ground.parent&&groundFrameRevision()===frameRevision)for(const t of tiles.values())applyAvailableOptical(t);
+  if(!mosaic&&offlineMat){offlineMat.terrainCliffMap=null;delete offlineMat.userData.secondaryTerrainMap;offlineMat.dispose();offlineMat=null;}
+ }}):null;
+ function applyAvailableOptical(t){if(streamer?.current&&applyStreamTile(t,streamer.current))return true;if(offline?.current&&applyStreamTile(t,offline.current,offlineMat))return true;return applyStreamTile(t,null);}
+ function updateRemoteOptical(x,z){if(offline)offline.update(activeGroundCoordinates(x,z));}
  function dispose(t,retain=true){ground.remove(t.root);const geometry=t.root.geometry;if(!retain){geometry.dispose();return;}
   // Online CTX optical changes only this UV attribute. Restore the exact
   // canonical source UV before detaching geometry for future use.
   if(t.sourceUV){const uv=geometry.attributes.terrainCliffUV;uv.array.set(t.sourceUV);uv.needsUpdate=true;}
   geometryCache.put(t,geometry);
  }
- function make(v){const chunkLocal=true;const root=new T.Mesh(geometryCache.take(v)||regionTile(v.ix,v.iz,v.res,{size:v.size,edgeSegments:v.size===C?16:64,mapped:v.mapped,chunkLocal,heightAt:visualHeight}),v.mapped==='atlas'?atlasMat:v.mapped==='global'?globalMat:v.mapped?mappedMat:mat);if(chunkLocal)root.position.set(v.ix*v.size,0,v.iz*v.size);root.receiveShadow=true;ground.add(root);const tile={root,...v,chunkLocal};if(streamer?.current)applyStreamTile(tile,streamer.current);return tile;}
+ function make(v){const chunkLocal=true;const root=new T.Mesh(geometryCache.take(v)||regionTile(v.ix,v.iz,v.res,{size:v.size,edgeSegments:v.size===C?16:64,mapped:v.mapped,chunkLocal,heightAt:visualHeight}),v.mapped==='atlas'?atlasMat:v.mapped==='global'?globalMat:v.mapped?mappedMat:mat);if(chunkLocal)root.position.set(v.ix*v.size,0,v.iz*v.size);root.receiveShadow=true;ground.add(root);const tile={root,...v,chunkLocal};applyAvailableOptical(tile);return tile;}
  function sourceType(ix,iz,size){return selectMappedTerrainSource([ix*size,iz*size,(ix+1)*size,(iz+1)*size]);}
  function updateLOD(x,z,altitude=0){
   buildingSource=true;
@@ -119,7 +129,7 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  }
  function rebuildLOD(x,z,altitude=0){
   lastLOD=[x,z,altitude];if(!highMode&&altitude>105)highMode=true;else if(highMode&&altitude<70)highMode=false;const rev=groundFrameRevision();if(rev!==frameRevision){for(const t of tiles.values())dispose(t,false);tiles.clear();geometryCache.clear();key='';streamNeeded=false;highMode=altitude>105;frameRevision=rev;}
-  const remote=!!activeGroundFrame();geology.root.visible=!remote;if(!remote)geology.update(x,z);else scene.userData.astraGeologyOccluders=[];horizon.update(x,z,altitude,highMode);
+  const remote=!!activeGroundFrame();updateRemoteOptical(x,z);geology.root.visible=!remote;if(!remote)geology.update(x,z);else scene.userData.astraGeologyOccluders=[];horizon.update(x,z,altitude,highMode);
   const planOptions={software,extent:ENV.extentM,view:viewState,highMode},k=marsViewPlanKey(x,z,altitude,planOptions);
   // Existing canonical source guard: pump stationary optical retry too.
   if(k===key){if(streamer&&streamNeeded){const geo=activeGroundCoordinates(x,z);streamer.update(geo.latitudeDeg,geo.longitudeDeg);}return;}key=k;
@@ -137,6 +147,6 @@ export function buildLandscape(scene,quality,software,{onlineCTX=false,deferUnti
  function updateView(camera){const next=captureMarsView(camera,viewState);if(!next)return false;const changed=next.token!==viewState?.token;viewState=next;if(changed){updateLOD(...lastLOD);return true;}return false;}
  scene.userData.terrainViewUpdate=updateView;
  updateLOD(...initialLOD);
- if(typeof Image!=='undefined'){(async()=>{try{const g=await photo((await (software?import('../assets/terrain/mardi-gale-cpu-detail-v134.mjs'):import('../assets/terrain/mardi-gale-detail-v134.mjs'))).default,true),r=await photo((await import('../assets/terrain/cliff-albedo-v063.mjs')).default,true);if(!ground.parent){g.dispose();r.dispose();return;}const materials=[mat,mappedMat,atlasMat,streamMat,globalMat];applyMarsSurfaceMaps(materials,{albedo:g,software});attachTerrainBlend(mat,r);scene.userData.surfaceTexture=SOURCE_SURFACE_PROVENANCE.micro;scene.userData.surfaceReflectance=SOURCE_SURFACE_PROVENANCE.macro;scene.userData.cliffTexture='NASA/JPL-Caltech/MSSS PIA21044 Murray Buttes · source-photo material, not mapped exact cliff';if(!software){const [normal,roughness]=await Promise.all([photo((await import('../assets/terrain/mardi-gale-normal-proxy-v118.mjs')).default,false),photo((await import('../assets/terrain/mardi-gale-rough-proxy-v134.mjs')).default,false)]);if(!ground.parent){normal.dispose();roughness.dispose();return;}applyMarsSurfaceMaps(materials,{albedo:g,normal,roughness,software:false});}}catch{if(!mat.terrainCliffMap)scene.userData.surfaceTexture='procedural fallback; source texture unavailable';}})();}
- return {ground,tiles,horizon,updateLOD,updateView,dispose(){if(scene.userData.terrainViewUpdate===updateView)delete scene.userData.terrainViewUpdate;geometryCache.clear();horizon.dispose();streamer?.dispose();},ctxStats:()=>streamer?.stats()||null};
+ if(typeof Image!=='undefined'){(async()=>{try{const g=await photo((await (software?import('../assets/terrain/mardi-gale-cpu-detail-v134.mjs'):import('../assets/terrain/mardi-gale-detail-v134.mjs'))).default,true),r=await photo((await import('../assets/terrain/cliff-albedo-v063.mjs')).default,true);if(!ground.parent){g.dispose();r.dispose();return;}const materials=[mat,mappedMat,atlasMat,streamMat,globalMat];applyMarsSurfaceMaps(materials,{albedo:g,software});syncOfflineBase();attachTerrainBlend(mat,r);scene.userData.surfaceTexture=SOURCE_SURFACE_PROVENANCE.micro;scene.userData.surfaceReflectance=SOURCE_SURFACE_PROVENANCE.macro;scene.userData.cliffTexture='NASA/JPL-Caltech/MSSS PIA21044 Murray Buttes · source-photo material, not mapped exact cliff';if(!software){const [normal,roughness]=await Promise.all([photo((await import('../assets/terrain/mardi-gale-normal-proxy-v118.mjs')).default,false),photo((await import('../assets/terrain/mardi-gale-rough-proxy-v134.mjs')).default,false)]);if(!ground.parent){normal.dispose();roughness.dispose();return;}applyMarsSurfaceMaps(materials,{albedo:g,normal,roughness,software:false});syncOfflineBase();}}catch{if(!mat.terrainCliffMap)scene.userData.surfaceTexture='procedural fallback; source texture unavailable';}})();}
+ return {ground,tiles,horizon,updateLOD,updateView,dispose(){if(scene.userData.terrainViewUpdate===updateView)delete scene.userData.terrainViewUpdate;geometryCache.clear();horizon.dispose();offline?.dispose();offlineMat?.dispose();streamer?.dispose();},ctxStats:()=>streamer?.stats()||null};
 }

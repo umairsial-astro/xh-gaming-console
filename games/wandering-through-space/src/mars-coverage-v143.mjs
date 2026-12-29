@@ -39,6 +39,7 @@ export function opticalAtCurrentTile(landscape,x,z,g){
  const tex=tile.root?.material?.terrainCliffMap??tile.root?.material?.userData?.secondaryTerrainMap,w=mapWidth(tex);
  if(!tile.mapped)return tier('local-art','USGS-derived local ground brightness + representative source-photo material',null,'Not an exact photograph of each ground object.');
  if(!validWidth(w)||!tex?.userData?.orbitalBilinear)return tier('pending','Mapped optical image not confirmed loaded',null,'Terrain elevation remains separately sourced.');
+ if(tex.userData.remoteCtxSource&&tile.streamKey)return tier('ctx-bundled-remote','Bundled CTX historical optical · '+tex.userData.remoteCtxSource.id,tex.userData.remoteCtxSource.postingM,'Historic uncontrolled CTX luminance with registered Viking assigned color; optical only, not DEM or mapped ground objects.');
  if(tex.userData.ctxSource===CTX_STREAM.id&&tile.streamKey)return tier('ctx-stream','Streamed CTX Beta optical',MARS_SOURCE_TIER.ctx.spacingM,'Optical only; uncontrolled grayscale image/game tint, not DEM or centimetre positioning.');
  if(tile.mapped==='global')return tier('viking-global','Bundled Viking MDIM2.1 global optical',globalMapPixelM(w),'Processed color; actual game image output, not 232m native source posting.');
  if(tile.mapped==='ctx')return tier('ctx-gale','Bundled Gale CTX optical',M_PER_DEG*.439453125/w,'Processed grayscale/game tint. Independent of elevation sample.');
