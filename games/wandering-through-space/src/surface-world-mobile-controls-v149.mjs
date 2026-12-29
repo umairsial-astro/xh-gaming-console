@@ -34,7 +34,7 @@ const $=id=>document.getElementById(id),mobile=()=>document.documentElement?.dat
 // Preserve all original command buttons and their existing listeners. Moving
 // nodes (instead of cloning and redirecting click events) keeps a single action
 // owner, a unique id, current disabled state and source-specific aria-label.
-const MOVABLE=['astra-speed-control','astra-cruise-hold','expedition-open','expedition-survey','expedition-site','moon-sortie-start','expedition-retry','travel-mode-button','local-space-button','precision-mode-button','surveyor-expedition-pace','surveyor-expedition-pace-extended'];
+const MOVABLE=['astra-speed-control','astra-cruise-hold','expedition-open','expedition-survey','expedition-site','moon-sortie-start','expedition-retry','travel-mode-button','local-space-button','precision-mode-button','surveyor-expedition-pace','surveyor-expedition-pace-extended','survey-scanner-toggle','survey-scanner-log'];
 const allowed=o=>{if(!o)return false;for(let p=o;p;p=p.parentElement)if(p.hidden)return false;return true;};
 // Presentation only: the same seated Astra source root and station route
 // continue updating. Do not release controls, advance the clock, open an
