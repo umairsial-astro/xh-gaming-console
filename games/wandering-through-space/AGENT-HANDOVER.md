@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .129 latest qualified; .131 cumulative restarted after environment interruption.
-- Last heartbeat (UTC): 2026-12-29T03:46:49.640Z
+- Status: ACTIVE — Dot reclaimed stale lease; .81 live, .121 approval outstanding, .129 last exact qualified; reconstruct and qualify pending work from remote source.
+- Last heartbeat (UTC): 2026-12-29T07:43:31.598Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T04:16:49.641Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T08:13:31.598Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -258,3 +258,5 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:46:49.640Z: 03:45 scheduled check; .81 exact main unchanged, .121 approval outstanding. Environment interruption left .131 partial suite 606 checks logged without final summary; restarted exact full, no count claimed. Actual native crew passage M local map incorrectly uses generic Carrier plan/garage legend, and opening independent atlas, selecting/marking Barnard, then HUD frame overwrites atlas title with crew compartment. Agent preparing narrow map context ownership patch; no physical coordinate or marker state change. Separate read-only cold transit source audit finds 930,719B source initially hidden (48 actual native gaze pairs exact RGB/depth) but other reachable camera/hatch/TPP/clone contexts not proven safe, held, no production change. .129 latest qualified. No other site changes.
+
+- 2026-12-29T07:43:31.598Z | Dot | Owner explicitly requested continuation and 15-minute coordination. Lease stale since 04:16 UTC; reread current blob and checked remote main exact 59a668a9916f635b77a52f216b26bf56c8852d73 (.81), exact latest qualified branch wts-triton-orientation-055129 ad5c306be68cc5c3c389b379ab873159ac4245c6 (.129), branch search shows no later published candidate. Read main README and .129 BUILD_PLAN; prior .130/.131 partial results not transferred/qualified. Next: recover exact work if available, otherwise start isolated from .129; prioritize Astra source hull and integrated lighting visual QA and narrow actual crew/atlas UI defects, never overwrite existing work. No new tests claimed, no main update, .121 exact approval outstanding; website remains paused.
