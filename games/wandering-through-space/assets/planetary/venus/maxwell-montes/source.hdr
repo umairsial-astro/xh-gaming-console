@@ -1,0 +1,15 @@
+ENVI
+description = {
+mosaic_allstereo.img}
+samples = 34505
+lines   = 21549
+bands   = 1
+header offset = 0
+file type = ENVI Standard
+data type = 4
+interleave = bsq
+byte order = 0
+map info = {Equirectangular, 1, 1, -1690078.35735304, 8143885.38509742, 600, 600}
+coordinate system string = {PROJCS["equicyl_venus",GEOGCS["GCS_Venus_2000",DATUM["D_Venus_2000",SPHEROID["Venus_2000_IAU_IAG",6051800,0]],PRIMEM["Reference_Meridian",0],UNIT["Degree",0.017453292519943295]],PROJECTION["Equidistant_Cylindrical"],PARAMETER["central_meridian",0],PARAMETER["standard_parallel_1",0],PARAMETER["false_easting",0],PARAMETER["false_northing",0],UNIT["Meter",1]]}
+band names = {
+Band 1}

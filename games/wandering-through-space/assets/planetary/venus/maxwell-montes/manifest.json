@@ -1,0 +1,148 @@
+{
+  "id": "venus-maxwell-montes-v294",
+  "body": "Venus",
+  "name": "Maxwell Montes / Ishtar Terra measured regional observation",
+  "siteReference": "https://planetarynames.wr.usgs.gov/Feature/3766",
+  "use": "Scientific regional observation only; no metre-scale walking, actual landing, current weather, or visible optical color claim. Height field is coarse measured/interpolated source; radar is optional diagnostic overlay.",
+  "source": {
+    "doi": "https://doi.org/10.17189/1519332",
+    "paper": "https://doi.org/10.1029/2012EO120002",
+    "credit": "R. R. Herrick, D. L. Stahlke, V. L. Sharpton / NASA Magellan and NASA PDS Geosciences Node",
+    "binaryUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.img",
+    "labelUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.xml",
+    "headerUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/data/mosaic_allstereo.hdr",
+    "descriptionUrl": "https://pds-geosciences.wustl.edu/mgn/urn-nasa-pds-magellan_stereo_topography/document/magellan_stereo_topography_description.pdf",
+    "nativeDimensions": [
+      34505,
+      21549
+    ],
+    "sourceRangeBytesInclusive": [
+      284748592,
+      293582387
+    ],
+    "sourceRangeSha256": "f4f4e6d4b2ad508e634afc67f323dbddddeb9dd8985bd64b5010e09e93508111",
+    "nativePostingProjectedM": 600.0,
+    "effectiveHorizontalMApprox": [
+      1000,
+      3000
+    ],
+    "verticalResolutionMApprox": [
+      50,
+      100
+    ],
+    "limits": "Combined stereo / GTDR product: some pixels may represent interpolated 5.65km GTDR altimetry, not every native post a stereo observation. Stereo percentage unknown. Geolocation and foreshortening uncertainty; no local or submeter precision claim. PDS source radii reduced by 6040000m datum, not mean-planet-radius altitude.",
+    "independentRowChecks": [
+      {
+        "row": 2063,
+        "range": [
+          284748592,
+          284749107
+        ],
+        "sha256": "0510157a8ff902cad19200b1bf029d9b8749f5d96f3306f8bd6cb50a1457aaa2"
+      },
+      {
+        "row": 2127,
+        "range": [
+          293581872,
+          293582387
+        ],
+        "sha256": "c00a026e87655a16ee8aece0cf4110b0cd06dfdf96e2295a586a8e01b5a3d8ff"
+      }
+    ]
+  },
+  "projection": {
+    "radiusM": 6051800.0,
+    "datumRadiusM": 6040000.0,
+    "upperLeftXY": [
+      -1690078.35735304,
+      8143885.38509742
+    ],
+    "rowColCenter": [
+      2095,
+      3397
+    ],
+    "rowsInclusive": [
+      2063,
+      2127
+    ],
+    "colsInclusive": [
+      3333,
+      3461
+    ],
+    "grid": [
+      129,
+      65
+    ],
+    "pixelConvention": "Pixel centre = original source upper-left edge + half pixel, PDS source area convention; equirectangular planetocentric positive east.",
+    "bboxPixelEdgesWestSouthEastNorthDeg": [
+      2.9323082302009142,
+      65.01454280082814,
+      3.6650973729869567,
+      65.38377764021646
+    ],
+    "centerLatLonDeg": [
+      65.19916022052232,
+      3.2987028015939357
+    ],
+    "projectedPostingM": 600.0,
+    "centerApproxEastPostingM": 251.67923257210026,
+    "centerElevationMAboveDatum": 21362.404296875,
+    "frame": "True local east/up/south tangent radial transform, no horizontal/vertical scaling or exaggeration."
+  },
+  "heightGrid": {
+    "file": "height-grid.f32",
+    "encoding": "little-endian float32 row-major original source elevation metres above 6040000m datum",
+    "validFraction": 1.0,
+    "minM": 20232.498046875,
+    "maxM": 22587.81640625,
+    "reliefM": 2355.318359375
+  },
+  "radar": {
+    "file": "radar-reference.png",
+    "kind": "Registered historical Magellan SAR backscatter reference; WMS grayscale, not calibrated raw DN or actual visible optical color/albedo.",
+    "source": "https://astrogeology.usgs.gov/search/map/venus_magellan_sar_fmap_left_look_global_mosaic_75m",
+    "credit": "NASA Magellan / USGS Astrogeology Science Center, delivered via Lunaserv LROC mapping service",
+    "license": "USGS public-domain source, provider logos excluded; no logos present.",
+    "wmsUrl": "https://wms.im-ldi.com/?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=venus_magellan_leftlook_mosaic_global_75m&STYLES=&SRS=IAU2000%3A29900&FORMAT=image%2Fpng&BBOX=2.9323082302009142%2C65.01454280082814%2C3.6650973729869567%2C65.38377764021646&WIDTH=1032&HEIGHT=520&TRANSPARENT=FALSE",
+    "layer": "venus_magellan_leftlook_mosaic_global_75m",
+    "srs": "IAU2000:29900",
+    "bboxWestSouthEastNorthDeg": [
+      2.9323082302009142,
+      65.01454280082814,
+      3.6650973729869567,
+      65.38377764021646
+    ],
+    "dimensions": [
+      1032,
+      520
+    ],
+    "sourcePostingProjectedM": 75,
+    "intrinsicSARResolutionMApprox": [
+      100,
+      200
+    ],
+    "coverageNote": "Grid bbox matches DEM using source CRS; source mosaic may retain gaps, geometric/foreshortening/brightness differences. Black pixels fraction 0.0; unknown whether black is no-data, no claim full coverage. No filled pixels.",
+    "sha256": "d1f50c9307a7c9cc4da9a9035587248180552764e3eabace880abaeb0aa49bfb",
+    "verifiedResponseSha256": "bfcb0690d52a7097fe601ced97b28fc758a54304dcced541dbb928f626a31fb3",
+    "verifiedResponseBytes": 299667,
+    "pixelParity": "Independent second identical WMS request decoded RGB channels exactly equal saved grayscale pixels; no synthetic pixels or color alteration."
+  },
+  "files": {
+    "source.hdr": {
+      "bytes": 670,
+      "sha256": "c7ed8c172c49a96001743ce1453fc520ba456283b9054b9dcb1df4d5987b9f70"
+    },
+    "source.xml": {
+      "bytes": 10858,
+      "sha256": "20f7d11e2638464b23447efd335c267eb47a41c3a7a0e456f7603fd4ab1a8ae4"
+    },
+    "height-grid.f32": {
+      "bytes": 33540,
+      "sha256": "038b437d2d4e03335f53167b69b06485acea220455ea1d236f0bd31dc2b4ec45"
+    },
+    "radar-reference.png": {
+      "bytes": 209735,
+      "sha256": "d1f50c9307a7c9cc4da9a9035587248180552764e3eabace880abaeb0aa49bfb"
+    }
+  }
+}
