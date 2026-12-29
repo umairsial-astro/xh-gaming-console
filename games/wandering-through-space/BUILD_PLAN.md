@@ -884,3 +884,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Exact cumulative native 1066/1066 passed, 0 failed (386.366s).
 - [ ] Approved actual public/device verification.
 
+
+### 0.10.55.111 (corrected Viking Deimos native shape)
+- [x] Exact official corrected IAU_DEIMOS DSK source, original 5° grid/native vertices/plates and metre transform, source rights/metadata/reproduction. Historical nominal IAU orientation at frozen epoch independently verified; unknown original uncertainty, no optical/live/landing claim.
+- [x] True native shape and lazy near-only visibility, source hull/foreground occultation, no enlargement or original mean radius/owner/route changes. Original Phobos tests retained and bounded GPU fallback.
+- [x] Root integrated Deimos/Phobos native source, clip and steering focused 11/11 passed (4.204s).
+- [x] Exact cumulative native 1070/1070 passed, 0 failed (396.039s).
+- [ ] Approved actual public/device verification.

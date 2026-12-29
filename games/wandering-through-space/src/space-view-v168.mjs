@@ -7,6 +7,7 @@ import {acquireGanymedeOuterMap,ganymedeOuterVisualStatus,shouldLoadGanymedeOute
 import {acquireEuropaOuterMap,europaOuterVisualStatus,shouldLoadEuropaOuter} from './europa-orbital-v216.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 import {PHOBOS_OUTER,phobosShapeEpochValid,phobosOuterStatus,loadPhobosOuterShape,framePhobosOuterShape,phobosGeometryBytes} from './phobos-outer-shape-v258.mjs';
+import {DEIMOS_OUTER,deimosShapeEpochValid,deimosOuterStatus,loadDeimosOuterShape,frameDeimosOuterShape,deimosGeometryBytes} from './deimos-outer-shape-v259.mjs';
 
 // Camera-independent astronomy. Positions use the game's heliocentric J2000
 // ecliptic X,Z,-Y frame, kilometres. A station can rotate freely without
@@ -220,7 +221,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    }
    fallback.visible=false;group.add(fallback);
   }
-  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0,ganymedeState:id==='ganymede'?'unrequested':null,ganymedeLease:null,ganymedeRetryAt:0,europaState:id==='europa'?'unrequested':null,europaLease:null,europaRetryAt:0,...(id==='phobos'?{phobosState:'unrequested',phobosLoad:null,phobosShape:null,phobosEpoch:null,phobosMode:'sphere',phobosReason:'historical source epoch not set',phobosLastNeeded:0,phobosRetryAt:0}:null)});
+  records.set(id,{body,mesh,uniforms,fallback,assetVersion:0,cloudWindMps:0,source:null,error:null,enceladusState:id==='enceladus'?'unrequested':null,enceladusLease:null,enceladusRetryAt:0,ganymedeState:id==='ganymede'?'unrequested':null,ganymedeLease:null,ganymedeRetryAt:0,europaState:id==='europa'?'unrequested':null,europaLease:null,europaRetryAt:0,...(id==='phobos'?{phobosState:'unrequested',phobosLoad:null,phobosShape:null,phobosEpoch:null,phobosMode:'sphere',phobosReason:'historical source epoch not set',phobosLastNeeded:0,phobosRetryAt:0}:null),...(id==='deimos'?{deimosState:'unrequested',deimosLoad:null,deimosShape:null,deimosEpoch:null,deimosMode:'sphere',deimosReason:'historical source epoch not set',deimosLastNeeded:0,deimosRetryAt:0}:null)});
  }
  function loadTexture(value){
   if(value?.isTexture)return Promise.resolve(value);
@@ -363,11 +364,16 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(!r?.phobosLoad&&!r?.phobosShape)return;
   r.phobosLoad?.abort();r.phobosLoad=null;r.phobosShape?.dispose();r.phobosShape=null;r.phobosState='unrequested';r.phobosMode='sphere';r.phobosReason='historical shape outside current demand';evictions++;
  }
+ function retireDeimos(r){
+  if(!r?.deimosLoad&&!r?.deimosShape)return;
+  r.deimosLoad?.abort();r.deimosLoad=null;r.deimosShape?.dispose();r.deimosShape=null;r.deimosState='unrequested';r.deimosMode='sphere';r.deimosReason='historical shape outside current demand';evictions++;
+ }
  function maintainStream(demand,now){
   if(!streamingAssets)return;
   lastDemandMs=now;
   for(const [id,r]of records){
    if(id==='phobos'&&now-r.phobosLastNeeded>STREAM_GRACE_MS)retirePhobos(r);
+   if(id==='deimos'&&now-r.deimosLastNeeded>STREAM_GRACE_MS)retireDeimos(r);
    if(demand.has(id)){r.streamLastNeeded=now;continue;}
    if(now-(r.streamLastNeeded??now)>STREAM_GRACE_MS){retireStream(id,r);retireSpecialMoon(id,r);}
   }
@@ -378,20 +384,20 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  }
  function releaseStreamTextures(){
   if(!streamingAssets)return;
-  for(const [id,r]of records){retireStream(id,r);retireSpecialMoon(id,r);if(id==='phobos')retirePhobos(r);}
+  for(const [id,r]of records){retireStream(id,r);retireSpecialMoon(id,r);if(id==='phobos')retirePhobos(r);if(id==='deimos')retireDeimos(r);}
  }
  function streamInventory(){
-  if(disposed)return {resident:[],loading:[],retry:[],requests,evictions,pending:streamJobs.size,decodedBytes:0,ownedTextureCount:0,ownedDecodedBytes:0,ownedPhobosGeometryBytes:0,lastDemandMs};
+  if(disposed)return {resident:[],loading:[],retry:[],requests,evictions,pending:streamJobs.size,decodedBytes:0,ownedTextureCount:0,ownedDecodedBytes:0,ownedPhobosGeometryBytes:0,ownedDeimosGeometryBytes:0,lastDemandMs};
   const resident=[],loading=[],retry=[],textures=new Set();
-  for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready'||r.europaState==='ready'||r.phobosState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading'||r.europaState==='loading'||r.phobosState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
-  return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,ownedTextures.size-1),ownedDecodedBytes:[...ownedTextures].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),ownedPhobosGeometryBytes:phobosGeometryBytes(records.get('phobos')?.phobosShape),lastDemandMs};
+  for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready'||r.europaState==='ready'||r.phobosState==='ready'||r.deimosState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading'||r.europaState==='loading'||r.phobosState==='loading'||r.deimosState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
+  return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,ownedTextures.size-1),ownedDecodedBytes:[...ownedTextures].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),ownedPhobosGeometryBytes:phobosGeometryBytes(records.get('phobos')?.phobosShape),ownedDeimosGeometryBytes:deimosGeometryBytes(records.get('deimos')?.deimosShape),lastDemandMs};
  }
  if(loadDefaults&&loader){
   const defaults=Object.fromEntries(Object.entries(defaultMaps).map(([id,path])=>[id,{map:new URL('../assets/'+path,import.meta.url).href}]));
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):null;}
+ function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -439,7 +445,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(!bounds||angular<PHOBOS_OUTER.minAngularRadiusRad){r.phobosReason='angular size below source threshold or outside camera view';return;}
   for(const other of samples){
    if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm)continue;
-   const [eq,polar]=visualAxes(other.body),min=Math.min(eq,polar);
+   const [eq,polar]=visualAxes(other.body),irregular=other.id==='phobos'?PHOBOS_OUTER:other.id==='deimos'?DEIMOS_OUTER:null,nearShape=irregular&&other.rangeKm>irregular.maxRadiusKm&&Math.asin(irregular.maxRadiusKm/other.rangeKm)>=irregular.minAngularRadiusRad&&phobosShapeEpochValid(epoch),min=nearShape?0:Math.min(eq,polar);
    if(other.rangeKm<=Math.max(eq,polar))continue;
    const separation=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));
    if(other.rangeKm+min<s.rangeKm-PHOBOS_OUTER.maxRadiusKm&&separation+angular<=Math.asin(min/other.rangeKm)){r.phobosReason='fully covered by a nearer celestial body';return;}
@@ -449,7 +455,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    // analytic sphere whenever these conservative screen bounds overlap.
    if(!software){
     const ringScale=Math.max(1,...(records.get(other.id)?.ringRows||rings[other.id]||[]).map(x=>x[1]));
-    const otherBounds=spaceDiskBounds(new T.Vector3().fromArray(other.direction).applyQuaternion(basisQ).applyQuaternion(cameraInverse),Math.max(eq,polar)*ringScale/other.rangeKm,camera.projectionMatrix);
+    const otherBounds=spaceDiskBounds(new T.Vector3().fromArray(other.direction).applyQuaternion(basisQ).applyQuaternion(cameraInverse),Math.max(eq,polar,nearShape?irregular.maxRadiusKm:0)*ringScale/other.rangeKm,camera.projectionMatrix);
     if(otherBounds&&bounds[0]<otherBounds[2]&&bounds[2]>otherBounds[0]&&bounds[1]<otherBounds[3]&&bounds[3]>otherBounds[1]){r.phobosReason='nearer celestial overlap; analytic depth-safe reference retained';return;}
    }
   }
@@ -462,6 +468,40 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(disposed||r.phobosLoad!==controller){rec.dispose();return;}
    r.phobosShape=rec;r.phobosLoad=null;r.phobosState='ready';group.add(rec.root);
   }).catch(()=>{if(r.phobosLoad===controller){r.phobosLoad=null;r.phobosState='unavailable';r.phobosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
+  streamJobs.add(pending);
+ }
+ function frameDeimos(r,s,samples,epoch,order,now){
+  r.deimosEpoch=deimosShapeEpochValid(epoch)?epoch:null;r.deimosMode='sphere';if(r.deimosShape)r.deimosShape.root.visible=false;
+  if(!streamingAssets||r.deimosEpoch===null){r.deimosReason='dated IAU model orientation unavailable';return;}
+  if(s.rangeKm<=DEIMOS_OUTER.maxRadiusKm){r.deimosReason='inside conservative source-shape bounds; game mean-radius reference retained';return;}
+  const angular=Math.asin(DEIMOS_OUTER.maxRadiusKm/s.rangeKm),direction=vector.fromArray(s.direction).applyQuaternion(basisQ);
+  const bounds=spaceDiskBounds(direction.clone().applyQuaternion(cameraInverse),DEIMOS_OUTER.maxRadiusKm/s.rangeKm,camera.projectionMatrix);
+  if(!bounds||angular<DEIMOS_OUTER.minAngularRadiusRad){r.deimosReason='angular size below source threshold or outside camera view';return;}
+  for(const other of samples){
+   if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm)continue;
+   const [eq,polar]=visualAxes(other.body),irregular=other.id==='phobos'?PHOBOS_OUTER:other.id==='deimos'?DEIMOS_OUTER:null,nearShape=irregular&&other.rangeKm>irregular.maxRadiusKm&&Math.asin(irregular.maxRadiusKm/other.rangeKm)>=irregular.minAngularRadiusRad&&phobosShapeEpochValid(epoch),min=nearShape?0:Math.min(eq,polar);
+   if(other.rangeKm<=Math.max(eq,polar))continue;
+   const separation=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));
+   if(other.rangeKm+min<s.rangeKm-DEIMOS_OUTER.maxRadiusKm&&separation+angular<=Math.asin(min/other.rangeKm)){r.deimosReason='fully covered by a nearer celestial body';return;}
+   // The native GPU mesh writes its own depth to resolve real source
+   // crater/limb geometry. A later, nearer analytic disk cannot then be
+   // composited safely at the fixed celestial depth. Preserve the original
+   // analytic sphere whenever these conservative screen bounds overlap.
+   if(!software){
+    const ringScale=Math.max(1,...(records.get(other.id)?.ringRows||rings[other.id]||[]).map(x=>x[1]));
+    const otherBounds=spaceDiskBounds(new T.Vector3().fromArray(other.direction).applyQuaternion(basisQ).applyQuaternion(cameraInverse),Math.max(eq,polar,nearShape?irregular.maxRadiusKm:0)*ringScale/other.rangeKm,camera.projectionMatrix);
+    if(otherBounds&&bounds[0]<otherBounds[2]&&bounds[2]>otherBounds[0]&&bounds[1]<otherBounds[3]&&bounds[3]>otherBounds[1]){r.deimosReason='nearer celestial overlap; analytic depth-safe reference retained';return;}
+   }
+  }
+  r.deimosLastNeeded=now;
+  if(r.deimosShape&&frameDeimosOuterShape(r.deimosShape,s,r.deimosEpoch,basisQ,camera,order)){r.deimosMode='shape';r.deimosReason='verified historical relief';return;}
+  r.deimosReason='historical shape not resident';
+  if(r.deimosLoad||now<r.deimosRetryAt||streamJobs.size>=STREAM_CONCURRENT)return;
+  const controller=new AbortController();r.deimosLoad=controller;r.deimosState='loading';requests++;
+  const pending=loadDeimosOuterShape({software,mobile,signal:controller.signal,fetchImpl}).then(rec=>{
+   if(disposed||r.deimosLoad!==controller){rec.dispose();return;}
+   r.deimosShape=rec;r.deimosLoad=null;r.deimosState='ready';group.add(rec.root);
+  }).catch(()=>{if(r.deimosLoad===controller){r.deimosLoad=null;r.deimosState='unavailable';r.deimosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
   streamJobs.add(pending);
  }
  function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
@@ -485,6 +525,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    s.visualInside=s.rangeKm===0||s.rangeKm**2*((unitCentre.x**2+unitCentre.z**2)/eq**2+unitCentre.y**2/polar**2)<=1;
    r.mesh.visible=!s.visualInside&&!software;if(r.fallback)r.fallback.visible=!s.visualInside;
    if(s.id==='phobos'){framePhobos(r,s,samples,phobosEpochMs,order,assetNowMs);s.visualSource=visualSource(s.id);}
+   if(s.id==='deimos'){frameDeimos(r,s,samples,phobosEpochMs,order,assetNowMs);s.visualSource=visualSource(s.id);}
    if(s.id==='enceladus'||s.id==='ganymede'||s.id==='europa')s.visualSource=visualSource(s.id);
    if(streamingAssets&&s.id===selectedBodyId)demand.set(s.id,Infinity);
    if(s.visualInside)continue;
@@ -522,6 +563,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     }colours.needsUpdate=true;
    }
    if(r.phobosMode==='shape'){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;}
+   if(r.deimosMode==='shape'){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;}
   }
   maintainStream(demand,assetNowMs);
   // Stars stay fixed to celestial coordinates; moving the camera changes
@@ -537,7 +579,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   retirePhobos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;

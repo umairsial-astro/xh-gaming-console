@@ -1,0 +1,52 @@
+{
+  "body": "Deimos",
+  "source": {
+    "url": "https://naif.jpl.nasa.gov/pub/naif/MEX/kernels/dsk/DEIMOS_K005_THO_V02.BDS",
+    "sha256": "7580135c67da5a937d762d81531a9d0953d157544de95928375fcb103e377197",
+    "bytes": 388096,
+    "credit": "Peter Thomas Viking Orbiter imagery PDS EAR-A-5-DDR-SHAPE-MODELS-V2.1; ESA SPICE Service Alfredo Escalante Lopez May 11 2023 corrected version 0.2; NASA JPL NAIF archive",
+    "rights": "https://naif.jpl.nasa.gov/naif/rules.html and https://naif.jpl.nasa.gov/naif/credit.html",
+    "frame": "IAU_DEIMOS",
+    "gridDegrees": 5,
+    "registrationCorrection": "2023 v0.2 corrects 180 degree model rotation and west-positive input longitude handling; retain corrected IAU_DEIMOS source coordinates.",
+    "radiusKm": [
+      3.5822,
+      8.7068
+    ],
+    "sourceBoundsKm": [
+      [
+        -8.346206393348645,
+        -6.595107759776783,
+        -5.264772103849778
+      ],
+      [
+        7.5426664229969935,
+        6.124914889649885,
+        5.792359283786418
+      ]
+    ]
+  },
+  "display": {
+    "file": "deimos-relief.glb",
+    "bytes": 91852,
+    "gzipBytesForTransferEstimate": 70265,
+    "sha256": "ce54bbd5993fc4c44ba257ff659c686143e23158fb53a0c332e11a9b7e3bc611",
+    "vertices": 2522,
+    "triangles": 5040,
+    "boundsMetres": [
+      [
+        -8346.2060546875,
+        -5264.77197265625,
+        -6124.9150390625
+      ],
+      [
+        7542.66650390625,
+        5792.359375,
+        6595.10791015625
+      ]
+    ]
+  },
+  "sourceConvertedFloat32PositionSha256": "96f8cea5ded9807022b495f47f7be1ce6e45be59f20bcdce286dc623208b4a22",
+  "sourcePlateIndexUint16Sha256": "0b635d32691d1622b7542ca9cb203d23ba34fda929185197bf082d631c4c13bb",
+  "note": "Exact original vertex/plate indices; IEEE float32 metre coordinates (X,Z,-Y) with computed smooth vertex normals. No recenter, scale change, fabricated detail, optical imagery or live observation. Original coarse reconstructed Viking model has unknown physical uncertainty. Nominal IAU orientation model only."
+}
