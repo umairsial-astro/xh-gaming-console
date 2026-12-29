@@ -53,20 +53,29 @@ rotate('landscape-primary',W,H);let w=await readyWorld(),m=w.m;
 assert.equal(m.vehicleControl.owner,'astra-walk');assert.equal($('mobile-landscape-gate').hidden,true);assert(!$('app').inert);assert.equal(root.dataset.mobileLandscape,'true');
 
 const {SoftwareRaster}=await import('../src/software-raster-source-occlusion-v149.mjs');
-const {canWalkCarrier,carrierTarget}=await import('../src/carrier-state-v124-dock.mjs');
+const {canWalkCarrier,carrierTarget,CARRIER_TRAVEL}=await import('../src/carrier-state-v124-dock.mjs');
 const {parkedHovercarOccludedFromBridge}=await import('../src/carrier-hover-source-demand-v199.mjs');
 w.requireDeferredHoverSource('camera view');await wait(()=>w._carrierView?.hover);
-const view=w._carrierView,sourceHover=view.hover;assert(sourceHover?.parent===view.deck);w.cameraFrame();
+const view=w._carrierView,sourceHover=view.hover,sourceSurvey=view.survey;assert(sourceSurvey?.parent===view.deck);assert(sourceHover?.parent===view.deck);w.cameraFrame();
 const orig=structuredClone(m.carrierVisit),origPlayer=structuredClone(m.player);assert(parkedHovercarOccludedFromBridge(m,true));
-let pairs=0,deltaScanned=0,baseScanned=0;
+let pairs=0,deltaScanned=0,baseScanned=0,surveyAvoided=0,surveyBase=0;
 const Wp=320,Hp=220;
 function render(scene,cam){scene.updateMatrixWorld(true);cam.updateMatrixWorld(true);const a=new Uint8ClampedArray(Wp*Hp*4),r=new SoftwareRaster();const stats=r.draw(scene,cam,{data:a,width:Wp,height:Hp},Wp,Hp);return{a,depth:r.buffer.depth.slice(),stats};}
 function pose(x,z,yaw,pitch,stance){assert(canWalkCarrier(m.carrierVisit,x,z));Object.assign(m.carrierVisit,{x,z,yaw,pitch});Object.assign(m.player,{stance,yawRad:yaw,pitchRad:pitch,bodyYawRad:yaw});}
+const {shortenCarrierCamera}=await import('../src/carrier-art-dock-clearance-v141.mjs');
 function checkPairs(mode){
  assert.equal(w.settings.camera,mode);for(const [x,z,stance,yaw,pitch] of [[11.2,-1.73,'stand',-Math.PI/2,0],[11.2,-1.73,'stand',Math.PI/2,0],[7.85,-1.73,'stand',Math.PI/2,0],[15.5,0,'stand',0,1.15],[9.5,0,'crouch',Math.PI/2,-1.15],[7.85,1.73,'prone',Math.PI/2,.7],[11.2,0,'prone',-Math.PI/2,-.7],[9.5,1.73,'crouch',Math.PI,.9]]){
-  pose(x,z,yaw,pitch,stance);w.cameraFrame(1000,{});assert.equal(sourceHover.visible,false,'actual closed bridge presentation gate');assert.equal(sourceHover.parent,view.deck,'source retained');
+  pose(x,z,yaw,pitch,stance);w.cameraFrame(1000,{});assert.equal(sourceHover.visible,false,'actual closed bridge presentation gate');assert.equal(sourceSurvey.visible,false,'actual docked Surveyor gate');assert.equal(sourceSurvey.parent,view.deck);assert.equal(sourceHover.parent,view.deck,'source retained');
   const cam=w.camera,scene=w.activeScene();cam.aspect=Wp/Hp;cam.updateProjectionMatrix();const pos=cam.position.clone(),rot=cam.quaternion.clone(),hidden=render(scene,cam);
   sourceHover.visible=true;const visible=render(scene,cam);sourceHover.visible=false;
+  sourceSurvey.visible=true;const surveyVisible=render(scene,cam);sourceSurvey.visible=false;
+  assert.deepEqual(hidden.a,surveyVisible.a,'Surveyor exact native RGBA');assert.deepEqual(hidden.depth,surveyVisible.depth,'Surveyor exact depth');assert.equal(hidden.stats.fragments,surveyVisible.stats.fragments);assert.equal(hidden.stats.visible,surveyVisible.stats.visible);assert(hidden.stats.scanned<=surveyVisible.stats.scanned);
+  surveyAvoided+=surveyVisible.stats.scanned-hidden.stats.scanned;surveyBase+=surveyVisible.stats.scanned;
+  if(mode==='third-person'){
+   const {position,quaternion}=cam,anchor=new T.Vector3(x,w.centreM,z),wanted=anchor.clone().add(new T.Vector3(Math.sin(yaw)*Math.cos(pitch)*3.1,1,Math.cos(yaw)*Math.cos(pitch)*3.1));
+   const clipped=shortenCarrierCamera([view.deck],anchor,wanted,.31,[w.player,cam]);sourceSurvey.visible=true;
+   const originalClip=shortenCarrierCamera([view.deck],anchor,wanted,.31,[w.player,cam]);sourceSurvey.visible=false;assert.deepEqual(clipped.toArray(),originalClip.toArray());
+  }
   assert.deepEqual(hidden.a,visible.a,'same source native RGBA');assert.deepEqual(hidden.depth,visible.depth,'same source native depth');assert.equal(hidden.stats.fragments,visible.stats.fragments);assert(hidden.stats.scanned<=visible.stats.scanned);assert.deepEqual(cam.position.toArray(),pos.toArray());assert.deepEqual(cam.quaternion.toArray(),rot.toArray());
   deltaScanned+=visible.stats.scanned-hidden.stats.scanned;baseScanned+=visible.stats.scanned;pairs++;
  }
@@ -78,13 +87,23 @@ checkPairs('third-person');Object.assign(m.carrierVisit,orig);Object.assign(m.pl
 // using the presentation gate in the walkable bridge.
 tap('world-interact');assert.equal(m.vehicleControl.owner,'astra-pilot');w.cameraFrame();tap('mobile-view-control');w.cameraFrame();
 assert.equal(w.settings.camera,'third-person');const clone=w._astraPilotVisual.groups.find(g=>g.id==='docked-hovercar')?.o;assert(clone?.visible&&clone.parent===w._astraPilotVisual.root);assert.equal(clone.children[0].geometry,sourceHover.children[0].geometry);
+const surveyClone=w._astraPilotVisual.groups.find(g=>g.id==='docked-surveyor')?.o;assert(surveyClone?.visible&&surveyClone.parent===w._astraPilotVisual.root);
+const meshes=o=>{const a=[];o.traverse(n=>{if(n.isMesh)a.push(n.geometry)});return a;};const originalSurveyMeshes=meshes(sourceSurvey);assert(originalSurveyMeshes.length>0);assert(meshes(surveyClone).every(g=>originalSurveyMeshes.includes(g)));
 tap('mobile-view-control');tap('world-interact');assert.equal(m.vehicleControl.owner,'astra-walk');
 // Actual door interaction from a legal nearby fixture pose: disabling the
 // guard happens in the opening frame, before the player enters the aisle.
 pose(8.1,0,Math.PI/2,0,'stand');w.cameraFrame();w.updateHUD();assert.equal(carrierTarget(m),'Hatch_3');tap('world-interact');
-assert(m.carrierVisit.doors.Hatch_3);w.cameraFrame();assert.equal(sourceHover.visible,true);assert.equal(sourceHover.parent,view.deck);
+assert(m.carrierVisit.doors.Hatch_3);w.cameraFrame();assert.equal(sourceSurvey.visible,true);assert.equal(sourceHover.visible,true);assert.equal(sourceHover.parent,view.deck);
 for(let i=0;i<120;i++){w.stepSimulation({},1/60);w.cameraFrame(i*16.7,{});}
 assert(m.carrierVisit.doorProgress.Hatch_3>.99);for(let i=0;i<120&&m.carrierVisit.x>5.8;i++){w.stepSimulation({forward:1},1/60);w.cameraFrame(i*16.7,{});}
-assert(m.carrierVisit.x<7.4);assert.equal(sourceHover.visible,true);assert.deepEqual(mem,initialBytes);
+assert(m.carrierVisit.x<7.4);assert.equal(sourceHover.visible,true);assert.equal(sourceSurvey.visible,true);
+// Legal nearby dock fixture pose, then original real hatch interaction,
+// steps, boarding/exit and source visibility in both cabin and Astra deck.
+pose(CARRIER_TRAVEL.stairX,4.2,0,0,'stand');w.cameraFrame();w.updateHUD();assert.equal(carrierTarget(m),'open-surveyor');tap('world-interact');
+for(let i=0;i<130;i++)w.stepSimulation({},1/60);w.cameraFrame();assert(m.carrierVisit.stairs>.99);assert(sourceSurvey.visible);
+for(let i=0;i<130&&m.carrierVisit.z>1.83;i++)w.stepSimulation({forward:1},1/60);w.cameraFrame();w.updateHUD();
+assert.equal(carrierTarget(m),'enter-surveyor');tap('world-interact');w.cameraFrame();w.updateHUD();assert.equal(m.vehicleControl.owner,'surveyor-cabin');assert(sourceSurvey.visible&&view.cabin?.visible);
+assert.equal(carrierTarget(m),'leave-surveyor');tap('world-interact');w.cameraFrame();assert.equal(m.vehicleControl.owner,'astra-walk');assert(sourceSurvey.visible);assert(!view.cabin.visible);assert.deepEqual(mem,initialBytes);
+assert(surveyAvoided>0);console.log('Surveyor exact paired software scans avoided',surveyAvoided,'of',surveyBase,'paired camera rays and real stair/cabin entry/exit passed');
 assert(deltaScanned>0,'some reachable bridge views avoid scanned source triangles');console.log('actual source closed bridge native paired frames',pairs,'avoided scanned triangles',deltaScanned,'baseline',baseScanned,'original pixels/depth/fragments exact; real pilot clone and opened hatch source retained');
 tap('world-pause');process.exit(0);

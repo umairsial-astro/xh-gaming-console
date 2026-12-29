@@ -1,4 +1,4 @@
-import {parkedHovercarOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
+import {parkedHovercarOccludedFromBridge,dockedSurveyorOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
 import {requestNosePodFinish,releaseNosePodFinish} from './station-nose-pod-finish-v260.mjs';
 import {requestWingCladding,releaseWingCladding} from './station-wing-cladding-v259.mjs';
 import {updateAstraNativeFixtures,applyAstraFixtureLight} from './astra-station-lighting-v225.mjs';
@@ -122,7 +122,7 @@ export function frameCarrierView(view,w,t,input){
  const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
  const lighting=updateAstraNativeFixtures(view.deck,m,{reducedMotion:!!w.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});for(const l of view.lights||[]){l.userData.astraBaseIntensity??=l.intensity;applyAstraFixtureLight(l,lighting,l.userData.astraBaseIntensity);}w.stage.host.dataset.astraLighting=lighting.mode;
  if(!walk){requestBowFinish(view.deck);requestStationHullArt(view.deck);}if(!walk)requestStationCladding(view.deck);if(!walk)requestNosePodFinish(view.deck);if(!walk)requestWingCladding(view.deck);
- view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(pose.pitch||0,pose.yaw,pose.bank||0,'YXZ');view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=true;
+ view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(pose.pitch||0,pose.yaw,pose.bank||0,'YXZ');view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=!dockedSurveyorOccludedFromBridge(m,pose,w.software);
  // In the independent cabin, keep actual exterior access pieces but not
  // the source solid hull enclosing camera. External view keeps full source.
  view.survey.traverse(o=>{const a=o.userData?.jazooneAccess;if(a){

@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.135 native-qualified (source visibility and software traversal; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.136 native-qualified (source-specific closed bridge traversal; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1038,3 +1038,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Separate exact parked Hovercar software-only strict closed-bridge presentation guard: 288 actual native samples exact RGB/depth/fragments and 14.06% fewer scanned triangles; 16 permanent paired source tests incl pitch extremes avoid 196,945 scans of 1,207,587, actual original pilot clone and hatch/aisle restore, no source removal or mission/save mutation, GPU unaffected.
 - [x] Exact combined native test/QA 1137/1137, zero failures/skips/cancellations (192.426 s). No physical device or speed benchmark claim.
 - [ ] Docked Surveyor read-only 288-pair source audit (exact pixels/depth; 7.19% potential native scan reduction) held until source/access/collision and clone transitions proved independently. Ordinary candidate browser/device and approved publication still pending; main .81 unchanged.
+
+### 0.10.55.136 (native source-specific docked Surveyor visibility, isolated)
+- [x] Strict fresh unsaved software closed bridge guard for original docked Surveyor only. Retain original source, stowed access, camera geometry/collision, external clone, all gameplay/saves and GPU visibility.
+- [x] Final actual native 288 paired FPP/TPP frames exact RGB/depth/visible triangles/fragments at 480×330, 1,213,398 of 16,886,617 scans avoided (7.19%). Permanent 16 pairs include pitch extremes, representative TPP camera ray equivalence, normal pilot exterior source clone, actual Hatch_3 open/walk and original hatch/stair/cabin board/exit route. Guard negatives and unchanged slots pass.
+- [x] Full exact native tests+QA 1138/1138, zero failures/skips/cancellations (193.179 s). No physical handset/GPU/FPS claim.
+- [ ] Pending ordinary candidate browser/device and exact approved public release. Main .81 unchanged; approval not substituted.
