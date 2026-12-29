@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.98 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.112 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -890,4 +890,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] True native shape and lazy near-only visibility, source hull/foreground occultation, no enlargement or original mean radius/owner/route changes. Original Phobos tests retained and bounded GPU fallback.
 - [x] Root integrated Deimos/Phobos native source, clip and steering focused 11/11 passed (4.204s).
 - [x] Exact cumulative native 1070/1070 passed, 0 failed (396.039s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.112 (corrected Deimos shape guide)
+- [x] Original source 91,852-byte existing .111 mesh reused, exact original source frame, independent vertex/index checks and labelled historical uncertainty, credits, neutral relief.
+- [x] Options-only source guide actual native draw, portrait/landscape bounds, rotation, exact reset, lazy cancellation/disposal/failed source no substitute; original 37+9 source registry identity preserved.
+- [x] Focused original/current guide registry 14/14 (3.845s); integrated source/exterior/current guide 7/7 (2.609s).
+- [x] Initial one stale exact revision fixture; corrected native MOLA source/cache/flight 1/1 (10.216s), exact independently run cumulative 1071/1071 passed, 0 failed (569.608s).
 - [ ] Approved actual public/device verification.
