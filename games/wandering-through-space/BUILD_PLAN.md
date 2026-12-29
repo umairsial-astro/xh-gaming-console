@@ -1179,3 +1179,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual fresh unseeded native New Story registered source walk, no eager source, 404/corrupt/stale authorization retry, actual source collision/stride/guard, exact return to original scene and 13 original objects; physical original Surveyor reboard/lift prior saved mission.
 - [ ] Full cumulative qualification, owner approval, public and physical-device verification.
 - [x] Final combined native focused 74/74 in one clean invocation; inherited Jezero HiRISE, registered sources, original manual route, renderer/source startup, crew/rover and source markers preserved.
+
+### 0.10.55.158 (unqualified optional High GPU native-room material)
+- [x] Integrate verified authored High-only sleep source atlas and credits/generator on exact .157 core, no held .156.
+- [x] Demand in current actual Astra-walk sleep doorway/room only with explicit High WebGL2 source-ready path. Original physical geometry/UV/camera/collision/lighting and adjacent rooms, owner, mission and saves preserved; no compatibility/Balanced/Low fetch or settings changes.
+- [x] Exact source factors/fingerprint/UV1 charts, private material clones, three checked texture sizes. Failed/stale/changed source keeps original source; release restores source references and disposes optional material/texture/UV GPU allocations on room, quality or source lifecycle changes.
+- [x] Native production carrier frame physical hatch/room route and source identity; original compatibility pixels/depth/receivers unchanged; High three-map objects and repeated disposal verified. No actual physical GPU/phone FPS claims.
+- [ ] Full cumulative qualification, owner approval, actual public browser and physical device checks.
+- [x] Final exact focused native 32/32 plus independent source-gate lifecycle fixture.

@@ -1,3 +1,4 @@
+import {syncAstraSleepRoomPBR,releaseAstraSleepDeckPBR} from './astra-sleep-room-pbr-v292.mjs';
 import {requestCockpitSurroundWhenVisible} from './astra-cockpit-surround-pbr-v288.mjs';
 import {requestBodyPBR,releaseBodyPBR} from './station-body-pbr-v275.mjs';
 import {parkedHovercarOccludedFromBridge,dockedSurveyorOccludedFromBridge} from './carrier-hover-source-demand-v199.mjs';
@@ -122,6 +123,7 @@ function makeCabin(view,software,shipPose){
 const vec=(yaw,pitch)=>new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
 export function frameCarrierView(view,w,t,input){
  const m=w.m,s=m.carrierVisit,pose=carrierShipPose(s),p=m.player,c=w.camera,walk=s.mode==='carrier'||s.mode==='ship-cabin',inside=s.mode==='ship-cabin',hover=s.mode.startsWith('hover'),fpp=w.settings.camera==='first-person';
+ syncAstraSleepRoomPBR(w,view.deck);
  const lighting=updateAstraNativeFixtures(view.deck,m,{reducedMotion:!!w.settings.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true});for(const l of view.lights||[]){l.userData.astraBaseIntensity??=l.intensity;applyAstraFixtureLight(l,lighting,l.userData.astraBaseIntensity);}w.stage.host.dataset.astraLighting=lighting.mode;
  if(!walk){requestBowFinish(view.deck);requestStationHullArt(view.deck);}if(!walk)requestStationCladding(view.deck);if(!walk)requestBodyPBR(view.deck);if(!walk)requestNosePodFinish(view.deck);if(!walk)requestWingCladding(view.deck);
  view.survey.position.set(pose.x,pose.y,pose.z);view.survey.rotation.set(pose.pitch||0,pose.yaw,pose.bank||0,'YXZ');view.survey.userData.setAccess(s.hatch,s.stairs);view.survey.userData.setGear(pose.gear);view.survey.visible=!dockedSurveyorOccludedFromBridge(m,pose,w.software);
@@ -206,7 +208,7 @@ export function frameCarrierView(view,w,t,input){
  return true;
 }
 export function releaseCarrierView(view,camera,player){
- if(!view||view.disposed)return;view.disposed=true;if(view.deck.userData.astra)view.deck.userData.astra.disposed=true;cancelDeferredCarrierHovercar(view);releaseCatalogueSky(view.scene);camera?.removeFromParent();player?.removeFromParent();
+ if(!view||view.disposed)return;view.disposed=true;releaseAstraSleepDeckPBR(view.deck);if(view.deck.userData.astra)view.deck.userData.astra.disposed=true;cancelDeferredCarrierHovercar(view);releaseCatalogueSky(view.scene);camera?.removeFromParent();player?.removeFromParent();
  // Detach the shared Surveyor clone before normal scene disposal.
  releaseDockAccessClearance(view.survey);view.survey.removeFromParent();view.survey.clear();view.scene.environment=null;view.reflections?.dispose();view.shadow.removeFromParent();view.shadow.geometry.dispose();view.shadow.material.map.dispose();view.shadow.material.dispose();
  if(view.cabin){view.cabin.userData.interior.disposed=true;view.cabin.removeFromParent();clearScene(view.cabin);}
