@@ -31,8 +31,8 @@ test('rotation cancellation during actual native pending imports retains one imp
 
 test('actual .161 import map and renderer preflight resolve the same revised exact source raster, with inherited source cue and high room pins',async()=>{
  const {readFile}=await import('node:fs/promises'),html=await readFile(new URL('../index.html',import.meta.url),'utf8'),raw=html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1],imports=JSON.parse(raw).imports,doc={querySelector:()=>({textContent:raw})};
- for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.159':'?rev=0.10.55.153'));
- for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-map-observables-v138.mjs'?'?rev=0.10.55.162':'?rev=0.10.55.154'));
+ for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.159':'?rev=0.10.55.163-home1'));
+ for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-map-observables-v138.mjs'?'?rev=0.10.55.163-home1':'?rev=0.10.55.154'));
  assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.162');
  for(const name of ['planet-surface-map-ui-v169.mjs','mars-jezero-hirise-source-v296.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.155');
  for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','planet-surface-v168.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.163':['mars-ctx-ground-sites-v289.mjs','planet-surface-v168.mjs'].includes(name)?'?rev=0.10.55.159':'?rev=0.10.55.157'));

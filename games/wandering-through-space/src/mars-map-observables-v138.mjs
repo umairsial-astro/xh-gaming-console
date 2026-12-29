@@ -1,3 +1,4 @@
+import {GALE_HOME_HAB_APPROACH} from './surface-physics-core-mars-v118.mjs';
 import {cargoState} from './expedition-cargo-state-v303.mjs';
 import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import * as T from '../vendor/three/three.module.min.js';
@@ -59,19 +60,45 @@ export function clearSurveyReferenceWaypoint(m,id){
  const marker=savedWaypoint(m);m.markers=(m.markers||[]).filter(v=>v!==marker);return true;
 }
 
+// Independent, explicitly selected fictional home approach. The native
+// HAB remains at the old Gale site; remote launch/emergency anchor is unrelated.
+export const GALE_HOME_REFERENCE_ID='gale-home-reference';
+export function galeHomeReferenceStatus(m,{selectedOnly=false}={}){
+ if(!m?.surface)return null;
+ const worldId=m.worldId||m.surface?.id||'mars';
+ const marker=(m.markers||[]).find(v=>v?.id===GALE_HOME_REFERENCE_ID&&v.worldId===worldId);
+ // Default gameplay need not calculate home geometry/range until explicitly
+ // selected. The map panel separately requests availability while open.
+ if(selectedOnly&&!marker)return null;
+ const target=galeCoordinates(...GALE_HOME_HAB_APPROACH);
+ const p=radialFromGeo(target.latitudeDeg,target.longitudeDeg);
+ const chosen=!!marker&&Array.isArray(marker.canonical)&&marker.canonical.length===3&&marker.canonical.every(Number.isFinite)&&new T.Vector3(...marker.canonical).normalize().distanceTo(p)<1e-9;
+ return {target,chosen,rangeM:referenceArcM(mapGeoForMission(m),target),marker,worldId,deployed:m.surface.habDeployed===true};
+}
+export function setGaleHomeReference(m,enabled){
+ const s=galeHomeReferenceStatus(m);if(!s||s.chosen===!!enabled)return false;
+ const marker={id:GALE_HOME_REFERENCE_ID,worldId:s.worldId,x:GALE_HOME_HAB_APPROACH[0],z:GALE_HOME_HAB_APPROACH[1],canonical:radialFromGeo(s.target.latitudeDeg,s.target.longitudeDeg).toArray()};
+ m.markers=(m.markers||[]).filter(v=>v?.id!==marker.id||v.worldId!==marker.worldId);if(enabled)m.markers.push(marker);return true;
+}
 // Passive game HUD hint using the same transported tangent axes as the
 // accepted Surveyor scene motion. This is not a compass, real navigation,
 // route command, safe landing guidance or camera aiming.
 export function surveyReferenceHeadingCue(m){
- const q=m?.manualSpace;
- if(q?.version!==1||q.emergency||m.spaceTravel?.phase==='descent'||!isLocalSpace(m)||m.vehicleControl?.owner!=='surveyor'||m.carrierVisit||m.surface?.interior||m.planetExpedition||!(m.player?.healthPercent>0)||!Number.isFinite(q.heading))return null;
  const marker=savedWaypoint(m),id=marker?.surveyReferenceId;
  if(!id)return null;const site=ctxGroundSite(id);
  if(!site||!Array.isArray(marker.canonical)||marker.canonical.length!==3||!marker.canonical.every(Number.isFinite))return null;
  const target=radialFromGeo(site.lat,site.lon),pin=new T.Vector3(...marker.canonical).normalize();
- // Only the actual saved crop centre is eligible; a legacy/custom pin with
- // copied metadata must never acquire this cue.
  if(pin.distanceTo(target)>1e-9)return null;
+ return gameReferenceCue(m,id,site.lat,site.lon,target,false);
+}
+export function galeHomeHeadingCue(m){
+ const home=galeHomeReferenceStatus(m,{selectedOnly:true});if(!home?.chosen)return null;
+ const {latitudeDeg:lat,longitudeDeg:lon}=home.target;
+ return gameReferenceCue(m,GALE_HOME_REFERENCE_ID,lat,lon,radialFromGeo(lat,lon),true);
+}
+function gameReferenceCue(m,id,lat,lon,target,home){
+ const q=m?.manualSpace;
+ if(q?.version!==1||q.emergency||m.spaceTravel?.phase==='descent'||!isLocalSpace(m)||m.vehicleControl?.owner!=='surveyor'||m.carrierVisit||m.surface?.interior||m.planetExpedition||!(m.player?.healthPercent>0)||!Number.isFinite(q.heading))return null;
  let east,south;
  if(validGeodesic(q.geodesic)){
   const t=basisFor(q.geodesic);east=target.dot(t.east);south=target.dot(t.south);
@@ -81,12 +108,14 @@ export function surveyReferenceHeadingCue(m){
   // During local-chart Surveyor flight the actual accepted game movement
   // is still in the departure anchor's projected X/Z axes. A crop within
   // that same bounded chart can use its existing exact projected waypoint.
-  // Never derive a long-range path outside the installed chart.
+  // Survey crops keep the existing in-chart guard. The explicit game home
+  // reference may point outside the installed chart, but does not request
+  // terrain, route or landing; it is a projected reference direction only.
   const a=m.spaceTravel?.anchor,p=q.positionM;
   if(!a||!Array.isArray(p)||p.length!==3||!p.every(Number.isFinite)||!Number.isFinite(a.x+a.z))return null;
   const frame=a.groundFrame||null;if(frame&&(frame.version!==1||!validGeodesic({version:1,radial:frame.origin,east:frame.east})))return null;
-  const xy=groundOffset(frame,site.lat,site.lon),current=[a.x+p[0],a.z+p[2]];
-  if(!xy||!insideMappedChart(...xy)||!insideMappedChart(...current))return null;
+  const xy=groundOffset(frame,lat,lon),current=[a.x+p[0],a.z+p[2]];
+  if(!xy||!xy.every(Number.isFinite)||!insideMappedChart(...current)||(!home&&!insideMappedChart(...xy)))return null;
   east=xy[0]-current[0];south=xy[1]-current[1];if(Math.hypot(east,south)<1)return null;
  }else return null;
  const bearing=Math.atan2(east,south),delta=Math.atan2(Math.sin(bearing-q.heading),Math.cos(bearing-q.heading)),degrees=Math.abs(delta)*180/Math.PI,kind=degrees<3?'ahead':degrees>177?'behind':delta>0?'left':'right';
