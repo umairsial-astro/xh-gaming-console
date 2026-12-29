@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; exact .121 native-qualified and owner approval requested; combined .125 candidate full native tests underway.
-- Last heartbeat (UTC): 2026-12-29T03:01:28.940Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .125 latest qualified; .126 original source seat texture full native active.
+- Last heartbeat (UTC): 2026-12-29T03:06:28.336Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:31:28.940Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:36:28.336Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -237,3 +237,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:01:28.940Z: scheduled check; .81 exact public main unchanged. .121 owner approval picker outstanding, not assumed. .124 intermediate run completed 1109 total, 1108 passed, one stale exact cache-revision expectation in existing compact walking HUD test (actual assertion expected .105 after genuine .122 module revision); fixed in .125 without weakening CSS behavior. No other .124 failures, not individually qualified. Combined .125 native suite active, 588 checks logged zero failures so far, partial is not qualification. Continue exact batch and source-appearance audit. No public change, no hardware FPS claim.
+
+
+- 2026-12-29T03:06:28.336Z: exact .125 qualified branch `wts-dock-resume-055125`, commit `08b890a32eef432956e0bba2410f8679490cc73a` tree `a4ab1f4a6c9661a31bf9a0ad107047389947d3d4`; exact combined native1112/1112 zero failures (502.649s), .121→.125 1ahead0behind37 game-only paths. Corrected stale intermediate revision assertion; cumulative .125 covers actual detached clock continuity, Titan historical source color, original fitted wing/nose/housing art, actual source docking pause/Resume camera (zero jump), real dock/seat exit, no slot change. .121 approval remains outstanding; no public substitute, .81 exact main unchanged. Isolated .126 original already-decoded chair-back source map restored (actual 22,466 low/22,555 high changed pixels entirely genuine chair mask, exact background/depth/counters and pilot-forward/down/side, no new download), 15 agent checks and root3/3 (16.045s), actual New Game→pilot→exterior→FPP→pause→resume original map/disposal and owner unchanged. Full .126 underway. Independent targeted performance audit next. No hardware FPS claim; no unrelated site work.
