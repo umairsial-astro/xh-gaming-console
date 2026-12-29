@@ -1,3 +1,4 @@
+import {updateAstraGaleVisualShadow} from './astra-gale-shadow-v273.mjs';
 import {bindGroundMarkerUI,updateGroundMarkerUI,hideGroundMarkerUI} from './astra-ground-marker-v230.mjs';
 import {drawAstraGroundMap} from './astra-ground-map-v226.mjs';
 import {groundPortalAt,groundHatchReady,groundPilotSafe,toggleGroundHatch,updateGroundHatch,groundCrewPose,groundCrewMotion,groundCrewFloor} from './astra-ground-crew-v226.mjs';
@@ -78,6 +79,7 @@ export class SurfaceWorld extends Base{
   requestGroundHorizon(this,rec);const scale=pilot ? .001 : 1;if(rec.horizon&&this.camera.far!==15000*scale){this.camera.far=15000*scale;this.camera.updateProjectionMatrix();}
   if(!this._astraGroundModule?.frameAstraGaleGround(rec,{view,camera:this.camera,scale,originM:[rec.park.x+q.offsetXZ[0],rec.park.y+q.liftM,rec.park.z+q.offsetXZ[1]],elapsedSeconds:this.m.elapsedSimulationSeconds}))return;
   installAstraLandingArt(root);setAstraLandingArt(root,{progress:q.pads,contacts:rec.park.contacts});installAstraLandingRamp(root,this._astraGroundRamp);setAstraLandingRamp(root,q.ramp||0);
+  const visual=rec.presentation;if(visual)updateAstraGaleVisualShadow(rec,root,{originM:[rec.park.x+q.offsetXZ[0],rec.park.y+q.liftM,rec.park.z+q.offsetXZ[1]],scale,sun:visual.clock.direction,day:visual.clock.day,dust:visual.weather.dust||0,pads:q.pads,ramp:q.ramp||0});
   if(this.stage.host?.dataset){this.stage.host.dataset.astraGroundMode=q.mode;this.stage.host.dataset.astraGroundLift=q.liftM.toFixed(3);this.stage.host.dataset.astraGroundPads=q.pads.toFixed(3);}
   this.syncGroundHUD();
  }

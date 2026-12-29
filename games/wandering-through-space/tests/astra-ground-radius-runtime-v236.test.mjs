@@ -74,10 +74,15 @@ const start=performance.now();const direct=(input,n)=>{for(let i=0;i<n;i++)w.ste
 direct({jump:true},2500);assert(q.offsetXZ[0]>249.8&&q.offsetXZ[0]<=250);assert.equal(q.pads,0);assert.equal(m.vehicleControl.owner,'astra-pilot');
 direct({forward:-1},180);assert.equal(q.liftM,10);assert.match($('objective-distance').textContent,/250 m radius/);
 const {galeOrbitClearanceM}=await import('../src/astra-gale-safe-orbit-v231.mjs');assert(galeOrbitClearanceM(w.camera,rec,q)>=1.5);
-const far=draw('far-250m');assert.notDeepEqual(far,airborne);const pauseFar=structuredClone(q);click('world-map');assert.match($('map-subtitle').textContent,/250 M FLIGHT RADIUS/);ticks(.5);assert.deepEqual(q,pauseFar);click('map-close');
+// The fixed-step fixture accelerates many simulated seconds into a few
+// wall-clock milliseconds. Advance only the bounded presentation refresh
+// gate before comparing the current actual measured context shadow.
+const {updateAstraGaleVisualShadow}=await import('../src/astra-gale-shadow-v273.mjs');
+const v=rec.presentation;assert(updateAstraGaleVisualShadow(rec,w._astraPilotVisual.root,{originM:[rec.park.x+q.offsetXZ[0],rec.park.y+q.liftM,rec.park.z+q.offsetXZ[1]],scale:.001,sun:v.clock.direction,day:v.clock.day,dust:v.weather.dust||0,pads:q.pads,ramp:q.ramp||0,now:(rec.visualShadow?.last||0)+201}));assert(rec.visualShadow.bounds[0]>rec.field.localBounds.max.x&&rec.visualShadow.mesh.visible);
+const far=draw('far-250m');assert.notDeepEqual(far,airborne);rec.visualShadow.mesh.visible=false;const farNoShadow=draw('far-250m-no-shadow');rec.visualShadow.mesh.visible=true;assert.notDeepEqual(far,farNoShadow);const pauseFar=structuredClone(q);click('world-map');assert.match($('map-subtitle').textContent,/250 M FLIGHT RADIUS/);ticks(.5);assert.deepEqual(q,pauseFar);click('map-close');
 direct({right:1},269);direct({jump:true},2499);direct({right:-1},269);assert(Math.hypot(...q.offsetXZ)<1);assert(Math.abs(q.heading)<.18);w.use();assert(q.aligning);direct({},180);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.heading,0);assert.equal(q.liftM,10);console.log('ACTUAL expanded 250m return controls, pause and frame ms',performance.now()-start);
 const beforeView=structuredClone(q);click('mobile-view-control');assert.equal(w.settings.camera,'first-person');assert.deepEqual(q,beforeView);click('mobile-view-control');assert.equal(w.settings.camera,'third-person');assert.deepEqual(q,beforeView);
-hold('KeyS',4);assert.equal(q.liftM,0);assert.equal(q.mode,'landed');assert.equal(q.pads,1);assert.equal(art.visible,true);const landed=draw('landed');assert.notDeepEqual(landed,airborne);
+hold('KeyS',4);assert.equal(q.liftM,0);assert.equal(q.mode,'landed');assert.equal(q.pads,1);assert.equal(art.visible,true);assert(rec.visualShadow?.mesh.visible&&rec.visualShadow.source===w._astraPilotVisual.root);const landed=draw('landed');assert.notDeepEqual(landed,airborne);
 key('KeyE',true);key('KeyE',false);assert.equal(m.vehicleControl.owner,'astra-walk');assert.equal($('crash').dataset.groundInspection,'walk');assert($('flight-telemetry').hidden);assert.equal($('mobile-view-control').parentElement,mobile?$('mobile-command-rail'):$('world-map').parentElement);
 // Ordinary held source walk input after leaving the pilot seat.
 const walkBefore=[m.carrierVisit.x,m.carrierVisit.z];hold('KeyS',.5);assert(Math.hypot(m.carrierVisit.x-walkBefore[0],m.carrierVisit.z-walkBefore[1])>.01);assert.equal(m.vehicleControl.owner,'astra-walk');
@@ -91,7 +96,7 @@ w.cameraFrame(t);w.updateHUD();
 key('KeyE',true);key('KeyE',false);assert(q.hatchOpen);
 const tickNative=(seconds)=>{for(let i=0;i<Math.round(seconds*60);i++)w.stepSimulation(w.input(),1/60);w.cameraFrame(t+=16.7);w.updateHUD();};
 tickNative(3);assert(groundHatchReady(m));assert.equal(q.ramp,1);
-const rampArt=w._carrierView.deck.getObjectByName('Astra native rear-port access ramp');assert(rampArt?.visible);
+const rampArt=w._carrierView.deck.getObjectByName('Astra native rear-port access ramp');assert(rampArt?.visible);assert(rec.visualShadow?.mesh.visible&&rec.visualShadow.source===w._carrierView.deck);
 key('KeyW',true);tickNative(15);key('KeyW',false);
 assert(q.outside&&q.crewXZ);assert.equal($('crash').dataset.groundInspection,'outside');assert.match($('coordinates').textContent,/X −/);assert.equal($('radar-caption').textContent,'GALE MAP');assert(!$('world-map').hidden);assert.match($('world-host').getAttribute('aria-label'),/Measured Gale exterior walk/);assert.match($('objective-distance').textContent,/Return aboard via the open rear ramp/);assert(q.crewXZ[0]<-52,JSON.stringify(q.crewXZ));assert.equal(groundCrewSurface(m,rec,w._astraGroundRamp,...q.crewXZ).kind,'terrain');assert.equal(m.vehicleControl.owner,'astra-walk');console.log('ACTUAL seeded rear port→ramp→measured terrain',q.crewXZ,w.groundCrewPose());
 const outsideMap=structuredClone(q);click('world-map');assert.equal(w.overlay,'map');assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Gale terrain');assert.match($('map-subtitle').textContent,/±400 M X\/Z/);assert.match($('waypoint-label').textContent,/±400/);click('map-close');assert.deepEqual(q,outsideMap);

@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.138 native-qualified (manual exterior inspection framing; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.139 native-qualified (original source Gale daylight silhouette; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1061,3 +1061,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Native 560×360 low/high side radius 111.399→85.826, visible pixels 10,264→21,361; 1,067,760 projection samples per tier, max .87246, fixed-angle max 3.633%/step at 60 native step/s. 30/15-step native audit no clipping. Actual 844×390 and 667×375 mobile menu E→X→drag, original craft, visible effect, actual pause/resume and external camera reference pass, original strict resume zero radius/position delta; stage aspect/unmeasured viewport and same-session-only hint guards.
 - [x] Exact combined native tests+QA 1146/1146 zero failures/skips/cancellations (199.918 s). No physical device/FPS/browser claim.
 - [ ] Ordinary candidate browser/device and exact owner-approved release verification still pending, main .81 unchanged.
+
+### 0.10.55.139 (actual Gale daylight source shadow presentation, isolated)
+- [x] Actual optional native landed menu and crew ramp/perimeter verified. Four original pad heights exact; no cast silhouette before. Original visible source triangle projection, 128² bounded approximate mask on exact measured terrain triangles; physical layout, gameplay, assets and original materials untouched.
+- [x] Actual low/high source native8,847/8,850 changed RGB with same depth and zero nonterrain pixels; ordinary actual pilot/rear/side/front daylight views10,692/9,664/4,284/1,694 changed RGB, exact same depth/receiver and repeat; 3 front contact-edge pixels. Source direction/ramp/lift/actual 250-unit measured-context flight/night/cache/disposal, slot state, original contact, actual native image review pass.
+- [x] Exact combined native tests+QA 1148/1148 zero failures/skips/cancellations (189.903 s). No actual device FPS or GPU/browser claim. Native refresh samples low median7.64 ms, high24.61 ms; non-overlapping local/context geometry-scan gate; next audit exact retained drape/cache for practical performance without any pixel/terrain change.
+- [ ] Ordinary candidate browser/device and exact approved public release verification still pending; main .81 unchanged.

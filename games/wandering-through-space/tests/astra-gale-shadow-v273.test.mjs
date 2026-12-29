@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import '../qa/node-gltf-shim.mjs';
+import {fetchLocal} from '../qa/node-gltf-shim.mjs';
+globalThis.fetch=fetchLocal;
+const textureLoader=async url=>{const r=await fetchLocal(url);assert(r.ok);const t=new T.Texture(await createImageBitmap(await r.blob()));t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t;};
+import * as T from '../vendor/three/three.module.min.js';
+import {loadAstraCarrierDeck,disposeAstraCarrierDeck,astraCollisionBoxes} from '../src/astra-original-carrier-v116.mjs';
+import {loadAstraGaleGround,frameAstraGaleGround,releaseAstraGaleGround} from '../src/astra-gale-ground-v226.mjs';
+import {makeAstraLandingRampSpec,installAstraLandingRamp,setAstraLandingRamp} from '../src/astra-landing-ramp-v226.mjs';
+import {installAstraLandingArt,setAstraLandingArt} from '../src/astra-landing-art-v226.mjs';
+import {createAstraPilotVisual,showPilotSections,releaseAstraPilotVisual} from '../src/astra-pilot-art-v127.mjs';
+import {frameAstraExteriorCamera} from '../src/astra-stern-visual-v154.mjs';
+import {frameGaleSafeOrbit} from '../src/astra-gale-safe-orbit-v231.mjs';
+import {updateAstraGaleVisualShadow,releaseAstraGaleVisualShadow} from '../src/astra-gale-shadow-v273.mjs';
+import {SoftwareRaster} from '../src/software-raster-source-occlusion-v149.mjs';
+
+for(const software of [true,false])test((software?'low':'high')+' native source Gale projected visual silhouette follows actual terrain and origin without changing gameplay',async()=>{
+ const quality=software?'low':'high';const ground=await loadAstraGaleGround({software,quality,fetchImpl:fetchLocal,textureLoader}),deck=await loadAstraCarrierDeck({software,replacementShell:true,sections:['shell','control','garage','transit','dock','crew']});
+ const cam=new T.PerspectiveCamera(62,560/360,.00005,18000),pilot=createAstraPilotVisual({_carrierView:{deck},software,camera:cam}),root=pilot.root;
+ try{
+  showPilotSections(pilot,true);installAstraLandingArt(root);assert(setAstraLandingArt(root,{progress:1,contacts:ground.park.contacts}));
+  const collision=JSON.stringify(astraCollisionBoxes(deck)),origin=[ground.park.x,ground.park.y,ground.park.z],chapter={liftM:0,offsetXZ:[0,0]};
+  frameGaleSafeOrbit({root,camera:cam,azimuth:-Math.PI/2,elevation:.28,quality,record:ground,chapter,frame:frameAstraExteriorCamera});
+  assert(frameAstraGaleGround(ground,{view:pilot.space,camera:cam,scale:.001,originM:origin,elapsedSeconds:0}));
+  const args={originM:origin,scale:.001,sun:ground.presentation.clock.direction,day:ground.presentation.clock.day,dust:0,pads:1,now:0};
+  assert(updateAstraGaleVisualShadow(ground,root,args));
+  const sh=ground.visualShadow,mesh=sh.mesh,map=sh.map,sourceData=map.image.data.slice();assert(mesh.visible&&mesh.parent===ground.root);assert.equal(map.image.width,128);assert.equal(map.image.height,128);assert(sh.coverage>1000&&sh.coverage<12000);assert(sh.triangleCount>1000&&sh.triangleCount<40000);assert(mesh.geometry.index.count/3<10000);
+  assert.equal(mesh.material.depthWrite,false);assert.equal(mesh.material.transparent,true);assert.equal(mesh.castShadow,false);assert.equal(map.userData.sourceTopUV,true);
+  const pa=mesh.geometry.attributes.position;for(let i=0;i<pa.count;i++){const y=ground.field.heightAt(pa.getX(i),pa.getZ(i));assert(Number.isFinite(y));assert(Math.abs(pa.getY(i)-y-.008)<.002,'exact measured drape');}
+  const g=mesh.geometry;assert(updateAstraGaleVisualShadow(ground,root,{...args,now:1000}));assert.equal(sh.mesh.geometry,g);assert.equal(sh.updates,1);
+  const draw=()=>{const W=560,H=360,scene=pilot.space.scene;scene.updateMatrixWorld(true);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);const a=new Uint8ClampedArray(W*H*4),r=new SoftwareRaster();r.draw(scene,cam,{data:a,width:W,height:H},W,H);return {a,depth:r.buffer.depth.slice(),receiver:r.buffer.receivers.slice()};};
+  const a=draw();mesh.visible=false;const b=draw();mesh.visible=true;assert.deepEqual(a.depth,b.depth);assert.deepEqual(a.receiver,b.receiver);assert.deepEqual(a.a,draw().a);
+  let changed=0,other=0;for(let i=0,j=0;i<a.a.length;i+=4,j++)if(a.a[i]!==b.a[i]||a.a[i+1]!==b.a[i+1]||a.a[i+2]!==b.a[i+2]){changed++;if(!b.receiver[j])other++;}
+  assert(changed>1000);assert(other<changed*.002+1);
+  // Shadow art refreshed when the actual game display origin/pose changes;
+  // source terrain and game collision boxes remain intact. No saved state.
+  assert(updateAstraGaleVisualShadow(ground,root,{...args,originM:[origin[0]+12,origin[1]+10,origin[2]],now:1200,pads:0}));assert.notDeepEqual(map.image.data,sourceData);assert.notEqual(mesh.geometry,g);assert.equal(sh.updates,2);assert.equal(sh.map,map);
+  const lifted=map.image.data.slice(),liftGeom=mesh.geometry;
+  assert(updateAstraGaleVisualShadow(ground,root,{...args,originM:[origin[0]+14,origin[1]+10,origin[2]],now:1250,pads:0}));assert.equal(mesh.geometry,liftGeom);assert.deepEqual(map.image.data,lifted);
+  assert(!updateAstraGaleVisualShadow(ground,root,{...args,sun:new T.Vector3(1,0,0),day:0,now:1500}));assert(!mesh.visible);
+  assert(updateAstraGaleVisualShadow(ground,root,{...args,now:1600}));assert(mesh.visible);assert.deepEqual(map.image.data,sourceData);assert.equal(JSON.stringify(astraCollisionBoxes(deck)),collision);
+  const spec=makeAstraLandingRampSpec(ground.field,ground.park);assert(spec);assert(installAstraLandingRamp(root,spec));setAstraLandingRamp(root,1);
+  const beforeRamp=sh.updates;assert(updateAstraGaleVisualShadow(ground,root,{...args,ramp:1,now:1900}));assert.equal(sh.updates,beforeRamp+1);assert.notDeepEqual(map.image.data,sourceData);
+  setAstraLandingRamp(root,0);assert(updateAstraGaleVisualShadow(ground,root,{...args,ramp:0,now:2200}));assert.deepEqual(map.image.data,sourceData);
+  // Once the optional flight travels beyond the local 256 m patch,
+  // drape only the authenticated measured context triangles, not a
+  // hidden plane or an invented horizon footprint.
+  assert(ground.field.contextCollision);
+  const farOrigin=[origin[0]+250,origin[1]+10,origin[2]];assert(updateAstraGaleVisualShadow(ground,root,{...args,originM:farOrigin,pads:0,ramp:0,now:2500}));assert(mesh.visible);assert(sh.bounds[0]>ground.field.localBounds.max.x);
+  const far=mesh.geometry.attributes.position;for(let i=0;i<far.count;i++){const y=ground.field.heightAt(far.getX(i),far.getZ(i));assert(Number.isFinite(y));assert(Math.abs(far.getY(i)-y-.008)<.003,'exact measured contextual drape');}
+  const dispose={g:0,m:0,t:0};mesh.geometry.addEventListener('dispose',()=>dispose.g++);mesh.material.addEventListener('dispose',()=>dispose.m++);map.addEventListener('dispose',()=>dispose.t++);releaseAstraGaleVisualShadow(ground);releaseAstraGaleVisualShadow(ground);assert.deepEqual(dispose,{g:1,m:1,t:1});assert(!mesh.parent);
+  console.log(software?'low':'high','shadow changed native RGB',changed,'nonterrain contact-edge pixels',other,'source triangles',sh.triangleCount,'overlay source triangles',sh.mesh.geometry.index.count/3);
+ }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
+});

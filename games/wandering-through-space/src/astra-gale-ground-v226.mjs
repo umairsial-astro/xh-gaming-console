@@ -1,3 +1,4 @@
+import {releaseAstraGaleVisualShadow} from './astra-gale-shadow-v273.mjs';
 // Fictional fixed Gale source chapter presentation only. No mission/orbit/owner writes.
 import * as T from '../vendor/three/three.module.min.js';
 import {loadGaleSurveyTerrain,GALE_SOURCE} from './mars-gale-survey-v175.mjs';
@@ -80,4 +81,4 @@ export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?
  if(!s.userData.catalogueSky||s.userData.catalogueSky===rec.nightSky){const r=updateCatalogueSky(s,camera,{body:'mars',seconds:elapsed,context:geo,visibility:starVisibility,upperOnly:true,mobile:rec.skyMobile,sceneRadius:camera.far*.96,...(rec.skyFetch?{fetchImpl:rec.skyFetch}:{})});if(r)rec.nightSky=r;}
  rec.root.updateMatrixWorld(true);rec.presentation={starVisibility,site:GALE_SOURCE.name,sourceLabel:rec.sourceLabel,geo,clock,weather,altitudeM:altitude,coverageM:rec.field.contextPlayableExtentM,representative:true,live:false};return true;
 }
-export function releaseAstraGaleGround(rec){if(!rec||rec.disposed)return;detach(rec);rec.disposed=true;releaseModel(rec.root);if(rec.dome){rec.dome.geometry.dispose();rec.dome.material.dispose();}}
+export function releaseAstraGaleGround(rec){if(!rec||rec.disposed)return;detach(rec);rec.disposed=true;releaseAstraGaleVisualShadow(rec);releaseModel(rec.root);if(rec.dome){rec.dome.geometry.dispose();rec.dome.material.dispose();}}
