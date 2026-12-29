@@ -1137,3 +1137,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Actual outer-view provenance readiness reporting only, including partial ring source failure, no false authentic/historical texture claims or geometry/physics changes.
 - [x] Exact combined focused native 30/30, all four source/return routes, regional source/old Gale invariance, corrected original source startup, native CPU/GPU material status and prior Jupiter/Saturn source tests.
 - [ ] Exact cumulative qualification and owner-approved release, real deployed PC/mobile browser and physical hardware FPS. Further measured global terrain coverage remains incomplete.
+
+### 0.10.55.151 (unqualified source candidate)
+- [x] Fifth independent registered historical CTX Gusev / Columbia Hills terrain source and exact bounded original MOLA128 native context; correct existing global fallback, no protected Gale or previous source-region changes.
+- [x] Actual native manual descent, grounded crew source gate, physical Surveyor doors/stairs, explicit local source walk and exact guarded return, failed/corrupt/stale source retry and saved MOLA/UV/reboard/lift continuity.
+- [x] Five-region native measured source floor checks, 735 rays; all 1024 native context source posts, 3,721 unchanged protected Gale points and actual global feather continuity.
+- [x] Exact focused combined native 40/40 in one clean invocation, including all five actual registered source routes, extra Olympus remote restore, original Gale, MOLA and original startup source checks.
+- [ ] Full cumulative qualification, owner approval and actual public browser/physical device verification; global high-resolution terrain still incomplete.

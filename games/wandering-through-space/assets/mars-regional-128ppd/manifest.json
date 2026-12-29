@@ -200,6 +200,54 @@
       "featherDegrees": 0.035,
       "activateInsetDegrees": 0.05,
       "sourceContext": "Exact independent 32x32 MOLA128 source raw crop; bounded geographic source footprint disjoint from the original protected local Gale and legacy 463m Gale region. Feather transitions to the existing MOLA32 continental ground only."
+    },
+    "gusev-columbia": {
+      "label": "Gusev crater / Columbia Hills context",
+      "sourceWindow": [
+        45488,
+        13373,
+        32,
+        32
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "boundsDeg": [
+        175.3711133948451,
+        -14.722662039048078,
+        175.62111340866508,
+        -14.47266202522814
+      ],
+      "rangeM": [
+        -2050,
+        -1867
+      ],
+      "minSourcePixelLatLon": [
+        -14.695318287536523,
+        175.61720715844913
+      ],
+      "maxSourcePixelLatLon": [
+        -14.703130787968396,
+        175.38283214549293
+      ],
+      "bytes": 718,
+      "sha256": "359e5f3b6d8f01246b5449de5b3f6ffbb2610f01dc91e4fa509ea3803e9835bd",
+      "rawSHA256": "ae0b2f9c5877040ca379fcefca558f20e6d89a6e376bb3afd233bcb651ffd424",
+      "file": "gusev-columbia.bin",
+      "centerLatLon": [
+        -14.599997674569646,
+        175.49991409008106
+      ],
+      "validCount": 1024,
+      "encoding": "zlib / int16 little endian horizontal delta rows",
+      "nativeProjectedPostingM": 463.0836,
+      "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+      "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "sourceName": "NASA MGS MOLA MEGDR 128ppd (USGS COG reprojection)",
+      "featherDegrees": 0.035,
+      "activateInsetDegrees": 0.05,
+      "sourceContext": "Exact independent 32x32 MOLA128 raw crop outside continental Gale and all existing protected regions. Bounded feather against actual global MOLA16/MOLA4 fallback."
     }
   }
 }
