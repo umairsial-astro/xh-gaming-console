@@ -1,0 +1,504 @@
+{
+  "id": "mars-global-mola64-pilot-v303",
+  "title": "NASA MGS MOLA64 source-only demand tile prototype \u00b7 Noctis Labyrinthus, 2 tiles",
+  "credit": "NASA MGS MOLA Science Team / David E. Smith / GSFC / NASA PDS Geosciences Node",
+  "license": "NASA PDS public scientific data with attribution",
+  "sourceRecord": "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
+  "sourceDatum": "IAU2000 planetocentric positive-east MOLA areoid-relative GMM3 topography, interpolated source empty bins",
+  "sourceProjectionRadiusM": 3396000,
+  "gameReferenceRadiusM": 3396190,
+  "sourcePostingDeg": 0.015625,
+  "sourcePostingEquatorM": 926.1153343394911,
+  "gridGlobal": [
+    23040,
+    11520
+  ],
+  "tileDegrees": 5,
+  "interiorPx": 320,
+  "haloPx": 1,
+  "tileRows": 36,
+  "tileCols": 72,
+  "tileShape": [
+    322,
+    322
+  ],
+  "encoding": "zlib deflate M64T header row:uint8 col:uint8 h:uint16LE w:uint16LE, row-wise signed int16 deltas. Separate zlib UInt8 original PDS source counts. Counts NOT needed for terrain render but optional audit.",
+  "sourceCoverageNote": "Only two actual 5\u00b0 test tiles (10\u00d75\u00b0 footprint). Not full global MOLA64 coverage/activation. Source gridded, not all cells individual measurements. Global MOLA16 and all regional/local CTX sources unchanged. No polar and dateline production coverage claim for this fixture.",
+  "broadFeatureReference": {
+    "name": "Noctis Labyrinthus",
+    "centerLatLonDeg": [
+      -6.92,
+      257.8
+    ],
+    "url": "https://planetarynames.wr.usgs.gov/Feature/4324",
+    "note": "Broad IAU named-feature center separate from tiling/terrain source."
+  },
+  "sourceProducts": {
+    "topography": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt00n180gb.img",
+      "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megt00n180gb.lbl",
+      "sourceBytes": 132710400,
+      "labelSHA256": "be1805c49ad3ece4c0fab6e48809642491187e6e6c0860fed54927461c2995a2",
+      "rowBytes": 23040,
+      "sourceShape": [
+        5760,
+        11520
+      ],
+      "sourceCropRowCol": [
+        319,
+        4799
+      ],
+      "cropShape": [
+        322,
+        642
+      ],
+      "rangeRecords": [
+        {
+          "row0": 319,
+          "rows": 40,
+          "range": [
+            7349760,
+            8271359
+          ],
+          "sha256": "ba6310e392227616f4195bb8cc81cbee0e5f21c3818218f9d8108c062510cc24"
+        },
+        {
+          "row0": 359,
+          "rows": 40,
+          "range": [
+            8271360,
+            9192959
+          ],
+          "sha256": "dbe91691915928a6219dcb56b02c376125b7bef409fd61990a483dd26c24b50a"
+        },
+        {
+          "row0": 399,
+          "rows": 40,
+          "range": [
+            9192960,
+            10114559
+          ],
+          "sha256": "027f910c9d22effd457992f2f6480c93bff8f35064803913d37ffcd8579a1c9b"
+        },
+        {
+          "row0": 439,
+          "rows": 40,
+          "range": [
+            10114560,
+            11036159
+          ],
+          "sha256": "95ebc4b7cd0a83d910ea8c593d2798d08907de2557d9f19368313fd14425b5b8"
+        },
+        {
+          "row0": 479,
+          "rows": 40,
+          "range": [
+            11036160,
+            11957759
+          ],
+          "sha256": "7a2faf118163a096dc4324f4783dc0b64836eefe29b5dbf1c85236c1afecf734"
+        },
+        {
+          "row0": 519,
+          "rows": 40,
+          "range": [
+            11957760,
+            12879359
+          ],
+          "sha256": "8aeac010753c405383770bf5e3bddf30813ac8240145c6b1b0e383124c9835ea"
+        },
+        {
+          "row0": 559,
+          "rows": 40,
+          "range": [
+            12879360,
+            13800959
+          ],
+          "sha256": "602046a43b7367485c11a6c4c72b32909220cf0781f259f08dab31818a7b3dcd"
+        },
+        {
+          "row0": 599,
+          "rows": 40,
+          "range": [
+            13800960,
+            14722559
+          ],
+          "sha256": "4ab3366779a5c219f5c31c6c01c6b85224fdf60768e1318fc432677e10e2e444"
+        },
+        {
+          "row0": 639,
+          "rows": 2,
+          "range": [
+            14722560,
+            14768639
+          ],
+          "sha256": "2ad173ec0b17746318fd4a22ebaf9fd2d27bd00d3a10c3616904536931aefa36"
+        }
+      ],
+      "independentChecks": [
+        {
+          "row": 319,
+          "col": 4799,
+          "value": 6779,
+          "range": [
+            7359358,
+            7359359
+          ]
+        },
+        {
+          "row": 319,
+          "col": 5440,
+          "value": 2329,
+          "range": [
+            7360640,
+            7360641
+          ]
+        },
+        {
+          "row": 640,
+          "col": 4799,
+          "value": 6816,
+          "range": [
+            14755198,
+            14755199
+          ]
+        },
+        {
+          "row": 640,
+          "col": 5440,
+          "value": 3797,
+          "range": [
+            14756480,
+            14756481
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5118,
+          "value": 5959,
+          "range": [
+            11046396,
+            11046397
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5119,
+          "value": 6032,
+          "range": [
+            11046398,
+            11046399
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5120,
+          "value": 5961,
+          "range": [
+            11046400,
+            11046401
+          ]
+        }
+      ]
+    },
+    "count": {
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc00n180gb.img",
+      "label": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg064/megc00n180gb.lbl",
+      "sourceBytes": 66355200,
+      "labelSHA256": "611afc90003af6792cefb1a66d4912fa1f6532ce4ba850845666e98aba0cf5e8",
+      "rowBytes": 11520,
+      "sourceShape": [
+        5760,
+        11520
+      ],
+      "sourceCropRowCol": [
+        319,
+        4799
+      ],
+      "cropShape": [
+        322,
+        642
+      ],
+      "rangeRecords": [
+        {
+          "row0": 319,
+          "rows": 40,
+          "range": [
+            3674880,
+            4135679
+          ],
+          "sha256": "97145cad1a1b29b42594092e67ef4a3fc9b468a6991e181ae7520014bec46d81"
+        },
+        {
+          "row0": 359,
+          "rows": 40,
+          "range": [
+            4135680,
+            4596479
+          ],
+          "sha256": "42b76eaae0420fb2c2b56f774b16c29f9b14b1845f2693e54c5f584bf4a947b6"
+        },
+        {
+          "row0": 399,
+          "rows": 40,
+          "range": [
+            4596480,
+            5057279
+          ],
+          "sha256": "ee85b0d47630bdfa0fc3c1854dba6ecdff0987e59a1d47c4c42c7b524e7687cb"
+        },
+        {
+          "row0": 439,
+          "rows": 40,
+          "range": [
+            5057280,
+            5518079
+          ],
+          "sha256": "1acd4cb24ede059aeb8d9013a5f740c2c7fca70ceddfaf67b47539ca1c18ee72"
+        },
+        {
+          "row0": 479,
+          "rows": 40,
+          "range": [
+            5518080,
+            5978879
+          ],
+          "sha256": "3da461304e7b93c42ffd326cdafe1b9f29df283c294b41c0bade80ace795b4a3"
+        },
+        {
+          "row0": 519,
+          "rows": 40,
+          "range": [
+            5978880,
+            6439679
+          ],
+          "sha256": "8e787d7daef30fc6982f9e20cae5fcf5b5a35a6ff6c9e45c77aa678eddbaaea2"
+        },
+        {
+          "row0": 559,
+          "rows": 40,
+          "range": [
+            6439680,
+            6900479
+          ],
+          "sha256": "84d174ca0f0672fc5e8b31ac297becc879cd3afab009876114f17d6158fd9399"
+        },
+        {
+          "row0": 599,
+          "rows": 40,
+          "range": [
+            6900480,
+            7361279
+          ],
+          "sha256": "a21d72e86c5d93cd2746fc7cb094c92b5b646148632a3a034ecfbb31d9d28877"
+        },
+        {
+          "row0": 639,
+          "rows": 2,
+          "range": [
+            7361280,
+            7384319
+          ],
+          "sha256": "01234f6777201a1339648216a8890a05dc618309c151dc01d270c542a387565a"
+        }
+      ],
+      "independentChecks": [
+        {
+          "row": 319,
+          "col": 4799,
+          "value": 0,
+          "range": [
+            3679679,
+            3679679
+          ]
+        },
+        {
+          "row": 319,
+          "col": 5440,
+          "value": 6,
+          "range": [
+            3680320,
+            3680320
+          ]
+        },
+        {
+          "row": 640,
+          "col": 4799,
+          "value": 0,
+          "range": [
+            7377599,
+            7377599
+          ]
+        },
+        {
+          "row": 640,
+          "col": 5440,
+          "value": 3,
+          "range": [
+            7378240,
+            7378240
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5118,
+          "value": 12,
+          "range": [
+            5523198,
+            5523198
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5119,
+          "value": 3,
+          "range": [
+            5523199,
+            5523199
+          ]
+        },
+        {
+          "row": 479,
+          "col": 5120,
+          "value": 0,
+          "range": [
+            5523200,
+            5523200
+          ]
+        }
+      ]
+    }
+  },
+  "tiles": {
+    "19:15": {
+      "file": "r19-c15.bin",
+      "bytes": 112779,
+      "sha256": "563c6dc3612b48379c94a7c8d2422adf442b5c591749dadf79f0980bd5415b71",
+      "rawSHA256": "19ad7fd8306f135f950bc551baaa615e8e8720e1e056af99021e8418aa09408d",
+      "countFile": "r19-c15-count.bin",
+      "countBytes": 35033,
+      "countSHA256": "ec989e69166b4acd06171a399ea936e6786a69d51d18e21f21c4e86b16553c92",
+      "countRawSHA256": "0009e66673fc8298136b31e9c1da57638b0dcf917e3306875a85aae55a2ef9b4",
+      "rangeM": [
+        3103,
+        8370
+      ],
+      "boundsDeg": [
+        -105,
+        -10,
+        -100,
+        -5
+      ],
+      "sourceRowCol": [
+        319,
+        4799
+      ],
+      "nativeCoverageWithAtLeastOneShotFraction": 0.539423828125,
+      "sourceInterpolatedCellsInterior": 47163
+    },
+    "19:16": {
+      "file": "r19-c16.bin",
+      "bytes": 140045,
+      "sha256": "4f5e7deec2d0d1d13c58e440d0bccea1b72a058fcd7d8200a578d057ba6329ce",
+      "rawSHA256": "59444078384f95757b1b4ef2d786a09056d89366eb693069bb2c2560b136f2ef",
+      "countFile": "r19-c16-count.bin",
+      "countBytes": 35540,
+      "countSHA256": "40904b072e479ef2574108a3396e488a3bcbe59f44a1cd12a18f58290bc4b80d",
+      "countRawSHA256": "ae9cfed358dbf40f3b177bb844932417f625ea19722c61716652b82104b2cf07",
+      "rangeM": [
+        1932,
+        9027
+      ],
+      "boundsDeg": [
+        -100,
+        -10,
+        -95,
+        -5
+      ],
+      "sourceRowCol": [
+        319,
+        5119
+      ],
+      "nativeCoverageWithAtLeastOneShotFraction": 0.534296875,
+      "sourceInterpolatedCellsInterior": 47688
+    }
+  },
+  "incumbentMola16": {
+    "sourceTileKey": "6:5",
+    "sha256": "03955d606f7192862e5c5c1b4ddbaa0fe13868b51ba3d0af35bbdd5ace66e4b9",
+    "postingDeg": 0.0625,
+    "postingM": 3705
+  },
+  "comparison": {
+    "native64ComparedCells": 204800,
+    "mola16RangeAt64CentersM": [
+      1944.65625,
+      8983.0625
+    ],
+    "mola64RangeM": [
+      1932.0,
+      9027.0
+    ],
+    "mean64Minus16M": -0.3362890625,
+    "rms64Minus16M": 134.91096135763053,
+    "absDifferenceP95M": 313.0625,
+    "maxAbsoluteDifferenceM": 1196.859375,
+    "mola64SourceBinsWithShotsFraction": 0.5368603515625,
+    "source64InterpolatedBins": 94851,
+    "observedBinOnlyRmsDifferenceM": 134.9013429744718,
+    "note": "Difference of independent released NASA DEM gridding products, not accuracy error or fabricated relief. Count0 means original PDS interpolation."
+  },
+  "nativePreviewCenterDeg": [
+    -6.5703125,
+    -101.9921875
+  ],
+  "nativePreviewGrid": 129,
+  "files": {
+    "r19-c15.bin": {
+      "bytes": 112779,
+      "sha256": "563c6dc3612b48379c94a7c8d2422adf442b5c591749dadf79f0980bd5415b71"
+    },
+    "megt00n180gb.lbl": {
+      "bytes": 4820,
+      "sha256": "be1805c49ad3ece4c0fab6e48809642491187e6e6c0860fed54927461c2995a2"
+    },
+    "megc00n180gb.lbl": {
+      "bytes": 3086,
+      "sha256": "611afc90003af6792cefb1a66d4912fa1f6532ce4ba850845666e98aba0cf5e8"
+    },
+    "r19-c15-count.bin": {
+      "bytes": 35033,
+      "sha256": "ec989e69166b4acd06171a399ea936e6786a69d51d18e21f21c4e86b16553c92"
+    },
+    "r19-c16-count.bin": {
+      "bytes": 35540,
+      "sha256": "40904b072e479ef2574108a3396e488a3bcbe59f44a1cd12a18f58290bc4b80d"
+    },
+    "r19-c16.bin": {
+      "bytes": 140045,
+      "sha256": "4f5e7deec2d0d1d13c58e440d0bccea1b72a058fcd7d8200a578d057ba6329ce"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1776,
+      "sha256": "455b37c0d9146464638c9ef1ee2fa8b901a4cef3d7a90a75be3a856344721397"
+    }
+  },
+  "budget": {
+    "exact167TrackedBytes": 354082626,
+    "pagesPublishedMaxBytesApprox": 1000000000,
+    "global5DegreeTileCount": 2592,
+    "globalTopographyRawBytesWithHalo": 537497856,
+    "globalCountRawBytesWithHalo": 268748928,
+    "twoTileActualTopographyCompressedB": 252824,
+    "twoTileActualOptionalCountsCompressedB": 70573,
+    "globalTopographyCompressionProjectionMeanOfTwoB": 327659904,
+    "globalCountCompressionProjectionMeanOfTwoB": 91462608,
+    "globalTopographyCompressionProjectionLargerOfTwoB": 362996640,
+    "globalCountCompressionProjectionLargerOfTwoB": 92119680,
+    "decoded18TerrainTileBytes": 3732624,
+    "decoded18OptionalCountTileBytes": 1866312,
+    "mean9TileCompressedTerrainTransferB": 1137708,
+    "MOLA32RawGlobalBytesBeforeHalo": 132710400,
+    "note": "Projection from TWO rugged tiles, not global measured compressed size or approval. Full 64 raw topography+count budget may exceed 1GB; source count tiles optional educational and never loaded for collision. Need representative compression across all quadrants, polar/dateline source tests, full free Pages budget verification before any global activation. Current game remains unchanged."
+  }
+}
