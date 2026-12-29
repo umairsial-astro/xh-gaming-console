@@ -832,3 +832,11 @@ Live .55.32 verification, 27 Dec 2026: fresh independent mission, actual Moon so
 - Root integrated original source radial regeneration, actual driver/track/save/retirement tests and legacy rover visual/exit/physics regressions 13/13 passed, 0 failed (5.280s). Exact cumulative suite queued.
 
 - Final exact cumulative native regression 1052/1052 passed, 0 failed (395.267s); approved actual public/device verification pending.
+
+### 0.10.55.104 — actual active Mars map preserves local pins (isolated candidate)
+- Real current active SurfaceWorld machinery bind overrides the older guarded core, allowing a read-only global Viking Mars map click to overwrite the saved local pin [12,19] with [73.185185,0] on an erroneous 152m local-radar projection. Actual out-of-range typed X4,000,880m and broad-edge X3,999,880m were silently clamped to 3,999,878m. The existing explicit read-only global map label hides the waypoint form and clear action; guard the real active handler and inherited core, including stale hidden clear. Reject nonfinite or out-of-range projected/typed coordinates with existing notice, never mutate or silently clamp the pin. No source, map projection/scale, owner, physics, saved schema or route changes.
+- Actual native active/core callbacks, existing constructor scope-selection logic and real source maps: global tap/form/clear preserves byte-exact mission; bounds rejected, true legal corner ±3,999,878m accepted, exact local/region/continent/broad inputs at 100% and 60% CSS geometry accepted, explicit local clear remains functional and all non-pin state unchanged. Existing source atlas, shared rendered visual map (real MDIM with exact UV/camera), scope and controls retained. No real user save touched.
+
+- Root integrated active/core exact source map input regression and existing atlas/bridge/observables/actual rendered shared MDIM map checks 21/21 passed, 0 failed (2.558s). Exact cumulative suite queued.
+
+- Initial cumulative 1050/1053: three legacy fixture importmap assertions hardcoded old core/machinery URLs; corrected exact filenames and minimum valid current source revisions, preserving all original physical source, MOLA and icon assertions. Corrected focused 2/2 plus1/1 passed. Final exact cumulative native 1053/1053 passed, 0 failed (409.903s); approved actual public/device verification pending.

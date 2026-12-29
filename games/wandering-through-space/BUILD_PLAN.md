@@ -832,3 +832,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated focused 13/13 passed (5.280s).
 - [x] Exact cumulative native 1052/1052 passed, 0 failed (395.267s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.104 (actual global Mars chart pin integrity)
+- [x] Reproduce active inherited machinery overriding read-only global protection and silently replacing/clamping original saved pin.
+- [x] Exact pointer/form/clear guards in active and core; genuine local valid ranges, map scopes/CSS mapping and only explicit local clear preserved. No projection/source/owner changes.
+- [x] Root integrated actual map scope/input/atlas/MDIM focused 21/21 passed (2.558s).
+- [x] Corrected three stale source-pin fixtures; exact cumulative native 1053/1053 passed, 0 failed (409.903s).
+- [ ] Approved actual public/device verification.
