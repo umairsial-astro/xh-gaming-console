@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.133 native-qualified (independent .130 camera recovery; .131 transfer unavailable; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.134 native-qualified (independent .130 and .131 recoveries; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1025,3 +1025,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Permanent low/high source window actual software render checks normal vs hidden 414/138/4 RGB pixels, emergency 778/285/11, exact recovery zero; original geometry/material/section ownership intact.
 - [x] Final exact combined tests + QA 1129/1129 zero failures/skips/cancellations (181.616 s); initial one compatibility-budget exact-source contract corrected by separate hint lifecycle without relaxing assertion. Existing budget path preserved.
 - [ ] Independently recover interrupted .131 Triton source-sharing Options guide. Approved live/browser/device verification remains pending, main .81 unchanged.
+
+### 0.10.55.134 (historical Triton source-sharing Options globe, isolated)
+- [x] Recover missing .131 guide independently on .133. Exact prior Voyager 2 map, source checksums/mask, nominal date axes and original gameplay/ship art preserved; no new assets or source fetch substitute.
+- [x] Exact low/high reference-counted texture lease across actual exterior and Options, both ownership orders, no duplicate request, late/abort/failure/dimension/retry and final release once; ordinary lazy demand and source registration unchanged. Native actual station opaque original hull 8,065 pixels and dated orientation unchanged.
+- [x] Original 49 entries and search/grouping fingerprints preserved, appended fiftieth historical source entry. Native Options rotate/reset and 330×480/844×390 fit, source-rich initial view visibly retains charcoal northern gap (15,923/78,254 pixels), source and registration caveats disclosed.
+- [x] Focused 12/12, initial and final complete native tests+QA 1133/1133 zero failures/skips/cancellations (final 174.783 s). No physical handset or GPU benchmark claim.
+- [ ] Ordinary candidate browser, actual hardware and approved public release validation remain pending. Main .81 unchanged, earlier exact approval not substituted.

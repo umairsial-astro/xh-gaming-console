@@ -1,5 +1,5 @@
 import {tritonSourceToGame,tritonOrientationEpochValid} from './triton-orbit-orientation-v266.mjs';
-import {tritonVoyagerVisualStatus} from './triton-voyager-render-v265.mjs';
+import {tritonVoyagerVisualStatus,tritonVoyagerTier,acquireTritonVoyagerMap,loadTritonVoyagerTexture} from './triton-voyager-render-v265.mjs';
 import {TITAN_HAZE_VISUAL,TITAN_DISK_LINEAR,TITAN_LIMB_LINEAR,titanHazeMix,titanHazeSourceStatus} from './titan-visible-haze-v264.mjs';
 import {plutoMvicVisualStatus} from './pluto-mvic-render-v203.mjs';
 import {MARS_MDIM,marsVisualRotation,applyMdimFallbackUV} from './mars-mdim-render-v198.mjs';
@@ -197,7 +197,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  const geometry=new T.PlaneGeometry(2,2),group=new T.Group();
  group.name='X HORIZON / physical celestial directions';scene.add(group);
  const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;
- const records=new Map(),textureCache=new Map(),ownedTextures=new Set([white]);
+ const records=new Map(),textureCache=new Map(),ownedTextures=new Set([white]),sharedTritonLeases=new Map();
  let disposed=false,lastSamples=[],lastError=null;
  const loader=textureLoader||(typeof document==='undefined'?null:new T.TextureLoader());
  const streamJobs=new Set();let requests=0,evictions=0,lastDemandMs=0;const STREAM_GRACE_MS=20000,STREAM_CONCURRENT=2;
@@ -236,6 +236,14 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(value?.isTexture)return Promise.resolve(value);
   if(typeof value!=='string'||!loader)return Promise.reject(new TypeError('Expected a texture URL or Three texture'));
   if(textureCache.has(value))return textureCache.get(value);
+  const tritonTier=tritonVoyagerTier(value);
+  if(tritonTier){
+   const lease=acquireTritonVoyagerMap(tritonTier==='low',{textureLoader:url=>loadTritonVoyagerTexture(loader,url)});
+   if(lease.started)requests++;sharedTritonLeases.set(value,lease);
+   const p=lease.promise.then(texture=>{if(disposed||textureCache.get(value)!==p)throw Error('Triton source view retired');return texture;}).catch(error=>{
+    if(textureCache.get(value)===p){textureCache.delete(value);sharedTritonLeases.delete(value);lease.release();}throw error;
+   });textureCache.set(value,p);return p;
+  }
   requests++;const p=new Promise((resolve,reject)=>{
    const texture=loader.load(value,()=>{
     if(disposed){texture.dispose();reject(new Error('Space view disposed'));return;}
@@ -322,7 +330,8 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   // exact promise's texture when no currently loading/resident record uses it.
   for(const r of records.values())if(r!==excluding&&(r.streamState==='loading'||r.streamState==='ready'||r.streamState==='retry')&&textureUrls(r.streamSpec).has(url))return;
   const promise=textureCache.get(url);if(!promise)return;
-  textureCache.delete(url);promise.then(tex=>{if(ownedTextures.delete(tex))tex.dispose();}).catch(()=>{});
+  textureCache.delete(url);const shared=sharedTritonLeases.get(url);if(shared){sharedTritonLeases.delete(url);shared.release();return;}
+  promise.then(tex=>{if(ownedTextures.delete(tex))tex.dispose();}).catch(()=>{});
  }
  function clearTextureLayers(id,r){
   for(const [key,uniform,enabled]of textureFields){r.uniforms[uniform].value=white;r.uniforms[enabled].value=0;
@@ -403,9 +412,9 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  }
  function streamInventory(){
   if(disposed)return {resident:[],loading:[],retry:[],requests,evictions,pending:streamJobs.size,decodedBytes:0,ownedTextureCount:0,ownedDecodedBytes:0,ownedPhobosGeometryBytes:0,ownedDeimosGeometryBytes:0,lastDemandMs};
-  const resident=[],loading=[],retry=[],textures=new Set();
+  const resident=[],loading=[],retry=[],textures=new Set(),owned=new Set(ownedTextures);for(const lease of sharedTritonLeases.values())if(lease.texture)owned.add(lease.texture);
   for(const [id,r]of records){if(r.streamState==='ready'||r.enceladusState==='ready'||r.ganymedeState==='ready'||r.europaState==='ready'||r.ioState==='ready'||r.callistoState==='ready'||r.phobosState==='ready'||r.deimosState==='ready')resident.push(id);if(r.streamState==='loading'||r.enceladusState==='loading'||r.ganymedeState==='loading'||r.europaState==='loading'||r.ioState==='loading'||r.callistoState==='loading'||r.phobosState==='loading'||r.deimosState==='loading')loading.push(id);if(r.streamState==='retry')retry.push(id);for(const [,uniform,enabled]of textureFields)if(r.uniforms[enabled].value)textures.add(r.uniforms[uniform].value);}
-  return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,ownedTextures.size-1),ownedDecodedBytes:[...ownedTextures].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),ownedPhobosGeometryBytes:phobosGeometryBytes(records.get('phobos')?.phobosShape),ownedDeimosGeometryBytes:deimosGeometryBytes(records.get('deimos')?.deimosShape),lastDemandMs};
+  return {resident,loading,retry,requests,evictions,pending:streamJobs.size,decodedBytes:[...textures].reduce((n,t)=>n+(t.image?.width||0)*(t.image?.height||0)*4,0),ownedTextureCount:Math.max(0,owned.size-1),ownedDecodedBytes:[...owned].reduce((n,t)=>n+(t===white?0:(t.image?.width||0)*(t.image?.height||0)*4),0),ownedPhobosGeometryBytes:phobosGeometryBytes(records.get('phobos')?.phobosShape),ownedDeimosGeometryBytes:deimosGeometryBytes(records.get('deimos')?.deimosShape),lastDemandMs};
  }
  if(loadDefaults&&loader){
   const defaults=Object.fromEntries(Object.entries(defaultMaps).map(([id,path])=>[id,{map:new URL('../assets/'+path,import.meta.url).href}]));
@@ -639,6 +648,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   for(const r of records.values()){
    retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.ioLease?.release();r.ioLease=null;r.callistoLease?.release();r.callistoLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
+  for(const [url,lease] of sharedTritonLeases){textureCache.delete(url);lease.release();}sharedTritonLeases.clear();
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
   releaseCatalogueSky(scene);if(scene.background===background)scene.background=previous.background;
   if(scene.fog===null)scene.fog=previous.fog;
