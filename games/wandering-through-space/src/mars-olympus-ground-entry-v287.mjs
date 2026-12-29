@@ -8,9 +8,10 @@ export {OLYMPUS_GROUND_SITE};
 export const olympusProjectedOffset=g=>ctxProjectedOffset(g,ctxGroundSite(OLYMPUS_GROUND_SITE));
 export function ctxGroundOffer(w,{site=null,loading=false,active=false}={}){
  const m=w?.m,s=m?.surface,p=m?.player,f=s?.flight;
- if(!m||w.disposed||(!loading&&w.overlay)||(!active&&w.planetSurface?.active)||w.crewDeck?.active||m.phase!=='surface'||m.carrierVisit||m.spaceTravel||m.manualSpace||m.planetExpedition||m.moonSortie||m.pendingGroundReady||!m.groundFrame||m.mola16Source?.version!==2||m.mola16Source?.regional128!==activeRegional128ID()||m.vehicleControl?.owner!=='crew'||!s?.grounded||s.interior||!f||f.piloting||f.preparing||f.landing||f.altitudeM>.01||s.rover?.driving||!(p?.healthPercent>0)||p?.stance!=='stand'||!p.positionM?.every(Number.isFinite)||currentTarget(m))return null;
- const geo=groundCoordinates(m.groundFrame,p.positionM[0],p.positionM[2]);
- for(const rec of MARS_CTX_GROUND_SITES){if(site&&site!==rec.siteId||m.mola16Source.regional128!==rec.regional128)continue;const offset=ctxProjectedOffset(geo,rec);if(offset)return {...offset,siteId:rec.siteId,geo,anchor:p.positionM.slice(),frame:JSON.stringify(m.groundFrame)};}
+ if(!m||w.disposed||(!loading&&w.overlay)||(!active&&w.planetSurface?.active)||w.crewDeck?.active||m.phase!=='surface'||m.carrierVisit||m.spaceTravel||m.manualSpace||m.planetExpedition||m.moonSortie||m.pendingGroundReady||m.mola16Source?.version!==2||m.mola16Source?.regional128!==activeRegional128ID()||m.vehicleControl?.owner!=='crew'||!s?.grounded||s.interior||!f||f.piloting||f.preparing||f.landing||f.altitudeM>.01||s.rover?.driving||!(p?.healthPercent>0)||p?.stance!=='stand'||!p.positionM?.every(Number.isFinite)||currentTarget(m))return null;
+ // Both existing native coordinate charts are legitimate: large legacy Gale-centred chart or explicit local remote tangent frame. Source/region and crop registration, not a non-null frame object, authorize entry.
+ const geo=groundCoordinates(m.groundFrame||null,p.positionM[0],p.positionM[2]);
+ for(const rec of MARS_CTX_GROUND_SITES){if(site&&site!==rec.siteId||m.mola16Source.regional128!==rec.regional128)continue;const offset=ctxProjectedOffset(geo,rec);if(offset)return {...offset,siteId:rec.siteId,geo,anchor:p.positionM.slice(),frame:JSON.stringify(m.groundFrame||null)};}
  return null;
 }
 export const olympusGroundOffer=(w,opts={})=>ctxGroundOffer(w,{...opts,site:OLYMPUS_GROUND_SITE});

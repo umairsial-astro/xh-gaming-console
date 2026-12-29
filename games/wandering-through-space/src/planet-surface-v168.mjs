@@ -1,5 +1,5 @@
 import {ctxGroundOffer,sameCtxGroundEntry,olympusWeather} from './mars-olympus-ground-entry-v287.mjs';
-import {OLYMPUS_GROUND_SITE,ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
+import {OLYMPUS_GROUND_SITE,MELAS_GROUND_SITE,HELLAS_GROUND_SITE,ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import {clearWrightOptical} from './pluto-wright-optical-map-v237.mjs';
 import {attachMercurySolarDisk,frameMercurySolarDisk,MERCURY_SOLAR_REFERENCE} from './mercury-vacuum-sun-v245.mjs';
 import {clearEuropaFom} from './europa-fom-map-v212.mjs';
@@ -175,7 +175,7 @@ export function surfaceInstrument(w){const v=w.planetSurface;if(!v?.active)retur
  const mercury=v.id==='mercury',venus=v.id==='venus',pluto=v.id==='pluto'?plutoWeatherText(q):null,wright=v.field.siteId==='pluto-wright-west';
  write('weather-reading',groundCtx?'REP. IDEALIZED PRESSURE '+q.pressurePa.toFixed(1)+' Pa · illustrative thermal cycle · wind/dust not modeled':v.id==='europa'?'THIN O₂ EXOSPHERE · no weather wind modeled · local temperature/radiation unknown':pluto?pluto.reading:mercury?'REP. REGOLITH '+q.temperatureK.toFixed(1)+' K · effectively airless · no wind':venus?'REP. CO₂ '+q.temperatureK.toFixed(1)+' K · '+(q.pressurePa/100000).toFixed(0)+' bar · surface wind '+q.windMps.toFixed(1)+' m/s':'REP. '+(q.temperatureKind||'Temperature')+' '+q.temperatureK.toFixed(1)+' K · '+q.pressurePa.toLocaleString('en',{maximumFractionDigits:1})+' Pa · Wind '+q.windMps.toFixed(1)+' m/s');const we=document.getElementById('weather-reading');if(we)we.setAttribute('title',groundCtx?'Pressure estimate uses 636 Pa reference and 11 km scale height vs historical CTX areoid elevation; illustrative only, no local observed weather or flight model.':v.id==='europa'?'NASA Europa: very thin oxygen atmosphere, intense Jovian radiation; local pressure, temperature and radiation are not predicted here. Representative near-vacuum game visuals only.':pluto?pluto.title:mercury?'Illustrative solid-surface thermal cycle. Mercury exosphere pressure upper bound 5×10⁻¹⁰ Pa; no air temperature or weather wind. '+MERCURY_SOLAR_REFERENCE.label:venus?'Representative surface CO₂, 737 K and 92 bar; upper cloud wind is separate, not applied at ground. No rain at surface; not live weather.':'Representative physics-based scenario; not a measured current forecast or observed local weather.');
 
- write('objective',groundCtx?(ctxSite.siteId===OLYMPUS_GROUND_SITE?'OLYMPUS MONS':'MELAS CHASMA')+' · HISTORICAL REGISTERED CTX SURVEY':v.id==='europa'?'EUROPA · HISTORICAL LOCAL GAME SURVEY':wright?'PLUTO · WRIGHT MONS HISTORICAL SOURCE SURVEY':pluto?pluto.objective:v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
+ write('objective',groundCtx?ctxSite.title+' · HISTORICAL REGISTERED CTX SURVEY':v.id==='europa'?'EUROPA · HISTORICAL LOCAL GAME SURVEY':wright?'PLUTO · WRIGHT MONS HISTORICAL SOURCE SURVEY':pluto?pluto.objective:v.id==='venus'?'VENUS · SHIELDED ROBOTIC SURVEY':p.name.toUpperCase()+' · SURFACE SURVEY');
  write('objective-distance',pluto&&!wright?pluto.detail:v.measured?(v.sourceLabel||'Measured local height data')+' · '+(v.field.environmentLabel||'representative thermal/weather scenario'):'Source-based local reconstruction · geography not registered · simulated weather');
  write('world-controls','WASD / touch: move · Mouse / drag: look · Shift: run · Space: hop · E at beacon: return');
  write('interaction-text',near?'E · Return to '+returnLabel:'Return beacon '+Math.round(Math.hypot(v.position.x-v.anchor.x,v.position.z-v.anchor.z))+' m');
@@ -194,7 +194,8 @@ export async function deployPlanetSurface(w,id,{site=null}={}){
  try{const module=id==='europa'?await import('./europa-yelland-survey-v212.mjs'):await loadPlanetModule(id);let p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
   let field,measuredSource=false,sourceLabel=null;
   if(groundCtx){
-   const load=site===OLYMPUS_GROUND_SITE?(await import('./mars-olympus-ctx-source-v286.mjs')).loadOlympusCtxSurvey:(await import('./mars-melas-ctx-source-v289.mjs')).loadMelasCtxSurvey;
+   const load=site===OLYMPUS_GROUND_SITE?(await import('./mars-olympus-ctx-source-v286.mjs')).loadOlympusCtxSurvey:site===MELAS_GROUND_SITE?(await import('./mars-melas-ctx-source-v289.mjs')).loadMelasCtxSurvey:site===HELLAS_GROUND_SITE?(await import('./mars-hellas-ctx-source-v290.mjs')).loadHellasCtxSurvey:null;
+   if(!load)throw Error('No verified CTX source loader for this registered crop');
    const prepared=await load({software:w.software,quality:w.settings.quality});root=prepared.root;field=prepared.field;measuredSource=prepared.measured;sourceLabel=prepared.sourceLabel;
    const x=entry.x,z=entry.z,y=field.heightAt(x,z),at=field.geoAt(x,z);
    if(!at||!Number.isFinite(y)||!Number.isFinite(field.heightAt(x,z+2.3)))throw Error('Actual '+ctxSite.short+' entry lacks registered source footing');

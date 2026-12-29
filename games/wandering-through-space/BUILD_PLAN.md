@@ -1124,3 +1124,9 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Selectively load bounded source optical Syrtis/Elysium regions with actual native texture/coordinate proof; preserve existing MOLA physics/collision and online-CTX precedence.
 - [x] Focused combined native tests 37/37 plus independent actual source sky/optical route probes. Dedicated opaque source kernel confirmed; detailed CPU material finish adds measured raster cost. No automatic user-settings changes.
 - [ ] Exact cumulative qualification, owner approval then actual public PC/mobile browser, physical-device GPU/mobile performance and further geographically measured surface detail; do not confuse this WIP with approved .147.
+
+### 0.10.55.149 (unqualified source candidate)
+- [x] Third measured historical CTX Northern Hellas registered local terrain and distinct source marker, exact source footprints and both legitimate coordinate chart modes, planned/actual native source survey return and failure recovery.
+- [x] Existing original Surveyor physical support finish limited to sixteen authored meshes; no supplied hull, geometry/part, pivot, collision, actual owner or flight changes; source artwork native renderer and actual low-altitude pause/resume verified.
+- [x] Exact focused native 17/17 plus actual desktop source support runtime; source-only and full terrain+gear native timing variable, not hardware performance.
+- [ ] Exact cumulative qualification, owner approval, actual public PC/mobile browser and physical device FPS; continued real source terrain expansion and optional explicit original cabin-finish choice remain separate.
