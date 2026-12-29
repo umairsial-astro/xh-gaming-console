@@ -11,7 +11,7 @@ import {orbitalElevation,makeContinuityGlobe} from '../src/mars-geo-continuity-v
 import {createMola16Store} from '../src/mars-mola16-v144.mjs';
 const ff=async url=>new Response(await readFile(new URL(url)),{status:200});
 const near=(a,b,e)=>assert(Math.abs(a-b)<e,JSON.stringify({a,b,e}));
-test('exact historical native source pixels, extent, no-data boundary, safe commit and actual rendered floor in five distinct regions',async()=>{
+test('exact historical native source pixels, extent, no-data boundary, safe commit and actual rendered floor in six distinct regions',async()=>{
  const store=createMola16Store({fetchImpl:ff});let checks=0;try{
  for(const [id,meta] of Object.entries(REGIONAL128.regions)){
   const [lat,lon]=meta.centerLatLon,before=groundFrameRevision(),base=await store.prepareAround(lat,lon,0);assert(base.ok);assert(store.commit(base,{terrainInactive:true}).ok);
@@ -26,6 +26,6 @@ test('exact historical native source pixels, extent, no-data boundary, safe comm
   const globe=makeContinuityGlobe(null,{software:true,remoteFocus:{latitudeDeg:lat,longitudeDeg:lon}});assert.equal(globe.userData.focusSourcePostingM,meta.nativeProjectedPostingM??REGIONAL128.nativeProjectedPostingM);assert(globe.index.count/3<60000);globe.dispose();assert(commitRegional128(null,{terrainInactive:true}));
   const corrupt=new Uint8Array(await readFile(new URL(regional128URL(id))));corrupt[100]^=1;await assert.rejects(decodeRegional128(id,corrupt),/checksum/);
  }
- assert.equal(checks,735);
+ assert.equal(checks,882);
  }finally{commitRegional128(null,{terrainInactive:true});store.dispose({terrainInactive:true});activateGroundFrame(null);}
 });

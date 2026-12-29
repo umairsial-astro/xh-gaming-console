@@ -1,0 +1,24 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {SurfaceWorld} from '../src/surface-world-map-observables-v138.mjs';
+import {MARS_CTX_GROUND_SITES} from '../src/mars-ctx-ground-sites-v289.mjs';import {MARS_GEOLOGY} from '../src/mars-geology-landmarks-v150.mjs';
+import {makeMission,saveSlot,loadSlot} from '../src/state-mars-v119.mjs';import {ensureSurface} from '../src/surface-physics-core-mars-v118.mjs';import {currentWaypoint,setWaypoint} from '../src/radar-mars-v119.mjs';
+import {savedWaypoint,markerGeo,surveyReferenceWaypointStatus,setSurveyReferenceWaypoint,clearSurveyReferenceWaypoint,referenceArcM,mapGeoForMission} from '../src/mars-map-observables-v138.mjs';
+import {activateGroundFrame,makeGroundFrame,activeGroundCoordinates} from '../src/mars-ground-frame-v134.mjs';import {beginGeodesic} from '../src/mars-geodesic-flight-v133.mjs';import {galeLocalOffset} from '../src/gale-measured-terrain-v118.mjs';
+const save=()=>{const a=new Map;return {getItem:k=>a.get(k)||null,setItem:(k,v)=>a.set(k,v)};};const strip=m=>{const {markers,...rest}=m;return JSON.stringify(rest);};const delta=(a,b)=>Math.abs(((a-b+180)%360+360)%360-180);
+test('six exact CTX centres save canonical existing waypoint, no clamping, user/foreign markers and all mission state protected',()=>{
+ activateGroundFrame(null);const m=ensureSurface(makeMission()),other={id:'local-waypoint',worldId:'other-world',x:17,z:2},unrelated={id:'research-marker',worldId:m.worldId,x:12,z:-3};m.markers.push(other,unrelated);setWaypoint(m,70,-90);const fixedCentres=JSON.stringify(MARS_CTX_GROUND_SITES);assert.equal(MARS_CTX_GROUND_SITES.length,6);
+ for(const broad of MARS_GEOLOGY){const before=JSON.stringify(m);assert.equal(surveyReferenceWaypointStatus(m,broad.id),null);assert(!setSurveyReferenceWaypoint(m,broad.id));assert(!clearSurveyReferenceWaypoint(m,broad.id));assert.equal(JSON.stringify(m),before);}
+ for(const site of MARS_CTX_GROUND_SITES){const before=strip(m),markerBefore=JSON.stringify(m.markers),status=surveyReferenceWaypointStatus(m,site.siteId);assert(status.replaces&&!status.chosen);assert.equal(JSON.stringify(m.markers),markerBefore);assert(Math.abs(status.rangeM-referenceArcM(mapGeoForMission(m),{latitudeDeg:site.lat,longitudeDeg:site.lon}))<1e-6);
+  assert(setSurveyReferenceWaypoint(m,site.siteId));assert.equal(strip(m),before);assert(m.markers.includes(other)&&m.markers.includes(unrelated));const pin=savedWaypoint(m),geo=markerGeo(pin);assert.equal(pin.surveyReferenceId,site.siteId);assert(Math.abs(geo.latitudeDeg-site.lat)<1e-8&&delta(geo.longitudeDeg,site.lon)<1e-8);assert(!setSurveyReferenceWaypoint(m,site.siteId));assert(surveyReferenceWaypointStatus(m,site.siteId).chosen);
+  const store=save();assert(saveSlot(store,1,m).ok);const loaded=loadSlot(store,1).mission;assert.deepEqual(loaded.markers,m.markers);
+  activateGroundFrame(makeGroundFrame(beginGeodesic(...galeLocalOffset(site.lat,site.lon))));const local=currentWaypoint(loaded),q=activeGroundCoordinates(local.x,local.z);assert(Math.hypot(local.x,local.z)<.001);assert(Math.abs(q.latitudeDeg-site.lat)<1e-8&&delta(q.longitudeDeg,site.lon)<1e-8);activateGroundFrame(null);
+  const wrong=MARS_CTX_GROUND_SITES.find(x=>x.siteId!==site.siteId);assert(!clearSurveyReferenceWaypoint(m,wrong.siteId));assert(clearSurveyReferenceWaypoint(m,site.siteId));assert(!savedWaypoint(m));assert(m.markers.includes(other)&&m.markers.includes(unrelated));assert.equal(strip(m),before);setWaypoint(m,70,-90);
+ }assert.equal(JSON.stringify(MARS_CTX_GROUND_SITES),fixedCentres);
+});
+test('map controller gates explicit CTX marker action: hidden/cabin/carrier/celestial/unregistered no write, explicit fresh click only',()=>{
+ const m=ensureSurface(makeMission()),site=MARS_CTX_GROUND_SITES[0],p=SurfaceWorld.prototype,doc=globalThis.document;globalThis.document={getElementById:()=>null};try{
+ const notices=[],w={m,mapMode:'global',overlay:'map',atlasBridge:{active:false,refreshContext(){}},surveyReferenceState:p.surveyReferenceState,updateWaypoint(){},map(){},updateWaypointHud(){},onNotice:n=>notices.push(n)};
+ for(const [field,value] of [['disposed',true],['overlay',null],['atlasBridge',{active:true}],['m',{...m,surface:{...m.surface,interior:{kind:'ship'}}}],['m',{...m,carrierVisit:{mode:'carrier'}}],['m',{...m,planetExpedition:{active:true}}]]){const original=w[field];w[field]=value;const before=JSON.stringify(w.m);assert.equal(p.surveyReferenceState.call(w,site.siteId),null);assert(!p.changeSurveyReferenceWaypoint.call(w,site.siteId));assert.equal(JSON.stringify(w.m),before);w[field]=original;}
+ assert(!p.changeSurveyReferenceWaypoint.call(w,'olympus'));assert(p.changeSurveyReferenceWaypoint.call(w,site.siteId));assert.match(notices.at(-1),/Travel remains manual/);assert(p.changeSurveyReferenceWaypoint.call(w,site.siteId,true));assert.match(notices.at(-1),/cleared/);
+ }finally{globalThis.document=doc;}
+});

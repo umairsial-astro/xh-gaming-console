@@ -248,6 +248,54 @@
       "featherDegrees": 0.035,
       "activateInsetDegrees": 0.05,
       "sourceContext": "Exact independent 32x32 MOLA128 raw crop outside continental Gale and all existing protected regions. Bounded feather against actual global MOLA16/MOLA4 fallback."
+    },
+    "elysium-mons-west": {
+      "label": "Elysium Mons western upper-slope context",
+      "sourceWindow": [
+        41821,
+        8304,
+        32,
+        32
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "boundsDeg": [
+        146.72267431116504,
+        24.878902650118604,
+        146.97267432498498,
+        25.128902663938554
+      ],
+      "rangeM": [
+        10673,
+        12849
+      ],
+      "minSourcePixelLatLon": [
+        25.124996413722616,
+        146.96876807476903
+      ],
+      "maxSourcePixelLatLon": [
+        24.882808900334542,
+        146.72658056138098
+      ],
+      "bytes": 1066,
+      "sha256": "705bee451f6a27183ecb461450b27a56ef03f5c15b0a1521c3b7dab0ec4da0f9",
+      "rawSHA256": "4bb1cea05e4790f06bd1696dde561853907ce9738852e4d4cd90f90ae720e8de",
+      "file": "elysium-mons-west.bin",
+      "centerLatLon": [
+        24.99996063052664,
+        146.84995785761797
+      ],
+      "validCount": 1024,
+      "encoding": "zlib / int16 little endian horizontal delta rows",
+      "nativeProjectedPostingM": 463.0836,
+      "sourceURL": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+      "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+      "sourceName": "NASA MGS MOLA MEGDR 128ppd (USGS COG reprojection)",
+      "featherDegrees": 0.035,
+      "activateInsetDegrees": 0.05,
+      "sourceContext": "Exact independent 32x32 MOLA128 raw crop outside continental Gale and all existing protected regions. Bounded feather against actual global MOLA16/MOLA4 fallback."
     }
   }
 }

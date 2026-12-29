@@ -1144,3 +1144,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Five-region native measured source floor checks, 735 rays; all 1024 native context source posts, 3,721 unchanged protected Gale points and actual global feather continuity.
 - [x] Exact focused combined native 40/40 in one clean invocation, including all five actual registered source routes, extra Olympus remote restore, original Gale, MOLA and original startup source checks.
 - [ ] Full cumulative qualification, owner approval and actual public browser/physical device verification; global high-resolution terrain still incomplete.
+
+### 0.10.55.152 (unqualified source candidate)
+- [x] Independent sixth registered Elysium Mons historical CTX source and exact bounded regional original MOLA128 context; no fabricated high-res coverage, correct global source feather, no hidden CTX/MOLA offset, existing source-region metadata and original Gale unchanged.
+- [x] Native actual manual descent / physical Surveyor cabin/EVA / explicit source walk/away guard/return / failed-corrected load / saved MOLA restore/reboard/lift; prior sources remain separate.
+- [x] Explicit existing mission game waypoint action only from registered CTX reference, canonical coordinates, clear/replacement semantics, preserve body/route/owner/anchor/slots. Map selection alone remains read-only.
+- [x] Exact fresh combined focused 51/51, native all six source paths and 882 original rendered floor rays, preserved existing global background read-only and local pin controls, desktop and landscape native actual source waypoint GUI/route/owner/save checks.
+- [ ] Full cumulative qualification, owner approval and actual public browser/physical-device verification.

@@ -7,13 +7,14 @@ const make=(siteId,name,short,title,regional128,lat,lonEast,postingM,datumElevat
  source:'https://doi.org/10.5066/P9JKVWR3',
  note:'Source crop centre, separate registered terrain survey after ordinary landed Surveyor EVA. This is not a waypoint, a real landing location or the entire IAU-named feature.'
 });
-export const OLYMPUS_GROUND_SITE='mars-olympus-ctx', MELAS_GROUND_SITE='mars-melas-ctx', HELLAS_GROUND_SITE='mars-hellas-ctx', AEOLIS_GROUND_SITE='mars-aeolis-ctx', GUSEV_GROUND_SITE='mars-gusev-ctx';
+export const OLYMPUS_GROUND_SITE='mars-olympus-ctx', MELAS_GROUND_SITE='mars-melas-ctx', HELLAS_GROUND_SITE='mars-hellas-ctx', AEOLIS_GROUND_SITE='mars-aeolis-ctx', GUSEV_GROUND_SITE='mars-gusev-ctx', ELYSIUM_MONS_GROUND_SITE='mars-elysium-mons-ctx';
 export const MARS_CTX_GROUND_SITES=Object.freeze([
  make(OLYMPUS_GROUND_SITE,'Olympus Mons CTX caldera vicinity','Olympus','OLYMPUS MONS', 'olympus-summit',18.550039417069826,226.60002033392752,20.152587246652377,17944.841796875),
  make(MELAS_GROUND_SITE,'Melas Chasma CTX southern interior','Melas','MELAS CHASMA', 'valles-melas',-11.99992264596742,289.02016348311855,20.062106281182512,-3630.393310546875),
  make(HELLAS_GROUND_SITE,'Northern Hellas CTX basin slope','Hellas','NORTHERN HELLAS PLANITIA','hellas-north',-29.199991754261966,69.88007949770939,20.449488552644663,-6214.77392578125),
  make(AEOLIS_GROUND_SITE,'Aeolis Mons CTX interior upper slope','Aeolis','AEOLIS MONS','aeolis-upper',-5.200140323933415,137.79992084368465,20.027670578877455,17.919273376464844),
- make(GUSEV_GROUND_SITE,'Gusev crater / Columbia Hills CTX source crop','Gusev','GUSEV / COLUMBIA HILLS','gusev-columbia',-14.599997674569646,175.49991409008106,20.214075029436835,-1958.68896484375)
+ make(GUSEV_GROUND_SITE,'Gusev crater / Columbia Hills CTX source crop','Gusev','GUSEV / COLUMBIA HILLS','gusev-columbia',-14.599997674569646,175.49991409008106,20.214075029436835,-1958.68896484375),
+ make(ELYSIUM_MONS_GROUND_SITE,'Elysium Mons western upper-slope CTX source crop','Elysium Mons','ELYSIUM MONS','elysium-mons-west',24.99996063052664,146.84995785761797,20.184095496130162,11884.25390625)
 ]);
 export const ctxGroundSite=id=>MARS_CTX_GROUND_SITES.find(s=>s.siteId===id)||null;
 export function ctxProjectedOffset(g,s){

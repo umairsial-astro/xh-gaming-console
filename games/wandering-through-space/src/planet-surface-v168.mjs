@@ -1,5 +1,5 @@
 import {ctxGroundOffer,sameCtxGroundEntry,olympusWeather} from './mars-olympus-ground-entry-v287.mjs';
-import {OLYMPUS_GROUND_SITE,MELAS_GROUND_SITE,HELLAS_GROUND_SITE,AEOLIS_GROUND_SITE,GUSEV_GROUND_SITE,ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
+import {OLYMPUS_GROUND_SITE,MELAS_GROUND_SITE,HELLAS_GROUND_SITE,AEOLIS_GROUND_SITE,GUSEV_GROUND_SITE,ELYSIUM_MONS_GROUND_SITE,ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import {clearWrightOptical} from './pluto-wright-optical-map-v237.mjs';
 import {attachMercurySolarDisk,frameMercurySolarDisk,MERCURY_SOLAR_REFERENCE} from './mercury-vacuum-sun-v245.mjs';
 import {clearEuropaFom} from './europa-fom-map-v212.mjs';
@@ -194,7 +194,7 @@ export async function deployPlanetSurface(w,id,{site=null}={}){
  try{const module=id==='europa'?await import('./europa-yelland-survey-v212.mjs'):await loadPlanetModule(id);let p=module.profile;if(!p.terrainUrl)throw new Error('This world currently has an orbital model only');
   let field,measuredSource=false,sourceLabel=null;
   if(groundCtx){
-   const load=site===OLYMPUS_GROUND_SITE?(await import('./mars-olympus-ctx-source-v286.mjs')).loadOlympusCtxSurvey:site===MELAS_GROUND_SITE?(await import('./mars-melas-ctx-source-v289.mjs')).loadMelasCtxSurvey:site===HELLAS_GROUND_SITE?(await import('./mars-hellas-ctx-source-v290.mjs')).loadHellasCtxSurvey:site===AEOLIS_GROUND_SITE?(await import('./mars-aeolis-ctx-source-v291.mjs')).loadAeolisCtxSurvey:site===GUSEV_GROUND_SITE?(await import('./mars-gusev-ctx-source-v292.mjs')).loadGusevCtxSurvey:null;
+   const load=site===OLYMPUS_GROUND_SITE?(await import('./mars-olympus-ctx-source-v286.mjs')).loadOlympusCtxSurvey:site===MELAS_GROUND_SITE?(await import('./mars-melas-ctx-source-v289.mjs')).loadMelasCtxSurvey:site===HELLAS_GROUND_SITE?(await import('./mars-hellas-ctx-source-v290.mjs')).loadHellasCtxSurvey:site===AEOLIS_GROUND_SITE?(await import('./mars-aeolis-ctx-source-v291.mjs')).loadAeolisCtxSurvey:site===GUSEV_GROUND_SITE?(await import('./mars-gusev-ctx-source-v292.mjs')).loadGusevCtxSurvey:site===ELYSIUM_MONS_GROUND_SITE?(await import('./mars-elysium-mons-ctx-source-v293.mjs')).loadElysiumMonsCtxSurvey:null;
    if(!load)throw Error('No verified CTX source loader for this registered crop');
    const prepared=await load({software:w.software,quality:w.settings.quality});root=prepared.root;field=prepared.field;measuredSource=prepared.measured;sourceLabel=prepared.sourceLabel;
    const x=entry.x,z=entry.z,y=field.heightAt(x,z),at=field.geoAt(x,z);
