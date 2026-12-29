@@ -60,7 +60,20 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
  const root=rec.root,ground=astraGroundChapter(m);space.scene.userData.cabinExposureActive=!exterior;root.visible=true;if(ground)root.rotation.set(0,ground.heading||0,0,'YXZ');else root.rotation.set(q.bank,q.yaw,q.pitch,'YXZ');root.position.set(0,0,0);if(exterior)syncPilotHoverSource(rec,world._carrierView);showPilotSections(rec,exterior);root.updateMatrixWorld(true);
  setAstraOuterDoors(root,m.carrierVisit);const pilotControl=rec.groups.find(g=>g.id==='control')?.o,pilotMount=bridgePilotMount(pilotControl)||pilotControl,pilotFrame=pilotMount||root;poseAstraBridgeControls(pilotMount,input,world.frameDt,{updateMatrices:!exterior});const nav=m.astraNavigation,propulsion=nav?.route?{...q,active:true,boost:nav.boost===true,cruiseHold:true}:q;const stemPower=frameAstraSternVisual(rec.stern,propulsion,input,world.frameDt,t);world.stage.host.dataset.astraSternVisual=rec.stern?stemPower.toFixed(3):'source unavailable';
  cam.up.copy(up);cam.near=.00005;cam.far=18000;cam.fov=exterior?62:85;let actual=false;
- if(!ground&&beginStationManualChase(world,input))world.onNotice?.('MANUAL CHASE · camera follows Astra heading. N → Frame nearby body to track again.');if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);if(!ground)trackStationExterior(world,root);const orbit=ground?{yaw:q.cameraYaw,elevation:q.cameraElevation}:stationExteriorOrbitAngles(world,root);if(ground&&world._astraGround){frameGaleSafeOrbit({root,camera:cam,azimuth:orbit.yaw,elevation:orbit.elevation,quality:world.settings.quality,record:world._astraGround,chapter:ground,frame:frameAstraExteriorCamera});}else frameAstraExteriorCamera(root,cam,orbit.yaw,orbit.elevation,world.settings.quality);}else{
+ if(!ground&&beginStationManualChase(world,input))world.onNotice?.('MANUAL CHASE · camera follows Astra heading. N → Frame nearby body to track again.');if(exterior){world._astraDisplayFocus=null;releaseBridgeActor(rec);if(!ground)trackStationExterior(world,root);const orbit=ground?{yaw:q.cameraYaw,elevation:q.cameraElevation}:stationExteriorOrbitAngles(world,root);if(ground&&world._astraGround){delete world._stationInspectionFrame;frameGaleSafeOrbit({root,camera:cam,azimuth:orbit.yaw,elevation:orbit.elevation,quality:world.settings.quality,record:world._astraGround,chapter:ground,frame:frameAstraExteriorCamera});}else{
+   const inspect=!ground&&world._stationExteriorMode==='orbit'&&world._stationExteriorTracking===false&&world._stationCameraRelative===true&&!world.settings.reducedMotion&&globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches!==true;
+   let fitInspection=null;
+   if(inspect){
+    // The renderer adopts stage aspect during draw. Fit against the same
+    // current viewport before drawing, including the first resumed frame.
+    // A hidden/unmeasured stage must not consume the resume radius.
+    world.stage.resize?.();
+    if(world.stage.width>1&&world.stage.height>1){
+     cam.aspect=world.stage.width/world.stage.height;world._stationInspectionFrame??={distance:null};world._stationInspectionFrame.dt=world.frameDt;fitInspection=world._stationInspectionFrame;
+    }
+   }else delete world._stationInspectionFrame;
+   frameAstraExteriorCamera(root,cam,orbit.yaw,orbit.elevation,world.settings.quality,fitInspection);
+  }}else{delete world._stationInspectionFrame;
   // Same native chair orientation (+Z), actual source pilot eye and independent look.
   const control=pilotMount,actor=world.player,aim=displayAim(world,pilotFrame),lookPitch=aim?aim.pitch:Math.max(-1.13,Math.min(.83,q.lookPitch)),lookYaw=aim?aim.yaw:q.lookYaw;
   if(actor?.userData.userRig?.astraMotion&&control){if(!rec.actor){rec.actor=actor;rec.actorParent=actor.parent;}actual=poseAstraBridgeActor(actor,pilotFrame,control,t*.001,lookYaw,lookPitch);}

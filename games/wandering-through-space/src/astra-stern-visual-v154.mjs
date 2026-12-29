@@ -71,7 +71,7 @@ function cameraStationSource(root){
  if(!((count===22982||count===106072||count===dish?.count)&&m?.isMesh&&n?.isMesh&&hullFingerprints.has(dish?.signature||verifiedBowCameraSignature(original)||verifiedHullArtCameraSignature(original)||cameraGeometryFingerprint(m.geometry)+'/'+cameraGeometryFingerprint(n.geometry)))){if(original)stationCameraSource.set(root,{original,invalid:true});return null;}
  const record={source:original.parent,original};stationCameraSource.set(root,record);return record;
 }
-function frameStationSourceCamera(root,camera,az,el,{source,original}){
+function frameStationSourceCamera(root,camera,az,el,{source,original},inspection=null){
  const center=source.localToWorld(new T.Vector3(...stationCenter)),dir=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).normalize(),right=new T.Vector3().crossVectors(dir,UP).normalize(),vup=new T.Vector3().crossVectors(right,dir).normalize(),t=Math.tan(camera.fov*Math.PI/360),aspect=Math.max(.35,camera.aspect||1.5),scale=source.getWorldScale(new T.Vector3()).x;
  const d=new T.Vector3(),margin=.88;let need=50*scale;
  const expand=p=>{d.copy(p).sub(center);need=Math.max(need,d.dot(dir)+Math.max(Math.abs(d.dot(right))/(t*aspect*margin),Math.abs(d.dot(vup))/(t*margin))+2.2*scale);};
@@ -79,17 +79,46 @@ function frameStationSourceCamera(root,camera,az,el,{source,original}){
  // Shared source dock/garage craft, shutters, station housing and other visible physical
  // additions remain safely in view; current source shell and bounded VFX use
  // the audited convex support above rather than empty AABB corners.
- function visit(o){if(!o.visible||o===original||o.name==='Astra native stern mounted visual light streaks')return;
+ const fitInspection=!!(inspection&&source.getObjectByName(COMPACT_BODY));
+ let effects=null;
+ function visit(o,includeEffects=false){if(!o.visible||o===original)return;
+  if(!includeEffects&&o.name==='Astra native stern mounted visual light streaks'){effects=o;return;}
   if(o.isMesh&&o.geometry){const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;if(b&&!b.isEmpty())for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){p.set(x,y,z).applyMatrix4(o.matrixWorld);expand(p);}}
-  for(const c of o.children)visit(c);
+  for(const c of o.children)visit(c,includeEffects);
  }
- visit(root);const wing=source.getObjectByName(WING_ART);if(wing)for(const name of [WING_LIGHT+' port',WING_LIGHT+' starboard']){const lamp=wing.getObjectByName(name);if(lamp)for(const x of [-26,0])for(const y of [-4.3,4.3])for(const z of [-4.3,4.3]){p.set(x,y,z).applyMatrix4(lamp.matrixWorld);expand(p);}}camera.position.copy(dir.multiplyScalar(need).add(center));camera.lookAt(center);return need;
+ visit(root);
+ // Explicit manual inspection uses only the actual visible decorative
+ // mesh envelope, never a per-vertex scan. Legacy full reserve remains
+ // for target/chase/ground and every other existing caller.
+ if(fitInspection&&effects)visit(effects,true);
+ const visibleNeed=need,wing=source.getObjectByName(WING_ART);if(wing)for(const name of [WING_LIGHT+' port',WING_LIGHT+' starboard']){const lamp=wing.getObjectByName(name);if(lamp)for(const x of [-26,0])for(const y of [-4.3,4.3])for(const z of [-4.3,4.3]){p.set(x,y,z).applyMatrix4(lamp.matrixWorld);expand(p);}}
+ if(fitInspection){
+  const old=inspection.distance,valid=Number.isFinite(old)&&old>0&&old<2000*scale;
+  const start=valid?old:need,dt=clamp(Number(inspection.dt)||0,0,.05);
+  // Start and resume from the existing radius. Retain a safe larger
+  // radius while contracting gently; expand only as actual visible art
+  // requires. Orbit orientation/aim and gameplay are never altered.
+  // Retain a small source-display buffer beyond the instantaneous
+  // envelope so the first visible card does not force a sudden zoom-out.
+  // Never exceed the original full reserve merely to add this buffer.
+  const target=Math.min(need,visibleNeed+6*scale);
+  // A resumed free orbit keeps its exact framing until the next
+  // explicit drag (world input clears the hold) or a visible effect.
+  // Always expand if the actual viewport/art requires a safe fit.
+  const firstResume=inspection.resume===true&&!inspection.resumedFrame;
+  if(firstResume)inspection.resumedFrame=true;
+  if(effects?.visible&&!firstResume)inspection.resume=false;
+  const step=valid&&!inspection.resume?1-Math.exp(-dt/(target>start?.10:.48)):0;
+  need=Math.max(visibleNeed,start+(target-start)*step);
+  inspection.distance=need;
+ }
+ camera.position.copy(dir.multiplyScalar(need).add(center));camera.lookAt(center);return need;
 }
 // Frame the true native source envelope and maximum decorative streak length,
 // not a fixed distance that shrinks an aft-view craft. Existing camera orbit
 // yaw/elevation and source root transforms remain authoritative.
-export function frameAstraExteriorCamera(root,camera,az,el,quality='balanced'){
- root.updateWorldMatrix(true,true);const source=quality==='low'&&!root.getObjectByName(WING_ART)?null:cameraStationSource(root);if(source)return frameStationSourceCamera(root,camera,az,el,source);const center=root.localToWorld(new T.Vector3(...ASTRA_VISUAL_BOUNDS.center)),dir=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).normalize(),right=new T.Vector3().crossVectors(dir,UP).normalize(),vup=new T.Vector3().crossVectors(right,dir).normalize(),t=Math.tan(camera.fov*Math.PI/360),aspect=Math.max(.35,camera.aspect||1.5);let need=.068;
+export function frameAstraExteriorCamera(root,camera,az,el,quality='balanced',inspection=null){
+ root.updateWorldMatrix(true,true);const source=quality==='low'&&!root.getObjectByName(WING_ART)?null:cameraStationSource(root);if(source)return frameStationSourceCamera(root,camera,az,el,source,inspection);const center=root.localToWorld(new T.Vector3(...ASTRA_VISUAL_BOUNDS.center)),dir=new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).normalize(),right=new T.Vector3().crossVectors(dir,UP).normalize(),vup=new T.Vector3().crossVectors(right,dir).normalize(),t=Math.tan(camera.fov*Math.PI/360),aspect=Math.max(.35,camera.aspect||1.5);let need=.068;
  for(const x of [ASTRA_VISUAL_BOUNDS.artMin[0],ASTRA_VISUAL_BOUNDS.hullMax[0]])for(const y of [ASTRA_VISUAL_BOUNDS.hullMin[1],ASTRA_VISUAL_BOUNDS.hullMax[1]])for(const z of [ASTRA_VISUAL_BOUNDS.hullMin[2],ASTRA_VISUAL_BOUNDS.hullMax[2]]){const d=root.localToWorld(new T.Vector3(x,y,z)).sub(center);need=Math.max(need,d.dot(dir)+Math.max(Math.abs(d.dot(right))/(t*aspect*.78),Math.abs(d.dot(vup))/(t*.78))+.004);}
  camera.position.copy(dir.multiplyScalar(need).add(center));camera.lookAt(center);return need;
 }

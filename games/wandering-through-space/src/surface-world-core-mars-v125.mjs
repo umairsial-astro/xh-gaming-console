@@ -94,14 +94,18 @@ export class SurfaceWorld{
   if(!this.activeAstra?.()||!this._astraPilotVisual?.root||this.m?.astraGroundChapter)return null;
   const mode=this._stationExteriorMode,tracking=mode==='target';
   if(!['target','orbit','chase'].includes(mode)||this._stationExteriorTracking!==tracking||this._stationCameraRelative!==!tracking)return null;
-  return {mode,tracking,relative:!tracking,target:tracking?this._stationViewTarget??null:null,contact:tracking?this._stationLocalViewId??null:null};
+  const hint={mode,tracking,relative:!tracking,target:tracking?this._stationViewTarget??null:null,contact:tracking?this._stationLocalViewId??null:null};
+  const radius=this._stationInspectionFrame?.distance;if(mode==='orbit'&&Number.isFinite(radius)&&radius>0&&radius<2)hint.inspectionDistance=radius;
+  return hint;
  }
  restoreStationExteriorResume(hint){
   if(!this._resumeInMemory||!this.m?.astraFlight?.active||this.m?.vehicleControl?.owner!=='astra-pilot'||this.m?.vehicleControl?.bridgeAuthorized!==true||this.m?.astraGroundChapter||!hint||!['target','orbit','chase'].includes(hint.mode))return false;
   const tracking=hint.mode==='target';if(hint.tracking!==tracking||hint.relative!==!tracking)return false;
   this._stationExteriorMode=hint.mode;this._stationExteriorTracking=tracking;this._stationCameraRelative=!tracking;
   this._stationViewTarget=tracking&&typeof hint.target==='string'?hint.target:null;
-  this._stationLocalViewId=tracking&&typeof hint.contact==='string'?hint.contact:null;return true;
+  this._stationLocalViewId=tracking&&typeof hint.contact==='string'?hint.contact:null;
+  if(hint.mode==='orbit'&&Number.isFinite(hint.inspectionDistance)&&hint.inspectionDistance>0&&hint.inspectionDistance<2)this._stationInspectionFrame={distance:hint.inspectionDistance,resume:true};
+  return true;
  }
  // Only the exact existing source loader is used, including the normal
  // pose and fitted cabin. A pending promise is not a ready rover.

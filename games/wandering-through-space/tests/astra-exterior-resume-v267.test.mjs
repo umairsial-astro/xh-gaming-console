@@ -21,3 +21,10 @@ test('cold Continue, no authorization, local ground and invalid presentation hin
  const w={m:mission(),_resumeInMemory:true};assert.equal(restore.call(w,{mode:'orbit',tracking:true,relative:false}),false);assert.equal(w._stationExteriorMode,undefined);
  assert.equal(capture.call({...make(),m:{...mission(),astraGroundChapter:{}}}),null);
 });
+
+test('same-mission manual inspection radius is transient, validated, and never stored for other cameras',()=>{
+ const a=make('orbit');a._stationInspectionFrame={distance:.085};const bytes=JSON.stringify(a.m),hint=capture.call(a);assert.equal(hint.inspectionDistance,.085);
+ const b={m:a.m,_resumeInMemory:true};assert(restore.call(b,hint));assert.deepEqual(b._stationInspectionFrame,{distance:.085,resume:true});assert.equal(JSON.stringify(a.m),bytes);
+ for(const radius of [null,-1,Infinity,NaN,2]){const c={m:mission(),_resumeInMemory:true};assert(restore.call(c,{...hint,inspectionDistance:radius}));assert.equal(c._stationInspectionFrame,undefined);}
+ for(const mode of ['target','chase']){const q=make(mode);q._stationInspectionFrame={distance:.085};assert.equal(capture.call(q).inspectionDistance,undefined);}
+});
