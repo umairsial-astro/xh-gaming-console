@@ -1,3 +1,4 @@
+import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic} from './mars-geodesic-flight-v133.mjs';
 import {activeGroundFrame,activeGroundCoordinates,activeGroundOffset,groundCoordinates,groundOffset} from './mars-ground-frame-v134.mjs';
@@ -33,4 +34,25 @@ export const fmtDistance=d=>Number.isFinite(d)?Math.abs(d)>=1000?(d/1000).toFixe
 export function waypointObservables(m){
  const marker=savedWaypoint(m),target=markerGeo(marker),current=mapGeoForMission(m);if(!target)return null;const p=m.player?.positionM,xy=activeGroundOffset(target.latitudeDeg,target.longitudeDeg),grid=!isLocalSpace(m)&&xy&&p?[xy[0]-p[0],p[2]-xy[1]]:null;
  return {target,current,arcM:referenceArcM(current,target),gridDelta:grid,gridM:grid?Math.hypot(...grid):null,projected:xy,frame:activeGroundFrame()?'active tangent frame':'Gale source chart'};
+}
+
+// A registered crop remains a fixed scientific reference. This explicitly
+// creates/replaces the existing *game* waypoint only; it never requests a
+// terrain source, selects a route, changes camera/vehicle or moves the player.
+export function surveyReferenceWaypointStatus(m,id){
+ const site=ctxGroundSite(id);if(!m||!site)return null;
+ const target={latitudeDeg:site.lat,longitudeDeg:site.lon},marker=savedWaypoint(m),geo=markerGeo(marker);
+ const projected=activeGroundOffset(site.lat,site.lon)||groundOffset(null,site.lat,site.lon);
+ if(!projected?.every(Number.isFinite))return null;
+ const chosen=marker?.surveyReferenceId===id&&geo&&referenceArcM(target,geo)<.01;
+ return {site,target,projected,rangeM:referenceArcM(mapGeoForMission(m),target),chosen:!!chosen,replaces:!!marker&&!chosen};
+}
+export function setSurveyReferenceWaypoint(m,id){
+ const state=surveyReferenceWaypointStatus(m,id);if(!state||state.chosen)return false;
+ const [x,z]=state.projected,marker={id:'local-waypoint',worldId:m.worldId||m.surface?.id||'mars',x,z,canonical:radialFromGeo(state.target.latitudeDeg,state.target.longitudeDeg).toArray(),surveyReferenceId:id};
+ m.markers=(m.markers||[]).filter(v=>v?.id!==marker.id||v.worldId!==marker.worldId);m.markers.push(marker);return true;
+}
+export function clearSurveyReferenceWaypoint(m,id){
+ if(!surveyReferenceWaypointStatus(m,id)?.chosen)return false;
+ const marker=savedWaypoint(m);m.markers=(m.markers||[]).filter(v=>v!==marker);return true;
 }
