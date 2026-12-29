@@ -32,5 +32,19 @@
       "maskSHA256": "1c9397b73634c4101190601506261852553bbd995e8c202a5a1e2c7217e9ab9e",
       "sphereCoverage": 0.668431282827326
     }
+  },
+  "nominalOrientation": {
+    "frame": "IAU_TRITON",
+    "pck": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/pck/pck00011.tpc",
+    "pckSHA256": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "lsk": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/lsk/naif0012.tls",
+    "lskSHA256": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "mapAuthorRegistration": "https://www.lpi.usra.edu/icy_moons/neptune/triton/",
+    "frozenCentreEpochUTC": [
+      "2026-12-26T00:00:00Z",
+      "2027-01-16T00:00:00Z"
+    ],
+    "holdouts": "orientation-holdouts-v266.json",
+    "note": "Complete 9-harmonic N7 pole and prime-meridian model; nominal dated model, no light-time correction or measured current attitude. No date implies illustrative orientation. Source geometry, radius, centre and imagery unchanged."
   }
 }

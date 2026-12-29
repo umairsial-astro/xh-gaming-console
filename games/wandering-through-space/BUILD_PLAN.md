@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.128 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.129 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -1005,4 +1005,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Official source, projection and source mask, exact four derivatives reproduced offline, historical processed color with gap and illustrative spin explicitly labeled.
 - [x] Source lazy demand/retry/disposal, true ratio/dated center and original carrier occlusion; actual production controller root1/1 and source3/3 (agent3/3). No full live weather/terrain or device FPS claim.
 - [x] Exact cumulative native 1122/1122 passed, zero failures (418.371s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.129 (dated nominal Triton body orientation)
+- [x] Exact nine-harmonic NAIF PCK00011 IAU_TRITON model, source author verified map axes, correct source sphere local convention and frozen source epoch.
+- [x] Six independent CSPICE date holdouts exact reproduced, root 99 independent date matrix/ET comparisons, actual low/high source projection and real source hull occlusion/owner frozen-date parity. Agent5/5, root5/5.
+- [x] Exact cumulative native 1123/1123 passed, zero failures (481.070s).
 - [ ] Approved actual public/device verification.

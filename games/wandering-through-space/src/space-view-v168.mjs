@@ -1,3 +1,4 @@
+import {tritonSourceToGame,tritonOrientationEpochValid} from './triton-orbit-orientation-v266.mjs';
 import {tritonVoyagerVisualStatus} from './triton-voyager-render-v265.mjs';
 import {TITAN_HAZE_VISUAL,TITAN_DISK_LINEAR,TITAN_LIMB_LINEAR,titanHazeMix,titanHazeSourceStatus} from './titan-visible-haze-v264.mjs';
 import {plutoMvicVisualStatus} from './pluto-mvic-render-v203.mjs';
@@ -411,7 +412,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   setPlanetAssets(defaults);
   import('../assets/cinematics/earth.mjs').then(module=>{if(!disposed&&records.get('earth')?.assetVersion===0)setPlanetAssets({earth:{map:module.default}});}).catch(()=>{});
  }
- function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='titan')return titanHazeSourceStatus(!!r?.titanVisible);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='triton'&&r?.streamSpec?.tritonVoyagerSource)return tritonVoyagerVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):id==='callisto'?callistoOuterVisualStatus(r?.callistoState==='ready'&&!r.callistoActive?'resident':r?.callistoState||'absent',r?.callistoEpoch??null):null;}
+ function visualSource(id){const r=records.get(id);if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='titan')return titanHazeSourceStatus(!!r?.titanVisible);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='triton'&&r?.streamSpec?.tritonVoyagerSource)return tritonVoyagerVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1,r.tritonEpoch??null);if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):id==='callisto'?callistoOuterVisualStatus(r?.callistoState==='ready'&&!r.callistoActive?'resident':r?.callistoState||'absent',r?.callistoEpoch??null):null;}
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -548,7 +549,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   }).catch(()=>{if(r.deimosLoad===controller){r.deimosLoad=null;r.deimosState='unavailable';r.deimosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
   streamJobs.add(pending);
  }
- function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
+ function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,tritonEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -565,7 +566,9 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='io'&&!ioOrientationEpochValid(ioEpochMs)){retireSpecialMoon('io',r);r.ioEpoch=null;}
    if(s.id==='callisto')r.callistoActive=false;
    if(s.id==='callisto'&&!callistoOrientationEpochValid(ioEpochMs)){retireSpecialMoon('callisto',r);r.callistoEpoch=null;}
-   if(s.id==='io'&&ioOrientationEpochValid(ioEpochMs)){r.ioEpoch=ioEpochMs;ioSourceToGame(ioEpochMs,bodyQ);}
+   if(s.id==='triton'){r.tritonEpoch=tritonOrientationEpochValid(tritonEpochMs)?tritonEpochMs:null;}
+   if(s.id==='triton'&&r.tritonEpoch!==null){tritonSourceToGame(r.tritonEpoch,bodyQ);}
+   else if(s.id==='io'&&ioOrientationEpochValid(ioEpochMs)){r.ioEpoch=ioEpochMs;ioSourceToGame(ioEpochMs,bodyQ);}
    else if(s.id==='callisto'&&callistoOrientationEpochValid(ioEpochMs)){r.callistoEpoch=ioEpochMs;callistoSourceToGame(ioEpochMs,bodyQ);}
    else if(s.id==='mars'&&r.streamSpec?.marsMdimSource)marsVisualRotation(s.body,Number.isFinite(marsMapEpochMs)?marsMapEpochMs:unixMs,bodyQ,spinQ);
    else{bodyQ.setFromAxisAngle(localZ,(s.body.tiltDeg||0)*DEG);
