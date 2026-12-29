@@ -221,10 +221,14 @@ function contactCorrection(st,rig,g,sole,root=null,dt=.033){
  for(let j=0;j<2;j++){if(dy[j]!==null)delta[j].y=dy[j]-shift;if(delta[j].lengthSq()>.000016)changed=adjustAnkleTarget(rig,st,j,delta[j])||changed;}
  return changed;
 }
-export function poseAstraClip(root,name,t=0,{headYaw=0,headPitch=0,gesture='none',footGroundAt,rawSource=false}={}){
+export function poseAstraClip(root,name,t=0,{headYaw=0,headPitch=0,gesture='none',footGroundAt,rawSource=false,exactHead=false}={}){
  const rig=root?.userData.userRig,st=rig?.astraMotion;if(!st||!st.d.clips[name])return false;
  resetPlants(st);st.current=name;st.time=clamp(t,0,st.d.clips[name].duration);st.fade=1;st.from=null;st.crouchMove=false;st.airborne=false;sampleClip(st.d,name,st.time,st.output);
- if(headYaw||headPitch||gesture!=='none')applyPose(st,rig,{headYaw,headPitch,gesture},.1);
+ // Explicit bridge pose sampling follows the already controlled camera look.
+ // Repeated rendering at the same pose/time must not advance head damping.
+ // Other source locomotion, guide and vehicle callers retain their existing smoothing.
+ if(exactHead){st.headYaw=clamp(headYaw||0,-1.05,1.05);st.headPitch=clamp(headPitch||0,-.46,.46);}
+ if(exactHead||headYaw||headPitch||gesture!=='none')applyPose(st,rig,{headYaw,headPitch,gesture},.1);
  calculateGlobals(st,rig,rawSource);let sole=skin(rig,st,true);if(!rawSource&&contactCorrection(st,rig,{footGroundAt},sole)){updateSkin(rig);sole=skin(rig,st,true);}rig.motionDiagnostics={clip:name,time:st.time,sole,bounds:rig.bounds,support:st.contact};return true;
 }
 export function poseUserAstronaut(root,g={}){
