@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .76 live; exact .81 approval pending; .111 qualified; original Surveyor source material audit underway.
-- Last heartbeat (UTC): 2026-12-29T01:28:37.580Z
+- Status: ACTIVE — .76 live; exact .81 approval pending; .111 qualified; .112 guide cumulative under test; .113 Surveyor source light focused passed.
+- Last heartbeat (UTC): 2026-12-29T01:36:44.245Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T01:58:37.580Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T02:06:44.245Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -202,3 +202,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T01:28:37.580Z: .111 exact isolated qualified `wts-deimos-exterior-055111` commit `6940a72eb3e83614f34f1c284ba50acdeea3488a` tree `2d5df2c2e7ff0a9c544a5583ce2b549f823d7167`, cumulative native 1070/1070 zero failures (396.039s), .110→.111 1ahead0behind12 game-only paths. Verified original corrected Viking Deimos source and native true-scale visible silhouette, all prior Phobos/owner/mean-radius/geometry/clearance regressions, no change to routing or current optical/landing claim. Source Surveyor finish audit underway: original five JazOone maps decode and UV partitions retained; CPU/GPU source material discrepancy identified; exact source appearance correction only if evidence and performance justify. Broad speculative material replacements rejected. Public main .76 remains exact, distinct .81 decision pending, do not substitute later candidates. No hardware FPS claim or unrelated changes.
+
+
+- 2026-12-29T01:36:44.245Z: .112 isolated Options-only interactive Deimos historical shape reuses exact existing .111 GLB, source geometry/sample indices and metre frame, no new asset or landing. Actual native 34,606 source pixels, rotate/reset exact and portrait/landscape fitting, source lazy/cancel/retire/retry/failure no substitute, original 37+9 registry preserved, now 47. Focused guide/registry 14/14 and integrated near-exterior 7/7, exact cumulative active. .113 isolated original Surveyor source CPU omitted genuine glow atlas correction and hovercar state regression; no palette/original geometry changes, no new asset. Actual old marker-off source RGB/depth/counters exact, original day/night cyan indicators restored, FPP unchanged, ordinary menu source retirement/reload and owner/flight/clock/save exact. Actual native gameplay exterior sampled +1.46ms at 480×330 and +0.50ms at 320×220 in one independent warm run; noisy reruns; no device FPS claim. Root integrated focused3/3, explicit desktop1/1; actual controlled touch and desktop hovercar shutter launch/pause/save/quit/load/boost/return ownership and camera verified, no user saves touched. Another audit examining actual coarse MOLA global terrain demand and genuine high-altitude source-loading issues; no invented precision or seamless interplanetary claim. .111 remains newest exact qualified saved branch; neither .112 nor .113 is yet a qualified release. Public .76 unchanged, exact .81 approval remains pending.
