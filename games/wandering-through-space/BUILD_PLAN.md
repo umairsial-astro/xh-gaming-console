@@ -861,3 +861,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root integrated source multi-body lifetime and existing Earth/Pluto native regression 4/4 passed (12.551s).
 - [x] Exact cumulative native 1056/1056 passed, 0 failed (396.264s).
 - [ ] Approved actual public/device verification.
+
+### 0.10.55.108 (physical repair supplies and fraction damage)
+- [x] Actual original rover collision damage and finite existing source repair/med use; no separate rover durability claim. Reproduce floating repair model and incorrect near-full visible labels.
+- [x] Actual original repair pack physically supported on source shelf, exact other items/contact/obstruction/rollback/stock/zero/persistence/load failure/disposal, actual post-collision repair and med restoration. Truthful fractional HUD/backpack conditions, no state or oxygen changes.
+- [x] Root integrated actual repair/med/stock, existing water and inventory focused 8/8 passed (25.316s).
+- [x] Exact independently run integrated native 1060/1060 passed, 0 failed (747.920s), only previous stale parent registry fixture resolved.
+- [x] Parent .107 independently qualified 1056/1056.
+- [ ] Approved actual public/device verification.

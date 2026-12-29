@@ -2,6 +2,9 @@
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),num=(x,d)=>Number.isFinite(x)?x:d;
 export const RACK_SITE={x:-23.35,z:2.35,w:.90,d:.56};
 export const CRADLE_SITE={x:-32.70,z:-2.38,w:.51,d:.32};
+// Keep near-nominal damage visible when the repair action is still valid.
+// The existing nominal threshold is 99.999%; no simulation values change.
+export function conditionPercentLabel(v){const n=clamp(num(v,0),0,100);if(n>=99.5&&n<99.999){const q=Math.round(n*10)/10;return q>=100?'<100%':q.toFixed(1)+'%';}return Math.round(n)+'%';}
 export const EQ_CAPS=Object.freeze({water:8,ration:6,patches:4,med:2,tank:1800});
 export function equipmentState(m){
  const s=m.surface,e=s.equipment||{},pack=e.pack||{},stock=e.medStock||{};
@@ -16,7 +19,9 @@ function accessible(m,target,id){
  if(id==='tank')return ['oxygen','ship-oxygen','equipment-cradle','repair-equipment'].includes(target);
  if(id==='water')return ['water','equipment-rack'].includes(target);
  if(id==='ration')return ['food','equipment-rack'].includes(target);
- if(id==='patches')return ['repair-equipment','equipment-rack','ship-locker'].includes(target);
+ // HAB patches are physically stored on the original rack. Maintenance
+ // station repairs still use the same finite station stock directly.
+ if(id==='patches')return c.kind==='hab'?target==='equipment-rack':['repair-equipment','equipment-rack','ship-locker'].includes(target);
  if(id==='med')return target==='equipment-rack'||target==='ship-locker';
  return false;
 }
