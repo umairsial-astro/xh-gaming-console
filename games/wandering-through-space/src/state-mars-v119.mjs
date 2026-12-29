@@ -1,3 +1,4 @@
+import {surveyJournal} from './survey-observation-state-v306.mjs';
 import {normalizeAstraGroundChapter} from './astra-ground-chapter-v226.mjs';
 import {newGameCelestialReference} from './game-celestial-reference-mode-v177.mjs';
 import {SOLAR_DAY_SECONDS} from './planet-solar-time-v147.mjs';
@@ -39,7 +40,7 @@ export function normalizeMission(data){
  return {...data,...(ground?{astraGroundChapter:ground}:{}),phase:data.phase,chapter:Math.round(clamp(finite(data.chapter,0),0,STORY.length-1)),
  solIndex:1+Math.floor(Math.max(0,finite(data.elapsedSimulationSeconds,0))/SOLAR_DAY_SECONDS.mars),elapsedSimulationSeconds:Math.max(0,finite(data.elapsedSimulationSeconds,0)),
  player:{...p,positionM:[...p.positionM],yawRad:finite(p.yawRad,0),pitchRad:finite(p.pitchRad,0),bodyYawRad:finite(p.bodyYawRad,finite(p.yawRad,0)),stance:['stand','crouch','prone'].includes(p.stance)?p.stance:'stand',healthPercent:percent(p.healthPercent),suitPercent:percent(p.suitPercent),helmetPercent:percent(p.helmetPercent),oxygenPercent:percent(p.oxygenPercent)},
- inventory:Array.isArray(data.inventory)?data.inventory:[],markers:Array.isArray(data.markers)?data.markers:[]};
+ inventory:Array.isArray(data.inventory)?data.inventory:[],markers:Array.isArray(data.markers)?data.markers:[],...(data.surveyObservations===undefined?{}:{surveyObservations:surveyJournal(data)})};
 }
 const slotKey=i=>Number.isInteger(i)&&i>=1&&i<=SLOT_COUNT?PREFIX+'.slot.'+i:null;
 export function readSettings(storage){try{return normalizeSettings(JSON.parse(storage.getItem(SETTINGS_KEY)||'null'));}catch{return normalizeSettings(null);}}

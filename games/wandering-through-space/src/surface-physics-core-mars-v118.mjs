@@ -9,7 +9,10 @@ import {initAccess,accessReady,stairLane,stairHeight,accessLocal,accessWorld,ACC
 import {REGION_PLAYABLE as REGION,expandedGaleHeight} from './gale-wide-height-v126.mjs';
 // Local Mars source geometry, rounded Gale representative site; survival remains game simulation.
 export const ENV=Object.freeze({id:'mars',legacyWorldId:'unknown-world-01',gravityMps2:ATMOSPHERE.gravityMps2,temperatureK:ATMOSPHERE.referenceTemperatureK,pressurePa:ATMOSPHERE.referencePressurePa,solarDaySeconds:ATMOSPHERE.solarDaySeconds,radiusM:ATMOSPHERE.radiusM,playClockRate:ATMOSPHERE.playClockRate,oxygenEVASeconds:6*3600,extentM:REGION.extentM,terrainSegments:REGION.segments,terrainSource:'USGS Gale local 2/12m + NASA MOLA 128ppd Gale and 32ppd continental',site:GALE_SITE});
-const homeSite=(x,z,r,name)=>Object.freeze({get x(){return homeLocationInActive(x,z).x;},get z(){return homeLocationInActive(x,z).z;},r,name});export const SITES=Object.freeze({ship:homeSite(-2,-12,6.8,'Surveyor'),rover:homeSite(-10,-3,3.24,'Rover'),kit:homeSite(4,-6,.7,'Supply crate'),hab:homeSite(13,-12,3.8,'Habitat deployment site')});
+const homeSite=(x,z,r,name)=>Object.freeze({get x(){return homeLocationInActive(x,z).x;},get z(){return homeLocationInActive(x,z).z;},r,name});
+const HOME_HAB=Object.freeze({x:13,z:-12});
+export const GALE_HOME_HAB_APPROACH=Object.freeze(habExteriorExit(HOME_HAB));
+export const SITES=Object.freeze({ship:homeSite(-2,-12,6.8,'Surveyor'),rover:homeSite(-10,-3,3.24,'Rover'),kit:homeSite(4,-6,.7,'Supply crate'),hab:homeSite(HOME_HAB.x,HOME_HAB.z,3.8,'Habitat deployment site')});
 export const ROVER=Object.freeze({radiusM:3.24,visualWidthM:3.520,visualLengthM:4.846,visualHeightM:2.998,maxSpeedMps:2.70,reverseMps:1.2,cabinReserveSeconds:6*3600});
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const f=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
