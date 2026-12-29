@@ -137,6 +137,10 @@ export function frameNearbyStationBody(world,epoch=Date.now()){
 export function stationTrackingSummary(world){
  const f=world?.m?.astraNavigation,host=world?.stage?.host?.dataset,id=host?.stationViewContact;
  const name=x=>BODIES.find(b=>b.id===x)?.name||x||'none';
+ if(world?.settings?.camera==='first-person'){
+  const preset=world._stationExteriorTracking===false?(world._stationExteriorMode==='chase'?'manual ship-following view':'manual free orbit'):world._stationViewTarget?'camera-only target '+name(world._stationViewTarget):'automatic exterior contact tracking';
+  return 'Cockpit view · independent seated gaze. Exterior preset: '+preset+' (active only after switching to exterior). Game target '+name(f?.target)+' unchanged.';
+ }
  if(world?._stationExteriorTracking===false){const local=nearbyStationCameraTarget(world),near=local?' Nearby '+name(local.id)+' · '+Math.round(local.rangeKm).toLocaleString('en')+' km (game range).':'';return (world._stationExteriorMode==='chase'?'Manual ship-following view · steering turns the sky.':'Manual exterior orbit · route '+name(f?.target)+' unchanged.')+near+' Frame nearby body to restore auto tracking.';}
  if(host?.stationTargetTracking?.startsWith('automatic nearby'))return 'Camera follows nearby '+name(id)+' · route target '+name(f?.target)+' unchanged.';
  if(host?.stationTargetTracking?.startsWith('automatic'))return 'Camera tracks '+name(id||f?.target)+' · drag to orbit freely.';

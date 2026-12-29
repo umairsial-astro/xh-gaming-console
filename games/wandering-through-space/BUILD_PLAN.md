@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.76; isolated 0.10.55.114 native-qualified. No game catalog card until release gates are met.
+Status: public development build 0.10.55.76; isolated 0.10.55.115 native-qualified. No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -913,4 +913,11 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Root focused source demand 1/1 (11.820s), integrated actual Gale/MOLA16/mobile LOD and new regression 12/12 (13.117s). Original exact stale build-revision fixture updated only.
 - [x] Independent 12 native terrain tests and permanent 10-case edge regression: 490 actual rays, 89,981 exactly equal shared edges, max floor difference 0.913 mm. Root new test 1/1 (7.662s).
 - [x] Exact independently run cumulative native 1076/1076 passed, 0 failed (553.264s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.115 (Astra cockpit route / exterior preset presentation truth)
+- [x] Reproduced original actual native source route with camera-only Ganymede preview and FPP gaze 148.145° away while Mars course stays active; existing visible NAV gave false tracking label, prepared range referred to wrong contact.
+- [x] Correct actual visible NAV independent cockpit view / preserved exterior preset and true route target, FPP range to current target, actual X back to original exterior tracking. Same 300 game km accepted inner flight, exact owner/map/return anchor/route; no flight or navigation computation changes.
+- [x] Root native source and NAV shadow DOM/current readout & mobile FPP 4/4 (1.129s); original exact source reproduced both new failures. Agent existing course/visual/readout regressions passed.
+- [x] Exact independently run cumulative native 1078/1078 passed, 0 failed (572.004s).
 - [ ] Approved actual public/device verification.
