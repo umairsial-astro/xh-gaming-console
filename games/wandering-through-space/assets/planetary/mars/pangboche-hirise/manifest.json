@@ -1,0 +1,500 @@
+{
+  "id": "mars-pangboche-hirise-v300",
+  "sourceId": "DTEEC_005533_1975_005388_1975_A01",
+  "sourceEpoch": "Historical HiRISE stereo PSP_005533_1975 / PSP_005388_1975; USGS ARD 2023 (STAC datetime is archive-wide and not image acquisition time)",
+  "license": "CC0-1.0",
+  "citation": "NASA MRO HiRISE / University of Arizona; USGS Astrogeology Analysis Ready Data, https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/",
+  "sourceUrl": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_hirise_socet_dtms/items/DTEEC_005533_1975_005388_1975_A01",
+  "projection": {
+    "radiusM": 3396190,
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      -7902384.094554877,
+      1029838.6069811502
+    ],
+    "centerDeg": [
+      17.374000206010802,
+      226.68200050371004
+    ],
+    "projectedPostingM": 1.0137013947815334,
+    "localApproxExtentM": [
+      247.66776601013478,
+      259.50755706407256
+    ],
+    "boundsProjectedM": [
+      -7902513.848333409,
+      1029708.8532026182,
+      -7902254.340776345,
+      1029968.3607596823
+    ],
+    "cropRowColZeroBased": [
+      6950,
+      4455
+    ],
+    "sourceTransform": [
+      -7907030.394897858,
+      1.0137013947815334,
+      0.0,
+      1037014.0923041113,
+      0.0,
+      -1.0137013947815334
+    ],
+    "sourceShape": [
+      25207,
+      8449
+    ]
+  },
+  "sourceRegistration": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_005533_1975_PSP_005388_1975/DTEEC_005533_1975_005388_1975_A01.tif",
+      "transform": [
+        -7907030.394897858,
+        1.0137013947815334,
+        0.0,
+        1037014.0923041113,
+        0.0,
+        -1.0137013947815334
+      ],
+      "shape": [
+        25207,
+        8449
+      ],
+      "cropRowCol": [
+        6950,
+        4455
+      ],
+      "cropShape": [
+        257,
+        257
+      ],
+      "noData": -3.4028226550889045e+38,
+      "postingM": 1.0137013947815334,
+      "minMax": [
+        21077.1328125,
+        21093.181640625
+      ],
+      "scale": null,
+      "offset": null,
+      "sourceHeaderRange": "bytes 0-16383/249534587",
+      "headerSHA256": "112e485b2f3de39531e6da8987a291e525e4d63e8acf7832a90b7237fdc06c6d",
+      "independentChecks": [
+        [
+          0,
+          0,
+          21084.109375
+        ],
+        [
+          256,
+          0,
+          21093.001953125
+        ],
+        [
+          0,
+          256,
+          21083.033203125
+        ],
+        [
+          256,
+          256,
+          21086.59765625
+        ],
+        [
+          128,
+          128,
+          21081.744140625
+        ]
+      ]
+    },
+    "fom": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_005533_1975_PSP_005388_1975/DTFEC_005533_1975_005388_1975_A01.tif",
+      "transform": [
+        -7907030.394897858,
+        1.0137013947815334,
+        0.0,
+        1037014.0923041113,
+        0.0,
+        -1.0137013947815334
+      ],
+      "shape": [
+        25207,
+        8449
+      ],
+      "cropRowCol": [
+        6950,
+        4455
+      ],
+      "cropShape": [
+        257,
+        257
+      ],
+      "noData": 0.0,
+      "postingM": 1.0137013947815334,
+      "minMax": [
+        33.0,
+        221.0
+      ],
+      "scale": null,
+      "offset": null,
+      "sourceHeaderRange": "bytes 0-16383/220833793",
+      "headerSHA256": "17e45017eca6cea6d6c752fb9ff07fe33033bf4ae679ce3056147cda84b2fc7c",
+      "independentChecks": [
+        [
+          0,
+          0,
+          142.0
+        ],
+        [
+          256,
+          0,
+          122.0
+        ],
+        [
+          0,
+          256,
+          154.0
+        ],
+        [
+          256,
+          256,
+          153.0
+        ],
+        [
+          128,
+          128,
+          155.0
+        ]
+      ]
+    },
+    "ortho_5": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/PSP_005533_1975_PSP_005388_1975/PSP_005533_1975_RED_B_01_ORTHO.tif",
+      "transform": [
+        -7907029.871945546,
+        0.5068505692311914,
+        0.0,
+        1037013.0820378183,
+        0.0,
+        -0.5068505692311914
+      ],
+      "shape": [
+        50414,
+        16897
+      ],
+      "cropRowCol": [
+        13898,
+        8908
+      ],
+      "cropShape": [
+        515,
+        515
+      ],
+      "noData": 0.0,
+      "postingM": 0.5068505692311914,
+      "minMax": [
+        16.0,
+        208.0
+      ],
+      "scale": 0.0007385842938358,
+      "offset": 0.0773761610472062,
+      "sourceHeaderRange": "bytes 0-16383/438736149",
+      "headerSHA256": "65bb2b98300e7f78d1f77dcca28abadae25494c79a4e834a5285115c117698c5",
+      "independentChecks": [
+        [
+          0,
+          0,
+          140.0
+        ],
+        [
+          514,
+          0,
+          162.0
+        ],
+        [
+          0,
+          514,
+          142.0
+        ],
+        [
+          514,
+          514,
+          143.0
+        ],
+        [
+          257,
+          257,
+          148.0
+        ]
+      ]
+    }
+  },
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "datumElevationM": 21081.744140625,
+  "originalHeightRangeM": [
+    21077.1328125,
+    21093.181640625
+  ],
+  "relativeHeightRangeM": [
+    -4.611328125,
+    11.4375
+  ],
+  "opticalUVBounds": [
+    0.0038261843957675848,
+    0.0019617316006718213,
+    0.9980011930599847,
+    0.996136740263997
+  ],
+  "opticalShape": [
+    515,
+    515
+  ],
+  "opticalOriginalDNStretchPercentiles": [
+    116.0,
+    178.0
+  ],
+  "sourceFOMCounts": {
+    "33": 1,
+    "35": 1,
+    "43": 1,
+    "44": 1,
+    "46": 1,
+    "52": 1,
+    "55": 1,
+    "57": 1,
+    "58": 1,
+    "59": 1,
+    "60": 1,
+    "61": 2,
+    "62": 3,
+    "63": 2,
+    "64": 2,
+    "65": 1,
+    "66": 2,
+    "67": 2,
+    "68": 1,
+    "70": 3,
+    "71": 2,
+    "72": 3,
+    "73": 4,
+    "74": 2,
+    "75": 4,
+    "76": 6,
+    "77": 8,
+    "78": 3,
+    "79": 10,
+    "80": 6,
+    "81": 11,
+    "82": 8,
+    "83": 8,
+    "84": 6,
+    "85": 11,
+    "86": 11,
+    "87": 13,
+    "88": 12,
+    "89": 14,
+    "90": 13,
+    "91": 9,
+    "92": 17,
+    "93": 14,
+    "94": 20,
+    "95": 24,
+    "96": 15,
+    "97": 24,
+    "98": 23,
+    "99": 23,
+    "100": 29,
+    "101": 32,
+    "102": 34,
+    "103": 38,
+    "104": 35,
+    "105": 50,
+    "106": 47,
+    "107": 45,
+    "108": 56,
+    "109": 38,
+    "110": 57,
+    "111": 75,
+    "112": 69,
+    "113": 70,
+    "114": 80,
+    "115": 80,
+    "116": 97,
+    "117": 96,
+    "118": 112,
+    "119": 128,
+    "120": 125,
+    "121": 162,
+    "122": 136,
+    "123": 145,
+    "124": 160,
+    "125": 183,
+    "126": 211,
+    "127": 219,
+    "128": 202,
+    "129": 242,
+    "130": 261,
+    "131": 277,
+    "132": 308,
+    "133": 385,
+    "134": 420,
+    "135": 474,
+    "136": 547,
+    "137": 563,
+    "138": 622,
+    "139": 696,
+    "140": 776,
+    "141": 838,
+    "142": 913,
+    "143": 1000,
+    "144": 1140,
+    "145": 1273,
+    "146": 1319,
+    "147": 1389,
+    "148": 1564,
+    "149": 1748,
+    "150": 1882,
+    "151": 1941,
+    "152": 2325,
+    "153": 2323,
+    "154": 2583,
+    "155": 2408,
+    "156": 2474,
+    "157": 2808,
+    "158": 2677,
+    "159": 2763,
+    "160": 2669,
+    "161": 2489,
+    "162": 2155,
+    "163": 2009,
+    "164": 2081,
+    "165": 1715,
+    "166": 1797,
+    "167": 1387,
+    "168": 1308,
+    "169": 1097,
+    "170": 848,
+    "171": 629,
+    "172": 515,
+    "173": 432,
+    "174": 314,
+    "175": 232,
+    "176": 147,
+    "177": 86,
+    "178": 20,
+    "179": 6,
+    "180": 1,
+    "181": 3,
+    "182": 1,
+    "183": 1,
+    "197": 1,
+    "201": 1,
+    "218": 1,
+    "221": 1
+  },
+  "sourceFOMNote": "Original nonzero FOM pixel provenance retained; nonzero is NOT proof of high match confidence; contains edited/interpolated and possible artifacts.",
+  "sourceDatum": "Mars areoid (MOLA controlled independent source)",
+  "mola128Comparison": {
+    "samples": 81,
+    "meanM": 3.619711334306851,
+    "stdM": 4.190473117643151,
+    "minM": -2.1439206115537672,
+    "maxM": 14.88598360400647,
+    "method": "actual collocated HiRISE grid values minus bilinear regional native MOLA128; no alignment or offset applied"
+  },
+  "molaReference": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+    "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+    "sourceTransform": [
+      -10669677.095995119,
+      463.0836,
+      0.0,
+      5334954.318897561,
+      0.0,
+      -463.08359999999993
+    ],
+    "sourceWindowRowCol": [
+      9280,
+      5959
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "boundsDeg": [
+      -133.44921617668186,
+      17.25390222861008,
+      -133.19921616286186,
+      17.503902242430037
+    ],
+    "rangeM": [
+      20090,
+      21220
+    ],
+    "postingM": 463.0836,
+    "note": "Independent true native MOLA128 crop; all valid. Existing Olympus CTX is geographically disjoint."
+  },
+  "existingOlympusCtxReference": {
+    "centerDeg": [
+      18.5500394,
+      226.6000203
+    ],
+    "centerDistanceM": 69862.45452573993,
+    "overlap": false,
+    "note": "Independent Pangboche upper-slope/rim vicinity source, not existing CTX summit crop. No direct paired CTX datum comparison possible."
+  },
+  "namedFeatureReference": {
+    "name": "Pangboche",
+    "centerDeg": [
+      17.28,
+      226.6
+    ],
+    "source": "https://planetarynames.wr.usgs.gov/Feature/14145",
+    "note": "Named crater center distinct from local observed source."
+  },
+  "files": {
+    "fom.u8": {
+      "bytes": 66049,
+      "sha256": "af28e9dca0cf70dd07554b2387cc7e001ae3e6c68189fd4a8c472f3e426db91c"
+    },
+    "dem-areoid.f32le": {
+      "bytes": 264196,
+      "sha256": "3814b668761aef1c2a8fc81f3a01de06ddaa67a814409c568fb27c25c96df0c2"
+    },
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "c752218187b2ed96c7fbc9a5a4699171b612efba186ecf8f7c30e96035acb472"
+    },
+    "ortho.png": {
+      "bytes": 129615,
+      "sha256": "bc28622f1facfb07705b4b127207eca688f8869ec4a7e19e45904cb97d650bd9"
+    },
+    "mola128-reference.i16le": {
+      "bytes": 2048,
+      "sha256": "818d4e27913f0042888c589dca62d483fd73fbbbcd3ba670a3ac42ee8c300bcc"
+    },
+    "hirise-stac.json": {
+      "bytes": 15894,
+      "sha256": "5381fa1e8fd56456ea1e7ea59c999a58f4750a8251a584de54b09b33796fb297"
+    },
+    "optical-dn-part00.u16le.gz": {
+      "bytes": 87447,
+      "sha256": "b8f08842442dbc18ef41e42b219d10e124009867ab4e08f7887c702157c01c4a"
+    },
+    "optical-dn-part01.u16le.gz": {
+      "bytes": 87930,
+      "sha256": "e7085178d200d0c9aaf7e742e08b9d292924082a53869eab051ae1df98819c33"
+    },
+    "optical-dn-part02.u16le.gz": {
+      "bytes": 2529,
+      "sha256": "2607d32056649b726aa77a116d78105c0164929efa935816ab964c5a6370eff7"
+    },
+    "PROVENANCE.md": {
+      "bytes": 1712,
+      "sha256": "f96ce7b40b1b65c28054c2ac333d2610df92e276e39b0f7a0507a714e952dffd"
+    }
+  },
+  "rawOpticalEncoding": "Concatenate gunzip optical-dn-partNN.u16le.gz in lexical order; original UInt16 little-endian native raster.",
+  "localSourceVisualQualityNote": "Actual source-derived hillshade shows box-like rectangular patterns with no matching pattern in historical optical. USGS documents SOCET SET box artifacts and interpolated terrain; preserve raw original source, but do not claim these fine patterns are real terrain. Source-only hold pending source quality review, no default gameplay activation."
+}
