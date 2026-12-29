@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .81 live; .121 approval outstanding; .125 latest qualified; .126 original source seat texture full native active.
-- Last heartbeat (UTC): 2026-12-29T03:06:28.336Z
+- Status: ACTIVE — .81 live; .121 approval outstanding; .126 latest qualified; cold starter scanner optimization under verification.
+- Last heartbeat (UTC): 2026-12-29T03:14:31.989Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T03:36:28.336Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T03:44:31.989Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -240,3 +240,6 @@ This is the single coordination record for the development of X HORIZON's browse
 
 
 - 2026-12-29T03:06:28.336Z: exact .125 qualified branch `wts-dock-resume-055125`, commit `08b890a32eef432956e0bba2410f8679490cc73a` tree `a4ab1f4a6c9661a31bf9a0ad107047389947d3d4`; exact combined native1112/1112 zero failures (502.649s), .121→.125 1ahead0behind37 game-only paths. Corrected stale intermediate revision assertion; cumulative .125 covers actual detached clock continuity, Titan historical source color, original fitted wing/nose/housing art, actual source docking pause/Resume camera (zero jump), real dock/seat exit, no slot change. .121 approval remains outstanding; no public substitute, .81 exact main unchanged. Isolated .126 original already-decoded chair-back source map restored (actual 22,466 low/22,555 high changed pixels entirely genuine chair mask, exact background/depth/counters and pilot-forward/down/side, no new download), 15 agent checks and root3/3 (16.045s), actual New Game→pilot→exterior→FPP→pause→resume original map/disposal and owner unchanged. Full .126 underway. Independent targeted performance audit next. No hardware FPS claim; no unrelated site work.
+
+
+- 2026-12-29T03:14:31.989Z: exact .126 latest qualified `wts-chair-source-055126` commit `391115a2c042b38fce8b405c64cd53dfee5aa39c`, tree `da2dcc7888b014070032a5d42f275897a3da9bbe`, native1114/1114 zero failures (452.438s), .125→.126 1ahead0behind6 game-only. Exact supplied chair source map restored, same geometry, source texture already decoded, actual source-only mask and native menu lifecycle. .121 exact live approval remains unanswered; .81 main unchanged (no substitute). Independent actual cold software FPP fresh Astra bridge scanner optimization found truly unused hidden handheld roots; current candidate import1→0, canvases2→0, 2552 triangles and 166120 geometry bytes deferred; isolated later source 14.43ms, exact source geometry/live display and bridge RGB/depth unchanged; no hardware time claim. Failure/late/dedupe and actual dispatch test pending. Source performance work stays isolated. No public/other site changes.
