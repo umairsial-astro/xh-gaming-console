@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .164 owner-approved LIVE; .165 clean held; .166 cumulative full qualification running.
-- Last heartbeat (UTC): 2026-12-29T20:46:01.931Z
+- Status: ACTIVE — .164 owner-approved LIVE; exact .166 clean 1256/1256 awaiting owner approval.
+- Last heartbeat (UTC): 2026-12-29T21:01:43.685Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-29T21:16:01.931Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-29T21:31:43.685Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -448,3 +448,5 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-29T20:31:12.615Z | Dot | Exact .164 owner-approved main unchanged; exact .166 isolated branch unchanged. Original stalled mixed suite explicitly interrupted (exit130), 372 passes partial only, preserved. Independently rehashed all 2,954 tracked game blobs against exact candidate, zero mismatches. Fresh root-managed cumulative native suite began20:17 UTC with same two workers and a ten-minute per-test watchdog; actively advancing, 585 passing entries/no observed failure, last log current. No final qualification or approval yet. .166 independent complete HOME return and source evidence preserved. No external AI acknowledgment, no duplicate suite or speculative changes competing with qualification. Continue exact verification before any owner release decision; no main/unrelated changes.
 
 - 2026-12-29T20:46:01.931Z | Dot | Actual .164 approved main and exact .166 unapproved isolated candidate unchanged. Restarted root native full .166 test still advancing normally, 900 passing entries/no observed failure, last output current. No final footer yet, no release claim. Prior exact source/landing/scan/HOME route evidence valid. No other AI acknowledgement or deployment. Continue exact full qualification and retain current .164 game for owner; no other changes.
+
+- 2026-12-29T21:01:43.685Z | Dot | Root-managed exact .166 full mixed native tests completed **1256/1256 pass, fail/cancel/skip0**, exit0, duration2079545.647ms. Exact `3d994f2106185fc407384474d06ccfcba849cbc7`, [clean alias wts-055166-clean-release-candidate](https://github.com/umairsial-astro/xh-gaming-console/tree/wts-055166-clean-release-candidate) verified. Owner asked exact .166 release approval at21:01 UTC; no approval inferred. .164 remains current approved live. Actual independent Eberswalde HOME full roundtrip evidence on exact QA-only branch `8abe5548606b1f2e275651894b22ae4873fdf1c4` verified; manual 8,906km outbound/return, historical scanner and source terrain, physical original HAB recovery crew100%, fuel14.63%, suit38.93%, finite supplies. No full global high-res/hardware claim. Next bounded independent actual ordinary Astra physical nav desk/autopilot to distinct real source body QA, actual game position/time, truthful disk/texture, pause/resume/manual ownership and view; test-only unless reproduced concrete defect. No external AI acknowledgement; no main update without exact owner approval/current main and lease, then actual workflow, hashes and browser verification. No unrelated site or paid changes.
