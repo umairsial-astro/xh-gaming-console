@@ -1,5 +1,5 @@
 # Wandering Through Space — production plan
-Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.126 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
+Status: public development build 0.10.55.81 (owner-approved and verified); isolated 0.10.55.127 native-qualified (isolated; .121 approval offered). No game catalog card until release gates are met.
 
 Current verified progress (26 December): source-backed Mars and Moon terrain, bounded MOLA16 region streaming, original source astronaut/Surveyor/rover/HAB/Astra, independent local manual controls and physical connected deck/dock access, 6 planetary source observations, real solar clocks and catalog star field, source-only audio, touch-only current gameplay controls and a direct development link. These are not a complete game or a global high-resolution DEM. Physical-phone/GPU end-to-end verification, complete original narrative and expanded planetary/stellar locations, quality review and final catalog publication remain pending. See the latest README version notes for exact scope and tested limits.
 ## Product vision
@@ -993,4 +993,10 @@ Interior-only conservative depth summary: 65 alternating paired source frames, e
 - [x] Restore only exact already-decoded source rear-chair base color; unchanged actual geometry, controls, collision, owner, no new network asset.
 - [x] Source-only mask 22,466/22,555 native low/high changed pixels, all chair; same depth/counters, existing pilot views and actual pause/resume ownership/texture disposal. Agent 15/15; root exact3/3.
 - [x] Exact cumulative native 1114/1114 passed, zero failures (452.438s).
+- [ ] Approved actual public/device verification.
+
+### 0.10.55.127 (fresh compatibility bridge scanner demand)
+- [x] Actual fresh FPP software bridge defers unused source scanner roots/canvases only under existing narrow source gate, real local Surveyor demand loads exact source.
+- [x] Native same-bridge exact pixel/depth and mission, actual source geometry and live readings, E/E/R dedupe and source-ready actual dispatch, sibling/late cleanup and recoverable retry. Agent8/8 and root11/11; no overall device performance claim.
+- [x] Exact cumulative native 1118/1118 passed, zero failures (465.760s).
 - [ ] Approved actual public/device verification.

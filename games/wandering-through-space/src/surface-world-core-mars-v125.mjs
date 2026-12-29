@@ -51,6 +51,10 @@ export class SurfaceWorld{
   // Same strict new-FPP bridge gate as the parked craft. This rover belongs
   // to the separate original Mars terrain scene, not to the carrier.
   this._deferredMarsRover=browser&&this.software&&deferFreshBridgeHovercar(this.m,settings,{resumeInMemory:this._resumeInMemory});this._marsRoverReady=false;this._marsRoverPending=null;this._marsRoverCabinArt=null;
+  // The existing fresh bridge gate has no handheld scanner in either carrier camera.
+  // Keep both original local walking sources mandatory before Surveyor departure.
+  this._deferredMarsScanner=this._deferredMarsRover;this._marsScannerReady=false;this._marsScannerPending=null;
+  this.stage.host.dataset.scanner=this._deferredMarsScanner?'Astra source · deferred until local Surveyor dispatch':'current source loading';
   this.stage.host.dataset.roverModel=this._deferredMarsRover?'Original Mars rover · deferred until local Surveyor dispatch':'current source loading';this.stage.host.dataset.roverSource=this._deferredMarsRover?'deferred · orbital bridge':'loading';this.stage.host.dataset.roverTriangles='0';
   if(this._deferredMarsRover)for(const key of ['roverCabin','roverGlassFaces','roverAccess','roverDriver','roverGripError','roverCabinPosition'])delete this.stage.host.dataset[key];
   if(browser&&!this._deferredMarsRover)required.push(this.loadCurrentMarsRover());
@@ -79,9 +83,9 @@ export class SurfaceWorld{
   this.listen(document,'keydown',e=>{if(!this._inputLoading||this.disposed||document.hidden||e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target?.matches?.('input,select,textarea')||!loadingKeys.has(e.code))return;e.preventDefault();this.keyboardKeys.add(e.code);this.keys.add(e.code);this.audio.activate();});
   this.listen(document,'keyup',e=>{if(this._inputLoading){this.keyboardKeys.delete(e.code);this.keys.delete(e.code);}});
   this.listen(window,'blur',()=>{if(this._inputLoading)this.release();});this.listen(document,'visibilitychange',()=>{if(this._inputLoading&&document.hidden)this.release();});
-  this.syncObjects();const scanner=this.loadScanner();
+  this.syncObjects();const scanner=this._deferredMarsScanner?null:this.loadScanner();
   const start=()=>{if(this.disposed)return false;this._inputLoading=false;this.bind();$('world-host').focus({preventScroll:true});this.updateHUD();this.cameraFrame();this.stage.draw(this.activeScene(),this.camera,performance.now()+35);this.raf=requestAnimationFrame(t=>this.frame(t));return true;};
-  if(browser){const gate=showSourceGate(this);if(this._deferredMarsRover)gate.caption.textContent='Loading original Surveyor, astronaut and instruments. The separate Mars rover is deferred until local dispatch.';required.push(scanner);this.sourceModelsReady=startWithSourceModels(this,gate,required,start);}
+  if(browser){const gate=showSourceGate(this);if(this._deferredMarsRover)gate.caption.textContent='Loading original Surveyor and astronaut. The separate Mars rover and handheld scanner are deferred until local dispatch.';if(scanner)required.push(scanner);this.sourceModelsReady=startWithSourceModels(this,gate,required,start);}
   else{this.sourceModelsReady=Promise.resolve(true);start();}
  }
  // Only the exact existing source loader is used, including the normal
@@ -181,7 +185,30 @@ export class SurfaceWorld{
  syncObjects(){const s=this.m.surface;this.crate.visible=!s.kitRecovered;this.beacon.visible=!s.habDeployed;if(s.habDeployed&&!this.hab){this.hab=new T.Group();this.hab.name='Astra Field Habitat';this.hab.position.set(SITES.hab.x+34,0,SITES.hab.z);this.hab.userData.interior={kind:'hab',materialState:'loading actual Astra assets'};this.scene.add(this.hab);this.loadHab();}this.syncCabin();}
  loadHab(){if(!this.hab||this.hab.userData.loading||this.hab.userData.asset)return;this.hab.userData.loading=true;this.stage.host.dataset.habitat='loading';loadNativeAstraHabitat({T,quality:this.settings.quality,software:this.software}).then(model=>{if(this.disposed){clearScene(model);return;}this.hab.userData.loading=false;this.hab.userData.asset=model;this.hab.userData.interior.materialState='Astra / supplied model';this.hab.add(model);this.loadEquipmentFixtures();this.stage.host.dataset.habitat=model.userData.astraHabitat.lod+' / '+model.userData.astraHabitat.triangles+' tris';this.cameraFrame();}).catch(e=>{if(this.disposed)return;this.hab.userData.loading=false;this.hab.userData.interior.materialState='asset unavailable';this.stage.host.dataset.habitat='asset unavailable';this.onNotice('Habitat asset failed to load · interact again to retry');});}
  loadEquipmentFixtures(){if(this.hab?.userData.equipmentLoading||this.hab?.userData.equipmentFixtures)return;this.hab.userData.equipmentLoading=true;makeEquipmentFixtures(T,{software:this.software}).then(root=>{if(this.disposed){clearScene(root);return;}this.hab.userData.equipmentLoading=false;this.hab.userData.equipmentFixtures=root;this.hab.add(root);syncEquipmentFixtures(root,this.m);}).catch(()=>{if(!this.disposed)this.hab.userData.equipmentLoading=false;});}
- loadScanner(){return Promise.all([loadEquipment('scanner',{T,software:this.software,quality:this.settings.quality}),loadEquipment('scanner',{T,software:this.software,quality:'low'})]).then(([fp,tp])=>{if(this.disposed){clearScene(fp);clearScene(tp);return;}const old=this.hand,wrapper=new T.Group();wrapper.position.copy(old.position);wrapper.rotation.copy(old.rotation);wrapper.visible=old.visible;this.camera.add(wrapper);old.removeFromParent();clearScene(old);wrapper.add(fp);socketPlace(T,fp,META.scanner.markers.GRIP,new T.Matrix4());this.hand=wrapper;this.nativeScanner=fp;this.tpScanner=tp;this.stage.host.dataset.scanner='Astra source · live readout';this.cameraFrame();}).catch(e=>{if(!this.disposed)this.stage.host.dataset.scanner='source unavailable';if(typeof Image!=='undefined')throw e;});}
+
+ // Both exact original LODs stay independent, including their live screens.
+ // Dedupe demand and dispose a successful sibling if the other fails.
+ loadScanner(){
+  if(this.disposed)return Promise.resolve(false);
+  if(this._marsScannerReady)return Promise.resolve(true);
+  if(this._marsScannerPending)return this._marsScannerPending;
+  this.stage.host.dataset.scanner='loading original handheld scanner';
+  let wrapper=null,fp=null,tp=null;
+  const pending=Promise.allSettled([loadEquipment('scanner',{T,software:this.software,quality:this.settings.quality}),loadEquipment('scanner',{T,software:this.software,quality:'low'})]).then(([first,third])=>{
+   fp=first.status==='fulfilled'?first.value:null;tp=third.status==='fulfilled'?third.value:null;
+   if(this.disposed){if(fp)clearScene(fp);if(tp)clearScene(tp);return false;}
+   if(first.status==='rejected'||third.status==='rejected')throw first.status==='rejected'?first.reason:third.reason;
+   const old=this.hand;wrapper=new T.Group();wrapper.position.copy(old.position);wrapper.rotation.copy(old.rotation);wrapper.visible=old.visible;wrapper.add(fp);socketPlace(T,fp,META.scanner.markers.GRIP,new T.Matrix4());
+   this.camera.add(wrapper);old.removeFromParent();clearScene(old);this.hand=wrapper;this.nativeScanner=fp;this.tpScanner=tp;
+   this.stage.host.dataset.scanner='Astra source · live readout';if(!this._deferredMarsScanner||!this.m.carrierVisit)this.cameraFrame();this._marsScannerReady=true;return true;
+  }).catch(e=>{
+   if(wrapper){wrapper.removeFromParent();clearScene(wrapper);fp=null;if(this.hand===wrapper){this.hand=emptyModelAnchor(T,'Astra scanner');this.hand.position.copy(wrapper.position);this.hand.rotation.copy(wrapper.rotation);this.hand.visible=false;this.camera.add(this.hand);this.nativeScanner=null;this.tpScanner=null;}}
+   if(fp)clearScene(fp);if(tp){tp.removeFromParent();clearScene(tp);}
+   if(!this.disposed)this.stage.host.dataset.scanner='source unavailable';if(typeof Image!=='undefined')throw e;return false;
+  }).finally(()=>{if(this._marsScannerPending===pending)this._marsScannerPending=null;});
+  this._marsScannerPending=pending;return pending;
+ }
+
  poseHeldScanner(){const tp=this.tpScanner;if(!tp)return;tp.visible=!this.m.surface.interior&&!this.m.surface.flight?.piloting&&!this.m.surface.rover?.driving&&this.settings.camera==='third-person'&&this.m.player.stance!=='prone';if(tp.visible&&!poseEquipmentGrip(T,tp,this.player,'handA'))tp.visible=false;}
  syncCabin(){const c=this.m.surface.interior,f=this.m.surface.flight,wanted=c?.kind||(f?.piloting&&this.settings.camera==='first-person'?'ship':null),old=this.cabinScene;
   if(wanted&&old?.userData.interior.kind!==wanted){if(old){this.scene.add(this.camera,this.player);if(old!==this.hab){old.userData.interior.disposed=true;old.removeFromParent();clearScene(old);}}this.cabinScene=wanted==='hab'?this.hab:makeInterior(wanted,this.software);if(wanted==='ship')this.scene.add(this.cabinScene);this.cabinScene?.add(this.camera,this.player);}
