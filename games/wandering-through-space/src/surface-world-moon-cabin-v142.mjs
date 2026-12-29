@@ -1,11 +1,12 @@
 import {SurfaceWorld as Base} from './surface-world-moon-cockpit-v141.mjs';
+import {makeExpeditionCargoWorld} from './expedition-cargo-world-v303.mjs';
 import {moonSortieActive,moonInteract,MOON_SORTIE} from './moon-sortie-state-v139.mjs';
 import {moonCabinActive,createMoonCabin,moonCabinTarget,cabinActionMoon,moonCabinLook,stepMoonCabin} from './moon-cabin-state-v142.mjs';
 import {frameMoonCabinWalk,detachMoonCabinWalk} from './moon-cabin-view-v142.mjs';
 import {shipRoomAt} from './ship-deck-v124.mjs';
 import {atThreshold} from './ship-access-v100.mjs';
 const $=id=>document.getElementById(id),write=(id,v)=>{const e=$(id);if(e)e.textContent=v;},show=(id,v)=>{const e=$(id);if(e)e.hidden=!v;},enabled=(id,v)=>{const e=$(id);if(e)e.disabled=!v;};
-export class SurfaceWorld extends Base{
+export class SurfaceWorld extends makeExpeditionCargoWorld(Base){
  async ensureMoonCabinSource(){if(!this._moonView?.ready)return false;if(!this._moonCockpit){this._moonCockpit=this.createMoonCockpit();}const rec=this._moonCockpit;const ok=await rec.pending;if(this.disposed||rec!==this._moonCockpit)return false;return ok;}
  cameraFrame(t=0,input=this.input()){const s=this.m.planetExpedition?.moonSortie,inside=moonCabinActive(s)&&moonSortieActive(this.m);if(!inside&&this._moonCockpit?.cabinWalkActive)detachMoonCabinWalk(this._moonCockpit,this.camera);
   if(!inside)return super.cameraFrame(t,input);const settings=this.settings;this.settings={...settings,camera:'third-person'};let result;try{result=super.cameraFrame(t,input);}finally{this.settings=settings;}
