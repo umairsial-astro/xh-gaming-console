@@ -113,3 +113,14 @@ test('actual optional compartment accessibility follows room, lift and native pa
  });
  await run({area:'suite',index:3,room:84,x:0,z:-2,yaw:Math.PI,pitch:0},async(w,m)=>{check(w,'Suite 84');assert(label().includes('E issues the crew suit and oxygen'));assert(!$('world-interact').hidden);assert.equal($('world-interact').getAttribute('aria-label'),'Wear crew suit and oxygen');assert(!m.crewKits?.includes(84));});
 });
+
+test('crew map owns local title and legend while celestial atlas owns its independent title',async()=>{
+ const h=await createWorld({area:'passage',index:0,room:0,x:3.2,z:-1.15,yaw:Math.PI,pitch:0});
+ const {w,m}=h;try{
+  const before=JSON.stringify(m);w.toggle('map');assert.equal(w.overlay,'map');assert.equal($('map-title').textContent,'Astra / Bridge passage');assert.equal($('map-subtitle').textContent,'CREW DECK PLAN / METRES');
+  assert.match($('waypoint-label').textContent,/White arrow/);assert.equal($('surface-map').querySelector('[data-map-scope="local"]').textContent,'Crew deck');
+  const pending=w.atlasBridge.open();assert.equal(w.atlasBridge.active,true);assert.equal($('map-title').textContent,'Celestial reference atlas');
+  w.updateHUD();w.updateWaypoint();assert.equal($('map-title').textContent,'Celestial reference atlas');assert.match($('map-subtitle').textContent,/SOLAR SYSTEM/);
+  w.atlasBridge.close({refresh:true});await pending;assert.equal($('map-title').textContent,'Astra / Bridge passage');assert.match($('waypoint-label').textContent,/White arrow/);assert.equal(JSON.stringify(m),before);
+ }finally{w.destroy();rafs.clear();}
+});

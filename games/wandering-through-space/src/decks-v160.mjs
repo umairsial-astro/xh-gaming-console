@@ -132,6 +132,15 @@ export function bindDecks(world){
   if(!scene||!ready()||!description().available||!equip(m,room))return false;
   load({area,index,room,x,z,yaw,pitch});world.updateHUD?.();return true;
  }
+ function mapContext(){return scene?{localLabel:'Crew deck',description:'Local Astra crew compartment plan and independent astronomical reference atlas.'}:null;}
+ function updateMapUI(){
+  if(!scene||world.atlasBridge?.active)return false;
+  const d=description(),get=id=>document.getElementById(id),set=(id,text)=>{const node=get(id);if(node)node.textContent=text;};
+  set('map-title','Astra / '+d.name);set('map-subtitle','CREW DECK PLAN / METRES');
+  for(const id of ['planet-survey','waypoint-form','clear-waypoint','map-legend','map-scale']){const node=get(id);if(node)node.hidden=true;}
+  set('waypoint-label','White arrow: you and facing direction. Doors open as you approach; lifts connect the bridge, hall and crew decks.');
+  return true;
+ }
  function hud(){
   if(!scene)return false;
   const d=description(),get=id=>document.getElementById(id),set=(id,text)=>{const node=get(id);if(node)node.textContent=text;};
@@ -143,8 +152,8 @@ export function bindDecks(world){
   if(host&&host.getAttribute?.('aria-label')!==label)host.setAttribute('aria-label',label);
   set('world-controls','WASD walk · Mouse look · E use · C crouch · Z prone · M map · Esc pause');set('interaction-text',d.available?'E · Wear suit + oxygen':'');
   const button=get('world-interact');if(button){button.hidden=!d.available;button.disabled=!d.available;button.setAttribute('aria-label','Wear crew suit and oxygen');}
-  set('map-title','Astra / '+d.name);set('map-subtitle','CREW DECK PLAN / METRES');set('radar-caption','CREW DECK PLAN');
-  set('waypoint-label','White arrow: you and facing direction. Doors open as you approach; lifts connect the bridge, hall and crew decks.');get('world-map')?.setAttribute('aria-label','Expand current Astra crew deck plan');
+  updateMapUI();set('radar-caption','CREW DECK PLAN');
+  get('world-map')?.setAttribute('aria-label','Expand current Astra crew deck plan');
   return true;
  }
  function map(canvas,large=false){
@@ -166,7 +175,7 @@ export function bindDecks(world){
   if(large){ctx.font='13px system-ui';ctx.textAlign='left';ctx.fillStyle='#d3d9d9';ctx.fillText(description().name+' / '+q.y.toFixed(2)+' m deck elevation',12,21);}
   return true;
  }
- const controller={get active(){return !!scene;},get scene(){return scene;},get view(){return view();},step,frame,use,hud,look,close,map,checkpoint};
+ const controller={get active(){return !!scene;},get scene(){return scene;},get view(){return view();},step,frame,use,hud,look,close,map,mapContext,updateMapUI,checkpoint};
  world.crewDeck=controller;world.enterCrewDeck=pose=>start(null,pose);
  world.handlers.signal.addEventListener('abort',()=>{close(null,true);delete world.enterCrewDeck;if(world.crewDeck===controller)delete world.crewDeck;},{once:true});
  if(m.crewLocation)queueMicrotask(()=>{if(world.disposed||world.handlers.signal.aborted||scene)return;const saved=readCrewLocation(m);if(saved&&ready())start(saved);else if(!saved)rememberCrewLocation(m,null);});
