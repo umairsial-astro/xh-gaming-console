@@ -65,6 +65,16 @@ export async function prepareCinematicChapter(index,{stage,software=true,quality
   return rec;
  }catch(e){disposeCinematicRecord(rec);throw e;}
 }
+// Existing scientific visualization remains a composited background, never
+// a simulated event-horizon transit. Native source cockpit windows naturally
+// reveal the same already loaded plate through transparent apertures.
+export function cinematicAnomalyPlate(index,mode,p){
+ if(index===1&&mode==='cockpit'&&p.mode==='cockpit'){
+  const scale=p.fault >= 1 ? .88 : .70;
+  return {opacity:'1',transform:'translate(-8.3%, -30%) scale('+scale+')'};
+ }
+ return {opacity:mode==='hole'?'1':'0',transform:'scale('+(mode==='hole'?(p.holeScale||1.12):1)+')'};
+}
 function starPlate(plate){const c=document.createElement('canvas');c.width=1000;c.height=580;c.className='cinematic-stars';const g=c.getContext('2d');if(!g)return c;c.setAttribute('aria-hidden','true');let state=15281;const rand=()=>{state=Math.imul(state,48271)|0;return(state>>>0)/4294967296};g.fillStyle='#010204';g.fillRect(0,0,c.width,c.height);for(let i=0;i<105;i++){const x=rand()*c.width,y=rand()*c.height,w=rand();g.fillStyle='rgba(198,209,231,'+(.035+w*w*.35)+')';g.beginPath();g.arc(x,y,.3+w*.35,0,Math.PI*2);g.fill();}plate.append(c);return c;}
 function storyDisplays(rec,p,t){
  const c=rec.cockpit;if(!c)return;if(rec.storyLastDisplay!==undefined&&Math.abs(t-rec.storyLastDisplay)<170)return;rec.storyLastDisplay=t;const fault=p.fault||0,stat={altitude:p.mode==='cockpit'?420000:0,speed:2400,flightMode:fault>.1?'STORY / NAV LOST':'STORY / ORBITAL SURVEY',energy:100-27*fault,power:100-30*fault,hull:100,airHours:4,low:fault>.8,dock:false,manual:false};
@@ -118,7 +128,7 @@ export class Cinematic{
   let rec;try{rec=await prepareCinematicChapter(index,{stage:this.stage,software:this.stage.mode!=='webgl2',quality:this.quality});}catch(e){if(this.alive(token))throw e;return;}if(!this.alive(token)){disposeCinematicRecord(rec);return;}this.record=rec;const shot=SHOTS[index];let lastText='';this.host.dataset.cut='playing';
   // Render first frame immediately, not an empty black plate while waiting for RAF.
   const update=now=>{if(!this.alive(token))return;const tick=cinemaTick(this.elapsedMs,this.lastFrame,now,document.hidden);this.elapsedMs=Math.min(shot.duration,tick.elapsed);this.lastFrame=tick.last;if(document.hidden){this.audio.pause();this.raf=requestAnimationFrame(safeUpdate);return;}const t=this.elapsedMs,u=clamp(t/shot.duration),p=cinematicPlan(index,u,this.reduced),{scene,mode}=frameCinematicRecord(rec,this.camera,p,t,{cameraMode:this.settings.camera||'first-person',reduced:this.reduced});this.scene=scene;
-   if(stars)stars.style.opacity=['earth','mars'].includes(mode)?'.75':mode==='hole'?'0':'0';if(hole){hole.style.opacity=mode==='hole'?'1':'0';hole.style.transform='scale('+(mode==='hole'?(p.holeScale||1.12):1)+')';}
+   if(stars)stars.style.opacity=['earth','mars'].includes(mode)?'.75':mode==='hole'?'0':'0';if(hole){const art=cinematicAnomalyPlate(index,mode,p);hole.style.opacity=art.opacity;hole.style.transform=art.transform;}
    this.host.parentElement?.style?.setProperty('--cine-fade',String(p.fade||0));this.host.dataset.cinematicScene=mode;this.host.dataset.location=p.location;this.host.dataset.shipMaterial=rec.ship.userData.materialState;this.host.dataset.cinematicAudio=this.audio.enabled?p.listener:'muted';this.host.dataset.avatar=rec.astronaut?'Antropik source rig':rec.pilot?'Astra original cockpit + Antropik seated pilot':'source Surveyor';this.host.dataset.marsSource=rec.marsSource||'';
    this.audio.update(p.listener,index,u);this.stage.draw(scene,this.camera,now);let sub=shot.subtitles.filter(([when])=>t>=when).at(-1)?.[1]||'';this.onProgress?.(u,sub===lastText?null:sub,p.location);lastText=sub;
    if(u>=1){this.host.dataset.cut='complete';this.onAdvance?.();return;}this.raf=requestAnimationFrame(safeUpdate);
