@@ -400,7 +400,7 @@ export function cpuStationExteriorMetal(out,base,normal,view,sun,rough,metal,day
 // Bounded to nearby indexed meshes; fall back to authored vertex normals when tangents/data are unavailable.
 export function sampleMaterialMap(tex,u,v,channel=0){
  if(!tex?.data||!Number.isFinite(u)||!Number.isFinite(v))return null;
- const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((1-v)*tex.height),tex.height,tex.repeatT);
+ const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((tex.sourceTopUV?v:1-v)*tex.height),tex.height,tex.repeatT);
  return tex.data[(y*tex.width+x)*4+channel]/255;
 }
 export class SoftwareRaster {
@@ -555,14 +555,28 @@ export class SoftwareRaster {
     const u0=uvs?uvs[i*2]:uv?uv.getX(i):0,v0=uvs?uvs[i*2+1]:uv?uv.getY(i):0;
     if(tang&&tang.itemSize>=4){const tx=tang.getX(i),ty=tang.getY(i),tz=tang.getZ(i),tw=tang.getW(i);if(Number.isFinite(tx+ty+tz+tw)){
      tangent.set(tx,ty,tz).transformDirection(o.matrixWorld);bitangent.crossVectors(normal,tangent).multiplyScalar(tw).normalize();
-     const ni=(wrap(Math.floor((1-v0)*nTex.height),nTex.height,nTex.repeatT)*nTex.width+wrap(Math.floor(u0*nTex.width),nTex.width,nTex.repeatS))*4,mx=2*nTex.data[ni]/255-1,my=2*nTex.data[ni+1]/255-1,mz=2*nTex.data[ni+2]/255-1;
+     const ni=(wrap(Math.floor((nTex.sourceTopUV?v0:1-v0)*nTex.height),nTex.height,nTex.repeatT)*nTex.width+wrap(Math.floor(u0*nTex.width),nTex.width,nTex.repeatS))*4,mx=2*nTex.data[ni]/255-1,my=2*nTex.data[ni+1]/255-1,mz=2*nTex.data[ni+2]/255-1;
      mappedNormal.copy(normal).multiplyScalar(mz).addScaledVector(tangent,mx*(material.normalScale?.x??1)).addScaledVector(bitangent,my*(material.normalScale?.y??1));if(mappedNormal.lengthSq()>.0001)normal.copy(mappedNormal.normalize());
     }}
     if(material.side===T.DoubleSide&&normal.dot(view)<0)normal.negate();
     vcv.setRGB(1,1,1);if(vc&&material.vertexColors)vcv.setRGB(vc.getX(i),vc.getY(i),vc.getZ(i));
     const em=material.emissive,emission=(material.emissiveIntensity||0)*.2;
     let local=0;if(pbr&&localInterior&&cpuLamps.length){for(const lamp of cpuLamps){const dx=lamp.x-world.x,dy=lamp.y-world.y,dz=lamp.z-world.z,dist=dx*dx+dy*dy+dz*dz,radius=localInterior&&exposure.active?8*lamp.scale:8;if(dist<radius*radius){const attenuation=1-dist/(radius*radius);local+=.33*attenuation*attenuation*Math.max(.08,(normal.x*dx+normal.y*dy+normal.z*dz)/Math.sqrt(Math.max(.04*(localInterior&&exposure.active?lamp.scale**2:1),dist)));}}}
-    if(pbr&&stationMetal)cpuStationExteriorMetal(lit,base,normal,view,sun,rough,metal,day,half,vcv);
+    // The authored high body atlas expressly binds packed top-UV roughness
+    // and metalness. The specialized metal path must not silently bypass
+    // these registered channels; preserve the legacy unmarked/no-map path.
+    if(pbr&&stationMetal){
+     let sourceRough=rough,sourceMetal=metal;
+     if(roughTex?.sourceTopUV&&roughTex===metalTex&&Number.isFinite(u0)&&Number.isFinite(v0)){
+      // Packed atlas: one address calculation for the two authored channels.
+      const at=(wrap(Math.floor(v0*roughTex.height),roughTex.height,roughTex.repeatT)*roughTex.width+wrap(Math.floor(u0*roughTex.width),roughTex.width,roughTex.repeatS))*4;
+      sourceRough=clamp(rough*(roughTex.data[at+1]/255),.1,1);sourceMetal=clamp(metal*(roughTex.data[at+2]/255),0,1);
+     }else{
+      if(roughTex?.sourceTopUV)sourceRough=clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1);
+      if(metalTex?.sourceTopUV)sourceMetal=clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1);
+     }
+     cpuStationExteriorMetal(lit,base,normal,view,sun,sourceRough,sourceMetal,day,half,vcv);
+    }
     else if(pbr)cpuMaterialLight(lit,base,normal,view,sun,roughTex?clamp(rough*(sampleMaterialMap(roughTex,u0,v0,1)??1),.1,1):rough,metalTex?clamp(metal*(sampleMaterialMap(metalTex,u0,v0,2)??1),0,1):metal,day,localInterior,glass,half,vcv,local,localInterior&&cpuLamps.length>0);
     else {const lambert=Math.max(0,normal.dot(sun)),lum=unlit?1:((.13+.26*day)+(.09+.54*day)*lambert)+(beamContacts?.length?vehicleBeamContribution(beamContacts,world.x,world.y,world.z,normal.x,normal.y,normal.z):0);let h=0;if(!unlit&&!receive&&metal>0){half.copy(view).add(sun).normalize();h=Math.pow(Math.max(0,normal.dot(half)),Math.min(90,2/(rough*rough)))*(.06+.28*metal)*day;}lit[0]=base.r*vcv.r*lum+h;lit[1]=base.g*vcv.g*lum+h*.92;lit[2]=base.b*vcv.b*lum+h*.79;}
     const contact=rockContacts?.length?geologyVertexContact(rockContacts,world.x,world.z,sun,day):1;
