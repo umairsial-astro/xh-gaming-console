@@ -6,6 +6,7 @@ import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
 import {astraPosition,astraStatus,astraManualTravelFactor} from './astra-pilot-state-v127.mjs';
+import {astraGroundChapter,groundLanded,groundPadAligned,groundCanAlign,groundCanLift} from './astra-ground-chapter-v226.mjs';
 const url=new URL('../assets/astra-bridge/astra-status-console.glb',import.meta.url),ROOT_NAME='Astra native bridge status console',SIGN_NAME='Astra bridge source availability';let bytesPromise;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n)?n:d;
 function panel(parent,name,w,h,{horizontal=false}={}){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d');if(!ctx)return null;const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const material=new T.MeshBasicMaterial({name:'Live bridge display / '+name,map,color:0xffffff,side:T.FrontSide,toneMapped:false});const mesh=new T.Mesh(new T.PlaneGeometry(w,h),material);mesh.name=name;mesh.position.z=.002;if(horizontal){mesh.rotation.x=-Math.PI/2;mesh.position.z=0;mesh.position.y=.002;}parent.add(mesh);return{mesh,ctx,map,key:''};}
@@ -22,6 +23,25 @@ export function attachAstraBridgeConsole(deck,rec){const s=deck?.userData.astra,
 function draw(d,header,main,lines,{accent='#e6e6e8'}={}){if(!d?.ctx)return;const key=[header,main,...lines,accent].join('|');if(d.key===key)return;d.key=key;const g=d.ctx;g.fillStyle='#17191b';g.fillRect(0,0,512,256);g.strokeStyle='#686c70';g.lineWidth=3;g.strokeRect(6,6,500,244);g.fillStyle=accent;g.font='bold 29px system-ui';g.fillText(header,16,39,480);g.fillStyle='#f2f2f3';g.font='bold 45px monospace';g.fillText(main,16,101,480);g.font='bold 26px monospace';for(let i=0;i<Math.min(3,lines.length);i++){g.fillStyle=i===2?'#b7b9bc':'#dadbde';g.fillText(lines[i],16,144+i*41,480);}d.map.needsUpdate=true;}
 function lamp(o,active,tint){if(!o)return;o.material.color.set(active?tint:0x34464a);o.material.emissive.set(active?tint:0);o.material.emissiveIntensity=active?.70:0;}
 export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridgeConsole;if(!rec||!m)return false;const q=astraStatus(m),pos=astraPosition(m),v=m.carrierVisit,auth=m.vehicleControl?.bridgeAuthorized===true,docked=m.vehicleControl?.docked===true,active=q?.active===true,speed=q?Math.round(q.speedGameMps*3.6):0,mode=active?(q.boost?'BOOST':q.precision?'PRECISION':'CRUISE'):auth?'AUTHORIZED':'CREW MODE',energy=q?Math.round(q.energyPercent):null;
+ // The optional Gale game chapter has its own local authoritative coordinates.
+ // Never present the dormant orbital anchor, orbital pace or N shortcut here.
+ const ground=astraGroundChapter(m);
+ if(ground){
+  const [x,z]=ground.offsetXZ,range=Math.hypot(x,z),heading=ground.heading*180/Math.PI,landed=groundLanded(m),aligned=groundPadAligned(ground),safe=groundCanLift(m),canAlign=groundCanAlign(m),ramp=Math.round(ground.ramp*100),pads=Math.round(ground.pads*100);
+  const num=n=>Number(n.toFixed(1)).toFixed(1),signed=n=>(n<-.05?'':'+' )+num(Math.abs(n)<.05?0:n);
+  const phase=landed?'LANDED':ground.aligning?'ALIGNING':aligned?'PAD ALIGNED':canAlign?'ALIGN AVAILABLE':'RETURN TO PAD';
+  const action=!safe?'RAMP / HATCH INTERLOCK':landed?'W LIFT / E EXIT':ground.aligning?'INPUT CANCELS ALIGN':aligned?'S TO LAND':canAlign?'E TO ALIGN':'PAD X0 Z0 / HDG 0°';
+  const mainLines=['X '+signed(x)+' / Z '+signed(z)+' M','PAD '+num(range)+' M / HDG '+signed(heading)+'°',phase+' / PADS '+pads+'%'];
+  const dockLines=['RAMP '+ramp+'% / '+(ground.hatchOpen?'HATCH OPEN':'HATCH CLOSED'),safe?'LIFT INTERLOCK CLEAR':'LIFT INTERLOCK ACTIVE',ground.outside?'CREW OUTSIDE':'SURVEYOR '+(docked?'DOCKED':'NOT DOCKED')];
+  const crewLines=['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S LIFT · A/D TURN':'E · PILOT STATION',active?action:'LOCAL GALE CHAPTER'];
+  const key=['GALE',ground.liftM.toFixed(2),...mainLines,...dockLines,...crewLines,auth,active,docked].join('|');if(rec.last===key)return true;rec.last=key;
+  draw(rec.screens.MAIN,'GALE / LOCAL GAME FRAME','LIFT '+ground.liftM.toFixed(2)+' M',mainLines,{accent:'#e6e6e8'});
+  draw(rec.screens.DOCK,'GALE / REAR ACCESS',ground.hatchOpen?'HATCH OPEN':safe?'SECURED':'INTERLOCK',dockLines,{accent:safe?'#e6e6e8':'#ffca8c'});
+  draw(rec.screens.CREW,'GALE / AUTHORITY',active?'MANUAL':auth?'AUTHORIZED':'STANDBY',crewLines,{accent:auth?'#dddddf':'#bdbfc1'});
+  lamp(rec.lamps.DOCK,docked,0xf1f1f1);lamp(rec.lamps.AUTH,auth,0xc8c8ca);lamp(rec.lamps.ACTIVE,active,0xffffff);
+  deck.userData.bridgeTelemetry={context:'gale-local-game',offsetXZ:ground.offsetXZ.slice(),liftM:ground.liftM,headingDeg:heading,rangeM:range,pads,ramp,phase,interlockClear:safe,docked,authorized:auth,active};
+  return true;
+ }
  const f=m.astraNavigation;
  // Keep the completed course on the physical display while station keeping.
  // Phase and distance also invalidate a frozen route clock on arrival or restore.
