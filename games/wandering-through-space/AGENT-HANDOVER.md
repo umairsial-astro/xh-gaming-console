@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot inspecting grounded cockpit usability and source framing.
-- Last heartbeat (UTC): 2026-12-30T23:28:44.339Z
+- Status: ACTIVE — Dot .185 exact isolated local pad cue candidate, cumulative qualification underway.
+- Last heartbeat (UTC): 2026-12-30T23:33:25.396Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T23:58:44.339Z
+- Lease expires: 2026-12-31T00:03:25.396Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -933,3 +933,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 Next inspect current main/candidates and actual source display-camera framing or higher-priority genuine play defect, not duplicate guide-only work. No external AI acknowledgement; no unrelated website changes.
 
 - 2026-12-30T23:28:44.339Z | Dot claim .185 inspection; latest main .184 f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde exact, shared ready unchanged and no other AI acknowledgement. Last public native verified .184. Candidate not yet created. Next evaluate HUD occlusion of the actual physical MAIN console in Gale and preserve controls and all original geometry/gameplay; prioritize actual playable defects.
+
+- 2026-12-30T23:33:25.396Z | Dot .185 candidate: prior actual .184 manual Gale return had only range and absolute game X/Z/heading; pilot had to calculate orientation. Prioritized actual return gameplay over minor header occlusion. New purely observational pad direction in HUD and actual CREW texture relative to real fictional ship heading (not exterior camera), and within original one-metre radius switches to heading correction; existing E availability/explicit alignment, S landing, travel, pad, source assets, save schema, orbital behavior unchanged. Native focused 11/11 after stable half-degree rounding, includes actual 844x390 ground menu/native HUD at far250m, actual native ramp/hatch/night/lift/return and save, actual GLB console and cue at 14.6m lift/15.1m offset/−44.1deg; exact updated ARIA/import fixtures preserved original checks, final small 7/7. Candidate isolated wts-055185-gale-return-cue exact commit93c33bc6b04066090e1a1287431a0a634036dd13 tree588509eb6815520d44b668e3d398f40a9ce461fe parent .184f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde, 11 narrowly scoped game files, six public runtime/docs, tracked remote checkout exact. Fresh full649 registered files A0/A1/B underway expected1282 tests. .185 NOT qualified/released; .184 verified live. Next exact full qualification, parent/scope, owner-standing-authorized conditional release if green and Pages exact six public bytes, actual from Mars daylight E/X lift, move, turn cue, return inside1m and heading cue/E alignment/S landing, original ordinary orbit and zero saves. Header framing still a bounded separate pending issue. No external AI reply, no unrelated website work.
