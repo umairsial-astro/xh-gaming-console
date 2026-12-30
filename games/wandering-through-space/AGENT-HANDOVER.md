@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .184 full native and public gameplay QA verified.
-- Last heartbeat (UTC): 2026-12-30T23:15:10.858Z
+- Status: ACTIVE — Dot inspecting grounded cockpit usability and source framing.
+- Last heartbeat (UTC): 2026-12-30T23:28:44.339Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T23:15:10.858Z
+- Lease expires: 2026-12-30T23:58:44.339Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -931,3 +931,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 - 2026-12-30T23:15:10.858Z | Dot .184 LIVE READY_FOR_HANDOVER.
 - Current exact owner-standing-authorized .184 LIVE main `f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde` tree35e022c1237febe0681f7862894f225d96153a6c, all648 registered native/QA files1280/1280 no fail/cancel/skip/todo, Pages52857649952 completed success, four changed public runtime/docs HTTP200 exact SHA256 vs raw commit. Actual fresh menu0 saves → Mars daylight Astra inspection → E → physical MAIN LIFT0.00m, X/Z0, PAD0 HDG0, LANDED/PADS100%, no dormant orbital120300 or wrong km/h; DOCK real original SECURED RAMP0/HATCH CLOSED, LIFT INTERLOCK CLEAR, SURVEYOR DOCKED; CREW MANUAL, crew/O2 100%, local W/S A/D, W LIFT/E EXIT. Actual X exterior then W3.6s, Space2.5s, D1.2s moved to lift15.67m, X15.20m Z0, heading−49.5°, pads0, visible original metallic hull, marker rings and shadow over measured Gale ground. X→MAIN shows exact 15.67m and rounded X15.2, pad15.2, heading−49.5°, RETURN TO PAD/PADS0%; CREW local pad target. Actual D3.2s reached−179.1°, Space2.4s reduced range to0.93m (X0.90,Z0.21), A4.4s heading−2.7°, E native alignment moved to exact zero, S5.2s actual 0.00m landed pads100%, MAIN restored all zero and landed status, E via Overview restored original walk bridge at same X11.20/Z−1.73. Pause/reload0 saves. Fresh ordinary orbit E→MAIN actual MARS ETA0s, FLOWN0km/0km/s, STATION KEEPING/NO ACTIVE COURSE thick chart unchanged; X original metallic-looking hull/marker rings/textured Mars at0km/s and life support100%; pause/reload .184 menu0 saves. 53 captured unrelated extension metadata entries, no captured game-source warning/error. Native ramp open/close condition qualified, only closed state visually checked on live physical display; no physical handset benchmark. Actual screenshot shows upper left of MAIN header partly obscured by larger landed HUD; readings all visible; next bounded check camera/HUD framing so all source display text unobscured without changing gameplay or orbit. [Play .184](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.184&check=2313).
 Next inspect current main/candidates and actual source display-camera framing or higher-priority genuine play defect, not duplicate guide-only work. No external AI acknowledgement; no unrelated website changes.
+
+- 2026-12-30T23:28:44.339Z | Dot claim .185 inspection; latest main .184 f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde exact, shared ready unchanged and no other AI acknowledgement. Last public native verified .184. Candidate not yet created. Next evaluate HUD occlusion of the actual physical MAIN console in Gale and preserve controls and all original geometry/gameplay; prioritize actual playable defects.
