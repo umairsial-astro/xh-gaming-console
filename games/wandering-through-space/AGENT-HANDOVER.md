@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — Dot .172 corrected one stale pin fixture; full exact rerun underway, .171 unchanged.
-- Last heartbeat (UTC): 2026-12-30T06:06:07.327Z
+- Last heartbeat (UTC): 2026-12-30T06:13:46.237Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T06:36:07.327Z
+- Lease expires: 2026-12-30T06:43:46.237Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -580,3 +580,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:06:07.327Z | Dot scheduled continuation | Initial exact .172 ac3d389a2136bbe3e762be0b999a65ade9966b90 full suite finished: both standalone A 1/1 exit0 each; B638 files1265 tests,1264 passed/one failed, zero skips/cancellations; sole actual failure tests/planet-surface-map-ui-v169.test.mjs line44 expected old escaped mobile-controls pin .164, exact candidate .172 pin intentional. Inspected whole failure and preserved every Earth/Moon/local map, atlas ownership, HUD and mission-byte assertion; only exact escaped pin .164→.172 changed, focused fixture passes1/1 including actual map/atlas interactions. No production change at all. Original unqualified branch retained. Exact isolated corrected branch wts-055172-map-pin-corrected-unqualified 37e952877b1425489b6e247bab6d134a537ab164 tree 5e339d2ee93bbf326e26f32ecce89aa66b72906a, new single test blob2cf036690913dbb0b7faa5f990718789244cce0b; fetched exact remote, local file hash/diff exact before checkout; clean tracked. Full640-file exact corrected cumulative rerun started same two isolated fixtures +638 remaining, no duplicate. Do not release until all corrected suite final footers clean (expected1267 total; prior initial1266/1267). All earlier .172 source/visual/UI proofs remain identical. Main .171 726c32c6f4c290ac5e00ce479e99b9dc0d61b311 live unchanged. No external AI acknowledgement or unrelated work.
+
+
+- 2026-12-30T06:13:46.237Z | Dot scheduled continuation | Same explicitly owned corrected .172 qualification in progress; exact main .171 and 37e952877b1425489b6e247bab6d134a537ab164 compared ahead2/behind0, 16 game-only paths, no removals. Local exact tree 5e339d2ee93bbf326e26f32ecce89aa66b72906a tracked clean. Both standalone fixtures passed exit0; B638-file cumulative partition at 768 passing rows and no recorded failing rows yet. Continue existing process, await final exact footers; do not duplicate or release before all tests complete. No new external AI reply or unrelated work.
