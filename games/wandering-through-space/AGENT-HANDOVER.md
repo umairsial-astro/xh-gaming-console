@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating exact source cockpit/station-keeping pace readout consistency on .178.
-- Last heartbeat (UTC): 2026-12-30T18:30:47.406Z
+- Status: ACTIVE — Dot .179 station pace context candidate exact native qualification underway.
+- Last heartbeat (UTC): 2026-12-30T18:34:08.846Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T19:00:47.406Z
+- Lease expires: 2026-12-30T19:04:08.846Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -822,3 +822,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T18:30:47.406Z | Dot claimed READY_FOR_HANDOVER after .178 live SHA55a9ae5c845b168e94cc6d33939d583d60d63987, existing clean alias and no .179 candidate visible. Actual previous .178 cockpit MAIN showed STATION KEEPING / DEMO AUTO ×1 and flight computer 1× game-scale selection but readout DEMO AUTO ×1; inspect whether actual source misleadingly labels current manual or inactive autopilot. Confirm source/state before any narrow display-only fix; preserve historic asset, flight physics, save and original game mode. Recover exact main checkout and review build docs; no unrelated site work or concurrent release. Candidate not committed, no new tests yet. No external AI reply.
+
+
+- 2026-12-30T18:34:08.846Z | Dot candidate .179 | Exact recovered .178 baseline; code confirmed fresh startFlight legacy speed0/warp1 is only retained defaults, but real cockpit and flight computer rendered DEMO AUTO ×1 with no active course. New shared presentation-only courseDisplayPaceLabel: fresh held NO ACTIVE COURSE, actual selected active course unchanged, retained settings after motion explicitly STORED, unengaged preview DRAFT. Same original screens/trajectory/ETA/speed/distance, no model, flight physics, mission/ownership/save change. Focused18/18 across actual physical display fresh/arrival/restore, original calculator preview/engaged/cancelled, valid active compressed and scale cases, exact state checks, source import map. Candidate wts-055179-station-pace-readout-unqualified SHAc0a99abe3179d563348d0fa5ba604cd7218181c6 tree2fca736c51b0798e49c271b067b4942b697a03e3, exact .178 parent, eleven game-only paths, all remote blob/tree verified and detached checkout tracked clean. Full644 registered files qualification started (expected1274 tests); no release until final footers and approved exact publication. .178 live unchanged. Next: inspect final tests, verify exact branch and only release if qualified; live check original cockpit MAIN stationary NO ACTIVE COURSE and N flight computer draft versus active/hold without writing save, plus selector/B/X and vital display. No other AI reply.
