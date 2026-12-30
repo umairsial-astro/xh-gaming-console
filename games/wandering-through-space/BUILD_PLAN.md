@@ -1296,3 +1296,7 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.179 — flight-pace context at station keeping
 - [x] Actual public .178 fresh manual Astra at 0 game km/s showed STATION KEEPING / DEMO AUTO ×1 on the physical display and DEMO AUTO ×1 on the flight computer despite the explicit 1× draft. This was the stored initial legacy settings, not an active course.
 - [x] Both actual displays identify fresh station keeping as No active course, completed retained settings as Stored and unengaged destination estimates as Draft; engaged course label remains exact. Rendering only; preserve legacy speed/warp, saved course/track, actual movement, game ETA and ownership.
+
+### 0.10.55.180 — historical Phobos optical observation
+- [x] Retain the actual DLR historical neutral exterior mesh. DLR-controlled Stooke visualization mosaic identified, but exact archive retrieval returned HTTP 403; do not create an unregistered or invented global texture.
+- [x] Add separate demand-loaded NASA HiRISE PIA10369 fixed source photograph of Phobos: exact archived frame and reproducible browser derivative, source/credit/limitations and original link. No new geometry, in-flight load or mission changes.
