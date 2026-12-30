@@ -30,6 +30,7 @@ else test('exact active camera wrapper reuses original loaded source on first ma
  './ship-access-v100.mjs':{ACCESS},'../vendor/three/three.module.min.js':T,
  './interior-art-v124.mjs':{makeInterior},'./render-stage-v051.mjs':{clearScene},
  './pilot-controls-astra-v127.mjs':controls,'./astronaut-fpp-v117.mjs':{applyAstronautFPP},
+ './astra-cockpit-pilot-v127.mjs':{ensureNativeCockpit},
  './manual-space-state-v124.mjs':{manualStatus:stats,isManualSpace:m=>!!m.manualSpace},
  './local-space-travel-art-v124.mjs':{paintTravelExhaust(){}}
  };
