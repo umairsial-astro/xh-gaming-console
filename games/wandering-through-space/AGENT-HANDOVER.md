@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating actual cockpit rendering quality after .182.
-- Last heartbeat (UTC): 2026-12-30T21:43:55.270Z
+- Status: ACTIVE — .183 source chart legibility isolated; exact full native qualification running.
+- Last heartbeat (UTC): 2026-12-30T21:48:30.464Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T22:13:55.270Z
+- Lease expires: 2026-12-30T22:18:30.464Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -902,3 +902,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 
 
 - 2026-12-30T21:43:55.270Z | Dot claimed READY_FOR_HANDOVER; exact main .182 7a6a206c2d09bfea15afc62ba35df7a87d29013f; current candidate none. Actual .182 cockpit source screenshot visibly pixelated despite readable controls; investigate stationary cockpit display rendering budgets versus existing .171 exterior adaptation. Preserve native movement budget and original assets, controls, gameplay and saves; only pursue if measurable bounded improvement. No external AI response.
+
+- 2026-12-30T21:48:30.464Z | Dot .183 actual visual finding and candidate | .182 public compatibility at1363×936 actual overview528×363 35.9ms/24.5fps; MAIN settled576×396 29.1–30.1ms/~27–28fps, DOCK576×396 ~29.6ms, CREW624×429 28.2ms. Actual selected MAIN showed discontinuous 1px projected grid (horizontal gaps), DOCK/CREW thin borders. All original controls/vitals, pause/reload0 saves. Raising pixel resolution without headroom would worsen that cost; implemented source-only robust 2.5px grid/desaturated brighter blue, min3px track strokes, 3px status borders; ordinary N computer chart default remains exact unchanged, all trajectory points/axes/colors unchanged apart from physical grid/stroke styles; no renderer/LOD/camera/geometry/mission/save change. Actual native loaded original GLB MAIN mesh and 512×256 original source canvases projected into actual SoftwareRaster at 480×330,576×396,624×429, 3 camera phases each: before sample counts [67,201,201,201,201,134,201,134,201] out of201 each, AFTER all nine201/201, actual before/after viewed: old two horizontal rows disappear at480×330, new all three visibly continuous. Exactly equal depth, receiver buffers and fragment counts. Existing active/arrival/draft/stored pace and original flight plan focused11/11. Exact game-only candidate wts-055183-physical-chart-legibility-unqualified commit943fa6f473bbc40119bbe527a1117328d03a82aa tree dcc176954c68fab9e12b8637b42270f5d7404c64 parent .1827a6a206c2d09bfea15afc62ba35df7a87d29013f, 6 intended paths exact local and remote tree, tracked checkout exact. Full647 registered native/QA files (A0,A1 and B645) now running, expected1279 tests, NOT qualified or released. Next final status and all footers, exact release compare conditional main after qualification, Pages success + exact five public bytes, actual main navigation screenshot and selected DOCK/CREW and N ordinary chart, unchanged gameplay/zero save writes, capture native resolution/render ms without claiming physical-device performance. .182 remains verified live. No external AI reply or website changes.
