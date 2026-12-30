@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot owner explicitly approved exact .178 publication and immediate live verification.
-- Last heartbeat (UTC): 2026-12-30T16:34:37.766Z
+- Status: ACTIVE — Dot .178 main fast-forward succeeded; awaiting Pages deployment and immediate live QA.
+- Last heartbeat (UTC): 2026-12-30T16:39:52.579Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T17:04:37.766Z
+- Lease expires: 2026-12-30T17:09:52.579Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -793,3 +793,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T16:34:37.766Z | Owner explicitly selected “Publish .178 and verify live” in response to the specific post-deployment public verification approval question. Dot claims fresh lease. Exact .178 SHA55a9ae5c845b168e94cc6d33939d583d60d63987 tree5a40ce7e43e2d85a750ed0a4ba62f1b3e05b8e23, branch wts-055178-clean-release-candidate, 1273/1273 native tests, no failures/skips, remote comparison .177 main81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 ahead1/behind0, 10 game-only paths. Conditional nonforce fast-forward exact candidate only, then Pages workflow, five changed public file bytes, and actual direct MAIN/DOCK/CREW/Overview plus original controls. No competing lease. No other repository/website changes.
+
+
+- 2026-12-30T16:39:52.579Z | Dot approved publication | Conditional nonforce expected-.177 ref update succeeded; main exact .178 SHA55a9ae5c845b168e94cc6d33939d583d60d63987 verified remotely. Pages workflow 52793005074 still queued; five public HTTP200 changed files are not yet the exact .178 SHA256 bytes (old public release remains). Native qualification 1273/1273 from 09:31 UTC. Continue polling workflow; then verify all five raw-exact/public SHA256 matches, actual original cockpit E, MAIN/DOCK/CREW/Overview, original B and X, vital panel and original save behavior. No model/assets modified. Do not declare public .178 verified yet. Owner informed of queue. No external AI reply.
