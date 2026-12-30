@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .180 fully live verified; next fix historical source credit overlap.
-- Last heartbeat (UTC): 2026-12-30T20:00:25.560Z
+- Status: ACTIVE — Dot .181 bounded source-credit fit-view visibility investigation.
+- Last heartbeat (UTC): 2026-12-30T20:12:58.430Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T20:00:25.560Z
+- Lease expires: 2026-12-30T20:42:58.430Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -861,3 +861,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-30T20:00:25.560Z | Dot public .180 verification | - Current exact owner-standing-authorized .180 LIVE main `64fe87118f395a3f8166b4d727cb08b234b17228` treea091646cbef9f39d6414909e973881569096f682; all645 registered native/QA files1275/1275 no fail/cancel/skip/todo; Pages52826366812 success, nine changed public runtime/docs/assets HTTP200 exact SHA256. Actual public .180 menu0 saves → Options/Object & equipment library53 entries → search Phobos HiRISE only one result, selected real PIA10369 image (illuminated body/grooves/Stickney, spectral source preserved), visible NASA/JPL-Caltech/University Arizona credit 23 Mar 2008 and fixed not-live label/source link; rotation correctly disabled, + zoom visibly enlarges craters, reset restores initial view. Search Phobos Willner returns separate original DLR 2014 9,024-triangle neutral relief with genuine source dimensions, rotate right visibly changes silhouette, ordinary original game unchanged. Back Options/menu0 saves, fresh original Astra bridge E cockpit with three physical screens and original Mars, MAIN MARS ETA0s, flown0km/0km/s STATION KEEPING / NO ACTIVE COURSE, X original hull/steady red/green nav rings and textured Mars, telemetry 0km/s, vitals100%, pause and reload .180 menu0 saves. No game-source warn/error captured (49 unrelated extension metadata records). No saves/settings written, native mobile fixture not actual handset FPS. Visual polish observation: credit panel overlays ~30px of lower fit-view photo canvas at1363×936; image bytes retain entire frame, zoom and reset work but improve caption placement so photo edges stay visible at fit. This is next bounded task, no image crop or content replacement. [Play .180](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.180&check=1958).
 
 No external AI acknowledgement; no unrelated website changes. Next agent: investigate fit-view credit placement source CSS and world photograph/model viewer native dimensions so whole plate is visible at fit, preserve historic source/credits, geometry, controls, content, responsive and save. Only change needed locally; retain .180 live, qualify candidate. READY_FOR_HANDOVER.
+
+
+- 2026-12-30T20:12:58.430Z | Dot claimed READY_FOR_HANDOVER | Main exact .180 64fe87118f395a3f8166b4d727cb08b234b17228. Live .180 exhibit caption overlays part of the source photo at fit. Investigate original layout and native viewer sizing before touching code, preserve all existing source geometry/assets/controls/gameplay. Test exact fit/zoom/credit and regressions; no release without qualification. No competing AI acknowledgement.
