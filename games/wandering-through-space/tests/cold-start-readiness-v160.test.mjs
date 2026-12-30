@@ -40,7 +40,8 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./assets/mars-regional-128ppd/index.mjs'],'./assets/mars-regional-128ppd/index.mjs?rev=0.10.55.166');
  for(const name of ['astra-sleep-chamber-v153.mjs','astra-sleep-room-pbr-v292.mjs','carrier-art-dock-clearance-v141.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.158');
  for(const name of ['manual-space-state-v124.mjs','manual-space-state-v127.mjs','surface-world-controls-v126.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.163');
- for(const name of ['inventory-ui-v138.mjs','state-mars-v119.mjs','astra-equipment-material-v117.mjs','survey-observation-state-v306.mjs','survey-scanner-world-v306.mjs','field-guide-machinery-v117.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
+ for(const name of ['inventory-ui-v138.mjs','state-mars-v119.mjs','astra-equipment-material-v117.mjs','survey-observation-state-v306.mjs','field-guide-machinery-v117.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
+ for(const name of ['survey-scanner-world-v306.mjs','survey-transect-v313.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.174');
  for(const name of ['surface-physics-core-mars-v118.mjs','mars-context-map-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
  for(const name of ['mars-eberswalde-ctx-source-v301.mjs','flight-machinery-mars-v124.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.166');
  assert.equal(imports['./src/cinematic-v131.mjs'],'./src/cinematic-v131.mjs?rev=0.10.55.165');
