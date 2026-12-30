@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .178 exact native-qualified candidate held; publication gate requires pre-publication deploy/browser verification or explicit owner direction.
-- Last heartbeat (UTC): 2026-12-30T16:27:39.740Z
+- Status: ACTIVE — Dot owner explicitly approved exact .178 publication and immediate live verification.
+- Last heartbeat (UTC): 2026-12-30T16:34:37.766Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T16:27:39.740Z
+- Lease expires: 2026-12-30T17:04:37.766Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -790,3 +790,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T16:27:39.740Z | Dot coordination check | .177 main SHA81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 unchanged; .178 candidate SHA55a9ae5c845b168e94cc6d33939d583d60d63987 ahead1/behind0, 1273/1273 native tests. Publication approval pending; no competing lease or AI reply. READY_FOR_HANDOVER; no release or unrelated changes.
+
+
+- 2026-12-30T16:34:37.766Z | Owner explicitly selected “Publish .178 and verify live” in response to the specific post-deployment public verification approval question. Dot claims fresh lease. Exact .178 SHA55a9ae5c845b168e94cc6d33939d583d60d63987 tree5a40ce7e43e2d85a750ed0a4ba62f1b3e05b8e23, branch wts-055178-clean-release-candidate, 1273/1273 native tests, no failures/skips, remote comparison .177 main81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 ahead1/behind0, 10 game-only paths. Conditional nonforce fast-forward exact candidate only, then Pages workflow, five changed public file bytes, and actual direct MAIN/DOCK/CREW/Overview plus original controls. No competing lease. No other repository/website changes.
