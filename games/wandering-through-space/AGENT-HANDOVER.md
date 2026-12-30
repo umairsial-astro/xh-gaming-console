@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .168 owner-authorized LIVE; .169 cumulative native fixture investigation underway.
-- Last heartbeat (UTC): 2026-12-30T03:16:07.805Z
+- Status: ACTIVE — Dot scheduled continuation reclaimed expired lease; .168 live, .169 exact verification recovery.
+- Last heartbeat (UTC): 2026-12-30T03:58:17.338Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T03:46:07.805Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-30T04:28:17.338Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -512,3 +512,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-30T03:11:26.869Z | Dot | Owner explicit 30 Dec 08:07 PKT direction “kridya karo khud live” authorizes publishing clean-tested game-only updates autonomously; supersedes earlier per-version confirmation for this game only. Scope remains existing free GitHub Pages game, exact fully qualified and source/visual-risk-reviewed incremental versions, nonforce expected main/active lease, verify actual public deployment/smoke, no unqualified/quality-HOLD candidate, no unrelated website/database/admin/DNS/billing/paid/permission/user saves changes. Owner exact .168 approved, exact prior .164 to .168 comparison52 game-only paths, no removals, 5 ahead/0 behind; CAS published d4bf532e505974860ec8eeeb89306403e5708e6f. Pages run 52668384745 successful, 23/23 public runtime/entry/source asset hash matches, browser actual E/X/A/D/paused/menu three saves verified. Owner sent verified link. Standing game automation updated with explicit scope. .169 initial cumulative still running with historical registry fixture fail, agent prepared assertion-preserving correction; not qualified, no publication until exact clean. No external AI acknowledgement.
 
 - 2026-12-30T03:16:07.805Z | Dot | Exact owner-authorized .168 main remains live and unchanged. Exact .169 partition A two standalone fixtures passed; partition B 680 passing rows and previous one historical registry fixture failure as of03:15:51 UTC, log still progressing, no final footer. Prepared isolated test-only registry correction preserves old original immutable fingerprint and actual relative entries; do not apply or qualify until full outcome and focused regression independently pass. Owner standing clean-test game-only release authorization recorded; no unqualified/quality-HOLD deployment or unrelated changes. No external AI acknowledgement.
+
+
+- 2026-12-30T03:58:17.338Z | Dot | Scheduled continuation observed prior lease expiry03:46 UTC, exact .168 main unchanged and exact .169 unqualified branch unchanged. Claiming conditional current blob, no main change. Recover existing cumulative logs and prior registry fixture correction before making further verified changes; avoid duplicate process and preserve all original assertions. No external AI acknowledgement.
