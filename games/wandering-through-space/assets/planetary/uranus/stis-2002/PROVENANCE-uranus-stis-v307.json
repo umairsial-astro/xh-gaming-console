@@ -1,0 +1,250 @@
+{
+  "title": "Historical 2002 HST/STIS Uranus half-disk spectral reference",
+  "source": "https://archive.stsci.edu/hlsps/uranus-stis/hlsp_uranus-stis_hst_stis_uranus-2002_g430l-g750l_v1_hsi.fits",
+  "sourceBytesTotal": 81357120,
+  "doi": "10.17909/T9KQ4N",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "archivePage": "https://archive.stsci.edu/prepds/uranus-stis/index.html",
+  "reference": "Karkoschka & Tomasko (2009), Icarus 202, 287\u2013309, DOI 10.1016/j.icarus.2009.02.010",
+  "credit": "NASA/ESA HST STIS; Uranus-STIS HLSP, contributor Patrick M. Fry, STScI/MAST; GO 9035",
+  "observationUTC": [
+    "2002-08-19T01:55:33.556800+00:00",
+    "2002-08-19T10:52:59.574720+00:00"
+  ],
+  "exposureGroups": 53,
+  "subobserverLatitudeDeg": -20.5,
+  "shapeRowsCols": [
+    150,
+    75
+  ],
+  "orientation": "row 0 south; row index northward; column index increases from limb toward disk centre; relative longitude per native FITS extension, not common absolute epoch",
+  "samplingArcsec": 0.0277,
+  "postingKmImagePlane": 383.325,
+  "spectralSamplingNm": 0.4,
+  "notes": "Native resampled postings are not optical resolution. Published study used ~0.1 arcsec spatial and ~1 nm spectral resolution. More than 45 degree rotation during data collection; half-disk only, not simultaneous full longitude/global atmospheric map. No ring absorption/scattering correction. Source mask derived from documented MU_OBS_COS sentinel. Preserve negative outside-disk data in raw arrays but mask from display. No extrapolation, false natural color, or overlay on 2014 OPAL/current game atmosphere. Two separately displayed grayscale calibrated I/F wavelength slices, not a visible-color composite.",
+  "sourceRanges": [
+    {
+      "file": "source-header.bin",
+      "offsetInclusive": [
+        0,
+        11519
+      ],
+      "bytes": 11520,
+      "sha256": "fe9b2e9f126fb8eb385e4d6bbb5466133d9a5f5bc2344fe4d9dc5bb79e78c625"
+    },
+    {
+      "file": "source-header2.bin",
+      "offsetInclusive": [
+        11520,
+        46079
+      ],
+      "bytes": 34560,
+      "sha256": "cd53da4452b90e4c7c7d05402ae731c88aa667a66303fd5ff4f1da99f29b4a3a"
+    },
+    {
+      "file": "sci-header.bin",
+      "offsetInclusive": [
+        46080,
+        51839
+      ],
+      "bytes": 5760,
+      "sha256": "8309c1ff7ccd4f38ee721fd634cd199dc78382f7af7124df81d4f09bed96d8b9"
+    },
+    {
+      "file": "coordinate-tail.bin",
+      "offsetInclusive": [
+        81051840,
+        81357119
+      ],
+      "bytes": 305280,
+      "sha256": "777a5ed8cc1c668ee52f23d647663474b84f493265de823e25f7feff7de50958"
+    },
+    {
+      "file": "visible-547p6nm.bin",
+      "offsetInclusive": [
+        27861840,
+        27906839
+      ],
+      "bytes": 45000,
+      "sha256": "e68857eaae5db4b684d21272d298ce9fb2b8351584bdc859b684849cd97cec5c"
+    },
+    {
+      "file": "methane-930nm.bin",
+      "offsetInclusive": [
+        70881840,
+        70926839
+      ],
+      "bytes": 45000,
+      "sha256": "1250d8256bc10d4a1a6efc1f549964c8f3ce7d0e1f198885b9ff97655ee8be97"
+    }
+  ],
+  "sourceExtensions": [
+    {
+      "name": "WAVELENGTH",
+      "dataOffset": 81054720,
+      "shapeFITS": [
+        1800
+      ],
+      "bytes": 7200,
+      "sha256": "a5314e2bc4e9e2a649edecfae0890d12980033490478054ebd6f824401ca934f"
+    },
+    {
+      "name": "LAT_CENTRIC",
+      "dataOffset": 81066240,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "f0d038624be9f74943333e90a6676d8648284cc02e769c65dc113e1c23d38d70"
+    },
+    {
+      "name": "LAT_GRAPHIC",
+      "dataOffset": 81115200,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "d6648985b6689ddeaec7c67b1553d4e0c5bee212e2fd398979a54db112199be7"
+    },
+    {
+      "name": "REL_LON_EAST",
+      "dataOffset": 81164160,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "d3b734e47deb2195bc8d2ab060333dc195034108f67a991f6840a658d3a0e069"
+    },
+    {
+      "name": "MU_OBS_COS",
+      "dataOffset": 81213120,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "38495a914a7c7a33cbee73b59c1450bb7c09f1502a4932a79d0acaf2656f645d"
+    },
+    {
+      "name": "MUZ_SUN_COS",
+      "dataOffset": 81262080,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "3573d2ba9731f719c41693fb7bc96aa990a32d11ad27d8b2725d9269da01ac3e"
+    },
+    {
+      "name": "AZIMUTH",
+      "dataOffset": 81311040,
+      "shapeFITS": [
+        75,
+        150
+      ],
+      "bytes": 45000,
+      "sha256": "6cec95d04e37c03aaf0ec8ddb44fe70f1d8751004ee3fc0cd04f7b02bf92c92c"
+    }
+  ],
+  "fetchedBytes": 447120,
+  "packedFile": "uranus-stis-2002-halfdisk-v307.bin",
+  "packedBytes": 371250,
+  "packedSha256": "d6d7aa69a13801d56a6ce5171ed68a3fd3cee2580bbe65e963f9df2cf21be951",
+  "fields": [
+    {
+      "name": "IF_547P6_NM",
+      "offset": 0,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": 0.1395999938249588,
+      "observedMax": 0.6841999888420105,
+      "sha256": "4fa527303acebafc2e797e9ceb5624200604a53a637e05365ae4684f74d6f213"
+    },
+    {
+      "name": "IF_930_NM",
+      "offset": 45000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": 0.03099999949336052,
+      "observedMax": 0.22699999809265137,
+      "sha256": "a59524148733b5d382c68158e804c4ec3e76f7762ef72480148e9e4ff3cabb66"
+    },
+    {
+      "name": "LAT_CENTRIC",
+      "offset": 90000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": -89.9569091796875,
+      "observedMax": 65.53585815429688,
+      "sha256": "6bfb37ff5089357cbb3ee961c82fbc27b0a42caf155272ec6fdb0b0c2befc205"
+    },
+    {
+      "name": "LAT_GRAPHIC",
+      "offset": 135000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": -89.9588623046875,
+      "observedMax": 66.52241516113281,
+      "sha256": "b988133ddcb45a973c97ef8009ed07c296998b67c285729b9187abeccf65679e"
+    },
+    {
+      "name": "REL_LON_EAST",
+      "offset": 180000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": -176.7368621826172,
+      "observedMax": 180.0,
+      "sha256": "ab508aa406e964e311b80d95222ebe7ebab12e7e37791442388da792c550c054"
+    },
+    {
+      "name": "MU_OBS_COS",
+      "offset": 225000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": 0.006866593845188618,
+      "observedMax": 1.0,
+      "sha256": "3aa69ce020077db32b39e22615a58f1850790a15879aa617eac784c37032693a"
+    },
+    {
+      "name": "MUZ_SUN_COS",
+      "offset": 270000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": 0.0060181813314557076,
+      "observedMax": 0.9999995231628418,
+      "sha256": "1d10b13a48248fe82b4b6c90ef608e9f2361aa6b217804de077651e9da217579"
+    },
+    {
+      "name": "AZIMUTH",
+      "offset": 315000,
+      "bytes": 45000,
+      "type": "float32-le",
+      "observedMin": 143.63455200195312,
+      "observedMax": 179.99998474121094,
+      "sha256": "1421a4d2a99aa87c9afb57ff307ecd9785deb7306dadc9000d92ed16518107dc"
+    },
+    {
+      "name": "OBSERVED_MASK",
+      "offset": 360000,
+      "bytes": 11250,
+      "type": "uint8",
+      "sha256": "1656af9b6d242bdeb3908314d6704e1a19eedd912670cd89296aa9ceba6698cc"
+    }
+  ],
+  "coverage": {
+    "observedPixels": 6910,
+    "totalPixels": 11250,
+    "planetographicLatRangeDeg": [
+      -89.9588623046875,
+      66.52241516113281
+    ],
+    "southernBelow35": 2087,
+    "southernBelow60": 662,
+    "southernBelow80": 83,
+    "southernBelow80MuGt0p2": 79
+  }
+}
