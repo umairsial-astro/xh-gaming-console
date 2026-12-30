@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .170 live and verified; next concrete source-preserving gameplay/visual improvement.
-- Last heartbeat (UTC): 2026-12-30T05:06:26.735Z
+- Status: ACTIVE — Dot .170 live; inspect ordinary compatibility exterior visual clarity and exact performance budget.
+- Last heartbeat (UTC): 2026-12-30T05:13:59.798Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T05:06:26.735Z (released READY_FOR_HANDOVER).
+- Lease expires: 2026-12-30T05:43:59.798Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -548,3 +548,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T05:06:26.735Z | Dot scheduled continuation | Public .170 verification completed, exact main bf337aab8f8610b4f8134d4a22e32b0c028215fb, Pages workflow52683629451 succeeded. Four deployed changed public entry/runtime/docs exact SHA256 bytes including revised renderer cache pin (HTTP200). Actual ordinary fresh mission loaded without previous cold module failure, original bridge/E native pilot three screens and textured Mars, X exterior with source navigation lights, A/D each opposite visible bank and changing Mars/sky, pause and reload main with original 0 saves. Guide52 actual entries, Uranus calibration I/F0.36860→0.14240→reset0.36860. No captured game-source error/warn, only test extension logs; no settings/saves changed. Native 1262/1262 exact. High software fixture source-map correctness; normal WebGL and usual low visual unchanged. No physical device FPS/visual polish completion claim. Release READY_FOR_HANDOVER. Next choose real ordinary visual quality defect (native low currently pixelated in cloud compatibility, prior source material changes alone do not resolve this); measure actual renderer resolution/frame budget and mechanism before any source-preserving candidate, avoid indiscriminate quality increase or decorative changes. No other AI acknowledgement, no unrelated or paid work.
+
+
+- 2026-12-30T05:13:59.798Z | Dot scheduled continuation | Claimed exact READY_FOR_HANDOVER against live .170 bf337aab8f8610b4f8134d4a22e32b0c028215fb. No newer .171 branch. Investigate observed native low compatibility exterior sharpness, prove mechanism and source-preserving performance gate first; do not release quality-HOLD or modify unrelated areas. No other AI acknowledgement.
