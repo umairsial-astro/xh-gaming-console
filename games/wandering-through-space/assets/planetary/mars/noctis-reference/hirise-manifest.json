@@ -1,0 +1,402 @@
+{
+  "id": "mars-noctis-hirise-v305",
+  "sourceId": "DTEEC_022436_1705_022502_1705_A01",
+  "sourceEpoch": "Historical HiRISE stereo ESP_022436_1705 / ESP_022502_1705; USGS ARD 2023 (STAC datetime is archive-wide and not image acquisition time)",
+  "license": "CC0-1.0",
+  "citation": "NASA MRO HiRISE / University of Arizona; USGS Astrogeology Analysis Ready Data, https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/",
+  "sourceUrl": "https://g6goyz4w56.execute-api.us-west-2.amazonaws.com/prod/collections/mro_hirise_socet_dtms/items/DTEEC_022436_1705_022502_1705_A01",
+  "projection": {
+    "radiusM": 3396190,
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      -5733937.732293504,
+      -559552.7649686408
+    ],
+    "centerDeg": [
+      -9.439993595051755,
+      263.26500223743903
+    ],
+    "projectedPostingM": 1.0128547374902588,
+    "localApproxExtentM": [
+      255.77947495918647,
+      259.29081279750625
+    ],
+    "boundsProjectedM": [
+      -5734067.377699903,
+      -559682.4103750396,
+      -5733808.086887105,
+      -559423.119562242
+    ],
+    "cropRowColZeroBased": [
+      3678,
+      2967
+    ],
+    "sourceTransform": [
+      -5737073.024133406,
+      1.0128547374902588,
+      0.0,
+      -555697.3334103841,
+      0.0,
+      -1.0128547374902588
+    ],
+    "sourceShape": [
+      8097,
+      6370
+    ]
+  },
+  "sourceRegistration": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_022436_1705_ESP_022502_1705/DTEEC_022436_1705_022502_1705_A01.tif",
+      "transform": [
+        -5737073.024133406,
+        1.0128547374902588,
+        0.0,
+        -555697.3334103841,
+        0.0,
+        -1.0128547374902588
+      ],
+      "shape": [
+        8097,
+        6370
+      ],
+      "cropRowCol": [
+        3678,
+        2967
+      ],
+      "cropShape": [
+        257,
+        257
+      ],
+      "noData": -3.4028226550889045e+38,
+      "postingM": 1.0128547374902588,
+      "minMax": [
+        3439.125732421875,
+        3455.113037109375
+      ],
+      "scale": null,
+      "offset": null,
+      "sourceHeaderRange": "bytes 0-16383/93330090",
+      "headerSHA256": "ff1e7d584e745c90e4531c05907b8634c3de56fc4f8a4d3afc80224c7bf93f0f",
+      "independentChecks": [
+        [
+          0,
+          0,
+          3452.391845703125
+        ],
+        [
+          256,
+          0,
+          3446.80029296875
+        ],
+        [
+          0,
+          256,
+          3446.873291015625
+        ],
+        [
+          256,
+          256,
+          3443.12451171875
+        ],
+        [
+          128,
+          128,
+          3442.849609375
+        ]
+      ]
+    },
+    "ortho_4": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/controlled/dtm/ESP_022436_1705_ESP_022502_1705/ESP_022436_1705_RED_A_01_ORTHO.tif",
+      "transform": [
+        -5737071.881981248,
+        0.2532137444284398,
+        0.0,
+        -555698.9769077852,
+        0.0,
+        -0.2532137444284398
+      ],
+      "shape": [
+        32386,
+        25481
+      ],
+      "cropRowCol": [
+        14706,
+        11864
+      ],
+      "cropShape": [
+        1027,
+        1027
+      ],
+      "noData": 0.0,
+      "postingM": 0.2532137444284398,
+      "minMax": [
+        62.0,
+        189.0
+      ],
+      "scale": 0.0004114607674677,
+      "offset": 0.0832207680516493,
+      "sourceHeaderRange": "bytes 0-16383/477249668",
+      "headerSHA256": "ba82d38420409c995e3e3c2a5aa2ea7aa73d200db4d59d01364f18e7eefbd09a",
+      "independentChecks": [
+        [
+          0,
+          0,
+          172.0
+        ],
+        [
+          1026,
+          0,
+          162.0
+        ],
+        [
+          0,
+          1026,
+          168.0
+        ],
+        [
+          1026,
+          1026,
+          87.0
+        ],
+        [
+          513,
+          513,
+          147.0
+        ]
+      ],
+      "sourceType": "Historical RED_A official grayscale; original DN and published scale/offset retained; PNG uses 1\u201399 percentile grayscale only."
+    }
+  },
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "datumElevationM": 3442.849609375,
+  "originalHeightRangeM": [
+    3439.125732421875,
+    3455.113037109375
+  ],
+  "relativeHeightRangeM": [
+    -3.723876953125,
+    12.263427734375
+  ],
+  "opticalUVBounds": [
+    0.0014474781762532963,
+    0.0014663646846511552,
+    0.9985261121923376,
+    0.9985449986998401
+  ],
+  "opticalShape": [
+    1027,
+    1027
+  ],
+  "opticalOriginalDNStretchPercentiles": [
+    93.0,
+    171.0
+  ],
+  "sourceFOMCounts": null,
+  "sourceFOMNote": "Official STAC source has no FOM asset; confidence map unavailable. All selected elevation and optical cells valid; possible stereo processing artifacts remain.",
+  "sourceDatum": "Mars areoid (MOLA controlled independent source)",
+  "mola128Comparison": {
+    "samples": 81,
+    "meanM": -1050.78787140969,
+    "stdM": 4.1457604911498525,
+    "minM": -1057.1181338001024,
+    "maxM": -1040.071782127503,
+    "method": "actual collocated HiRISE grid values minus bilinear regional native MOLA128; no alignment or offset applied"
+  },
+  "molaReference": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+    "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+    "sourceTransform": [
+      -10669677.095995119,
+      463.0836,
+      0.0,
+      5334954.318897561,
+      0.0,
+      -463.08359999999993
+    ],
+    "sourceWindowRowCol": [
+      12712,
+      10642
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "boundsDeg": [
+      -96.86327665421831,
+      -9.558599253579715,
+      -96.61327664039835,
+      -9.308599239759756
+    ],
+    "rangeM": [
+      3794,
+      6293
+    ],
+    "postingM": 463.0836,
+    "note": "Independent true native MOLA128 crop; all valid. Nested Noctis CTX coverage; independent elevation source."
+  },
+  "priorNoctisMola64Demo": {
+    "centerDeg": [
+      -6.5859375,
+      260.0078125
+    ],
+    "centerDistanceM": 255269.8577534662,
+    "note": "Distinct named Noctis subregion; not exact previous Noctis demo. Independently nested matching CTX crop."
+  },
+  "namedFeatureReference": {
+    "name": "Noctis Labyrinthus",
+    "source": "https://hirise.lpl.arizona.edu/epo/nuggets/dtm-map-2014.pdf",
+    "note": "Official DTM map explicitly identifies this pair in Noctis Labyrinthus."
+  },
+  "files": {
+    "optical-valid-mask.u8.gz": {
+      "bytes": 1057,
+      "sha256": "579080cad9b622d993c544e44c5589e15a1513d0bd3ccb252226e3475455324b"
+    },
+    "optical-dn-part04.u16le.gz": {
+      "bytes": 86912,
+      "sha256": "6b19113e1bbb1319d7573c50cdeef0730990e713d3b441d38174b09c5fad9731"
+    },
+    "optical-dn-part00.u16le.gz": {
+      "bytes": 83381,
+      "sha256": "0c38b039b4e900b58c7720b9f9cc672fa25868d7bd380a48e304e508b4600b86"
+    },
+    "valid-mask.u8.gz": {
+      "bytes": 98,
+      "sha256": "71fb2168fec5463498e21ae9263785662dab620262b02b62840891bfd8917bb4"
+    },
+    "dem-areoid.f32le.gz": {
+      "bytes": 160489,
+      "sha256": "132d98be5ed9e09c41a182f4d1a9daec82af70ece58352e4b0a1fc7d24c947f0"
+    },
+    "optical-dn-part03.u16le.gz": {
+      "bytes": 85723,
+      "sha256": "ca0dae3b9c437d9926271025f29cb07cebda07c32cf556314f23aa1c50ce80f1"
+    },
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "ab4a6fd57089f17807ed3edc96ad26e23a6bf8f3c7abf5aa98d78fba8efb33e4"
+    },
+    "optical-dn-part01.u16le.gz": {
+      "bytes": 85366,
+      "sha256": "47f5e972222cb52a1ec79d89af2a0bc12030fcf4f195a0b903f92b4f7bcb0fe6"
+    },
+    "optical-dn-part05.u16le.gz": {
+      "bytes": 84762,
+      "sha256": "697df31ea06823372517d767bb44ddc6e20777e2ed58a7061d1e48605fce5a05"
+    },
+    "optical-dn-part02.u16le.gz": {
+      "bytes": 84733,
+      "sha256": "574f92695b788ee35353c305098ba6b6a2b35cb7b2ccc3233831539e1f805495"
+    },
+    "optical-dn-part08.u16le.gz": {
+      "bytes": 4878,
+      "sha256": "af52f830893654217c7c2d32fe20f0904457abed70849df83b17794d997dfb48"
+    },
+    "ortho.png": {
+      "bytes": 475603,
+      "sha256": "05f6902a39406ccf1294199235ec1bd0a2608600af61325b2e5994ee6fe6a7e2"
+    },
+    "optical-dn-part06.u16le.gz": {
+      "bytes": 85261,
+      "sha256": "87fd81698932d934720848af1c8700a5231703cf4d9167b1eb47de896b489267"
+    },
+    "mola128-reference.i16le": {
+      "bytes": 2048,
+      "sha256": "f9ba3fd14e0689e41d01ef2d9a1dc6722bd69583c50b172bfd95107d04d1b45d"
+    },
+    "optical-dn-part07.u16le.gz": {
+      "bytes": 89003,
+      "sha256": "0a300001bed5c06d65ff2f792db62878290d58f8bc2f23e699357b13e75fc366"
+    },
+    "hirise-stac.json": {
+      "bytes": 15175,
+      "sha256": "95aa4751ab08e6d8046a8c7091ba06eeda5d4d00348d9964eefc949ab8fe9ae6"
+    },
+    "PROVENANCE.md": {
+      "bytes": 2814,
+      "sha256": "1229106469b3a2cf83041286cc057999efb0a547b63729dead5b44f4326f6849"
+    }
+  },
+  "nestedCTXComparison": {
+    "samples": 81,
+    "meanHiRISEMinusCTXM": -23.91283878279321,
+    "stdM": 1.9279368161115664,
+    "minMaxM": [
+      -27.052490234375,
+      -17.913818359375
+    ],
+    "method": "Actual sampled source values; no alignment or hidden offset. CTX and HiRISE use same orbit pair but independent cameras/processing. Both sources historical separate models."
+  },
+  "sourceResolutionNote": "1.013m stereo posts, effective resolution and absolute accuracy coarser. Archive no FOM asset; source box/interpolation artifacts possible. Matched RED 0.253m historical grayscale optical from official DTM product, not natural color. Independent coarse MOLA128 differs ~1km at this canyon, not actual source vertical uncertainty; no forced match.",
+  "sourceMola64CountEvidence": {
+    "sourceId": "mars-global-mola64-pilot-v303",
+    "sampleLocationsDeg": [
+      [
+        -9.46,
+        263.24
+      ],
+      [
+        -9.46,
+        263.265
+      ],
+      [
+        -9.46,
+        263.29
+      ],
+      [
+        -9.44,
+        263.24
+      ],
+      [
+        -9.44,
+        263.265
+      ],
+      [
+        -9.44,
+        263.29
+      ],
+      [
+        -9.42,
+        263.24
+      ],
+      [
+        -9.42,
+        263.265
+      ],
+      [
+        -9.42,
+        263.29
+      ]
+    ],
+    "nearestOriginalCount": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "interpolatedSourceHeightsM": [
+      4460.3148,
+      4494.5608,
+      4457.4232,
+      4424.3544,
+      4472.5076,
+      4455.206,
+      4429.7324,
+      4496.0624,
+      4503.0036
+    ],
+    "note": "Exact earlier source bins; original archive estimates without local observation, not evidence of stereo datum offset."
+  },
+  "sourceArtifactReview": "Subtle nearly horizontal linear discontinuity visible in source hillshade lower half but not obvious in matched RED image; possible stereo processing or interpolation artifact. Official no FOM asset. Preserve source unchanged and HOLD runtime pending geometric/visual confidence and performance review.",
+  "rawOpticalEncoding": "Concatenate exact gunzip optical-dn-partNN.u16le.gz in lexical order, original UInt16 little-endian.",
+  "rawOpticalSHA256": "0362ccae66750443182dffbb920e271d23fcd99a3f8796215632ff7f77180edd"
+}

@@ -33,7 +33,8 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  const {readFile}=await import('node:fs/promises'),html=await readFile(new URL('../index.html',import.meta.url),'utf8'),raw=html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1],imports=JSON.parse(raw).imports,doc={querySelector:()=>({textContent:raw})};
  for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.170':'?rev=0.10.55.164'));
  for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-map-observables-v138.mjs'?'?rev=0.10.55.164':'?rev=0.10.55.154'));
- assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.162');
+ assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.182');
+ for(const name of ['noctis-reference-panel-v316.mjs','noctis-reference-profile-v316.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.182');
  assert.equal(imports['./src/mars-jezero-hirise-source-v296.mjs'],'./src/mars-jezero-hirise-source-v296.mjs?rev=0.10.55.155');
  for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-ctx-ground-sites-v289.mjs'?'?rev=0.10.55.166':name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.178':'?rev=0.10.55.157'));
  for(const name of ['mars-argyre-ctx-source-v298.mjs','mars-utopia-ctx-source-v299.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.159');

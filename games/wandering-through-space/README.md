@@ -1261,3 +1261,6 @@ Options → Model encyclopedia → Astronomy → Phobos · HiRISE historical obs
 
 #### 0.10.55.181 — unobstructed source exhibits
 The Object & equipment library credits now occupy their own row below the source viewport rather than covering its lower edge. Fit/reset uses the available canvas after the credit and controls are present; zoom, source links, original photographic frames, model geometry and gameplay are unchanged.
+
+#### 0.10.55.182 — Noctis historical stereo source comparison
+On the ordinary Mars surface map, expand **Geology overlay**, then **Noctis Labyrinthus · measured source comparison**. The two archived, north-up optical frames show the approximately 5 km CTX canyon context and the nested ≈260 m HiRISE crop. The amber rectangle marks the exact shared projected optical bounds. Inspect 33 paired original areoid-elevation samples along the centre line using the slider; the source models remain independent and no elevation shift, natural-colour reconstruction or terrain geometry is inferred. This read-only comparison loads just the two archived images on explicit opening. The prior Noctis walkable-source candidate stays held; no travel, waypoints, terrain collision or existing saves change.

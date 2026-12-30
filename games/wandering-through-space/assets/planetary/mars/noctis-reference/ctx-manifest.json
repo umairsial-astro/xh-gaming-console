@@ -1,0 +1,360 @@
+{
+  "id": "mars-noctis-ctx-v305",
+  "name": "Noctis Labyrinthus southern layered-floor region \u00b7 historical local survey",
+  "sourceEpoch": "USGS CTX controlled product released April 2023; historical MRO stereo optical observations",
+  "credit": "NASA MRO CTX mission; USGS Astrogeology Laura, Adoram-Kershner, Meyer, Wheeler, Bauck, Fergason (2023), DOI 10.5066/P9JKVWR3; NASA MGS MOLA Science Team corroboration",
+  "license": "USGS controlled CTX STAC collection CC0-1.0; NASA MOLA public science archive",
+  "siteReference": "https://hirise.lpl.arizona.edu/epo/nuggets/dtm-map-2014.pdf",
+  "separateBroadFeatureMarker": {
+    "name": "Noctis Labyrinthus",
+    "note": "Regional named feature, no exact IAU centre claim. Distinct local crop source reference."
+  },
+  "regionalGeologyReference": "https://hirise.lpl.arizona.edu/epo/nuggets/dtm-map-2014.pdf",
+  "projection": {
+    "name": "Mars (2015) sphere / ocentric / Equirectangular, clon=0; east-positive; north-up",
+    "radiusM": 3396190,
+    "standardParallelDeg": 0,
+    "centralMeridianDeg": 0,
+    "sourceTransform": [
+      -5748870.907610798,
+      20.072997284584307,
+      0.0,
+      -536923.773411321,
+      0.0,
+      -20.072997284584307
+    ],
+    "sourceShape": [
+      2501,
+      1509
+    ],
+    "cropRowColZeroBased": [
+      999,
+      615
+    ],
+    "grid": [
+      257,
+      257
+    ],
+    "centerProjectedM": [
+      -5733946.63412971,
+      -559556.0778496898
+    ],
+    "centerLatLonDeg": [
+      -9.440049485358873,
+      263.2648520580779
+    ],
+    "cellCenterProjectedBoundsM": [
+      -5736515.977782137,
+      -562125.4215021166,
+      -5731377.290477283,
+      -556986.734197263
+    ],
+    "outerPixelProjectedBoundsM": [
+      -5736526.014280779,
+      -562135.4580007589,
+      -5731367.253978641,
+      -556976.6976986207
+    ],
+    "centerApproxEastScale": 0.9864577565058169,
+    "projectedPostingM": 20.072997284584307,
+    "localApproxSpacingM": [
+      19.801163867698392,
+      20.072997284584307
+    ],
+    "localApproxExtentM": [
+      5069.097950130788,
+      5138.687304853583
+    ],
+    "coordinateNote": "Physical local x\u2248projected X\u00d7cos(center latitude), z south. Constant centre tangent approximation; geographic inverse from corresponding original source pixel coordinates. Source areoid elevation, not radial sphere height."
+  },
+  "datumElevationM": 3468.525390625,
+  "relativeHeightRangeM": [
+    -12.821044921875,
+    527.492919921875
+  ],
+  "actualElevationRangeM": [
+    3455.704345703125,
+    3996.018310546875
+  ],
+  "sourceValidFraction": 1,
+  "sourceOpticalValidFraction": 1,
+  "opticalStretch": {
+    "sourceIFRange": [
+      0.12468002736568451,
+      0.6885239481925964
+    ],
+    "1to99Percentile": [
+      0.19577926874160767,
+      0.5636035442352294
+    ],
+    "output": "grayscale linear percentile stretch; original I/F preserved"
+  },
+  "intersectionErrorRangeM": [
+    0.014247077517211437,
+    4.923694133758545
+  ],
+  "intersectionErrorMeanM": 1.9216688871383667,
+  "sourceQA": {
+    "original": "\t--> Setting number of processing threads to: 4\n\tFound input nodata value for DEM: -32767\nMax difference:       113.368 meters\nMin difference:       -118.041 meters\nMean difference:      -10.8774 meters\nStdDev of difference: 31.7459 meters\nMedian difference:    -9.24454 meters\nWriting difference file: aligned/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W-QuadAligned_FINAL_geodiff-diff.csv\n",
+    "meanDifferenceM": -10.8774,
+    "stdDifferenceM": 31.7459,
+    "note": "Full source CTX minus MOLA shot comparison; not local absolute accuracy."
+  },
+  "crosscheckMola128": {
+    "samples": 64,
+    "meanCtxMinusBilinearMolaM": -890.329682651505,
+    "stdM": 133.29180774990832,
+    "minMaxM": [
+      -1029.996303422944,
+      -469.87235129427427
+    ],
+    "note": "Independent 463m MOLA128 source interpolation; not forced match or hidden offsets."
+  },
+  "sourceResolutionNote": "20.073 m projected CTX posts; effective terrain resolution coarser, around 150\u2013300m features may be incomplete. Published typical stereo vertical precision 3\u20135m, full swath CTX\u2212MOLA mean -10.8774m/SD31.7459m. Crop matching/registration uncertain; not landing accuracy. Historical grayscale optical, no live weather. Independent regional MOLA128 interpolated coarse raster differs strongly in valley; no source offset applied. Separate local measured study only.",
+  "sourceAssets": {
+    "dtm": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W_dtm.tif",
+      "sourceSize": 7692407,
+      "first65536SHA256": "27db6db3e931e766f0a8c4a6c9076b5913b5cbabc528005c68a1fe4b1b35df2b",
+      "independentChecks": [
+        [
+          0,
+          0,
+          3955.631591796875
+        ],
+        [
+          256,
+          0,
+          3955.709716796875
+        ],
+        [
+          0,
+          256,
+          3921.8115234375
+        ],
+        [
+          256,
+          256,
+          3877.235107421875
+        ],
+        [
+          128,
+          128,
+          3468.525390625
+        ]
+      ]
+    },
+    "orthoimage": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W_orthoimage.tif",
+      "sourceSize": 10645634,
+      "first65536SHA256": "7c0f9b7816cc9039e45fa4ace8201b7aae0b9e4bacc3f09f323e39102b91e07b",
+      "independentChecks": [
+        [
+          0,
+          0,
+          0.4369547963142395
+        ],
+        [
+          256,
+          0,
+          0.5465313196182251
+        ],
+        [
+          0,
+          256,
+          0.3459972143173218
+        ],
+        [
+          256,
+          256,
+          0.34124720096588135
+        ],
+        [
+          128,
+          128,
+          0.4860798120498657
+        ]
+      ]
+    },
+    "intersection_error": {
+      "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/ctx/controlled/usgs/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W_intersection_error.tif",
+      "sourceSize": 12192262,
+      "first65536SHA256": "d67cd1869444e53c3600209647fc0a31cf61231d335962f476d5f08a15f9d1f9",
+      "independentChecks": [
+        [
+          0,
+          0,
+          3.0100655555725098
+        ],
+        [
+          256,
+          0,
+          1.8956208229064941
+        ],
+        [
+          0,
+          256,
+          0.2748357653617859
+        ],
+        [
+          256,
+          256,
+          1.4288036823272705
+        ],
+        [
+          128,
+          128,
+          2.5247907638549805
+        ]
+      ]
+    }
+  },
+  "molaReference": {
+    "url": "https://asc-pds-services.s3.us-west-2.amazonaws.com/wms_basemaps3/Mars/MOLA/mola128_mola64_merge_90Nto90S_SimpleC_clon0_cog.tif",
+    "sourceRecord": "https://astrogeology.usgs.gov/search/map/mars_mgs_mola_dem_463m",
+    "sourceTransform": [
+      -10669677.095995119,
+      463.0836,
+      0.0,
+      5334954.318897561,
+      0.0,
+      -463.08359999999993
+    ],
+    "sourceWindowRowCol": [
+      12712,
+      10642
+    ],
+    "grid": [
+      32,
+      32
+    ],
+    "boundsDeg": [
+      -96.86327665421831,
+      -9.558599253579715,
+      -96.61327664039835,
+      -9.308599239759756
+    ],
+    "rangeM": [
+      3794,
+      6293
+    ],
+    "postingM": 463.0836,
+    "note": "Independent true native MOLA128 crop; all valid. Not claimed active game global tier."
+  },
+  "files": {
+    "ctx-qa-metrics.txt": {
+      "bytes": 401,
+      "sha256": "06405c3f987de90d1cf6ac03cd0f351ec4db92cbd999e892771e5cd4ef48ba5c"
+    },
+    "ctx-stac-item.json": {
+      "bytes": 15068,
+      "sha256": "2e710f3153bb021fd99e39006ef20f548ead2ceedca07ad25c6ddff811d9b0e6"
+    },
+    "valid-mask.u8.gz": {
+      "bytes": 98,
+      "sha256": "efc03f5d25bc5967a57a5b6dd72d8acd750344e9d24e70a661ed815ede8a5648"
+    },
+    "intersection-error.f32le.gz": {
+      "bytes": 229659,
+      "sha256": "d2cdb8bbee8f61ba46db53c250a7642ec54c9bc41c41db8019868797b7aacc9a"
+    },
+    "dem-areoid.f32le.gz": {
+      "bytes": 202807,
+      "sha256": "14221620428f18f82760e01dc9f220d103bc0e8dca90a3643863c851ec7969e3"
+    },
+    "height.bin": {
+      "bytes": 264196,
+      "sha256": "4051c4c8bdfc15d3692b4c757d900f859295f8c1415b1b99ec5ed5da62da2f93"
+    },
+    "ortho.png": {
+      "bytes": 38980,
+      "sha256": "e9281fff3d56f4a1b60eb18752788693cf9b115d4918adc0e28c2d94631ce3f6"
+    },
+    "mola128-reference.i16le": {
+      "bytes": 2048,
+      "sha256": "f9ba3fd14e0689e41d01ef2d9a1dc6722bd69583c50b172bfd95107d04d1b45d"
+    },
+    "optical-if.f32le.gz": {
+      "bytes": 225399,
+      "sha256": "9e2778d2f6ac4bb8a9d4fce67278eedebf189a07adca87c1c00152dd79806156"
+    },
+    "PROVENANCE.md": {
+      "bytes": 2814,
+      "sha256": "1229106469b3a2cf83041286cc057999efb0a547b63729dead5b44f4326f6849"
+    }
+  },
+  "nestedHiRISE": {
+    "centerDeg": [
+      -9.439993595051755,
+      263.26500223743903
+    ],
+    "sourceId": "DTEEC_022436_1705_022502_1705_A01",
+    "distanceFromPriorDemoM": 255269.8577534662,
+    "note": "Actual nested source footprint, distinct prior demo."
+  },
+  "specificSourceReference": "https://hirise.lpl.arizona.edu/epo/nuggets/dtm-map-2014.pdf",
+  "sourceMola64CountEvidence": {
+    "sourceId": "mars-global-mola64-pilot-v303",
+    "sampleLocationsDeg": [
+      [
+        -9.46,
+        263.24
+      ],
+      [
+        -9.46,
+        263.265
+      ],
+      [
+        -9.46,
+        263.29
+      ],
+      [
+        -9.44,
+        263.24
+      ],
+      [
+        -9.44,
+        263.265
+      ],
+      [
+        -9.44,
+        263.29
+      ],
+      [
+        -9.42,
+        263.24
+      ],
+      [
+        -9.42,
+        263.265
+      ],
+      [
+        -9.42,
+        263.29
+      ]
+    ],
+    "nearestOriginalCount": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "interpolatedSourceHeightsM": [
+      4460.3148,
+      4494.5608,
+      4457.4232,
+      4424.3544,
+      4472.5076,
+      4455.206,
+      4429.7324,
+      4496.0624,
+      4503.0036
+    ],
+    "note": "Exact earlier source bins; original archive estimates without local observation, not evidence of stereo datum offset."
+  }
+}

@@ -1303,3 +1303,7 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 
 ### 0.10.55.181 — historical source credit outside the image
 - [x] Correct the observed public .180 Phobos fit-view credit overlay. Move the existing credit into normal viewer-column flow after the canvas, preserving all actual attribution and source links. Frame against the final available host, allow mobile scroll, preserve zoom, selection, source art and ordinary models. No game asset, mission or save changes.
+
+### 0.10.55.182 — measured Noctis source comparison, not a new landing site
+- [x] Actual held Noctis native walking crop had smooth near terrain and costly high LOD; do not activate or force-match dissimilar CTX, HiRISE or coarse MOLA terrain. Preserve source-only candidate.
+- [x] Reuse exact archived CTX and HiRISE optical frames and raw elevation grids in a read-only Mars map archive, explicitly demand-loaded, with exact projected nested footprint and independently reproducible 33-point shared areoid profile. Distinguish post spacing, effective resolution, different footprints, independent archival offsets, missing FOM and possible artifacts. No terrain/mission/route/waypoint/save state changes.
