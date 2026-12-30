@@ -47,6 +47,7 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  for(const name of ['astra-motion-input-v113.mjs','source-gait-cadence-v209.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.167');
  for(const name of ['surface-world-space-pilot-repair-v125.mjs','surface-world-motion-carrier-mars-v125.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.168');
  for(const name of ['field-guide-controls-v137.mjs','uranus-stis-guide-v308.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.169');
+ for(const name of ['render-stage-continuity-v124.mjs','astra-pilot-art-v127.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.171');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.170');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });

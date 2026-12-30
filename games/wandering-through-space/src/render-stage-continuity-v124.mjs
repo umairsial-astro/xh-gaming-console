@@ -6,7 +6,7 @@ import {SoftwareRaster} from './software-raster-source-occlusion-v149.mjs';
 export {clearScene};
 // When no hardware WebGL is available, adapt the CPU pixel budget to the
 // actual frame time, preserving full geometry/materials and the GPU path.
-// Existing compatibility raster resolution bounds are unchanged. Prior 105ms
+// Existing base compatibility raster resolution bounds are unchanged. Prior 105ms
 // downshift threshold accepted ~9.5 rendered frames/sec. Early adaptation is
 // explicit in Options; source geometry, PBR maps and simulation are untouched.
 const compatibilityBounds=quality=>({min:quality==='high'?600:quality==='low'?360:480,max:quality==='high'?1000:quality==='low'?560:760});
@@ -33,6 +33,18 @@ export function compatibilityRestMs(slowFrames,durationMs){
  const slow=durationMs>80?Math.min(3,slowFrames+1):Math.max(0,slowFrames-1);
  return {slow,rest:slow===3?Math.max(18,Math.min(48,Math.ceil(durationMs*.25))):0};
 }
+// A separate, bounded detail allowance for the actual stationary orbital Astra
+// exterior on desktop Balanced compatibility only. No quality setting or
+// source LOD is changed. Never spend the extra pixel budget while moving.
+const exteriorDetailWidth=880,exteriorDetailHeight=610,exteriorBaseWidth=760;
+const exteriorPose=c=>[c.position.x,c.position.y,c.position.z,c.quaternion.x,c.quaternion.y,c.quaternion.z,c.quaternion.w,c.fov,c.near,c.far];
+const exteriorPoseStable=(a,b)=>!!a&&a.length===10&&a.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b[i])&&(i<3?Math.abs(v-b[i])<=.000005:i<7?Math.abs(v-b[i])<=.00005:v===b[i]));
+export function stationaryExteriorSample(detail,elapsed,now){
+ if(!detail||!Number.isFinite(elapsed)||elapsed<0)return;
+ if(detail.active){detail.slow=elapsed>30?(detail.slow||0)+1:0;if(elapsed>42||detail.slow>=3){detail.active=false;detail.fast=0;detail.slow=0;detail.blockedUntil=now+5000;}return;}
+ if(now<detail.blockedUntil){detail.fast=0;return;}
+ detail.fast=elapsed<22?Math.min(12,detail.fast+1):0;if(detail.fast>=12&&now>=detail.readyAfter){detail.active=true;detail.slow=0;}
+}
 export class RenderStage extends Base{
  // In-memory continuation hint only from a completed Balanced software
  // frame; never retain renderer/scene/context, adaptive timing, or settings.
@@ -45,7 +57,21 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;this.resumeCompatibilityHint=null;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;super.destroy();}
+ syncStationaryExterior(scene,camera,now){
+  const prev=this.cpuExteriorDetail;
+  const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
+  if(this.renderer||this.quality!=='balanced'||!this.ctx?.getImageData||!this.ctx?.putImageData||scene?.userData?.stationaryAstraExterior!==true||scene.userData.sky?.vacuum!==true||scene.userData.interiorActive||this.cpuWidth<exteriorBaseWidth)return clear();
+  const rect=this.host.getBoundingClientRect(),viewportW=Math.max(1,Math.floor(rect.width)),viewportH=Math.max(1,Math.floor(rect.height));
+  if(viewportW<1000||viewportH<640||viewportW*530<viewportH*exteriorBaseWidth)return clear();
+  const pose=exteriorPose(camera);
+  if(!pose.every(Number.isFinite))return clear();
+  if(!prev||prev.scene!==scene||prev.viewportW!==viewportW||prev.viewportH!==viewportH||!exteriorPoseStable(prev.pose,pose)){
+   if(prev?.active)this.lastAdapt=now;delete this.host.dataset.cpuExteriorDetail;
+   this.cpuExteriorDetail={scene,pose,viewportW,viewportH,fast:0,slow:0,active:false,readyAfter:now+1000,blockedUntil:this.cpuExteriorDetailBlockedUntil||0};
+  }
+  return this.cpuExteriorDetail;
+ }
  useCompatibilityResume(heavyEligible,now){
   const hint=this.resumeCompatibilityHint;this.resumeCompatibilityHint=null;
   if(!hint||this.renderer||this.quality!=='balanced'||!this.ctx?.getImageData||!this.ctx?.putImageData||this.lastDrawAt)return false;
@@ -59,8 +85,9 @@ export class RenderStage extends Base{
  resize(){
   super.resize();if(this.renderer||!this.ctx)return;
   const high=this.quality==='high',low=this.quality==='low',maxW=high?1000:low?560:760,minW=high?600:low?360:480;
-  this.cpuWidth??=maxW;const wBudget=Math.min(maxW,Math.max(minW,this.cpuWidth));
-  const scale=Math.min(1,wBudget/this.width,(high?620:low?460:530)/this.height);
+  this.cpuWidth??=maxW;const detail=this.quality==='balanced'&&this.cpuExteriorDetail?.active&&this.width>=1000&&this.height>=640&&this.width*530>=this.height*exteriorBaseWidth;
+  const wBudget=detail?exteriorDetailWidth:Math.min(maxW,Math.max(minW,this.cpuWidth));
+  const scale=Math.min(1,wBudget/this.width,(detail?exteriorDetailHeight:high?620:low?460:530)/this.height);
   const w=Math.max(1,Math.round(this.width*scale)),h=Math.max(1,Math.round(this.height*scale));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
   this.host.dataset.cpuResolution=w+'x'+h;
  }
@@ -92,7 +119,8 @@ export class RenderStage extends Base{
   if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
   if(!this.lastDrawAt&&this.resumeCompatibilityHint)this.useCompatibilityResume(heavyEligible,now);
   if(heavyEligible&&!this.lastDrawAt&&!this.cpuWarmup){this.cpuWidth=compatibilityBounds(this.quality).min;this.cpuWarmup={frames:0,fast:0,done:false};}
-  const started=duty?performance.now():0,priorDraw=this.lastDrawAt;
+  const detail=this.syncStationaryExterior(scene,camera,now),detailWasActive=!!detail?.active;
+  const started=duty||detail?performance.now():0,priorDraw=this.lastDrawAt;
   scene?.userData?.terrainViewUpdate?.(camera);
   const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{if(this.renderer)withCabinExposure(scene,camera,()=>super.draw(scene,camera,now));else super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(duty&&this.lastDrawAt!==priorDraw){
    const finished=performance.now(),budget=compatibilityRestMs(duty.slow,finished-started);
@@ -101,7 +129,20 @@ export class RenderStage extends Base{
    if(this.cpuWarmup&&!this.cpuWarmup.done){
     const next=compatibilityWarmupBudget(this.cpuWidth,this.quality,finished-started,this.cpuWarmup);this.cpuWarmup=next;this.cpuWidth=next.width;this.lastAdapt=now;return;
    }
-  }if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
+  }
+  if(detail&&this.lastDrawAt!==priorDraw){
+   const measured=performance.now()-started;
+   stationaryExteriorSample(detail,measured,now);
+   if(detailWasActive&&!detail.active)this.cpuExteriorDetailBlockedUntil=detail.blockedUntil;
+   if(detailWasActive||detail.active){
+    this.lastAdapt=now;
+    if(detailWasActive&&this.canvas.width>exteriorBaseWidth)this.host.dataset.cpuExteriorDetail='stationary · '+this.canvas.width+'x'+this.canvas.height;
+    else delete this.host.dataset.cpuExteriorDetail;
+    return;
+   }
+   delete this.host.dataset.cpuExteriorDetail;
+  }
+  if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
   this.lastAdapt??=now;if(now-this.lastAdapt<750)return;this.lastAdapt=now;
   this.cpuWidth=compatibilityBudget(this.cpuWidth,this.quality,this.drawMs);
  }
