@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating observed Phobos moon surface visual fidelity from exact .179.
-- Last heartbeat (UTC): 2026-12-30T19:13:30.149Z
+- Status: ACTIVE — Dot .180 exact Phobos historical optical guide candidate, full native qualification underway.
+- Last heartbeat (UTC): 2026-12-30T19:20:05.572Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T19:43:30.149Z
+- Lease expires: 2026-12-30T19:50:05.572Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -842,3 +842,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T19:13:30.149Z | Dot claimed READY_FOR_HANDOVER | Main .179 c0a99abe3179d563348d0fa5ba604cd7218181c6, no .180 branch; actual Phobos arrived 42.104km near smooth pale body. Review existing original source mesh, texture mapping and renderer; only improve if genuine historical source available and registration defensible, not fabricate crater detail. Preserve game orbit/hull/assets, assess native rendering/performance and exact candidate qualification. No other AI acknowledgement, no unrelated changes. Candidate not committed.
+
+
+- 2026-12-30T19:20:05.572Z | Dot candidate .180 | Actual .179 pale Phobos was intentional neutral DLR 2014 measured shape, no optical source. USGS DLR-controlled Stooke 40ppd mosaic and NASA PDS map guide found (approximate alignment, not photometry), actual USGS/PDS downloads HTTP403; no invented/reconstructed texture or incorrect registration. Instead separate actual NASA HiRISE PIA10369 23 Mar 2008 historical fixed plate from official https://science.nasa.gov/photojournal/phobos-from-5800-kilometers-color/ and exact NASA download 1,106,815 bytes SHA256164c61d000792c38c64a02040b6c22ef135018ad251c1d835f0c80d167c04c13 3515×3474 RGB; HiRISE public-domain usage policy and JPL source credits. Full frame Lanczos 1536×1518 JPEG Q96 4:4:4 no crop/recolor/retouch, 751,614 bytes SHA256cc7fc6c1f7aef3f927a9fe5b15a7a467162205bd33009f4360cf6d19d951feb2; reproducible exact derivative verified, source color visually inspected, re-encode MAE0.77/255 PSNR46.23dB. Historical blue-green/red/near-IR, actual Stickney/grooves, not global texture or live/landing. Explicit separate demand-only fixed exhibit in existing Options guide (53 entries, original relief retained, no orbit changes); source links/credit, zoom only, no backfill, failure no substitute. Actual native fixed plate/camera at760×480 and350×420 RGB MAE3.71/4.61 on2892 components, flips ~57/74, mobile fixture fit, late-disposal/failure/retry actual guide, no registry/game-state mutation, actual original Phobos route/hull occlusion unchanged. Focused16/16, exact candidate wts-055180-phobos-hirise-observation-unqualified SHA0b4826efc3527160ca74aff2c4ad8020356b2e50 tree99b9341c1fdbdcc751d886e195bb67df63880206, 18 game-only paths remote hashes confirmed, tracked checkout exact. Full645-file native qualification underway expected1275 tests. .179 live unchanged. Next: final footers, exact qualification review, conditional release if authorized, changed public bytes and actual Options → model encyclopedia → Astronomy Phobos HiRISE select source image, zoom/reset, return to source shape and original game. No external AI acknowledgement/website changes.
