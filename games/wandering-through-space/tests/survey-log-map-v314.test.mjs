@@ -4,7 +4,7 @@ import {loadGaleHiriseSurvey} from '../src/mars-gale-hirise-source-v297.mjs';
 import {loadEberswaldeCtxSurvey} from '../src/mars-eberswalde-ctx-source-v301.mjs';
 import {surveySourceReading,appendSurveyObservation,surveyJournal} from '../src/survey-observation-state-v306.mjs';
 import {makeMission} from '../src/state-mars-v119.mjs';
-import {surveyLogMapPoints,surveyLogMapCoordinates,describeSurveyLogReference,drawSurveyLogMap} from '../src/survey-log-map-v314.mjs';
+import {surveyLogMapPoints,surveyLogMapCoordinates,describeSurveyLogReference,drawSurveyLogMap,surveyFieldDirection} from '../src/survey-log-map-v314.mjs';
 import {drawSurveyMap,surveyLayout} from '../src/planet-survey-map-raster-v172.mjs';
 const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas'),sharp=createRequire(import.meta.url)('sharp'),read=url=>readFile(new URL(url)).then(b=>new Response(b,{status:200})),textureLoader=async data=>{const {width,height}=await sharp(Buffer.from(data)).metadata();return new T.Texture({width,height});};
 const load=fn=>fn({software:true,quality:'low',fetchImpl:read,textureLoader});
@@ -32,4 +32,18 @@ test('historical source log map: exact registered horizontal projection, source/
  const dv={...v,field:high},dp=surveyLogMapPoints(dv,dense);assert.equal(dp.length,24);
  const labels=[],circles=[],dc={save(){},restore(){},beginPath(){},rect(){},clip(){},moveTo(){},lineTo(){},stroke(){},fill(){},arc(x,y,r){circles.push([x,y,r]);},setLineDash(){},measureText:s=>({width:s.length*7}),strokeText(s,x,y){labels.push({s,x,y,w:s.length*7+3,h:13});},fillText(){}};
  const dl=surveyLayout(dv,540,360);drawSurveyLogMap(dc,dl,high,{points:dp,focus:8,pair:[1,24]});assert.equal(circles.length,24);assert(labels.some(l=>l.s==='8'));assert(labels.length<24,'crowded labels must be decluttered');for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i],b=labels[j];assert(!(a.x<b.x+b.w&&a.x+a.w>b.x&&Math.abs(a.y-b.y)<13),'overlapping labels');}
+});
+
+test('field reference follows source-plane bearing and actual view yaw; not a route or waypoint',()=>{
+ const p={x:0,z:0},north={x:0,z:-25},east={x:25,z:0},south={x:0,z:25},west={x:-25,z:0};
+ for(const [target,grid,cardinal,turn] of [[north,0,'N','Ahead'],[east,90,'E','Right 90°'],[south,180,'S','Behind'],[west,270,'W','Left 90°']]){
+  const r=surveyFieldDirection(target,p,0);assert.equal(r.range,25);assert.equal(r.grid,grid);assert.equal(r.cardinal,cardinal);assert.equal(r.turn,turn);
+ }
+ assert.equal(surveyFieldDirection(east,p,-Math.PI/2).turn,'Ahead');assert.equal(surveyFieldDirection(west,p,Math.PI/2).turn,'Ahead');
+ assert.equal(surveyFieldDirection(south,p,-Math.PI/2).turn,'Right 90°');assert.equal(surveyFieldDirection(south,p,Math.PI/2).turn,'Left 90°');
+ assert.equal(surveyFieldDirection({x:1,z:-1},p,2*Math.PI).grid,45);
+ assert.equal(surveyFieldDirection({x:-.01,z:-30},p,0).grid,0);
+ assert.equal(surveyFieldDirection({x:1,z:0},p,0).range,1);
+ const near=surveyFieldDirection({x:.5,z:.5},p,Math.PI);assert.equal(near.grid,null);assert.equal(near.relative,null);assert.equal(near.turn,'Near logged point');
+ assert.equal(surveyFieldDirection(null,p,0),null);assert.equal(surveyFieldDirection(east,p,NaN),null);assert.equal(surveyFieldDirection(east,{x:NaN,z:0},0),null);
 });

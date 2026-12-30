@@ -4,7 +4,7 @@ import {surveyJournal,observationCoordinates} from './survey-observation-state-v
 import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 import {sameCtxGroundEntry} from './mars-olympus-ground-entry-v287.mjs';
 const states=new WeakMap(),mounts=new WeakMap(),finite=Number.isFinite;
-const state=v=>{let r=states.get(v);if(!r){r={field:null,journal:null,points:[],focus:null,pair:null};states.set(v,r);}return r;};
+const state=v=>{let r=states.get(v);if(!r){r={field:null,journal:null,points:[],focus:null,pair:null,fieldCue:false};states.set(v,r);}return r;};
 const viable=v=>!!(v?.active&&v.measured&&v.field?.measuredSourceValidated===true&&v.field?.geographicSourceValidated===true&&marsGroundSurveySite(v.field.siteId));
 const authorized=w=>!w?.disposed&&viable(w?.planetSurface)&&sameCtxGroundEntry(w,w.planetSurface.groundEntry,{loading:true,active:true});
 export function surveyLogMapPoints(v,m){
@@ -24,7 +24,7 @@ export function surveyLogMapPoints(v,m){
   if(row.displaySpacingM===f.displaySpacingM&&Math.round(geo.elevationM/10)*10!==row.elevationM)return [];
   return [{id:i+1,x:row.xM,z:row.zM,row}];
  });
- if(!r.points.some(p=>p.id===r.focus))r.focus=null;
+ if(!r.points.some(p=>p.id===r.focus)){r.focus=null;r.fieldCue=false;}
  if(r.pair&&!r.pair.every(id=>r.points.some(p=>p.id===id)))r.pair=null;
  return r.points;
 }
@@ -41,7 +41,7 @@ export function readSurveyMapPair(w){
 export function surveyLogMapModel(w){
  if(w?.overlay!=='map'||w.atlasBridge?.active||!authorized(w))return null;
  const v=w.planetSurface,points=surveyLogMapPoints(v,w.m),r=state(v);if(![v.position?.x,v.position?.z].every(finite))return null;
- return {points,pair:r.pair?.slice()||null,focus:r.focus,position:{x:v.position.x,z:v.position.z},displaySpacingM:v.field.displaySpacingM};
+ return {points,pair:r.pair?.slice()||null,focus:r.focus,position:{x:v.position.x,z:v.position.z},displaySpacingM:v.field.displaySpacingM,fieldCue:r.fieldCue===true};
 }
 export function surveyLogMapCoordinates(point,f,layout){
  return {x:layout.x+(point.x-f.bounds.min.x)/f.size.x*layout.w,y:layout.z+(point.z-f.bounds.min.z)/f.size.z*layout.h};
@@ -79,21 +79,46 @@ export function describeSurveyLogReference(model){
  const dx=p.x-model.position.x,dz=model.position.z-p.z;
  return base+pair+' Focus #'+p.id+': '+observationCoordinates(p.row)+' · ≈ '+Math.round(Math.hypot(dx,dz))+' m away · '+offset(dx,'E','W')+' · '+offset(dz,'N','S')+'. '+(p.row.displaySpacingM!==model.displaySpacingM?'Logged at a different displayed mesh stride; position reference only. ':'')+'Read-only, not a waypoint.';
 }
+// Approximate bearing in the registered *game* source plane: +x east,
+// -z north. Yaw follows the actual walk/look transform, not a compass sensor.
+// No bearing at sub-metre separation, where direction is unstable.
+export function surveyFieldDirection(point,position,yaw){
+ if(!point||![point.x,point.z,position?.x,position?.z,yaw].every(finite))return null;
+ const dx=point.x-position.x,north=position.z-point.z,range=Math.hypot(dx,north);
+ if(!finite(range))return null;
+ if(range<1)return {range,grid:null,cardinal:null,relative:null,turn:'Near logged point'};
+ const norm=d=>((d%360)+360)%360,bearing=norm(Math.atan2(dx,north)*180/Math.PI),relative=norm(bearing+yaw*180/Math.PI+180)-180;
+ const cardinal=['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8];
+ const a=Math.abs(relative),turn=a<=12?'Ahead':a>=168?'Behind':(relative>0?'Right ':'Left ')+Math.round(a)+'°';
+ return {range,grid:Math.round(bearing)%360,cardinal,relative,turn};
+}
+export function clearSurveyFieldReference(w,doc=globalThis.document){const cue=doc?.getElementById?.('survey-focus-cue');if(cue){if(!cue.hidden)cue.hidden=true;if(cue.textContent)cue.textContent='';}}
+export function syncSurveyFieldReference(w,doc=globalThis.document){
+ const cue=doc?.getElementById?.('survey-focus-cue'),v=w?.planetSurface,r=v&&states.get(v);
+ if(!cue)return false;
+ // Off by default; avoid source checks while no reference was requested.
+ if(!r?.fieldCue||w.overlay||!authorized(w)){clearSurveyFieldReference(w,doc);return false;}
+ const point=surveyLogMapPoints(v,w.m).find(p=>p.id===r.focus),ref=surveyFieldDirection(point,v.position,v.yaw);
+ if(!point||!ref){clearSurveyFieldReference(w,doc);return false;}
+ const text='FIELD REF #'+point.id+' · '+(ref.grid===null?'<1 m · Near logged point':'≈ '+Math.round(ref.range)+' m · '+ref.cardinal+' '+ref.grid+'° · '+ref.turn);
+ if(cue.textContent!==text)cue.textContent=text;if(cue.hidden)cue.hidden=false;return true;
+}
 export function clearSurveyLogMapUI(w,doc=globalThis.document){
- const r=mounts.get(w);if(r){r.select.removeEventListener?.('change',r.change);r.button.removeEventListener?.('click',r.open);r.panel.hidden=true;mounts.delete(w);}
+ const r=mounts.get(w);if(r){r.select.removeEventListener?.('change',r.change);r.button.removeEventListener?.('click',r.open);r.fieldButton.removeEventListener?.('click',r.toggleField);r.panel.hidden=true;mounts.delete(w);}
  const panel=doc?.getElementById?.('survey-log-map-panel');if(panel&&!panel.hidden)panel.hidden=true;
 }
 export function syncSurveyLogMapUI(w,{local=false,doc=globalThis.document}={}){
  if(!viable(w?.planetSurface)||w.overlay!=='map'||w.atlasBridge?.active){clearSurveyLogMapUI(w,doc);return false;}
  if(!local)return false;
  const model=surveyLogMapModel(w);if(!model){clearSurveyLogMapUI(w,doc);return false;}
- const panel=doc?.getElementById?.('survey-log-map-panel'),select=doc?.getElementById?.('survey-log-map-focus'),button=doc?.getElementById?.('survey-log-map-backpack'),info=doc?.getElementById?.('survey-log-map-status');if(!panel||!select||!button||!info)return false;
+ const panel=doc?.getElementById?.('survey-log-map-panel'),select=doc?.getElementById?.('survey-log-map-focus'),button=doc?.getElementById?.('survey-log-map-backpack'),info=doc?.getElementById?.('survey-log-map-status'),fieldButton=doc?.getElementById?.('survey-log-map-field');if(!panel||!select||!button||!info||!fieldButton)return false;
  let r=mounts.get(w);if(!r||r.v!==w.planetSurface){clearSurveyLogMapUI(w,doc);const v=w.planetSurface;
-  const change=()=>{const next=surveyLogMapModel(w);if(!next)return;const n=Number(select.value);state(v).focus=next.points.some(p=>p.id===n)?n:null;syncSurveyLogMapUI(w,{local:true,doc});const canvas=doc.getElementById('large-map');if(canvas)w.map?.(canvas,true);};
-  const open=()=>{if(surveyLogMapModel(w)){clearSurveyLogMapUI(w,doc);w.toggle?.('inventory');}};select.addEventListener('change',change);button.addEventListener('click',open);r={v,panel,select,button,change,open,points:null};mounts.set(w,r);
+  const change=()=>{const next=surveyLogMapModel(w);if(!next)return;const n=Number(select.value);const r=state(v);r.focus=next.points.some(p=>p.id===n)?n:null;if(r.focus===null)r.fieldCue=false;syncSurveyLogMapUI(w,{local:true,doc});const canvas=doc.getElementById('large-map');if(canvas)w.map?.(canvas,true);};
+  const open=()=>{if(surveyLogMapModel(w)){clearSurveyLogMapUI(w,doc);w.toggle?.('inventory');}};const toggleField=()=>{const next=surveyLogMapModel(w);if(!next?.points.some(p=>p.id===next.focus))return;state(v).fieldCue=!state(v).fieldCue;syncSurveyLogMapUI(w,{local:true,doc});};select.addEventListener('change',change);button.addEventListener('click',open);fieldButton.addEventListener('click',toggleField);r={v,panel,select,button,fieldButton,change,open,toggleField,points:null};mounts.set(w,r);
  }
  if(r.points!==model.points){const opt=(value,text)=>{const o=doc.createElement('option');o.value=String(value);o.textContent=text;return o;};select.replaceChildren(opt('', 'All logged points'),...model.points.map(p=>opt(p.id,'#'+p.id+' · '+observationCoordinates(p.row))));r.points=model.points;}
  const value=model.focus===null?'':String(model.focus);if(select.value!==value)select.value=value;if(select.disabled!==!model.points.length)select.disabled=!model.points.length;if(panel.hidden)panel.hidden=false;
- const text=describeSurveyLogReference(model);if(info.textContent!==text)info.textContent=text;
+ const available=model.focus!==null,enabled=available&&model.fieldCue;if(fieldButton.disabled!==!available)fieldButton.disabled=!available;if(fieldButton.getAttribute('aria-pressed')!==String(enabled))fieldButton.setAttribute('aria-pressed',String(enabled));const fieldText=enabled?'Hide field reference':'Show field reference';if(fieldButton.textContent!==fieldText)fieldButton.textContent=fieldText;
+ const text=describeSurveyLogReference(model)+(available?' Optional field reference: approximate range and source-grid direction while walking; no route or waypoint.':'');if(info.textContent!==text)info.textContent=text;
  return true;
 }
