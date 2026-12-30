@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .175 live exact and verified; available for next source-science task.
-- Last heartbeat (UTC): 2026-12-30T08:04:20.151Z
+- Status: ACTIVE — Dot .176 candidate: optional field reference cue for focused historical survey observation.
+- Last heartbeat (UTC): 2026-12-30T08:13:35.269Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T08:04:20.151Z
+- Lease expires: 2026-12-30T08:43:35.269Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -657,3 +657,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T08:04:20.151Z | Dot scheduled continuation | - Current exact owner-authorized .175 LIVE main `2ae5613b966907e49b1d961bfce05638486b36d6` tree e897b3e3cdd7415fbc809c650834d425d9991af3; all643 native/QA files1271/1271, zero failures/skips/cancelled, Pages52707714633 success, eight changed public runtime/docs HTTP200 exact SHA256. Actual live fresh original Mars story → historical Gale HiRISE scene, first scanner log at 4.6000°S, second 12s W later at 4.5996°S (26m source-plane chord, original beacon24.2m). Reverse Backpack #2A→#1B retains 26m and four measured mesh estimates. Actual expanded map visibly shows two amber labels and dashed chord on historical relief, original player white/beacon silver on top, focus #1 shows 26m S / 0m E/W, read-only; map→Backpack preserves reverse selection and profile, re-open map preserves focus, actual Celestial hides local overlay then Local restores pair and focus. Clock25s and same coordinates/vitals while paused map/Backpack. Actual 12s S and E restored exact original parked scene4.6000°S /137.4000°E; normal map source log hidden, two archived observations still compare26m but no active profile. Ordinary new Astra bridge, E original cockpit three illuminated displays and textured Mars, X exterior at0km/s and original hull, pause/reload0 saves. No captured game-source warning/error (extension metadata separate); no save/settings writes. Native touch and source guards passed, physical handset FPS not certified. [Play .175](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.175&check=0802). Clean release branch wts-055175-clean-release-candidate identical to main; conditional nonforce fast-forward succeeded on expected .174, no direct source commits/handower merge. READY_FOR_HANDOVER. Next prioritize actual registered source exploration depth: consider a clear, optional read-only focused survey observation bearing/range on active source HUD to revisit actual logged records, separate from mission return beacons/waypoints and never a route/autopilot, or identify a more consequential verified defect. Preserve original gameplay/save/assets, native touch, measured source only. No external AI acknowledgment, unrelated website or paid work.
+
+
+- 2026-12-30T08:13:35.269Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after exact current main .175 2ae5613b966907e49b1d961bfce05638486b36d6 and no .176 candidate branch found. Investigate optional map-enabled field observation compass/range (read-only, same actual source only), no route/waypoint/autopilot or changes to crew, return anchor, original gameplay. Journal capacity stops at 24 and preserves records; no FIFO. External AI not yet acknowledged.
