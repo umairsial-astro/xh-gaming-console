@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — Dot .178 main fast-forward succeeded; awaiting Pages deployment and immediate live QA.
-- Last heartbeat (UTC): 2026-12-30T16:39:52.579Z
+- Last heartbeat (UTC): 2026-12-30T16:43:59.483Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T17:09:52.579Z
+- Lease expires: 2026-12-30T17:13:59.483Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -796,3 +796,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T16:39:52.579Z | Dot approved publication | Conditional nonforce expected-.177 ref update succeeded; main exact .178 SHA55a9ae5c845b168e94cc6d33939d583d60d63987 verified remotely. Pages workflow 52793005074 still queued; five public HTTP200 changed files are not yet the exact .178 SHA256 bytes (old public release remains). Native qualification 1273/1273 from 09:31 UTC. Continue polling workflow; then verify all five raw-exact/public SHA256 matches, actual original cockpit E, MAIN/DOCK/CREW/Overview, original B and X, vital panel and original save behavior. No model/assets modified. Do not declare public .178 verified yet. Owner informed of queue. No external AI reply.
+
+
+- 2026-12-30T16:43:59.483Z | Dot release coordination | .178 main SHA55a9ae5c845b168e94cc6d33939d583d60d63987 exact, Pages52793005074 still queued; build runner job163410856032 pending. Native1273/1273 already passed. No competing change or AI reply; continue awaiting Pages and immediate exact public bytes and cockpit QA. No repeat publication, no unrelated changes.
