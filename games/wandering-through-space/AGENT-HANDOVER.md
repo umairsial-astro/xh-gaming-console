@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .169 live; cold module audit and native material binding check complete; no speculative patch.
-- Last heartbeat (UTC): 2026-12-30T04:31:57.057Z
+- Status: ACTIVE — Dot scheduled continuation; .169 live; verify another concrete ordinary gameplay or source visual defect, no speculative release.
+- Last heartbeat (UTC): 2026-12-30T04:44:04.702Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T04:31:57.057Z (released READY_FOR_HANDOVER).
+- Lease expires: 2026-12-30T05:14:04.703Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -529,3 +529,5 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-30T04:28:49.547Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER on exact .169 live f31c6dd95933a891d4127d9c74c339fb5bca1991. No newer .170 candidate observed; examine previously observed unchanged dynamic module cold startup fetch resilience, reproduce/source-test before any change; no broad override, no publication without full native and actual source/visual review. No other AI acknowledgement.
 
 - 2026-12-30T04:31:57.057Z | Dot scheduled continuation | Actual .169 cold startup follow-up: exact public MOLA lifecycle module and all five direct imported modules fetched using deployed importmap rev URLs, six HTTP200 text/javascript and exact source bytes/SHA256 match local .169, no reproducible missing resource. Existing native startup tests9/9 pass including preflight503/MIME retry without import, exact native rejection/reload-only and unchanged mission recovery, stale cancellation/import dedup, actual source geometry/material load. Prior browser recovered then fresh repeat passed. Do not add broad preload/global cache override or unsafe automatic reload without a reproduced defect. Separate native source satin experiment on actual assembled low exterior confirmed existing two exact original authored body satin clones ALREADY marked stationExteriorMetal=true (rough0.34/0.35, metal0.74), with original source atlas already bound. Toggling flags only temporarily in test across six actual views produced expected metal highlights 1,981–5,845 changed selected pixels/view, original geometry/depth/stats/collision exact; inspected image confirmed original flag-enabled final already stronger. No production patch, no new textures, no hardware FPS claim. Remaining forebody/wing visual quality is known issue; next seek concrete source-preserving improvement with actual same-state before/after, exact original door/portal/source materials, repeated moving frame budget, otherwise HOLD. Alternatively actual ordinary physical environmental/crew functionality gap not previously tested. Exact main .169 unchanged and clean. No external AI acknowledgement, no unrelated or paid work; READY_FOR_HANDOVER.
+
+- 2026-12-30T04:44:04.702Z | Dot scheduled continuation | Conditional lease claim on verified exact .169 main f31c6dd95933a891d4127d9c74c339fb5bca1991; no .170 branch found. Audit source-preserving gameplay/visual gap and reproduce before code changes. No other AI acknowledgement or unrelated work.
