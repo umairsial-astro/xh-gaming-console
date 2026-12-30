@@ -19,6 +19,16 @@ export function coursePaceLabel({speed=0,warp=1,valid=true}={}){
  if(!valid)return 'PACE · INVALID INPUT';
  return speed>0&&warp===1?'GAME-SCALE '+speed.toLocaleString('en')+' KM/S':speed>0?'DEMO '+speed.toLocaleString('en')+' KM/S ×'+warp.toLocaleString('en'):'DEMO AUTO ×'+warp.toLocaleString('en');
 }
+// A pace value belongs to either an engaged course, a proposed course or
+// retained settings from earlier motion. A fresh station has no active course.
+// Do not change the saved legacy speed/warp or arrival history.
+export function courseDisplayPaceLabel(f,selectedId,plan){
+ const label=coursePaceLabel(plan);
+ if(f?.route&&f.target===selectedId)return label;
+ if(f?.lock===selectedId&&f.target===selectedId)
+  return f.coveredKm>0?'STORED '+label:'NO ACTIVE COURSE';
+ return 'DRAFT '+label;
+}
 export function arrivalOffset(position,p,radiusKm,altitudeKm=null){
  const d=distance(position,p),r=altitudeKm==null?3.8*radiusKm:radiusKm+altitudeKm;
  return d?p.map((v,i)=>(position[i]-v)*r/d):[0,0,r];

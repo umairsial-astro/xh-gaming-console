@@ -60,11 +60,14 @@ console.log('PASS actual selected NAV change and frame callbacks for 20 Uranian 
 {
  const mission={celestialReference:{mode:DATED_OUTER_MOONS_SNAPSHOT,epochMs:epoch}},f=createGameNavigation(mission,body('mars'),startFlight,epoch);mission.astraNavigation=f;
  const close=openNavigation({mission,worldOwned:true,onClose(){}});shadow.getElementById('calculator').open=true;
- const before=JSON.stringify(f),sel=shadow.getElementById('target');sel.value='phobos';sel.onchange();shadow.getElementById('speed').value='100';nextFrame(performance.now()+20);
+ const before=JSON.stringify(f),sel=shadow.getElementById('target');
+ assert.match(shadow.getElementById('summary').textContent,/NO ACTIVE COURSE/);
+ assert.doesNotMatch(shadow.getElementById('summary').textContent,/DEMO AUTO/);
+ assert.equal(JSON.stringify(f),before);sel.value='phobos';sel.onchange();shadow.getElementById('speed').value='100';nextFrame(performance.now()+20);
  const summary=()=>shadow.getElementById('summary').textContent,calc=()=>shadow.getElementById('measurements').textContent,aria=()=>shadow.getElementById('course').attrs.get('aria-label');
- assert.match(summary(),/^Direct ETA estimate/);assert.match(summary(),/Direct to go/);assert.match(summary(),/Game obstacle detours not included/);assert.match(calc(),/direct estimate excludes game obstacle detours/);assert.match(aria(),/Direct proposed leg/);assert.equal(JSON.stringify(f),before);
+ assert.match(summary(),/^Direct ETA estimate/);assert.match(summary(),/DRAFT GAME-SCALE 100 KM\/S/);assert.match(summary(),/Direct to go/);assert.match(summary(),/Game obstacle detours not included/);assert.match(calc(),/direct estimate excludes game obstacle detours/);assert.match(aria(),/Direct proposed leg/);assert.equal(JSON.stringify(f),before);
  assert(engage(f,body('phobos'),gameBodyCenter(f,'phobos'),{pace:'scale',speed:100}));for(let i=0;i<10;i++)step(f,.1,id=>gameBodyCenter(f,id),new Set());assert(f.coveredKm>0);
- const active=JSON.stringify(f);nextFrame(performance.now()+20);assert.equal(JSON.stringify(f),active);assert.match(summary(),/^ETA /);assert.doesNotMatch(summary(),/Game obstacle detours not included/);assert.match(calc(),/planned route ETA shown separately/);assert.match(aria(),/projected path/);
+ const active=JSON.stringify(f);nextFrame(performance.now()+20);assert.equal(JSON.stringify(f),active);assert.match(summary(),/^ETA /);assert.match(summary(),/GAME-SCALE 100 KM\/S/);assert.doesNotMatch(summary(),/DRAFT/);assert.doesNotMatch(summary(),/Game obstacle detours not included/);assert.match(calc(),/planned route ETA shown separately/);assert.match(aria(),/projected path/);
  const covered=f.coveredKm,track=JSON.stringify(f.track);release(f);const cancelled=JSON.stringify(f);nextFrame(performance.now()+20);assert.equal(JSON.stringify(f),cancelled);assert.equal(f.coveredKm,covered);assert.equal(JSON.stringify(f.track),track);
  assert.match(summary(),/^Direct ETA estimate/);assert.match(summary(),/Game obstacle detours not included/);assert.match(summary(),/Flown/);assert.match(aria(),/Recorded path in cyan and direct proposed leg/);assert.match(calc(),/direct estimate excludes game obstacle detours/);close();
  console.log('PASS actual Phobos direct-preview, engaged route, same-target cancellation and previous flown history without state mutation.');

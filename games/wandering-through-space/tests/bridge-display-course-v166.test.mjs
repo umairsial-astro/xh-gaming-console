@@ -24,8 +24,13 @@ test('physical MAIN retains destination, track, flown distance and zero ETA thro
   const lookup=id=>BODIES.find(b=>b.id===id),get=id=>positionKm(id,Date.UTC(2026,11,27));
   const m=initializeAstraStart({...makeMission(),pendingAstraStart:true});
   const f=m.astraNavigation=startFlight(lookup('mars'),get('mars'));
-  engage(f,lookup('earth'),get('earth'),{speed:10000,warp:100});
   const d=deck(),main=d.userData.bridgeConsole.screens.MAIN.ctx;
+  const fresh=JSON.stringify(m);
+  updateAstraBridgeConsole(d,m);
+  assert.match(main.text.join('\n'),/MARS.*ETA 0s/);
+  assert.match(main.text.join('\n'),/STATION KEEPING.*NO ACTIVE COURSE/);
+  assert.doesNotMatch(main.text.join('\n'),/DEMO AUTO/);assert.equal(JSON.stringify(m),fresh);
+  engage(f,lookup('earth'),get('earth'),{speed:10000,warp:100});
   updateAstraBridgeConsole(d,m);
   assert.match(main.text.join('\n'),/NAV 01 · E \/ LEGACY APPROX/);
   assert.match(main.text.join('\n'),/EARTH.*ETA/);
@@ -34,7 +39,7 @@ test('physical MAIN retains destination, track, flown distance and zero ETA thro
   updateAstraBridgeConsole(d,m);
   const arrival=main.text.join('\n'),flown='FLOWN '+Number(f.coveredKm).toLocaleString('en-US',{maximumFractionDigits:3})+' KM';
   assert.match(arrival,/EARTH.*ETA 0s/);assert.ok(arrival.includes(flown));
-  assert.match(arrival,/STATION KEEPING.*DEMO 10,000 KM\/S ×100/);assert.ok(main.images>=2,'arrival retains the plotted track');
+  assert.match(arrival,/STATION KEEPING.*STORED DEMO 10,000 KM\/S ×100/);assert.ok(main.images>=2,'arrival retains the plotted track');
   const rendered=main.images;
   updateAstraBridgeConsole(d,m);assert.equal(main.images,rendered,'identical hold does not redraw');
   const saved=new Map(),storage={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)};
@@ -43,7 +48,7 @@ test('physical MAIN retains destination, track, flown distance and zero ETA thro
   updateAstraBridgeConsole(restoredDeck,resumed);
   const restored=restoredDeck.userData.bridgeConsole.screens.MAIN.ctx;
   assert.match(restored.text.join('\n'),/EARTH.*ETA 0s/);
-  assert.match(restored.text.join('\n'),/STATION KEEPING.*DEMO 10,000 KM\/S ×100/);
+  assert.match(restored.text.join('\n'),/STATION KEEPING.*STORED DEMO 10,000 KM\/S ×100/);
   assert.ok(restored.text.some(line=>line.includes(flown)));assert.equal(restored.images,1);
   assert.deepEqual(resumed.astraNavigation.track,f.track);
   resumed.astraNavigation.phase='Clearance hold';resumed.astraNavigation.coveredKm+=7;

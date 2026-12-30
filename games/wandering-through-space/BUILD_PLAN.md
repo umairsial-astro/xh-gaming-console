@@ -1292,3 +1292,7 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.178 — accessible native cockpit display inspection
 - [x] Actual public .177 pilot cockpit had no visible selector/return despite working B main inspection, and focusing removed visible life support. Existing painted console details do not pick the actual physical display. Offer a compact, keyboard/touch useable native select for the three original mounted displays, Overview return, preserve B and pointer ray path.
 - [x] Existing actual camera aim only; valid mounted visible source screen guard, sync on view/overlay/leave/pause, no vehicle control or mission/save mutation. Real life-support and warning HUD remains visible; no altered source art or duplicate telemetry screens.
+
+### 0.10.55.179 — flight-pace context at station keeping
+- [x] Actual public .178 fresh manual Astra at 0 game km/s showed STATION KEEPING / DEMO AUTO ×1 on the physical display and DEMO AUTO ×1 on the flight computer despite the explicit 1× draft. This was the stored initial legacy settings, not an active course.
+- [x] Both actual displays identify fresh station keeping as No active course, completed retained settings as Stored and unengaged destination estimates as Draft; engaged course label remains exact. Rendering only; preserve legacy speed/warp, saved course/track, actual movement, game ETA and ownership.

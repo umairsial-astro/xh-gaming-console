@@ -5,7 +5,7 @@ import {webbIceGiantReference,webbImageUrl} from './ice-giant-webb-v179.mjs';
 import {createGameNavigation,gameBodyCenter,gameCelestialSource} from './game-celestial-reference-v177.mjs';
 import {arrivedSurveyBody,surveyPanelState,registeredSurveyInfo,selectedCoursePresentation} from './planet-survey-authorization-v171.mjs';
 import {loadPlanetModule,PLANET_ASSET_IDS} from './planetary-assets-v168.mjs';
-import {flightPlan,etaLabel,drawTrajectory,settings,DEFAULT_GAME_SPEED_KMS,coursePaceLabel} from './flight-plan-v166.mjs';
+import {flightPlan,etaLabel,drawTrajectory,settings,DEFAULT_GAME_SPEED_KMS,courseDisplayPaceLabel} from './flight-plan-v166.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {BODIES,makeGlobe} from './cosmos-v160.mjs';
 import {validFlight,startFlight,step,engage,release,contacts,point,heading} from './navigation-flight-v160.mjs';
@@ -234,7 +234,7 @@ export function openNavigation({mission,onClose,pilot,onSurface,onOvdaObservatio
   drawTrajectory(plot,plan);
   $('course').setAttribute('aria-label',preview?'Direct proposed leg in gold from current ship position; game obstacle detours not included; previous course history excluded':directEstimate?'Recorded path in cyan and direct proposed leg in gold; game obstacle detours not included':'Recorded path in cyan and projected path in gold');
   $('plotTitle').textContent=(target.value===f.target?(f.route?'Course · ':f.lock?'Station · ':'Preview · '):'Preview · ')+selected.body.name;
-  $('summary').textContent=(directEstimate?'Direct ETA estimate ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+coursePaceLabel(plan)+'\n'+(directEstimate?'Direct to go  ':'To go  ')+dist(plan.remainingKm)+'\n'+(directEstimate?'Game obstacle detours not included.\n':'')+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
+  $('summary').textContent=(directEstimate?'Direct ETA estimate ':'ETA ')+etaLabel(plan.etaSeconds)+'\n'+courseDisplayPaceLabel(f,selected.body.id,plan)+'\n'+(directEstimate?'Direct to go  ':'To go  ')+dist(plan.remainingKm)+'\n'+(directEstimate?'Game obstacle detours not included.\n':'')+(preview?'Preview not engaged':'Flown  '+dist(plan.coveredKm));
   if($('calculator').open){const lines=gameMeasurementLines(gameFlightMeasurements(f,selected.body,get(selected.body.id),plan),{etaLabel,directEstimate}).join('\n');if($('measurements').textContent!==lines)$('measurements').textContent=lines;}
   syncSurvey();refreshCeres();
   $('state').textContent=f.phase==='Clearance hold'

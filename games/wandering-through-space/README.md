@@ -1252,3 +1252,6 @@ In a verified Mars historical survey chapter, open the expanded local map and se
 
 #### 0.10.55.178 — physical cockpit display selector
 When piloting Astra in first person, the **Cockpit display** selector is available only when real mounted instrument screens are ready. Choose Main navigation, Dock systems or Crew status to aim the existing camera at that actual live source screen. Choose Overview to return immediately. The original B shortcut and physical display picking still work, and ordinary look/map/pause/ownership changes reset inspection as before. Life-support and warning displays remain visible while inspecting; this is camera-only, not an autopilot, new panel or mission-state change.
+
+#### 0.10.55.179 — distinguish current and stored game pace
+In the original physical MAIN cockpit display and flight computer, a fresh stationary mission says **No active course**, rather than suggesting legacy demo Auto is running. While a real game course is engaged, its actual configured pace remains unchanged. The retained settings after earlier motion are explicitly labeled Stored; unengaged destination estimates are labeled Draft. The selected destination, game-frame speed, actual traveled distance, ETA, plotted tracks and original save data are unchanged.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {startFlight,engage,step,validFlight} from '../src/navigation-flight-v160.mjs';
-import {flightPlan,etaLabel,drawTrajectory,recordMotion} from '../src/flight-plan-v166.mjs';
+import {flightPlan,etaLabel,drawTrajectory,recordMotion,courseDisplayPaceLabel} from '../src/flight-plan-v166.mjs';
 import {positionKm,BODIES} from '../src/cosmos-data-v160.mjs';
 
 const get=id=>positionKm(id,Date.UTC(2026,11,27));
@@ -113,4 +113,16 @@ test('chart keeps bounded samples and renders a flat or bent track with finite c
  assert.equal(etaLabel(30.7),'31s');
  assert.equal(etaLabel(3600),'1h 0m');
  assert.equal(etaLabel(31557600),'1 yr');
+});
+
+test('display pace distinguishes a fresh stationary game, active route, unengaged draft and retained settings without mutating flight',()=>{
+ const f=start(),show=(b,options={pace:'scale',speed:300})=>courseDisplayPaceLabel(f,b.id,flightPlan(f,b,get(b.id),options));
+ const startBefore=JSON.stringify(f);
+ assert.equal(show(mars),'NO ACTIVE COURSE');assert.equal(show(earth),'DRAFT GAME-SCALE 300 KM/S');assert.equal(JSON.stringify(f),startBefore);
+ assert(engage(f,earth,get('earth'),{pace:'demo',speed:0,warp:20}));
+ const routeBefore=JSON.stringify(f);assert.equal(show(earth),'DEMO AUTO ×20');assert.equal(show(mars),'DRAFT GAME-SCALE 300 KM/S');assert.equal(JSON.stringify(f),routeBefore);
+ for(let i=0;i<1000&&f.route;i++)step(f,.2,get,idle);
+ assert.equal(f.lock,earth.id);assert(f.coveredKm>0);const heldBefore=JSON.stringify(f);
+ assert.equal(show(earth),'STORED DEMO AUTO ×20');assert.equal(show(mars),'DRAFT GAME-SCALE 300 KM/S');assert.equal(JSON.stringify(f),heldBefore);
+ delete f.lock;f.phase='Manual';const manualBefore=JSON.stringify(f);assert.equal(show(earth),'DRAFT GAME-SCALE 300 KM/S');assert.equal(JSON.stringify(f),manualBefore);
 });
