@@ -1,0 +1,8 @@
+	--> Setting number of processing threads to: 4
+	Found input nodata value for DEM: -32767
+Max difference:       113.368 meters
+Min difference:       -118.041 meters
+Mean difference:      -10.8774 meters
+StdDev of difference: 31.7459 meters
+Median difference:    -9.24454 meters
+Writing difference file: aligned/G11_022502_1705_XN_09S096W__G11_022436_1705_XN_09S096W-QuadAligned_FINAL_geodiff-diff.csv
