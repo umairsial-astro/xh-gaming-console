@@ -94,7 +94,7 @@ function frameStationSourceCamera(root,camera,az,el,{source,original},inspection
  const visibleNeed=need,wing=source.getObjectByName(WING_ART);if(wing)for(const name of [WING_LIGHT+' port',WING_LIGHT+' starboard']){const lamp=wing.getObjectByName(name);if(lamp)for(const x of [-26,0])for(const y of [-4.3,4.3])for(const z of [-4.3,4.3]){p.set(x,y,z).applyMatrix4(lamp.matrixWorld);expand(p);}}
  if(fitInspection){
   const old=inspection.distance,valid=Number.isFinite(old)&&old>0&&old<2000*scale;
-  const start=valid?old:need,dt=clamp(Number(inspection.dt)||0,0,.05);
+  const dt=clamp(Number(inspection.dt)||0,0,.05);
   // Start and resume from the existing radius. Retain a safe larger
   // radius while contracting gently; expand only as actual visible art
   // requires. Orbit orientation/aim and gameplay are never altered.
@@ -102,6 +102,12 @@ function frameStationSourceCamera(root,camera,az,el,{source,original},inspection
   // envelope so the first visible card does not force a sudden zoom-out.
   // Never exceed the original full reserve merely to add this buffer.
   const target=Math.min(need,visibleNeed+6*scale);
+  // An explicit named angle is a discrete camera selection. Start it at
+  // the same audited visible envelope target rather than showing needless
+  // unused light reserve before slowly contracting. Free drag/resume and
+  // every legacy camera caller retain their existing framing behaviour.
+  const snap=inspection.snap===true;if(snap)delete inspection.snap;
+  const start=snap?target:valid?old:need;
   // A resumed free orbit keeps its exact framing until the next
   // explicit drag (world input clears the hold) or a visible effect.
   // Always expand if the actual viewport/art requires a safe fit.

@@ -47,6 +47,35 @@ function aimExterior(q,look,id){
 const orbitVector=(a,e)=>new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e));
 const orbitAngles=v=>({yaw:Math.atan2(v.x,v.z),elevation:Math.asin(T.MathUtils.clamp(v.y,-1,1))});
 const clampElevation=e=>T.MathUtils.clamp(e,-1.45,1.45);
+// Source-local angles only: +X is the actual authored forward shroud, -X
+// rear docking/stern, -Z port and +Z starboard. Avoid pole singularities.
+export const ASTRA_INSPECTION_VIEWS=Object.freeze([
+ Object.freeze({id:'forward-quarter',label:'Forward quarter · nose & wings',yaw:Math.PI*.34,elevation:.42}),
+ Object.freeze({id:'aft-quarter',label:'Aft quarter · dock & lights',yaw:-Math.PI*.34,elevation:.36}),
+ Object.freeze({id:'port',label:'Port side',yaw:Math.PI,elevation:.16}),
+ Object.freeze({id:'starboard',label:'Starboard side',yaw:0,elevation:.16}),
+ Object.freeze({id:'overhead',label:'Overhead · upper hull',yaw:Math.PI*.25,elevation:1.25}),
+ Object.freeze({id:'underside',label:'Underside · lower hull',yaw:Math.PI*.25,elevation:-1.16})
+]);
+export function canStationInspection(world){
+ return !!(!world?.disposed&&!world?.root?.hidden&&!globalThis.document?.hidden&&(!world?.overlay||world.overlay==='navigation')&&!world?.m?.astraGroundChapter&&!world?.planetSurface?.active&&!world?.crewDeck?.active&&
+  world?.m?.astraFlight?.active&&world?.activeAstra?.()&&world._carrierView?.deck&&world._astraPilotVisual?.root);
+}
+export function frameStationInspection(world,id){
+ const view=ASTRA_INSPECTION_VIEWS.find(v=>v.id===id);
+ if(!view||!canStationInspection(world)||world.overlay||!world.settings)return null;
+ // Existing legitimate visible-source demand gate; do not mutate the view
+ // or route while the original docked craft source is still loading.
+ if(world.requireDeferredHoverSource&&!world.requireDeferredHoverSource('exterior inspection'))return null;
+ const q=world.m.astraFlight;
+ q.cameraYaw=view.yaw;q.cameraElevation=view.elevation;
+ world.settings.camera='third-person';world._stationViewTarget=null;world._stationLocalViewId=null;
+ world._stationExteriorTracking=false;world._stationExteriorMode='orbit';world._stationCameraRelative=true;
+ // A selected angle is a new explicit inspection. Fit that true native
+ // envelope at its current orientation instead of retaining a prior radius.
+ world._stationInspectionFrame={distance:null,snap:true};
+ return {id:view.id,label:view.label,yaw:view.yaw,elevation:view.elevation};
+}
 export function releaseStationExteriorTracking(world){
  if(world?.settings?.camera!=='third-person')return false;
  const q=world.m?.astraFlight,root=world._astraPilotVisual?.root;

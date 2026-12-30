@@ -55,8 +55,11 @@ assert.equal(m.vehicleControl.owner,'astra-walk');assert.equal($('mobile-landsca
 
 
 const {frameAstraExteriorCamera}=await import('../src/astra-stern-visual-v154.mjs');
-const {stationExteriorOrbitAngles,faceStationTarget}=await import('../src/astra-target-view-v190.mjs');
+const {stationExteriorOrbitAngles,faceStationTarget,ASTRA_INSPECTION_VIEWS,frameStationInspection}=await import('../src/astra-target-view-v190.mjs');
 w.requireDeferredHoverSource('camera view');await wait(()=>w._carrierView?.hover);w.cameraFrame();w.updateHUD();tap('world-interact');assert.equal(m.vehicleControl.owner,'astra-pilot');w.cameraFrame();tap('mobile-view-control');w.cameraFrame();assert.equal(w.settings.camera,'third-person');
+// New action is reachable via the existing mobile rail, not another overlay
+// listener. Assert the actual button dispatches the real flight-desk entry.
+w.updateHUD();const inspect=$('astra-inspection-open');assert(!inspect.hidden&&inspect.parentElement===$('mobile-command-actions'));const originalMobile=root.dataset.mobileLandscape;root.dataset.mobileLandscape='false';w.syncMobileCommands();assert.equal(inspect.parentElement,$('flight-telemetry'));root.dataset.mobileLandscape=originalMobile;w.syncMobileCommands();assert.equal(inspect.parentElement,$('mobile-command-actions'));const realOpen=w.openFlightDesk;let opened=null;w.openFlightDesk=options=>{opened=options;};tap('astra-inspection-open');assert.deepEqual(opened,{inspection:true});w.openFlightDesk=realOpen;
 let rec=w._astraPilotVisual;assert(rec.groups.find(g=>g.id==='docked-hovercar').o.visible&&rec.groups.find(g=>g.id==='docked-surveyor').o.visible);
 const invariant=()=>JSON.stringify({flight:m.astraFlight.positionM,velocity:m.astraFlight.velocityGameMps,owner:m.vehicleControl,energy:m.astraFlight.energyPercent,elapsed:m.elapsedSimulationSeconds,nav:m.astraNavigation.position,navVel:m.astraNavigation.velocity});
 const beforeState=invariant();let t=0;const camFrame=(input={})=>{w.frameDt=1/60;w.cameraFrame(t+=1000/60,input);};
@@ -79,8 +82,14 @@ const stable=invariant();const legacyAfter=getLegacy();assert(Math.abs(legacyAft
 // progressing game time: this is a camera presentation-only check.
 const releaseLight=hold('Space');assert(w.input().jump);for(let i=0;i<90;i++){camFrame(w.input());if(i%15===0)fit();}releaseLight();assert(!w.input().jump);assert(rec.stern.group.visible);const activeRadius=w._stationInspectionFrame.distance;assert(activeRadius>=radiusBefore);
 for(let i=0;i<180;i++){camFrame();if(i%30===0)fit();}assert(!rec.stern.group.visible);assert(w._stationInspectionFrame.distance<=activeRadius);assert.equal(invariant(),stable);assert.deepEqual(mem,initialBytes);
+// Six explicit preset camera views on the same actual native source in
+// the mobile landscape world. Every fitted angle preserves the same full
+// gameplay invariant and original slot bytes, including underside.
+const selectedAngles=new Set(),presetBase=invariant();
+for(const view of ASTRA_INSPECTION_VIEWS){const selection=frameStationInspection(w,view.id);assert.equal(selection.id,view.id);assert.equal(m.astraFlight.cameraYaw,view.yaw);assert.equal(m.astraFlight.cameraElevation,view.elevation);assert.equal(w._stationExteriorMode,'orbit');assert.equal(w._stationCameraRelative,true);assert.deepEqual(w._stationInspectionFrame,{distance:null,snap:true});camFrame();fit();assert(w._stationInspectionFrame.distance>0);assert.equal(w._stationInspectionFrame.snap,undefined);selectedAngles.add(w.camera.position.toArray().map(v=>v.toFixed(5)).join(','));assert.equal(invariant(),presetBase);assert.deepEqual(mem,initialBytes);}
+assert.equal(selectedAngles.size,ASTRA_INSPECTION_VIEWS.length);
 assert(faceStationTarget(w,Date.now(),'mars'));camFrame();assert.equal(w._stationExteriorMode,'target');assert.equal(w._stationInspectionFrame,undefined);
 w.look(2,0);camFrame();assert(w._stationInspectionFrame);w.settings.reducedMotion=true;camFrame();assert.equal(w._stationInspectionFrame,undefined);w.settings.reducedMotion=false;
-tap('mobile-view-control');camFrame();assert.equal(w.settings.camera,'first-person');assert.equal(w._stationInspectionFrame,undefined);assert.deepEqual(mem,initialBytes);
+tap('mobile-view-control');camFrame();assert.equal(w.settings.camera,'first-person');assert.equal(w._stationInspectionFrame,undefined);assert($('astra-inspection-open').hidden);assert.deepEqual(mem,initialBytes);
 console.log('actual source-ready mobile menu E/X/drag/camera target/reduced motion/FPP and pause-resume',W,H,'legacy/idle',legacy,idle,'visible art max projection',maxProjection,'full source, slot bytes preserved');
 tap('world-pause');process.exit(0);
