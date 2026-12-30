@@ -4,8 +4,8 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .170 exact candidate full native qualification complete; controlled game-only release verification next.
-- Last heartbeat (UTC): 2026-12-30T05:02:52.968Z
+- Status: ACTIVE — Dot .170 main exact; awaiting GitHub Pages live and browser verification.
+- Last heartbeat (UTC): 2026-12-30T05:03:19.861Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
 - Lease expires: 2026-12-30T05:32:52.968Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
@@ -540,3 +540,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T05:02:52.968Z | Dot scheduled continuation | Exact .170 candidate bf337aab8f8610b4f8134d4a22e32b0c028215fb tree a0bc5bed1ae7135128c44bf3759350a977724cd9 full cumulative qualification COMPLETE: all637 registered and QA *.test.mjs files accounted; A0 cinematic1/1 exit0 4.354s; A1 synchronous MOLA grid1/1 exit0 7.410s; remaining635 files1260/1260 exit0 665.123s; combined1262/1262 zero failures/cancel/skips/todos. Actual before/after source inspection, marked source correction and geometry/receiver/depth/low pixel parity previously recorded; only six game paths, no deleted files, one exact .169 parent. Current main unchanged .169, proceed under owner's explicit qualified game-only release authorization with exact lease/main verification and controlled nonforce fast-forward; then Pages, changed file hashes, actual fresh public game and source guide smoke, no device performance claim. No external AI acknowledgement.
+
+
+- 2026-12-30T05:03:19.861Z | Dot scheduled continuation | Conditional nonforce expected-head ref fast-forward succeeded from exact live .169 to qualified exact .170 bf337aab8f8610b4f8134d4a22e32b0c028215fb. Main reread identical, candidate alias exact, 1262/1262 native pass. Deployment workflow not yet returned; do not claim .170 live until Pages, public hashes, actual menu and gameplay smoke verified.
