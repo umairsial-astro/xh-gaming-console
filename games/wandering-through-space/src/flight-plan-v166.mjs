@@ -84,7 +84,7 @@ export function recordMotion(f,start,end,seconds,mode){
 
 // Orthographic view in the two axes of greatest extent. Draw sampled flight
 // in solid cyan and projected legs in dashed gold. Both use the same scale.
-export function drawTrajectory(ctx,plan){
+export function drawTrajectory(ctx,plan,{physicalDisplay=false}={}){
  if(!ctx)return;
  const {width:w,height:h}=ctx.canvas;
  const {track,position,via,end}=plan;
@@ -100,14 +100,17 @@ export function drawTrajectory(ctx,plan){
  const plot=p=>[w/2+(p[x.i]-x.mid)*scale,h/2-(p[y.i]-y.mid)*scale];
  ctx.save();
  ctx.clearRect(0,0,w,h);
- ctx.strokeStyle='#29435a';ctx.lineWidth=1;ctx.beginPath();
+ // Physical 512px instrument maps are projected to fewer screen pixels in
+ // compatibility mode. A stronger grid survives source-texel sampling without
+ // increasing the raster budget or changing the projected path coordinates.
+ ctx.strokeStyle=physicalDisplay?'#39566b':'#29435a';ctx.lineWidth=physicalDisplay?2.5:1;ctx.beginPath();
  for(let i=1;i<8;i++){ctx.moveTo(i*w/8,0);ctx.lineTo(i*w/8,h);}
  for(let i=1;i<4;i++){ctx.moveTo(0,i*h/4);ctx.lineTo(w,i*h/4);}
  ctx.stroke();
  function line(path,color){
   ctx.beginPath();ctx.moveTo(...plot(path[0]));
   for(let i=1;i<path.length;i++)ctx.lineTo(...plot(path[i]));
-  ctx.strokeStyle=color;ctx.lineWidth=Math.max(1,r*.48);ctx.stroke();
+  ctx.strokeStyle=color;ctx.lineWidth=Math.max(physicalDisplay?3:1,r*.48);ctx.stroke();
  }
  line(track,'#77d6ff');
  ctx.setLineDash([r*1.4,r]);line(future,'#ffdb7b');ctx.setLineDash([]);

@@ -1307,3 +1307,8 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.182 — measured Noctis source comparison, not a new landing site
 - [x] Actual held Noctis native walking crop had smooth near terrain and costly high LOD; do not activate or force-match dissimilar CTX, HiRISE or coarse MOLA terrain. Preserve source-only candidate.
 - [x] Reuse exact archived CTX and HiRISE optical frames and raw elevation grids in a read-only Mars map archive, explicitly demand-loaded, with exact projected nested footprint and independently reproducible 33-point shared areoid profile. Distinguish post spacing, effective resolution, different footprints, independent archival offsets, missing FOM and possible artifacts. No terrain/mission/route/waypoint/save state changes.
+
+### 0.10.55.183 — projected physical chart readability
+
+- Evidence: actual .182 software browser MAIN at 576 × 396 (1363 × 936 viewport) showed discontinuous thin blue chart lines; sampled render time ≈29–30 ms. Raising resolution indiscriminately would compromise the current CPU budget. Correct the source strokes instead.
+- Existing charts, axes, telemetry, trajectory, meshes and gameplay unchanged. Physical chart only: 2.5 px grid, slightly brighter desaturated blue; minimum 3 px course stroke, 3 px status-panel border. Native actual GLB panel and software raster compares previous and revised 512 × 256 source textures across three widths and three camera phases; depth, receiver and fragment parity required. No performance or physical-device claim.
