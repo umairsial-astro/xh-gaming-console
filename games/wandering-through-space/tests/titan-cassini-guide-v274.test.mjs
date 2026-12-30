@@ -26,7 +26,7 @@ assert.equal(imageBytes.length,275107);assert.equal(hash(imageBytes),'ce798b5fc8
 assert.equal(hash(imageBytes),provenance.derivativeSha256);assert.equal(provenance.sourceSha256,'5e20f385ebe73cd3aad3ad9f69b2cc9ac855bca90230a2438ec89064ea1bd4e0');
 const rgb=execFileSync('python',['-c','import io,sys;from PIL import Image;im=Image.open(io.BytesIO(sys.stdin.buffer.read()));assert im.size==(1024,1024) and im.mode=="RGB";sys.stdout.buffer.write(im.tobytes())'],{input:imageBytes,maxBuffer:5e6});
 assert.equal(hash(rgb),provenance.rgbSha256);assert.equal(hash(rgb),'6638b42ff170726191d55c69e6dcba8084c71dd4fddce7c7715e1f5b425a5d68');
-const spec=titan.TITAN_CASSINI_GUIDE;assert(mod.namespace.OBJECTS.includes(spec));assert(mod.namespace.OBJECTS.at(-1)===spec);assert.equal(web.WEBB_GUIDE_OBJECTS.length,2);
+const spec=titan.TITAN_CASSINI_GUIDE;assert(mod.namespace.OBJECTS.includes(spec));assert(mod.namespace.OBJECTS.at(-1)===spec);assert.equal(mod.namespace.OBJECTS.at(-2).id,'uranus-stis-2002');assert.equal(web.WEBB_GUIDE_OBJECTS.length,2);
 const beforeBodies=JSON.stringify(BODIES);assert(BODIES.some(b=>b.id==='titan'));assert(!BODIES.some(b=>b.id===spec.id));
 let loads=0;const normal=T.TextureLoader.prototype.load;T.TextureLoader.prototype.load=function(...args){if(args[0].endsWith('/cassini-pia14602.png'))loads++;return normal.apply(this,args);};
 assert.equal(loads,0);await w.select(spec.id);assert.equal(loads,1);assert.equal(w.testStatus,'');assert.match(host.attrs['aria-label'],/Cassini Titan photograph/);assert.match(w.photoCredit.children[0].textContent,/NASA\/JPL-Caltech\/Space Science Institute/);assert.equal(w.photoCredit.children[0].href,spec.url);assert.match(w.photoCredit.children[1].textContent,/natural-color RGB composite.*not live/);assert.doesNotMatch(w.photoCredit.children[1].textContent,/infrared/);
@@ -61,6 +61,6 @@ await w.select(spec.id);assert(w.model);flush(now+60);assert(count()>10000);w.re
 const wrong=new T.DataTexture(new Uint8Array(4),1,1);let wrongDrops=0;wrong.addEventListener('dispose',()=>wrongDrops++);await assert.rejects(()=>titan.loadTitanCassiniPlate(spec,{textureLoader:async()=>wrong}),/dimensions/);assert.equal(wrongDrops,1);
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 assert.equal(mapped['./src/field-guide-titan-v274.mjs'],'./src/field-guide-titan-v274.mjs?rev=0.10.55.141');
-assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.141');
+assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.169');
 assert.equal(JSON.stringify(BODIES),beforeBodies);
 console.log('PASS exact historical Cassini image pixels, native selection/draw/zoom/reset, late discard, outage and retry, unchanged celestial registry.');
