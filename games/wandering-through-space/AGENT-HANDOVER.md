@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .185 exact qualification complete; conditional game-only publication and public verification pending.
-- Last heartbeat (UTC): 2026-12-30T23:58:28.631Z
+- Status: ACTIVE — Dot .185 native qualified and exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-30T23:58:53.514Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T00:28:28.631Z
+- Lease expires: 2026-12-31T00:28:53.514Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -940,3 +940,6 @@ Next inspect current main/candidates and actual source display-camera framing or
 
 
 - 2026-12-30T23:58:28.631Z | Dot .185 QUALIFIED. Fresh complete 649 native/QA files exact commit4aa93fda43214f2ace4c0f94346aa25afdb11808 tree551dbbb706538b3227c2b221364b16664a384fd1, A0 1/1 A1 1/1 B1280/1280 =1282/1282, no fail/cancel/skip/todo; completed23:56:47 UTC, clean tracked checkout. Exact alias wts-055185-clean-release-candidate; remote compare exact .184 main f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde ahead1 behind0 and 13 game-only files (six public runtime/docs and seven tests). Runtime unchanged from first .185 focused candidate. Owner's standing “kridya karo khud live” covers fully qualified game-only releases; conditional nonforce expected-main fast-forward only. Next exact main, Pages, six public bytes and live actual Gale pad-relative cue/near-pad heading/E/S landing, physical CREW and ordinary orbital regression. .184 remains last verified public build. No external AI reply or website work.
+
+
+- 2026-12-30T23:58:53.514Z | Dot .185 exact qualified owner-standing-authorized main publication succeeded via conditional nonforce fast-forward expected .184 f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde → 4aa93fda43214f2ace4c0f94346aa25afdb11808 tree551dbbb706538b3227c2b221364b16664a384fd1, exact main reread. Pages run52866432772 queued; .184 remains last verified public. Next check Pages workflow success, compare six changed public runtime/docs exact HTTP200/SHA256 (BUILD_PLAN.md, README.md, index.html, src/astra-bridge-console-v143.mjs, src/astra-ground-chapter-v226.mjs, src/surface-world-mobile-controls-v149.mjs). Actual fresh game from Mars daylight E/X lift and move, turn cue relative to ship not camera, CREW pad direction, approach inside1m heading cue, E alignment and S landing, original walk bridge return, ordinary orbit and zero saves. No other agent acknowledgment or unrelated site work.
