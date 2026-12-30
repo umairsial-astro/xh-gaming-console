@@ -13,7 +13,7 @@ export function clearAstraExteriorReadout(w){
  w._astraExteriorTitles=null;
  for(const [e,t] of w._astraExteriorAria||[])if(e){if(t===null)e.removeAttribute('aria-label');else e.setAttribute('aria-label',t);}
  w._astraExteriorAria=null;
- if(w.root?.dataset)delete w.root.dataset.astraExteriorTelemetry;
+ if(w.root?.dataset){delete w.root.dataset.astraExteriorTelemetry;delete w.root.dataset.astraInspectionCompact;}
 }
 export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementById(id),now=Date.now()){
  const f=w.m?.astraNavigation;
@@ -35,7 +35,13 @@ export function applyAstraExteriorReadout(w,aboard,get=id=>document.getElementBy
  write(mode,(travel&&!f.route?travel+' · ':'')+phase+(f.route?' → '+routeName:'')+' · '+num(m.covered)+' km flown');saveTitle(mode,(f.route?'Course to '+f.target+' · ': '')+(f.phase||phase)+' · Recorded distance since last course engagement. Current-session manual '+num(m.manual.km)+' km; autopilot '+num(m.autopilot.km)+' km. N opens NAV measurements.');
  write(coords,'Game XYZ '+m.xyz.map(n=>num(n)).join(' / ')+' km');
  write(distance,phase+' · '+num(m.covered)+' km travelled · '+body.name+' centre '+num(m.range)+' km'+(f.route?' · ETA '+Math.ceil(Math.max(0,f.route.duration-f.route.t))+' s':''));
- if(exterior&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';const panel=get('flight-telemetry');if(panel)panel.hidden=false;}
+ if(exterior&&w.root?.dataset){w.root.dataset.astraExteriorTelemetry='true';
+  // Keep the actual flight instruments available during an explicit free
+  // orbit, but compact their desktop panel so it does not obscure the hull.
+  // CSS alone selects fine-pointer desktop; mobile rail ownership is unchanged.
+  if(w._stationExteriorMode==='orbit'&&w._stationExteriorTracking===false&&w._stationCameraRelative===true)w.root.dataset.astraInspectionCompact='true';
+  else delete w.root.dataset.astraInspectionCompact;
+  const panel=get('flight-telemetry');if(panel)panel.hidden=false;}
  if(w.root?.dataset&&(exterior||globalThis.document?.documentElement?.dataset?.mobileLandscape==='true')){const map=get('world-map');if(map){(w._astraExteriorAria??=new Map()).set(map,map.getAttribute('aria-label'));map.setAttribute('aria-label','Open current astronomical game chart');}write(get('radar-caption'),'SPACE CHART');}
  return true;
 }
