@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .178: investigate actual original Astra cockpit display inspection usability and visibility.
-- Last heartbeat (UTC): 2026-12-30T09:14:09.790Z
+- Status: ACTIVE — Dot .178 isolated native cockpit selector exact candidate; full qualification underway.
+- Last heartbeat (UTC): 2026-12-30T09:20:49.670Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T09:44:09.790Z
+- Lease expires: 2026-12-30T09:50:49.671Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -694,3 +694,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T09:14:09.790Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after exact .177 main81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 and no .178 branch. Review actual current original cockpit and three physical native displays; prior authentic window/emergency/steady exterior strips preserved, no speculative hull changes. Existing B/pointer display inspection may lack accessible direct selection/return and visibility; verify actual behavior first, then fix genuine usability without changing flight/save/source geometry or ownership. No other AI acknowledgment.
+
+
+- 2026-12-30T09:20:49.670Z | Dot scheduled continuation | Actual .177 live public ordinary Astra bridge E cockpit: no visible inspection selector/return, B focuses actual physical MAIN screen with readable source text but hides actual life-support and pilot return, leaving only pause/atmosphere warning; clicking the apparent green decorative side console did not select actual side display. B returns, no save performed. .178 isolated wts-055178-cockpit-display-picker-unqualified SHA55a9ae5c845b168e94cc6d33939d583d60d63987 tree5a40ce7e43e2d85a750ed0a4ba62f1b3e05b8e23 exact .177 parent81f916531bdc9c81b16a6a35c3a1fe95513a4ad7; ten game-only paths, remote blobs/tree and tracked checkout clean. Compact native select in original first-person pilot top-left for Overview/Main navigation/Dock systems/Crew status, only real attached visible source displays, no invented instrument UI. Selector follows B/pointer/actual camera focus and exits focus directly; hidden outside true first-person pilot, maps/crew/source, clears unavailable/hidden mesh, preserve normal original FOV/flight controls; existing vital panel stays visible in focused view, original pause/warnings present. Weak group cache avoids repeated deep mesh lookup. Actual native 844×390 landscape and1280×720 desktop direct select all three separate actual source centres projected within 5e-15 numeric, MAIN FOV11.188/DOCK and CREW9.5, actual different quaternions, Overview restores74°; invalid select and hidden real DOCK rejected and reset, look/map/pause/resume resets, B and ray picking remain, exact mission apart from existing cameraFrame wall-clock pose epoch tick, actual thrust/owner/ordinary story/old synthetic slots unchanged. Final focused12/12 and desktop1/1, static single selector and vital hide CSS removed; native projection only, actual responsive visual QA after release. Full 644-file exact cumulative started, expected1273 tests, no publication before final footers. Public verify ordinary E default picker, choose MAIN/DOCK/CREW physical faces, Overview, B toggle, map or navigation, touch fixture and critical HUD visible with no screen overlap desktop; X exterior picker gone, original hull/controls, pause/reload0 saves. Five changed public runtime/docs files hash. .177 live unchanged, Noctis hold, no external AI reply/unrelated site work.
