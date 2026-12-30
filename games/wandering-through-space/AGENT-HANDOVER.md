@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .181 exact source-credit fit candidate full native qualification underway.
-- Last heartbeat (UTC): 2026-12-30T20:16:35.772Z
+- Status: ACTIVE — Dot .181 exact full native qualification passed; conditional release / public QA next.
+- Last heartbeat (UTC): 2026-12-30T20:28:45.466Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T20:46:35.772Z
+- Lease expires: 2026-12-30T20:58:45.466Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -867,3 +867,6 @@ No external AI acknowledgement; no unrelated website changes. Next agent: invest
 
 
 - 2026-12-30T20:16:35.772Z | Dot .181 candidate | Investigated original .180 source viewer: actual credit absolute overlay was inside #model-host so lower image hidden, no source crop. Existing bounded desktop flex viewer/mobile scroll support normal-flow sibling. Move credit to immediate sibling below host with wrapping, unchanged original text/links and hidden state for ordinary non-credit models; frame only after source credit/tools are in flow, existing ResizeObserver follows actual host. Native constructor tests actual source guide Titan and Phobos JPEG load, link/label, credit outside host, hidden/empty on original Surveyor, disposal on switch/destroy; original HAB/atmosphere/keyboard focus. Actual raster Phobos 760×480/350×420, other historical source views/outstanding Uranus selection/native guide and cache contracts pass focused13/13 (then strengthened actual constructed Phobos independently1/1). Optional standalone layout regression updated for new normal-flow credit not overlapping canvas; local Chromium executable absent (wrapper /usr/lib/chromium/chromium missing, Playwright bundled binary not installed), so actual browser responsive layout remains unverified until public QA; do not claim browser test passed. Exact candidate wts-055181-source-credit-fit-unqualified SHA4936a3ddbc589e4ed863decc4e8b87a2c94cf6d3 tree937831c84213dcae8c933aef877c33a1977070b1 parent .18064fe87118f395a3f8166b4d727cb08b234b17228, all11 game-only files exact remote blobs/tree, tracked checkout clean. No image/geometry/flight/data/save edits. Native all645 registered files rerun expected1275. Next check final footers, exact compare + qualified release only, Pages, exact four changed runtime/docs or optional QA file if published, actual visible Phobos/Titan or DLR credit below host at fit and zoom/reset, ordinary game smoke; record real browser viewport evidence, no physical handset claim. .180 verified live unchanged, no external AI acknowledgement.
+
+
+- 2026-12-30T20:28:45.466Z | Dot .181 QUALIFIED | Exact candidate SHA4936a3ddbc589e4ed863decc4e8b87a2c94cf6d3 tree937831c84213dcae8c933aef877c33a1977070b1, wts-055181-clean-release-candidate alias confirmed. Full 645 native registered files finished 20:27:15 UTC; A0 1/1 A1 1/1 B1273/1273 = 1275/1275, zero fail/cancel/skip/todo. Exact checked-out tree tracked clean; GitHub compare ahead1 behind0, current .180 parent64fe87118f395a3f8166b4d727cb08b234b17228, 11 exclusively game paths (4 runtime/docs, 7 tests/QA). Source assets, physics, course/save unchanged. Local optional Chromium layout QA unavailable, not claimed. Owner's standing authorization "kridya karo khud live" covers qualified game-only changes. Nonforce conditional expected-main fast-forward; next Pages success, public exact five changed non-native-test paths, actual Phobos source fit credit below image and zoom, independent original model and Astra check. .180 last verified public; no external AI acknowledgement.
