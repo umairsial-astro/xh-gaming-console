@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .172 exact clean candidate qualified; controlled game-only release and live verification next.
-- Last heartbeat (UTC): 2026-12-30T06:17:24.325Z
+- Status: ACTIVE — Dot .172 qualified main updated; Pages deployment and public interaction verification pending.
+- Last heartbeat (UTC): 2026-12-30T06:17:51.667Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T06:47:24.325Z
+- Lease expires: 2026-12-30T06:47:51.667Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -586,3 +586,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:17:24.325Z | Dot scheduled continuation | Exact corrected .172 qualification complete, 640 registered native/QA files, standalone A0/A1 each1/1 exit0; B638 files1265/1265 exit0, total1267/1267, zero failures/cancelled/skips/todo. Local exact SHA37e952877b1425489b6e247bab6d134a537ab164 tree5e339d2ee93bbf326e26f32ecce89aa66b72906a tracked clean. Clean release candidate wts-055172-clean-release-candidate points at same exact SHA; main .171 is its ancestor, ahead2 behind0, 16 game-only paths no assets removed, previous source-native visual/fit and mobile-world interaction proofs retained, fixture-only correction. Pursuant to standing owner-authorized qualified game-only release, next check main and lease fresh, conditional nonforce fast-forward exactly this clean candidate; then Pages hashes and actual public six-angle interaction, no saves/settings edits. No external AI reply.
+
+
+- 2026-12-30T06:17:51.667Z | Dot scheduled continuation | Conditional expected-main nonforce fast-forward succeeded exact clean .172 37e952877b1425489b6e247bab6d134a537ab164; reread main exact, native1267/1267. Pages run52693438640 queued. Pending exact public runtime/document hashes and actual interactive camera-only hull angles. Do not call .172 live verified until checked.
