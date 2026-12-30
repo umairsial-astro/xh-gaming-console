@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot evaluating .173 source-preserving hull visual improvement; exact .172 live unchanged.
-- Last heartbeat (UTC): 2026-12-30T06:28:37.810Z
+- Status: ACTIVE — Dot .173 compact inspection HUD exact candidate; full qualification running, .172 remains live.
+- Last heartbeat (UTC): 2026-12-30T06:35:20.811Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T06:58:37.810Z
+- Lease expires: 2026-12-30T07:05:20.811Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -597,3 +597,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:28:37.810Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after comparing main and previously exact .172 candidate 37e952877b1425489b6e247bab6d134a537ab164; no .173 branch exists. Inspect real hull/camera render and original source lighting, preserve all original assets and gameplay; qualify tangible improvement only. No external AI reply.
+
+
+- 2026-12-30T06:35:20.811Z | Dot scheduled continuation | Actual .172 live underside screenshot showed left telemetry obscuring a port-wing portion and non-spatial bearing caption crossing lower wing. Audited existing source: underside graphite is opaque enclosure, original steady decorative exterior strips/nav marker colors protected; genuine forward/garage window interior emergency/recovery already tested in both tiers. Avoid speculative hull recolor or static fixture override. Isolated .173 wts-055173-compact-inspection-hud-unqualified exact SHA7b14d42ad32277a4fabe1a999b3c1bb9aa81f748 tree db7c92a51df310d42d60b91d6e1c668574b3f9f1; six game-only files, all exact Git blob SHAs compared and remote checkout tracked clean. Actual existing readout state applies compact desktop grid only in true source-relative free orbit, preserves all real controls and warnings, same touch rail layout, moves non-spatial bearing-only caption above hull, tall desktop only moves existing E prompt above model. Real in-view celestial reticle untouched; no assets, geometry, lighting, route, control/saves/settings mutations. Native actual source world E/X/drag/pause, mobile 667x375 and844x390, original navigation/locator, readout lifecycle and cache fixture passed; final focused6/6 plus previous focused8/8. Static text-wrap model estimates 236px vs original actual ~346px card (not rendered measurement); localhost candidate preview connection refused, no preview screenshot claim. Exact 641 registered *.test.mjs suite started as two standalone plus639-file cumulative partition; wait for exit/footer, no duplicate. Current .172 main37e952877b1425489b6e247bab6d134a537ab164 unchanged; next full exact qualification, compare source-risk, then only controlled expected main nonforce release followed by actual public desktop grid bounds, full controls and warning visibility, bearing-vs-reticle, cockpit/nearby restoration, real save preservation. If actual visual layout fails, no qualified live claim; fix via separate exact candidate. No external AI acknowledgement or unrelated changes.
