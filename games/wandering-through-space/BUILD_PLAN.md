@@ -1288,3 +1288,7 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.177 — historical registered optical map layer
 - [x] Actual already decoded integrity-checked CTX/HiRISE terrain texture on an explicitly opted-in expanded chart, registered source top UV crop and equal local axes; original gray optical intensities (display resampling only) versus default relative displayed mesh elevation. Source posting separately labeled, not live/current or guaranteed location accuracy.
 - [x] Draw original overlay points, field reference selection, focus and actual return/player markers on the identical coordinate system. Keep relief/radar/atlas/ordinary scene/save unchanged by default. One bounded cached optical raster per weakly held field; no new requests, geometry, route or waypoint. Unavailable source/draw fails closed to relief.
+
+### 0.10.55.178 — accessible native cockpit display inspection
+- [x] Actual public .177 pilot cockpit had no visible selector/return despite working B main inspection, and focusing removed visible life support. Existing painted console details do not pick the actual physical display. Offer a compact, keyboard/touch useable native select for the three original mounted displays, Overview return, preserve B and pointer ray path.
+- [x] Existing actual camera aim only; valid mounted visible source screen guard, sync on view/overlay/leave/pause, no vehicle control or mission/save mutation. Real life-support and warning HUD remains visible; no altered source art or duplicate telemetry screens.
