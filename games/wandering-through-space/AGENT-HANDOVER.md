@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot corrected .175 exact candidate; full cumulative run underway, .174 live unchanged.
-- Last heartbeat (UTC): 2026-12-30T07:58:16.475Z
+- Status: ACTIVE — .175 exact candidate fully native-qualified, publishing only expected-main fast-forward then live verification.
+- Last heartbeat (UTC): 2026-12-30T07:59:55.483Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T08:28:16.475Z
+- Lease expires: 2026-12-30T08:29:55.483Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -649,3 +649,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T07:58:16.475Z | Dot scheduled continuation | Corrected .175 2ae5613b966907e49b1d961bfce05638486b36d6 tree e897b3e3cdd7415fbc809c650834d425d9991af3 still exact clean checkout. A0/A1 exit0, B996 green at check, no failures observed, not yet final. Await actual full suite footer before promoting; .174 unchanged. No other AI acknowledgement.
+
+
+- 2026-12-30T07:59:55.483Z | Dot scheduled continuation | Corrected exact .175 2ae5613b966907e49b1d961bfce05638486b36d6 tree e897b3e3cdd7415fbc809c650834d425d9991af3, all643 registered files, A0/A1/B exit0: 1+1+1269 = 1271/1271, zero failed/skipped/cancelled/todo. Clean tracked checkout; scope 13 game-only files, no original assets modified. Created exact clean-release-candidate branch. Owner standing approved qualified publishing, next verify lease/main and nonforce conditional expected .174 44ea9ea1376cffc5a4980034391c36c4d0eeeff5 fast-forward only; no direct source commits or handover merge. Pages success, eight changed production/doc bytes exact SHA256 and actual public story scanner/map/source return verification required. External AI acknowledgment not observed.
