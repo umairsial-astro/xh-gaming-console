@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .180 exact full native qualification passed; conditional release / public verification next.
-- Last heartbeat (UTC): 2026-12-30T19:44:35.114Z
+- Status: ACTIVE — Dot .180 conditional main fast-forward confirmed; awaiting Pages and public QA.
+- Last heartbeat (UTC): 2026-12-30T19:44:58.715Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T20:14:35.114Z
+- Lease expires: 2026-12-30T20:14:58.715Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -851,3 +851,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T19:44:35.114Z | Dot exact .180 QUALIFIED | Exact SHA64fe87118f395a3f8166b4d727cb08b234b17228 treea091646cbef9f39d6414909e973881569096f682, wts-055180-clean-release-candidate alias confirmed. Fresh final full native run finished 19:42:18 UTC: all645 registered files, A0 1/1, A1 1/1, B1273/1273, total1275/1275 no fail/cancel/skip/todo. Tracked checkout exact. GitHub compare ahead1 behind0, exact current .179 parent c0a99abe3179d563348d0fa5ba604cd7218181c6, 20 paths exclusively game (9 runtime/docs/assets, 11 tests). Runtime/asset content identical to initially inspected .180; only two positional registry fixtures corrected with exact source integration. Owner's standing authorization "kridya karo khud live" allows this qualified game-only release; only nonforce expected-main fast-forward, no handover merge. Next Pages dynamic successful status; nine changed public bytes exact, actual fresh .180 Options historical Phobos plate search/select and zoom/reset/shape and normal cockpit smoke; no public verification claimed yet. Main .179 and previous verified public game preserved until conditional update. No external AI reply.
+
+
+- 2026-12-30T19:44:58.715Z | Dot .180 release pending public deployment | Owner-standing-authorized nonforce conditional main update expected .179 c0a99abe3179d563348d0fa5ba604cd7218181c6 → fully qualified .180 64fe87118f395a3f8166b4d727cb08b234b17228 succeeded. Subsequent main fetch CONFIRMED exact .180. Pages dynamic query returned no run yet; public .180 NOT verified, prior .179 last verified. Do not issue another update or trigger concurrent workflow. Next poll exact commit workflow success then 9 public runtime/docs/assets SHA256, actual source image/shape zoom/reset and gameplay smoke. No other AI reply or website edits.
