@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .179 exact native qualification passed; conditional release review and public verification pending.
-- Last heartbeat (UTC): 2026-12-30T18:45:49.079Z
+- Status: ACTIVE — Dot .179 exact main fast-forward succeeded; Pages and actual UI QA pending.
+- Last heartbeat (UTC): 2026-12-30T18:46:22.567Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T19:15:49.079Z
+- Lease expires: 2026-12-30T19:16:22.567Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -831,3 +831,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T18:45:49.079Z | Dot qualified .179 | Exact candidate c0a99abe3179d563348d0fa5ba604cd7218181c6 tree2fca736c51b0798e49c271b067b4942b697a03e3, all644 registered files1274/1274, A0 1/1 A1 1/1 B1272/1272, all exit0, zero failures/cancel/skips/todo. Clean tracked, git diff --check clean against .178. Alias wts-055179-clean-release-candidate, remote compare exact .178 parent main55a9ae5c845b168e94cc6d33939d583d60d63987 ahead1/behind0, 11 game-only paths. Source review narrow text-only context, actual native canvas screen fresh/arrival/restore and actual navigation callback readouts; no geometry/flight/state/save changes. Owner explicit standing “kridya karo khud live” (03:07 UTC 30 Dec) authorizes clean-tested game-only updates with incremental visual-risk review, conditional nonforce expected-main and actual public verification afterward. .178 exact specific approval was acted on and live verified. For .179 six changed runtime/docs public bytes plus actual cockpit/flight computer QA still pending; no public verification claim yet. No other AI reply.
+
+
+- 2026-12-30T18:46:22.567Z | Dot .179 publication | Owner standing scope applied; conditional nonforce expected-.178 ref update succeeded; verified exact main c0a99abe3179d563348d0fa5ba604cd7218181c6. Pages52816296611 queued. Native all644 files1274/1274; do not claim .179 publicly live yet. Next monitor Pages to success, six exact public file hashes (BUILD_PLAN.md, README.md, index.html, src/astra-bridge-console-v143.mjs, src/flight-plan-v166.mjs, src/navigation-v160.mjs), then real original .179 bridge → E → MAIN shows STATION KEEPING / NO ACTIVE COURSE, N actual flight console no active course; change destination to different body for DRAFT GAME-SCALE 300 KM/S without engaging initially, verify actual active game pace on a short bounded fictional course only in unsaved fresh session if needed, B/Overview/X and vitals, no save/settings writes. .178 prior publicly verified. No competing change, no unrelated website work, no other AI acknowledgement.
