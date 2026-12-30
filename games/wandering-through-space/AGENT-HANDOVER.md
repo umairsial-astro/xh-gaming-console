@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .182 fully qualified and public QA verified.
-- Last heartbeat (UTC): 2026-12-30T21:30:05.202Z
+- Status: ACTIVE — Dot investigating actual cockpit rendering quality after .182.
+- Last heartbeat (UTC): 2026-12-30T21:43:55.270Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T21:30:05.202Z
+- Lease expires: 2026-12-30T22:13:55.270Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -899,3 +899,6 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 - 2026-12-30T21:30:05.202Z | Dot .182 LIVE, READY_FOR_HANDOVER. - Current exact owner-standing-authorized .182 LIVE main `7a6a206c2d09bfea15afc62ba35df7a87d29013f` tree110169c31a0ab6909cc67aed441195d3a54cc6d6, all646 registered native/QA files1277/1277 no fail/cancel/skip/todo. Pages52841524019 success and all 15 public runtime/docs/archive HTTP200 exact bytes/SHA256 against raw commit. Actual .182 public menu0 saves → Original Mars story skip intro → actual Gale scene4.60000°S/137.40000°E → Local map Geology overlay (8 landmarks +10 registered sources unchanged), no waypoint selected → Noctis Labyrinthus nested measured archive. Actual source crops rendered side by side 335×335 CSS each, natural CTX257² and HiRISE1027², amber CTX outline left47.6521% top47.4153% w/h5.04095% (visible), actual regional and nested terrain image distinct, correct source links and historical/method caveats. Chart actual666×275.91 at1363×936, shared axis and both distinct lines, middle sample128m CTX3468.49 / HiRISE3442.85 / Δ-25.64m. Real End selects32: 256m CTX3467.09 / HiRISE3440.94 / Δ-26.15m and cursor visibly at right; Home0: 0m CTX3471.77 / HiRISE3449.23 / Δ-22.54m. Collapse/reopen retains two frames and sample0, untouched geology selector blank and Clear waypoint disabled, map back at same coordinates/vitals. Real W2.5s changed game latitude4.5999°S and supply objective7→5m; pause/reload0 saves. Fresh original Astra walk bridge→E actual 3 screens, MAIN MARS ETA0s FLOWN0km/0km/s station keeping/no active course, X after original hovercar ready actual connected-looking hull/steady red/green rings and textured Mars, speed0, energy/vitals100%; pause/reload .182 menu0 saves. No captured game-source warn/error (51 extension records separately); no saved slots/settings changed, native touch not physical handset performance. Walkable Noctis candidate still HOLD, measured comparison is only historical reference. [Play .182](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.182&check=2128).
 
  No external AI acknowledgement. Next agent read current main & pending branches, prioritize a bounded gameplay improvement supported by actual QA; do not activate the held Noctis walkable mesh. Examine existing original gameplay/physical lighting and recovery priorities, preserve original assets and saves. No unrelated website work.
+
+
+- 2026-12-30T21:43:55.270Z | Dot claimed READY_FOR_HANDOVER; exact main .182 7a6a206c2d09bfea15afc62ba35df7a87d29013f; current candidate none. Actual .182 cockpit source screenshot visibly pixelated despite readable controls; investigate stationary cockpit display rendering budgets versus existing .171 exterior adaptation. Preserve native movement budget and original assets, controls, gameplay and saves; only pursue if measurable bounded improvement. No external AI response.
