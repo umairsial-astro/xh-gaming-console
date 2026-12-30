@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .171 isolated stationary exterior detail qualifying; .170 live unchanged; resume same native suite, no competing changes.
-- Last heartbeat (UTC): 2026-12-30T05:29:10.778Z
+- Status: ACTIVE — Dot exact .171 cumulative native qualified; controlled game-only release and actual browser risk check next.
+- Last heartbeat (UTC): 2026-12-30T05:36:27.985Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T05:59:10.778Z
+- Lease expires: 2026-12-30T06:06:27.985Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -557,3 +557,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T05:29:10.778Z | Dot scheduled continuation | Same .171 explicitly owned native qualification confirmed exact candidate SHA 726c32c6f4c290ac5e00ce479e99b9dc0d61b311 / tree b01f79f5773079c0f18bf14e27164511a31002a0 and exact live main .170 unchanged. Both serial standalone fixtures exit0; remaining636 registered/QA-file partition 564 green rows, no reported failure yet. No duplicate test work; do not publish until final exit and all footers and quality review. No external AI reply or unrelated changes.
+
+
+- 2026-12-30T05:36:27.985Z | Dot scheduled continuation | Exact .171 726c32c6f4c290ac5e00ce479e99b9dc0d61b311 tree b01f79f5773079c0f18bf14e27164511a31002a0 cumulative native COMPLETE: all638 registered and QA *.test.mjs files, cinematic1/1 exit0 3.516s, MOLA synchronous grid1/1 exit0 7.264s, remaining636 files1262/1262 exit0 646.297s; combined1264/1264 zero failures/cancel/skips/todo. Source differences reviewed, 8 paths game-only, no assets removed or gameplay/control changes. Prior same-state native actual source quality and final timing gate proof recorded, initial cold single resize spike specifically bounded by cooldown, immediate actual moving frame returns original pixel budget. Proceed only owner-authorized controlled nonforce expected-head ref; Pages and public hashes then actual ordinary desktop compatibility source eligibility/resolution behaviour, motion and existing menu/guide. If actual renderer fails or benefit absent because of a concrete gate defect, hold/reassess, no unqualified claim. No external AI reply.
