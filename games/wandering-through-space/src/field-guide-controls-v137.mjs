@@ -29,6 +29,7 @@ import {IO_GUIDE,loadIoGuideGlobe,disposeIoGuideGlobe} from './field-guide-io-v2
 import {CALLISTO_GUIDE,loadCallistoGuideGlobe,disposeCallistoGuideGlobe} from './field-guide-callisto-v263.mjs';
 import {TRITON_GUIDE,loadTritonGuideGlobe,disposeTritonGuideGlobe} from './field-guide-triton-v268.mjs';
 import {TITAN_CASSINI_GUIDE,loadTitanCassiniPlate} from './field-guide-titan-v274.mjs';
+import {PHOBOS_HIRISE_GUIDE,loadPhobosHirisePlate} from './field-guide-phobos-hirise-v315.mjs';
 
 const machineCopy={
  electrical:['Reads current cabin electrical reserve. A fictional diagnostic cycle consumes 0.2 percentage points of the existing power resource; no real circuit parameters are claimed.',['Power rack and switches','Sliding service drawer','Diagnostic handle and display']],
@@ -67,7 +68,7 @@ export const OBJECTS=Object.freeze(previous.map(p=>{
   copy.links=[['CC BY 4.0 license','https://creativecommons.org/licenses/by/4.0/']];
  }
  return copy;
-}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE,WEBB_GUIDE_OBJECTS,NEPTUNE_OPAL_GUIDE,ENCELADUS_CASSINI_GUIDE,GANYMEDE_GUIDE,PHOBOS_GUIDE,DEIMOS_GUIDE,SGRA_EHT_GUIDE,CRAB_FERMI_GUIDE,IO_GUIDE,CALLISTO_GUIDE,TRITON_GUIDE,URANUS_STIS_GUIDE,TITAN_CASSINI_GUIDE));
+}).slice(0,4).concat(carrier,hover,previous.slice(4).map(p=>{const q={...p};if(q.machineId){[q.text,q.parts]=machineCopy[q.machineId];}if(equipmentOverrides[q.id])q.text=equipmentOverrides[q.id];return q}),rocks,JUPITER_GUIDE,WEBB_GUIDE_OBJECTS,NEPTUNE_OPAL_GUIDE,ENCELADUS_CASSINI_GUIDE,GANYMEDE_GUIDE,PHOBOS_GUIDE,DEIMOS_GUIDE,SGRA_EHT_GUIDE,CRAB_FERMI_GUIDE,IO_GUIDE,CALLISTO_GUIDE,TRITON_GUIDE,URANUS_STIS_GUIDE,TITAN_CASSINI_GUIDE,PHOBOS_HIRISE_GUIDE));
 export const modelGroup=grouping;
 export function filterObjects(query='',group='all'){const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);return OBJECTS.filter(o=>(group==='all'||grouping(o)===group)&&terms.every(t=>[o.name,o.category,o.text,o.source].join(' ').toLowerCase().includes(t)));}
 async function loadRock(id,software,quality){const def=GEOLOGY[id],lod=software||quality==='low'?'low':'high',g=decodeGeology((await import('../assets/geology/'+id+'-'+lod+'.mjs')).default),m=new T.MeshStandardMaterial({color:def.texture==='oxide'?0xbfa68e:def.texture==='crust'?0xdbc1a4:0xbdb1a1,roughness:.94});if(typeof Image!=='undefined'){const tex=async(kind)=>{const {default:src}=await import('../assets/geology/'+def.texture+'-'+kind+'.mjs');const t=await new T.TextureLoader().loadAsync(src);t.colorSpace=kind==='color'?T.SRGBColorSpace:T.NoColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;return t;};try{const [color,normal,rough]=await Promise.allSettled([tex('color'),tex('normal'),tex('rough')]);if(color.status==='fulfilled'){m.map=color.value;m.color.set(0xffffff);}if(normal.status==='fulfilled'){m.normalMap=normal.value;m.normalScale.set(.64,.64);}if(rough.status==='fulfilled')m.roughnessMap=rough.value;m.needsUpdate=true;}catch{}}const mesh=new T.Mesh(g,m);mesh.name=names[id];return mesh;}
@@ -84,6 +85,7 @@ export async function loadGuideModel(spec,{software=false,quality='balanced',var
  if(spec.id===JUPITER_GUIDE.id)return loadJupiterGuideGlobe();
  if(spec.id===SGRA_EHT_GUIDE.id)return loadSgrAEHTPlate(spec);
  if(spec.id===TITAN_CASSINI_GUIDE.id)return loadTitanCassiniPlate(spec);
+ if(spec.id===PHOBOS_HIRISE_GUIDE.id)return loadPhobosHirisePlate(spec);
  if(spec.fixedPlate)return loadWebbIceGiantPlate(spec);
  if(spec.id===NEPTUNE_OPAL_GUIDE.id)return loadNeptuneOpalGuideGlobe({software,quality,contrast:variant==='contrast'});
  if(spec.id===ENCELADUS_CASSINI_GUIDE.id)return loadEnceladusCassiniGuideGlobe({software,quality,infrared:variant==='infrared'});

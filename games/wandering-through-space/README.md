@@ -1255,3 +1255,6 @@ When piloting Astra in first person, the **Cockpit display** selector is availab
 
 #### 0.10.55.179 — distinguish current and stored game pace
 In the original physical MAIN cockpit display and flight computer, a fresh stationary mission says **No active course**, rather than suggesting legacy demo Auto is running. While a real game course is engaged, its actual configured pace remains unchanged. The retained settings after earlier motion are explicitly labeled Stored; unengaged destination estimates are labeled Draft. The selected destination, game-frame speed, actual traveled distance, ETA, plotted tracks and original save data are unchanged.
+
+#### 0.10.55.180 — actual historical Phobos optical plate
+Options → Model encyclopedia → Astronomy → Phobos · HiRISE historical observation shows the original published 2008 camera view (full frame, resized for browser), distinct from the separate rotating measured DLR shape. Zoom or reset to fit; the fixed plate never rotates or substitutes a photo for the orbital geometry. Color is a published blue-green/red/near-infrared composite, not a live observation or global albedo map. Source credits and NASA original are linked.
