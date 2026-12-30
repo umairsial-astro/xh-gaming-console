@@ -27,7 +27,11 @@ export const JEZERO_HIRISE_GROUND_SITE='mars-jezero-hirise';
 export const JEZERO_HIRISE_CLOSEUP=Object.freeze({...make(JEZERO_HIRISE_GROUND_SITE,'Jezero western delta HiRISE close-up','Jezero HiRISE','JEZERO DELTA CLOSE-UP','jezero-delta',18.44013763329613,77.40011705697113,1.0165533020257713,-2512.636962890625),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Separate local source crop, not continuous CTX refinement or a waypoint.'});
 export const GALE_HIRISE_GROUND_SITE='mars-gale-hirise';
 export const GALE_HIRISE_CLOSEUP=Object.freeze({...make(GALE_HIRISE_GROUND_SITE,'Gale Aeolis Palus HiRISE close-up','Gale HiRISE','GALE REFERENCE CLOSE-UP',null,-4.599999120892271,137.39999146547297,1.0117630165416043,-4485.9521484375),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Separate historical source crop at the original game reference area. Not an exact landing site or the built story scene.'});
-export const marsGroundSurveySite=id=>id===JEZERO_HIRISE_GROUND_SITE?JEZERO_HIRISE_CLOSEUP:id===GALE_HIRISE_GROUND_SITE?GALE_HIRISE_CLOSEUP:ctxGroundSite(id);
+// Separate actual fine source, not a CTX or MOLA global terrain replacement.
+export const NOCTIS_HIRISE_GROUND_SITE='mars-noctis-hirise';
+export const NOCTIS_HIRISE_CLOSEUP=Object.freeze({...make(NOCTIS_HIRISE_GROUND_SITE,'Noctis Labyrinthus southern valley HiRISE close-up','Noctis HiRISE','NOCTIS VALLEY CLOSE-UP',null,-9.439993595051755,263.26500223743903,1.0128547374902588,3442.849609375),kind:'Historical MRO HiRISE registered ground close-up',source:'https://stac.astrogeology.usgs.gov/docs/data/mars/hirise_dtms/',note:'Exact bounded historical source crop centre, separate ground survey after reaching the real registered coordinates on the game MOLA16 map. Not an actual landing site, not seamless with coarse global floor, nor the earlier Noctis MOLA64 location. Source stereo quality variable.'});
+export const surveyReferenceSite=id=>id===NOCTIS_HIRISE_GROUND_SITE?NOCTIS_HIRISE_CLOSEUP:ctxGroundSite(id);
+export const marsGroundSurveySite=id=>id===NOCTIS_HIRISE_GROUND_SITE?NOCTIS_HIRISE_CLOSEUP:id===JEZERO_HIRISE_GROUND_SITE?JEZERO_HIRISE_CLOSEUP:id===GALE_HIRISE_GROUND_SITE?GALE_HIRISE_CLOSEUP:ctxGroundSite(id);
 
 export function ctxProjectedOffset(g,s){
  if(!s||!g||!Number.isFinite(g.latitudeDeg+g.longitudeDeg))return null;

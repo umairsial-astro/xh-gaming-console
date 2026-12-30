@@ -1,6 +1,6 @@
 import {GALE_HOME_HAB_APPROACH} from './surface-physics-core-mars-v118.mjs';
 import {cargoState} from './expedition-cargo-state-v303.mjs';
-import {ctxGroundSite} from './mars-ctx-ground-sites-v289.mjs';
+import {surveyReferenceSite} from './mars-ctx-ground-sites-v289.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLOBAL_FLIGHT,geoFromRadial,radialFromGeo,geodesicCoordinates,validGeodesic,basisFor,insideMappedChart} from './mars-geodesic-flight-v133.mjs';
 import {activeGroundFrame,activeGroundCoordinates,activeGroundOffset,groundCoordinates,groundOffset} from './mars-ground-frame-v134.mjs';
@@ -42,7 +42,7 @@ export function waypointObservables(m){
 // creates/replaces the existing *game* waypoint only; it never requests a
 // terrain source, selects a route, changes camera/vehicle or moves the player.
 export function surveyReferenceWaypointStatus(m,id){
- const site=ctxGroundSite(id);if(!m||!site)return null;
+ const site=surveyReferenceSite(id);if(!m||!site)return null;
  const target={latitudeDeg:site.lat,longitudeDeg:site.lon},marker=savedWaypoint(m),geo=markerGeo(marker);
  const projected=activeGroundOffset(site.lat,site.lon)||groundOffset(null,site.lat,site.lon);
  if(!projected?.every(Number.isFinite))return null;
@@ -85,7 +85,7 @@ export function setGaleHomeReference(m,enabled){
 // route command, safe landing guidance or camera aiming.
 export function surveyReferenceHeadingCue(m){
  const marker=savedWaypoint(m),id=marker?.surveyReferenceId;
- if(!id)return null;const site=ctxGroundSite(id);
+ if(!id)return null;const site=surveyReferenceSite(id);
  if(!site||!Array.isArray(marker.canonical)||marker.canonical.length!==3||!marker.canonical.every(Number.isFinite))return null;
  const target=radialFromGeo(site.lat,site.lon),pin=new T.Vector3(...marker.canonical).normalize();
  if(pin.distanceTo(target)>1e-9)return null;
