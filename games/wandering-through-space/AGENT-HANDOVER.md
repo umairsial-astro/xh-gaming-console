@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .171 live and measured; next concrete visual/gameplay improvement.
-- Last heartbeat (UTC): 2026-12-30T05:41:32.204Z
+- Status: ACTIVE — Dot .171 live; work on next concrete source-preserving defect.
+- Last heartbeat (UTC): 2026-12-30T05:42:44.205Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T05:41:32.204Z (released READY_FOR_HANDOVER).
+- Lease expires: 2026-12-30T06:12:44.205Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -568,3 +568,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T05:41:32.204Z | Dot scheduled continuation | Exact .171 publicly verified, main 726c32c6f4c290ac5e00ce479e99b9dc0d61b311, Pages52688098882 success, five production/docs public SHA256 exact (both revised modules and index). Fresh normal bridge startup passed first time, original E source cockpit and explicit X after original hovercar loaded. Actual stationary source 880×604 on1363×936 (34% more samples) at reported19.9ms /28.9 fps in cloud, A/D both visibly bank with Mars/sky motion and move to760×522, detail null at −14.58/+16.04° with reported33.4/31.1ms. Later stationary/chase and camera-only recenter stayed760 at24.9–26.0ms, correct safe headroom fallback; no claim always880 or real hardware FPS. Actual navigation console camera-only nearby Mars, unchanged zero speed/no new course, pause/reload original0 saves, Options→library52 records and prior real Uranus I/F0.36860→0.14240. No captured game-source warning/error, extension metadata separate; no save/settings writes. Qualification1264/1264. READY_FOR_HANDOVER. Next seek genuine source-preserving ordinary visual upgrade (avoid blindly raising resolution beyond measured budget); investigate recurrent cold module failure with concrete evidence, not broad graph preload, no automatic reload or paid/unrelated changes. External AI acknowledgement still absent.
+
+
+- 2026-12-30T05:42:44.205Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after exact main .171 726c32c6f4c290ac5e00ce479e99b9dc0d61b311 and no newer .172 branch. Investigate genuine ordinary visual/gameplay defect or evidence-backed startup mechanism, no speculative broad overrides. No external AI acknowledgement.
