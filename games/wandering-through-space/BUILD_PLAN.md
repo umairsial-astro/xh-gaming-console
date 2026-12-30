@@ -1284,3 +1284,7 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.176 — optional historical field reference
 - [x] Explicit source map switch for a focused, compatible logged point; default off, focus clear disables, temporary source UI state only. Approximate local horizontal range and grid north bearing, relative to actual walk/view yaw; omit unstable bearing below one metre. Does not imply measurement accuracy, route traversability, or automatic guidance. No waypoint, mission or save mutation.
 - [x] Compact amber read-only line in the existing local HUD without modifying controls, reticle, return beacon or mini-map. Hidden during overlays and after source exit; no extra data load. Existing map pin/pair and original scanner remain intact.
+
+### 0.10.55.177 — historical registered optical map layer
+- [x] Actual already decoded integrity-checked CTX/HiRISE terrain texture on an explicitly opted-in expanded chart, registered source top UV crop and equal local axes; original gray optical intensities (display resampling only) versus default relative displayed mesh elevation. Source posting separately labeled, not live/current or guaranteed location accuracy.
+- [x] Draw original overlay points, field reference selection, focus and actual return/player markers on the identical coordinate system. Keep relief/radar/atlas/ordinary scene/save unchanged by default. One bounded cached optical raster per weakly held field; no new requests, geometry, route or waypoint. Unavailable source/draw fails closed to relief.

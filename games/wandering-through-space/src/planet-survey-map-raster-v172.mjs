@@ -46,11 +46,58 @@ function cachedRaster(canvas,ctx,f,W,H,layout){
   ctx.drawImage(found.layer,0,0);return true;
  }catch{return false;}
 }
-export function drawSurveyMap(v,canvas,overlay=null){
+// A separate map-only layer of the already decoded verified orthorectified
+// historical image. UV edge coordinates are the very same as the registered
+// terrain mesh (north/top origin, pixel centres, no invented extent).
+const opticalCache=new WeakMap();
+export function surveyOpticalBacking(v){
+ const f=v?.field,mesh=v?.root?.children?.[0],g=mesh?.geometry,map=mesh?.material?.map,img=map?.image,n=f?.resolution;
+ if(!v?.active||!v.measured||f?.measuredSourceValidated!==true||f.geographicSourceValidated!==true||v.id!=='mars'||!/^mars-[a-z-]+-(ctx|hirise)$/.test(f.siteId||'')||
+  v.root?.children?.length!==1||!mesh?.isMesh||mesh.material?.userData?.receiverTerrain!==true||map?.userData?.sourceTopUV!==true||map.flipY!==false||
+  !Number.isFinite(f.opticalPostingM)||f.opticalPostingM<=0||!Number.isInteger(n)||n<2||!img||!Number.isInteger(img.width)||!Number.isInteger(img.height)||
+  img.width<2||img.height<2||img.width*img.height>1027*1027||map.repeat?.x!==1||map.repeat?.y!==1||map.offset?.x!==0||map.offset?.y!==0||map.rotation!==0)return null;
+ const p=g?.attributes?.position,u=g?.attributes?.uv,box=f.bounds;
+ if(!p||!u||p.count!==n*n||u.count!==n*n||!box?.min||!box?.max||!f.size)return null;
+ const a=0,b=n-1,c=n*(n-1),d=n*n-1,eq=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-6;
+ const x0=box.min.x,x1=box.max.x,z0=box.min.z,z1=box.max.z;
+ if(!(x1>x0&&z1>z0)||![[a,x0,z0],[b,x1,z0],[c,x0,z1],[d,x1,z1]].every(([i,x,z])=>eq(p.getX(i),x)&&eq(p.getZ(i),z)))return null;
+ const u0=u.getX(a),u1=u.getX(b),v0=u.getY(a),v1=u.getY(c);
+ if(!(u0>=0&&v0>=0&&u1<=1&&v1<=1&&u1>u0&&v1>v0)||!eq(u.getX(c),u0)||!eq(u.getX(d),u1)||!eq(u.getY(b),v0)||!eq(u.getY(d),v1))return null;
+ // Validate centre mapping too; don't treat an unrelated textured model as
+ // registered orthophoto simply because it carries a texture and dimensions.
+ const mid=(n-1)/2;if(Number.isInteger(mid)){const k=mid*n+mid;if(!eq(u.getX(k),(u0+u1)/2)||!eq(u.getY(k),(v0+v1)/2))return null;}
+ return {image:img,texture:map,geometry:g,crop:[u0*img.width,v0*img.height,(u1-u0)*img.width,(v1-v0)*img.height]};
+}
+function drawableOptical(backing,canvas){
+ const img=backing.image;if(!img.data)return img;
+ // Native data textures are an alternate decoded RGBA source. Copy at most
+ // the existing bounded crop, only on explicit optical-map demand.
+ if(!(img.data instanceof Uint8Array||img.data instanceof Uint8ClampedArray)||img.data.length!==img.width*img.height*4)return null;
+ const c=canvasFor(canvas,img.width,img.height),ctx=c?.getContext?.('2d');if(!ctx?.createImageData||!ctx.putImageData)return null;
+ const pixels=ctx.createImageData(img.width,img.height);pixels.data.set(img.data);ctx.putImageData(pixels,0,0);return c;
+}
+export function prepareSurveyOpticalMap(v,canvas){
+ const b=surveyOpticalBacking(v),W=canvas?.width,H=canvas?.height;
+ if(!b||canvas?.id!=='large-map'||!Number.isInteger(W)||!Number.isInteger(H)||W<1||H<1||W*H>MAX_PIXELS)return null;
+ const layout=surveyLayout(v,W,H);if(!layout.metric)return null;
+ const f=v.field,last=opticalCache.get(f),key=[W,H,...b.crop,layout.x,layout.z,layout.w,layout.h].join('/');
+ if(last?.key===key&&last.image===b.image&&last.geometry===b.geometry&&last.texture===b.texture)return last.layer;
+ try{
+  const decoded=drawableOptical(b,canvas),layer=canvasFor(canvas,W,H),ctx=layer?.getContext?.('2d');
+  if(!decoded||!ctx?.drawImage)return null;
+  ctx.fillStyle='#111315';ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;
+  ctx.drawImage(decoded,...b.crop,layout.x,layout.z,layout.w,layout.h);
+  // The raw canvas exists only during this preparation; keep one chart-sized
+  // raster per weakly held field, release on chapter disposal/GC.
+  opticalCache.set(f,{key,image:b.image,geometry:b.geometry,texture:b.texture,layer});return layer;
+ }catch{return null;}
+}
+export function drawSurveyMap(v,canvas,overlay=null,opticalLayer=null){
  if(!v?.active||!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
  const f=v.field,W=canvas.width,H=canvas.height,layout=surveyLayout(v,W,H,{roundMini:canvas.id==='mini-map'});
- if(!cachedRaster(canvas,ctx,f,W,H,layout))paintTerrain(ctx,f,W,H,layout);
+ let painted=false;if(opticalLayer&&canvas.id==='large-map'&&opticalLayer.width===W&&opticalLayer.height===H&&pristine(ctx)){try{ctx.drawImage(opticalLayer,0,0);painted=true;}catch{}}
+ if(!painted&&!cachedRaster(canvas,ctx,f,W,H,layout))paintTerrain(ctx,f,W,H,layout);
  if(layout.metric&&typeof overlay==="function")overlay(ctx,layout,f);
  const mark=(p,color,r)=>{const x=layout.x+(p.x-f.bounds.min.x)/f.size.x*layout.w,z=layout.z+(p.z-f.bounds.min.z)/f.size.z*layout.h;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);ctx.fill();};
- mark(v.anchor,'#aab2ba',5);mark(v.position,'#ffffff',3);
+ mark(v.anchor,'#aab2ba',5);mark(v.position,'#ffffff',3);return painted;
 }
