@@ -5,9 +5,9 @@ This is the single coordination record for the development of X HORIZON's browse
 ## Current lease / heartbeat
 - Coordinator: Dot
 - Status: ACTIVE — Dot .177 exact optical map candidate full qualification underway; .176 live unchanged.
-- Last heartbeat (UTC): 2026-12-30T08:49:54.455Z
+- Last heartbeat (UTC): 2026-12-30T08:58:43.132Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T09:19:54.455Z
+- Lease expires: 2026-12-30T09:28:43.132Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -680,3 +680,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T08:49:54.455Z | Dot scheduled continuation | .177 isolated branch wts-055177-historical-optical-unqualified SHA81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 tree7e3706b338856be3a43ff9c3529ce528bcaa93e1 exact .176 parent42a87ea94e056b6cdc38dd79ad733f79e6aa428a, nine game-only exact paths, remote blobs/tree and detached checkout clean. Explicit expanded source chart opt-in relief ↔ historical grayscale optical using same actual already decoded integrity-checked MRO CTX/HiRISE texture and actual terrain top-UV pixel-centre crop. No additional source fetch or original asset/gameplay/waypoint/save change, no terrain/physics modification, no route. North-up equal physical projection and existing source pins/A-B chord/white player/silver anchor preserve exact positions. 24 actual (all ten CTX and both HiRISE low/high) source crop tests against separately decoded original PNG and manifest UV, exact raster pixels, original marker colors, mini radar untouched; invalid backing/flip/size fail closed. Actual fresh story desktop and 844×390 touch: 127784 changed chart pixels for optical, anchor/player exact, switch back relief exact, map/backpack/atlas retain mode only within active source, invalid backing immediately returns to original relief, renewed explicit enable, source exit hides; source cue and original scanner/pair/return/archive and ordinary pilot/lift unaffected, no requests. Visually inspected native actual 540×360 Gale chart with clearly detailed observed rock/shadow pattern vs block relief, two distinct orange pins/chord; honest grayscale and projected image posting (0.253m Gale), not mesh resolution/live weather. Focused desktop10/10, native touch1/1, all twelve registry low/high test1/1. Full 644-file exact cumulative started (A0/A1 +642 partition), expected1273 tests; no release until actual complete. Next live QA actual source map before logging optical/default switch, toggle and compare visual crop/pins/pair, field-reference cue/atlas control, normal return and cockpit. Six changed production/doc bytes exact required. Noctis higher-resolution old candidate remains HOLD; no external AI acknowledgment or unrelated work.
+
+
+- 2026-12-30T08:58:43.132Z | Dot scheduled continuation | .177 exact 81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 tree7e3706b338856be3a43ff9c3529ce528bcaa93e1 clean. All644 files, A0/A1 exits0, B876 green and no failure observed at check, not final. Await actual cumulative completion; .176 main verified unchanged. No external AI response.
