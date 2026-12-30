@@ -8,7 +8,10 @@ const mobile=readFileSync(new URL('../styles-mobile-controls-v149.css',import.me
 const hud=readFileSync(new URL('../styles-hud-v136.css',import.meta.url),'utf8');
 
 test('explicit desktop source orbit compacts existing telemetry and moves only non-spatial bearing label; real controls and touch rail unchanged',()=>{
- const compact=html.slice(html.indexOf('/* Free-orbit hull inspection:'),html.indexOf('/* Context chart is the existing expanded map.'));
+ // Scope to the two consecutive top-level inspection media blocks. Other UI
+ // styles (such as the source survey map) must not enter these assertions.
+ const compact=html.match(/\/\* Free-orbit hull inspection:[\s\S]*?\*\/\s*(@media[^\n]*\{\n[\s\S]*?^\}\s*@media[^\n]*\{\n[\s\S]*?^\})/m)?.[1];
+ assert.ok(compact, 'both inspection media blocks must remain present');
  assert.match(compact,/@media \(min-width:901px\) and \(min-height:541px\) and \(hover:hover\) and \(pointer:fine\)/);
  assert.match(compact,/@media \(min-width:901px\) and \(min-height:850px\) and \(hover:hover\) and \(pointer:fine\)/);
  assert.match(compact,/#crash\[data-bridge-view="pilot"\]\[data-astra-exterior-telemetry="true"\]\[data-astra-inspection-compact="true"\] #flight-telemetry:not\(\[hidden\]\)\{\s*display:grid!important;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
