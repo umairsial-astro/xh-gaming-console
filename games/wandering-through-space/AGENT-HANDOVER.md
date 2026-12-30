@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot inspecting actual Astra recovery / landed gameplay before isolated .184 work.
-- Last heartbeat (UTC): 2026-12-30T22:43:12.434Z
+- Status: ACTIVE — Dot .184 exact isolated candidate, full cumulative qualification underway.
+- Last heartbeat (UTC): 2026-12-30T22:47:07.359Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T23:13:12.434Z
+- Lease expires: 2026-12-30T23:17:07.359Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -919,3 +919,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
  Next agent inspect exact current main/candidates; focus actual original gameplay high-priority issues (Astra connected metal, practical illumination and recovery, Mars scientific exploration). Avoid duplicate guide-only polish; Noctis walkable remains HOLD. No external AI acknowledgement, no unrelated website changes.
 
 - 2026-12-30T22:43:12.434Z | Dot conditional claim, .183 main9a1e5721ab79b3b9d8bd97306eafed00e85516d5 exact, READY record unchanged; inspecting original actual landed/recovery gameplay and practical lights, no new candidate yet. Earlier qualified .183 remains live; prior Noctis walkable unqualified HOLD. No other AI response. Next source/runtime evidence and bounded candidate if defect observed.
+
+- 2026-12-30T22:47:07.359Z | Dot confirmed actual high-priority landed Gale cockpit defect in public .183: fresh menu→Mars daylight scenario→E original station→X exterior W3.6s raised 14.60m pads0, Space2.5s actual X15.10m, D1.2s HDG−44.1° visible original source metallic hull, red/green markers and measured terrain/shadow. Return pad HUD correctly showed 15.10m, but X→physical MAIN showed dormant orbital XYZ 0/120300/2000m, 0km/h and inapplicable N hint. .184 fixes existing source MAIN/DOCK/CREW only: local lift/offset/pad range/heading/phase/pads, actual native rear hatch/ramp and lift interlock, crew local authority/controls. No changed gameplay, source assets, camera, collision, emergency logic or saves. Actual mounted GLB NAPI canvas native focused 7/7; command-driven 14.60m, 15.1m, −44.1°; cache, save restore, manual pad return/alignment/descent, ramp open/close interlock, ordinary orbital chart restored; actual generated three source textures visually inspected. Exact isolated branch wts-055184-gale-instrument-context commit f52f6bab54bc8af3bb6e8fe7a118a424dd52bcde tree35e022c1237febe0681f7862894f225d96153a6c parent .1839a1e5721ab79b3b9d8bd97306eafed00e85516d5; six game-only files, tracked remote checkout exact. Fresh full648 registered native/QA files underway (A0/A1/B, expected1280 total). NOT qualified or released; .183 remains verified live. Next check exact full suite, compare parent and scope, standing owner authorized candidate only if qualified, then Pages exact four changed public bytes and actual fresh landed MAIN/DOCK/CREW plus original local lift/return and ordinary orbit. No other AI reply or unrelated work.
