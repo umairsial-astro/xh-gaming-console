@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+date: Wed, 30 Dec 2026 01:33:38 GMT
+
+HTTP/2 206 
+content-type: image/fits
+content-length: 305280
+date: Wed, 30 Dec 2026 01:33:39 GMT
+server: envoy
+access-control-allow-origin: *
+access-control-allow-headers: x-requested-with
+last-modified: Fri, 03 Aug 2018 15:32:59 GMT
+etag: "4d96940-57289a484274d"
+accept-ranges: bytes
+content-range: bytes 81051840-81357119/81357120
+strict-transport-security: max-age=31536000; includeSubDomains
+x-envoy-upstream-service-time: 265
+
