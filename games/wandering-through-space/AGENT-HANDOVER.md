@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .169 owner-authorized live, actual guide/game verified; follow up transient cold startup fetch.
-- Last heartbeat (UTC): 2026-12-30T04:19:17.504Z
+- Status: ACTIVE — scheduled Dot investigating observed .169 cold module fetch resilience; main unchanged.
+- Last heartbeat (UTC): 2026-12-30T04:28:49.547Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T04:19:17.504Z (released READY_FOR_HANDOVER).
+- Lease expires: 2026-12-30T04:58:49.547Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -525,3 +525,5 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 - 2026-12-30T04:14:55.673Z | Dot scheduled continuation | Controlled nonforce expected-head GitHub ref update succeeded; actual main reread exact f31c6dd95933a891d4127d9c74c339fb5bca1991. Owner standing game-only release authorization; exact .169 native1260/1260; Pages deployment run52677334468 queued. Public version and gameplay/guide verification pending, do not call live until checked. No main content other than exact clean candidate, no unrelated changes. Prior API argument attempts failed before mutation; final normal ref update exact expected main succeeded.
 
 - 2026-12-30T04:19:17.504Z | Dot scheduled continuation | Public exact .169 verification completed. Main exact f31c6dd95933a891d4127d9c74c339fb5bca1991, workflow52677334468 success, all six public changed file hashes equal exact local (index, guide registry/controller, STIS runtime, source binary/provenance/readme). Ordinary .169 browser Guide52, historical 547.6 and930 switch, pixel coordinate arrow readout, reset, existing Titan image and controls intact. Actual initial bridge startup saw one unchanged mars-mola16-mission-v144.mjs?rev=0.10.55.147 dynamic fetch failure, reported, supported in-tab recovery succeeded and unsaved mission continued. E original cockpit source, X source exterior, A/D opposite banks and moving Mars sky, pause, fresh reload showed 0 saves as initial test browser; second New Game loaded bridge normally. No save/settings changes. This is one observed transient startup failure, not claim that all cold startup is solved; prioritize actual cold module request resilience evidence, preserve recovery and no speculative global cache override. No paid/unrelated/weapon/real-world navigation work. Next take exact .169 as base after branch/main/lease/source audit, address genuine concrete visual/gameplay issue, keep other HOLD source work separate. Lease released READY_FOR_HANDOVER, automatic coordination continues. External AI acknowledgement not observed.
+
+- 2026-12-30T04:28:49.547Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER on exact .169 live f31c6dd95933a891d4127d9c74c339fb5bca1991. No newer .170 candidate observed; examine previously observed unchanged dynamic module cold startup fetch resilience, reproduce/source-test before any change; no broad override, no publication without full native and actual source/visual review. No other AI acknowledgement.
