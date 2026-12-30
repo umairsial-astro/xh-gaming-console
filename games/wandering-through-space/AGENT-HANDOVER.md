@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .174 exact native qualification complete; controlled release and public terrain science QA next.
-- Last heartbeat (UTC): 2026-12-30T07:16:04.904Z
+- Status: ACTIVE — Dot .174 qualified main updated; Pages deployment and live science journey pending.
+- Last heartbeat (UTC): 2026-12-30T07:16:32.646Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T07:46:04.904Z
+- Lease expires: 2026-12-30T07:46:32.646Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -626,3 +626,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T07:16:04.904Z | Dot scheduled continuation | Exact .174 qualified native/QA all642 registered files, standalone A0/A1 each1/1 exit0, B640 files1268/1268 exit0, total1270/1270 with no failures/cancelled/skips/todo. Exact local SHA44ea9ea1376cffc5a4980034391c36c4d0eeeff5 tree1c82ce6ff6c35f97e5cbdfb11b9e7ee2ed282b55 tracked clean, clean branch wts-055174-clean-release-candidate exact. Standing owner game-only qualified release, source/visual review actual native chart and touch proofs; verify fresh lease/main then nonforce expected-head fast-forward, Pages hashes and actual original story/Gale scanner/backpack pair/return and bridge gameplay; no saved writes. No external AI reply.
+
+
+- 2026-12-30T07:16:32.646Z | Dot scheduled continuation | Expected-main nonforce fast-forward from .173 to exact tested .174 44ea9ea1376cffc5a4980034391c36c4d0eeeff5 succeeded; main reread identical, Pages52701534378 queued. Pending public exact hashes and actual playthrough of science analysis, do not call .174 live verified yet.
