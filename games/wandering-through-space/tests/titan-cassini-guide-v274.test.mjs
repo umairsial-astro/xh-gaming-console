@@ -61,6 +61,6 @@ await w.select(spec.id);assert(w.model);flush(now+60);assert(count()>10000);w.re
 const wrong=new T.DataTexture(new Uint8Array(4),1,1);let wrongDrops=0;wrong.addEventListener('dispose',()=>wrongDrops++);await assert.rejects(()=>titan.loadTitanCassiniPlate(spec,{textureLoader:async()=>wrong}),/dimensions/);assert.equal(wrongDrops,1);
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 assert.equal(mapped['./src/field-guide-titan-v274.mjs'],'./src/field-guide-titan-v274.mjs?rev=0.10.55.141');
-assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.180');
+assert.equal(mapped['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.181');
 assert.equal(JSON.stringify(BODIES),beforeBodies);
 console.log('PASS exact historical Cassini image pixels, native selection/draw/zoom/reset, late discard, outage and retry, unchanged celestial registry.');

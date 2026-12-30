@@ -1300,3 +1300,6 @@ Exact .171 parent. Add one optional shared desktop/mobile orbital pilot exterior
 ### 0.10.55.180 — historical Phobos optical observation
 - [x] Retain the actual DLR historical neutral exterior mesh. DLR-controlled Stooke visualization mosaic identified, but exact archive retrieval returned HTTP 403; do not create an unregistered or invented global texture.
 - [x] Add separate demand-loaded NASA HiRISE PIA10369 fixed source photograph of Phobos: exact archived frame and reproducible browser derivative, source/credit/limitations and original link. No new geometry, in-flight load or mission changes.
+
+### 0.10.55.181 — historical source credit outside the image
+- [x] Correct the observed public .180 Phobos fit-view credit overlay. Move the existing credit into normal viewer-column flow after the canvas, preserving all actual attribution and source links. Frame against the final available host, allow mobile scroll, preserve zoom, selection, source art and ordinary models. No game asset, mission or save changes.

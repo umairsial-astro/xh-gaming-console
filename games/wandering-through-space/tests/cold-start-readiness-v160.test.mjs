@@ -51,7 +51,8 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  for(const name of ['astra-motion-input-v113.mjs','source-gait-cadence-v209.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.167');
  for(const name of ['surface-world-space-pilot-repair-v125.mjs','surface-world-motion-carrier-mars-v125.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.168');
  assert.equal(imports['./src/uranus-stis-guide-v308.mjs'],'./src/uranus-stis-guide-v308.mjs?rev=0.10.55.169');
- for(const name of ['field-guide-controls-v137.mjs','field-guide-phobos-hirise-v315.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.180');
+ assert.equal(imports['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.181');
+ assert.equal(imports['./src/field-guide-phobos-hirise-v315.mjs'],'./src/field-guide-phobos-hirise-v315.mjs?rev=0.10.55.180');
  assert.equal(imports['./src/render-stage-continuity-v124.mjs'],'./src/render-stage-continuity-v124.mjs?rev=0.10.55.171');
  for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.172');
  for(const name of ['flight-plan-v166.mjs','astra-bridge-console-v143.mjs','navigation-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.179');

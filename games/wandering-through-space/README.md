@@ -1258,3 +1258,6 @@ In the original physical MAIN cockpit display and flight computer, a fresh stati
 
 #### 0.10.55.180 — actual historical Phobos optical plate
 Options → Model encyclopedia → Astronomy → Phobos · HiRISE historical observation shows the original published 2008 camera view (full frame, resized for browser), distinct from the separate rotating measured DLR shape. Zoom or reset to fit; the fixed plate never rotates or substitutes a photo for the orbital geometry. Color is a published blue-green/red/near-infrared composite, not a live observation or global albedo map. Source credits and NASA original are linked.
+
+#### 0.10.55.181 — unobstructed source exhibits
+The Object & equipment library credits now occupy their own row below the source viewport rather than covering its lower edge. Fit/reset uses the available canvas after the credit and controls are present; zoom, source links, original photographic frames, model geometry and gameplay are unchanged.
