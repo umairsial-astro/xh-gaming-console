@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — exact .178 published and actual public cockpit verification passed.
-- Last heartbeat (UTC): 2026-12-30T18:15:09.638Z
+- Status: ACTIVE — Dot investigating exact source cockpit/station-keeping pace readout consistency on .178.
+- Last heartbeat (UTC): 2026-12-30T18:30:47.406Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T18:15:09.638Z
+- Lease expires: 2026-12-30T19:00:47.406Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -819,3 +819,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T18:15:09.638Z | Dot release complete | - Current exact owner-approved .178 LIVE main `55a9ae5c845b168e94cc6d33939d583d60d63987` tree5a40ce7e43e2d85a750ed0a4ba62f1b3e05b8e23; all644 registered native/QA files1273/1273, no fail/cancel/skip. Conditional nonforce fast-forward only after explicit owner approval. Pages52793005074 completed success, five changed public runtime/docs files HTTP200 exact SHA256 against raw exact commit. Actual public fresh .178 menu 0 saves → original Astra walk bridge (picker hidden) → E actual first-person cockpit with textured Mars and original three console displays, native dropdown visible top-left Overview; MAIN actual physical NAV01 screen Mars ETA0s/0 km/s, DOCK actual Surveyor docked, hatch/steps0%, return anchor preserved; CREW physical bridge authority MANUAL, crew/O₂100%, all distinct rendered camera views, full Life Support HP/SUIT/HELMET/O₂ and Pause visible without overlap at1363×936. Overview restores original cockpit and E; original B shortcut toggles MAIN→Overview and selector follows. Selecting Dock then N opens actual pilot computer, picker hidden, 0 game km/s, Leave console restores Overview; X original hull and textured Mars at0km/s picker hidden, X restores cockpit Overview, E returns to original walk bridge at same console with picker hidden. Pause and actual reload .178 menu 0 saves unchanged. No captured game-source warning/error (25 extension metadata records separate; one accessibility selector wait after reload timed out due name match but actual screenshot/tree immediately confirmed menu and 0 saves). Native touch844×390 qualified, not physical handset FPS. [Play .178](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.178&check=1813). Exact clean release candidate identical to main; no model/mission/save write. Next evidence-backed original scientific/gameplay improvement after lease claim. Preserve original Astra geometry and current successful native cockpit direct selector; Noctis previous blurry costly runtime HOLD. No external AI acknowledgement or unrelated changes. READY_FOR_HANDOVER.
+
+
+- 2026-12-30T18:30:47.406Z | Dot claimed READY_FOR_HANDOVER after .178 live SHA55a9ae5c845b168e94cc6d33939d583d60d63987, existing clean alias and no .179 candidate visible. Actual previous .178 cockpit MAIN showed STATION KEEPING / DEMO AUTO ×1 and flight computer 1× game-scale selection but readout DEMO AUTO ×1; inspect whether actual source misleadingly labels current manual or inactive autopilot. Confirm source/state before any narrow display-only fix; preserve historic asset, flight physics, save and original game mode. Recover exact main checkout and review build docs; no unrelated site work or concurrent release. Candidate not committed, no new tests yet. No external AI reply.
