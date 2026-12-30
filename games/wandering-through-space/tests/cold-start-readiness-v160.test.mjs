@@ -34,14 +34,15 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.170':'?rev=0.10.55.164'));
  for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-map-observables-v138.mjs'?'?rev=0.10.55.164':'?rev=0.10.55.154'));
  assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.162');
- for(const name of ['planet-surface-map-ui-v169.mjs','mars-jezero-hirise-source-v296.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.155');
- for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','planet-surface-v168.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(['planet-surface-v168.mjs','mars-ctx-ground-sites-v289.mjs'].includes(name)?'?rev=0.10.55.166':name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.172':'?rev=0.10.55.157'));
+ assert.equal(imports['./src/mars-jezero-hirise-source-v296.mjs'],'./src/mars-jezero-hirise-source-v296.mjs?rev=0.10.55.155');
+ for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-ctx-ground-sites-v289.mjs'?'?rev=0.10.55.166':name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.172':'?rev=0.10.55.157'));
  for(const name of ['mars-argyre-ctx-source-v298.mjs','mars-utopia-ctx-source-v299.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.159');
  assert.equal(imports['./assets/mars-regional-128ppd/index.mjs'],'./assets/mars-regional-128ppd/index.mjs?rev=0.10.55.166');
  for(const name of ['astra-sleep-chamber-v153.mjs','astra-sleep-room-pbr-v292.mjs','carrier-art-dock-clearance-v141.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.158');
  for(const name of ['manual-space-state-v124.mjs','manual-space-state-v127.mjs','surface-world-controls-v126.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.163');
  for(const name of ['inventory-ui-v138.mjs','state-mars-v119.mjs','astra-equipment-material-v117.mjs','survey-observation-state-v306.mjs','field-guide-machinery-v117.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
- for(const name of ['survey-scanner-world-v306.mjs','survey-transect-v313.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.174');
+ assert.equal(imports['./src/survey-scanner-world-v306.mjs'],'./src/survey-scanner-world-v306.mjs?rev=0.10.55.174');
+ for(const name of ['survey-transect-v313.mjs','survey-log-map-v314.mjs','planet-surface-v168.mjs','planet-surface-map-ui-v169.mjs','planet-survey-map-raster-v172.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.175');
  for(const name of ['surface-physics-core-mars-v118.mjs','mars-context-map-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
  for(const name of ['mars-eberswalde-ctx-source-v301.mjs','flight-machinery-mars-v124.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.166');
  assert.equal(imports['./src/cinematic-v131.mjs'],'./src/cinematic-v131.mjs?rev=0.10.55.165');

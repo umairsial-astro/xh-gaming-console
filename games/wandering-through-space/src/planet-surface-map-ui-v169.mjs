@@ -1,3 +1,4 @@
+import {syncSurveyLogMapUI} from './survey-log-map-v314.mjs';
 import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 import {mountWrightOptical,clearWrightOptical} from './pluto-wright-optical-map-v237.mjs';
 import {mountEuropaFom} from './europa-fom-map-v212.mjs';
@@ -13,6 +14,7 @@ export function planetSurfaceMapContext(world){
  return {localLabel:name+' terrain',description:name+' local survey terrain is read-only. Silver marker: return beacon. White marker: your position. The independent celestial atlas cannot change the survey or carrier return anchor.'};
 }
 export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.document}={}){
+ syncSurveyLogMapUI(world,{local,doc});
  const v=world.planetSurface;if(!v?.active){clearWrightOptical(world);return false;}if(world.atlasBridge?.active||v.field?.siteId!=='pluto-wright-west')clearWrightOptical(world);if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
  const name=v.field.siteName||v.profile.name,$=id=>doc?.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value;};

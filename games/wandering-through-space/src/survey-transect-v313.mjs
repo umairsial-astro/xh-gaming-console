@@ -1,6 +1,7 @@
 // Compare only historical observations in one registered Mars source frame.
 // This is a display-only analysis, never a navigation route or instrument reading.
 import {normalizeSurveyObservation,observationCoordinates} from './survey-observation-state-v306.mjs';
+import {rememberSurveyMapPair,readSurveyMapPair} from './survey-log-map-v314.mjs';
 import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 const sameSource=(a,b)=>a&&b&&a.siteId===b.siteId&&a.sourceUrl===b.sourceUrl&&a.sourceEpoch===b.sourceEpoch&&a.datum===b.datum&&a.sourceSpacingM===b.sourceSpacingM;
 const finite=Number.isFinite, signed=(n,unit)=>((n>0?'+':'')+((n===0?0:n).toLocaleString('en-US'))+unit);
@@ -56,7 +57,7 @@ export function renderSurveyTransect(w,section,rows,doc,field=null){
  const controls=element(doc,'div','survey-transect-controls'),a=element(doc,'select'),b=element(doc,'select');a.id='survey-transect-a';b.id='survey-transect-b';
  const option=(i)=>{const o=element(doc,'option','','#'+(i+1)+' · '+marsGroundSurveySite(rows[i].siteId).name+' · '+observationCoordinates(rows[i]));o.value=String(i);return o;};
  for(const i of starts)a.append(option(i));
- const activeIndex=starts.find(i=>field&&rows[i].siteId===field.siteId&&rows[i].displaySpacingM===field.displaySpacingM&&pairs(i).some(j=>rows[j].displaySpacingM===field.displaySpacingM));a.value=String(activeIndex??starts[0]);const la=element(doc,'label','','Point A'),lb=element(doc,'label','','Point B');la.setAttribute('for',a.id);lb.setAttribute('for',b.id);la.append(a);lb.append(b);controls.append(la,lb);box.append(controls);
+ const activeIndex=starts.find(i=>field&&rows[i].siteId===field.siteId&&rows[i].displaySpacingM===field.displaySpacingM&&pairs(i).some(j=>rows[j].displaySpacingM===field.displaySpacingM));const remembered=field?readSurveyMapPair(w):null,preferredA=remembered?remembered[0]-1:null;a.value=String(starts.includes(preferredA)?preferredA:activeIndex??starts[0]);const la=element(doc,'label','','Point A'),lb=element(doc,'label','','Point B');la.setAttribute('for',a.id);lb.setAttribute('for',b.id);la.append(a);lb.append(b);controls.append(la,lb);box.append(controls);
  const result=element(doc,'div','survey-transect-result');result.id='survey-transect-result';result.setAttribute('role','status');result.setAttribute('aria-live','polite');box.append(result);
  function update(){
   const A=rows[Number(a.value)],B=rows[Number(b.value)],cmp=compareSurveyEndpoints(A,B);
@@ -69,6 +70,7 @@ export function renderSurveyTransect(w,section,rows,doc,field=null){
   result.append(element(doc,'p','survey-transect-note',grade));
   // Only the active, validated matching source chapter can supply intermediate
   // terrain. Archived comparisons work offline, and never fetch or fabricate it.
+  if(field)rememberSurveyMapPair(w,A,B);
   const profile=sampleSurveyTransect(A,B,field);
   if(profile){
    const fig=element(doc,'figure','survey-transect-figure'),chart=element(doc,'canvas');chart.id='survey-transect-profile';chart.setAttribute('role','img');chart.setAttribute('aria-label','Historical displayed mesh relative to Point A: '+profile.points.length+' samples, approximate min '+modelM(profile.minM)+' m, max '+modelM(profile.maxM)+' m.');drawProfile(chart,profile);
@@ -76,6 +78,6 @@ export function renderSurveyTransect(w,section,rows,doc,field=null){
   }else result.append(element(doc,'p','survey-transect-note','Intermediate mesh profile unavailable unless both points match the active registered source and mesh stride. Endpoint comparison remains available; no interpolated terrain is invented.'));
   result.append(element(doc,'p','survey-transect-note','Historical source: '+A.sourceEpoch+' · '+A.uncertainty+(A.uncertainty!==B.uncertainty?' · Point B source limitation: '+B.uncertainty:'')));
  }
- function chooseB(){const options=pairs(Number(a.value));b.replaceChildren(...options.map(option));const matching=field&&rows[Number(a.value)]?.siteId===field.siteId?options.find(j=>rows[j].displaySpacingM===field.displaySpacingM):undefined;b.value=String(matching??options[0]);update();}
- a.addEventListener('change',chooseB);b.addEventListener('change',update);chooseB();section.append(box);
+ function chooseB(preferred=null){const options=pairs(Number(a.value));b.replaceChildren(...options.map(option));const matching=field&&rows[Number(a.value)]?.siteId===field.siteId?options.find(j=>rows[j].displaySpacingM===field.displaySpacingM):undefined;b.value=String(options.includes(preferred)?preferred:matching??options[0]);update();}
+ a.addEventListener('change',()=>chooseB());b.addEventListener('change',update);chooseB(remembered?remembered[1]-1:null);section.append(box);
 }

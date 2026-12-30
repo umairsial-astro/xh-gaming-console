@@ -46,10 +46,11 @@ function cachedRaster(canvas,ctx,f,W,H,layout){
   ctx.drawImage(found.layer,0,0);return true;
  }catch{return false;}
 }
-export function drawSurveyMap(v,canvas){
+export function drawSurveyMap(v,canvas,overlay=null){
  if(!v?.active||!canvas)return;const ctx=canvas.getContext('2d');if(!ctx)return;
  const f=v.field,W=canvas.width,H=canvas.height,layout=surveyLayout(v,W,H,{roundMini:canvas.id==='mini-map'});
  if(!cachedRaster(canvas,ctx,f,W,H,layout))paintTerrain(ctx,f,W,H,layout);
+ if(layout.metric&&typeof overlay==="function")overlay(ctx,layout,f);
  const mark=(p,color,r)=>{const x=layout.x+(p.x-f.bounds.min.x)/f.size.x*layout.w,z=layout.z+(p.z-f.bounds.min.z)/f.size.z*layout.h;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);ctx.fill();};
  mark(v.anchor,'#aab2ba',5);mark(v.position,'#ffffff',3);
 }

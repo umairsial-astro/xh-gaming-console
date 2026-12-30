@@ -28,7 +28,7 @@ class Base{
 }
 const ctx=vm.createContext({document:doc,console});
 const modules=new Map;
-const actual=new Set(['survey-solar-clock-v175.mjs','planet-solar-time-v147.mjs','astra-pilot-hud-v152.mjs','planet-survey-map-raster-v172.mjs','planet-surface-map-ui-v169.mjs','planet-surface-v168.mjs','mars-olympus-ground-entry-v287.mjs','mars-ctx-ground-sites-v289.mjs','europa-fom-map-v212.mjs','surface-world-mobile-controls-v149.mjs','map-atlas-bridge-v135.mjs']);
+const actual=new Set(['survey-solar-clock-v175.mjs','planet-solar-time-v147.mjs','astra-pilot-hud-v152.mjs','planet-survey-map-raster-v172.mjs','planet-surface-map-ui-v169.mjs','survey-log-map-v314.mjs','survey-observation-state-v306.mjs','planet-surface-v168.mjs','mars-olympus-ground-entry-v287.mjs','mars-ctx-ground-sites-v289.mjs','europa-fom-map-v212.mjs','surface-world-mobile-controls-v149.mjs','map-atlas-bridge-v135.mjs']);
 function module(name,importer=null){
  if(modules.has(name))return modules.get(name);
  let m;if(actual.has(name)){const text=load(resolve(name==='map-atlas-bridge-v135.mjs'?source:stage,'src',name));m=new vm.SourceTextModule(text,{context:ctx,identifier:name});}
