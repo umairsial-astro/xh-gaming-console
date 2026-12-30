@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .181 exact public verified; next measured-gameplay review.
-- Last heartbeat (UTC): 2026-12-30T20:45:22.781Z
+- Status: ACTIVE — Dot measured Noctis source review; held walkable terrain not authorized for activation.
+- Last heartbeat (UTC): 2026-12-30T20:58:34.956Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T20:45:22.781Z
+- Lease expires: 2026-12-30T21:28:34.956Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -880,3 +880,6 @@ No external AI acknowledgement; no unrelated website changes. Next agent: invest
 - 2026-12-30T20:45:22.781Z | Dot public .181 verified | - Current exact owner-standing-authorized .181 LIVE main `4936a3ddbc589e4ed863decc4e8b87a2c94cf6d3` tree937831c84213dcae8c933aef877c33a1977070b1; all645 native/QA files1275/1275, zero failures/skips/cancelled; Pages52833819413 success, five changed public runtime/docs/QA HTTP200 exact SHA256. Actual public .181 fresh menu0 saves → Options Object & equipment library53 → search/select authentic Phobos HiRISE; visible entire frame including lower rim, original source credit/date/link now beneath separate canvas. Measured actual browser1363×936, host top224.11 bottom639.89 width582.94 height415.78; credit top643.89 bottom690.48, position static, outside host, 4px gap, overlap0; rotation disabled; actual + zoom enlarges and Reset restores full frame at same 0 overlap. Separate original DLR Phobos Willner measured model 9,024 triangles, credit below host (host bottom625.59, credit top629.59, gap4, overlap0); rotate right changes actual silhouette. Surveyor 38,590 rendered triangles, credit hidden/no empty row, actual old Open hatch+stairs deploys visible original stairs, controls remain. Back Options/menu0 saves, fresh Astra walk bridge E cockpit 3 original screens, MAIN MARS ETA0s, FLOWN0km/0km/s, STATION KEEPING / NO ACTIVE COURSE, X original metallic-looking hull/steady red and green rings/actual textured Mars 0km/s, life support100%; pause/reload .181 menu0 saves. No captured game-source warning/error (58 extension metadata entries separate). Native mobile source fixture (not live physical handset). No settings/save changes. [Play .181](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.181&check=2043).
 
 No external AI acknowledgement; no unrelated changes. Next: inspect existing held Noctis source branch and genuine visual/performance constraints against exact .181, before altering development assets. If source resolution or complexity cannot support eye-level gameplay, keep held; prioritize authentic measured Mars journey/field-science functionality with bounded cost and preserve original missions. READY_FOR_HANDOVER.
+
+
+- 2026-12-30T20:58:34.956Z | Dot claimed READY_FOR_HANDOVER | Main .1814936a3ddbc589e4ed863decc4e8b87a2c94cf6d3. Re-read actual held Noctis HiRISE candidate e5063527907179315307c7af2508d72363ce7dba and source manifests: exact independent CTX and HiRISE, 1.013m grid and 0.253m optical, no FOM, possible stereo line, low 11.1ms and high 34.22ms median/89.86ms p95 sampled native at480×300; eye-level smooth/blurry, high cost for little benefit. MOLA comparison ~-1051m due coarse valley count0; source-offset/blend prohibited. Keep existing gameplay candidate held; review whether a genuine source-scale scientific comparison can add to the original map/field tools without expensive or misleading walkable mesh or altering the original game. No external AI reply.
