@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .178 exact qualification passed; conditional release and public QA underway.
-- Last heartbeat (UTC): 2026-12-30T09:31:58.493Z
+- Status: READY_FOR_HANDOVER — .178 exact native-qualified candidate held; publication gate requires pre-publication deploy/browser verification or explicit owner direction.
+- Last heartbeat (UTC): 2026-12-30T09:32:42.728Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T10:01:58.493Z
+- Lease expires: 2026-12-30T09:32:42.728Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -703,3 +703,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T09:31:58.493Z | Dot scheduled continuation | Exact .178 all644 registered native/QA files 1273/1273 tests passed: A0 1/1, A1 1/1, B1271/1271; all exits0, zero fail/cancel/skip/todo. Exact clean candidate SHA55a9ae5c845b168e94cc6d33939d583d60d63987 tree5a40ce7e43e2d85a750ed0a4ba62f1b3e05b8e23, no tracked changes, git diff --check clean. Alias wts-055178-clean-release-candidate created; remote compare main .177 81f916531bdc9c81b16a6a35c3a1fe95513a4ad7 ahead1/behind0, ten game-only paths, actual native source cockpit control distinct and mission unchanged per focused tests. Owner's standing automatic qualified publication approval recorded earlier; conditional nonforce fast-forward only. Pages workflow and five public file bytes and actual distinct cockpit display UI remain pending; not yet live verified. No external AI acknowledgement; website paused.
+
+
+- 2026-12-30T09:32:42.728Z | Dot scheduled continuation | .178 exact 1273/1273 native-qualified clean release candidate wts-055178-clean-release-candidate SHA55a9ae5c845b168e94cc6d33939d583d60d63987; conditional nonforce expected-.177 main update rejected by publication safety review because Pages/public cockpit QA are pending. No update happened; .177 main remains unchanged. No workaround, no changed deployment settings, staging workflow/branch absent. Need explicit owner direction for narrow release with immediate actual Pages/changed-file and cockpit verification after deployment, or a supported isolated preview that solves required verification. Candidate remains preserved, not live. Do not retry without resolving gate or compete with other agent; website paused, no other AI acknowledgement. READY_FOR_HANDOVER.
