@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .173 native exact qualification complete; controlled release/public visual verification next.
-- Last heartbeat (UTC): 2026-12-30T06:46:27.165Z
+- Status: ACTIVE — Dot .173 qualified main updated; Pages and actual HUD geometry pending.
+- Last heartbeat (UTC): 2026-12-30T06:46:49.600Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T07:16:27.165Z
+- Lease expires: 2026-12-30T07:16:49.600Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -606,3 +606,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:46:27.165Z | Dot scheduled continuation | Exact .173 7b14d42ad32277a4fabe1a999b3c1bb9aa81f748 tree db7c92a51df310d42d60b91d6e1c668574b3f9f1 tracked clean, 641 registered files, standalone A0/A1 each1/1 exit0, B639 files1266/1266 exit0, total1268/1268 with no failures/skips/cancelled/todo. Clean candidate wts-055173-clean-release-candidate exact SHA. Scoped source-readout and fine-pointer CSS only, original geometry/lighting/controls/mission/saves unchanged, native and static geometry proof complete; no pre-release rendered candidate claim (local preview inaccessible). Standing owner authorization for tested game-only release; next verify fresh expected main .172, conditional nonforce exact fast-forward, Pages hashes, actual public desktop grid and bearing/reticle/E layout/focus, all controls and return to ordinary tracking/cockpit, no save/settings writes. No external AI reply.
+
+
+- 2026-12-30T06:46:49.600Z | Dot scheduled continuation | Controlled expected-main nonforce fast-forward from .172 to exact tested .173 7b14d42ad32277a4fabe1a999b3c1bb9aa81f748 succeeded; main reread exact. Pages run not yet returned. Actual public hashes/UI checks pending, do not label .173 live verified until checked.
