@@ -56,7 +56,8 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/field-guide-phobos-hirise-v315.mjs'],'./src/field-guide-phobos-hirise-v315.mjs?rev=0.10.55.180');
  assert.equal(imports['./src/render-stage-continuity-v124.mjs'],'./src/render-stage-continuity-v124.mjs?rev=0.10.55.171');
  for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.172');
- for(const name of ['flight-plan-v166.mjs','astra-bridge-console-v143.mjs','navigation-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.179');
+ for(const name of ['flight-plan-v166.mjs','astra-bridge-console-v143.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.183');
+ assert.equal(imports['./src/navigation-v160.mjs'],'./src/navigation-v160.mjs?rev=0.10.55.179');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.170');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });
