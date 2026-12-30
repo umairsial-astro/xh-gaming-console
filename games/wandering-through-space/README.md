@@ -1272,3 +1272,7 @@ The original mounted MAIN screen now draws a stronger chart grid and slightly th
 #### 0.10.55.184 — correct Gale inspection cockpit telemetry
 
 The optional **Mars daylight · Astra inspection** chapter now uses its actual local game state on all three original physical instrument displays. MAIN shows lift above the parked reference, local X/Z, distance to the original pad, current heading, alignment/landing phase and pad deployment. DOCK shows the native rear hatch/ramp and the lift interlock; CREW shows local authority and the applicable control hints. The screen no longer displays the dormant orbital XYZ anchor, km/h or N flight-computer hint during Gale inspection. These are fictional game-local readings, not operational aerospace guidance or measured terrain altitude. The ordinary orbital navigation display, crew controls, source model and saves remain unchanged.
+
+#### 0.10.55.185 — return guidance for the Gale local inspection
+
+The optional landed Astra chapter now shows the actual pad direction relative to the ship's current game heading in the HUD and original CREW instrument. When within the existing alignment radius, the cue changes to the remaining heading correction so turning near the center cannot produce a misleading jump in bearing. The player still flies the ship with the existing manual controls, explicitly presses E only when alignment is available, and holds S to land. No new autopilot, physics, saved state, route, or arrow tied to the free-look camera is introduced.

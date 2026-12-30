@@ -35,7 +35,7 @@ test('actual source displays follow local landed lift, return, interlock, alignm
   const DT=1/60,tick=(input,n)=>{for(let i=0;i<n;i++)assert(stepAstraGroundChapter(m,input,DT,{authorized:true}));};
   update();assert.match(all(),/W LIFT \/ E EXIT/);
   tick({forward:1},219);tick({jump:true},151);tick({right:1},66);update();
-  assert.match(all(),/LIFT 14.60 M/);assert.match(all(),/X \+15.1 \/ Z \+0.0 M/);assert.match(all(),/PAD 15.1 M \/ HDG -44.1°/);assert.match(all(),/RETURN TO PAD \/ PADS 0%/);assert.match(all(),/PAD X0 Z0 \/ HDG 0°/);assert.doesNotMatch(all(),/KM\/H|120300|SHIFT|FLIGHT COMPUTER/);
+  assert.match(all(),/LIFT 14.60 M/);assert.match(all(),/X \+15.1 \/ Z \+0.0 M/);assert.match(all(),/PAD 15.1 M \/ HDG -44.1°/);assert.match(all(),/RETURN TO PAD \/ PADS 0%/);assert.match(all(),/PAD RIGHT 136°/);assert.doesNotMatch(all(),/KM\/H|120300|SHIFT|FLIGHT COMPUTER/);
   assert.deepEqual(deck.userData.bridgeTelemetry.offsetXZ,q.offsetXZ);assert.equal(deck.userData.bridgeTelemetry.liftM,q.liftM);
   if(process.env.WTS_GALE_QA_DIR)for(const [name,d] of Object.entries(rec.screens))writeFileSync(process.env.WTS_GALE_QA_DIR+'/gale-console-'+name+'.png',d.ctx.canvas.toBuffer('image/png'));
   const key=rec.last,versions=Object.values(rec.screens).map(d=>d.map.version);tick({},30);update();assert.equal(rec.last,key);assert.deepEqual(Object.values(rec.screens).map(d=>d.map.version),versions,'unchanged hold does not redraw textures');
