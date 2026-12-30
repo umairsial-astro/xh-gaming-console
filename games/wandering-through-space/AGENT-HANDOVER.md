@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .174 exploring bounded source science/gameplay improvement; .173 live unchanged.
-- Last heartbeat (UTC): 2026-12-30T06:58:06.268Z
+- Status: ACTIVE — Dot .174 historical terrain transect candidate exact; full qualification in progress, .173 live unchanged.
+- Last heartbeat (UTC): 2026-12-30T07:04:49.855Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T07:28:06.268Z
+- Lease expires: 2026-12-30T07:34:49.855Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -617,3 +617,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:58:06.268Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER, main and qualified .173 both exact 7b14d42ad32277a4fabe1a999b3c1bb9aa81f748; no .174 branch. Prioritize meaningful source-grounded exploration/science or actual gameplay issue over cosmetic iteration; no external AI acknowledgement.
+
+
+- 2026-12-30T07:04:49.855Z | Dot scheduled continuation | New .174 exact isolated wts-055174-source-transect-unqualified SHA44ea9ea1376cffc5a4980034391c36c4d0eeeff5 tree1c82ce6ff6c35f97e5cbdfb11b9e7ee2ed282b55, parent live .173 7b14d42ad32277a4fabe1a999b3c1bb9aa81f748, nine game-only paths all Git blobs and tree verified local/remote and exact tracked clean. Historical terrain transect analysis in original Backpack: player physically logs two source scanner points; same-source/epoch/datum only, local chord separation and signed rounded endpoint elevation change, grade withheld for <2 mesh strides/20m and conservative rounding-only interval ±10m before DEM uncertainty. Active matching registered historical source only: no new fetch, actual displayed triangle elevations sampled at least one mesh stride apart, <=65 samples, relative model relief with source uncertainty; archived journal endpoint comparison persists but no invented intermediate profile. Point selectors filter by source, active source default, reverse A/B, no new save field/state/geometry/terrain change. Actual fresh original Gale story desktop and native844×390 touch fixtures: physically walk/scan two points ~18m apart, paused backpack actual canvas chart, reverse, zero requests/mutations, physically return exact parked state, save/resume both rows, archived endpoint comparison no graph, ordinary Surveyor cabin/pilot/lift intact; actual native rendered chart visually inspected (3 real model samples, relative model relief). Actual Gale HiRISE and Eberswalde CTX math tested with 10 samples (8.903m/178.735m spacing respectively), reversed exact model sample values; real high Gale source max65 samples and quality mismatch guards. Focused8/8 + final new math/UI2/2 + final touch1/1; source journal original tests preserved. 642 total registered *.test.mjs files full exact cumulative qualification started (two standalones +640 partition); expected1270 tests, wait final exit codes and footers, no duplicate. Next exact compare and qualification before conditional nonforce release; public browser test fresh Original Mars story → actual Gale close-up, physically log two separated readings, Backpack transect chart/A-B reverse read-only, return E beacon, archived comparison no chart, no save/settings writes; also original bridge/pilot ordinary startup. No external AI acknowledgement, no unrelated work.
