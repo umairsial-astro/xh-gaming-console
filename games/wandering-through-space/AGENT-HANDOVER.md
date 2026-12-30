@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — Dot .172 live verified; next priority source-preserving hull visual/details, no competing release.
-- Last heartbeat (UTC): 2026-12-30T06:21:05.649Z
+- Status: ACTIVE — Dot evaluating .173 source-preserving hull visual improvement; exact .172 live unchanged.
+- Last heartbeat (UTC): 2026-12-30T06:28:37.810Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T06:21:05.649Z
+- Lease expires: 2026-12-30T06:58:37.810Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -594,3 +594,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T06:21:05.649Z | Dot scheduled continuation | Exact .172 publicly verified, Current exact owner-authorized .172 LIVE main `37e952877b1425489b6e247bab6d134a537ab164`; all640 registered native/QA files 1267/1267 green, zero skipped/cancelled, Pages52693438640 success, nine public runtime/docs HTTP200 SHA256 exact. Fresh normal bridge startup first try; original E cockpit with three displays and textured Mars; X exterior and direct INSPECT HULL opened existing flight computer. All six named actual source angles rendered distinctly, position/target/speed/owner unchanged at 0 km/s and 100% energy; underside full-frame fit and normal camera clearance. A/D opposite banks −16.27/+16.91 degrees in manual orbit; N nearby Mars restored automatic tracking, same target/position/speed, pause/reload0 saves unchanged; library52 models and STIS 0.36860→0.14240 verified. No captured game-source warning/error (extension metadata separate); no saves/settings writes. Physical handset FPS not certified. [Play .172](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.172&check=0619). Candidate wts-055172-clean-release-candidate matches main, original unqualified candidate history retained. READY_FOR_HANDOVER. Next evaluate genuine source-preserving hull detail/connected material, integrated window/emergency lighting, especially the shadowed underside and existing dark window band; distinguish opaque source recess from actual hole, preserve original geometry and game logic, quantify real pixel/cost and verify original source in low/high/day/night before considering an incremental release. If no genuine improvement, select a concrete exploration/gameplay defect or a source-grounded feature; reject broad speculative overrides. External AI acknowledgement remains absent. No unrelated or paid changes.
+
+
+- 2026-12-30T06:28:37.810Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after comparing main and previously exact .172 candidate 37e952877b1425489b6e247bab6d134a537ab164; no .173 branch exists. Inspect real hull/camera render and original source lighting, preserve all original assets and gameplay; qualify tangible improvement only. No external AI reply.
