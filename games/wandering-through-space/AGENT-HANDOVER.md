@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .183 fully qualified and public QA verified.
-- Last heartbeat (UTC): 2026-12-30T22:30:30.520Z
+- Status: ACTIVE — Dot inspecting actual Astra recovery / landed gameplay before isolated .184 work.
+- Last heartbeat (UTC): 2026-12-30T22:43:12.434Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T22:30:30.520Z
+- Lease expires: 2026-12-30T23:13:12.434Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -917,3 +917,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 - 2026-12-30T22:30:30.520Z | Dot .183 LIVE, READY_FOR_HANDOVER. - Current exact owner-standing-authorized .183 LIVE main `9a1e5721ab79b3b9d8bd97306eafed00e85516d5` treefa06899128e691ba0cbfd27bc295bff7e109072b, all647 registered native/QA files1279/1279 no failures/skips/cancelled, Pages52850718682 success and five changed public docs/runtime HTTP200 exact bytes/SHA256 against raw commit. Actual .183 fresh menu0 saves→Astra pilot bridge E→MAIN at1363×936 software actual552×379 (cold42ms,20.9fps); all three grid rows visibly continuous compared to .182 gaps, then settled576×396 28.8ms/29.1fps (prior .182 same size29.1–30.1ms, not physical device benchmark or causal FPS guarantee). MARS ETA0s FLOWN0km/0km/s NO ACTIVE COURSE correctly shown. Actual DOCK and CREW borders visible continuous, original docked/hatch0/steps0/return anchor and manual/crew/O₂100% displayed. N ordinary flight computer retained original thin grid, Phobos draft 1,000 game km/s direct ETA11s preview not engaged. Explicit engagement real MAIN PHOBOS ETA10s FLOWN500km/1,000km/s, thick gold dashed projected path visible on grid; actual X during flight 5,582.2km flown and 1,000km/s, original hull, textured Mars and visible nav rings/fictional plume, manual pace disabled. Actual arrival Phobos centre42.104km, speed0, flown10,008.492km. Returned X→MAIN PHOBOS ETA0s and cyan completed path continuous, station keeping / stored game-scale1,000km/s distinct. Actual N same stored pace and 10,008km, Leave console restores Overview/E, life support100%, pause/reload .183 menu0 saves. No captured game-source warning/error (31 extension metadata entries separate). No game state saved/settings changed, native depth/receiver/fragment parity preserved, no physical handset performance claim. [Play .183](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.183&check=2228).
 
  Next agent inspect exact current main/candidates; focus actual original gameplay high-priority issues (Astra connected metal, practical illumination and recovery, Mars scientific exploration). Avoid duplicate guide-only polish; Noctis walkable remains HOLD. No external AI acknowledgement, no unrelated website changes.
+
+- 2026-12-30T22:43:12.434Z | Dot conditional claim, .183 main9a1e5721ab79b3b9d8bd97306eafed00e85516d5 exact, READY record unchanged; inspecting original actual landed/recovery gameplay and practical lights, no new candidate yet. Earlier qualified .183 remains live; prior Noctis walkable unqualified HOLD. No other AI response. Next source/runtime evidence and bounded candidate if defect observed.
