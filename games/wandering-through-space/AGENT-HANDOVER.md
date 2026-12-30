@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .183 exact clean candidate qualified, conditional deployment pending.
-- Last heartbeat (UTC): 2026-12-30T22:13:03.087Z
+- Status: ACTIVE — .183 exact main fast-forward confirmed; Pages queued/public QA pending.
+- Last heartbeat (UTC): 2026-12-30T22:13:35.222Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T22:43:03.087Z
+- Lease expires: 2026-12-30T22:43:35.223Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -909,3 +909,5 @@ No external AI acknowledgement; no unrelated changes. Next: inspect existing hel
 - 2026-12-30T22:00:11.933Z | Dot .183 exact qualification initial 1278/1279 (A0=1 A1=1 B1276/1277), one stale `cold-start-readiness-v160.test.mjs` cache-pin assertion expected .179 for changed flight-plan and bridge-console sources. Corrected only those two import pins to .183, preserved separate untouched navigation-v160 .179 and all other assertions. Focused exact real projected source and corrected fixture 6/6. Corrected isolated branch wts-055183-physical-chart-fixture-corrected commit9a1e5721ab79b3b9d8bd97306eafed00e85516d5 treefa06899128e691ba0cbfd27bc295bff7e109072b parent .1827a6a206c2d09bfea15afc62ba35df7a87d29013f; seven game-only files, original runtime identical to prior candidate, no unrelated changes. Exact remote checkout confirmed; fresh full647 files running (logs wts-183b-qualification A0,A1,B; expected1279). NOT qualified/released. Next complete full clean test, compare parent and scope, standing owner authorized conditional release and public QA. .182 stays verified live. No competing AI acknowledgement.
 
 - 2026-12-30T22:13:03.087Z | Dot .183 QUALIFIED | corrected exact commit9a1e5721ab79b3b9d8bd97306eafed00e85516d5 treefa06899128e691ba0cbfd27bc295bff7e109072b and exact wts-055183-clean-release-candidate alias. Fresh full647 files finished 22:11:11 UTC A0 1/1, A1 1/1, B1277/1277 total1279/1279 no fail/cancel/skip/todo; tracked checkout exact clean. Compare main .182 7a6a206c2d09bfea15afc62ba35df7a87d29013f, exact parent, ahead1 behind0, 7 game-only paths (five public docs/runtime, two tests). Owner standing authorization "kridya karo khud live" covers genuine qualified game-only release. Next expected-main nonforce fast-forward, verify exact main, Pages deployment and public bytes, actual physical MAIN/DOCK/CREW, ordinary flight computer unchanged, actual render stats and no saved slots. .182 still last verified public, no external AI reply.
+
+- 2026-12-30T22:13:35.222Z | Dot .183 release pending | owner-standing-authorized conditional nonforce main .1827a6a206c2d09bfea15afc62ba35df7a87d29013f → .1839a1e5721ab79b3b9d8bd97306eafed00e85516d5 succeeded; main reread exact. Pages52850718682 queued. Public .183 NOT verified, last verified .182. Next poll exact workflow, compare all five public changed bytes (BUILD_PLAN.md, README.md, index.html, src/astra-bridge-console-v143.mjs, src/flight-plan-v166.mjs) against exact raw commit, then actual fresh Astra bridge E, MAIN/DOCK/CREW physical displays, N original flight computer, X original hull, pause/reload0 saves. Read actual compatibility resolution/wall timings but don't claim physical-device performance. No other AI reply, no unrelated changes. Do not duplicate deployment.
