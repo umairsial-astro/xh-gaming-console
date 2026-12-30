@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .174 historical terrain transect candidate exact; full qualification in progress, .173 live unchanged.
-- Last heartbeat (UTC): 2026-12-30T07:13:10.315Z
+- Status: ACTIVE — Dot .174 exact native qualification complete; controlled release and public terrain science QA next.
+- Last heartbeat (UTC): 2026-12-30T07:16:04.904Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T07:43:10.315Z
+- Lease expires: 2026-12-30T07:46:04.904Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -623,3 +623,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T07:13:10.315Z | Dot scheduled continuation | Same owned exact .174 qualification; main .173 and candidate44ea9ea1376cffc5a4980034391c36c4d0eeeff5 compared ahead1/behind0, nine game-only paths, local tree1c82ce6ff6c35f97e5cbdfb11b9e7ee2ed282b55 tracked clean. A0/A1 exit0; remaining640-file partition 860 passing rows, zero recorded failure so far. Continue existing process, no duplicate or release before final exact footers. No external AI reply.
+
+
+- 2026-12-30T07:16:04.904Z | Dot scheduled continuation | Exact .174 qualified native/QA all642 registered files, standalone A0/A1 each1/1 exit0, B640 files1268/1268 exit0, total1270/1270 with no failures/cancelled/skips/todo. Exact local SHA44ea9ea1376cffc5a4980034391c36c4d0eeeff5 tree1c82ce6ff6c35f97e5cbdfb11b9e7ee2ed282b55 tracked clean, clean branch wts-055174-clean-release-candidate exact. Standing owner game-only qualified release, source/visual review actual native chart and touch proofs; verify fresh lease/main then nonforce expected-head fast-forward, Pages hashes and actual original story/Gale scanner/backpack pair/return and bridge gameplay; no saved writes. No external AI reply.
