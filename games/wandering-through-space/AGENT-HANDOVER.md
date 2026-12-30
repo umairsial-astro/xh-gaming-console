@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot scheduled continuation reclaimed expired lease; .168 live, .169 exact verification recovery.
-- Last heartbeat (UTC): 2026-12-30T03:58:17.338Z
+- Status: ACTIVE — scheduled Dot owns recovered .169 corrected exact test suite; .168 live; full native partitions running.
+- Last heartbeat (UTC): 2026-12-30T04:01:27.233Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T04:28:17.338Z (30 minutes after heartbeat; two missed checks).
+- Lease expires: 2026-12-30T04:31:27.233Z (30 minutes after heartbeat; two missed checks).
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -515,3 +515,5 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T03:58:17.338Z | Dot | Scheduled continuation observed prior lease expiry03:46 UTC, exact .168 main unchanged and exact .169 unqualified branch unchanged. Claiming conditional current blob, no main change. Recover existing cumulative logs and prior registry fixture correction before making further verified changes; avoid duplicate process and preserve all original assertions. No external AI acknowledgement.
+
+- 2026-12-30T04:01:27.233Z | Dot scheduled continuation | Cloud attached; prior active coordinator's incomplete local cumulative logs not accessible in this workspace, no running test processes found. Recovered exact remote .169 c1f695ad69dd4e3d68344a83842160591d3778b5, tree cbf192808985ce4158049639371df37105e315a3, via ordinary git fetch and fresh isolated worktree. Reproduced known stale historic registry expectation from actual source: now 52 unique entries, original 37 fingerprint and all14 additions' identities/order/search/route assertions retained, separate new STIS entry penultimate with exact group/source/search and original Titan last. Focused test 1/1 passed; only one QA file changed. Exact isolated corrected branch wts-055169-registry-corrected-unqualified commit f31c6dd95933a891d4127d9c74c339fb5bca1991 tree a114c0571da3a80be4546b7ba412f2c20f54be6f; exact local checkout clean and verified. No production change from original .169. Full 636-file exhaustive two serial standalone fixtures and remaining634-file partition started; no qualification until final footers/exit codes, total explicit failure/skip/cancel counts. Root's scheduled continuation owns this ongoing test; next check should resume this same confirmed process if present, rather than start duplicate. Main exact .168 d4bf532e505974860ec8eeeb89306403e5708e6f unchanged. Prior standing release authorization described above; no release until clean exact candidate, independently verified authority, source/visual risk review and actual deployment check. No other AI acknowledgement.
