@@ -110,7 +110,7 @@ const draw=label=>{const width=480,height=330,data=new Uint8ClampedArray(width*h
 // Native runtime accepted manual controls, not a seeded displacement.
 const start=performance.now();const direct=(input,n)=>{for(let i=0;i<n;i++)w.stepSimulation(input,1/60);w.cameraFrame(t+=16.7);w.updateHUD();};
 direct({jump:true},2500);assert(q.offsetXZ[0]>249.8&&q.offsetXZ[0]<=250);assert.equal(q.pads,0);assert.equal(m.vehicleControl.owner,'astra-pilot');
-direct({forward:-1},180);assert.equal(q.liftM,10);assert.match($('objective-distance').textContent,/250 m radius/);
+direct({forward:-1},180);assert.equal(q.liftM,10);assert.match($('objective-distance').textContent,/250 m radius/);assert.match($('objective-distance').textContent,/Pad behind 180°/);assert.match($('interaction-text').textContent,/Pad behind 180°/);
 const {galeOrbitClearanceM}=await import('../src/astra-gale-safe-orbit-v231.mjs');assert(galeOrbitClearanceM(w.camera,rec,q)>=1.5);
 // The fixed-step fixture accelerates many simulated seconds into a few
 // wall-clock milliseconds. Advance only the bounded presentation refresh

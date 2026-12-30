@@ -6,7 +6,7 @@ import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
 import {astraPosition,astraStatus,astraManualTravelFactor} from './astra-pilot-state-v127.mjs';
-import {astraGroundChapter,groundLanded,groundPadAligned,groundCanAlign,groundCanLift} from './astra-ground-chapter-v226.mjs';
+import {astraGroundChapter,groundLanded,groundPadAligned,groundCanAlign,groundCanLift,groundPadReturnCue} from './astra-ground-chapter-v226.mjs';
 const url=new URL('../assets/astra-bridge/astra-status-console.glb',import.meta.url),ROOT_NAME='Astra native bridge status console',SIGN_NAME='Astra bridge source availability';let bytesPromise;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n)?n:d;
 function panel(parent,name,w,h,{horizontal=false}={}){if(typeof document==='undefined')return null;const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d');if(!ctx)return null;const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;const material=new T.MeshBasicMaterial({name:'Live bridge display / '+name,map,color:0xffffff,side:T.FrontSide,toneMapped:false});const mesh=new T.Mesh(new T.PlaneGeometry(w,h),material);mesh.name=name;mesh.position.z=.002;if(horizontal){mesh.rotation.x=-Math.PI/2;mesh.position.z=0;mesh.position.y=.002;}parent.add(mesh);return{mesh,ctx,map,key:''};}
@@ -30,7 +30,7 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
   const [x,z]=ground.offsetXZ,range=Math.hypot(x,z),heading=ground.heading*180/Math.PI,landed=groundLanded(m),aligned=groundPadAligned(ground),safe=groundCanLift(m),canAlign=groundCanAlign(m),ramp=Math.round(ground.ramp*100),pads=Math.round(ground.pads*100);
   const num=n=>Number(n.toFixed(1)).toFixed(1),signed=n=>(n<-.05?'':'+' )+num(Math.abs(n)<.05?0:n);
   const phase=landed?'LANDED':ground.aligning?'ALIGNING':aligned?'PAD ALIGNED':canAlign?'ALIGN AVAILABLE':'RETURN TO PAD';
-  const action=!safe?'RAMP / HATCH INTERLOCK':landed?'W LIFT / E EXIT':ground.aligning?'INPUT CANCELS ALIGN':aligned?'S TO LAND':canAlign?'E TO ALIGN':'PAD X0 Z0 / HDG 0°';
+  const action=!safe?'RAMP / HATCH INTERLOCK':landed?'W LIFT / E EXIT':ground.aligning?'INPUT CANCELS ALIGN':aligned?'S TO LAND':canAlign?'E TO ALIGN':(groundPadReturnCue(ground)?.label||'PAD X0 Z0').toUpperCase();
   const mainLines=['X '+signed(x)+' / Z '+signed(z)+' M','PAD '+num(range)+' M / HDG '+signed(heading)+'°',phase+' / PADS '+pads+'%'];
   const dockLines=['RAMP '+ramp+'% / '+(ground.hatchOpen?'HATCH OPEN':'HATCH CLOSED'),safe?'LIFT INTERLOCK CLEAR':'LIFT INTERLOCK ACTIVE',ground.outside?'CREW OUTSIDE':'SURVEYOR '+(docked?'DOCKED':'NOT DOCKED')];
   const crewLines=['CREW '+Math.round(m.player?.healthPercent||0)+'%  O2 '+Math.round(m.player?.oxygenPercent||0)+'%',active?'W/S LIFT · A/D TURN':'E · PILOT STATION',active?action:'LOCAL GALE CHAPTER'];

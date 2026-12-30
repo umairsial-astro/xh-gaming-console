@@ -17,6 +17,17 @@ export const astraGroundChapter=m=>m?.astraGroundChapter?.version===1?m.astraGro
 export function initializeAstraGroundChapter(m){if(m?.pendingAstraGroundStart!==true||m.startMode!=='astra-bridge'||!m.carrierVisit||m.carrierVisit.mode!=='carrier'||m.vehicleControl?.owner!=='astra-walk')return false;delete m.pendingAstraGroundStart;m.startMode='astra-ground-inspection';m.astraGroundChapter={version:1,site:'gale',mode:'landed',liftM:0,pads:1,outside:false,hatchOpen:false,ramp:0,crewXZ:null,mapMarks:{crew:null,pilot:null},offsetXZ:[0,0],heading:0,aligning:false,groundPose:{x:0,z:0,yaw:0}};return true;}
 export const groundLanded=m=>{const q=astraGroundChapter(m);return !!q&&q.liftM===0&&q.pads===1&&q.mode==='landed'&&groundPadAligned(q);};
 export const groundCanLift=m=>{const q=astraGroundChapter(m);return !!q&&!q.outside&&!q.crewXZ&&!q.hatchOpen&&q.ramp===0&&(m.carrierVisit?.outerDoorProgress?.dock||0)<=.00001;};
+// Read-only bearing of the original marked game pad, in the fictitious
+// local game coordinate frame. Inside the existing 1m align radius, show
+// the remaining heading correction rather than an unstable bearing to zero.
+export function groundPadReturnCue(q){
+ if(!q||!vec2(q.offsetXZ)||!finite(q.heading))return null;
+ const [x,z]=q.offsetXZ,rangeM=Math.hypot(x,z),headingOnly=rangeM<=GROUND_CHAPTER.alignRadiusM+1e-8;
+ const target=headingOnly?0:Math.atan2(z,-x),relative=wrap(target-q.heading),degrees=Math.min(180,Math.round(Math.abs(relative)*180/Math.PI+1e-9));
+ const side=degrees<=2?'ahead':degrees===180?'either':relative>0?'left':'right';
+ const label=side==='ahead'?(headingOnly?'Heading aligned':'Pad ahead'):side==='either'?(headingOnly?'Heading turn either '+degrees+'°':'Pad behind '+degrees+'°'):(headingOnly?'Heading ':'Pad ')+side+' '+degrees+'°';
+ return{rangeM,headingOnly,relative,degrees,side,label};
+}
 export const groundCanAlign=m=>{const q=astraGroundChapter(m);return !!q&&groundCanLift(m)&&q.liftM>=10&&q.pads===0&&!groundPadAligned(q)&&Math.hypot(...q.offsetXZ)<=1+1e-8&&Math.abs(q.heading)<=.18+1e-8;};
 export function beginGroundPadAlign(m,{authorized=false}={}){const q=astraGroundChapter(m);if(!authorized||!groundCanAlign(m))return false;q.aligning=true;return true;}
 export function cancelGroundPadAlign(m){const q=astraGroundChapter(m);if(q)q.aligning=false;}
