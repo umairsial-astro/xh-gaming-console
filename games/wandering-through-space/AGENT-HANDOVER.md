@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .181 exact full native qualification passed; conditional release / public QA next.
-- Last heartbeat (UTC): 2026-12-30T20:28:45.466Z
+- Status: ACTIVE — Dot .181 main conditional fast-forward confirmed; awaiting Pages/public QA.
+- Last heartbeat (UTC): 2026-12-30T20:29:08.681Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T20:58:45.466Z
+- Lease expires: 2026-12-30T20:59:08.681Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -870,3 +870,6 @@ No external AI acknowledgement; no unrelated website changes. Next agent: invest
 
 
 - 2026-12-30T20:28:45.466Z | Dot .181 QUALIFIED | Exact candidate SHA4936a3ddbc589e4ed863decc4e8b87a2c94cf6d3 tree937831c84213dcae8c933aef877c33a1977070b1, wts-055181-clean-release-candidate alias confirmed. Full 645 native registered files finished 20:27:15 UTC; A0 1/1 A1 1/1 B1273/1273 = 1275/1275, zero fail/cancel/skip/todo. Exact checked-out tree tracked clean; GitHub compare ahead1 behind0, current .180 parent64fe87118f395a3f8166b4d727cb08b234b17228, 11 exclusively game paths (4 runtime/docs, 7 tests/QA). Source assets, physics, course/save unchanged. Local optional Chromium layout QA unavailable, not claimed. Owner's standing authorization "kridya karo khud live" covers qualified game-only changes. Nonforce conditional expected-main fast-forward; next Pages success, public exact five changed non-native-test paths, actual Phobos source fit credit below image and zoom, independent original model and Astra check. .180 last verified public; no external AI acknowledgement.
+
+
+- 2026-12-30T20:29:08.681Z | Dot .181 release pending | Owner-standing-authorized conditional nonforce .18064fe87118f395a3f8166b4d727cb08b234b17228 → .1814936a3ddbc589e4ed863decc4e8b87a2c94cf6d3 succeeded. Main fetch confirms exact .181. Pages dynamic returned no run yet; public .181 NOT yet verified. Last verified public .180. No duplicate release or unrelated changes. Next check exact workflow success, SHA256 public four runtime/docs and optional QA file, actual Phobos photo credit normal-flow below host (no overlap), zoom/reset, separately rotate original DLR shape and check ordinary cockpit and no save changes. No other AI acknowledgement.
