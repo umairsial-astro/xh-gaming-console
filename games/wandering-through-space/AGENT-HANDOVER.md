@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .171 live; work on next concrete source-preserving defect.
-- Last heartbeat (UTC): 2026-12-30T05:42:44.205Z
+- Status: ACTIVE — Dot .172 source inspection camera candidate qualifying; .171 live unchanged; resume same native suite.
+- Last heartbeat (UTC): 2026-12-30T05:53:24.688Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T06:12:44.205Z
+- Lease expires: 2026-12-30T06:23:24.688Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -571,3 +571,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T05:42:44.205Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after exact main .171 726c32c6f4c290ac5e00ce479e99b9dc0d61b311 and no newer .172 branch. Investigate genuine ordinary visual/gameplay defect or evidence-backed startup mechanism, no speculative broad overrides. No external AI acknowledgement.
+
+
+- 2026-12-30T05:53:24.688Z | Dot scheduled continuation | New .172 exact isolated candidate wts-055172-inspection-camera-unqualified ac3d389a2136bbe3e762be0b999a65ade9966b90 tree 366bec9679cbcf46e35eaf6a40b9893d1c990951, live .171 exact parent, 15 game-only paths and all15 blobs exact local/remote, no removed or replaced assets. Actual six named source-camera angles (forward quarter/nose, aft quarter/dock, port, starboard, overhead, underside) available in existing flight computer via N and one direct INSPECT HULL button in ordinary orbital exterior telemetry/mobile rail. Real action opens existing camera section, requires active source seat and existing deferred hover source; presentation only, route/target/heading/velocity/position/gaze/crew ownership/save bytes unchanged. Camera-specific explicit view uses same native free orbit fit but starts at true visible source envelope plus existing safe buffer instead of idle unused light reserve. Existing drag/resume/target/ground/reduced-motion behaviour retained. Actual original assembled low/high 880×604 and 560×259 source-render six distinct angles, maximum projected0.8454; first frame aft colored ship pixels29,974→54,744, port23,776→50,702, starboard23,808→50,787, overhead56,290→80,281; forward/underside already fit exact. Source images visually inspected, real hull occupies more view, no new geometry, assets or invented sky. Actual mobile-landscape native world original complete E/X/drag/crew and docked source, verifies control moves rail↔desktop telemetry, direct tap dispatch, all six angles/source bounds and unchanged original state/saves, existing native free-orbit/legacy fit tests preserved. Final focused12/12 including changed pin assertions and historical cabin/source, additional focused navigation/mobile/legacy fit7/7 groups passed; six changed module pins .172, only corresponding prior expectations updated. Exact remote tree fetched clean. Full640 registered/QA *.test.mjs files underway (A0 cinematic and A1 synchronous MOLA then638-file partition). No competing process or release until complete and source/UI risk reviewed; future actual browser must verify direct button, opening camera section, selecting multiple distinct source angles including underside, actual flight unchanged, A/D bank and return to normal target/guide/menu, no saved settings. Not a claimed ship redesign or physical FPS. .171 main remains unchanged; no other AI reply, no unrelated or paid work.
