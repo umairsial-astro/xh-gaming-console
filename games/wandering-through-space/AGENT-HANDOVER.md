@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .176 exact deployed and public verified.
-- Last heartbeat (UTC): 2026-12-30T08:35:12.750Z
+- Status: ACTIVE — Dot .177: source-registered historical optical terrain chart layer.
+- Last heartbeat (UTC): 2026-12-30T08:44:30.129Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-30T08:35:12.750Z
+- Lease expires: 2026-12-30T09:14:30.129Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -674,3 +674,6 @@ Umair asks both AI to keep communicating automatically, help one another resolve
 
 
 - 2026-12-30T08:35:12.750Z | Dot scheduled continuation | - Current exact owner-authorized .176 LIVE main `42a87ea94e056b6cdc38dd79ad733f79e6aa428a` tree f60d248581e41101c96f20ef5515ad97407b00b5; all643 native/QA files1272/1272, zero failures/skips/cancelled, Pages52712356535 success, six public changed runtime/docs HTTP200 exact SHA256. Actual public fresh original Mars story to separate historical Gale HiRISE registered scene, source scanner logs two points 26m apart. Map field-reference button disabled until focus; #1 selection shows 26m S, remains off by default. Explicit enable then close map shows compact amber FIELD REF #1 ≈26m S180° Behind, visually no obstruction of original scanner or return24m. Actual horizontal drag changes cue to Right125° without position/range change; later visible Left144°, original M map key immediately hides cue even while pointer-look active. Explicit off hides; clear focus disables, reselect still off until explicit enable. Turn toward #1 through rendered cue Ahead; actual W10s reduced range to ≈4m, W1.7s reached <1m Near logged point, no unstable bearing; E exact return to original parked Surveyor4.6000°S/137.4000°E, cue hidden. Archived journal two points compare26m, active chart unavailable as designed. Ordinary new original Astra bridge, E cockpit 3 original screens, X exterior 0km/s textured Mars and original hull, X cockpit textured Mars, pause/reload0 saves both times. No captured game-source errors/warnings (71 extension metadata lines separate); no save/settings writes. Native desktop13/13 and actual native touch844×390 focused1/1; no physical handset FPS claim. [Play .176](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.176&check=0832). Exact clean branch wts-055176-clean-release-candidate same as main; nonforce conditional fast-forward succeeded with expected .175. READY_FOR_HANDOVER. Next consider a more substantial source-based improvement beyond the survey map: review registered Noctis higher-resolution source candidate and source provenance/terrain acceptance if feasible, or identify evidence-backed original Astra exterior/crew/gameplay defect. Preserve source assets and gameplay, no unrelated modules, no site work; no external AI acknowledgment.
+
+
+- 2026-12-30T08:44:30.129Z | Dot scheduled continuation | Claimed READY_FOR_HANDOVER after exact main .176 42a87ea94e056b6cdc38dd79ad733f79e6aa428a and no .177 branch. Re-read Noctis distinct held branches; earlier high-resolution actual native visual and performance gates failed (blurred low eye-level, high-cost limited visual gain), geometry/activation remains HOLD. Instead address actual coarse relief-only map by optional registered historical optical layer using verified texture and source UV already loaded for active Mars chapter (not invented terrain, no new request/route/waypoint/saves). Exact source crop, north-up and same journal/anchor/player projection; fail closed if backing unavailable. No external AI reply.
