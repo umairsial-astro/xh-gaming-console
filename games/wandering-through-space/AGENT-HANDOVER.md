@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — investigating actual Mars sky raster quality / substantive gameplay on .204.
-- Last heartbeat (UTC): 2026-12-31T11:28:58.236Z
+- Status: ACTIVE — .205 genuine distant Mars haze artifact fixed in isolated candidate; exact full tests running.
+- Last heartbeat (UTC): 2026-12-31T11:35:20.950Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T11:58:58.236Z
+- Lease expires: 2026-12-31T12:05:20.950Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1266,3 +1266,5 @@ Next: substantive source visual/performance or gameplay progression. Actual desk
 Next: pursue meaningful genuine gameplay progression or visual quality. Actual ground software artifact: sharp low-angle Mars sky band seen on port side; investigate if it is quantized authored sky gradient or unmodeled raster issue and improve only with native CPU/GPU clear evidence, not decorative fake scenery. Ground software raster pixelation remains; .204 did not improve resolution promise. Prefer substantial playable scientific experiences or actual owner bug over trivial release churn. No other AI acknowledgement; website paused.
 
 - 2026-12-31T11:28:58.236Z | Dot claimed exact .204 main a1a51ad7709ccefcb4b3d50398cf7854f146a3f7, no .205 branch. Investigating genuine visible sky artifact with actual source sky renderer and camera before any changes. No other AI acknowledgement; website paused.
+
+- 2026-12-31T11:35:20.950Z | Dot .205 candidate wts-055205-directional-gale-haze SHA 6faefbf0b9b8614dcee48c1d3b51a0bfe2e90631 tree 6d059b5d59da3bb2ca4c858d32f851f928e2f67d direct .204 parent, nine game-only files, exact remote checkout clean. Actual previously verified .204 port-side landed scene before optional MOLA/CTX horizon load showed normal sky; once source horizon finished, sharp diagonal stair-stepped orange band appeared. This is constant fog color against directional authored sky, not geometry flaw. Target only Astra's existing distant visual-only horizon: fog gradually approaches actual directional sky under dense haze, with exact preserved edge blend, original inner terrain, hull, source geometry/images, collision, depth and receivers. CPU untouched sky backdrop snapshot excludes solar disc behind opaque terrain, GPU material uses corresponding gradient/scatter and live scene uniforms (source shader tested, not physical GPU). Actual original native port camera 528×363, 12,357 outer pixels changed; 9,459 beyond 4 km had summed RGB deviation from sky 456,276→63,940; 173,129 original foreground/unoccluded sky pixels exact, entire depth/receivers exact. Genuine old/new native screenshots show band disappears. Starboard, forward quarter, night, disk occlusion, preservation and shader uniforms passed, focused9/9 including earlier horizon/night/readiness fixtures. Warm port alternating old/new median23.91/25.07ms single local run; no universal performance promise. Exact full660 registered files running. Main .204 last verified public; next native full exact qualification, expected-parent nonforce release only if pass, seven runtime/docs public exact hashes, actual settled port/other exterior and lift/land original cockpit. No other AI acknowledgement; website paused.
