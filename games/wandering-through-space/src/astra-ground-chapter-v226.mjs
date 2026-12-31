@@ -17,7 +17,7 @@ export const astraGroundChapter=m=>m?.astraGroundChapter?.version===1?m.astraGro
 export function initializeAstraGroundChapter(m){if(m?.pendingAstraGroundStart!==true||m.startMode!=='astra-bridge'||!m.carrierVisit||m.carrierVisit.mode!=='carrier'||m.vehicleControl?.owner!=='astra-walk')return false;delete m.pendingAstraGroundStart;m.startMode='astra-ground-inspection';m.astraGroundChapter={version:1,site:'gale',mode:'landed',liftM:0,pads:1,outside:false,hatchOpen:false,ramp:0,crewXZ:null,mapMarks:{crew:null,pilot:null},offsetXZ:[0,0],heading:0,aligning:false,groundPose:{x:0,z:0,yaw:0}};return true;}
 export const groundLanded=m=>{const q=astraGroundChapter(m);return !!q&&q.liftM===0&&q.pads===1&&q.mode==='landed'&&groundPadAligned(q);};
 export const groundCanLift=m=>{const q=astraGroundChapter(m);return !!q&&!q.outside&&!q.crewXZ&&!q.hatchOpen&&q.ramp===0&&(m.carrierVisit?.outerDoorProgress?.dock||0)<=.00001;};
-// Read-only bearing of the original marked game pad, in the fictitious
+// Read-only bearing of the current verified game pad, in the fictitious
 // local game coordinate frame. Inside the existing 1m align radius, show
 // the remaining heading correction rather than an unstable bearing to zero.
 export function groundPadReturnCue(q){
@@ -27,6 +27,14 @@ export function groundPadReturnCue(q){
  const side=degrees<=2?'ahead':degrees===180?'either':relative>0?'left':'right';
  const label=side==='ahead'?(headingOnly?'Heading aligned':'Pad ahead'):side==='either'?(headingOnly?'Heading turn either '+degrees+'°':'Pad behind '+degrees+'°'):(headingOnly?'Heading ':'Pad ')+side+' '+degrees+'°';
  return{rangeM,headingOnly,relative,degrees,side,label};
+}
+// Both existing game movement limits remain authoritative after a new park.
+// The HUD/map read the same local and original-centred distances; no motion.
+export function groundFlightLimits(q){
+ if(!vec2(q?.offsetXZ)||!finite(q.groundPose?.x)||!finite(q.groundPose?.z))return null;
+ const [x,z]=q.offsetXZ,currentM=Math.hypot(x,z),originalM=Math.hypot(x+q.groundPose.x,z+q.groundPose.z);
+ const rebased=!!(q.groundPose.x||q.groundPose.z),remainingM=Math.max(0,GROUND_CHAPTER.maxOffsetM-Math.max(currentM,originalM));
+ return {currentM,originalM,rebased,remainingM,limiting:Math.abs(currentM-originalM)<1e-8?'both':currentM>originalM?'current':'original'};
 }
 export const groundCanAlign=m=>{const q=astraGroundChapter(m);return !!q&&groundCanLift(m)&&q.liftM>=10&&q.pads===0&&!groundPadAligned(q)&&Math.hypot(...q.offsetXZ)<=1+1e-8&&Math.abs(q.heading)<=.18+1e-8;};
 export function beginGroundPadAlign(m,{authorized=false}={}){const q=astraGroundChapter(m);if(!authorized||!groundCanAlign(m))return false;q.aligning=true;return true;}

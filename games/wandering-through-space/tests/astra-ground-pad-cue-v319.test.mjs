@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {groundPadReturnCue,groundCanAlign,GROUND_CHAPTER,stepAstraGroundChapter,beginGroundPadAlign,groundLanded} from '../src/astra-ground-chapter-v226.mjs';
+import {groundPadReturnCue,groundFlightLimits,groundCanAlign,GROUND_CHAPTER,stepAstraGroundChapter,beginGroundPadAlign,groundLanded} from '../src/astra-ground-chapter-v226.mjs';
 import {makeMission} from '../src/state-mars-v119.mjs';
 import {initializeAstraStart} from '../src/new-astra-mission-v151.mjs';
 import {authorizeBridgePilot,syncVehicleOwner} from '../src/vehicle-control-owner-v127.mjs';
@@ -35,4 +35,18 @@ test('actual game motion follows the cue from displaced Gale pilot back to origi
  tick({right:1},195);assert.equal(read().side,'ahead');tick({jump:true},146);assert(read().rangeM<1);assert(read().rangeM<range);assert(read().headingOnly);assert(!groundCanAlign(m));assert(read().degrees>170);
  tick({right:-1},269);assert(groundCanAlign(m));assert(beginGroundPadAlign(m,{authorized:true}));tick({},180);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.heading,0);assert(groundPadReturnCue(q).headingOnly);
  tick({forward:-1},300);assert(groundLanded(m));assert.equal(state(),initial,'no unrequested game ownership/import/state changes');
+});
+
+test('rebased measured game flight limits report both exact circles, whichever constrains movement, without changing the chapter',()=>{
+ for(const [park,offset,currentM,originalM,remainingM,limiting] of [
+  [[0,0],[250,0],250,250,0,'both'],
+  [[26,0],[224,0],224,250,0,'original'],
+  [[26,0],[-250,0],250,224,0,'current'],
+  [[26,0],[0,0],0,26,224,'original'],
+  [[-30,40],[30,-40],50,0,200,'current']
+ ]){
+  const q=Object.freeze({groundPose:Object.freeze({x:park[0],z:park[1]}),offsetXZ:Object.freeze(offset)}),before=JSON.stringify(q);
+  const got=groundFlightLimits(q);assert.deepEqual(got,{currentM,originalM,remainingM,limiting,rebased:!!(park[0]||park[1])});assert.equal(JSON.stringify(q),before);
+ }
+ assert.equal(groundFlightLimits({offsetXZ:[0,0],groundPose:{x:NaN,z:0}}),null);
 });

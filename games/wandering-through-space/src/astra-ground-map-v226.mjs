@@ -16,7 +16,13 @@ export function drawAstraGroundMap(canvas,rec,q,spec=null){
  }
  c.clearRect(0,0,w,h);c.fillStyle='#11161b';c.fillRect(0,0,w,h);c.drawImage(cache.raster,left,top,D,D);
  const sx=x=>left+k*(x+R),sz=z=>top+k*(z+R);
- c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(walking?0:-px),sz(walking?0:-pz),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
+ c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);
+ const dual=!walking&&!!(px||pz);
+ if(dual){c.save?.();if(c.rect&&c.clip){c.beginPath();c.rect(left,top,D,D);c.clip();}}
+ c.beginPath();c.arc(sx(walking?0:-px),sz(walking?0:-pz),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
+ // The existing original-pad radius is solid; the equally authoritative
+ // current-pad radius is dashed after a validated off-pad landing.
+ if(dual){c.strokeStyle='#e6bf78';c.setLineDash?.([3,4]);c.beginPath();c.arc(sx(0),sz(0),k*GROUND_CHAPTER.maxOffsetM,0,Math.PI*2);c.stroke();c.setLineDash?.([]);c.restore?.();}
  if(walking&&spec&&[spec.upperX,spec.lowerX,spec.centerZ].every(Number.isFinite)){c.strokeStyle='#e6bf78';c.beginPath();c.moveTo(sx(spec.upperX),sz(spec.centerZ));c.lineTo(sx(spec.lowerX),sz(spec.centerZ));c.stroke();}
  c.fillStyle='#e6bf78';c.fillRect(sx(0)-3,sz(0)-3,6,6);
  // Keep the original launch pad visibly identifiable after a new validated

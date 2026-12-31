@@ -37,3 +37,19 @@ test('actual measured Gale chart: true cardinal headings outside centre dot, pad
   }
  }finally{globalThis.document=old;}
 });
+
+test('actual source map after rebase draws both correctly centred game limit rings, preserving original chart and heading',async()=>{
+ const rec=createGaleSurvey(await source('local'),{software:true,context:await source('context')});rec.park={x:26,z:0};
+ const old=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};
+ try{
+  for(const [W,H] of [[256,256],[540,360],[390,195]]){
+   const canvas=createCanvas(W,H),ctx=canvas.getContext('2d'),q={crewXZ:null,offsetXZ:[224,0],groundPose:{x:26,z:0,yaw:0},heading:0,mapMarks:{pilot:null}};
+   const before=JSON.stringify(q),arcs=[],draw=ctx.arc.bind(ctx),dash=ctx.setLineDash.bind(ctx);let pattern=[];
+   ctx.setLineDash=p=>{pattern=p.slice();return dash(p);};ctx.arc=(x,y,r,...rest)=>{arcs.push({x,y,r,pattern:pattern.slice()});return draw(x,y,r,...rest);};
+   assert(drawAstraGroundMap(canvas,rec,q));const p=groundMapProjection(canvas,q),original=p.project(-26,0),current=p.project(0,0);
+   assert(arcs.some(a=>Math.hypot(a.x-original[0],a.y-original[1])<1e-9&&Math.abs(a.r-p.k*250)<1e-9&&!a.pattern.length));
+   assert(arcs.some(a=>Math.hypot(a.x-current[0],a.y-current[1])<1e-9&&Math.abs(a.r-p.k*250)<1e-9&&a.pattern.join(',')==='3,4'));
+   assert.deepEqual(pattern,[]);assert.equal(JSON.stringify(q),before);
+  }
+ }finally{globalThis.document=old;}
+});
