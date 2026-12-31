@@ -5,6 +5,7 @@ import {sameCtxGroundEntry} from './mars-olympus-ground-entry-v287.mjs';
 import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
 import {surveySourceReading,appendSurveyObservation,surveyJournal,observationCoordinates,observationSummary} from './survey-observation-state-v306.mjs';
 import {renderSurveyTransect} from './survey-transect-v313.mjs';
+import {downloadSurveyJournalCSV} from './survey-journal-export-v321.mjs';
 import {writeScannerLines} from './astra-equipment-material-v117.mjs';
 const $=id=>globalThis.document?.getElementById(id);
 function valid(w){const v=w.planetSurface;return !!(v?.active&&v.measured&&v.field?.measuredSourceValidated&&v.field?.geographicSourceValidated&&marsGroundSurveySite(v.field.siteId)&&sameCtxGroundEntry(w,v.groundEntry,{active:true}));}
@@ -20,6 +21,11 @@ export function frameSurveyScanner(w){const v=w.planetSurface;if(!v?.sourceScann
 export function renderSurveyJournal(w,host,doc=document){
  const rows=surveyJournal(w.m);if(!rows.length)return;
  const section=doc.createElement('section');section.className='backpack-section';const title=doc.createElement('h3');title.textContent='Historical terrain observations ('+rows.length+'/24)';section.append(title);
+ const exportControls=doc.createElement('div');exportControls.className='equipment-actions';
+ const exportButton=doc.createElement('button');exportButton.id='survey-journal-export';exportButton.type='button';exportButton.className='backpack-action';exportButton.textContent='Download observations CSV';
+ const exportStatus=doc.createElement('p');exportStatus.className='survey-transect-note';exportStatus.setAttribute('role','status');exportStatus.textContent='Portable source table with units, historical dates, reference links and limits. No save or mission ID is exported.';
+ exportButton.addEventListener('click',()=>{if(w.overlay!=='inventory')return;const ok=downloadSurveyJournalCSV(w.m,{doc});exportStatus.textContent=ok?'CSV download requested · historical source estimates only. Your journal is unchanged.':'CSV unavailable in this browser; your journal is unchanged.';});
+ exportControls.append(exportButton);section.append(exportControls,exportStatus);
  // Reading already-loaded verified terrain from a paused backpack does not
  // transfer the parked world or permit scanner/mission actions in the overlay.
  const v=w.planetSurface,field=w.overlay==='inventory'&&v?.active&&v.measured&&v.field?.measuredSourceValidated&&v.field?.geographicSourceValidated&&sameCtxGroundEntry(w,v.groundEntry,{loading:true,active:true})?v.field:null;
