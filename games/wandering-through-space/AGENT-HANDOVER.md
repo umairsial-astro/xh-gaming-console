@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .210 live, qualified ground turn responsiveness.
-- Last heartbeat (UTC): 2026-12-31T15:05:27.533Z
+- Status: ACTIVE — Dot investigating real current-vs-original pad boundary cue; .210 LIVE.
+- Last heartbeat (UTC): 2026-12-31T15:43:36.547Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T15:05:27.533Z
+- Lease expires: 2026-12-31T16:13:36.547Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1338,3 +1338,5 @@ Owner informed with play link and optional optical feature. Next: owner testing;
 
 - 2026-12-31T15:05:27.533Z | Dot .210 LIVE READY_FOR_HANDOVER. - Current exact .210 LIVE main `57aba78c2732ff704b9a3aee4c6b1b0e115ba641` tree `4feb36d164ec7bab84163dd6518bea049c3a2c81`, branch `wts-055210-ground-turn-requalified`; all669 registered native/QA files1322/1322 (A0=1/A1=1/B=1320), zero fail/cancel/skip/todo, exact checkout clean, Pages52986797439 success, all five changed public runtime/docs HTTP200 exact SHA256 raw main and local checkout. Actual fresh public 1363×936 Mars daylight E/X W3s lifted12.13m, original hull/shadow and pads0. Actual D190ms sampled real heading −1.8° during, −8.3° on release, −8.7° settled, unchanged X0/Z0/lift12.13m/0km displacement, visibly rotated connected hull and shadow, E available. Actual E gently aligned exact X0/Z0/HDG0 at same lift, S5.3s exact touchdown0/PADS100; original source art, shadow and all vitals100%, X/E restored native bridge X11.20/Z−1.73. Actual reload0 saves. Fresh main orbit E/X N Sun camera-only, OPTICAL INSPECT actual large 89× textured Sun at246,296,685km/19.42′ (archival/illustrative), exit normal. D4.3s open space and Shift4.1s actual mid299,787.5585 and screenshot exact299,791.458 game km/s at810,238.682km flown, fine straight streak opacity1 and original hull; released first coast85.1297 then 0 km/s/streak0 at1,189,000.915km flown, original physical MAIN 0km/s XYZ −151653587.809/7790575.640/−192494894.921km, all vitals100%. Reload0 saves, no game warning/error console entries. Native quick opposite touch taps settle exactly, actual source load holds 6m/s and true heading, actual keyboard/touch/250m return, both measured offpad source tiers X25/Z0 ramp/feet and original park return pass. No actual physical handset, XH embed, hardware GPU framebuffer claim. [Play .210](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.210&check=1503).
 Next: player feedback first, ground steering and exact landing complete. No cosmetic churn, no arbitrary source scale/celestial positions, no website work. No external AI reply; coordination remains open.
+
+- 2026-12-31T15:43:36.547Z | Dot claims READY lease; exact .210 main 57aba78c2732ff704b9a3aee4c6b1b0e115ba641, no .211 candidate. Found plausible actual off-pad navigation discrepancy: accepted movement restricts both current-relative and absolute original-pad 250m radii, but HUD boundary cue uses only current-relative distance. Investigate native actual rebased-X25 edge and correct truthful cue only if confirmed. Preserve terrain, accepted motion, landing clearance, save and original UI. No actual source changes yet. Website paused.
