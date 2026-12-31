@@ -106,3 +106,54 @@ test('actual Astra source position seams reuse only exact projection; versioned 
   console.log({sourceProjectionHeightCalls:total,reusedExactCalls:saved,ratio:saved/total});
  }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
 });
+
+// Reproduce the exact previous .203 drape representation independently:
+// one position/UV per submitted triangle corner, ordered terrain traversal.
+function expandedLegacyDrape({bounds:[l,t,r,b],sources}){
+ const p=[],uv=[],idx=[],v=new T.Vector3();
+ for(const {a,ix,world} of sources){
+  const pts=new Float64Array(a.count*3);for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(world);const k=i*3;pts[k]=v.x;pts[k+1]=v.y;pts[k+2]=v.z;}
+  for(let i=0;i<(ix?.count??a.count);i+=3){
+   const ii=[(ix?ix.getX(i):i)*3,(ix?ix.getX(i+1):i+1)*3,(ix?ix.getX(i+2):i+2)*3];
+   if(Math.min(...ii.map(k=>pts[k]))>r||Math.max(...ii.map(k=>pts[k]))<l||Math.min(...ii.map(k=>pts[k+2]))>b||Math.max(...ii.map(k=>pts[k+2]))<t)continue;
+   for(const k of ii){idx.push(p.length/3);p.push(pts[k],pts[k+1]+.008,pts[k+2]);uv.push((pts[k]-l)/(r-l),(pts[k+2]-t)/(b-t));}
+  }
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeBoundingSphere();return g;
+}
+test('exact measured local and context shadow drape shares source vertices, preserves every native triangle and rendered pixel',async()=>{
+ const software=true,quality='balanced',ground=await loadAstraGaleGround({software,quality,fetchImpl:fetchLocal,textureLoader}),deck=await loadAstraCarrierDeck({software,replacementShell:true,sections:['shell','control','garage','dock','Garage_Hatch','Hatch_3']});
+ const W=504,H=346,cam=new T.PerspectiveCamera(62,W/H,.00005,18000),pilot=createAstraPilotVisual({_carrierView:{deck},software,camera:cam}),root=pilot.root,scene=pilot.space.scene;
+ try{
+  showPilotSections(pilot,true);installAstraLandingArt(root);
+  const scenarios=[{offset:[0,0],lift:0,heading:0,pads:1},{offset:[48,-12],lift:19,heading:.6,pads:0},{offset:[250,0],lift:15,heading:-.3,pads:0}];
+  const med=a=>a.slice().sort((a,b)=>a-b)[Math.floor(a.length/2)];
+  let totalVertices=0,reusedVertices=0;
+  for(const s of scenarios){
+   const chapter={liftM:s.lift,offsetXZ:s.offset},origin=[ground.park.x+s.offset[0],ground.park.y+s.lift,ground.park.z+s.offset[1]];
+   root.rotation.y=s.heading;root.updateMatrixWorld(true);assert(setAstraLandingArt(root,{progress:s.pads,contacts:ground.park.contacts}));
+   const aim=(az,el)=>{frameGaleSafeOrbit({root,camera:cam,azimuth:az,elevation:el,quality,record:ground,chapter,frame:frameAstraExteriorCamera});cam.updateProjectionMatrix();cam.updateMatrixWorld(true);};
+   aim(-Math.PI/2,.28);assert(frameAstraGaleGround(ground,{view:pilot.space,camera:cam,scale:.001,originM:origin,elapsedSeconds:180}));
+   releaseAstraGaleVisualShadow(ground);assert(updateAstraGaleVisualShadow(ground,root,{originM:origin,scale:.001,sun:ground.presentation.clock.direction,day:ground.presentation.clock.day,dust:0,pads:s.pads,now:1000}));
+   const sh=ground.visualShadow,mesh=sh.mesh,shared=mesh.geometry,legacy=expandedLegacyDrape(sh.drape);
+   try{
+    assert.equal(shared.index.count,legacy.index.count);const expanded=shared.toNonIndexed();
+    try{assert.deepEqual(expanded.attributes.position.array,legacy.attributes.position.array);assert.deepEqual(expanded.attributes.uv.array,legacy.attributes.uv.array);}finally{expanded.dispose();}
+    const oldN=legacy.attributes.position.count,newN=shared.attributes.position.count;assert(newN<oldN*.6);totalVertices+=oldN;reusedVertices+=oldN-newN;
+    // Independent retained software raster buffers; same actual source scene
+    // and measured mask, identical changing native camera in each A/B draw.
+    const ra=new SoftwareRaster(),rb=new SoftwareRaster(),aTimes=[],bTimes=[];
+    const render=(g,r)=>{mesh.geometry=g;scene.updateMatrixWorld(true);const bytes=new Uint8ClampedArray(W*H*4),start=performance.now();r.draw(scene,cam,{data:bytes,width:W,height:H},W,H);return {bytes,ms:performance.now()-start,depth:r.buffer.depth.slice(),receivers:r.buffer.receivers.slice()};};
+    for(let i=0;i<10;i++){
+     aim(-Math.PI/2+i*.32,.16+.055*(i%4));
+     let a,b;if(i%2){b=render(shared,rb);a=render(legacy,ra);}else{a=render(legacy,ra);b=render(shared,rb);}
+     assert.deepEqual(a.bytes,b.bytes);assert.deepEqual(a.depth,b.depth);assert.deepEqual(a.receivers,b.receivers);
+     if(i>1){aTimes.push(a.ms);bTimes.push(b.ms);}
+    }
+    const bytes=g=>g.attributes.position.array.byteLength+g.attributes.uv.array.byteLength+g.index.array.byteLength;
+    console.log({scenario:s.offset,triangles:legacy.index.count/3,oldN,newN,legacyBytes:bytes(legacy),sharedBytes:bytes(shared),oldMedianMs:med(aTimes),newMedianMs:med(bTimes)});
+   }finally{mesh.geometry=shared;legacy.dispose();}
+  }
+  assert(reusedVertices/totalVertices>.55);
+ }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
+});

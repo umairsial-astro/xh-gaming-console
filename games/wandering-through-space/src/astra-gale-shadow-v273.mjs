@@ -108,13 +108,16 @@ function sameDrape(old,terrain,field,bounds,sources){
 function drape(bounds,sources){
  const [l,t,r,b]=bounds,p=[],uv=[],ind=[],v=new T.Vector3();
  // Preserve original traversal, triangle order, double precision transform
- // and final Float32 positions/UVs. Avoid temporary arrays per triangle.
+ // and final Float32 positions/UVs. Reuse the exact same measured source
+ // vertex within each source mesh. This visual-only unlit overlay has no
+ // vertex normals or independent UV seams: both attributes depend only
+ // on that source index and this exact drape's transform and bounds.
  for(const {a,ix,world} of sources){
-  const pts=new Float64Array(a.count*3);for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(world);const k=i*3;pts[k]=v.x;pts[k+1]=v.y;pts[k+2]=v.z;}
+  const pts=new Float64Array(a.count*3),used=new Int32Array(a.count);used.fill(-1);for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(world);const k=i*3;pts[k]=v.x;pts[k+1]=v.y;pts[k+2]=v.z;}
   for(let i=0;i<(ix?.count??a.count);i+=3){
    const i0=(ix?ix.getX(i):i)*3,i1=(ix?ix.getX(i+1):i+1)*3,i2=(ix?ix.getX(i+2):i+2)*3;
    if(Math.min(pts[i0],pts[i1],pts[i2])>r||Math.max(pts[i0],pts[i1],pts[i2])<l||Math.min(pts[i0+2],pts[i1+2],pts[i2+2])>b||Math.max(pts[i0+2],pts[i1+2],pts[i2+2])<t)continue;
-   for(let j=0;j<3;j++){const k=j===0?i0:j===1?i1:i2;ind.push(p.length/3);p.push(pts[k],pts[k+1]+.008,pts[k+2]);uv.push((pts[k]-l)/(r-l),(pts[k+2]-t)/(b-t));}
+   for(let j=0;j<3;j++){const k=j===0?i0:j===1?i1:i2,vertex=k/3;let dst=used[vertex];if(dst<0){dst=p.length/3;used[vertex]=dst;p.push(pts[k],pts[k+1]+.008,pts[k+2]);uv.push((pts[k]-l)/(r-l),(pts[k+2]-t)/(b-t));}ind.push(dst);}
   }
  }
  if(!p.length)return null;
