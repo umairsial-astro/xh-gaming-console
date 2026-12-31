@@ -168,3 +168,39 @@ test('fresh deferred original rooms guard physical bridge hatch and walking X, b
  assert(pw.activateBridge());assert.equal(owners.syncVehicleOwner(p).owner,'astra-pilot');assert.equal(requests,1);
  pw.activeAstra=()=>true;pw.requireDeferredHoverSource=()=>true;assert(mobile.toggleAstraView(pw));assert.equal(pw.settings.camera,'third-person');assert.equal(requests,1);
 });
+
+test('explicit pilot VIEW waits once for the original source, completes camera only; cancellation and changed context never act',async()=>{
+ const Base=class{},mobile=await exact('surface-world-mobile-controls-v149.mjs',{'./surface-world-deck-audio-v145.mjs':{SurfaceWorld:Base}});
+ const deck=await loadAstraCarrierDeck({software:true,sections:['control','transit','Hatch_3']}),root=await nativeHover(),m=fresh();
+ assert(owners.authorizeBridgePilot(m));assert(pilotState.beginAstraPilot(m));assert.equal(owners.syncVehicleOwner(m).owner,'astra-pilot');
+ const v=makeView(deck),defer=deferred(),log=[];let loads=0,frames=0,huds=0,controls=0;
+ const w={m,settings:{...DEFAULT_SETTINGS,camera:'first-person'},root:{hidden:false},_carrierView:v,activeAstra:()=>true,requireDeferredHoverSource:()=>!!v.hover,cameraFrame(){frames++;},updateHUD(){huds++;},onNotice:n=>log.push(n),release(){controls++;}};
+ const before=JSON.stringify(m),request=(view,opts)=>art.requestCarrierHovercar(view,{...opts,load:()=>{loads++;return defer.promise;}});
+ assert(!mobile.requestGameView(w,{request}));assert.equal(w.settings.camera,'first-person');assert(w._astraExteriorIntent);assert.equal(loads,1);assert.equal(frames,0);assert.match(log.at(-1),/X \/ VIEW cancels/);
+ defer.resolve(root);assert(await v.hoverPending);await turn();assert.equal(w.settings.camera,'third-person');assert(!w._astraExteriorIntent);assert.equal(frames,1);assert.equal(controls,0);assert.equal(JSON.stringify(m),before);assert.equal(v.hover,root);assert.equal(root.parent,deck);
+ // The original native clone's source geometry/materials remain identical.
+ const pilotArt=await exact('astra-pilot-art-v127.mjs',{'./station-orbit-scene-v191.mjs':orbit,'./astra-stern-visual-v154.mjs':{installAstraSternVisual:()=>null}});
+ w.software=true;const pilot=pilotArt.createAstraPilotVisual(w);pilotArt.showPilotSections(pilot,true);const clone=pilot.groups.find(x=>x.id==='docked-hovercar').o;assert.equal(clone.children[0].geometry,root.children[0].geometry);assert.equal(clone.children[0].material,root.children[0].material);assert.equal(clone.parent,pilot.root);assert(mobile.requestGameView(w,{request}));assert.equal(w.settings.camera,'first-person');assert.equal(loads,1);assert.equal(JSON.stringify(m),before);pilotArt.releaseAstraPilotVisual(pilot);
+ // Test one result after a series of distinct explicit user/context cancellations.
+ // Native loading continues, but camera intent never carries across contexts.
+ for(const variant of ['cancel','pause-release','overlay','hidden','changed-view','mission','owner','disposal','focus','rejected']){
+  const pending=deferred(),v2=makeView(new T.Group()),mission=fresh(),notices=[];let draws=0,updated=0,active=true,requests=0;
+  const x={m:mission,settings:{camera:'first-person'},root:{hidden:false},_carrierView:v2,activeAstra:()=>active,requireDeferredHoverSource:()=>!!v2.hover,cameraFrame(){draws++;},updateHUD(){updated++;},onNotice:n=>notices.push(n)};
+  const ask=()=>{requests++;return pending.promise;};
+  assert(!mobile.requestGameView(x,{request:ask}));assert.equal(requests,1);assert(x._astraExteriorIntent);
+  if(variant==='cancel'){assert(!mobile.requestGameView(x,{request:ask}));assert.equal(requests,1);assert.match(notices.at(-1),/cancelled/);}
+  if(variant==='pause-release')mobile.cancelAstraExteriorIntent(x);
+  if(variant==='overlay')x.overlay='map';
+  if(variant==='hidden')ctx.document.hidden=true;
+  if(variant==='changed-view')x._carrierView=makeView(new T.Group());
+  if(variant==='mission')x.m=fresh();
+  if(variant==='owner')active=false;
+  if(variant==='disposal')x.disposed=true;
+  if(variant==='focus')x._astraDisplayFocus='MAIN';
+  if(variant==='rejected')pending.reject(Error('fixture controlled source load rejection'));else{v2.hover={userData:{hovercar:{triangles:1}},parent:v2.deck};pending.resolve(true);}
+  await turn();ctx.document.hidden=false;
+  assert.equal(x.settings.camera,'first-person',variant);assert.equal(draws,0,variant);assert(!x._astraExteriorIntent,variant);
+  if(variant==='rejected')assert.match(notices.at(-1),/unavailable/);
+ }
+ clearScene(deck);
+});
