@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .187 isolated candidate in full cumulative qualification.
-- Last heartbeat (UTC): 2026-12-31T01:17:34.017Z
+- Status: ACTIVE — .187 exact qualified candidate, conditional game-only release and live QA next.
+- Last heartbeat (UTC): 2026-12-31T01:28:20.757Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:47:34.017Z
+- Lease expires: 2026-12-31T01:58:20.757Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -978,3 +978,6 @@ Next inspect latest main/candidates and prioritize actual high-value source-base
 
 
 - 2026-12-31T01:17:34.017Z | Dot .187 isolated candidate: actual public .186 Gale at1363×936 measured ground 504×346, settled28–29ms, ~28–29fps cloud software; do not raise ground budget blindly. Confirmed map at X15.20/Z0, 12.67m lift displayed white dot, adjacent gold square but nine-metre heading line barely visible in expanded map and hidden in mini-map. Exact measured chart now uses screen-size white actual forward arrow (cos heading, -sin heading), gold ring stays visible around parked craft, accessible explanatory caption distinguishes reference diamond and game axes. Same source samples, projection/inverse, current route, owner, marker logic, original hull, terrain and flight. Native actual measured source at256×256,540×360,390×195 all four cardinal directions, pad overlap retained, exactly1024 cached source samples, original map pointer, saved separate markers, atlas and ramp return; fresh focused 16/16, no failures. First pixel fixture was too strict on antialias edge and was corrected to inspect actual symbol pixels; full exact fresh native qualification underway. Branch wts-055187-gale-map-heading commit9f425d26572b09a99d494b7e0fb6b839de3bd303 treee016cb042838efe1ba0bfed87808e5a22b6f5234 parent .186 bb819a4418c6d8dae4687582ddee9187718ecdb1. 11 game-only files (5 public runtime/docs), exact detached clean tracked. .186 remains last live. Next fresh all650 files expected1283 tests; exact compare, conditional release only if all pass, Pages exact public files and actual pilot map arrows at multiple real angles, landed gold ring/marker, original local flight/land/map/ordinary orbital cockpit/saves. No other AI response or website work.
+
+
+- 2026-12-31T01:28:20.757Z | Dot .187 QUALIFIED exact fresh complete suite finished01:27:58 UTC. All650 registered files A0 1/1 A1 1/1 B1281/1281 =1283/1283, no failures/cancel/skips/todo. Exact candidate9f425d26572b09a99d494b7e0fb6b839de3bd303 treee016cb042838efe1ba0bfed87808e5a22b6f5234 clean tracked; alias wts-055187-clean-release-candidate, compare ahead1 behind0 and 11 game-only files exact parent .186 bb819a4418c6d8dae4687582ddee9187718ecdb1. Owner standing “kridya karo khud live” authorizes qualified game-only releases. Next reread exact shared lease/main then conditional nonforce main, Pages, exact five runtime/docs, actual parked gold ring/forward arrow, actual turn and reference selection and original controls and saves. .186 remains last verified public.
