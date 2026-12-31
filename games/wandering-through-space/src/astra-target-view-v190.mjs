@@ -4,7 +4,7 @@ import * as T from '../vendor/three/three.module.min.js';
 import {BODIES} from './cosmos-data-v160.mjs';
 import {heading} from './navigation-flight-v160.mjs';
 import {gameBodyCenter} from './game-celestial-reference-v177.mjs';
-import {ROSS128_VISUAL} from './space-view-v168.mjs';
+import {ROSS128_VISUAL,spaceDiskBounds} from './space-view-v168.mjs';
 const X=new T.Vector3(1,0,0), MIN_AUTO_RADIUS=.006, KEEP_AUTO_RADIUS=.005, SWITCH_RATIO=1.2, EXTERIOR_FOV_HALF=62*Math.PI/360;
 const bodyRadius=id=>id==='ross128'?ROSS128_VISUAL.radiusKm:BODIES.find(b=>b.id===id&&!b.region)?.radiusKm;
 export function selectedStationDirection(f,root,epoch=Date.now(),targetId=f?.target){
@@ -133,17 +133,25 @@ function availableSamples(world){return world?._stationSkyViews?.get(world.activ
 export function preserveVisibleCockpitContact(world,epoch=Date.now()){
  const f=world?.m?.astraNavigation,q=world?.m?.astraFlight,root=world?._astraPilotVisual?.root,cam=world?.camera;
  if(world?.settings?.camera!=='first-person'||world._stationExteriorMode!=='chase'||world._stationExteriorTracking!==false||!q?.active||!f||f.route||!root||!cam||world.overlay||world.disposed||world.m.astraGroundChapter||world.planetSurface?.active||world.crewDeck?.active||world._astraDisplayFocus||!world.activeAstra?.()||!world._carrierView?.deck)return false;
- const inverse=cam.getWorldQuaternion(new T.Quaternion()).invert(),tanY=Math.tan(cam.fov*Math.PI/360),tanX=tanY*cam.aspect;
- // 1.5 milliradians has a resolvable projected diameter even on a typical
- // mobile viewport. Never turn the camera to chase unresolved distant dots.
+ const inverse=cam.getWorldQuaternion(new T.Quaternion()).invert();
+ // Keep the actual visible part of the angular disk, even if its center
+ // lies outside the cockpit: a large Mars limb by a side window is not
+ // a tiny distant point. Rectangles use the same physical bounds as the
+ // orbital renderer. Apply no extra size or surface data.
  const candidates=availableSamples(world).filter(s=>!s.visualInside).map(s=>{
   const radius=s.visualEquatorialRadiusKm||bodyRadius(s.id),look=selectedStationDirection(f,root,epoch,s.id);
   if(!look||!radius||look.rangeKm<=radius)return null;
   const ratio=radius/look.rangeKm;if(ratio<.0015)return null;
   const d=look.direction.clone().applyQuaternion(inverse),depth=-d.z;
-  if(depth<=0||Math.abs(d.x/depth)>tanX*.7||Math.abs(d.y/depth)>tanY*.7)return null;
-  return {...look,id:s.id,ratio,offset:Math.hypot(d.x/depth/tanX,d.y/depth/tanY)};
- }).filter(Boolean).sort((a,b)=>a.offset-b.offset||b.ratio-a.ratio||a.id.localeCompare(b.id));
+  if(depth<=0)return null;
+  const rect=spaceDiskBounds(d,ratio,cam.projectionMatrix);if(!rect)return null;
+  const area=(rect[2]-rect[0])*(rect[3]-rect[1]);
+  const offset=Math.hypot((rect[0]+rect[2])*.5,(rect[1]+rect[3])*.5);
+  // A clipped corner of a conservative rectangle is not a visible disk.
+  const nearest=new T.Vector3(T.MathUtils.clamp(d.x/depth,-1/cam.projectionMatrix.elements[0],1/cam.projectionMatrix.elements[0]),T.MathUtils.clamp(d.y/depth,-1/cam.projectionMatrix.elements[5],1/cam.projectionMatrix.elements[5]),-1).normalize();
+  if(nearest.dot(d)<Math.sqrt(1-ratio*ratio)-1e-8)return null;
+  return {...look,id:s.id,ratio,score:area/(1+offset*offset)};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score||b.ratio-a.ratio||a.id.localeCompare(b.id));
  const contact=candidates[0];if(!contact)return false;
  // Match the real relative bearing in the native chase orientation, with
  // the established hull clearance; no body-size, position or route edits.
@@ -188,6 +196,21 @@ export function frameNearbyStationBody(world,epoch=Date.now()){
  world._stationViewTarget=null;world._stationExteriorTracking=true;world._stationExteriorMode='target';world._stationCameraRelative=false;world._stationLocalViewId=look.id;world.settings.camera='third-person';
  aimExterior(world.m.astraFlight,look,look.id);
  return {id:look.id,rangeKm:look.rangeKm,selected:!look.nearby};
+}
+// Deliberate camera-only reframe for free flight, directly on the exterior
+// HUD. Prefer the useful selected/nearby contact; if none is resolved,
+// show the largest actual angular contact (often the Sun). No artificial
+// enlargement, route mutation, terrain demand or forced steering behavior.
+function exteriorReframeContact(world,epoch){
+ const root=world?._astraPilotVisual?.root,f=world?.m?.astraNavigation;
+ if(world?.settings?.camera!=='third-person'||!root||!f||!canStationInspection(world)||world.overlay)return null;
+ const nearby=automaticContact(world,root,epoch);if(nearby)return nearby;
+ return availableSamples(world).map(s=>localContact(world,root,epoch,s.id,0)).filter(Boolean).sort((a,b)=>b.ratio-a.ratio||a.id.localeCompare(b.id))[0]||null;
+}
+export function canReframeStationExteriorContact(world){return !!(world?.settings?.camera==='third-person'&&!world.overlay&&canStationInspection(world)&&availableSamples(world).some(s=>!s.visualInside&&bodyRadius(s.id)));}
+export function reframeStationExteriorContact(world,epoch=Date.now()){
+ const contact=exteriorReframeContact(world,epoch);if(!contact)return null;
+ return faceStationTarget(world,epoch,contact.id);
 }
 export function stationTrackingSummary(world){
  const f=world?.m?.astraNavigation,host=world?.stage?.host?.dataset,id=host?.stationViewContact;

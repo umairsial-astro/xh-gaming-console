@@ -16,45 +16,52 @@ function compactGeometry(geo,indices){const g=new T.BufferGeometry(),lookup=new 
 function texture(blue=false){const W=128,H=64,p=new Uint8Array(W*H*4);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const u=x/(W-1),v=Math.abs((y/(H-1))*2-1),width=.09+.91*Math.pow(1-u,.72),soft=Math.max(0,1-(v/width)**2),tail=Math.pow(1-u,1.72)*Math.exp(-1.6*u),alpha=tail*soft**2,i=(y*W+x)*4;const blend=Math.min(1,u*.86+v*.14);p[i]=blue?230*(1-blend)+44*blend:255*(1-blend)+162*blend;p[i+1]=blue?248*(1-blend)+122*blend:222*(1-blend)+171*blend;p[i+2]=blue?255:177*(1-blend)+184*blend;p[i+3]=Math.round(alpha*255);}
  const t=new T.DataTexture(p,W,H,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;}
 function contactGlowTexture(){const size=64,p=new Uint8Array(size*size*4);for(let y=0;y<size;y++)for(let x=0;x<size;x++){const d=Math.hypot((x+.5)/size*2-1,(y+.5)/size*2-1),v=Math.max(0,1-d*d),i=(y*size+x)*4;p[i]=Math.round(95+160*v);p[i+1]=Math.round(155+100*v);p[i+2]=255;p[i+3]=Math.round(255*v*v);}const t=new T.DataTexture(p,size,size,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;}
-// Fictional visual-only eject waves, not physical exhaust or hardware. The
-// thin glowing rings read from behind; crossed soft pulses read from the
-// side. Each is an owned textured card, compatible with the exact CPU
-// rasterizer and the hardware renderer, with no source-art/collision writes.
-function waveTexture(ring){
- const W=64,H=64,p=new Uint8Array(W*H*4);
+// Source-attached fictional light trails: long, translucent tapered sheets
+// with soft directional filaments. No detached rings, transverse loops or
+// physical interpretation. A continuous sheath carries traveling highlights
+// aft, in the same bounded artwork envelope as the original stern lights.
+function directionalTexture(pulse=false){
+ const W=192,H=96,p=new Uint8Array(W*H*4);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-  const u=(x+.5)/W*2-1,v=(y+.5)/H*2-1,r=Math.hypot(u,v);
-  const z=ring?Math.exp(-((r-.68)**2)/.012)*Math.max(0,Math.min(1,(1-r)*9)):
-   Math.exp(-u*u*8)*Math.exp(-v*v*5)*Math.max(0,1-Math.abs(u)**4)*Math.max(0,1-Math.abs(v)**4);
-  const i=(y*W+x)*4,b=Math.min(1,z*1.25);p[i]=Math.round(98+140*b);p[i+1]=Math.round(164+86*b);p[i+2]=255;p[i+3]=Math.round(255*z);
+  const u=(x+.5)/W,v=(y+.5)/H*2-1,
+   center=(Math.sin(u*16)+.55*Math.sin(u*37+1))*u*.065,
+   width=(.86+.08*Math.sin(u*17+1))*Math.pow(1-u,.66)+.025,
+   r=(v-center)/width,body=Math.exp(-r*r*4.4)*Math.max(0,1-r*r),
+   core=Math.exp(-r*r*23)*Math.max(0,1-r*r),
+   fine=Math.pow(.5+.5*Math.sin(r*37+u*18+Math.sin(u*31)*.8),3),
+   filament=.66+.34*fine,tail=Math.pow(1-u,1.13),
+   entry=pulse?Math.sin(Math.PI*u)**.83:Math.min(1,u*66+.40),
+   alpha=tail*entry*(body*.6*filament+core*.4),
+   heat=Math.min(1,core*(.62+.55*(1-u))+.14*(1-u)),
+   i=(y*W+x)*4;
+  p[i]=Math.round(60+195*heat);p[i+1]=Math.round(135+120*heat);p[i+2]=255;p[i+3]=Math.round(255*alpha);
  }
  const t=new T.DataTexture(p,W,H,T.RGBAFormat);t.colorSpace=T.SRGBColorSpace;t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t;
 }
 function addEjectWaveRow(anchor,assets,software,{diameter,reach}){
- const row={anchor,diameter,reach,waves:[]};
- const material=map=>new T.MeshBasicMaterial({name:'Fictional eject wave / visual only',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});
- for(let i=0;i<6;i++){
-  const ring=new T.Mesh(assets.geometry,material(assets.ring));ring.name='Aft eject glow ring '+i;ring.rotation.y=Math.PI/2;ring.visible=false;anchor.add(ring);
-  const ribs=[];for(const angle of [0,Math.PI/2]){const o=new T.Mesh(assets.geometry,material(assets.pulse));o.name='Aft eject glow side pulse '+i;o.rotation.x=angle;o.visible=false;anchor.add(o);ribs.push(o);}
-  row.waves.push({ring,ribs});
- }
+ const row={anchor,diameter,reach,body:[],waves:[]};
+ const sheet=(map,angle,name)=>{const o=new T.Mesh(assets.geometry,new T.MeshBasicMaterial({name:'Fictional aft stream / visual only',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending}));o.name=name;o.rotation.x=angle;o.visible=false;anchor.add(o);return o;};
+ for(const angle of [0,Math.PI/3,2*Math.PI/3])row.body.push(sheet(assets.sheath,angle,'Aft continuous tapered stream'));
+ for(let i=0;i<3;i++)row.waves.push({ribs:[sheet(assets.pulse,i*Math.PI/3,'Aft moving tapered filament '+i),sheet(assets.pulse,i*Math.PI/3+Math.PI/2,'Aft moving tapered filament '+i)]});
  return row;
 }
 function frameEjectWaves(rec,target,dt){
  const d=clamp(Number(dt)||.033,.001,.1);
  rec.wavePower+=(target-rec.wavePower)*(1-Math.exp(-d*(target>rec.wavePower?9:8)));
  const power=rec.wavePower<.002?0:rec.wavePower,boost=clamp((power-.43)/.57);
- if(power>.015)rec.wavePhase=(rec.wavePhase+d*(1.12+1.8*boost))%1;
+ if(power>.015)rec.wavePhase=(rec.wavePhase+d*(1.25+2.5*boost))%1;
  let visible=0;
  for(let j=0;j<rec.ejectRows.length;j++){
-  const {diameter,reach,waves}=rec.ejectRows[j],length=reach*(.43+.57*boost);
+  const {diameter,reach,body,waves}=rec.ejectRows[j],length=reach*(.50*clamp(power/.43)+.50*boost),
+   flutter=.97+.03*Math.sin(2*Math.PI*rec.wavePhase+j*1.4),width=diameter*(.74+.22*boost),
+   opacity=power*(.78+.18*boost);
+  for(const o of body){o.visible=opacity>.018&&rec.group.visible;o.position.x=0;o.scale.set(length*flutter,width,1);o.material.opacity=o.visible?opacity:0;if(o.visible)visible++;}
   for(let i=0;i<waves.length;i++){
-   const {ring,ribs}=waves[i],phase=(rec.wavePhase+i/waves.length+(j%2)*.08)%1;
-   const extra=i<3?1:boost,falloff=Math.sin(Math.PI*phase)**.65;
-   const opacity=power*extra*falloff*(.65+.23*boost),show=opacity>.018&&rec.group.visible;
-   const x=-.6-phase*(length-.6),width=diameter*(.61+.36*phase),pulseLen=Math.min(2.6,length*.16)*(1+.18*boost);
-   ring.visible=show;ring.position.x=x;ring.scale.set(width,width,1);ring.material.opacity=show?opacity:0;
-   for(const rib of ribs){rib.visible=show;rib.position.x=x;rib.scale.set(pulseLen,width*.84,1);rib.material.opacity=show?opacity*.49:0;}
+   const {ribs}=waves[i],phase=(rec.wavePhase+i/waves.length+(j%2)*.11)%1,
+    strength=(i===2?boost:1)*Math.sin(Math.PI*phase)**.65,
+    head=phase*length*.63,pulseLen=length*(.28+.08*boost),
+    alpha=power*strength*(.26+.51*boost),show=alpha>.018&&rec.group.visible;
+   for(const rib of ribs){rib.visible=show;rib.position.x=-head;rib.scale.set(pulseLen,width*(1-.64*phase)*.75,1);rib.material.opacity=show?alpha:0;}
    if(show)visible++;
   }
  }
@@ -62,7 +69,7 @@ function frameEjectWaves(rec,target,dt){
 }
 function resetEjectWaves(rec){
  rec.wavePower=0;rec.wavePhase=0;rec.ejectVisible=0;
- for(const {waves} of rec.ejectRows)for(const {ring,ribs} of waves)for(const o of [ring,...ribs]){o.visible=false;o.material.opacity=0;}
+ for(const {body,waves} of rec.ejectRows)for(const o of [...body,...waves.flatMap(w=>w.ribs)]){o.visible=false;o.material.opacity=0;}
 }
 function stripGeometry(){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,-.5,0,-1,-.5,0,-1,.5,0,0,.5,0],3));g.setAttribute('uv',new T.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);g.computeVertexNormals();return g;}
 // Exact visual source surface only. Cast from the aft exterior in shell-local
@@ -90,11 +97,11 @@ export function installAstraSternVisual(shell,{software=false}={}){
   if(remaining.length){const g=mesh.geometry.clone();g.setIndex(new T.BufferAttribute(new mesh.geometry.index.array.constructor(remaining),1));g.computeBoundingBox();g.computeBoundingSphere();ownedGeometry.push(g);mesh.geometry=g;}else mesh.removeFromParent();
  }
  const group=new T.Group();group.name='Astra native stern mounted visual light streaks';shell.add(group);const map=texture(station),geometry=stripGeometry(),cards=[],anchors=[],contactGlows=[],glowMap=station?contactGlowTexture():null,glowGeometry=station?new T.PlaneGeometry(1,1):null;
- const waveAssets=station?{geometry:new T.PlaneGeometry(1,1),ring:waveTexture(true),pulse:waveTexture(false)}:null,ejectRows=[];
+ const waveAssets=station?{geometry:stripGeometry(),sheath:directionalTexture(false),pulse:directionalTexture(true)}:null,ejectRows=[];
  const addContactGlow=(a,size)=>{const m=new T.MeshBasicMaterial({map:glowMap,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(glowGeometry,m);o.rotation.y=-Math.PI/2;o.scale.setScalar(size);o.position.x=-.025;a.add(o);contactGlows.push({o,size});};
  for(let j=0;j<(compact?0:CENTERS.length);j++){const fit=station?stationAftVisualAnchor(shell,8,CENTERS[j]):null;if(station&&!fit)continue;const anchor=new T.Group();anchor.name='Native aft panel visual '+j;if(station){anchor.position.copy(fit.point);anchors.push(fit);}else anchor.position.set(FACE_X,10.05,CENTERS[j]);group.add(anchor);if(station)addContactGlow(anchor,2.2);const row=[];for(const [angle,width]of [[0,1.08],[Math.PI/2,1.84],[Math.PI/4,1.36]]){const material=new T.MeshBasicMaterial({name:'Fictional soft vacuum light',map,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,material);o.rotation.x=angle;o.scale.set(2,width,1);anchor.add(o);row.push({o,width});}cards.push(row);if(waveAssets)ejectRows.push(addEjectWaveRow(anchor,waveAssets,software,{diameter:station?2.65:1.8,reach:station?12:9}));}
  const blueMap=texture(true),wingCards=[],wingMats=[];for(const mesh of shell.children){if(mesh.material?.name!=='AstraBlueCap')continue;const source=mesh.material,m=source.clone();mesh.material=m;wingMats.push({m,source,mesh});}
- const outboard=shell.getObjectByName(WING_ART);if(station||wingMats.length)for(const z of [-20.6,20.6]){const lamp=outboard?.getObjectByName(WING_LIGHT+' '+(z<0?'port':'starboard'));const artPoint=lamp?shell.worldToLocal(lamp.getWorldPosition(new T.Vector3())):null;const fit=station?(artPoint?{point:artPoint.clone().add(new T.Vector3(-.035,0,0)),sourcePoint:artPoint,normal:new T.Vector3(-1,0,0),source:lamp.name}:stationAftVisualAnchor(shell,5,z)):null;if(station&&!fit)continue;const a=new T.Group();a.name='Integrated wing-end decorative light';if(station){a.position.copy(fit.point);anchors.push(fit);}else a.position.set(-37.58,10.06,z);group.add(a);if(station)addContactGlow(a,outboard?8.2:2.8);const row=[];for(const angle of [0,Math.PI*.5,Math.PI*.25,Math.PI*.75]){const m=new T.MeshBasicMaterial({map:blueMap,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,m);o.rotation.x=angle;a.add(o);row.push(o);}wingCards.push(row);if(waveAssets)ejectRows.push(addEjectWaveRow(a,waveAssets,software,{diameter:outboard?7.2:station?2.9:1.9,reach:outboard?23:station?15:12}));}
+ const outboard=shell.getObjectByName(WING_ART);if(station||wingMats.length)for(const z of [-20.6,20.6]){const lamp=outboard?.getObjectByName(WING_LIGHT+' '+(z<0?'port':'starboard'));const artPoint=lamp?shell.worldToLocal(lamp.getWorldPosition(new T.Vector3())):null;const fit=station?(artPoint?{point:artPoint.clone().add(new T.Vector3(-.035,0,0)),sourcePoint:artPoint,normal:new T.Vector3(-1,0,0),source:lamp.name}:stationAftVisualAnchor(shell,5,z)):null;if(station&&!fit)continue;const a=new T.Group();a.name='Integrated wing-end decorative light';if(station){a.position.copy(fit.point);anchors.push(fit);}else a.position.set(-37.58,10.06,z);group.add(a);if(station)addContactGlow(a,outboard?8.2:2.8);const row=[];for(const angle of [0,Math.PI*.5,Math.PI*.25,Math.PI*.75]){const m=new T.MeshBasicMaterial({map:blueMap,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,toneMapped:false,blending:software?T.NormalBlending:T.AdditiveBlending});const o=new T.Mesh(geometry,m);o.rotation.x=angle;a.add(o);row.push(o);}wingCards.push(row);if(waveAssets)ejectRows.push(addEjectWaveRow(a,waveAssets,software,{diameter:outboard?7.2:station?2.9:1.9,reach:outboard?26:station?15:12}));}
  group.visible=false;const rec={group,geometry,map,blueMap,wingCards,wingMats,cards,lit,ownedGeometry,materials:[...originalMaterial.values()],counts,station,outboardArt:!!outboard,anchors,contactGlows,glowMap,glowGeometry,waveAssets,ejectRows,wavePower:0,wavePhase:0,ejectVisible:0,power:0};shell.userData.astraSternVisual=rec;return rec;
 }
 export function frameAstraSternVisual(rec,flight,input={},dt=.033,t=0){
@@ -104,7 +111,7 @@ export function frameAstraSternVisual(rec,flight,input={},dt=.033,t=0){
  for(const {m,source}of rec.wingMats){m.emissive.copy(source.emissive).lerp(new T.Color(0xcce8ff),p);m.emissiveIntensity=source.emissiveIntensity+2.1*p;}for(let i=0;i<rec.wingCards.length;i++)for(const o of rec.wingCards[i]){o.scale.set(2+(rec.outboardArt?23:rec.station?15:13)*p,rec.outboardArt?7.3:rec.station?2.65:1.90,1);o.material.opacity=p*(rec.station ? .78 : .48);}for(const {o,size}of rec.contactGlows){o.scale.setScalar(size*(.70+.30*p));o.material.opacity=p*.96;}frameEjectWaves(rec,flight?.visualMotion===false?0:target,dt);return p;
 }
 export function resetAstraSternVisual(rec){if(!rec)return;rec.power=0;rec.group.visible=false;resetEjectWaves(rec);for(const {material,original}of rec.lit){material.emissive?.copy(original.emissive);material.emissiveIntensity=original.emissiveIntensity;}for(const row of rec.cards)for(const {o}of row)o.material.opacity=0;for(const row of rec.wingCards)for(const o of row)o.material.opacity=0;for(const {m,source}of rec.wingMats){m.emissive.copy(source.emissive);m.emissiveIntensity=source.emissiveIntensity;}for(const {o}of rec.contactGlows)o.material.opacity=0;}
-export function releaseAstraSternVisual(rec){if(!rec)return;resetAstraSternVisual(rec);rec.group.removeFromParent();rec.group.traverse(o=>{if(o.isMesh)o.material.dispose();});rec.geometry.dispose();rec.map.dispose();rec.blueMap.dispose();rec.glowGeometry?.dispose();rec.glowMap?.dispose();rec.waveAssets?.geometry.dispose();rec.waveAssets?.ring.dispose();rec.waveAssets?.pulse.dispose();for(const {m,source,mesh}of rec.wingMats){mesh.material=source;m.dispose();}for(const g of rec.ownedGeometry)g.dispose();for(const m of rec.materials)m.dispose();}
+export function releaseAstraSternVisual(rec){if(!rec)return;resetAstraSternVisual(rec);rec.group.removeFromParent();rec.group.traverse(o=>{if(o.isMesh)o.material.dispose();});rec.geometry.dispose();rec.map.dispose();rec.blueMap.dispose();rec.glowGeometry?.dispose();rec.glowMap?.dispose();rec.waveAssets?.geometry.dispose();rec.waveAssets?.sheath.dispose();rec.waveAssets?.pulse.dispose();for(const {m,source,mesh}of rec.wingMats){mesh.material=source;m.dispose();}for(const g of rec.ownedGeometry)g.dispose();for(const m of rec.materials)m.dispose();}
 // Support hull of exact published v168 low/high station exteriors plus full
 // cosmetic streak reserve. Built from actual 262,708 source vertices; 308
 // convex support points. No game scale, heliocentric pose or camera orbit change.

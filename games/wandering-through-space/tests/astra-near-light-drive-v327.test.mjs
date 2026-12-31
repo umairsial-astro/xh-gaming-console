@@ -28,7 +28,7 @@ test('nearby Mars limits forward Shift before contact without removing actual vi
  const {w,m,f}=world(),mars=BODIES.find(b=>b.id==='mars'),center=gameBodyCenter(f,'mars',epoch);release(f);f.position=center.map((v,i)=>v+[0,0,mars.radiusKm+12000][i]);f.yaw=0;f.pitch=0;const before=f.position.slice();
  tick(w,{sprint:true},65);assert(m.astraFlight.boost);assert(astraLightDriveStatus(m)?.limited);assert(rate(f)>1&&rate(f)<ASTRA_LIGHT_BOOST_KMS);assert(Math.hypot(...f.position.map((v,i)=>v-before[i]))>100);assert(Math.hypot(...f.position.map((v,i)=>v-center[i]))>mars.radiusKm+1.25);console.log('near-body capped accepted rate',rate(f));
 });
-test('native curved cinematic streaks animate at edges only, original central disk/hull area transparent',()=>{
+test('native straight cinematic streaks animate at edges only, original central disk/hull area transparent',()=>{
  const {createCanvas}=createRequire(import.meta.url)('@napi-rs/canvas'),canvas=createCanvas(420,260),ctx=canvas.getContext('2d');assert(drawAstraLightStreaks(ctx,420,260,.95,1.23)>20);
  const a=ctx.getImageData(0,0,420,260).data;let changed=0,center=0;for(let y=0;y<260;y++)for(let x=0;x<420;x++){if(!a[(y*420+x)*4+3])continue;changed++;if(Math.hypot((x-210)/210,(y-130)/130)<.44)center++;}
  assert(changed>300);assert.equal(center,0);drawAstraLightStreaks(ctx,420,260,.95,1.7);assert.notDeepEqual(ctx.getImageData(0,0,420,260).data,a);console.log('actual animated outer trail pixels',changed);

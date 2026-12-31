@@ -24,7 +24,7 @@ test('explicit desktop source orbit compacts existing telemetry and moves only n
  assert.match(compact,/#astra-speed-select\{max-width:68%;min-width:44px/);
  assert.match(mobile,/#astra-speed-select\{[^}]*min-height:44px;min-width:44px/);
  assert.match(mobile,/#mobile-command-rail #astra-speed-select\{min-height:44px;min-width:44px/);
- for(const id of ['flight-telemetry','flight-tag','flight-alt','flight-mode','flight-speed','flight-energy','astra-speed-control','astra-speed-select','astra-cruise-hold','astra-inspection-open','mobile-view-control','mobile-command-actions','world-interact','world-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+ for(const id of ['flight-telemetry','flight-tag','flight-alt','flight-mode','flight-speed','flight-energy','astra-speed-control','astra-speed-select','astra-cruise-hold','astra-inspection-open','astra-frame-sky','mobile-view-control','mobile-command-actions','world-interact','world-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
  assert.match(html,/<select id="astra-speed-select" aria-label="Astra manual game pace">/);
  assert.match(html,/<button id="astra-inspection-open" type="button" aria-label="Open Astra exterior inspection camera controls" hidden>INSPECT HULL<\/button>/);
  assert.match(html,/astra-exterior-readout-v194\.mjs\?rev=0\.10\.55\.207/);
@@ -34,7 +34,7 @@ test('explicit desktop source orbit compacts existing telemetry and moves only n
  const lines=s=>{let n=1,row='';for(const w of s.split(' ')){const next=row?row+' '+w:w;if(row&&ctx.measureText(next).width>inner){n++;row=w;}else row=next;}return n;};
  for(const labels of [['COCKPIT VIEW · X','CRUISE HOLD · OFF · V','INSPECT HULL','Cruise → Precision · C'],['COCKPIT VIEW · X','CRUISE HOLD · ON · V','INSPECT HULL','Precision → Cruise · C']]){
   const row=h=>Math.max(36,...h.map(s=>lines(s)*12.5+10));const height=2+12+6*3+13+21+28+26+44+row(labels.slice(0,2))+row(labels.slice(2));
-  assert(height<255, 'compact card estimated height '+height);assert(lines(labels[1])<=2);assert(lines(labels[3])<=2);console.log('estimated two-column panel',cw,'px controls,',height,'px at 1363×936; layout model only');
+  assert(height<255, 'prior compact controls estimated height '+height);const extended=height+28+3;assert(extended<280,'compact card plus explicit sky action estimated height '+extended);assert.match(compact,/#astra-frame-sky:not\(\[hidden\]\)\{grid-column:1\/-1;min-height:28px\}/);assert(lines(labels[1])<=2);assert(lines(labels[3])<=2);console.log('estimated two-column panel',cw,'px controls,',height,'px at 1363×936; layout model only');
  }
  assert.match(hud,/#world-hud \.rover-telemetry small b\{display:block/);
 });
