@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .191 exact candidate fully qualified, conditional game-only release now pending.
-- Last heartbeat (UTC): 2026-12-31T03:46:11.301Z
+- Status: ACTIVE — .191 exact main published, awaiting Pages and actual live QA.
+- Last heartbeat (UTC): 2026-12-31T03:46:35.794Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T04:16:11.301Z
+- Lease expires: 2026-12-31T04:16:35.794Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1063,3 +1063,6 @@ Next: reread current exact lease/main and candidate branches, coordinate rather 
 
 
 - 2026-12-31T03:46:11.301Z | Dot .191 QUALIFIED exact candidate `1deaf658235d97805f41c7900f2555f067a49bd0` tree `faeee0725d33869f4ef3818d02d51e441fa368e3`, all652 registered native/QA files completed03:45:55 UTC: A0 1/1 A1 1/1 B1285/1285 =1287/1287, 0 fail/cancel/skip/todo, status clean tracked. Exact branch wts-055191-hab-air-source ahead1 behind0 from .190, only8 game paths including6 public runtime/docs. Owner standing qualified game-only permission, no asset/saved-state changes. .190 remains verified live until Pages and actual .191 gameplay pass. Next conditional nonforce expected main, public bytes and fresh story/airlock actual HUD and original Astra gameplay.
+
+
+- 2026-12-31T03:46:35.794Z | Dot .191 conditional nonforce expected .190 `ae3c32863728d50f686514298bbf23081c61ae5f` → `1deaf658235d97805f41c7900f2555f067a49bd0` succeeded; exact main reread. Pages run not listed yet (fresh push). .190 last verified public. Next poll Pages, six public exact bytes, actual physical HAB open and closed breathing status against real O₂ and reserves, original gameplay/cockpit and save retention. No other AI reply and no site edits.
