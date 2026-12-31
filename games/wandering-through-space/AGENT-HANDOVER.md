@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot inspecting real playable progression for .202.
-- Last heartbeat (UTC): 2026-12-31T09:42:42.709Z
+- Status: ACTIVE — .202 isolated parked-waypoint ownership fix exact full regression underway.
+- Last heartbeat (UTC): 2026-12-31T09:47:39.924Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T10:12:42.709Z
+- Lease expires: 2026-12-31T10:17:39.924Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1226,3 +1226,5 @@ Next: continue evidence-driven actual playable progression/authentic source art.
 Next: actual meaningful playable progress or source visual/art recovery, not redundant minor exports. Source experiment currently inner crop only; consider meaningful larger course or actual gameplay bug, not fake precision; no other AI acknowledgement, website remains paused.
 
 - 2026-12-31T09:42:42.709Z | Dot claim; exact .201 main 920424791827f3fd255853ebec1c56a1ac826ec1, no .202 branch. Investigate real gameplay or source visual quality without replacing art, introducing false science, or repeating minor guide changes. No other AI acknowledgement; website paused.
+
+- 2026-12-31T09:47:39.924Z | Dot actual .201 public ordinary Original Mars story map set X30/−Z20, label 4.59966°S/137.40051°E 36m; enter actual separate Gale HiRISE source map, click relief x750 y455, E returns exact parked ground, original pin unexpectedly changed to X25/−Z25 (4.59958°S/137.40043°E 35m). Native actual old inherited/machinery map callback before fix reproduced changed mission marker. Also actual source map presented parked Regional/Continental/Broad/Global tabs incorrectly. .202 candidate isolated wts-055202-foreground-map-ownership SHA3945ac6288f575a6e112a33bcf2c01abc62823d8 tree26a6657588b71192dadadab49c7389ad9079a402 direct .201 parent, ten game-only files tracked clean. Guard original pointer/form/clear/scale at both source input layers against foreground survey/loading and hidden atlas; hide/reject parked legacy scope and historical site actions; original local/region/continent/broad/global pins, source map optical/observations and atlas remain. Focused8/8 incl actual full original story native source, exact saved original markers, stale pointer/form/clear/scale/heritage/scope, celestial, original return and save/resume/pilot/lift. Exact full659 registered native/QA files underway. .201 last verified live. Next exact pass and conditional main/Pages, seven changed public runtime/docs SHA256, actual repeated prior original/source tap/return and ordinary editable chart. No other AI acknowledgement; website paused.
