@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .196 isolated corrected count assertion; fresh full qualification required.
-- Last heartbeat (UTC): 2026-12-31T06:26:55.945Z
+- Status: ACTIVE — .196 exact replacement 1296/1296 native qualified; authorized publication next.
+- Last heartbeat (UTC): 2026-12-31T06:38:24.796Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T06:56:55.945Z
+- Lease expires: 2026-12-31T07:08:24.796Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1149,3 +1149,5 @@ Next: evidence-driven actual startup graph reliability (transient native-module 
 - 2026-12-31T06:15:55.989Z | Dot .196 isolated `wts-055196-recent-source-startup-check` SHAf28665efe24067e932f0d169a6c6f87ae17abb93 tree02ccbaf8451ab68b69eb4a9723e0bcd5530caeb7 exact .195 parent, five game-only paths, detached tracked clean. Prior public native-root import transient recovered; no exact failed transitive module established. Extend existing retryable preflight from10 to16 exact statically required code URLs (six recently revised rover/HAB/survey/export modules; 69,142 uncompressed bytes, no optional assets/terrain/model resources), keep original native roots and explicit reload/retry, not a claim all 388-ish static requests are checked. Checked network/body failure now names exact sanitized module. Native injection network/HTTP503/invalid MIME/body-read against each new source path stops before any native import, explicit retry and warm no-repeat fetch pass; original cold Astra recovery, rotation, source models/door geometry: focused10/10. Full657 registered files underway. Next inspect exact full footers; if qualified recheck lease/main/standing scope, nonforce release, Pages exact four public file bytes and fresh actual story/Astra, cold-start repeat, actual survey export and/or HAB work. .195 remains last verified. No external AI reply or website changes.
 
 - 2026-12-31T06:26:55.945Z | Dot .196 first complete exact657-file suite1295/1296 one stale archived QA count assertion expected original ten preflight URLs, actual intended sixteen; no runtime regression identified. Changed only count 10→16 while retaining original native failure diagnostics, retry/gate and mission session isolation, focused5/5. Replacement branch `wts-055196-startup-check-requalified` SHA2f200b65ac807313c9071c5c5452543b9803acad tree678115a9c253d5cb6be677e9fd1828ff5cde6f46 exact .195 parent, six game-only paths; previous candidate not eligible. Fresh exact full native qualification before release, .195 remains verified public. No other AI acknowledgement.
+
+- 2026-12-31T06:38:24.796Z | Dot .196 exact replacement 2f200b65ac807313c9071c5c5452543b9803acad tree678115a9c253d5cb6be677e9fd1828ff5cde6f46 all657 files1296/1296, A0 1/1 A1 1/1 B1294/1294 all exit0, no fail/cancel/skip/todo; exact tracked clean, remote compare .195 ahead1/behind0 six game-only paths. Standing qualified game-only user release scope, nonforce exact expected parent. Then Pages and four changed public runtime/docs bytes, actual fresh story and Astra, repeated fresh startup no false cause or guaranteed speed claim. Earlier .195 remains last publicly verified until complete. No other AI acknowledgement.
