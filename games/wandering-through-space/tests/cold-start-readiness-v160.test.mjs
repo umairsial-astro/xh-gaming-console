@@ -45,8 +45,8 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/surface-world-machinery-mars-v125.mjs'],'./src/surface-world-machinery-mars-v125.mjs?rev=0.10.55.198');
  assert.equal(imports['./src/astra-display-inspect-v155.mjs'],'./src/astra-display-inspect-v155.mjs?rev=0.10.55.186');
  for(const name of ['survey-scanner-world-v306.mjs','survey-journal-export-v321.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name.startsWith('survey-journal')?'197':'195'));
- for(const name of ['survey-transect-v313.mjs','planet-surface-map-ui-v169.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name.startsWith('survey-transect')?'197':'175'));
- for(const name of ['survey-log-map-v314.mjs','planet-surface-v168.mjs','planet-survey-map-raster-v172.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.177');
+ for(const name of ['survey-transect-v313.mjs','planet-surface-map-ui-v169.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name.startsWith('survey-transect')?'197':'201'));
+ for(const name of ['survey-log-map-v314.mjs','planet-surface-v168.mjs','planet-survey-map-raster-v172.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name==='planet-surface-v168.mjs'?'201':'177'));
  for(const name of ['surface-physics-core-mars-v118.mjs','mars-context-map-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.164');
  for(const name of ['mars-eberswalde-ctx-source-v301.mjs','flight-machinery-mars-v124.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.166');
  assert.equal(imports['./src/cinematic-v131.mjs'],'./src/cinematic-v131.mjs?rev=0.10.55.165');
