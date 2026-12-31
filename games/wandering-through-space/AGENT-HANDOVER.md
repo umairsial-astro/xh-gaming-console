@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .185 qualified, deployed and verified live.
-- Last heartbeat (UTC): 2026-12-31T00:15:22.868Z
+- Status: ACTIVE — Dot .186 inspecting actual physical cockpit display framing in landed Gale.
+- Last heartbeat (UTC): 2026-12-31T00:28:39.366Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T00:15:22.868Z
+- Lease expires: 2026-12-31T00:58:39.366Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -950,3 +950,6 @@ Next inspect current main/candidates and actual source display-camera framing or
 - 2026-12-31T00:15:22.868Z | Dot .185 LIVE READY_FOR_HANDOVER.
 - Current exact owner-standing-authorized .185 LIVE main `4aa93fda43214f2ace4c0f94346aa25afdb11808` tree551dbbb706538b3227c2b221364b16664a384fd1, all649 registered native/QA files1282/1282 no fail/cancel/skip/todo, Pages52866432772 completed success, all six changed public runtime/docs HTTP200 exact SHA256 vs raw commit. Actual fresh .185 menu0 saves → Mars daylight E → original X exterior, W3.6s Space2.5s D1.2s gave actual lift16.60m, offset X15.20m Z0, heading−48.8°, HUD and central read-only Pad right131° ·15.20m, original connected-looking hull, red/green rings and measured Gale shadow. X→CREW actual physical screen PAD RIGHT131°, local authority and 100% crew/O2, MAIN exact lift16.60m, pad15.2, heading−48.8°, pads0%. X D3.22s heading+179.5° actual Pad ahead; Space2.4s range0.61m (X0.60 Z−0.12) actual near-pad Heading turn either180° in HUD and central prompt. D4.38s heading+3.7° made original E alignment available; E native aligning reached exact0 and ready for pad descent; S6s original landing lift0.00m, pads100% and same marked pad. MAIN reset, CREW W LIFT/E EXIT; Overview E restored walk bridge X11.20/Z−1.73. Pause/reload0 saves. Fresh original orbit E→MAIN MARS ETA0s, FLOWN0KM/0KM/S STATION KEEPING/NO ACTIVE COURSE unchanged; actual X exterior original hull, marker lights, textured Mars speed0 and energy/vitals100%. Pause/reload0 saves; 48 unrelated extension metadata warning/error entries, no captured game-source warning/error. No settings/save edits or physical handset FPS claim. Remaining confirmed visual issue: physical MAIN title partly covered by larger landed HUD in 1363×936; all numeric values clear. Next bounded source camera framing fix or higher-priority genuine gameplay defect; preserve all original assets, controls, and physics. [Play .185](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.185&check=0013).
 No external AI acknowledgement; no unrelated site work.
+
+
+- 2026-12-31T00:28:39.366Z | Dot .186 claim: no newer agent heartbeat, latest exact .185 main4aa93fda43214f2ace4c0f94346aa25afdb11808, .185 verified live. Inspect source cockpit framing; confirmed 1363×936 HUD overlays physical MAIN title in local mode, preserve orbital framing, camera controls, assets, gameplay and saves. Candidate not yet committed. Check existing branches and original geometry first.
