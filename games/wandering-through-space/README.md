@@ -1280,3 +1280,6 @@ The optional landed Astra chapter now shows the actual pad direction relative to
 #### 0.10.55.186 — unobstructed physical displays during Gale inspection
 
 When inspecting an original cockpit display in the local Gale chapter, the camera now fits that actual display plane inside the clear central area between the existing HUD panels, with extra room for landscape touch controls. The selected screen stays aimed from the same seated eye. The ordinary orbital inspection framing, Overview, physical screen controls, flight and save state are unchanged.
+
+#### 0.10.55.187 — unambiguous local Gale map direction
+The genuine local-source chart and mini-map retain their same metre projection, terrain samples, pad centre, flight radius, reference markers and tap-to-reference behaviour. The previous pilot heading line represented nine local metres and disappeared inside the centre dot on compact views. A high-contrast white arrow now identifies the actual game-frame forward heading (not camera orientation, a destination, or a scale distance); a gold pad ring stays visible when the craft is centred on the original pad. The expanded map explains the symbols and +X/right, +Z/down local axes. Walking charts and the original orbital atlas remain unchanged. No terrain, gameplay, asset, setting, or save change.

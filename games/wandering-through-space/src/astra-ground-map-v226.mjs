@@ -19,9 +19,20 @@ export function drawAstraGroundMap(canvas,rec,q,spec=null){
  c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(0),sz(0),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
  if(walking&&spec&&[spec.upperX,spec.lowerX,spec.centerZ].every(Number.isFinite)){c.strokeStyle='#e6bf78';c.beginPath();c.moveTo(sx(spec.upperX),sz(spec.centerZ));c.lineTo(sx(spec.lowerX),sz(spec.centerZ));c.stroke();}
  c.fillStyle='#e6bf78';c.fillRect(sx(0)-3,sz(0)-3,6,6);
+ // Pilot symbol retains the exact pad centre. An outline stays visible when
+ // the craft is parked on it or within the final local alignment radius.
+ if(!walking){c.strokeStyle='#e6bf78';c.lineWidth=2;c.beginPath();c.arc(sx(0),sz(0),9,0,Math.PI*2);c.stroke();}
  const mark=normalizeGroundMapMark(q.mapMarks?.[walking?'crew':'pilot'],walking?'crew':'pilot');if(mark){const x=sx(mark[0]),z=sz(mark[1]);c.strokeStyle='#79e7dd';c.lineWidth=2;c.beginPath();c.moveTo(x,z-5);c.lineTo(x+5,z);c.lineTo(x,z+5);c.lineTo(x-5,z);c.closePath();c.stroke();}
  c.fillStyle='#f5f7ff';const p=q.crewXZ??q.offsetXZ;c.beginPath();c.arc(sx(p[0]),sz(p[1]),4,0,Math.PI*2);c.fill();
- if(!walking){c.strokeStyle='#f5f7ff';c.beginPath();c.moveTo(sx(p[0]),sz(p[1]));c.lineTo(sx(p[0]+Math.cos(q.heading)*9),sz(p[1]-Math.sin(q.heading)*9));c.stroke();}
+ if(!walking&&Number.isFinite(q.heading)){
+  // Actual game-frame direction, not camera yaw. A nine-metre line was
+  // shorter than the 4px centre dot on the compact chart and barely visible
+  // on the expanded chart. This is a screen-space symbol, not a route.
+  const x=sx(p[0]),z=sz(p[1]),dx=Math.cos(q.heading),dz=-Math.sin(q.heading),length=Math.max(18,Math.min(26,D*.055)),half=4.5;
+  const tx=x+dx*length,tz=z+dz*length,bx=x+dx*(length-8),bz=z+dz*(length-8);
+  c.beginPath();c.moveTo(x+dx*4,z+dz*4);c.lineTo(bx,bz);c.strokeStyle='#10161b';c.lineWidth=5;c.stroke();c.strokeStyle='#f5f7ff';c.lineWidth=2.5;c.stroke();
+  c.beginPath();c.moveTo(tx,tz);c.lineTo(bx-dz*half,bz+dx*half);c.lineTo(bx+dz*half,bz-dx*half);c.closePath();c.fillStyle='#f5f7ff';c.fill();c.strokeStyle='#10161b';c.lineWidth=1.5;c.stroke();
+ }
  if(D>=120){const scaleM=100,x=left+9,y=top+D-12;c.strokeStyle='#f5f7ff';c.lineWidth=1;c.beginPath();c.moveTo(x,y-3);c.lineTo(x,y);c.lineTo(x+k*scaleM,y);c.lineTo(x+k*scaleM,y-3);c.stroke();if(c.fillText){c.fillStyle='#f5f7ff';c.font='10px sans-serif';c.fillText(scaleM+' m',x,y-5);}}
  return true;
 }
