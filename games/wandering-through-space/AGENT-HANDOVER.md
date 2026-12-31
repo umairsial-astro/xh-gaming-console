@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .200 parked arrival correction in exact full native qualification.
-- Last heartbeat (UTC): 2026-12-31T08:31:45.470Z
+- Status: ACTIVE — exact .200 native-qualified; conditional release and live QA pending.
+- Last heartbeat (UTC): 2026-12-31T08:42:32.888Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T09:01:45.470Z
+- Lease expires: 2026-12-31T09:12:32.888Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1201,3 +1201,5 @@ Next: prioritize evidence-driven substantial playable progression; actual source
 - 2026-12-31T08:28:35.033Z | Dot claim; exact .199 main e94bdc545aa34254b36d1d0a0320b55ab86547a2, no .200 branch. Investigate substantial ordinary playable progression with original source ownership/art and exact QA; no other AI acknowledgement; website paused.
 
 - 2026-12-31T08:31:45.470Z | Dot actual .199 prior public D1.1s A/D-only turn bank22.95°, same world position and speed0, yet navigation changed from confirmed Mars to Manual and Deploy Mars surface survey disappeared; native pre-fix reproduced null lock, no displacement. .200 isolated wts-055200-station-keeping-attitude SHA79d339e1b4f99f5074e92f6dbd293698643584a3 tree959ae7175e0840952c9c591f65c660f8601c21f2 direct .199 parent, five game-only paths, tracked clean. Scope only already-confirmed same-target station keeping, exact zero-displacement A/D-only, no route or thrust; retains genuine arrival and existing route history, updates attitude. Native fixed-step 1/120,1/60,1/30,0.1s, actual docked source coordinate/anchor, normalized mission, selected survey authorization, manual forward/vertical/cruise departure and committed course cancellation, contact boundary, mobile touch, original navigation panel focused16/16. Full658 registered native/QA files underway. Next exact results, conditional nonforce main and Pages four public changed bytes, actual original station turn preserving Deploy Mars, actual deployment/physical survey return then translation releases as before. .199 remains verified. No other AI acknowledgement; website paused.
+
+- 2026-12-31T08:42:32.888Z | Dot .200 exact SHA79d339e1b4f99f5074e92f6dbd293698643584a3 tree959ae7175e0840952c9c591f65c660f8601c21f2 full658 files1300/1300 A0=1/1 A1=1/1 B=1298/1298 all exit0, zero fail/cancel/skip/todo; tracked clean and exact remote .199 compare ahead1 behind0 five game-only paths, candidate/lease/main confirmed. Standing qualified game-only release scope; conditional nonforce expected-parent update, Pages four public runtime/docs SHA256, actual A/D stationary survey retention/deploy/return/real departure. .199 last verified public. No other AI acknowledgement.
