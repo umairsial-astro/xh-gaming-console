@@ -1,13 +1,13 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {SurfaceWorld as Base} from './surface-world-space-pilot-repair-v125.mjs';
-import {currentTarget,terrainHeight} from './surface-physics-machinery-mars-v124.mjs';
+import {currentTarget,terrainHeight,SITES,shipSite} from './surface-physics-machinery-mars-v124.mjs';
 import {canMove} from './surface-physics-core-mars-v118.mjs';
 import {isLocalSpace} from './local-space-state-v105.mjs';
 import {poseUserAstronaut,poseAstraClip} from './antropik-motion-v113.mjs';
 import {applyAstronautFPP} from './astronaut-fpp-v117.mjs';
 import {wrapYaw,STANCES} from './stance-v096.mjs';
 import {poseRoverDriver} from './rover-driver-v118.mjs';
-import {roverCabinState,nearRoverRear,startRoverAccess,boardRoverCabin,leaveRoverSeat,takeRoverSeat,stepRoverCabin,ROVER_WALK} from './rover-cabin-state-v118.mjs';
+import {roverCabinState,nearRoverRear,startRoverAccess,boardRoverCabin,leaveRoverSeat,takeRoverSeat,stepRoverCabin,ROVER_WALK,roverDriverStatus,roverGoalBearing} from './rover-cabin-state-v118.mjs';
 const $=id=>document.getElementById(id),angle=wrapYaw,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const worldPoint=(root,p)=>new T.Vector3(...p).applyQuaternion(root.quaternion).add(root.position);
 const dirFrom=(yaw,pitch)=>new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
@@ -83,7 +83,18 @@ export class SurfaceWorld extends Base{
  updateHUD(){super.updateHUD();const r=this.m.surface?.rover,a=this.rover?.userData.roverCabin,v=this.roverVisit();if(!r||!a||isLocalSpace(this.m)||this.m.surface.interior||this.m.surface.flight?.piloting)return;
   const inter=$('world-interact'),txt=$('interaction-text');if(currentTarget(this.m)==='rover'&&!r.driving){const rear=nearRoverRear(this.m,r);inter.hidden=false;txt.textContent=!rear?'Walk to rear doors':v?.mode==='access'?v.door>.99?'E · Climb aboard rear ladder':'Rear access opening…':'E · Open rover rear doors';}
   if(!r.driving||!v)return;
-  if(v.mode==='drive'){inter.hidden=false;txt.textContent=Math.abs(r.speedMps)>.22?'Brake before leaving seat':'E · Leave driver seat';$('world-controls').textContent=v.door>.015?'Securing rear doors · wait to drive':'W/S drive · A/D steer · Space brake · E leave driver seat · Esc pause';$('objective-distance').textContent='Actual rover source & fitted cabin · parked access available';return;}
+  if(v.mode==='drive'){
+   const status=roverDriverStatus(v,r),s=this.m.surface;
+   inter.hidden=false;txt.textContent=status.canExit?'E · Leave driver seat':'Brake before leaving seat';
+   $('world-controls').textContent=v.door>.015?'Securing rear doors · wait to drive':'W/S drive · A/D steer · Space brake · E leave driver seat · Esc pause';
+   if(this.m.player.healthPercent>0){
+    const site=!s.kitRecovered?SITES.kit:!s.habDeployed?SITES.hab:shipSite(this.m);
+    const target=!s.kitRecovered?'Supplies':!s.habDeployed?'HAB site':'Surveyor';
+    const cue=roverGoalBearing(r,site);
+    $('objective-distance').textContent=(cue?target+' '+cue.label+' · ':'')+status.label;
+   }
+   return;
+  }
   inter.hidden=false;txt.textContent=v.z>=ROVER_WALK.seatReach?'E · Take driver seat':v.z<=ROVER_WALK.crawlReach?(v.target?(v.door>.99?'E · Climb out rear hatch':'Rear access opening…'):'E · Open rear hatch'):'Walk forward to driver / aft to exit';
   $('world-controls').textContent='WASD crouch-walk · mouse look · E driver / rear hatch · Esc pause';$('objective').textContent='Rover · compact crew passage';$('objective-distance').textContent='Low hull headroom · crouch required';$('posture-control').hidden=true;$('gesture-control').hidden=true;$('world-host').setAttribute('aria-label','Compact rover cabin: crouch-walk, E takes driver seat or cycles rear hatch');$('equipped-label').textContent='STOWED';$('equipped-card').setAttribute('aria-label','Rover cabin; equipment stowed');
  }

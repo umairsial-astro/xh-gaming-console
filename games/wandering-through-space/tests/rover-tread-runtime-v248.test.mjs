@@ -50,10 +50,17 @@ try{
   const front=wheels.filter(q=>q.userData.pivot[2]>0);maxSteer=Math.max(maxSteer,...front.map(q=>Math.abs(q.userData.steeringRad)));steerDifference=Math.max(steerDifference,Math.abs(front[0].userData.steeringRad-front[1].userData.steeringRad));
   if(w.trackLayer.material.map){if(!trackMap)trackMap=w.trackLayer.material.map;assert.equal(w.trackLayer.material.map,trackMap);}
  }
+ const {roverGoalBearing,roverDriverStatus}=await import('../src/rover-cabin-state-v118.mjs'),{SITES}=await import('../src/surface-physics-machinery-mars-v124.mjs');
+ const checkGuidance=()=>{
+  const v=w.roverVisit(),motion=structuredClone(r),p=m.player.positionM.slice(),cue=roverGoalBearing(r,SITES.kit),status=roverDriverStatus(v,r);
+  w.updateHUD();assert.equal($('objective-distance').textContent,'Supplies '+cue.label+' · '+status.label);assert.equal($('interaction-text').textContent,status.canExit?'E · Leave driver seat':'Brake before leaving seat');assert.deepEqual(r,motion);assert.deepEqual(m.player.positionM,p);
+  return status.label;
+ };
+ const observed=new Set([checkGuidance()]);
  let i=0;for(const [keys,n] of [[['KeyW'],240],[['KeyW','KeyD'],180],[['KeyW'],180],[['Space'],60],[['KeyS'],90],[['Space'],60]]){
-  w.keys.clear();for(const k of keys)w.keys.add(k);for(let j=0;j<n;j++){w.stepSimulation(w.input(),1/60);if(j%6===0)frame(i);i++;}
+  w.keys.clear();for(const k of keys)w.keys.add(k);for(let j=0;j<n;j++){w.stepSimulation(w.input(),1/60);if(j%6===0)frame(i);i++;}observed.add(checkGuidance());
  }
- w.keys.clear();frame(i);assert(maxSteer>.15&&steerDifference>.02&&rollSamples>100&&reverseSamples>0);assert(r.tracks.length>20);assert(trackMap);assert.equal(trackMap.image.width,32);assert.equal(trackMap.image.height,256);assert.equal(trackMap.image.data.byteLength,32768);assert(trackMap.userData.sourceTopUV);assert(!w.trackLayer.material.depthWrite);assert.equal(w.trackLayer.geometry.index.count,w.trackLayer.userData.segments*6);
+ w.keys.clear();frame(i);observed.add(checkGuidance());assert(observed.has('Parked · seat exit available'));assert(observed.has('Forward · brake to exit'));assert(observed.has('Reverse · brake to exit'));assert(maxSteer>.15&&steerDifference>.02&&rollSamples>100&&reverseSamples>0);assert(r.tracks.length>20);assert(trackMap);assert.equal(trackMap.image.width,32);assert.equal(trackMap.image.height,256);assert.equal(trackMap.image.data.byteLength,32768);assert(trackMap.userData.sourceTopUV);assert(!w.trackLayer.material.depthWrite);assert.equal(w.trackLayer.geometry.index.count,w.trackLayer.userData.segments*6);
  const g=w.trackLayer.geometry,p=g.attributes.position,uv=g.attributes.uv;assert.equal(p.count,uv.count);assert.equal(p.count,w.trackLayer.userData.segments*4);assert(p.array.every(Number.isFinite));assert(uv.array.every(Number.isFinite));
  // Recover actual old four-source-wheel segment geometry using the canonical saved path and the unchanged 33mm lift.
  let k=0,expectedIndices=0;for(let j=1;j<r.tracks.length;j++){const a=r.tracks[j-1],b=r.tracks[j];if(Math.hypot(b.x-r.x,b.z-r.z)>130||Math.hypot(b.x-a.x,b.z-a.z)>2)continue;for(const [wx,wz] of TRACK_PIVOTS){const A=contactAt(a,wx,wz),B=contactAt(b,wx,wz),dx=B[0]-A[0],dz=B[1]-A[1],len=Math.hypot(dx,dz);if(len<.015)continue;const qx=-dz/len*ROVER_SOURCE.trackHalfWidthM,qz=dx/len*ROVER_SOURCE.trackHalfWidthM;for(const [x,z] of [[A[0]+qx,A[1]+qz],[A[0]-qx,A[1]-qz],[B[0]+qx,B[1]+qz],[B[0]-qx,B[1]-qz]]){assert.equal(p.getX(k),Math.fround(x));assert.equal(p.getY(k),Math.fround(terrainHeight(x,z)+.033));assert.equal(p.getZ(k),Math.fround(z));k++;}expectedIndices+=6;}}
@@ -61,5 +68,10 @@ try{
  // Existing saved path only; rebuild deterministic appearance without new saved fields.
  assert(saveSlot(storage,1,m).ok);const raw=mem.get([...mem.keys()][0]),restored=ensureSurface(loadSlot(storage,1).mission),s=new T.Scene(),fresh=makeTrackLayer(s);assert(!fresh.material.map);updateTrackLayer(fresh,restored.surface.rover.tracks,restored.surface.rover.x,restored.surface.rover.z);
  assert.deepEqual(fresh.geometry.attributes.position.array,p.array);assert.deepEqual(fresh.geometry.attributes.uv.array,uv.array);assert.deepEqual(fresh.geometry.index.array,g.index.array);assert.deepEqual(fresh.material.map.image.data,trackMap.image.data);
- assert.equal(mem.get([...mem.keys()][0]),raw);let retired=0;trackMap.addEventListener('dispose',()=>retired++);w.destroy();assert.equal(retired,1);console.log(JSON.stringify({segments:w.trackLayer.userData.segments,tracks:r.tracks.length,maxSteer,steerDifference,rollSamples,reverseSamples,textureBytes:trackMap.image.data.byteLength,saveExact:true,disposed:retired}));
+ assert.equal(mem.get([...mem.keys()][0]),raw);
+ const priorKit=m.surface.kitRecovered,priorHab=m.surface.habDeployed;
+ m.surface.kitRecovered=true;w.updateHUD();assert($('objective-distance').textContent.startsWith('HAB site '+roverGoalBearing(r,SITES.hab).label));
+ m.surface.habDeployed=true;const {shipSite}=await import('../src/surface-physics-machinery-mars-v124.mjs');w.updateHUD();assert($('objective-distance').textContent.startsWith('Surveyor '+roverGoalBearing(r,shipSite(m)).label));
+ m.surface.kitRecovered=priorKit;m.surface.habDeployed=priorHab;assert.equal(mem.get([...mem.keys()][0]),raw);
+ let retired=0;trackMap.addEventListener('dispose',()=>retired++);w.destroy();assert.equal(retired,1);console.log(JSON.stringify({segments:w.trackLayer.userData.segments,tracks:r.tracks.length,maxSteer,steerDifference,rollSamples,reverseSamples,textureBytes:trackMap.image.data.byteLength,saveExact:true,disposed:retired}));
 }finally{if(!w.disposed)w.destroy();}
