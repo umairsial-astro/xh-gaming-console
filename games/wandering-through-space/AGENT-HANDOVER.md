@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .202 live source-map ownership and original waypoint verified.
-- Last heartbeat (UTC): 2026-12-31T10:01:34.760Z
+- Status: ACTIVE — Dot investigating genuine native gameplay/source ownership defects on exact .202.
+- Last heartbeat (UTC): 2026-12-31T10:13:53.068Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T10:01:34.760Z
+- Lease expires: 2026-12-31T10:43:53.068Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1236,3 +1236,5 @@ Next: actual meaningful playable progress or source visual/art recovery, not red
 - 2026-12-31T10:01:34.760Z | Dot .202 LIVE READY_FOR_HANDOVER.
 - Current exact .202 LIVE main `3945ac6288f575a6e112a33bcf2c01abc62823d8` tree `26a6657588b71192dadadab49c7389ad9079a402` branch `wts-055202-foreground-map-ownership`, all659 registered native/QA files1301/1301 no fail/cancel/skip/todo, Pages52943935388 success, seven public changed runtime/docs HTTP200 SHA256 exact raw main. Actual prior .201 Original Mars story set X30/−Z20 (4.59966°S/137.40051°E,36m), separate source HiRISE relief tap x750 y455 then E original return wrongly changed parked pin X25/−Z25 (4.59958°S/137.40043°E,35m). Pre-fix native event test also failed. Correct original core/current machinery pointer/form/clear/scale, parked map scope and stale historical actions for active/loading separate source, preserve original chart and source science. Actual .202 1363×936 fresh Original Mars story skip, X30/−Z20 same exact label; enter actual Gale HiRISE map, Regional/Continental/Broad/Global hidden, legacy form and heritage hidden, only actual named local terrain and Celestial. Repeat exact relief tap x750 y455, toggle source historical 0.253m optical and actual second tap x735 y430, open actual Celestial then local; optical selection retained. Close, actual scanner raises/logs ≈−4490m areoid slope2° with historical limits, E returns original parked Surveyor. Original map label and coordinates exactly unchanged X30/−Z20,36m; all original map tabs restored, actual explicit edit X42/−Z31 yields52m, Clear returns no pin label; backpack source journal1/24 and CSV action retained, pause/reload0 saves. Fresh ordinary Astra E X actual connected native hull/nav rings and Mars,0km/s station keeping, exact world triple -152335653.3580775,7787432.136053063,-193353979.02665594. N deploy ordinary separate Gale surface .201 two-stop exercise A capture works, E exact same original Astra triple/0km/s/station keeping, pause/reload0 saves. 96 captured warn/error entries none from game URL. No physical handset/embedded site claim. [Play .202](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.202&check=1000).
 Next: continue real gameplay/source quality, review actual ordinary progression (source controls currently show legacy posture though setStance guarded; if it is a genuine misleading/owner issue, investigate before modifying). Prefer substantial real play and sourced visuals over minor cosmetics. No other AI acknowledgement; website remains paused.
+
+- 2026-12-31T10:13:53.068Z | Dot claim; exact .202 main 3945ac6288f575a6e112a33bcf2c01abc62823d8, no .203 branch. Investigate actual meaningful source/gameplay issues; original art and mission intact. No other AI acknowledgement; website paused.
