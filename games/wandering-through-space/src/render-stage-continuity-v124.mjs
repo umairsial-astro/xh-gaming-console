@@ -37,13 +37,30 @@ export function compatibilityRestMs(slowFrames,durationMs){
 // exterior on desktop Balanced compatibility only. No quality setting or
 // source LOD is changed. Never spend the extra pixel budget while moving.
 const exteriorDetailWidth=880,exteriorDetailHeight=610,exteriorBaseWidth=760;
+// One further stationary tier only after sustained measured headroom at 880px.
+// Larger desktop viewports only; the ordinary moving and existing detail
+// ceilings stay exact. Fine-tier failures cool down separately.
+const exteriorFineWidth=1040,exteriorFineHeight=720;
+const fineViewport=(w,h)=>w>=1200&&h>=800&&w*exteriorFineHeight>=h*exteriorFineWidth;
 const exteriorPose=c=>[c.position.x,c.position.y,c.position.z,c.quaternion.x,c.quaternion.y,c.quaternion.z,c.quaternion.w,c.fov,c.near,c.far];
 const exteriorPoseStable=(a,b)=>!!a&&a.length===10&&a.every((v,i)=>Number.isFinite(v)&&Number.isFinite(b[i])&&(i<3?Math.abs(v-b[i])<=.000005:i<7?Math.abs(v-b[i])<=.00005:v===b[i]));
 export function stationaryExteriorSample(detail,elapsed,now){
  if(!detail||!Number.isFinite(elapsed)||elapsed<0)return;
- if(detail.active){detail.slow=elapsed>30?(detail.slow||0)+1:0;if(elapsed>42||detail.slow>=3){detail.active=false;detail.fast=0;detail.slow=0;detail.blockedUntil=now+5000;}return;}
+ if(detail.active){
+  if(detail.fine){
+   detail.fineSlow=elapsed>27?(detail.fineSlow||0)+1:0;
+   if(elapsed>38||detail.fineSlow>=3){detail.fine=false;detail.fineFast=0;detail.fineSlow=0;detail.fineBlockedUntil=now+12000;}
+   return;
+  }
+  detail.slow=elapsed>30?(detail.slow||0)+1:0;
+  if(elapsed>42||detail.slow>=3){detail.active=false;detail.fast=0;detail.slow=0;detail.fineFast=0;detail.blockedUntil=now+5000;return;}
+  if(!detail.fineEligible||now<(detail.fineBlockedUntil||0)){detail.fineFast=0;return;}
+  detail.fineFast=elapsed<18.5?Math.min(24,(detail.fineFast||0)+1):0;
+  if(detail.fineFast>=24&&now>=detail.fineReadyAfter){detail.fine=true;detail.fineSlow=0;}
+  return;
+ }
  if(now<detail.blockedUntil){detail.fast=0;return;}
- detail.fast=elapsed<22?Math.min(12,detail.fast+1):0;if(detail.fast>=12&&now>=detail.readyAfter){detail.active=true;detail.slow=0;}
+ detail.fast=elapsed<22?Math.min(12,detail.fast+1):0;if(detail.fast>=12&&now>=detail.readyAfter){detail.active=true;detail.slow=0;detail.fineFast=0;detail.fineReadyAfter=now+1500;}
 }
 export class RenderStage extends Base{
  // In-memory continuation hint only from a completed Balanced software
@@ -57,7 +74,7 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
  syncStationaryExterior(scene,camera,now){
   const prev=this.cpuExteriorDetail;
   const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
@@ -68,7 +85,7 @@ export class RenderStage extends Base{
   if(!pose.every(Number.isFinite))return clear();
   if(!prev||prev.scene!==scene||prev.viewportW!==viewportW||prev.viewportH!==viewportH||!exteriorPoseStable(prev.pose,pose)){
    if(prev?.active)this.lastAdapt=now;delete this.host.dataset.cpuExteriorDetail;
-   this.cpuExteriorDetail={scene,pose,viewportW,viewportH,fast:0,slow:0,active:false,readyAfter:now+1000,blockedUntil:this.cpuExteriorDetailBlockedUntil||0};
+   this.cpuExteriorDetail={scene,pose,viewportW,viewportH,fast:0,slow:0,active:false,readyAfter:now+1000,blockedUntil:this.cpuExteriorDetailBlockedUntil||0,fineEligible:fineViewport(viewportW,viewportH),fine:false,fineFast:0,fineSlow:0,fineBlockedUntil:this.cpuExteriorFineBlockedUntil||0};
   }
   return this.cpuExteriorDetail;
  }
@@ -86,8 +103,9 @@ export class RenderStage extends Base{
   super.resize();if(this.renderer||!this.ctx)return;
   const high=this.quality==='high',low=this.quality==='low',maxW=high?1000:low?560:760,minW=high?600:low?360:480;
   this.cpuWidth??=maxW;const detail=this.quality==='balanced'&&this.cpuExteriorDetail?.active&&this.width>=1000&&this.height>=640&&this.width*530>=this.height*exteriorBaseWidth;
-  const wBudget=detail?exteriorDetailWidth:Math.min(maxW,Math.max(minW,this.cpuWidth));
-  const scale=Math.min(1,wBudget/this.width,(detail?exteriorDetailHeight:high?620:low?460:530)/this.height);
+  const fine=detail&&this.cpuExteriorDetail.fine&&fineViewport(this.width,this.height);
+  const wBudget=detail?(fine?exteriorFineWidth:exteriorDetailWidth):Math.min(maxW,Math.max(minW,this.cpuWidth));
+  const scale=Math.min(1,wBudget/this.width,(detail?(fine?exteriorFineHeight:exteriorDetailHeight):high?620:low?460:530)/this.height);
   const w=Math.max(1,Math.round(this.width*scale)),h=Math.max(1,Math.round(this.height*scale));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}
   this.host.dataset.cpuResolution=w+'x'+h;
  }
@@ -119,7 +137,7 @@ export class RenderStage extends Base{
   if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
   if(!this.lastDrawAt&&this.resumeCompatibilityHint)this.useCompatibilityResume(heavyEligible,now);
   if(heavyEligible&&!this.lastDrawAt&&!this.cpuWarmup){this.cpuWidth=compatibilityBounds(this.quality).min;this.cpuWarmup={frames:0,fast:0,done:false};}
-  const detail=this.syncStationaryExterior(scene,camera,now),detailWasActive=!!detail?.active;
+  const detail=this.syncStationaryExterior(scene,camera,now),detailWasActive=!!detail?.active,fineWasActive=!!detail?.fine;
   const started=duty||detail?performance.now():0,priorDraw=this.lastDrawAt;
   scene?.userData?.terrainViewUpdate?.(camera);
   const shadows=this.renderer?.shadowMap,moon=!!scene?.userData?.moonDirectionalShadows,previous=shadows?.enabled,previousAuto=shadows?.autoUpdate;if(shadows&&moon){shadows.enabled=true;shadows.autoUpdate=true;}try{if(this.renderer)withCabinExposure(scene,camera,()=>super.draw(scene,camera,now));else super.draw(scene,camera,now);}finally{if(shadows&&moon){shadows.enabled=previous;shadows.autoUpdate=previousAuto;}}if(duty&&this.lastDrawAt!==priorDraw){
@@ -134,6 +152,7 @@ export class RenderStage extends Base{
    const measured=performance.now()-started;
    stationaryExteriorSample(detail,measured,now);
    if(detailWasActive&&!detail.active)this.cpuExteriorDetailBlockedUntil=detail.blockedUntil;
+   if(fineWasActive&&!detail.fine)this.cpuExteriorFineBlockedUntil=detail.fineBlockedUntil;
    if(detailWasActive||detail.active){
     this.lastAdapt=now;
     if(detailWasActive&&this.canvas.width>exteriorBaseWidth)this.host.dataset.cpuExteriorDetail='stationary · '+this.canvas.width+'x'+this.canvas.height;

@@ -39,6 +39,20 @@ test('source-eligible station keeping only; 12 measured fast frames, slow drop/c
  const again=cool.syncStationaryExterior(s,c,8900);assert.equal(again.blockedUntil,9000);stationaryExteriorSample(again,1,8910);assert.equal(again.fast,0);
  assert.equal(compatibilityBudget(760,'balanced',60),669);
 });
+test('fine stationary tier requires measured 880px headroom, large viewport, and independent cooling; ordinary budget stays unchanged',()=>{
+ const {w,viewport}=stage(),s=new T.Scene(),c=new T.PerspectiveCamera(62,1363/936,.00005,18000);s.userData.stationaryAstraExterior=true;s.userData.sky={vacuum:true};
+ const d=arm(w,s,c,100);assert(d.fineEligible);for(let i=0;i<23;i++)stationaryExteriorSample(d,16,2800+i*35);assert(!d.fine);stationaryExteriorSample(d,19,3650);assert.equal(d.fineFast,0);
+ for(let i=0;i<24;i++)stationaryExteriorSample(d,16,3700+i*35);assert(d.fine);w.resize();assert.deepEqual([w.canvas.width,w.canvas.height],[1040,714]);assert.equal(w.cpuWidth,760);
+ stationaryExteriorSample(d,28,5000);stationaryExteriorSample(d,28,5035);assert(d.fine);stationaryExteriorSample(d,28,5070);assert(!d.fine);assert(d.active);assert.equal(d.fineBlockedUntil,17070);w.resize();assert.deepEqual([w.canvas.width,w.canvas.height],[880,604]);
+ for(let i=0;i<40;i++)stationaryExteriorSample(d,10,6000+i*35);assert(!d.fine);assert.equal(d.fineFast,0);
+ for(let i=0;i<24;i++)stationaryExteriorSample(d,16,17070+i*35);assert(d.fine);
+ stationaryExteriorSample(d,39,18500);assert(!d.fine);assert(d.active);assert.equal(d.fineBlockedUntil,30500);
+ stationaryExteriorSample(d,43,18535);assert(!d.active);w.resize();assert.deepEqual([w.canvas.width,w.canvas.height],[760,522]);
+ const small=stage('balanced',[1150,760]).w,ds=arm(small,s,c,200);assert(!ds.fineEligible);for(let i=0;i<40;i++)stationaryExteriorSample(ds,10,3000+i*35);assert(!ds.fine);small.resize();assert.equal(small.canvas.width,880);
+ w.cpuExteriorFineBlockedUntil=d.fineBlockedUntil;c.position.x+=.001;const fresh=arm(w,s,c,25000);assert.equal(fresh.fineBlockedUntil,30500);for(let i=0;i<24;i++)stationaryExteriorSample(fresh,16,28000+i*35);assert(!fresh.fine);
+ for(let i=0;i<24;i++)stationaryExteriorSample(fresh,16,30600+i*35);assert(fresh.fine);
+ viewport[0]=1150;viewport[1]=760;assert(!w.syncStationaryExterior(s,c,32000).fine);w.resize();assert.equal(w.canvas.width,760);
+});
 test('actual original assembled low Astra exterior gains native samples at rest, immediate motion returns exact original 760 image and depth',async()=>{
  const deck=await loadAstraCarrierDeck({software:true,replacementShell:true,sections:['shell','control','garage','dock','Garage_Hatch','Hatch_3']});const hull=deck.userData.stationV168.hull;await sourceArt(hull,load);assert(await requestBodyPBR(deck,{load}));const boxes=astraCollisionBoxes(deck);
  const c=new T.PerspectiveCamera(62,1363/936,.00005,18000),rec=createAstraPilotVisual({_carrierView:{deck},software:true,camera:c});assert(rec);showPilotSections(rec,true);const s=rec.space.scene;s.add(c);s.userData.stationaryAstraExterior=true;
@@ -48,9 +62,15 @@ test('actual original assembled low Astra exterior gains native samples at rest,
  // host timing: 12 known qualifying samples, then actual next source draw.
  w.w.cpuExteriorDetail.fast=0;for(let i=0;i<12;i++)stationaryExteriorSample(w.w.cpuExteriorDetail,18,200+i*100);assert(w.w.cpuExteriorDetail.active);
  w.w.draw(s,c,1400);assert.deepEqual([w.w.canvas.width,w.w.canvas.height],[880,604]);assert.equal(w.read().length,880*604*4);assert(Number(w.w.host.dataset.rasterFragments)>Number(n));assert.equal(first.length,760*522*4);
+ const detailFragments=Number(w.w.host.dataset.rasterFragments),d=w.w.cpuExteriorDetail;
+ // Explicit controlled qualification independent of host timing, then sample
+ // the real original source geometry and mapped materials at the fine tier.
+ d.active=true;d.slow=0;d.fineFast=0;d.fineReadyAfter=1700;
+ for(let i=0;i<24;i++)stationaryExteriorSample(d,16,1700+i*50);assert(d.fine);
+ w.w.draw(s,c,3000);assert.deepEqual([w.w.canvas.width,w.w.canvas.height],[1040,714]);assert.equal(w.read().length,1040*714*4);assert(Number(w.w.host.dataset.rasterFragments)>detailFragments);
  // A manual input/turn marker invalidates detail *before* the next actual
  // rasterization, not one frame after. Compare same new camera to original base.
  s.userData.stationaryAstraExterior=false;frameAstraExteriorCamera(rec.root,c,.94,.35,'balanced');s.updateMatrixWorld(true);c.updateMatrixWorld(true);
- w.w.draw(s,c,1435);control.w.draw(s,c.clone(),1435);assert.equal(w.w.canvas.width,760);assert.equal(w.w.host.dataset.cpuExteriorDetail,undefined);assert.equal(Buffer.compare(Buffer.from(w.read()),Buffer.from(control.read())),0);assert.deepEqual(w.w.raster.buffer.depth,control.w.raster.buffer.depth);assert.deepEqual(w.w.raster.buffer.receivers,control.w.raster.buffer.receivers);assert.deepEqual(astraCollisionBoxes(deck),boxes);
+ w.w.draw(s,c,3035);control.w.draw(s,c.clone(),3035);assert.equal(w.w.canvas.width,760);assert.equal(w.w.host.dataset.cpuExteriorDetail,undefined);assert.equal(Buffer.compare(Buffer.from(w.read()),Buffer.from(control.read())),0);assert.deepEqual(w.w.raster.buffer.depth,control.w.raster.buffer.depth);assert.deepEqual(w.w.raster.buffer.receivers,control.w.raster.buffer.receivers);assert.deepEqual(astraCollisionBoxes(deck),boxes);
  releaseAstraPilotVisual(rec);disposeAstraCarrierDeck(deck);
 });
