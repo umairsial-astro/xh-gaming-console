@@ -1,14 +1,25 @@
 import {HAB_CREDIT,HAB_DOORS,HAB_LAYOUT,habDoorCentre,habDoorProgress,HAB_ASSETS} from './astra-habitat-v104.mjs';
 const importAsset=async(name)=>(await import('../assets/habitat/'+name+'-v104.mjs')).default;
 const decode=(s,Type)=>new Type(Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer);
+// Start only the selected source tier, after the player has recovered the kit.
+// The same source promise is shared by actual deployment and the prewarm; no
+// textures, meshes, lights, GPU buffers, mission state or scene are created here.
+const sourcePromises=new Map();
+const sourceSections=['wing','scan',...HAB_DOORS.map(d=>d.node)];
+const sourceLod=({quality='low',software=false}={})=>quality==='high'&&!software?'high':'low';
+function habitatSources(options={}){
+ const lod=sourceLod(options);if(sourcePromises.has(lod))return sourcePromises.get(lod);
+ const pending=Promise.all([
+  Promise.all(sourceSections.map(n=>importAsset('astra-hab-'+lod+'-'+n))),
+  importAsset('astra-hab-materials-'+lod),importAsset('astra-hab-maps-'+lod+'-base'),importAsset('astra-hab-door-poses-'+lod)
+ ]).catch(error=>{if(sourcePromises.get(lod)===pending)sourcePromises.delete(lod);throw error;});
+ sourcePromises.set(lod,pending);return pending;
+}
+export async function prewarmNativeAstraHabitat(options={}){await habitatSources(options);}
 export async function loadNativeAstraHabitat({T,quality='low',software=false}={}){
  if(!T?.Group)throw new TypeError('Pass game Three module');
- const lod=quality==='high'&&!software?'high':'low';
- const sections=['wing','scan',...HAB_DOORS.map(d=>d.node)];
- const [parts,materials,maps,poses]=await Promise.all([
-  Promise.all(sections.map(n=>importAsset('astra-hab-'+lod+'-'+n))),
-  importAsset('astra-hab-materials-'+lod),importAsset('astra-hab-maps-'+lod+'-base'),importAsset('astra-hab-door-poses-'+lod)
- ]);
+ const lod=sourceLod({quality,software}),sections=sourceSections;
+ const [parts,materials,maps,poses]=await habitatSources({quality,software});
  const root=new T.Group();root.name='Astra Field habitat / fictional extension and source MDRS scan';
  const materialByName=new Map(),textures=new Map(),hatches=new Map(),lights=[];
  const makeMap=async k=>{if(!k||!maps[k]||typeof Image==='undefined')return null;
