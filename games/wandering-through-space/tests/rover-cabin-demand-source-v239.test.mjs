@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';import {loadSEV} from '../src/lezalit-ro
 const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const mapping=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 const corePin=mapping['./src/surface-world-core-mars-v125.mjs']?.match(/^\.\/src\/surface-world-core-mars-v125\.mjs\?rev=0\.10\.55\.(\d+)$/);assert(corePin&&Number(corePin[1])>=104,'current core includes map pin correction while original rover demand remains verified');
-for(const name of ['surface-world-rover-v125.mjs','rover-cabin-art-v118.mjs','rover-cabin-demand-v239.mjs','rover-driver-v118.mjs','surface-world-mobile-controls-v149.mjs'])assert.equal(mapping['./src/'+name],'./src/'+name+(name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.190':name==='surface-world-rover-v125.mjs'?'?rev=0.10.55.193':'?rev=0.10.55.81'));
+for(const name of ['surface-world-rover-v125.mjs','rover-cabin-art-v118.mjs','rover-cabin-demand-v239.mjs','rover-driver-v118.mjs','surface-world-mobile-controls-v149.mjs'])assert.equal(mapping['./src/'+name],'./src/'+name+(name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.203':name==='surface-world-rover-v125.mjs'?'?rev=0.10.55.193':'?rev=0.10.55.81'));
 assert.equal(mapping['./src/rover-cabin-state-v118.mjs'],'./src/rover-cabin-state-v118.mjs?rev=0.10.55.192');
 assert.equal(mapping['./src/decks-v160.mjs'],'./src/decks-v160.mjs?rev=0.10.55.132');assert.equal(mapping['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.79');
 const {installRoverCabin,poseRoverAccess,updateRoverCabin,ROVER_CABIN}=await loadRoverCabinArt();assert.equal(ROVER_CABIN.driverRoot,ROVER_DRIVER_ROOT);
