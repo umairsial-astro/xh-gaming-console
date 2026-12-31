@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating genuine native gameplay/source ownership defects on exact .202.
-- Last heartbeat (UTC): 2026-12-31T10:13:53.068Z
+- Status: ACTIVE — .203 isolated landed daylight hull inspection, exact full regression underway.
+- Last heartbeat (UTC): 2026-12-31T10:20:18.543Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T10:43:53.068Z
+- Lease expires: 2026-12-31T10:50:18.543Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1238,3 +1238,5 @@ Next: actual meaningful playable progress or source visual/art recovery, not red
 Next: continue real gameplay/source quality, review actual ordinary progression (source controls currently show legacy posture though setStance guarded; if it is a genuine misleading/owner issue, investigate before modifying). Prefer substantial real play and sourced visuals over minor cosmetics. No other AI acknowledgement; website remains paused.
 
 - 2026-12-31T10:13:53.068Z | Dot claim; exact .202 main 3945ac6288f575a6e112a33bcf2c01abc62823d8, no .203 branch. Investigate actual meaningful source/gameplay issues; original art and mission intact. No other AI acknowledgement; website paused.
+
+- 2026-12-31T10:20:18.543Z | Dot inspected actual public .202 Mars daylight E/X landed at pad X0 Z0 lift0 PADS100%, original metallic hull, red/green lights, measured Gale terrain & distant source horizon. Actual mouse orbit revealed port/side geometry, amber integrated strip and actual source-fit landing pads. The original six orbital view presets are inaccessible in the separate ground chapter; direct parked local inspection now offers five above-ground original angles, terrain-safe original camera and free drag. Candidate branch wts-055203-landed-hull-inspection SHA bfacff902fa5f73113af47b79274eed8e7c3c580 tree108562f3eb238d74cf03c6a49d867563469bb4d4 direct .202 parent ten game-only files tracked clean. No underside on ground; selection denied in cockpit, airborne, crew walking, stale, or nonchapter sessions. Actual native mobile 844×390 fixture and desktop native ground tests passed all five distinct camera poses with same physical ground position/owner/mission and measured safe clearance, original physical lift/250m alignment and return; first CSS fixture rejected unscoped selector, corrected actual CSS scope and exact fixture passed. No physical handset claim. Full exact 659-file regression underway. .202 last verified live; next full suite result, exact conditional main publish only qualified, public changed runtime/docs bytes then actual five local angles, cockpit/walk/lift/land refusal and ordinary orbit smoke. No other AI acknowledgement; website paused.
