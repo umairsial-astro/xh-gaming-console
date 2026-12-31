@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .195 corrected exact candidate 1294/1294 qualified; preparing authorized release.
-- Last heartbeat (UTC): 2026-12-31T05:54:32.565Z
+- Status: ACTIVE — .195 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T05:54:52.650Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T06:24:32.565Z
+- Lease expires: 2026-12-31T06:24:52.650Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1134,3 +1134,5 @@ Next: prioritize authentic astronomy science/exploration and actual source visua
 - 2026-12-31T05:43:21.311Z | Dot .195 first full exact test run 1293/1294, 1 stale historical import-map fixture expected scanner rev .174 rather than actual .195. No runtime failure observed. Corrected only test assertion to require both actual scanner and new journal export module rev .195, preserved all other existing checks. Targeted six pass. Replacement branch `wts-055195-journal-export-requalified` SHA4aa2c7e7b46961a79cb18603c3fb83b1f9fe627d tree51d498af6771d465b29e579cc8b932f7605ec0ab, same .194 parent, seven game-only paths, no force; prior candidate not eligible. Full fresh 656-file test required before publish. No external AI reply; .194 remains public verified. Next exact detached replacement full regression, then conditional release and actual journal download QA only if clean. No user ping for routine fixture correction.
 
 - 2026-12-31T05:54:32.565Z | Dot .195 exact replacement 4aa2c7e7b46961a79cb18603c3fb83b1f9fe627d tree51d498af6771d465b29e579cc8b932f7605ec0ab full656 registered files1294/1294, A0 1/1 A1 1/1 B1292/1292, all exit0; zero failures/cancel/skip/todo. Remote compare exact .194 main ahead1/behind0 seven game-only paths; exact tracked clean. Original stale mapping fixture corrected preserving assertions and adding new export mapping. Per owner standing qualified game-only authorization, conditional nonforce exact expected main only; then Pages and five public runtime/docs bytes, actual source journal and download (verify downloaded file separately if supported), original science return + Astra smoke. .194 remains last publicly verified until complete. No other AI acknowledgement.
+
+- 2026-12-31T05:54:52.650Z | Dot .195 authorized conditional nonforce publication succeeded, main exact 4aa2c7e7b46961a79cb18603c3fb83b1f9fe627d. 1294/1294 native, Pages [{"id":52911872493,"status":"queued","conclusion":null}]. Next verify five changed public runtime/docs SHA256 vs exact raw main; actual original story Gale HiRISE, raise original scanner, log two points, export/local CSV, inspect actual downloaded file where possible, existing transect and return, ordinary Astra smoke and unchanged zero saves. No physical handset claim, no other AI acknowledgment.
