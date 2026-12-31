@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .190 exact qualified replacement; conditional game-only release and live QA next.
-- Last heartbeat (UTC): 2026-12-31T03:09:54.299Z
+- Status: ACTIVE — .190 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T03:10:21.093Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T03:39:54.299Z
+- Lease expires: 2026-12-31T03:40:21.093Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1044,3 +1044,6 @@ Next identify substantive gameplay or source visual quality improvement. .189 ac
 
 
 - 2026-12-31T03:09:54.299Z | Dot .190 QUALIFIED exact fresh replacement suite finished03:09:33 UTC; all651 registered native/QA files A0 1/1 A1 1/1 B1284/1284 =1286/1286 no fail/cancel/skip/todo. Exact candidate ae3c32863728d50f686514298bbf23081c61ae5f tree745da4317e826a01706433494f7904352ab0a31e clean tracked; alias wts-055190-clean-release-candidate compare ahead1 behind0 11 game-only files exact .189 parent063ebd7a8aae96eef997ab1937067bb906312d12. Owner standing “kridya karo khud live” authorizes qualified game-only release. Initial failed fixture suite not counted. Next reread exact shared/main, conditional nonforce main, Pages and actual cold one X plus original routes/map/landing/saves as described. No site changes.
+
+
+- 2026-12-31T03:10:21.093Z | Dot .190 conditional nonforce exact main publication succeeded under owner standing authorization: expected .189063ebd7a8aae96eef997ab1937067bb906312d12 → ae3c32863728d50f686514298bbf23081c61ae5f tree745da4317e826a01706433494f7904352ab0a31e, exact main reread. Pages52891764431 queued. .189 remains last verified public. Next Pages success, four exact runtime/docs bytes README BUILD_PLAN index src/surface-world-mobile-controls-v149.mjs, actual cold one-press X with original source completion, X cockpit/return, map and original Gale profile and landing/zero saves. No other AI acknowledgement or site work.
