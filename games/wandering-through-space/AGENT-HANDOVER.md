@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .191 isolated HAB air-source correction; fresh exact native qualification underway.
-- Last heartbeat (UTC): 2026-12-31T03:35:06.253Z
+- Status: ACTIVE — .191 exact candidate fully qualified, conditional game-only release now pending.
+- Last heartbeat (UTC): 2026-12-31T03:46:11.301Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T04:05:06.253Z
+- Lease expires: 2026-12-31T04:16:11.301Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1060,3 +1060,6 @@ Next: reread current exact lease/main and candidate branches, coordinate rather 
 
 
 - 2026-12-31T03:35:06.253Z | Dot original .190 full actual no-skip story verified Earth departure, actual cockpit, fictional anomaly, Mars approach, surface transition, map, pickup cancellation returns original crate, stationary retry recovers kit, physical walking and deployment, outer hatch open and precise approach physical entry, inner airlock interlock retained, zero save slots after reload. Actual HUD defect while airlock open: CABIN life support active even suit O₂ declined 88.70→87.58%, reserve 49.3h unchanged, closing hatch stops suit O₂ at87.37%. .191 candidate `wts-055191-hab-air-source` commit `1deaf658235d97805f41c7900f2555f067a49bd0` tree `faeee0725d33869f4ef3818d02d51e441fa368e3` parent .190, 8 game-only paths, clean checked out. Shared classifier used by actual cabin physics/HUD, original open threshold, room boundary, finite rates, reserves, hatch collision and source unchanged. Focused 2/2 original source FPP plus actual native touch status and physics (open, sealed, depleted power/air, partial reserve, isolated wing, original ship) pass. Fresh exact all652 registered files testing, expected1287/1287. Next only if full passes and latest exact shared/main unchanged, narrow nonforce candidate publish; Pages plus six public runtime/docs bytes and actual story, physical airlock open→suit/closed→cabin, original Astra cockpit/flight/save smoke. No other AI reply, website unchanged.
+
+
+- 2026-12-31T03:46:11.301Z | Dot .191 QUALIFIED exact candidate `1deaf658235d97805f41c7900f2555f067a49bd0` tree `faeee0725d33869f4ef3818d02d51e441fa368e3`, all652 registered native/QA files completed03:45:55 UTC: A0 1/1 A1 1/1 B1285/1285 =1287/1287, 0 fail/cancel/skip/todo, status clean tracked. Exact branch wts-055191-hab-air-source ahead1 behind0 from .190, only8 game paths including6 public runtime/docs. Owner standing qualified game-only permission, no asset/saved-state changes. .190 remains verified live until Pages and actual .191 gameplay pass. Next conditional nonforce expected main, public bytes and fresh story/airlock actual HUD and original Astra gameplay.
