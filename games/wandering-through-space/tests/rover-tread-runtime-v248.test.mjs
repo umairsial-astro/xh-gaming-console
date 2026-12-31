@@ -73,5 +73,19 @@ try{
  m.surface.kitRecovered=true;w.updateHUD();assert($('objective-distance').textContent.startsWith('HAB site '+roverGoalBearing(r,SITES.hab).label));
  m.surface.habDeployed=true;const {shipSite}=await import('../src/surface-physics-machinery-mars-v124.mjs');w.updateHUD();assert($('objective-distance').textContent.startsWith('Surveyor '+roverGoalBearing(r,shipSite(m)).label));
  m.surface.kitRecovered=priorKit;m.surface.habDeployed=priorHab;assert.equal(mem.get([...mem.keys()][0]),raw);
+ // Current complete world: the same actual source eye and 80-degree lens
+ // with a neutral central glance; X returns, deliberate pitch/yaw unchanged.
+ const {toggleGameView}=await import('../src/surface-world-mobile-controls-v149.mjs'),{roverDriverPitch}=await import('../src/surface-world-rover-v125.mjs'),{ROVER_CABIN}=await import('../src/rover-cabin-art-v118.mjs');
+ m.player.pitchRad=0;m.player.yawRad=r.yawRad;const driveBefore=structuredClone(r),positionBefore=m.player.positionM.slice();
+ assert(toggleGameView(w));assert.equal(w.settings.camera,'first-person');w.cameraFrame();
+ const expectedEye=new T.Vector3(...ROVER_CABIN.camera).applyQuaternion(w.rover.quaternion).add(w.rover.position);
+ const actualDirection=()=>w.camera.getWorldDirection(new T.Vector3());
+ const expectDirection=(yaw,pitch)=>new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).applyQuaternion(w.rover.quaternion).normalize();
+ const apertureEye=w.player.localToWorld(new T.Vector3(...w.player.userData.astraFPP.eyeLocal));assert(w.camera.position.distanceTo(apertureEye)<1e-8);assert(w.camera.position.distanceTo(expectedEye)<.10);assert.equal(w.camera.fov,80);assert(actualDirection().distanceTo(expectDirection(0,-.30))<1e-7);assert.equal(m.player.pitchRad,0);
+ assert(w.player.userData.roverContacts.every(x=>x.errorM<.05));assert.deepEqual(r,driveBefore);assert.deepEqual(m.player.positionM,positionBefore);
+ w.look(0,300);const gaze=m.player.pitchRad;assert.equal(Math.abs(gaze),.45);w.cameraFrame();assert.equal(m.player.pitchRad,gaze);assert.equal(roverDriverPitch(gaze,0),gaze-.13);assert(actualDirection().distanceTo(expectDirection(0,gaze-.13))<1e-7);
+ m.player.pitchRad=0;w.look(500,0);const yaw=m.player.yawRad-r.yawRad;assert(Math.abs(yaw)>.90);w.cameraFrame();assert(actualDirection().distanceTo(expectDirection(yaw,-.13))<1e-7);
+ m.player.yawRad=r.yawRad;m.player.pitchRad=0;w.cameraFrame();assert(toggleGameView(w));assert.equal(w.settings.camera,'third-person');assert.deepEqual(r,driveBefore);assert.deepEqual(m.player.positionM,positionBefore);assert.equal(mem.get([...mem.keys()][0]),raw);
+ console.log('PASS actual current source rover FPP neutral seat lens, deliberate look, view switch and unchanged saved drive state');
  let retired=0;trackMap.addEventListener('dispose',()=>retired++);w.destroy();assert.equal(retired,1);console.log(JSON.stringify({segments:w.trackLayer.userData.segments,tracks:r.tracks.length,maxSteer,steerDifference,rollSamples,reverseSamples,textureBytes:trackMap.image.data.byteLength,saveExact:true,disposed:retired}));
 }finally{if(!w.disposed)w.destroy();}

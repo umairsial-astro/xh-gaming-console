@@ -7,7 +7,7 @@ const source=readFileSync(new URL('../src/surface-world-rover-v125.mjs',import.m
 assert(section.includes('this.resetRoverSurfacePose()'));assert(camera.includes('poseRoverDriver(p,this.rover'));
 const core=readFileSync(new URL('../src/surface-world-core-mars-v125.mjs',import.meta.url),'utf8'),poseBody=core.slice(core.indexOf(' poseBodyYaw(viewYaw){'),core.indexOf(' poseView(){'));
 const Base=new Function('return class Base{'+poseBody+'\ninput(){return {};}\ncameraFrame(){}\nuse(){throw Error("Unexpected unrelated action");}}')();
-const dependencies={Base,T,installRoverCabin,roverCabinState,applyAstronautFPP,angle:wrapYaw,poseAstraClip,STANCES,isLocalSpace,leaveRoverSeat,ROVER_WALK,takeRoverSeat,canMove,terrainHeight,currentTarget,nearRoverRear,startRoverAccess,boardRoverCabin,poseRoverAccess,updateRoverCabin,ROVER_CABIN,poseRoverDriver,poseUserAstronaut};
+const dependencies={Base,T,clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),installRoverCabin,roverCabinState,applyAstronautFPP,angle:wrapYaw,poseAstraClip,STANCES,isLocalSpace,leaveRoverSeat,ROVER_WALK,takeRoverSeat,canMove,terrainHeight,currentTarget,nearRoverRear,startRoverAccess,boardRoverCabin,poseRoverAccess,updateRoverCabin,ROVER_CABIN,poseRoverDriver,poseUserAstronaut};
 const World=new Function(...Object.keys(dependencies),worldHelpers+'return class extends Base{'+section+camera+'}')(...Object.values(dependencies));
 const dt=1/60;
 test('existing exact original rover rear exit resets actual tilted Antropik seated/crouched skin upright and restores outside source controls',async()=>{

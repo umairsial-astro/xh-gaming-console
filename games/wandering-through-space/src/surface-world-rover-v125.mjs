@@ -11,6 +11,14 @@ import {roverCabinState,nearRoverRear,startRoverAccess,boardRoverCabin,leaveRove
 const $=id=>document.getElementById(id),angle=wrapYaw,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const worldPoint=(root,p)=>new T.Vector3(...p).applyQuaternion(root.quaternion).add(root.position);
 const dirFrom=(yaw,pitch)=>new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
+// Seat eye and lens are unchanged. The central neutral gaze includes the
+// physical source instrument and the forward view. Fade the 0.17-rad
+// framing correction out during intentional up/down or side-window looks.
+const roverDriverPitch=(pitch,yaw)=>{
+ const fade=(x,span)=>{const t=clamp(Math.abs(x)/span,0,1);return 1-t*t*(3-2*t);};
+ return pitch-.13-.17*fade(pitch,.45)*fade(yaw,.90);
+};
+
 export class SurfaceWorld extends Base{
  roverAssembly(){return this.rover?.userData?.roverCabin||null;}
  roverVisit(){return roverCabinState(this.m);}
@@ -64,7 +72,7 @@ export class SurfaceWorld extends Base{
   if(!v||v.mode==='access'||!r.driving||isLocalSpace(this.m)){this._roverCabinPoseMode=null;return;}
   this.rover.visible=true;this.dash.visible=false;this.hand.visible=false;this.flightDash.visible=false;const fpp=this.settings.camera==='first-person',priorPose=this._roverCabinPoseMode;this._roverCabinPoseMode=v.mode;
   if(v.mode==='drive'){
-   const yaw=angle(this.m.player.yawRad-r.yawRad),pitch=this.m.player.pitchRad-.13;
+   const yaw=angle(this.m.player.yawRad-r.yawRad),pitch=fpp?roverDriverPitch(this.m.player.pitchRad,yaw):this.m.player.pitchRad-.13;
    const eye=worldPoint(this.rover,ROVER_CABIN.camera),direction=dirFrom(yaw,pitch).applyQuaternion(this.rover.quaternion);
    if(fpp){cam.position.copy(eye);cam.up.set(0,1,0);cam.lookAt(eye.clone().add(direction));cam.fov=80;cam.updateProjectionMatrix();}
    if(!fpp)applyAstronautFPP({root:p,camera:cam,enabled:false});
@@ -99,3 +107,5 @@ export class SurfaceWorld extends Base{
   $('world-controls').textContent='WASD crouch-walk · mouse look · E driver / rear hatch · Esc pause';$('objective').textContent='Rover · compact crew passage';$('objective-distance').textContent='Low hull headroom · crouch required';$('posture-control').hidden=true;$('gesture-control').hidden=true;$('world-host').setAttribute('aria-label','Compact rover cabin: crouch-walk, E takes driver seat or cycles rear hatch');$('equipped-label').textContent='STOWED';$('equipped-card').setAttribute('aria-label','Rover cabin; equipment stowed');
  }
 }
+
+export {roverDriverPitch};
