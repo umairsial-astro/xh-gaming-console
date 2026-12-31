@@ -68,4 +68,21 @@ assert.notEqual(otherJacket.mesh.geometry.index.array,jacket.mesh.geometry.index
 releaseAstronautFPP(w.player,null);assert.deepEqual(jacket.mesh.geometry.index.array,original);assert.deepEqual(otherJacket.mesh.geometry.index.array,original);
 w.cameraFrame();assert(w.player.userData.astraFPP.bodyAperture);assert.deepEqual(otherJacket.mesh.geometry.index.array,original);
 console.log('PASS actual source HAB FPP backward/diagonal, down and view switches', {frames,legacyBlocks,candidateBlocks,maxCuts,sourceTris:original.length/3,backwardPos});
+// Additional live-world HUD check against the same underlying reserves.
+const cabin=m.surface.interior,res=m.surface.cabins.hab;
+Object.assign(cabin,{x:-32.95,z:0});m.player.yawRad=m.player.bodyYawRad=-Math.PI/2;
+w.cameraFrame();w.updateHUD();assert.equal($('weather-reading').textContent,'CABIN · life support active');
+assert.equal(currentTarget(m),'hab-hatch-1');w.use();
+for(let i=0;i<65;i++)w.stepSimulation({},1/60);w.cameraFrame();w.updateHUD();
+assert.equal($('weather-reading').textContent,'AIRLOCK OPEN · suit O₂ in use');
+let air=res.airSeconds,oxygen=m.player.oxygenPercent;
+for(let i=0;i<60;i++)w.stepSimulation({},1/60);w.updateHUD();
+assert.equal(res.airSeconds,air);assert(m.player.oxygenPercent<oxygen);
+w.use();for(let i=0;i<65;i++)w.stepSimulation({},1/60);w.cameraFrame();w.updateHUD();
+assert.equal($('weather-reading').textContent,'CABIN · life support active');
+air=res.airSeconds;oxygen=m.player.oxygenPercent;
+for(let i=0;i<60;i++)w.stepSimulation({},1/60);w.updateHUD();
+assert(res.airSeconds<air);assert.equal(m.player.oxygenPercent,oxygen);
+res.airSeconds=0;w.updateHUD();assert.equal($('weather-reading').textContent,'CABIN · suit reserve only');
+console.log('PASS actual current mobile HAB airlock HUD and original suit/cabin reserve rates');
 w.destroy();assert.deepEqual(jacket.mesh.geometry.index.array,original);assert.deepEqual(otherJacket.mesh.geometry.index.array,original);process.exit(0);

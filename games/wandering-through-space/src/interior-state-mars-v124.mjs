@@ -70,10 +70,21 @@ export function stepCabin(m,input,dt){
  if(canWalk(c.kind,c.x+dx,c.z,.28,doorClearance(s)))c.x+=dx;if(canWalk(c.kind,c.x,c.z+dz,.28,doorClearance(s)))c.z+=dz;
  advanceCabin(m,ENV.playClockRate*dt);
 }
+// Match the actual breathing rule, not just the finite storage gauge.
+// An exterior-open HAB airlock uses suit oxygen even with cabin air in reserve.
+export function cabinAirSource(s,c=s?.interior,res=s?.cabins?.[c?.kind]){
+ if(!c||!res)return 'suit';
+ if(c.kind==='hab'&&c.x<-28&&habOuterOpen(s))return 'open-airlock';
+ return res.powerPercent>0&&res.airSeconds>0?'cabin':'suit';
+}
+export function cabinAirStatus(s,c=s?.interior,res=s?.cabins?.[c?.kind]){
+ const source=cabinAirSource(s,c,res);
+ return source==='open-airlock'?'AIRLOCK OPEN · suit O₂ in use':source==='cabin'?'CABIN · life support active':'CABIN · suit reserve only';
+}
 function advanceCabin(m,seconds){
  const c=m.surface.interior,res=m.surface.cabins[c.kind],p=m.player;
  m.elapsedSimulationSeconds+=seconds;m.solIndex=1+Math.floor(m.elapsedSimulationSeconds/ENV.solarDaySeconds);
- const air=res.powerPercent>0&&!(c.kind==='hab'&&c.x<-28&&habOuterOpen(m.surface))?Math.min(res.airSeconds,seconds):0;res.airSeconds-=air;res.powerPercent=clamp(res.powerPercent-seconds/(CABINS[c.kind].air*1.25)*100,0,100);
+ const air=cabinAirSource(m.surface,c,res)==='cabin'?Math.min(res.airSeconds,seconds):0;res.airSeconds-=air;res.powerPercent=clamp(res.powerPercent-seconds/(CABINS[c.kind].air*1.25)*100,0,100);
  if(seconds>air){p.oxygenPercent=clamp(p.oxygenPercent-(seconds-air)/ENV.oxygenEVASeconds*100,0,100);if(p.oxygenPercent<=0)p.healthPercent=clamp(p.healthPercent-(seconds-air)/180*100,0,100);}
 }
 export function cabinAction(m,id,wx){
