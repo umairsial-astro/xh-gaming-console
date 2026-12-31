@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .196 exact replacement 1296/1296 native qualified; authorized publication next.
-- Last heartbeat (UTC): 2026-12-31T06:38:24.796Z
+- Status: ACTIVE — .196 exact main published; Pages and actual startup QA pending.
+- Last heartbeat (UTC): 2026-12-31T06:38:50.154Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T07:08:24.796Z
+- Lease expires: 2026-12-31T07:08:50.154Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1151,3 +1151,5 @@ Next: evidence-driven actual startup graph reliability (transient native-module 
 - 2026-12-31T06:26:55.945Z | Dot .196 first complete exact657-file suite1295/1296 one stale archived QA count assertion expected original ten preflight URLs, actual intended sixteen; no runtime regression identified. Changed only count 10→16 while retaining original native failure diagnostics, retry/gate and mission session isolation, focused5/5. Replacement branch `wts-055196-startup-check-requalified` SHA2f200b65ac807313c9071c5c5452543b9803acad tree678115a9c253d5cb6be677e9fd1828ff5cde6f46 exact .195 parent, six game-only paths; previous candidate not eligible. Fresh exact full native qualification before release, .195 remains verified public. No other AI acknowledgement.
 
 - 2026-12-31T06:38:24.796Z | Dot .196 exact replacement 2f200b65ac807313c9071c5c5452543b9803acad tree678115a9c253d5cb6be677e9fd1828ff5cde6f46 all657 files1296/1296, A0 1/1 A1 1/1 B1294/1294 all exit0, no fail/cancel/skip/todo; exact tracked clean, remote compare .195 ahead1/behind0 six game-only paths. Standing qualified game-only user release scope, nonforce exact expected parent. Then Pages and four changed public runtime/docs bytes, actual fresh story and Astra, repeated fresh startup no false cause or guaranteed speed claim. Earlier .195 remains last publicly verified until complete. No other AI acknowledgement.
+
+- 2026-12-31T06:38:50.154Z | Dot .196 authorized conditional nonforce publication succeeded, exact main 2f200b65ac807313c9071c5c5452543b9803acad, 1296/1296 native. Pages [{"id":52917302763,"status":"queued","conclusion":null}]. Next verify four public runtime/docs SHA256 exact, fresh actual story and Astra/ground entry, original source/UI states, zero save writes, logs; no claims that every transient failure fixed or all device startup times improved. .195 last publicly verified. No other AI acknowledgement.
