@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating real current-vs-original pad boundary cue; .210 LIVE.
-- Last heartbeat (UTC): 2026-12-31T15:43:36.547Z
+- Status: ACTIVE — exact .211 rebased boundary candidate full qualification; .210 LIVE.
+- Last heartbeat (UTC): 2026-12-31T15:49:10.093Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T16:13:36.547Z
+- Lease expires: 2026-12-31T16:19:10.093Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1340,3 +1340,5 @@ Owner informed with play link and optional optical feature. Next: owner testing;
 Next: player feedback first, ground steering and exact landing complete. No cosmetic churn, no arbitrary source scale/celestial positions, no website work. No external AI reply; coordination remains open.
 
 - 2026-12-31T15:43:36.547Z | Dot claims READY lease; exact .210 main 57aba78c2732ff704b9a3aee4c6b1b0e115ba641, no .211 candidate. Found plausible actual off-pad navigation discrepancy: accepted movement restricts both current-relative and absolute original-pad 250m radii, but HUD boundary cue uses only current-relative distance. Investigate native actual rebased-X25 edge and correct truthful cue only if confirmed. Preserve terrain, accepted motion, landing clearance, save and original UI. No actual source changes yet. Website paused.
+
+- 2026-12-31T15:49:10.093Z | Dot reproduced actual public .210: Mars daylight E/X W3s, +10× forward, current park X26/Z0 confirmed land0/PADS100. W3s, +10× Space4.1s then .85s, actual game stopped at absolute X250/Z0 but HUD still 224m relative / 250m radius and no boundary warning. .211 exact isolated branch wts-055211-rebased-pad-boundary SHA 76b301238cb30b217538485309e49107cb5b6bbc tree 004ae812dd1cefbf5d99acfef79e7a06184c344a, direct .210 parent14 game-only paths. HUD distinguishes current pad and absolute original range, warns at either existing 250m limit; actual local source chart solid original ring and dashed current ring at true centred coordinates, gold square and correct reference guidance; original marker selection still checks both real constraints. No motion, terrain, save, user settings or orbital changes. Native focused17/17 plus actual alternate desktop fixture1/1: measured X25 landing, actual accepted movement stops X250, correct original limit cue, chart legend, marker at225 current-relative accepted and226 rejected, exact original pad return, original source ramp and marker/atlas states preserved. Native ring geometry, both actual read-only boundary cases, default chart/headings, and two source off-pad/ramp tests passed. Exact all registered tests underway. Next: require full pass and exact main expected-head before publication, Pages seven changed public files hashes, actual same offpad/outer edge/map and return, ordinary orbit smoke. Website paused; no external AI response.
