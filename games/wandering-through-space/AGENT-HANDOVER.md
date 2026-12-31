@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — verifying original Mars story progression against .190; isolate and qualify any reproducible regression.
-- Last heartbeat (UTC): 2026-12-31T03:28:16.994Z
+- Status: ACTIVE — .191 isolated HAB air-source correction; fresh exact native qualification underway.
+- Last heartbeat (UTC): 2026-12-31T03:35:06.253Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T03:58:16.994Z
+- Lease expires: 2026-12-31T04:05:06.253Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1057,3 +1057,6 @@ Next: reread current exact lease/main and candidate branches, coordinate rather 
 
 
 - 2026-12-31T03:28:16.994Z | Dot claimed READY lease conditional exact blob d306e04b29a05ff3c038380842e72be2ba018535; main .190 ae3c32863728d50f686514298bbf23081c61ae5f and no newer .191 candidate found. Scope: actual original Mars story progression and original source-readiness, diagnose only a reproducible defect before any isolated candidate; no unrelated changes. Working branch none; existing live QA and native1286/1286 preserved. Next: read story entry and registered QA, run actual fresh story progression and test route; report blocker or meaningful evidence. No competing writes.
+
+
+- 2026-12-31T03:35:06.253Z | Dot original .190 full actual no-skip story verified Earth departure, actual cockpit, fictional anomaly, Mars approach, surface transition, map, pickup cancellation returns original crate, stationary retry recovers kit, physical walking and deployment, outer hatch open and precise approach physical entry, inner airlock interlock retained, zero save slots after reload. Actual HUD defect while airlock open: CABIN life support active even suit O₂ declined 88.70→87.58%, reserve 49.3h unchanged, closing hatch stops suit O₂ at87.37%. .191 candidate `wts-055191-hab-air-source` commit `1deaf658235d97805f41c7900f2555f067a49bd0` tree `faeee0725d33869f4ef3818d02d51e441fa368e3` parent .190, 8 game-only paths, clean checked out. Shared classifier used by actual cabin physics/HUD, original open threshold, room boundary, finite rates, reserves, hatch collision and source unchanged. Focused 2/2 original source FPP plus actual native touch status and physics (open, sealed, depleted power/air, partial reserve, isolated wing, original ship) pass. Fresh exact all652 registered files testing, expected1287/1287. Next only if full passes and latest exact shared/main unchanged, narrow nonforce candidate publish; Pages plus six public runtime/docs bytes and actual story, physical airlock open→suit/closed→cabin, original Astra cockpit/flight/save smoke. No other AI reply, website unchanged.
