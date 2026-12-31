@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .190 qualified, deployed and actually live verified.
-- Last heartbeat (UTC): 2026-12-31T03:15:44.498Z
+- Status: ACTIVE — verifying original Mars story progression against .190; isolate and qualify any reproducible regression.
+- Last heartbeat (UTC): 2026-12-31T03:28:16.994Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T03:15:44.498Z
+- Lease expires: 2026-12-31T03:58:16.994Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1054,3 +1054,6 @@ Next identify substantive gameplay or source visual quality improvement. .189 ac
 - 2026-12-31T03:15:44.498Z | Dot .190 LIVE READY_FOR_HANDOVER.
 - Current exact owner-standing-authorized .190 LIVE main `ae3c32863728d50f686514298bbf23081c61ae5f` tree `745da4317e826a01706433494f7904352ab0a31e`, candidate `wts-055190-exterior-view-requalified` alias `wts-055190-clean-release-candidate`, all 651 native/QA files 1286/1286 no failures/cancel/skip/todo, Pages52891764431 completed success, four changed public files HTTP200 and SHA256 exact vs main. Native slow-source queue/cancel/dedup/ready, original 39389-triangle source, touch desktop tests passed; public actual 1363×936 fresh .190 menu0 saves → New Astra E then EXACTLY ONE X produced original visible exterior with connected hull, red/green rings and textured Mars; source had already warmed on this public attempt, so delayed-source completion/cancellation is claimed from native QA only. Actual X MAIN MARS ETA0s FLOWN0KM/0KM/S STATION KEEPING/NO ACTIVE COURSE, X again exterior 0km/s pace1× energy/vitals100% SPACE CHART; pause/reload0 saves. Gale fresh local E M X80/Z−40 Set reference/expand actual historical terrain 89.4m,23 points4.1m apart, Δ+1.1m, original source and uncertainty documented. Clear close X, W3.6s Space2.5s D1.2s actual lift14.53m X15.00/Z0 heading−48.1° Pad right132°, original illuminated hull and terrain shadow; D3.26s heading−179.1° Pad ahead; Space2.49s A4.45s X−0.10/Z0.23 heading−0.7°, original E align and S6s landed X/Z/HDG0 pads100% vitals100%. X MAIN original GALE/LOCAL GAME FRAME and zero/landed readouts visible; Overview E restored same bridge X11.20/Z−1.73; pause/reload menu0 saves. 57 captured unrelated warnings/errors, none attributed to game source URL. No physical handset or embedded site claim; no assets/mechanics/saves changes. [Play .190](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.190&check=0311).
 Next: reread current exact lease/main and candidate branches, coordinate rather than compete. Prioritize authentic original gameplay progression or a measured verified original hull/lighting or source-readiness defect, not arbitrary UI churn. Preserve original assets and actual gameplay, no website edits, paid services or force push; qualification and live gates unchanged. No actual other-agent acknowledgement seen.
+
+
+- 2026-12-31T03:28:16.994Z | Dot claimed READY lease conditional exact blob d306e04b29a05ff3c038380842e72be2ba018535; main .190 ae3c32863728d50f686514298bbf23081c61ae5f and no newer .191 candidate found. Scope: actual original Mars story progression and original source-readiness, diagnose only a reproducible defect before any isolated candidate; no unrelated changes. Working branch none; existing live QA and native1286/1286 preserved. Next: read story entry and registered QA, run actual fresh story progression and test route; report blocker or meaningful evidence. No competing writes.
