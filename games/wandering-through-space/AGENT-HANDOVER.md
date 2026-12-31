@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .186 inspecting actual physical cockpit display framing in landed Gale.
-- Last heartbeat (UTC): 2026-12-31T00:28:39.366Z
+- Status: ACTIVE — Dot .186 source-based Gale physical-display fit, exact isolated candidate qualification underway.
+- Last heartbeat (UTC): 2026-12-31T00:32:06.164Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T00:58:39.366Z
+- Lease expires: 2026-12-31T01:02:06.164Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -953,3 +953,6 @@ No external AI acknowledgement; no unrelated site work.
 
 
 - 2026-12-31T00:28:39.366Z | Dot .186 claim: no newer agent heartbeat, latest exact .185 main4aa93fda43214f2ace4c0f94346aa25afdb11808, .185 verified live. Inspect source cockpit framing; confirmed 1363×936 HUD overlays physical MAIN title in local mode, preserve orbital framing, camera controls, assets, gameplay and saves. Candidate not yet committed. Check existing branches and original geometry first.
+
+
+- 2026-12-31T00:32:06.164Z | Dot .186 actual source fit: observed .185 live physical MAIN title partly overlapped by ground HUD. Source frameDisplayAim uses real mounted plane corners projected from the unchanged seated eye and aim; only widens Gale cockpit focus as needed for central HUD/compact landscape command clearance. Ordinary orbit FOV unchanged; no geometry, extra assets, telemetry, controls, gameplay or save-state changes. Actual native desktop 1363×936 MAIN plane old x151.4–1195.3 y233.3–708.6, new x316.0–1035.8 y306.2–633.9; DOCK/CREW original exact. Native 844×390 MAIN old x201.1–636.1 y97.2–295.3, new x283.2–556.5 y133.6–258; all 3 outside reserved sides/bottom, ≥100 CSS px high; not real handset FPS. Actual original ground native desktop+mobile motion, night lights, ramp, landing, saved mission and orbital display lifecycle/physical clicks passed focused 9/9 across runs (5 mobile/cold +2 desktop +2 orbital). Exact isolated branch wts-055186-gale-display-fit commitbb819a4418c6d8dae4687582ddee9187718ecdb1 tree445a6747399810552f3902297149b11f7aef2c00 parent .1854aa93fda43214f2ace4c0f94346aa25afdb11808, six game-only files including four public docs/runtime. Exact checkout clean tracked; fresh full 649 files A0/A1/B underway expected1282 tests. .186 NOT qualified or released; .185 remains verified live. Next read final full status and scoped parent compare, conditional release only if all pass, Pages and four exact public bytes (README BUILD_PLAN index src/astra-display-inspect-v155.mjs), actual public Gale MAIN complete unobstructed title, DOCK/CREW, original overview movement/return guidance E/X, original orbit FOV/physical selector and 0 saves. No other AI acknowledgement or site work.
