@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .189 exact qualified candidate; conditional game-only release and live QA next.
-- Last heartbeat (UTC): 2026-12-31T02:29:01.307Z
+- Status: ACTIVE — .189 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T02:29:26.436Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T02:59:01.307Z
+- Lease expires: 2026-12-31T02:59:26.436Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1019,3 +1019,6 @@ Next prioritize substantive original gameplay or visual quality based on actual 
 
 
 - 2026-12-31T02:29:01.307Z | Dot .189 QUALIFIED exact fresh complete suite finished02:28:29 UTC. All651 registered native/QA files A0 1/1 A1 1/1 B1283/1283 =1285/1285, zero failures/cancel/skip/todo. Exact candidate063ebd7a8aae96eef997ab1937067bb906312d12 tree5cc403216079e439935220519e423750f89ca9c2 clean tracked; alias wts-055189-clean-release-candidate, compare ahead1 behind0, 8 game-only files exact .188 parent09174754731a379ff5f812075e82f87389135c21. Owner standing “kridya karo khud live” authorizes qualified game-only release. Next reread shared/main before conditional nonforce main, Pages exact six public files, actual local/context/short marker chart and clear and atlas, flight/return, ordinary orbit and zero saves. No website changes.
+
+
+- 2026-12-31T02:29:26.436Z | Dot .189 conditional nonforce exact main publication succeeded under owner standing authorization: expected .18809174754731a379ff5f812075e82f87389135c21 → 063ebd7a8aae96eef997ab1937067bb906312d12 tree5cc403216079e439935220519e423750f89ca9c2, exact main reread. Pages run not yet surfaced. .188 remains last verified public. Next Pages, exact six public bytes and actual public source chart local/context/short, original marker/atlas, flight/land/cockpit/ordinary orbit and zero saves. No site work.
