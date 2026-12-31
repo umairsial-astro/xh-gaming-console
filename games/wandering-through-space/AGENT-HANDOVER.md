@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .187 exact qualified candidate, conditional game-only release and live QA next.
-- Last heartbeat (UTC): 2026-12-31T01:28:20.757Z
+- Status: ACTIVE — .187 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T01:28:42.003Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:58:20.757Z
+- Lease expires: 2026-12-31T01:58:42.003Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -981,3 +981,6 @@ Next inspect latest main/candidates and prioritize actual high-value source-base
 
 
 - 2026-12-31T01:28:20.757Z | Dot .187 QUALIFIED exact fresh complete suite finished01:27:58 UTC. All650 registered files A0 1/1 A1 1/1 B1281/1281 =1283/1283, no failures/cancel/skips/todo. Exact candidate9f425d26572b09a99d494b7e0fb6b839de3bd303 treee016cb042838efe1ba0bfed87808e5a22b6f5234 clean tracked; alias wts-055187-clean-release-candidate, compare ahead1 behind0 and 11 game-only files exact parent .186 bb819a4418c6d8dae4687582ddee9187718ecdb1. Owner standing “kridya karo khud live” authorizes qualified game-only releases. Next reread exact shared lease/main then conditional nonforce main, Pages, exact five runtime/docs, actual parked gold ring/forward arrow, actual turn and reference selection and original controls and saves. .186 remains last verified public.
+
+
+- 2026-12-31T01:28:42.003Z | Dot .187 conditional nonforce exact main publication succeeded under owner standing authorization: expected .186bb819a4418c6d8dae4687582ddee9187718ecdb1 → 9f425d26572b09a99d494b7e0fb6b839de3bd303 treee016cb042838efe1ba0bfed87808e5a22b6f5234, exact main reread. Pages run not yet surfaced. .186 remains last verified public. Next check Pages success and bytes of README BUILD_PLAN index src/astra-ground-map-v226.mjs src/surface-world-mobile-controls-v149.mjs; actual parked pad+arrow, actual turn and map reference, original flight/landing and orbital selector, zero saves. No site work.
