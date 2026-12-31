@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .199 isolated stationary source fine tier in exact full native qualification.
-- Last heartbeat (UTC): 2026-12-31T08:02:20.772Z
+- Status: ACTIVE — exact .199 native-qualified, conditional publication and actual live QA pending.
+- Last heartbeat (UTC): 2026-12-31T08:13:17.077Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T08:32:20.772Z
+- Lease expires: 2026-12-31T08:43:17.077Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1188,3 +1188,5 @@ Next: inspect actual source visuals or substantive playable progression; use exi
 - 2026-12-31T07:58:41.882Z | Dot claim; exact .198 main 528e34fb0b2ee71bf41b5cbc69b6271b1c99f0c3, no .199 candidate branch. Inspect rendered Astra source detail and actual progression for reproducible issue; no other AI acknowledgement. Website remains paused.
 
 - 2026-12-31T08:02:20.772Z | Dot candidate .199 isolated branch wts-055199-adaptive-stationary-fine SHAe94bdc545aa34254b36d1d0a0320b55ab86547a2 tree649b95b86e43f67db06b06d1de1efc74f6f46c66 exact .198 parent, six game-only paths, detached clean. Actual .198 public 1363×936 new bridge E X then Inspect hull / Forward quarter real source static render 880×604,29.9 render FPS,16.3ms smoothed draw; original silver hull/strips source rendered. Bounded optional 1040×714 fine tier (+39.7% samples), only large desktop Balanced, 24 consecutive measured <18.5ms at 880 and >=1.5s settle; slow fine tier immediate >38ms or 3 >27ms drops to 880 with separate 12s cooldown; unchanged original motion/base/GPU/mobile/other settings, original geometry/art/lights/game. Focused11/11 incl actual original assembled hull pixel/depth equality on return to 760 moving, native material partitions, controllers/ineligible/slow and cooldown. Exact full657-file suite underway. Next exact results and prospective scope check, Pages/public four changed bytes and actual source camera render gain and control/motion; no claim of universal FPS. .198 remains live. No other AI reply/website work.
+
+- 2026-12-31T08:13:17.077Z | Dot .199 native-qualified exact e94bdc545aa34254b36d1d0a0320b55ab86547a2 tree649b95b86e43f67db06b06d1de1efc74f6f46c66 all657 files1298/1298 A0=1/1 A1=1/1 B=1296/1296 all exit0, zero fail/cancel/skip/todo, tracked clean, exact remote .198 compare ahead1 behind0 six game-only paths, .198 main and candidate/lease confirmed. Standing owner authorization for qualified game-only releases: conditional nonforce expected-parent publication then Pages and four exact public changed bytes, actual stationary/moving source render resolution/timing/original controls, no universal performance guarantee. .198 last verified public until actual QA. No other AI reply.
