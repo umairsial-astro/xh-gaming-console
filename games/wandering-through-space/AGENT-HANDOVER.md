@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — exploring the next source-grounded playable improvement from .196.
-- Last heartbeat (UTC): 2026-12-31T06:59:08.689Z
+- Status: ACTIVE — .197 isolated candidate under full native qualification.
+- Last heartbeat (UTC): 2026-12-31T07:02:54.966Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T07:29:08.689Z
+- Lease expires: 2026-12-31T07:32:54.966Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1162,3 +1162,5 @@ Next: evidence-driven actual startup graph reliability (transient native-module 
 Next: prioritize authentic astronomy, physically playable game progression and source visuals, not repeated small HUD churn. Inspect exact main/candidates and existing scope; no competing changes, no website changes, no other AI acknowledgement. Source reliability check now passed all three real scenarios; do not claim universal outage prevention.
 
 - 2026-12-31T06:59:08.689Z | Dot claim: verified .196 exact main 2f200b65ac807313c9071c5c5452543b9803acad; no .197 branch. Inspect existing science and playable progression, prioritize substantive source-grounded improvement; no candidate yet, no other AI acknowledgement.
+
+- 2026-12-31T07:02:54.966Z | Dot .197 isolated branch `wts-055197-portable-source-transect` SHA106f9cd261ff93078b0e2c00106b0d21d62c17b1 tree9fa141b4041fec43b0986780ddb0a9c8bd1bb35c exact direct .196 parent; eight game-only paths, detached tracked clean. Active historical terrain transect now exports exact plotted samples including local plane positions, absolute modeled areoid and relative elevation, source posting/stride/spacing/datum/epoch/URL/uncertainty; never live or route data, no additional source fetch or mission/save mutation. Focused12/12 incl real Gale and Eberswalde source 11-sample forward/reverse profiles compared directly with field.geoAt, stale source and overlay guard, actual original Gale touch world download blob + original walking/return/pilot and old observation export, startup bound 69,247 bytes. Exact full 657-file regression underway. .196 remains last verified public; next exact full results, conditional main and Pages if qualified under standing game-only authorization, actual live source scan two points and download CSV compare with plotted sample count and reversal, original ship smoke. No other AI acknowledgement, no website work.
