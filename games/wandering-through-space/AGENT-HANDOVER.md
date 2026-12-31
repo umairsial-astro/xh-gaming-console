@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .188 exact qualified candidate; conditional game-only release and live QA next.
-- Last heartbeat (UTC): 2026-12-31T02:01:24.073Z
+- Status: ACTIVE — .188 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T02:01:46.187Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T02:31:24.073Z
+- Lease expires: 2026-12-31T02:31:46.187Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1000,3 +1000,6 @@ Next read main/candidates; prioritize actual Astra hull visual quality/source pe
 
 
 - 2026-12-31T02:01:24.073Z | Dot .188 QUALIFIED exact fresh complete suite finished02:01:04 UTC. All650 registered native/QA files A0 1/1 A1 1/1 B1282/1282 =1284/1284, zero fail/cancel/skip/todo. Exact candidate09174754731a379ff5f812075e82f87389135c21 tree7f8207fea7912988ac61a33128dc46690fae8cef clean tracked; alias wts-055188-clean-release-candidate, compare ahead1 behind0, 5 game-only files exact .187 parent9f425d26572b09a99d494b7e0fb6b839de3bd303. Owner standing “kridya karo khud live” authorizes qualified game-only release. Next reread exact shared lease/main then conditional nonforce main, Pages exact four public docs/runtime and actual ground source shadow/hull at rest/lift/turn/return/land, original cockpit/map and orbital exit, zero saves. No unrelated site changes.
+
+
+- 2026-12-31T02:01:46.187Z | Dot .188 conditional nonforce exact main publication succeeded under owner standing authorization: expected .1879f425d26572b09a99d494b7e0fb6b839de3bd303 → 09174754731a379ff5f812075e82f87389135c21 tree7f8207fea7912988ac61a33128dc46690fae8cef, exact main reread. Pages run not yet surfaced. .187 remains last verified public. Next check Pages success and exact bytes README BUILD_PLAN index src/astra-gale-shadow-v273.mjs, live ground source shadow at parked/lift/turn/landing, cockpit and map, ordinary orbital exterior and zero saves. No external acknowledgement or unrelated site changes.
