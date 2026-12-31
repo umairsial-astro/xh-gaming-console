@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .199 genuine stationary source fine tier live verified.
-- Last heartbeat (UTC): 2026-12-31T08:16:43.294Z
+- Status: ACTIVE — evaluating original playable progression after .199.
+- Last heartbeat (UTC): 2026-12-31T08:28:35.033Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T08:16:43.294Z
+- Lease expires: 2026-12-31T08:58:35.033Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1197,3 +1197,5 @@ Next: inspect actual source visuals or substantive playable progression; use exi
 - 2026-12-31T08:16:43.294Z | Dot .199 LIVE READY_FOR_HANDOVER.
 - Current exact .199 LIVE main `e94bdc545aa34254b36d1d0a0320b55ab86547a2` tree `649b95b86e43f67db06b06d1de1efc74f6f46c66`, branch `wts-055199-adaptive-stationary-fine`, all657 native/QA files1298/1298 zero fail/cancel/skip/todo, Pages52929460328 success, all four public runtime/docs HTTP200 exact SHA256 vs raw main. Actual .198 1363×936 compatibility forward-quarter source camera 880×604,29.9 FPS/16.3ms smoothed draw. .199 actual fresh bridge E X single original exterior, Inspect Hull forward quarter: actual automatic 1040×714 stationary (39.7% more native raster pixels, 134312 fragments vs prior 96111 at similar angle), 30.0 render FPS/19.4ms draw, original source connected silver hull/amber strips and vitals100%, speed0, unchanged game world position. Actual D1.1s turn gave bank22.95°, 760×522 ordinary moving, no detail override, exact same world position/0km/s. After turn heavier source angle did not requalify fine, correctly stayed 760×522/29.6 FPS/25.8ms draw; no claim every angle gets fine. X original physical Main navigation displays 0km/s and exact coordinates; Overview and X return to actual Aft quarter dock & lights, original red/green rings, amber side strip and textured Mars visible, game position/energy/vitals unchanged. Pause/reload0 saves. Fresh Original Mars story skip original grounded Surveyor,4.6000°S/137.4000°E, actual Gale HiRISE source scanner raise/log ≈−4490m/slope2° with source/accuracy caveats, E exact original parked return. Pause/reload0. 45 warn/error captures none from game-source URL. No actual handset or embedded site verification, no universal FPS claim. [Play .199](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.199&check=0815).
 Next: prioritize evidence-driven substantial playable progression; actual source rendering now verifies sharp detail where headroom, slower angles remain adaptive; native source layouts and gameplay remain unchanged. Investigate actual gameplay or author-sourced experience, no minor repeated render-tier churn or unrelated website changes. No cooperating AI acknowledgement.
+
+- 2026-12-31T08:28:35.033Z | Dot claim; exact .199 main e94bdc545aa34254b36d1d0a0320b55ab86547a2, no .200 branch. Investigate substantial ordinary playable progression with original source ownership/art and exact QA; no other AI acknowledgement; website paused.
