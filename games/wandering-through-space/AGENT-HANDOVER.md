@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .192 isolated rover navigation and access HUD candidate, fresh exact qualification underway.
-- Last heartbeat (UTC): 2026-12-31T04:04:04.269Z
+- Status: ACTIVE — .192 exact candidate fully qualified; conditional release and public QA pending.
+- Last heartbeat (UTC): 2026-12-31T04:15:06.226Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T04:34:04.269Z
+- Lease expires: 2026-12-31T04:45:06.226Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1079,3 +1079,6 @@ Next: reread lease/latest exact main/candidates. Continue original source and ac
 
 
 - 2026-12-31T04:04:04.269Z | Dot exact public .191 original Mars rover physically boarded via source rear ladder, crouch-walk driver seat, FPP/X exterior, actual W9km/h and W+A5km/h curved actual treads, brake0, E crew passage, rear open/ladder exit, upright original astronaut and actual tracks near Surveyor, finite cabin6.0→5.4h, stable suit96.2575% while aboard, zero saves. Verified actual HUD defect "parked access available" at 9/5km/h contradicts seat brake interlock and loses original objective range. .192 isolated candidate `wts-055192-rover-guidance` `64b9cddc9456d2185dc066ff7c6bbe79110575c1` tree `7a7004286078968f297cb0c66527f39c245131fa` exact .191 parent 1deaf658235d97805f41c7900f2555f067a49bd0, 8 game-only paths, clean checked out. Read-only actual rover nose relative straight-line range/bearing to current supplies/HAB/Surveyor, real signed forward/reverse/low speed/parked/charge/doors and original seat gate. No route automation, waypoint edits, geometry or drive changes. Focused4/4 including exact original source cabin hashes, actual native touch forward/reverse/wheels/treads/target switching and saved tread same bytes. Fresh all653 registered files, expected1289 native tests; .191 remains verified live. Next exact full qualification, conditional nonforce game-only publish if qualified, Pages exact public bytes + actual fresh rover route, moving/reverse/parked labels, source cabin/exterior, brake/exit and original Astra & HAB regression. Site paused; no other AI reply.
+
+
+- 2026-12-31T04:15:06.226Z | Dot .192 exact QUALIFIED all653 registered native/QA files completed04:14:49 UTC, A0 1/1 A1 1/1 B1287/1287 total1289/1289, zero fail/cancel/skip/todo. Clean tracked `64b9cddc9456d2185dc066ff7c6bbe79110575c1` tree `7a7004286078968f297cb0c66527f39c245131fa`, branch wts-055192-rover-guidance ahead1 behind0 expected .191 main 1deaf658235d97805f41c7900f2555f067a49bd0; exact 8 game-only files incl5 public runtime/docs. Owner standing qualified game-only authorization. Next conditional nonforce parent main update, Pages exact public and actual fresh rover objective/relative cue, forward/reverse and brake seat gate, unchanged original route, HAB breathing and Astra flight/saves. .191 last verified public until live passes.
