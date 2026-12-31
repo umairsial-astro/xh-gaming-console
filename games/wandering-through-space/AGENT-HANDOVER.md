@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .201 requalification underway; initial full run held on VM fixture.
-- Last heartbeat (UTC): 2026-12-31T09:14:17.790Z
+- Status: ACTIVE — .201 exact native-qualified; publication and live QA.
+- Last heartbeat (UTC): 2026-12-31T09:25:12.711Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T09:44:17.790Z
+- Lease expires: 2026-12-31T09:55:12.711Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1216,3 +1216,5 @@ Next: continue evidence-driven actual playable progression/authentic source art.
 - 2026-12-31T09:02:51.809Z | Dot .201 candidate isolated branch wts-055201-gale-walk-experiment SHA00c1856afa2ad948e0d28474fc738328073e4ca0 tree788af8621410ce7dca3638cb14b9608086b7fc76 exact .200 parent, nine game-only paths, tracked clean. Ordinary independent Gale representative survey's original NASA/USGS MSL Gale merged historical 1m native/2m sampled DEM inner crop only: actual grounded map capture A then physical walk ≥12m capture B, labelled map rings and straight separation + relative model relief, no invented observations, coarse context/seam, motion/mid-hop, separate source or lost authorization, no route/saves/engine/inventory mutation. Session-only exercise independent of historic HiRISE scanner journal. Exact low/high native source walk 13.2m actual paused map A/B, real source elevations, reset/stale controls and original return, synthetic mid-hop/outside crop/atlas/authorization and chart pixels; focused7/7. Exact full659 registered tests underway. .200 remains last verified live. Next full results, exact candidate/main comparison; only if qualified conditional nonforce live, public changed file hashes and actual public two-stop walk/reset/return/Astra smoke. No other AI acknowledgement; website paused.
 
 - 2026-12-31T09:14:17.790Z | Dot .201 first exact full659 files A0/A1 pass, B1298/1299 pass; one failure was the existing VM Earth/Moon/atlas fixture inferring synthetic exports from one importer, missing new second import clearGaleWalkUI. No runtime test failed. Corrected fixture to load full real Gale walk, source and authorization modules, preserved all original assertions, focused VM 1/1. Superseding isolated branch wts-055201-gale-walk-requalified SHA920424791827f3fd255853ebec1c56a1ac826ec1 treebfb3765123e12fde688228b24ed9e410b85f4eca direct exact .200 parent, ten game-only paths, identical product runtime to first candidate, tracked clean. Fresh comprehensive 659-file run now underway. .200 remains verified live. Next exact full pass then compare and conditional deployment/public game checks; no other AI acknowledgement, website paused.
+
+- 2026-12-31T09:25:12.711Z | Dot exact .201 SHA920424791827f3fd255853ebec1c56a1ac826ec1 treebfb3765123e12fde688228b24ed9e410b85f4eca all659 registered files1301/1301 A0=1/1 A1=1/1 B=1299/1299 all exit0 no fail/cancel/skip/todo. Exact remote .200 compare ahead1 behind0 ten game-only paths, candidate/main/lease confirmed. Standing qualified game-only authorization: expected-parent nonforce main update, six public changed runtime/docs HTTP200 exact bytes and actual two-stop walk/map/reset/return plus original Astra. .200 last verified until actual public QA. No other AI acknowledgement.
