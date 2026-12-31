@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .190 exact replacement candidate under fresh complete native qualification.
-- Last heartbeat (UTC): 2026-12-31T02:59:13.674Z
+- Status: ACTIVE — .190 exact qualified replacement; conditional game-only release and live QA next.
+- Last heartbeat (UTC): 2026-12-31T03:09:54.299Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T03:29:13.674Z
+- Lease expires: 2026-12-31T03:39:54.299Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1041,3 +1041,6 @@ Next identify substantive gameplay or source visual quality improvement. .189 ac
 
 
 - 2026-12-31T02:59:13.674Z | Dot .190 replacement fixture focused1/1 PASS actual native held boost W/D, S/A real hand targets, zero/neutral, actual one-input X delayed native source then cockpit visible after X return, stopped exit and original walk/source grips. Only exact obsolete test assertion changed (original runtime blobs untouched). Replacement isolated branch wts-055190-exterior-view-requalified commit ae3c32863728d50f686514298bbf23081c61ae5f tree745da4317e826a01706433494f7904352ab0a31e parent exact .189063ebd7a8aae96eef997ab1937067bb906312d12, 11 game-only paths including 4 unchanged candidate public docs/runtime, clean detached. Initial full had sole fixture failure and is not qualification. Fresh complete651-file run from exact replacement now underway, expected1286/1286; .189 remains last verified public. Next full exact status, scoped parent compare, conditional release only if qualified, Pages/live per prior note. No competing writes or website work.
+
+
+- 2026-12-31T03:09:54.299Z | Dot .190 QUALIFIED exact fresh replacement suite finished03:09:33 UTC; all651 registered native/QA files A0 1/1 A1 1/1 B1284/1284 =1286/1286 no fail/cancel/skip/todo. Exact candidate ae3c32863728d50f686514298bbf23081c61ae5f tree745da4317e826a01706433494f7904352ab0a31e clean tracked; alias wts-055190-clean-release-candidate compare ahead1 behind0 11 game-only files exact .189 parent063ebd7a8aae96eef997ab1937067bb906312d12. Owner standing “kridya karo khud live” authorizes qualified game-only release. Initial failed fixture suite not counted. Next reread exact shared/main, conditional nonforce main, Pages and actual cold one X plus original routes/map/landing/saves as described. No site changes.
