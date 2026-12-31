@@ -1276,3 +1276,7 @@ The optional **Mars daylight · Astra inspection** chapter now uses its actual l
 #### 0.10.55.185 — return guidance for the Gale local inspection
 
 The optional landed Astra chapter now shows the actual pad direction relative to the ship's current game heading in the HUD and original CREW instrument. When within the existing alignment radius, the cue changes to the remaining heading correction so turning near the center cannot produce a misleading jump in bearing. The player still flies the ship with the existing manual controls, explicitly presses E only when alignment is available, and holds S to land. No new autopilot, physics, saved state, route, or arrow tied to the free-look camera is introduced.
+
+#### 0.10.55.186 — unobstructed physical displays during Gale inspection
+
+When inspecting an original cockpit display in the local Gale chapter, the camera now fits that actual display plane inside the clear central area between the existing HUD panels, with extra room for landscape touch controls. The selected screen stays aimed from the same seated eye. The ordinary orbital inspection framing, Overview, physical screen controls, flight and save state are unchanged.

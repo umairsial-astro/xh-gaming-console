@@ -53,6 +53,32 @@ const key=(code,down)=>document.fire(down?'keydown':'keyup',{code,repeat:false})
 key('KeyE',true);key('KeyE',false);assert.equal(m.vehicleControl.owner,'astra-pilot');
 assert.equal($('crash').dataset.groundInspection,'pilot');assert(!$('flight-telemetry').hidden);assert(!$('world-map').hidden);assert.equal($('radar-caption').textContent,'GALE MAP');assert.equal($('coordinates').textContent,'X +0.00 m · Z +0.00 m · HDG +0.0°');assert.equal($('flight-alt').textContent,'0.00 m');assert.equal($('flight-mode').textContent,'LANDED · PADS 100%');assert(/Q\/F strafe/.test($('world-controls').textContent));assert.equal($('mobile-view-control').parentElement.id,mobile?'mobile-command-rail':'flight-telemetry');
 
+// Source-native camera fit: the large Gale HUD covers the .185 MAIN title
+// at 1363x936. Verify on the actual mounted original display plane, not a
+// surrogate rectangle, and preserve the pilot eye, camera target and mission.
+const {selectAstraDisplay}=await import('../src/astra-display-inspect-v155.mjs');
+await wait(()=>w._astraPilotVisual?.groups.find(g=>g.id==='control')?.o.getObjectByName('Bridge live MAIN'));
+const controls=w._astraPilotVisual.groups.find(g=>g.id==='control').o;
+const initialSize=[window.innerWidth,window.innerHeight];
+if(!mobile)rotate('landscape-primary',1363,936);
+w.stage.resize();w.cameraFrame(t,{});const beforeFit=JSON.stringify(q),beforeOwner=JSON.stringify(m.vehicleControl);
+const bounds=(mesh,cam)=>{mesh.updateWorldMatrix(true,false);cam.updateMatrixWorld(true);const points=mesh.geometry.attributes.position,out=[];for(let i=0;i<points.count;i++){const v=new T.Vector3().fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld).project(cam);out.push([(v.x+1)*w.stage.width/2,(1-v.y)*w.stage.height/2]);}return [Math.min(...out.map(x=>x[0])),Math.min(...out.map(x=>x[1])),Math.max(...out.map(x=>x[0])),Math.max(...out.map(x=>x[1]))];};
+for(const id of ['MAIN','DOCK','CREW']){
+ assert(selectAstraDisplay(w,id));const cam=w.camera,mesh=controls.getObjectByName('Bridge live '+id);assert(mesh);
+ const original=cam.clone(),centre=mesh.getWorldPosition(new T.Vector3()),height=mesh.geometry.parameters.height*.001;
+ original.fov=Math.max(9.5,Math.min(23,2*Math.atan(height/(2*cam.position.distanceTo(centre)*.50))*180/Math.PI));original.updateProjectionMatrix();
+ const a=bounds(mesh,original),b=bounds(mesh,cam),vw=w.stage.width,vh=w.stage.height;
+ const side=Math.min(mobile?200:280,vw*(mobile?.31:.33))+(mobile?22:36);
+ assert(b[0]>=side-1&&b[2]<=vw-side+1,'display remains outside reserved HUD side regions '+id+' '+b);
+ if(mobile)assert(b[3]<=vh-132+1,'display remains above bottom command area '+id+' '+b);
+ else if(id==='MAIN')assert(a[0]<side,'reproduced old title-side overlap '+a);
+ assert(b[3]-b[1]>=100,'source display retains usable height '+id+' '+b);
+ assert(cam.position.distanceTo(original.position)<1e-9);assert(cam.quaternion.angleTo(original.quaternion)<1e-7);assert(cam.fov>=original.fov-1e-8);
+ assert.equal(JSON.stringify(q),beforeFit);assert.equal(JSON.stringify(m.vehicleControl),beforeOwner);
+ console.log('ground native source display bounds',id,vw,vh,'old',a.map(x=>x.toFixed(1)),'new',b.map(x=>x.toFixed(1)),'fov',cam.fov);
+}
+assert(selectAstraDisplay(w,''));assert.equal(w.camera.fov,74);if(!mobile){rotate('landscape-primary',...initialSize);w.stage.resize();w.cameraFrame(t,{});}
+
 // Real optional menu→ground pilot scene. Seed only this isolated fixture's
 // modeled local clock, not user settings/slots. Compare original source
 // materials and same-camera native normal/emergency/recovered frames.

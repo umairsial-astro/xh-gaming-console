@@ -1,4 +1,5 @@
 import * as T from '../vendor/three/three.module.min.js';
+import {astraGroundChapter} from './astra-ground-chapter-v226.mjs';
 const names=['MAIN','DOCK','CREW'];
 const control=w=>w?._astraPilotVisual?.groups?.find(x=>x.id==='control')?.o;
 const ready=w=>!w?.disposed&&!w?.overlay&&!w?.planetSurface?.active&&!w?.crewDeck?.active&&w?.activeAstra?.()&&w.settings?.camera==='first-person'&&!!control(w);
@@ -30,6 +31,30 @@ export function syncAstraDisplaySelector(w,doc=globalThis.document){
  if(select.disabled)select.disabled=false;for(const option of Array.from(select.options||[])){const disabled=option.value!==''&&!available.includes(option.value);if(option.disabled!==disabled)option.disabled=disabled;}
  const value=available.includes(w._astraDisplayFocus)?w._astraDisplayFocus:'';if(select.value!==value)select.value=value;return true;
 }
-export function displayAim(w,root){if(!ready(w)){w._astraDisplayFocus=null;return null;}const id=w._astraDisplayFocus,o=meshFor(w,id);if(!o||!shown(o)){w._astraDisplayFocus=null;return null;}const target=o.getWorldPosition(new T.Vector3()),local=root.worldToLocal(target.clone()),delta=local.sub(new T.Vector3(12.7,1.45,-1.62));const yaw=-Math.atan2(delta.x,delta.z),pitch=Math.atan2(delta.y,Math.hypot(delta.x,delta.z));return{id,target,yaw,pitch,height:o.geometry.parameters.height};}
-export function frameDisplayAim(w,cam,aim){if(!aim)return false;cam.lookAt(aim.target);const distance=cam.position.distanceTo(aim.target),height=aim.height*.001;cam.fov=Math.max(9.5,Math.min(23,2*Math.atan(height/(2*distance*.50))*180/Math.PI));return true;}
+export function displayAim(w,root){if(!ready(w)){w._astraDisplayFocus=null;return null;}const id=w._astraDisplayFocus,o=meshFor(w,id);if(!o||!shown(o)){w._astraDisplayFocus=null;return null;}const target=o.getWorldPosition(new T.Vector3()),local=root.worldToLocal(target.clone()),delta=local.sub(new T.Vector3(12.7,1.45,-1.62));const yaw=-Math.atan2(delta.x,delta.z),pitch=Math.atan2(delta.y,Math.hypot(delta.x,delta.z));return{id,target,yaw,pitch,height:o.geometry.parameters.height,mesh:o};}
+// The local Gale HUD is taller than the ordinary orbital display HUD.
+// Fit the actual source display plane into its central clear area, leaving
+// the original controls and life-support visible. Only widen the existing
+// view if needed; keep the source eye, target and orbital framing unchanged.
+const localCorner=new T.Vector3();
+export function frameDisplayAim(w,cam,aim){
+ if(!aim)return false;cam.lookAt(aim.target);
+ const distance=cam.position.distanceTo(aim.target),height=aim.height*.001;
+ cam.fov=Math.max(9.5,Math.min(23,2*Math.atan(height/(2*distance*.50))*180/Math.PI));
+ if(!astraGroundChapter(w.m)||!aim.mesh)return true;
+ const {width:vw,height:vh}=w.stage; if(!(vw>1&&vh>1))return true;
+ const mobile=globalThis.document?.documentElement?.dataset?.mobileLandscape==='true'&&vh<=540;
+ // Same upper limits as the page-local ground HUD; reserve its inset and
+ // a little clearance. Compact mobile bottom commands stay outside the fit.
+ const side=Math.min(mobile?200:280,vw*(mobile?.31:.33))+(mobile?22:36);
+ const safeX=Math.max(.28,1-2*side/vw),safeY=mobile?Math.max(.22,Math.min(.48,1-2*132/vh)):.50;
+ cam.aspect=vw/vh;cam.updateMatrixWorld(true);aim.mesh.updateWorldMatrix(true,false);
+ let halfTan=Math.tan(cam.fov*Math.PI/360);
+ const {width:sw,height:sh}=aim.mesh.geometry.parameters;
+ for(const x of [-sw/2,sw/2])for(const y of [-sh/2,sh/2]){
+  localCorner.set(x,y,0).applyMatrix4(aim.mesh.matrixWorld).applyMatrix4(cam.matrixWorldInverse);
+  if(localCorner.z<0)halfTan=Math.max(halfTan,Math.abs(localCorner.x/localCorner.z)/(cam.aspect*safeX),Math.abs(localCorner.y/localCorner.z)/safeY);
+ }
+ cam.fov=2*Math.atan(halfTan)*180/Math.PI;return true;
+}
 export function bindAstraDisplayInspection(w){const host=w.stage.host;const picker=document.getElementById('astra-display-select');if(picker)w.listen(picker,'change',()=>{if(selectAstraDisplay(w,picker.value)){host.focus?.({preventScroll:true});}syncAstraDisplaySelector(w);});w.listen(host,'pointerdown',e=>{const id=pickAstraDisplay(w,e);if(!id)return;if(inspectAstraDisplay(w,id)){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});w.listen(document,'keydown',e=>{if(e.code!=='KeyB'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.target?.matches?.('input,select,textarea,button'))return;if(ready(w)&&inspectAstraDisplay(w)){e.preventDefault();e.stopImmediatePropagation();}},{capture:true});}
