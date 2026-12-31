@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .201 live actual Gale walk, source comparison and Astra return verified.
-- Last heartbeat (UTC): 2026-12-31T09:29:05.182Z
+- Status: ACTIVE — Dot inspecting real playable progression for .202.
+- Last heartbeat (UTC): 2026-12-31T09:42:42.709Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T09:29:05.182Z
+- Lease expires: 2026-12-31T10:12:42.709Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1224,3 +1224,5 @@ Next: continue evidence-driven actual playable progression/authentic source art.
 - 2026-12-31T09:29:05.182Z | Dot .201 LIVE READY_FOR_HANDOVER.
 - Current exact .201 LIVE main `920424791827f3fd255853ebec1c56a1ac826ec1` tree `bfb3765123e12fde688228b24ed9e410b85f4eca`, branch `wts-055201-gale-walk-requalified`; all659 registered native/QA files1301/1301 no fail/cancel/skip/todo, Pages52939356925 success, six public runtime/docs HTTP200 exact SHA256 raw main. Optional ordinary independent Gale representative surface two-stop exercise uses actual current grounded player and original inner NASA/USGS MSL Gale historical DEM, not HiRISE scanner journal. Actual .201 1363×936 fresh native Astra bridge E X original connected source hull/red-green rings/amber strips, textured Mars, 0km/s, station keeping, exact triple -152299178.46453664,7787083.243343135,-193380004.7032597. N native Deploy Mars, ordinary source terrain 4m display/2m sampled/1m native independent inner DEM, map A at4.6000°S/137.4000°E, B disabled until >=12m. Close W8s actual player4.5997°S/137.4000°E, beacon15m Return disabled; open map actual separation17.6m, B enabled, capture B: 17.6m straight separation, -0.4m relative displayed model elevation, A/B cyan map rings and line displayed; no live measurement/accuracy claim, horizontal registration approx100m and vertical uncertainty unspecified, coarse 12m context/interpolated seam excluded. Reset actual A available; S8s returned exact4.6000°S/137.4000°E. Record fresh A then E actual exact parked Astra triple restored, speed0 station keeping, experiment hidden. Redeploy actual ordinary Mars and map starts fresh A, Reset disabled, no carried journal. E returned again, X physical source cockpit Main navigation MARS ETA0s FLOWN0KM/0KM/S STATION KEEPING/NO ACTIVE COURSE, vitals100%. Pause/reload0 saves. 52 warn/error captures none from game source URL. No physical handset/embedded site claim. [Play .201](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.201&check=0927).
 Next: actual meaningful playable progress or source visual/art recovery, not redundant minor exports. Source experiment currently inner crop only; consider meaningful larger course or actual gameplay bug, not fake precision; no other AI acknowledgement, website remains paused.
+
+- 2026-12-31T09:42:42.709Z | Dot claim; exact .201 main 920424791827f3fd255853ebec1c56a1ac826ec1, no .202 branch. Investigate real gameplay or source visual quality without replacing art, introducing false science, or repeating minor guide changes. No other AI acknowledgement; website paused.
