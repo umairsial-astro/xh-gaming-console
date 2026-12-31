@@ -176,10 +176,10 @@ export class RenderStage extends Base{
    const sky=scene.userData.sky,e=camera.matrixWorld.elements,p=camera.projectionMatrix.elements;
    // Existing exact sky painter reused. Translation cancels in its distant-sun
    // direction projection; include orientation and every visible color/day value.
-   const key=sky?[W,H,e[0],e[1],e[2],e[4],e[5],e[6],e[8],e[9],e[10],p[0],p[5],sky.day,sky.zenith?.r,sky.zenith?.g,sky.zenith?.b,sky.horizon?.r,sky.horizon?.g,sky.horizon?.b,sky.ground?.r,sky.ground?.g,sky.ground?.b,sky.direction?.x,sky.direction?.y,sky.direction?.z,sky.marsOptics?.pressureVisual,sky.marsOptics?.twilight,sky.plutoHaze?.alpha,sky.plutoHaze?.color.r,sky.plutoHaze?.color.g,sky.plutoHaze?.color.b,sky.vacuum].join(','):'transparent:'+W+'x'+H;
-   if(key!==this.skyKey){this.skyCtx.clearRect(0,0,W,H);if(sky?.vacuum){this.skyCtx.fillStyle='#000';this.skyCtx.fillRect(0,0,W,H);}else if(sky)paintSky(this.skyCtx,W,H,camera,sky);this.skyPixels=this.skyCtx.getImageData(0,0,W,H).data;this.skyKey=key;}
-   this.cpuImage.data.set(this.skyPixels);image=this.cpuImage;
-  }catch{ctx.clearRect(0,0,W,H);if(scene.userData.sky?.vacuum){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}else if(scene.userData.sky)paintSky(ctx,W,H,camera,scene.userData.sky);image=ctx.getImageData(0,0,W,H);}
+   const key=sky?[W,H,e[0],e[1],e[2],e[4],e[5],e[6],e[8],e[9],e[10],p[0],p[5],sky.day,sky.zenith?.r,sky.zenith?.g,sky.zenith?.b,sky.horizon?.r,sky.horizon?.g,sky.horizon?.b,sky.ground?.r,sky.ground?.g,sky.ground?.b,sky.direction?.x,sky.direction?.y,sky.direction?.z,sky.marsOptics?.pressureVisual,sky.marsOptics?.twilight,!!sky.galeHaze,sky.plutoHaze?.alpha,sky.plutoHaze?.color.r,sky.plutoHaze?.color.g,sky.plutoHaze?.color.b,sky.vacuum].join(','):'transparent:'+W+'x'+H;
+   if(key!==this.skyKey){this.skyWithoutSun=null;this.skyCtx.clearRect(0,0,W,H);if(sky?.vacuum){this.skyCtx.fillStyle='#000';this.skyCtx.fillRect(0,0,W,H);}else if(sky)this.skyWithoutSun=paintSky(this.skyCtx,W,H,camera,sky);this.skyPixels=this.skyCtx.getImageData(0,0,W,H).data;this.skyKey=key;}
+   this.cpuImage.data.set(this.skyPixels);image=this.cpuImage;image.skyWithoutSun=this.skyWithoutSun;
+  }catch{this.skyWithoutSun=null;ctx.clearRect(0,0,W,H);if(scene.userData.sky?.vacuum){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}else if(scene.userData.sky)this.skyWithoutSun=paintSky(ctx,W,H,camera,scene.userData.sky);image=ctx.getImageData(0,0,W,H);image.skyWithoutSun=this.skyWithoutSun;}
   this.raster??=new SoftwareRaster();const stats=this.raster.draw(scene,camera,image,W,H);ctx.putImageData(image,0,0);
   this.host.dataset.visibleTriangles=String(stats.visible);this.host.dataset.scannedTriangles=String(stats.scanned);this.host.dataset.rasterFragments=String(stats.fragments);this.host.dataset.shadowedPixels=String(stats.shadowed);this.host.dataset.raster='depth-buffer / exact lazy shading / static mesh frustum / cached sky';
  }

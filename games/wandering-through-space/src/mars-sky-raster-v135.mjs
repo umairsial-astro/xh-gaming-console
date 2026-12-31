@@ -26,5 +26,8 @@ export function paintMarsSky(ctx,w,h,camera,sky){
  // Full-resolution apparent disk (Mars solar angular radius ~0.175°).
  const dir=camera.getWorldDirection(new T.Vector3()),solar=sky.direction;if(sky.day<=.005||solar.dot(dir)<=.01||!ctx.arc)return;
  const q=camera.getWorldPosition(new T.Vector3()).addScaledVector(solar,1000).project(camera),x=(q.x+1)*w*.5,y=(1-q.y)*h*.5,r=Math.max(.8,h*.00305/(2*Math.tan(camera.fov*Math.PI/360)));
- if(!Number.isFinite(x+y)||x<-r||x>w+r||y<-r||y>h+r)return;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,241,216,'+(sky.day*(1-.65*sky.marsOptics.dust))+')';ctx.fill();
+ if(!Number.isFinite(x+y)||x<-r||x>w+r||y<-r||y>h+r)return;
+ // The solar disk must remain behind opaque terrain, even in thick haze.
+ // Only capture undisc sky when the optional Astra horizon and disk coexist.
+ const undisc=sky.galeHaze&&ctx.getImageData?ctx.getImageData(0,0,w,h).data:null;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle='rgba(255,241,216,'+(sky.day*(1-.65*sky.marsOptics.dust))+')';ctx.fill();return undisc;
 }

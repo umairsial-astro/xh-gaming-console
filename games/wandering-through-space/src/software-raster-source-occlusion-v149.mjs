@@ -143,7 +143,7 @@ export class DepthBuffer {
   const emission=sourceEmission?chooseMip(sourceEmission.tex,a,b,c):null,ed=emission?.data;
   const t2=second&&a.length>9?(second.marsAtlas?second:chooseMip(second,a,b,c,9)):null,td2=t2?.data,uu1=td2?b[9]-a[9]:0,uu2=td2?c[9]-a[9]:0,vv1=td2?b[10]-a[10]:0,vv2=td2?c[10]-a[10]:0,m1=td2?b[11]-a[11]:0,m2=td2?c[11]-a[11]:0;
   const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;
-  const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0,trackDepthTiles=this.depthTilesEnabled;let fragments=0,wroteDepth=false;
+  const writeOpaque=alpha===1&&(!td||opaqueTex),writeReceiver=receiver?1:0,trackDepthTiles=this.depthTilesEnabled,haze=fog.skyPixels;let fragments=0,wroteDepth=false;
   for(let y=y0;y<=y1;y++){
    const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;
    let l=x0,rgt=x1;
@@ -193,7 +193,8 @@ export class DepthBuffer {
      }
      if(!opaqueTex){pixelAlpha*=td[k+3]/255;if(pixelAlpha<.028)continue;}
     }else{r*=255;g*=255;bv*=255;}
-    if(clip&&clipMode===1&&pixelAlpha<.028)continue;const k=idx*4;r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;
+    if(clip&&clipMode===1&&pixelAlpha<.028)continue;const k=idx*4;
+    if(haze&&atten>.2&&haze[k+3]===255){const t=clamp((atten-.2)/.75,0,1),w=t*t*(3-2*t)*(td2?1-clamp((a[11]+m1*u+m2*v)*d,0,1):1);r=r*clear+(fog[0]+(haze[k]-fog[0])*w)*atten;g=g*clear+(fog[1]+(haze[k+1]-fog[1])*w)*atten;bv=bv*clear+(fog[2]+(haze[k+2]-fog[2])*w)*atten;}else{r=r*clear+fog[0]*atten;g=g*clear+fog[1]*atten;bv=bv*clear+fog[2]*atten;}
     if((writeOpaque&&!clip)||pixelAlpha===1){pixels[k]=r;pixels[k+1]=g;pixels[k+2]=bv;}else{const ia=1-pixelAlpha;pixels[k]=r*pixelAlpha+pixels[k]*ia;pixels[k+1]=g*pixelAlpha+pixels[k+1]*ia;pixels[k+2]=bv*pixelAlpha+pixels[k+2]*ia;}pixels[k+3]=255;
     if((pixelAlpha>=.96||clipMode===1&&clip&&pixelAlpha>.028)&&depthWrite){z[idx]=depthQ;this.receivers[idx]=writeReceiver;wroteDepth=trackDepthTiles;}fragments++;
    }
@@ -478,6 +479,14 @@ export class SoftwareRaster {
    entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
   const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;const crew=scene.userData.astraCrewFurnitureVisibility,crewAtlas=buf.depthTilesEnabled&&crew?.root&&crew.mode==='carrier'&&crew.firstPerson&&camera.parent===scene&&camera.position.x>=-17.35&&camera.position.x<=-7.05;const rasterTriangle=(crewAtlas?buf.crewAtlasCabinTriangle:buf.depthTilesEnabled?buf.cabinTriangle:buf.triangle).bind(buf);cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   const sourceViewM=scene.userData.marsHandoffClip?.radius>0?handoffViewMetres(camera):1;buf.marsHandoffMask=cpuHandoffMask(camera,W,H,scene.userData.marsHandoffClip,this.handoffMaskStorage);if(buf.marsHandoffMask)this.handoffMaskStorage=buf.marsHandoffMask;
+  // Only the registered astronaut/Astra chapter's visual-only horizon uses
+  // sky-colored haze. Snapshot the untouched backdrop before any mesh draws.
+  let directionalFog=null;
+  if(scene.userData.sky?.galeHaze&&entries.some(({o})=>o.material?.userData?.galeDirectionalHaze)){
+   const source=image.skyWithoutSun?.length===image.data.length?image.skyWithoutSun:image.data;
+   if(this.horizonSkyPixels?.length!==source.length)this.horizonSkyPixels=new Uint8ClampedArray(source.length);
+   this.horizonSkyPixels.set(source);directionalFog=Object.assign(fog.slice(),{skyPixels:this.horizonSkyPixels});
+  }
   let priorCelestial=null;
   for(const {o,d:distance2,celestial} of entries){
    // Celestial proxies all share a compressed projection scale. Compose by
@@ -497,6 +506,7 @@ export class SoftwareRaster {
    const sourceEmission=material.userData.jazooneSourceEmission>0&&tex&&material.emissiveMap?{tex:this.texture(material.emissiveMap),intensity:material.userData.jazooneSourceEmission}:null;
    const nativeAstraGlass=!!exposure.astra&&material.transparent&&material.depthWrite===false&&((material.opacity===.072&&material.name==='Antropik actual curved visor / interior glass'&&material.userData.cpuGlass===true)||(material.opacity===.085&&material.userData.astraGlass===true));
    const nativeGaleHirise=o.name==='GALE_HIRISE_REGISTERED'&&o.parent?.name==='Historical Gale HiRISE source survey'&&material.userData.receiverTerrain===true&&material.map?.image?.width===1027&&material.map.image.height===1027&&tex?.sourceTopUV===true&&tex.orbitalBilinear===true&&[1024,1027].includes(tex.width)&&tex.height===tex.width;
+   const meshFog=directionalFog&&material.userData.galeDirectionalHaze?directionalFog:fog;
    const drawMeshTriangle=sourceEmission?.tex?buf.triangle.bind(buf):nativeAstraGlass?buf.astraClearGlassTriangle.bind(buf):nativeGaleHirise?buf.galeHiriseSourceTriangle.bind(buf):rasterTriangle;
    const receive=material.userData.receiverTerrain,sourceDepthScale=material.userData.astraGroundMetresPerUnit??(receive&&material.userData.marsHandoffClipMode===1?sourceViewM:1),pbr=material.isMeshStandardMaterial&&!receive&&!material.userData.cpuUnlit,glass=material.transparent&&material.opacity<.75&&(/glass|viewport|canopy|visor/i.test(material.name)||material.userData.cpuGlass===true),normMatrix=nm.getNormalMatrix(o.matrixWorld),lit=[0,0,0];
    let cache=this.vertexBuffers.get(o);if(!cache||cache.n!==p.count){cache={n:p.count,vertices:new Array(p.count),projected:new Array(p.count),projectionStorage:new Array(p.count),xyz:new Float64Array(p.count*3),shadeStamp:new Int32Array(p.count),transformStamp:new Int32Array(p.count)};this.vertexBuffers.set(o,cache);}const {vertices,projected,projectionStorage,xyz,shadeStamp,transformStamp}=cache;
@@ -612,10 +622,10 @@ export class SoftwareRaster {
       // depth above that extrapolation and Float32 comparison roundoff.
       const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
-     shade(ai);shade(bi);shade(ci);drawMeshTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
+     shade(ai);shade(bi);shade(ci);drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
-    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,fog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}
+    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}
    }
    if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}
   }

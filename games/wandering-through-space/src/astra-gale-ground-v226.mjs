@@ -70,7 +70,7 @@ export function frameAstraGaleGround(rec,{view,camera,scale=1,originM=rec?.park?
   s.add(rec.root);if(rec.dome)s.add(rec.dome);s.fog=new T.FogExp2(0,.001);}
  rec.root.position.set(-originM[0]*scale,-originM[1]*scale,-originM[2]*scale);rec.root.scale.setScalar(scale);rec.metres.value=1/scale;rec.material.userData.astraGroundMetresPerUnit=1/scale;
  const optics=marsOptics(weather,{direction:clock.direction,day:clock.day});
- const sky={zenith:optics.zenith,horizon:optics.horizon,ground:optics.ground,day:clock.day,direction:clock.direction,hour:clock.hour,marsOptics:optics};
+ const sky={zenith:optics.zenith,horizon:optics.horizon,ground:optics.ground,day:clock.day,direction:clock.direction,hour:clock.hour,marsOptics:optics,galeHaze:!!rec.horizon};
  s.background=sky.horizon;s.userData.sky=sky;s.userData.sunDirection=clock.direction;s.userData.localSolar=clock;s.fog.color.copy(sky.horizon);s.fog.density=weather.fogDensity/scale;
  if(view.sun){view.sun.position.copy(clock.direction).multiplyScalar(300*scale);view.sun.intensity=3.15*clock.day*(1-.54*optics.dust);view.sun.color.set(0xffe9c8);}
  if(view.ambient){view.ambient.intensity=.13+1.07*clock.day*(1-.23*optics.dust);view.ambient.color.set(0xc1d2de).lerp(sky.horizon,.30+.32*optics.dust);}
