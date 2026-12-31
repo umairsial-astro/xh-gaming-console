@@ -1,0 +1,10 @@
+/* Scope to the existing local reference map only. */
+#surface-map #gale-reference-profile[hidden],#surface-map #gale-profile-chart[hidden]{display:none!important}
+#surface-map #gale-reference-profile{margin:12px 0 0;border:1px solid #69737a;border-radius:7px;background:#1b1e21;min-width:0;color:#eff0f1}
+#surface-map #gale-reference-profile summary{min-height:44px;padding:12px;font-size:13px;font-weight:650;cursor:pointer;overflow-wrap:anywhere}
+#surface-map #gale-reference-profile summary:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#surface-map #gale-reference-profile .gale-profile-body{padding:0 12px 13px;min-width:0}
+#surface-map #gale-reference-profile p{margin:8px 0;line-height:1.5;overflow-wrap:anywhere}
+#surface-map #gale-profile-reading{color:#f5f7ff;font-weight:600}
+#surface-map #gale-profile-chart{width:100%;height:auto;max-width:620px;display:block;margin:10px auto 0;border-radius:4px;border:1px solid #687178}
+#surface-map #gale-reference-profile a{display:inline-flex;align-items:center;min-height:44px;color:#79e7dd;font-size:12px;text-decoration:underline;overflow-wrap:anywhere}

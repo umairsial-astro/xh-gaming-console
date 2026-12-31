@@ -1,3 +1,4 @@
+import {hideGaleReferenceProfile,updateGaleReferenceProfile} from './gale-reference-profile-v322.mjs';
 // Separate local game chart references; never write Surveyor/astronomy/flight state.
 import {astraGroundChapter,normalizeGroundMapMark,normalizeGroundMapMarks,GROUND_CREW_EXTENT_M,GROUND_CHAPTER} from './astra-ground-chapter-v226.mjs';
 import {groundCrewSurface} from './astra-ground-crew-v226.mjs';import {groundMapProjection} from './astra-ground-map-v226.mjs';
@@ -13,7 +14,7 @@ export function groundMarkerPointFromClient(canvas,q,cx,cy){const r=canvas?.getB
  if(!(width>0&&height>0))return null;return p.inverse((cx-left)*canvas.width/width,(cy-top)*canvas.height/height);
 }
 const hideNew=()=>{for(const id of ['ground-marker-form','ground-marker-status']){const e=$(id);if(e)e.hidden=true;}};
-export function hideGroundMarkerUI(w){hideNew();w._groundMapPointer=null;w._groundMarkerUIKey=null;if(w._groundMarkerOldUI){for(const [el,hidden]of w._groundMarkerOldUI.hidden)el.hidden=hidden;const {canvas,aria}=w._groundMarkerOldUI;if(canvas){if(aria===null)canvas.removeAttribute('aria-label');else canvas.setAttribute('aria-label',aria);}w._groundMarkerOldUI=null;}}
+export function hideGroundMarkerUI(w){hideNew();hideGaleReferenceProfile(w);w._groundMapPointer=null;w._groundMarkerUIKey=null;if(w._groundMarkerOldUI){for(const [el,hidden]of w._groundMarkerOldUI.hidden)el.hidden=hidden;const {canvas,aria}=w._groundMarkerOldUI;if(canvas){if(aria===null)canvas.removeAttribute('aria-label');else canvas.setAttribute('aria-label',aria);}w._groundMarkerOldUI=null;}}
 export function updateGroundMarkerUI(w){const k=groundMarkerKind(w);if(!k||w.atlasBridge?.active){hideGroundMarkerUI(w);return false;}const q=astraGroundChapter(w.m),form=$('ground-marker-form'),status=$('ground-marker-status'),x=$('ground-marker-x'),z=$('ground-marker-z'),clear=$('ground-marker-clear'),canvas=$('large-map');if(!form||!status||!x||!z||!clear)return false;
  if(!w._groundMarkerOldUI)w._groundMarkerOldUI={hidden:stale.map($).filter(Boolean).map(el=>[el,el.hidden]),canvas,aria:canvas?.getAttribute?.('aria-label')??null};for(const id of stale){const el=$(id);if(el)el.hidden=true;}
  form.hidden=false;status.hidden=false;canvas?.setAttribute('aria-label',k==='crew'?'Measured Gale local game map. Tap a walking location to place a reference marker.':'Measured Gale pilot local game map. Tap within the inspection ring to place a reference marker.');
@@ -21,6 +22,7 @@ export function updateGroundMarkerUI(w){const k=groundMarkerKind(w);if(!k||w.atl
  const limit=k==='crew'?GROUND_CREW_EXTENT_M:GROUND_CHAPTER.maxOffsetM;for(const el of [x,z]){el.setAttribute('min',String(-limit));el.setAttribute('max',String(limit));}clear.disabled=!mark;
  const p=k==='crew'?q.crewXZ:q.offsetXZ,d=mark?Math.hypot(mark[0]-p[0],mark[1]-p[1]):0;
  const text=mark?'Local reference X '+mark[0].toFixed(2)+' m · Z '+mark[1].toFixed(2)+' m · '+d.toFixed(1)+' m straight-line range. No route or movement.':k==='crew'?'Tap measured walkable terrain or enter local X/Z; hull and chapter boundaries apply. Reference only.':'Tap inside the ' + GROUND_CHAPTER.maxOffsetM + ' m inspection ring or enter local X/Z. Reference only, not a landing point.';if(status.textContent!==text)status.textContent=text;
+ updateGaleReferenceProfile(w,mark,k);
  return true;
 }
 export function bindGroundMarkerUI(w){
