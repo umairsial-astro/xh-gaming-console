@@ -7,17 +7,17 @@ export const ASTRA_RAMP_LAYOUT=Object.freeze({upperX:-34.70,levelEndX:-36.10,low
 const finite=Number.isFinite,lerp=(a,b,t)=>a+(b-a)*t;
 export function makeAstraLandingRampSpec(field,park){
  const r=ASTRA_RAMP_LAYOUT;
- // This local source field/chapter uses the agreed fixed +X frame. Reject
- // unknown frames rather than placing steps over unrelated terrain.
- if(!field?.measuredSourceValidated||typeof field.heightAt!=='function'||!finite(park?.y)||Math.abs(park.x||0)>1e-8||Math.abs(park.z||0)>1e-8||Math.abs(park.yaw||0)>1e-8)return null;
+ // Use the approved native +X game frame at the current measured park.
+ // Unknown frame or unsupported measured ramp path remains rejected.
+ if(!field?.measuredSourceValidated||typeof field.heightAt!=='function'||!finite(park?.y)||!finite(park.x)||!finite(park.z)||Math.hypot(park.x,park.z)>250+1e-8||Math.abs(park.yaw||0)>1e-8)return null;
  const z=Array.from({length:r.columns+1},(_,i)=>r.centerZ-r.halfWidth+2*r.halfWidth*i/r.columns),x=[r.upperX,r.levelEndX,...Array.from({length:r.rows},(_,i)=>lerp(r.levelEndX,r.lowerX,(i+1)/r.rows))];
- const bottom=z.map(v=>field.heightAt(r.lowerX,v)-park.y);
+ const bottom=z.map(v=>field.heightAt(park.x+r.lowerX,park.z+v)-park.y);
  if(bottom.some(v=>!finite(v)||v>=-.5||v< -9.5))return null;
  const y=x.map(u=>z.map((v,i)=>u>=r.levelEndX?0:bottom[i]*(r.levelEndX-u)/(r.levelEndX-r.lowerX)));
  // Native measured floor under every actual walkway column. The articulated
  // end sits exactly on measured source triangles, never an invented plane.
- for(let j=0;j<x.length;j++)for(let i=0;i<z.length;i++){const h=field.heightAt(x[j],z[i])-park.y;if(!finite(h)||h>y[j][i]+.025)return null;}
- return Object.freeze({...r,x:Object.freeze(x),z:Object.freeze(z),y:Object.freeze(y.map(Object.freeze)),bottom:Object.freeze(bottom),floorY:park.y});
+ for(let j=0;j<x.length;j++)for(let i=0;i<z.length;i++){const h=field.heightAt(park.x+x[j],park.z+z[i])-park.y;if(!finite(h)||h>y[j][i]+.025)return null;}
+ return Object.freeze({...r,x:Object.freeze(x),z:Object.freeze(z),y:Object.freeze(y.map(Object.freeze)),bottom:Object.freeze(bottom),floorY:park.y,parkKey:[park.x,park.z,park.y].join('/')});
 }
 export function astraLandingRampContains(s,x,z,radius=.26){
  return !!(s&&finite(x)&&finite(z)&&finite(radius)&&radius>=0&&radius<s.halfWidth&&x>=s.lowerX-1e-8&&x<=s.upperX+1e-8&&Math.abs(z-s.centerZ)<=s.halfWidth-radius+1e-8);
@@ -37,9 +37,9 @@ const Y=new T.Vector3(0,1,0);
 function beam(p,m,n,a,b,width=.045,depth=width){const va=new T.Vector3(...a),vb=new T.Vector3(...b),delta=vb.clone().sub(va),g=new T.BoxGeometry(width,delta.length(),depth),o=mesh(g,m,n,p);o.position.copy(va).add(vb).multiplyScalar(.5);o.quaternion.setFromUnitVectors(Y,delta.normalize());return o;}
 export function installAstraLandingRamp(root,s){
  const compact=root?.getObjectByName?.(COMPACT_BODY);if(!compact||!s?.x||!s?.y)return null;
- const old=compact.getObjectByName(ASTRA_RAMP_ART);if(old)return old;
+ const old=compact.getObjectByName(ASTRA_RAMP_ART);if(old&&old.userData.parkKey===s.parkKey)return old;if(old)releaseAstraLandingRamp(old);
  const metal=compact.children.find(o=>o.material?.name==='XH compact lower satin artwork')?.material,trim=compact.children.find(o=>o.material?.name==='XH compact graphite artwork')?.material;if(!metal||!trim)return null;
- const g=new T.Group();g.name=ASTRA_RAMP_ART;g.position.x=s.upperX;const base=(j,i,h=0)=>[s.x[j]-s.upperX,s.y[j][i]+h,s.z[i]];
+ const g=new T.Group();g.name=ASTRA_RAMP_ART;g.userData.parkKey=s.parkKey;g.position.x=s.upperX;const base=(j,i,h=0)=>[s.x[j]-s.upperX,s.y[j][i]+h,s.z[i]];
  const v=[],ix=[],bottom=[],bi=[];for(let j=0;j<s.x.length;j++)for(let i=0;i<s.z.length;i++)v.push(...base(j,i));
  for(let j=0;j<s.x.length-1;j++)for(let i=0;i<s.z.length-1;i++){const a=j*s.z.length+i,b=a+1,c=(j+1)*s.z.length+i,d=c+1;ix.push(a,c,b,b,c,d);}
  mesh(geometry(v,ix),metal,'Actual native ramp walk surface',g);

@@ -27,7 +27,7 @@ test('explicit desktop source orbit compacts existing telemetry and moves only n
  for(const id of ['flight-telemetry','flight-tag','flight-alt','flight-mode','flight-speed','flight-energy','astra-speed-control','astra-speed-select','astra-cruise-hold','astra-inspection-open','mobile-view-control','mobile-command-actions','world-interact','world-pause'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
  assert.match(html,/<select id="astra-speed-select" aria-label="Astra manual game pace">/);
  assert.match(html,/<button id="astra-inspection-open" type="button" aria-label="Open Astra exterior inspection camera controls" hidden>INSPECT HULL<\/button>/);
- assert.match(html,/astra-exterior-readout-v194\.mjs\?rev=0\.10\.55\.173/);
+ assert.match(html,/astra-exterior-readout-v194\.mjs\?rev=0\.10\.55\.206/);
  // Static layout estimate, not a physical-browser measurement. Match the real
  // CSS card width, two 114px columns, text wrap, full-width metrics, controls.
  const cw=(252-2-16-6)/2,inner=cw-12-2,ctx=createCanvas(1,1).getContext('2d');ctx.font='600 10px system-ui';
