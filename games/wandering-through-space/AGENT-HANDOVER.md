@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .192 exact candidate fully qualified; conditional release and public QA pending.
-- Last heartbeat (UTC): 2026-12-31T04:15:06.226Z
+- Status: ACTIVE — .192 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T04:15:24.784Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T04:45:06.226Z
+- Lease expires: 2026-12-31T04:45:24.784Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1082,3 +1082,6 @@ Next: reread lease/latest exact main/candidates. Continue original source and ac
 
 
 - 2026-12-31T04:15:06.226Z | Dot .192 exact QUALIFIED all653 registered native/QA files completed04:14:49 UTC, A0 1/1 A1 1/1 B1287/1287 total1289/1289, zero fail/cancel/skip/todo. Clean tracked `64b9cddc9456d2185dc066ff7c6bbe79110575c1` tree `7a7004286078968f297cb0c66527f39c245131fa`, branch wts-055192-rover-guidance ahead1 behind0 expected .191 main 1deaf658235d97805f41c7900f2555f067a49bd0; exact 8 game-only files incl5 public runtime/docs. Owner standing qualified game-only authorization. Next conditional nonforce parent main update, Pages exact public and actual fresh rover objective/relative cue, forward/reverse and brake seat gate, unchanged original route, HAB breathing and Astra flight/saves. .191 last verified public until live passes.
+
+
+- 2026-12-31T04:15:24.784Z | Dot .192 conditional expected exact main nonforce publication `1deaf658235d97805f41c7900f2555f067a49bd0` → `64b9cddc9456d2185dc066ff7c6bbe79110575c1` succeeded and exact main reread. .191 last publicly verified; next Pages exact workflow, all five public changed docs/runtime exact bytes and actual fresh rover drive/pose/relative cue forward reverse parked, stop/exit, original HAB and Astra smoke, zero saves.
