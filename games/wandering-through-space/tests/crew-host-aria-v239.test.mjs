@@ -20,7 +20,7 @@ const nativeFetch=globalThis.fetch;
 const buildHTML=await readFile(new URL('../index.html',import.meta.url),'utf8');
 const mapped=JSON.parse(buildHTML.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 assert.equal(mapped['./src/decks-v160.mjs'],'./src/decks-v160.mjs?rev=0.10.55.132');
-assert.equal(mapped['./src/surface-world-mobile-controls-v149.mjs'],'./src/surface-world-mobile-controls-v149.mjs?rev=0.10.55.190');
+assert.equal(mapped['./src/surface-world-mobile-controls-v149.mjs'],'./src/surface-world-mobile-controls-v149.mjs?rev=0.10.55.203');
 assert.equal(mapped['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.79');
 const headerBuild=buildHTML.match(/id="build-id">(0\.10\.55\.(\d+))<\/span>/),footerBuild=buildHTML.match(/<span>VER\. (0\.10\.55\.\d+)<\/span>/);assert(headerBuild&&footerBuild,'current development build and footer must be present');assert(Number(headerBuild[2])>=102,'source basis update or a later candidate is required');assert.equal(headerBuild[1],footerBuild[1],'visible build ID and footer agree');
 const markup=JSON.parse(execFileSync('python',['-c',`from lxml import html\nimport json,sys\nr=html.parse(sys.argv[1]).getroot()\ndef n(e):return {'tag':e.tag,'attrs':dict(e.attrib),'text':e.text or '', 'children':[n(c) for c in e if isinstance(c.tag,str)]}\nprint(json.dumps(n(r)))`,new URL('../index.html',import.meta.url).pathname],{encoding:'utf8',maxBuffer:2e6}));
