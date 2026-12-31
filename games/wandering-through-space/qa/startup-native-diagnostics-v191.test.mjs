@@ -10,7 +10,7 @@ const available={ok:true,headers:{get:()=> 'text/javascript'},arrayBuffer:async(
 const exportsFor=url=>url===surface?{SurfaceWorld:class{}}:url===lifecycle?{prepareMola16Mission(){}}:url===astra?{initializeAstraStart(){}}:null;
 async function rejection(p){try{await p;assert.fail('must fail');}catch(e){assert(e instanceof StartupError);return e;}}
 test('exact .55.25 active importmap roots; explicit native surface/lifecycle/initializer phase and original cause survives retry',async()=>{
- assert.equal(urls.length,10);const imports=JSON.parse(map).imports,root=new URL('../',base);assert.equal(surface,new URL(imports['./src/surface-world-mobile-controls-v149.mjs'],root).href);assert.equal(astra,new URL(imports['./src/new-astra-mission-v151.mjs'],root).href);
+ assert.equal(urls.length,16);const imports=JSON.parse(map).imports,root=new URL('../',base);assert.equal(surface,new URL(imports['./src/surface-world-mobile-controls-v149.mjs'],root).href);assert.equal(astra,new URL(imports['./src/new-astra-mission-v151.mjs'],root).href);
  for(const [entry,phase]of [[surface,'surface-runtime-import'],[lifecycle,'source-lifecycle-import'],[astra,'astra-initializer-import']]){
   let fetches=0,imports=0;
   const browserError=new TypeError('Failed to fetch dynamically imported module: https://game.example/src/station-world-v168.mjs?rev=0.10.55.25&private=must-not-log-token');
