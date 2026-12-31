@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot assessing honest optional distant-body optical inspection; .208 remains live.
-- Last heartbeat (UTC): 2026-12-31T13:28:58.676Z
+- Status: ACTIVE — .209 optional stationary optical inspection candidate full QA; .208 live.
+- Last heartbeat (UTC): 2026-12-31T13:36:24.083Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T13:58:58.676Z
+- Lease expires: 2026-12-31T14:06:24.083Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1314,3 +1314,5 @@ Owner informed with playable link and actual accepted speed/verified feature res
 Owner informed with playable link. Next: owner testing; prioritize actual feedback, no cosmetic churn. True apparent scale retained; if need better view of distant tiny celestial bodies assess honest optional optical magnification clearly labelled, not artificial physical size or terrain. Original gameplay remains. Internal workers finished; no external AI reply. Website paused.
 
 - 2026-12-31T13:28:58.676Z | Dot claims exact .208 main d1e9452e7ad02614fd6731874c874b4a09c85d3e, no .209 candidate. Owner feedback on .208 not yet received; preserve live build during development. Assess useful labelled optical inspection of distant source sky contacts while preserving physical apparent size in ordinary flight, actual source scale/texture and navigation, no terrain or fake claims; hold if quality not defensible. No other AI competing changes; website paused.
+
+- 2026-12-31T13:36:24.083Z | Dot isolated exact .209 candidate wts-055209-station-optical-observation SHA 131a278386d3559a847673e2ad2124e318137204 tree 32635b735b12783d73578d750c4e31f001cec0ce, direct exact .208 parent 14 game-only paths. Optional OPTICAL INSPECT is stationary exterior camera-only deliberate narrower FOV, fixed1–512×, temporarily hides local hull in optical view and labels target, magnification, actual range and true angular diameter; existing archival/illustrative map, not real-time imagery. Native actual Sun at 245,919,311km (source ratio .00282897669) ordinary6 pixels →89× optical 39,819 pixels at960×540, same actual source texture and physical ratio. Native image visually inspected, real existing licensed illustrative Sun texture, not an actual present-day solar photo. Actual accepted motion, X, overlays, drag/pilot changes exit instrument, no saved/route/owner changes. Native exact sky/actual production mobile/desktop bound button/UI/cache focused12/12 plus separate desktop1/1; full668 registered native/QA files running. On pass exact direct parent, nonforce expected-head publication, Pages seven public/doc exact hashes and actual live N Sun optical, return normal and actual movement, boost and ground original path. .208 last live; no owner feedback since .208. Website paused.
