@@ -73,3 +73,36 @@ for(const software of [true,false])test((software?'low':'high')+' native source 
   console.log(software?'low':'high','shadow changed native RGB',changed,'nonterrain contact-edge pixels',other,'source triangles',sh.triangleCount,'overlay source triangles',sh.mesh.geometry.index.count/3);
  }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
 });
+
+// Exact duplicate projection across the real original source hull, not a
+// generated mesh. Versioned positions explicitly exercise the generic path.
+test('actual Astra source position seams reuse only exact projection; versioned source stays byte-identical',async()=>{
+ const software=true,quality='balanced',ground=await loadAstraGaleGround({software,quality,fetchImpl:fetchLocal,textureLoader}),deck=await loadAstraCarrierDeck({software,replacementShell:true,sections:['shell','control','garage','dock','Garage_Hatch','Hatch_3']});
+ const cam=new T.PerspectiveCamera(62,504/346,.00005,18000),pilot=createAstraPilotVisual({_carrierView:{deck},software,camera:cam}),root=pilot.root;
+ const sourceAttrs=new Set(),sourceHeight=ground.field.heightAt;let calls=0;ground.field.heightAt=(...a)=>{calls++;return sourceHeight(...a);};
+ try{
+  showPilotSections(pilot,true);installAstraLandingArt(root);
+  root.traverseVisible(o=>{if(o.isMesh&&o.geometry?.attributes.position)sourceAttrs.add(o.geometry.attributes.position);});
+  const collision=JSON.stringify(astraCollisionBoxes(deck)),check=(o,heading,pads,snapshot=null)=>{
+   root.rotation.y=heading;root.updateMatrixWorld(true);
+   assert(setAstraLandingArt(root,{progress:pads,contacts:ground.park.contacts}));
+   const chapter={liftM:o[1]-ground.park.y,offsetXZ:[o[0],o[2]]};
+   frameGaleSafeOrbit({root,camera:cam,azimuth:-Math.PI/2,elevation:.28,quality,record:ground,chapter,frame:frameAstraExteriorCamera});
+   assert(frameAstraGaleGround(ground,{view:pilot.space,camera:cam,scale:.001,originM:o,elapsedSeconds:180}));
+   releaseAstraGaleVisualShadow(ground);calls=0;
+   assert(updateAstraGaleVisualShadow(ground,root,{originM:o,scale:.001,sun:ground.presentation.clock.direction,day:ground.presentation.clock.day,dust:0,pads,now:1000}));
+   const r=ground.visualShadow,result={map:r.map.image.data.slice(),bounds:r.bounds.slice(),vertices:r.vertexCount,triangles:r.triangleCount,coverage:r.coverage,position:r.mesh.geometry.attributes.position.array.slice(),uv:r.mesh.geometry.attributes.uv.array.slice(),index:r.mesh.geometry.index.array.slice()};
+   assert(result.coverage>1000);
+   if(snapshot)assert.deepEqual(result,snapshot);
+   return {result,calls};
+  };
+  const scenarios=[[[0,ground.park.y,0],0,1],[[45,ground.park.y+19,-12],.6,0],[[250,ground.park.y+15,0],-.3,0]];
+  const cached=scenarios.map(a=>check(...a));
+  for(const p of sourceAttrs)p.needsUpdate=true;
+  let saved=0,total=0;
+  for(let i=0;i<scenarios.length;i++){const generic=check(...scenarios[i],cached[i].result);assert(cached[i].calls<generic.calls);saved+=generic.calls-cached[i].calls;total+=generic.calls;}
+  assert(saved/total>.25,'remove duplicate exact height lookups on authored source');
+  assert.equal(JSON.stringify(astraCollisionBoxes(deck)),collision);
+  console.log({sourceProjectionHeightCalls:total,reusedExactCalls:saved,ratio:saved/total});
+ }finally{releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);releaseAstraGaleGround(ground);}
+});

@@ -11,6 +11,23 @@ const SIZE=128,STEP=4,MIN_SUN=.20,REFRESH_MS=200;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=Number.isFinite;
 const groups=[COMPACT_BODY,RETAINED_BOW,ENCLOSURE_FAIRING,WING_ART];
 const mark='Astra source-projected Gale visual shadow';
+// UV seams, panel normals and material boundaries duplicate many exact
+// positions in the original authored hull. Shadow projection depends on
+// position only within one mesh (not UV/normal). Reuse only an earlier
+// bit-identical coordinate for the same position attribute generation.
+// Keep original vertex and index order, including invalid projected samples.
+const samePositionGroups=new WeakMap();
+function sourcePositionGroups(p){
+ if(p.isInterleavedBufferAttribute||p.normalized||p.itemSize!==3||!(p.array instanceof Float32Array)||p.count<24||p.version!==0)return null;
+ const old=samePositionGroups.get(p);if(old?.array===p.array&&old.count===p.count)return old.groups;
+ const first=new Map(),groups=new Uint32Array(p.count),a=p.array,part=v=>Object.is(v,-0)?'-0':String(v);
+ let distinct=0;
+ for(let i=0;i<p.count;i++){const k=i*3,x=a[k],y=a[k+1],z=a[k+2];if(!finite(x+y+z)){groups[i]=i;distinct++;continue;}
+  const key=part(x)+','+part(y)+','+part(z);const previous=first.get(key);if(previous===undefined){first.set(key,i);groups[i]=i;distinct++;}else groups[i]=previous;
+ }
+ const result=distinct<p.count?groups:null;samePositionGroups.set(p,{array:p.array,count:p.count,groups:result});return result;
+}
+
 function sourceProject(root,field,origin,scale,sun){
  const meshes=[],v=new T.Vector3(),sets=[];let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
  root.updateWorldMatrix(true,true);
@@ -22,8 +39,9 @@ function sourceProject(root,field,origin,scale,sun){
  const h=field.heightAt(origin[0],origin[2]);if(!finite(h))return null;
  let vertexCount=0,triangleCount=0;
  for(const o of meshes){
-  const g=o.geometry,p=g.attributes.position,ix=g.index,xy=new Float32Array(p.count*2);xy.fill(NaN);vertexCount+=p.count;
+  const g=o.geometry,p=g.attributes.position,ix=g.index,xy=new Float32Array(p.count*2);xy.fill(NaN);vertexCount+=p.count;const duplicates=sourcePositionGroups(p);
   for(let i=0;i<p.count;i++){
+   const first=duplicates?.[i];if(first!==undefined&&first!==i){xy[i*2]=xy[first*2];xy[i*2+1]=xy[first*2+1];continue;}
    v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).divideScalar(scale);v.x+=origin[0];v.y+=origin[1];v.z+=origin[2];
    // Project toward the current visible game Sun; refine once with actual
    // measured height at the projected sample, never invent a ground plane
