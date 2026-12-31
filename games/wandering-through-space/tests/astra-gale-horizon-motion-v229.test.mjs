@@ -43,7 +43,9 @@ test('actual native SurfaceWorld held keyboard motion advances across real optio
   // actual native controls from external host scheduling variability.
   releaseGroundHorizon(w);assert(!rec.horizon);for(let i=0;i<180;i++)w.stepSimulation(w.input(),DT);assert(q.liftM>=12&&q.pads===0);w.keys.clear();w.keys.add('Space');w.keys.add('KeyD');assert(w.input().jump&&w.input().right===1);
   const start=pose(q),rowTicks=[];const second=current.loadAstraGaleHorizon(rec,{textureLoader,isCurrent:()=>groundHorizonDemand(w,rec),yieldToHost:phase=>new Promise(resolve=>setTimeout(()=>{if(phase==='rows'){const before=pose(q);w.stepSimulation(w.input(),DT);rowTicks.push({before,after:pose(q)});ownerInvariant(w,owner,anchor);}resolve();},0))});
-  assert(await second);assert(rowTicks.length>0,'held controls accepted during actual row phase');assert(q.heading<start.heading);assert(Math.hypot(q.offsetXZ[0]-start.x,q.offsetXZ[1]-start.z)>0);for(const e of rowTicks){assert(Math.abs(e.after.heading-e.before.heading+.7*DT)<1e-8);assert(Math.abs(Math.hypot(e.after.x-e.before.x,e.after.z-e.before.z)-6*DT)<1e-8);}
+  assert(await second);assert(rowTicks.length>0,'held controls accepted during actual row phase');assert(q.heading<start.heading);assert(Math.hypot(q.offsetXZ[0]-start.x,q.offsetXZ[1]-start.z)>0);// Independently integrate the actual game press onset during the row
+  // yields: exact .7 rad/s cap and unchanged 6 m/s forward displacement.
+  let rate=0;for(const e of rowTicks){const filtered=1+(rate-1)*Math.exp(-DT/.045),next=filtered,average=1+.045*(rate-next)/DT;assert(Math.abs(e.after.heading-e.before.heading+.7*average*DT)<1e-8);assert(Math.abs(Math.hypot(e.after.x-e.before.x,e.after.z-e.before.z)-6*DT)<1e-8);rate=next;}
   console.log('explicit row phase, actual Space/D motion',rowTicks.length,'from',start,'to',pose(q));current.releaseAstraGaleHorizon(rec);
   // Pause mid-row: actual native step rejects held input while overlay active,
   // demand cancels, owner and game pose unchanged, resume accepts next input.

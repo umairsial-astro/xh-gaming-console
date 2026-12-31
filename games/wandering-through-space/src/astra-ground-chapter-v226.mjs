@@ -31,8 +31,21 @@ export function groundPadReturnCue(q){
 export const groundCanAlign=m=>{const q=astraGroundChapter(m);return !!q&&groundCanLift(m)&&q.liftM>=10&&q.pads===0&&!groundPadAligned(q)&&Math.hypot(...q.offsetXZ)<=1+1e-8&&Math.abs(q.heading)<=.18+1e-8;};
 export function beginGroundPadAlign(m,{authorized=false}={}){const q=astraGroundChapter(m);if(!authorized||!groundCanAlign(m))return false;q.aligning=true;return true;}
 export function cancelGroundPadAlign(m){const q=astraGroundChapter(m);if(q)q.aligning=false;}
-export function stepAstraGroundChapter(m,input,dt,{authorized=false,paceFactor=1,resolveLanding=null}={}){
- const q=astraGroundChapter(m);if(!q||!authorized||!groundCanLift(m)||!finite(dt)||dt<=0||dt>.1||m.player?.healthPercent<=0)return false;
+// Session-only game steering envelope. Integrate the average turn command
+// over each fixed step so onset, reversal and release are smooth without
+// changing the established maximum yaw rate or accumulating a saved bias.
+// Explicit landing, pad alignment, pause and loss of authority reset it.
+export function groundTurnCommand(state,wanted,dt){
+ if(!state)return wanted; // pure authored chapter steps remain reproducible
+ const target=clamp(wanted,-1,1),old=finite(state.rate)?clamp(state.rate,-1,1):0,tau=.045;
+ const filtered=target+(old-target)*Math.exp(-dt/tau),next=target===0&&Math.abs(filtered)<.0001?0:filtered;
+ state.rate=next;
+ // Integrate the linear envelope, including the tiny final settle. Equal
+ // opposite taps cancel after settling instead of leaving a steering bias.
+ return clamp(target+tau*(old-next)/dt,-1,1);
+}
+export function stepAstraGroundChapter(m,input,dt,{authorized=false,paceFactor=1,resolveLanding=null,turnState=null}={}){
+ const q=astraGroundChapter(m);if(!q||!authorized||!groundCanLift(m)||!finite(dt)||dt<=0||dt>.1||m.player?.healthPercent<=0){if(turnState)turnState.rate=0;return false;}
  const command=finite(input?.forward)?clamp(input.forward,-1,1):0,turn=finite(input?.right)?clamp(input.right,-1,1):0,strafe=finite(input?.strafe)?clamp(input.strafe,-1,1):0,forward=input?.jump===true?1:0,before=q.liftM,[bx,bz]=q.offsetXZ;
  const manual=!!(command||turn||strafe||forward||input?.sprint);if(manual)q.aligning=false;
  const pace=paceFactor>=10?10:1;
@@ -59,8 +72,9 @@ export function stepAstraGroundChapter(m,input,dt,{authorized=false,paceFactor=1
   }
  }
  const stepStart=q.liftM;let target=q.aligning?before:clamp(q.liftM+command*GROUND_CHAPTER.liftStepMps*(command>0&&before>=10?pace:1)*dt,0,GROUND_CHAPTER.maxLiftM);if(!groundPadAligned(q))target=Math.max(10,target);let boundary=false;
+ if(turnState&&(q.aligning||rebased||landingStatus==='align-heading'||before<10||target<10||q.pads!==0||command<0&&!turn))turnState.rate=0;
  if(q.aligning){const d=Math.hypot(...q.offsetXZ),step=.6*dt,angleStep=.3*dt;q.offsetXZ=d<=step?[0,0]:q.offsetXZ.map(x=>x*(1-step/d));q.heading=Math.abs(q.heading)<=angleStep?0:q.heading-Math.sign(q.heading)*angleStep;if(groundPadAligned(q))q.aligning=false;}
- else if(!rebased&&landingStatus!=='align-heading'&&before>=10&&target>=10&&q.pads===0){q.heading=wrap(q.heading-turn*GROUND_CHAPTER.yawRps*dt);const c=Math.cos(q.heading),s=Math.sin(q.heading),norm=Math.max(1,Math.hypot(forward,strafe)),x=bx+(c*forward*6+s*strafe*3)*pace*dt/norm,z=bz+(-s*forward*6+c*strafe*3)*pace*dt/norm;if(Math.hypot(x,z)<=GROUND_CHAPTER.maxOffsetM&&Math.hypot(x+q.groundPose.x,z+q.groundPose.z)<=GROUND_CHAPTER.maxOffsetM)q.offsetXZ=[x,z];else boundary=true;}
+ else if(!rebased&&landingStatus!=='align-heading'&&before>=10&&target>=10&&q.pads===0){const eased=command<0&&!turn?0:groundTurnCommand(turnState,turn,dt);q.heading=wrap(q.heading-eased*GROUND_CHAPTER.yawRps*dt);const c=Math.cos(q.heading),s=Math.sin(q.heading),norm=Math.max(1,Math.hypot(forward,strafe)),x=bx+(c*forward*6+s*strafe*3)*pace*dt/norm,z=bz+(-s*forward*6+c*strafe*3)*pace*dt/norm;if(Math.hypot(x,z)<=GROUND_CHAPTER.maxOffsetM&&Math.hypot(x+q.groundPose.x,z+q.groundPose.z)<=GROUND_CHAPTER.maxOffsetM)q.offsetXZ=[x,z];else boundary=true;}
  if(!groundPadAligned(q))target=Math.max(10,target);const wantPads=groundPadAligned(q)&&(target<=GROUND_CHAPTER.clearanceForPadsM||command<0&&target<=GROUND_CHAPTER.clearanceForPadsM+4);
  q.pads=unit(q.pads+(wantPads?1:-1)*dt/GROUND_CHAPTER.padSeconds);if(command<0&&q.pads<1&&groundPadAligned(q))target=Math.max(target,Math.min(before,GROUND_CHAPTER.clearanceForPadsM));
  q.liftM=target;q.mode=q.liftM===0&&q.pads===1&&groundPadAligned(q)?'landed':'lifted';return {deltaM:q.liftM-stepStart,speedGameMps:(q.liftM-stepStart)/dt,horizontalMps:rebased?0:Math.hypot(q.offsetXZ[0]-bx,q.offsetXZ[1]-bz)/dt,landingStatus,landed:groundLanded(m),pads:q.pads,boundary,aligning:q.aligning,returnRequired:!groundPadAligned(q)&&command<0&&target===10};}

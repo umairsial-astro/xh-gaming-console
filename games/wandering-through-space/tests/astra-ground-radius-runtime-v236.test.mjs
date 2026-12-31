@@ -148,8 +148,14 @@ console.log('LIFT',q.liftM,q.pads,q.offsetXZ);
 assert.equal($('flight-alt').textContent,q.liftM.toFixed(2)+' m');assert.equal($('flight-speed').textContent,'4.00 m/s');assert.equal($('flight-mode').textContent,'PAD ALIGNED · PADS 0%');assert.match($('interaction-text').textContent,/Hold S/);assert(!$('flight-telemetry').hidden);
 
 hold('Space',.1);assert(q.offsetXZ[0]>0&&q.offsetXZ[0]<1);assert.equal($('coordinates').textContent,'X +'+q.offsetXZ[0].toFixed(2)+' m · Z +0.00 m · HDG +0.0°');assert.match($('interaction-text').textContent,/Align to marked pad/);assert(!$('world-interact').disabled);assert.equal($('flight-speed').textContent,'6.00 m/s');
-hold('KeyA',.1);assert(q.heading>0&&q.heading<.18);assert.match($('coordinates').textContent,new RegExp('HDG \\+'+(q.heading*180/Math.PI).toFixed(1).replace('.','\\.')+'°'));
-const beforeMap=structuredClone(q);click('world-map');assert.equal(w.overlay,'map');assert.match($('map-title').textContent,/Gale daylight/);assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Gale terrain');ticks(.2);assert.deepEqual(q,beforeMap);click('map-close');assert.equal(w.overlay,null);
+// Native input changes the actual game heading with a bounded onset;
+ // an ordinary idle tick then continues easing before the map cancels tail.
+const initialHeading=q.heading,initialOffset=q.offsetXZ.slice();hold('KeyA',.1);
+assert(q.heading>initialHeading&&q.heading-initialHeading<.7*.1);
+assert(w._astraGroundTurn.rate<0&&w._astraGroundTurn.rate>-1);
+const releasedHeading=q.heading;ticks(.1);assert(q.heading>releasedHeading);assert(Math.abs(w._astraGroundTurn.rate)<.15);
+assert.deepEqual(q.offsetXZ,initialOffset);assert(q.heading>0&&q.heading<.18);assert.match($('coordinates').textContent,new RegExp('HDG \\+'+(q.heading*180/Math.PI).toFixed(1).replace('.','\\.')+'°'));
+const beforeMap=structuredClone(q);click('world-map');assert.equal(w.overlay,'map');assert.match($('map-title').textContent,/Gale daylight/);assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Gale terrain');ticks(.2);assert.deepEqual(q,beforeMap);assert.equal(w._astraGroundTurn,null);click('map-close');assert.equal(w.overlay,null);
 hold('KeyS',2);assert.equal(q.liftM,10);assert(q.offsetXZ[0]>0);
 key('KeyE',true);key('KeyE',false);assert.equal(q.aligning,true);assert($('world-interact').disabled);assert.match($('interaction-text').textContent,/Aligning/);ticks(2);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.aligning,false);
 key('KeyX',true);key('KeyX',false);for(let i=0;i<100&&w.settings.camera!=='third-person';i++){await new Promise(r=>setTimeout(r,10));key('KeyX',true);key('KeyX',false);}
