@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .186 exact cumulative qualification complete; conditional release and public QA pending.
-- Last heartbeat (UTC): 2026-12-31T00:55:12.098Z
+- Status: ACTIVE — Dot .186 native qualified and exact main published; Pages and public interaction QA pending.
+- Last heartbeat (UTC): 2026-12-31T00:55:34.953Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:25:12.098Z
+- Lease expires: 2026-12-31T01:25:34.953Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -962,3 +962,6 @@ No external AI acknowledgement; no unrelated site work.
 
 
 - 2026-12-31T00:55:12.098Z | Dot .186 QUALIFIED. Fresh exact cumulative run completed00:54:51 UTC, all649 registered native/QA files A0 1/1 A1 1/1 B1280/1280 =1282/1282, no fail/cancel/skip/todo. Exact candidate bb819a4418c6d8dae4687582ddee9187718ecdb1 tree445a6747399810552f3902297149b11f7aef2c00 clean tracked, alias wts-055186-clean-release-candidate, compare ahead1 behind0 exact .185 parent4aa93fda43214f2ace4c0f94346aa25afdb11808 and six game-only paths. Prior interrupted suite not counted. Owner standing “kridya karo khud live” authorizes fully qualified game-only releases; next conditional nonforce main, Pages, exact four public bytes and actual physical MAIN unobstructed title, DOCK/CREW, ordinary movement and return guidance, ordinary orbital selector/zero saves. .185 last verified public.
+
+
+- 2026-12-31T00:55:34.953Z | Dot .186 exact owner-standing-authorized main publication succeeded by conditional nonforce fast-forward expected .1854aa93fda43214f2ace4c0f94346aa25afdb11808 → bb819a4418c6d8dae4687582ddee9187718ecdb1 tree445a6747399810552f3902297149b11f7aef2c00, exact main reread. Pages run52874419100 queued; .185 remains last verified public. Next workflow success, four changed public runtime/docs exact HTTP200/SHA256; actual fresh .186 Gale MAIN title unobstructed at1363×936, DOCK/CREW, Overview/E X and return guidance, local lift/return/landing and ordinary orbit native camera selector/zero saves as prior checkpoint. No other AI acknowledgement or website work.
