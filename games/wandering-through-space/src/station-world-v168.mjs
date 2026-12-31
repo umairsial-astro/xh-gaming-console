@@ -53,7 +53,12 @@ export function finishStationStep(w,before,dt,input){
   if(manual)recordMotion(f,f.position,f.position,dt,'manual');
   applyManualAngles(f,q,before);return;
  }
- if(f.lock&&!manual){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];applyManualAngles(f,q,before);return;}
+ // Confirmed arrival is a positional lock, not an attitude lock. A/D-only
+ // rotation at exactly zero game displacement must not revoke the already
+ // authorized survey or append a fictitious manual leg. Explicit translation,
+ // cruise, existing route cancellation and clearance handling stay unchanged.
+ const attitudeOnly=before.locked&&f.lock===f.target&&f.phase==='Station keeping'&&!f.route&&Number.isFinite(input.right)&&input.right!==0&&!input.forward&&!input.jump&&!input.down&&!input.sprint&&!q.cruiseHold&&delta.lengthSq()===0;
+ if(f.lock&&(!manual||attitudeOnly)){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];applyManualAngles(f,q,before);return;}
  if(delta.lengthSq()<1e-16&&!manual){applyManualAngles(f,q,before);return;}if(f.lock||f.route)release(f);
  const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>gameBodyCenter(f,id,now),hit=firstEncounter(start,next,BODIES,get);
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';const accepted=f.position.map((n,i)=>n-start[i]);

@@ -1328,3 +1328,7 @@ During the .197 actual Gale HiRISE walk, a legacy Backpack canister action succe
 #### 0.10.55.199 — adaptive stationary source detail
 
 Astra’s existing source exterior gains a further optional compatibility-render sample tier on capable large desktop Balanced viewports. Only after the original stationary 880px tier has held 24 consecutive measured sub-18.5ms frames and settled for at least 1.5 seconds can it promote to at most 1040 × 720; at a 1363 × 936 viewport this is 1040 × 714 (about 40% more raster samples than 880 × 604). Slow fine-tier frames restore the 880px tier and start a separate 12-second cooldown. The original stationary, moving, touch, GPU and other quality limits, geometry, maps, lighting, flight and saves are unchanged. This is conditional CPU sampling, not a promise of a particular speed or detail on every device.
+
+#### 0.10.55.200 — preserve a confirmed arrival while turning in place
+
+Astra's original A/D attitude-only rotation at a confirmed stationary body no longer incorrectly drops the existing positional lock or hides the eligible local survey. Only the exact zero-displacement, already-confirmed station-keeping case is retained; manual translation/thrust, cruise hold and manual interruption of an active route still release/cancel as before. Clearance holds are never converted into arrivals. This preserves the existing route history, survey authorization, original gameplay, source models and save format without creating a new arrival.
