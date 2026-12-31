@@ -1320,3 +1320,7 @@ A public .195 story start once experienced a transient native module import fail
 #### 0.10.55.197 — portable historical terrain cross-section
 
 The active historical Mars survey now exports the actual plotted source-mesh transect as a local CSV: sample number, selected observation IDs, distance and local east/south coordinates, absolute modeled areoid elevation and relief relative to A, DEM posting, displayed mesh stride, sample spacing, vertical datum, archival source link and uncertainty. Reversing the selected endpoints reverses sampling and its relative zero. Numerical precision is for plotting, not stated source accuracy. Archived or mismatched source pairs cannot export an invented profile. No mission ID, save data, new terrain request or world mutation.
+
+#### 0.10.55.198 — foreground survey ownership and finite canisters
+
+During the .197 actual Gale HiRISE walk, a legacy Backpack canister action successfully recorded a fictional sample at the parked story coordinate, not the displayed position. It remained counted on physical return. Separate historical survey chapters now show parked supplies read-only, hide original machinery controls, and reject retained callbacks while that foreground owner is active. Use the actual historical source scanner to log terrain observations; return to the original mission to collect fictional samples and use packed supplies. Existing original finite resources, sample positions, animation, archive workflow, scientific journal, and saves are unchanged.
