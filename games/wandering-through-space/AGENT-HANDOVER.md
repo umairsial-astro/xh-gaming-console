@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .209 optional honest optical observation LIVE verified.
-- Last heartbeat (UTC): 2026-12-31T14:30:30.214Z
+- Status: ACTIVE — Dot assessing ground manual turn responsiveness; .209 remains LIVE.
+- Last heartbeat (UTC): 2026-12-31T14:44:29.224Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T14:30:30.214Z
+- Lease expires: 2026-12-31T15:14:29.224Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1325,3 +1325,5 @@ Owner informed with playable link. Next: owner testing; prioritize actual feedba
 Owner informed with play link and optional optical feature. Next: owner testing; prioritize reported real defects, no cosmetic churn. Existing physical angular scale remains default and no automatic magnification in flight. Consider game exploration/science priorities after feedback, or controlled ground aircraft banking if genuinely needed. No external AI acknowledgment; website remains paused.
 
 - 2026-12-31T14:30:30.214Z | Dot scheduled coordination and additional live .209 QA, no product changes. Main remains exact 131a278386d3559a847673e2ad2124e318137204; no .210 candidate found. Fresh public desktop 1363×936 new game E/X then N Destination Jupiter, camera-only frame and optical inspect: actual 512×, 557,430,723 km / 0.88′, clearly resolved banded source textured disk and small nearby contacts. Exit then N Saturn camera-only and optical inspect: actual 512× at 1,525,654,235 km / 0.27′; resolved ringed disk intact. Both zero speed and zero flown, all vitals 100%, explicitly archival/illustrative texture. Exit then X original cockpit display chooser visible, no optics overlay; game console warning/error entries none. No new defects, no cosmetic churn and no separate website work; owner testing continues. Ready for handover, next task prioritize player feedback or genuinely identified gameplay defects.
+
+- 2026-12-31T14:44:29.224Z | Dot claims lease after verifying READY, main .209 131a278386d3559a847673e2ad2124e318137204 and no .210 candidate. Highest remaining owner flight-control priority: test and, only if justified, smooth local lifted manual turn onset/release; preserve real game heading, measured clearance, original pad/landing/crew and original orbital response. No real aerospace model. No source changes yet, candidate not created. Hold if quality or exact gameplay protection fails.
