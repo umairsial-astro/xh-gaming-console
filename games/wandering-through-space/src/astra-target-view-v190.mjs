@@ -126,6 +126,32 @@ export function stationExteriorOrbitAngles(world,root){
  return {yaw:angles.yaw,elevation:clampElevation(angles.elevation)};
 }
 function availableSamples(world){return world?._stationSkyViews?.get(world.activeScene?.())?.samples||[];}
+// On leaving a free-pilot cockpit, retain a resolvable celestial disk the
+// player is actually looking toward instead of restoring an unrelated old
+// chase bearing. This is a one-time camera offset; subsequent turns remain
+// ship-relative. Explicit orbit/target/course presets stay independent.
+export function preserveVisibleCockpitContact(world,epoch=Date.now()){
+ const f=world?.m?.astraNavigation,q=world?.m?.astraFlight,root=world?._astraPilotVisual?.root,cam=world?.camera;
+ if(world?.settings?.camera!=='first-person'||world._stationExteriorMode!=='chase'||world._stationExteriorTracking!==false||!q?.active||!f||f.route||!root||!cam||world.overlay||world.disposed||world.m.astraGroundChapter||world.planetSurface?.active||world.crewDeck?.active||world._astraDisplayFocus||!world.activeAstra?.()||!world._carrierView?.deck)return false;
+ const inverse=cam.getWorldQuaternion(new T.Quaternion()).invert(),tanY=Math.tan(cam.fov*Math.PI/360),tanX=tanY*cam.aspect;
+ // 1.5 milliradians has a resolvable projected diameter even on a typical
+ // mobile viewport. Never turn the camera to chase unresolved distant dots.
+ const candidates=availableSamples(world).filter(s=>!s.visualInside).map(s=>{
+  const radius=s.visualEquatorialRadiusKm||bodyRadius(s.id),look=selectedStationDirection(f,root,epoch,s.id);
+  if(!look||!radius||look.rangeKm<=radius)return null;
+  const ratio=radius/look.rangeKm;if(ratio<.0015)return null;
+  const d=look.direction.clone().applyQuaternion(inverse),depth=-d.z;
+  if(depth<=0||Math.abs(d.x/depth)>tanX*.7||Math.abs(d.y/depth)>tanY*.7)return null;
+  return {...look,id:s.id,ratio,offset:Math.hypot(d.x/depth/tanX,d.y/depth/tanY)};
+ }).filter(Boolean).sort((a,b)=>a.offset-b.offset||b.ratio-a.ratio||a.id.localeCompare(b.id));
+ const contact=candidates[0];if(!contact)return false;
+ // Match the real relative bearing in the native chase orientation, with
+ // the established hull clearance; no body-size, position or route edits.
+ const aim={};aimExterior(aim,contact,contact.id);
+ const local=orbitAngles(orbitVector(aim.cameraYaw,aim.cameraElevation).applyQuaternion(root.quaternion.clone().invert()));
+ q.cameraYaw=local.yaw;q.cameraElevation=clampElevation(local.elevation);world._stationCameraRelative=true;
+ return contact.id;
+}
 // Candidate set is the actual rendered sky contact list of this save, not
 // an invented fallback catalogue, proxy location or nearest-body route.
 function localContact(world,root,epoch,id,minRadius=MIN_AUTO_RADIUS){

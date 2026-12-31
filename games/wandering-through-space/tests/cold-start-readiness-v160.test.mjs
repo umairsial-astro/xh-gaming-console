@@ -36,7 +36,7 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.182');
  for(const name of ['noctis-reference-panel-v316.mjs','noctis-reference-profile-v316.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.182');
  assert.equal(imports['./src/mars-jezero-hirise-source-v296.mjs'],'./src/mars-jezero-hirise-source-v296.mjs?rev=0.10.55.155');
- for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-ctx-ground-sites-v289.mjs'?'?rev=0.10.55.166':name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.206':'?rev=0.10.55.157'));
+ for(const name of ['mars-ctx-ground-sites-v289.mjs','mars-olympus-ground-entry-v287.mjs','surface-world-mobile-controls-v149.mjs','mars-gale-hirise-source-v297.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-ctx-ground-sites-v289.mjs'?'?rev=0.10.55.166':name==='surface-world-mobile-controls-v149.mjs'?'?rev=0.10.55.207':'?rev=0.10.55.157'));
  for(const name of ['mars-argyre-ctx-source-v298.mjs','mars-utopia-ctx-source-v299.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.159');
  assert.equal(imports['./assets/mars-regional-128ppd/index.mjs'],'./assets/mars-regional-128ppd/index.mjs?rev=0.10.55.166');
  for(const name of ['astra-sleep-chamber-v153.mjs','astra-sleep-room-pbr-v292.mjs','carrier-art-dock-clearance-v141.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.158');
@@ -56,9 +56,9 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/field-guide-controls-v137.mjs'],'./src/field-guide-controls-v137.mjs?rev=0.10.55.181');
  assert.equal(imports['./src/field-guide-phobos-hirise-v315.mjs'],'./src/field-guide-phobos-hirise-v315.mjs?rev=0.10.55.180');
  assert.equal(imports['./src/render-stage-continuity-v124.mjs'],'./src/render-stage-continuity-v124.mjs?rev=0.10.55.205');
- for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.172');
+ for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name==='astra-terminal-v160.mjs'?'172':'207'));
  assert.equal(imports['./src/flight-plan-v166.mjs'],'./src/flight-plan-v166.mjs?rev=0.10.55.183');
- assert.equal(imports['./src/astra-bridge-console-v143.mjs'],'./src/astra-bridge-console-v143.mjs?rev=0.10.55.206');
+ assert.equal(imports['./src/astra-bridge-console-v143.mjs'],'./src/astra-bridge-console-v143.mjs?rev=0.10.55.207');
  assert.equal(imports['./src/astra-ground-chapter-v226.mjs'],'./src/astra-ground-chapter-v226.mjs?rev=0.10.55.206');
  assert.equal(imports['./src/navigation-v160.mjs'],'./src/navigation-v160.mjs?rev=0.10.55.179');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.205');

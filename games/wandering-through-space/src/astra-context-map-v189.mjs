@@ -36,7 +36,7 @@ export function stationMapContext(w,now=Date.now()){
  const regionText=kind==='galaxy'?(nearbyStarLayer?'Registered game hosts plus optional archive reference stars; not a mapped full Milky Way.':'Registered nearby systems only; not a mapped full Milky Way.'):kind==='stellar'?'2 AU game display neighborhood, not a measured system boundary.':'100,000 AU outer Oort reference is a game display boundary, not a measured edge.';
  const mars=BODIES.find(b=>b.id==='mars'),marsReference=kind==='solar'?marsStationMapPoint(mars,position,centerOf('mars'),marsGameMapEpoch(w.m,now)):null;
  const description=kind==='galaxy'?'Interstellar game position and registered nearby systems; independent celestial atlas is reference only.':label+' game chart uses actual simulated station position and the scene’s registered source centres; celestial atlas is separate.';
- return {kind,...(nearbyStarLayer?{nearbyStarLayer}:{}),marsReference,marsLinkCheck:marsReference&&w.overlay==='map'?validateAstraPointToLocal(w.m,now):null,smallBodyLayer,ross128Reference,teegardenReference,proximaReference,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel};
+ return {kind,...(nearbyStarLayer?{nearbyStarLayer}:{}),marsReference,marsLinkCheck:marsReference&&w.overlay==='map'?validateAstraPointToLocal(w.m,now):null,smallBodyLayer,ross128Reference,teegardenReference,proximaReference,label,localLabel:label,description,sourceText,regionText,position,origin,pos,points,range,unit,unitLabel,attitudeYaw:Number.isFinite(f.yaw)?f.yaw:null};
 }
 const fmt=n=>Number(n).toLocaleString('en',{maximumFractionDigits:4});
 export function stationMapDetail(model){
