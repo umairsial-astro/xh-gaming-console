@@ -79,6 +79,29 @@ for(const id of ['MAIN','DOCK','CREW']){
 }
 assert(selectAstraDisplay(w,''));assert.equal(w.camera.fov,74);if(!mobile){rotate('landscape-primary',...initialSize);w.stage.resize();w.cameraFrame(t,{});}
 
+// Actual source-native landed inspection picker. The original flight state
+// and ground park remain unchanged; all five camera positions are distinct.
+const picker=$('gale-hull-angle'),{galeOrbitClearanceM:clearance}=await import('../src/astra-gale-safe-orbit-v231.mjs');
+assert(picker.hidden&&picker.disabled);assert.equal(w.settings.camera,'first-person');
+const parked=()=>{const z=structuredClone(m);delete z.astraFlight.cameraYaw;delete z.astraFlight.cameraElevation;return z;};
+const parkedBefore=parked(),cameraBefore=[m.astraFlight.cameraYaw,m.astraFlight.cameraElevation];
+key('KeyX',true);key('KeyX',false);assert.equal(w.settings.camera,'third-person');assert(!picker.hidden&&!picker.disabled);
+assert.equal(picker.parentElement.id,mobile?'mobile-command-actions':'flight-telemetry');
+const positions=[];
+for(const id of ['forward-quarter','aft-quarter','port','starboard','overhead']){
+ picker.value=id;picker.fire('change');assert.equal(picker.value,id);assert.equal(surface.galeHullAngle(w),id);
+ assert(clearance(w.camera,rec,q)>=1.5);assert.deepEqual(parked(),parkedBefore);
+ const here=w.camera.position.clone();assert(positions.every(p=>p.distanceTo(here)>.005));positions.push(here);
+}
+assert.deepEqual(picker.children.map(o=>o.value),['','forward-quarter','aft-quarter','port','starboard','overhead']);
+const last=m.astraFlight.cameraYaw;picker.value='underside';picker.fire('change');assert.equal(m.astraFlight.cameraYaw,last);assert.equal(picker.value,'overhead');
+w.look(20,0);assert.equal(picker.value,'');assert.deepEqual(parked(),parkedBefore);
+key('KeyX',true);key('KeyX',false);assert(picker.hidden&&picker.disabled);
+const angle=m.astraFlight.cameraYaw;picker.value='port';picker.fire('change');assert.equal(m.astraFlight.cameraYaw,angle);assert(picker.hidden&&picker.disabled);
+// Restore the original angle for all prior warning/raster assertions.
+[m.astraFlight.cameraYaw,m.astraFlight.cameraElevation]=cameraBefore;w.cameraFrame(t,{});w.updateHUD();
+console.log('five actual native landed hull cameras, free drag, original mission/owner unchanged');
+
 // Real optional menu→ground pilot scene. Seed only this isolated fixture's
 // modeled local clock, not user settings/slots. Compare original source
 // materials and same-camera native normal/emergency/recovered frames.
@@ -130,7 +153,7 @@ const beforeMap=structuredClone(q);click('world-map');assert.equal(w.overlay,'ma
 hold('KeyS',2);assert.equal(q.liftM,10);assert(q.offsetXZ[0]>0);
 key('KeyE',true);key('KeyE',false);assert.equal(q.aligning,true);assert($('world-interact').disabled);assert.match($('interaction-text').textContent,/Aligning/);ticks(2);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.aligning,false);
 key('KeyX',true);key('KeyX',false);for(let i=0;i<100&&w.settings.camera!=='third-person';i++){await new Promise(r=>setTimeout(r,10));key('KeyX',true);key('KeyX',false);}
-assert.equal(w.settings.camera,'third-person');ticks(.2);assert.equal($('crash').dataset.groundInspection,'pilot');assert(!$('flight-telemetry').hidden);assert.match(notices.at(-1),/measured Gale local inspection/);assert(!/Deep-space/.test(notices.at(-1)));assert.equal(rec.root.parent,w.activeScene());const art=w._astraPilotVisual.root.getObjectByName('Astra source-fit retracting landing visual');assert(art);assert.equal(art.visible,false);console.log('X exterior',w.activeScene().children.map(o=>o.name));
+assert.equal(w.settings.camera,'third-person');ticks(.2);assert.equal($('crash').dataset.groundInspection,'pilot');assert(!$('flight-telemetry').hidden);assert.match(notices.at(-1),/measured Gale local inspection/);assert(!/Deep-space/.test(notices.at(-1)));assert.equal(rec.root.parent,w.activeScene());const art=w._astraPilotVisual.root.getObjectByName('Astra source-fit retracting landing visual');assert(art);assert.equal(art.visible,false);assert(picker.hidden&&picker.disabled);const airborneAngle=m.astraFlight.cameraYaw;picker.value='port';picker.fire('change');assert.equal(m.astraFlight.cameraYaw,airborneAngle);console.log('X exterior',w.activeScene().children.map(o=>o.name));
 const {SoftwareRaster}=await import('../src/software-raster-source-occlusion-v149.mjs');const {writeFileSync}=await import('node:fs');const raster=new SoftwareRaster();
 const draw=label=>{const width=480,height=330,data=new Uint8ClampedArray(width*height*4);w.activeScene().updateMatrixWorld(true);w.camera.updateMatrixWorld(true);const stats=raster.draw(w.activeScene(),w.camera,{data,width,height},width,height);assert(stats.triangles>0||stats.drawn>0||data.some(v=>v>30));if(process.env.WTS_GROUND_PREVIEW==='1'){const rgb=Buffer.alloc(width*height*3);for(let i=0;i<width*height;i++)rgb.set(data.subarray(4*i,4*i+3),3*i);writeFileSync(new URL('../'+label+'.ppm',import.meta.url),Buffer.concat([Buffer.from('P6\n'+width+' '+height+'\n255\n'),rgb]));}console.log('actual native raster',label,stats);return data;};const airborne=draw('lifted');
 // Native runtime accepted manual controls, not a seeded displacement.
@@ -146,8 +169,8 @@ const v=rec.presentation;assert(updateAstraGaleVisualShadow(rec,w._astraPilotVis
 const far=draw('far-250m');assert.notDeepEqual(far,airborne);rec.visualShadow.mesh.visible=false;const farNoShadow=draw('far-250m-no-shadow');rec.visualShadow.mesh.visible=true;assert.notDeepEqual(far,farNoShadow);const pauseFar=structuredClone(q);click('world-map');assert.match($('map-subtitle').textContent,/250 M FLIGHT RADIUS/);ticks(.5);assert.deepEqual(q,pauseFar);click('map-close');
 direct({right:1},269);direct({jump:true},2499);direct({right:-1},269);assert(Math.hypot(...q.offsetXZ)<1);assert(Math.abs(q.heading)<.18);w.use();assert(q.aligning);direct({},180);assert.deepEqual(q.offsetXZ,[0,0]);assert.equal(q.heading,0);assert.equal(q.liftM,10);console.log('ACTUAL expanded 250m return controls, pause and frame ms',performance.now()-start);
 const beforeView=structuredClone(q);click('mobile-view-control');assert.equal(w.settings.camera,'first-person');assert.deepEqual(q,beforeView);click('mobile-view-control');assert.equal(w.settings.camera,'third-person');assert.deepEqual(q,beforeView);
-hold('KeyS',4);assert.equal(q.liftM,0);assert.equal(q.mode,'landed');assert.equal(q.pads,1);assert.equal(art.visible,true);assert(rec.visualShadow?.mesh.visible&&rec.visualShadow.source===w._astraPilotVisual.root);const landed=draw('landed');assert.notDeepEqual(landed,airborne);
-key('KeyE',true);key('KeyE',false);assert.equal(m.vehicleControl.owner,'astra-walk');assert.equal($('crash').dataset.groundInspection,'walk');assert($('flight-telemetry').hidden);assert.equal($('mobile-view-control').parentElement,mobile?$('mobile-command-rail'):$('world-map').parentElement);
+hold('KeyS',4);assert.equal(q.liftM,0);assert.equal(q.mode,'landed');assert.equal(q.pads,1);assert.equal(art.visible,true);assert(!picker.hidden&&!picker.disabled);assert(rec.visualShadow?.mesh.visible&&rec.visualShadow.source===w._astraPilotVisual.root);const landed=draw('landed');assert.notDeepEqual(landed,airborne);
+key('KeyE',true);key('KeyE',false);assert.equal(m.vehicleControl.owner,'astra-walk');assert.equal($('crash').dataset.groundInspection,'walk');assert($('flight-telemetry').hidden);assert(picker.hidden&&picker.disabled);assert.equal($('mobile-view-control').parentElement,mobile?$('mobile-command-rail'):$('world-map').parentElement);
 // Ordinary held source walk input after leaving the pilot seat.
 const walkBefore=[m.carrierVisit.x,m.carrierVisit.z];hold('KeyS',.5);assert(Math.hypot(m.carrierVisit.x-walkBefore[0],m.carrierVisit.z-walkBefore[1])>.01);assert.equal(m.vehicleControl.owner,'astra-walk');
 // Separately seed the exact verified source rear port aisle (not a claimed

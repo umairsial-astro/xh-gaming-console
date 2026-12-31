@@ -47,3 +47,18 @@
 @media(orientation:landscape) and (max-height:330px){
  html[data-mobile-landscape="true"] #crash[data-ground-inspection="walk"] #world-hud #world-interact:not([hidden]){top:35%}
 }
+
+/* Landed exterior-only camera picker, moved by the existing native mobile
+   command rail. The same select remains keyboard and touch accessible. */
+#crash[data-ground-inspection] #world-hud #gale-hull-angle[hidden]{display:none!important}
+#crash[data-ground-inspection="pilot"] #world-hud #gale-hull-angle:not([hidden]){
+ grid-column:1/-1;width:100%;min-height:40px;min-width:0;pointer-events:auto;
+ box-sizing:border-box;padding:6px 8px;color:#f2f3f4;background:#202529;
+ border:1px solid #a7abad80;border-radius:5px;font:650 11px system-ui,sans-serif;touch-action:manipulation
+}
+#crash[data-ground-inspection] #world-hud #gale-hull-angle:focus-visible{outline:2px solid #ebc28a;outline-offset:1px}
+@media(orientation:landscape) and (max-height:540px){
+ html[data-mobile-landscape=true] #crash[data-ground-inspection="pilot"] #world-hud #mobile-command-rail #gale-hull-angle:not([hidden]){
+  flex:1 1 94px;min-width:82px;max-width:116px;width:auto;min-height:44px;font-size:10px;padding:3px
+ }
+}
