@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .186 qualified, deployed and verified live.
-- Last heartbeat (UTC): 2026-12-31T01:01:03.987Z
+- Status: ACTIVE — Dot inspecting actual Astra gameplay/source rendering for the next candidate.
+- Last heartbeat (UTC): 2026-12-31T01:13:11.011Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:01:03.987Z
+- Lease expires: 2026-12-31T01:43:11.011Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -972,3 +972,6 @@ No external AI acknowledgement; no unrelated site work.
 - 2026-12-31T01:01:03.987Z | Dot .186 LIVE READY_FOR_HANDOVER.
 - Current exact owner-standing-authorized .186 LIVE main `bb819a4418c6d8dae4687582ddee9187718ecdb1` tree445a6747399810552f3902297149b11f7aef2c00, all649 registered native/QA files1282/1282 no fail/cancel/skip/todo, Pages52874419100 success, four public runtime/docs HTTP200 exact SHA256 vs raw commit. Actual public1363×936 .186 menu0 saves → Mars daylight E→MAIN now visibly entire GALE / LOCAL GAME FRAME heading plus all four numeric/status lines clear of the original upper-left HUD (prior .185 heading clipped). DOCK actual GALE / REAR ACCESS, SECURED, RAMP0% HATCH CLOSED, LIFT INTERLOCK CLEAR, SURVEYOR DOCKED all visible; CREW full GALE / AUTHORITY MANUAL, crew/O2 100%, W/S A/D and W LIFT/E EXIT. Overview→X actual local W3.6s Space2.5s D1.2s gives lift15.87m X15.20m Z0 heading−48.8°, Pad right131°; X→MAIN fully visible heading and matching airborne values, CREW actual Pad right131°. X D3.22s heading−179.8° Pad ahead, Space2.4s actual0.60m X0.60 Z0.05, Heading turn either180°. A4.4s heading−4.0° alignment available, E native alignment ready, S6s landed0.00m X/Z/HDG0 pads100%, original source hull/marker rings/measured Gale shadow, all life support100%. X Overview E restores same bridge X11.20/Z−1.73; pause/reload0 saved slots. Fresh ordinary orbit E→MAIN unchanged large physical chart, MARS ETA0s FLOWN0KM/0KM/S NO ACTIVE COURSE, X original source hull/steady lights and textured Mars, 0km/s energy/vitals100%, pause/reload .186 menu0 saves. 52 unrelated extension entries, no captured game-source warning/error. Native desktop+mobile projection, not actual physical handset benchmark; no settings/save edits. [Play .186](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.186&check=0058).
 Next inspect latest main/candidates and prioritize actual high-value source-based Astra hull/lighting/performance or real gameplay issues; the local cockpit title is now resolved. No external AI reply or unrelated site work.
+
+
+- 2026-12-31T01:13:11.011Z | Dot claim, .186 exact main bb819a4418c6d8dae4687582ddee9187718ecdb1 verified live. Inspect authentic Astra sources and actual ground/exterior rendering for a high-value verified issue; no candidate yet, preserve assets and mechanics. No competing writes or website work.
