@@ -5,20 +5,24 @@ export function groundMapProjection(canvas,q){const w=canvas?.width,h=canvas?.he
 export function drawAstraGroundMap(canvas,rec,q,spec=null){
  if(!canvas||!rec?.field?.measuredSourceValidated||!q)return false;
  const c=canvas.getContext?.('2d');if(!c)return false;const w=canvas.width,h=canvas.height;if(!w||!h)return false;
- const {walking,R,D,left,top,k}=groundMapProjection(canvas,q);
+ const {walking,R,D,left,top,k}=groundMapProjection(canvas,q),px=rec.park?.x||0,pz=rec.park?.z||0;
  let cache=terrainCache.get(canvas);
- if(!cache||cache.w!==w||cache.h!==h||cache.field!==rec.field||cache.R!==R){
+ if(!cache||cache.w!==w||cache.h!==h||cache.field!==rec.field||cache.R!==R||cache.px!==px||cache.pz!==pz){
   const raster=globalThis.document?.createElement?.('canvas');if(!raster)return false;raster.width=D;raster.height=D;const r=raster.getContext?.('2d');if(!r)return false;
   const n=walking?48:32,kk=D/n,heights=[];let lo=Infinity,hi=-Infinity;
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const y=rec.field.heightAt(-R+2*R*(i+.5)/n,-R+2*R*(j+.5)/n);heights.push(y);if(Number.isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y);}}
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const y=rec.field.heightAt(px-R+2*R*(i+.5)/n,pz-R+2*R*(j+.5)/n);heights.push(y);if(Number.isFinite(y)){lo=Math.min(lo,y);hi=Math.max(hi,y);}}
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){const y=heights[j*n+i],v=Number.isFinite(y)?Math.round(75+Math.max(0,Math.min(1,walking?(y-lo)/Math.max(.001,hi-lo):(y+4)/11))*80):35;r.fillStyle='rgb('+v+','+Math.round(v*.75)+','+Math.round(v*.56)+')';r.fillRect(i*kk,j*kk,Math.ceil(kk),Math.ceil(kk));}
-  cache={w,h,R,field:rec.field,raster};terrainCache.set(canvas,cache);
+  cache={w,h,R,px,pz,field:rec.field,raster};terrainCache.set(canvas,cache);
  }
  c.clearRect(0,0,w,h);c.fillStyle='#11161b';c.fillRect(0,0,w,h);c.drawImage(cache.raster,left,top,D,D);
  const sx=x=>left+k*(x+R),sz=z=>top+k*(z+R);
- c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(0),sz(0),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
+ c.strokeStyle='#ede5c1';c.lineWidth=1;c.strokeRect?.(left,top,D,D);c.beginPath();c.arc(sx(walking?0:-px),sz(walking?0:-pz),k*(walking?65:GROUND_CHAPTER.maxOffsetM),0,Math.PI*2);c.stroke();
  if(walking&&spec&&[spec.upperX,spec.lowerX,spec.centerZ].every(Number.isFinite)){c.strokeStyle='#e6bf78';c.beginPath();c.moveTo(sx(spec.upperX),sz(spec.centerZ));c.lineTo(sx(spec.lowerX),sz(spec.centerZ));c.stroke();}
  c.fillStyle='#e6bf78';c.fillRect(sx(0)-3,sz(0)-3,6,6);
+ // Keep the original launch pad visibly identifiable after a new validated
+ // park. Current pad remains chart-local zero; terrain is sampled at actual
+ // absolute source coordinates, never at the prior origin.
+ if(px||pz){const ox=sx(-px),oz=sz(-pz);if(ox>=left&&ox<=left+D&&oz>=top&&oz<=top+D){c.strokeStyle='#e6bf78';c.lineWidth=1;c.strokeRect?.(ox-4,oz-4,8,8);if(D>=120&&c.fillText){c.fillStyle='#e6bf78';c.font='10px sans-serif';c.fillText('Original pad',ox+6,oz-6);}}}
  // Pilot symbol retains the exact pad centre. An outline stays visible when
  // the craft is parked on it or within the final local alignment radius.
  if(!walking){c.strokeStyle='#e6bf78';c.lineWidth=2;c.beginPath();c.arc(sx(0),sz(0),9,0,Math.PI*2);c.stroke();}

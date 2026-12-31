@@ -8,22 +8,36 @@ import {marsSolarAt} from './mars-solar-context-v147.mjs';
 import {marsOptics} from './weather-art-mars-v135.mjs';
 import {updateCatalogueSky,releaseCatalogueSky} from './catalogue-night-sky-v148.mjs';
 const CONTACTS=[[-22.5,-8.2],[-22.5,8.2],[23.5,-7.2],[23.5,7.2]];
-// Fixed measured source footprint only, conservative 55m local box; no flat terrain.
-export function sampleAstraGalePark(field,localMesh,{x=0,z=0,yaw=0}={}){
- if(!field?.measuredSourceValidated||x!==0||z!==0||yaw!==0||!localMesh?.geometry?.attributes?.position)return null;
+// Measured native landing support. Preserve the original fixed pose exactly; other poses require a conservative footprint across actual displayed source triangles.
+export function sampleAstraGalePark(field,localMesh,{x=0,z=0,yaw=0,contextMesh=null}={}){
+ if(!field?.measuredSourceValidated||!Number.isFinite(x+z)||Math.hypot(x,z)>250+1e-8||yaw!==0||!localMesh?.geometry?.attributes?.position)return null;
  const p=localMesh.geometry.attributes.position;let max=-Infinity,vertices=0;
- for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))<=55&&Math.abs(p.getZ(i))<=55){max=Math.max(max,p.getY(i));vertices++;}
+ const original=x===0&&z===0;
+ if(original){for(let i=0;i<p.count;i++)if(Math.abs(p.getX(i))<=55&&Math.abs(p.getZ(i))<=55){max=Math.max(max,p.getY(i));vertices++;}}
+ else{
+  // Every triangle whose X/Z bounds intersect the game footprint supplies
+  // a conservative upper bound, even if none of its vertices is inside.
+  // Distant visual-only relief cannot authorize support.
+  for(const [u,v]of [[-55,-55],[-55,55],[55,-55],[55,55],[0,0]])if(!Number.isFinite(field.heightAt(x+u,z+v)))return null;
+  const meshes=[localMesh,...(field.contextCollision&&contextMesh?.userData?.sourcePlayableContext===true?[contextMesh]:[])];
+  const b=field.localBounds||field.bounds,localOnly=b&&x-55>=b.min.x&&x+55<=b.max.x&&z-55>=b.min.z&&z+55<=b.max.z;
+  if(!localOnly&&meshes.length!==2)return null;
+  for(const mesh of meshes){
+   const g=mesh.geometry,a=g.attributes.position,ix=g.index;if(!ix)return null;
+   for(let i=0;i<ix.count;i+=3){const A=ix.getX(i),B=ix.getX(i+1),C=ix.getX(i+2),xx=[a.getX(A),a.getX(B),a.getX(C)],zz=[a.getZ(A),a.getZ(B),a.getZ(C)];if(Math.max(...xx)<x-55||Math.min(...xx)>x+55||Math.max(...zz)<z-55||Math.min(...zz)>z+55)continue;max=Math.max(max,a.getY(A),a.getY(B),a.getY(C));vertices+=3;}
+  }
+ }
  if(!vertices||!Number.isFinite(max))return null;
  const y=Math.ceil((max+5.5)*4)/4,contacts=[];
  for(const [px,pz] of CONTACTS){
-  const h=field.heightAt(px,pz),dx=(field.heightAt(px+1,pz)-field.heightAt(px-1,pz))*.5,dz=(field.heightAt(px,pz+1)-field.heightAt(px,pz-1))*.5;
+  const wx=x+px,wz=z+pz,h=field.heightAt(wx,wz),dx=(field.heightAt(wx+1,wz)-field.heightAt(wx-1,wz))*.5,dz=(field.heightAt(wx,wz+1)-field.heightAt(wx,wz-1))*.5;
   if(!Number.isFinite(h+dx+dz)||h-y< -11.5||h-y> -5.5||Math.hypot(dx,dz)>.13)return null;
-  let maxResidualM=0,maxPositiveResidualM=0;const residual=d=>{maxResidualM=Math.max(maxResidualM,Math.abs(d));maxPositiveResidualM=Math.max(maxPositiveResidualM,d);};for(let j=0;j<64;j++){const a=j*Math.PI/32,u=1.05*Math.cos(a),v=1.05*Math.sin(a),d=field.heightAt(px+u,pz+v)-h-dx*u-dz*v;if(!Number.isFinite(d))return null;residual(d);}for(let i=0;i<p.count;i++){const u=p.getX(i)-px,v=p.getZ(i)-pz;if(Math.hypot(u,v)<=1.05)residual(p.getY(i)-h-dx*u-dz*v);}
+  let maxResidualM=0,maxPositiveResidualM=0;const residual=d=>{maxResidualM=Math.max(maxResidualM,Math.abs(d));maxPositiveResidualM=Math.max(maxPositiveResidualM,d);};for(let j=0;j<64;j++){const a=j*Math.PI/32,u=1.05*Math.cos(a),v=1.05*Math.sin(a),d=field.heightAt(wx+u,wz+v)-h-dx*u-dz*v;if(!Number.isFinite(d))return null;residual(d);}for(const a of [p,...(!original&&contextMesh?.userData?.sourcePlayableContext===true?[contextMesh.geometry.attributes.position]:[])])for(let i=0;i<a.count;i++){const u=a.getX(i)-wx,v=a.getZ(i)-wz;if(Math.hypot(u,v)<=1.05)residual(a.getY(i)-h-dx*u-dz*v);}
   if(maxResidualM>.05)return null;
   const normal=new T.Vector3(-dx,1,-dz).normalize().toArray();contacts.push({x:px,z:pz,y:h-y+maxPositiveResidualM,normal,maxResidualM,maxPositiveResidualM,centerGroundM:h});
  }
- const geo=field.geoAt(0,0);if(!geo)return null;
- return {x,y,z,yaw,geo,contacts,sourceVertices:vertices,terrainMaximumM:max,minimumBellyClearanceM:y-3.18-max,sourceLabel:field.sourceLabel};
+ const geo=field.geoAt(x,z);if(!geo)return null;
+ return {x,y,z,yaw,geo,contacts,landingPoseKey:[x,z,y,yaw].join('/'),sourceVertices:vertices,terrainMaximumM:max,minimumBellyClearanceM:y-3.18-max,sourceLabel:field.sourceLabel};
 }
 function makeSky(){
  const m=new T.ShaderMaterial({side:T.BackSide,depthWrite:false,depthTest:true,toneMapped:false,uniforms:{zenith:{value:new T.Color()},horizon:{value:new T.Color()},ground:{value:new T.Color()},sunDir:{value:new T.Vector3(0,1,0)},day:{value:1},pressure:{value:1},twilight:{value:0}},vertexShader:`varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec3 d;uniform vec3 zenith,horizon,ground,sunDir;uniform float day,pressure,twilight;void main(){vec3 v=normalize(d);vec3 c=v.y>=0.?mix(horizon,zenith,pow(v.y,.34)):mix(horizon,ground,min(1.,-v.y*3.));float a=max(0.,dot(v,sunDir));c+=vec3(1.,.69,.39)*pow(a,82.)*day*.15*pressure+vec3(.13,.27,.52)*pow(a,28.)*.60*twilight*pressure;float disc=smoothstep(.999994,.999997,a)*day;c+=vec3(1.,.88,.65)*disc*2.5;gl_FragColor=vec4(c,1.);
