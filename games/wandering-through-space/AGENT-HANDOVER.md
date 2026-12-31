@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating substantive original gameplay and visual quality.
-- Last heartbeat (UTC): 2026-12-31T02:13:37.908Z
+- Status: ACTIVE — .189 isolated genuine Gale terrain profile candidate in cumulative qualification.
+- Last heartbeat (UTC): 2026-12-31T02:18:11.345Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T02:43:37.908Z
+- Lease expires: 2026-12-31T02:48:11.345Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1013,3 +1013,6 @@ Next prioritize substantive original gameplay or visual quality based on actual 
 
 
 - 2026-12-31T02:13:37.908Z | Dot claim, latest verified .188 main09174754731a379ff5f812075e82f87389135c21, no .189 candidates. Inspect actual current Astra and original exploration route/source assets for substantive player-facing quality or gameplay improvement. No competing changes or website work.
+
+
+- 2026-12-31T02:18:11.345Z | Dot .189: added optional pad-to-existing-reference historical terrain profile to the actual Astra local chart. Genuine loaded MSL Gale merged v3 field only; existing registered field, valid park0, valid marker, exact mesh heights, conservative stride (actual local 2/4m, context max radial/tangential bound), 32 max segments, short references endpoint only. Model elevation relative to pad ground, location approx100m; no live measurement, navigable route/landing, new field, data, geometry, gameplay or save writes. Source original NASA/USGS DEM GeoTIFF linked, profile cache keyed existing field and current marker. Local sample X80/Z−40 native software23 pts at4.0656m Δ+1.1108m, high33pts2.795m Δ+1.0701; context230/−12 software6pts46.0626m Δ−3.3532m, high11pts23.0313m Δ−3.6752m. Actual native exact sample/coordinate parity and cyan/gold rendered chart, pointer/form, crew and pilot marker separation, atlas/back/clear, original saved slots, mobile and desktop focused 13/13 across reruns (first chart pixel check detected too thin baseline, actual gold line thickened to2px; new exact focus pass). Exact isolated branch wts-055189-gale-reference-profile commit063ebd7a8aae96eef997ab1937067bb906312d12 tree5cc403216079e439935220519e423750f89ca9c2 parent .18809174754731a379ff5f812075e82f87389135c21, 8 game-only files incl6 public runtime/docs, clean tracked. Fresh full 651 registered files expected1285 tests underway. Next exact cumulative pass & scoped comparison, conditional release only if qualified, Pages and exact six public docs/runtime README BUILD_PLAN index src/astra-ground-marker-v230.mjs src/gale-reference-profile-v322.mjs styles-gale-source-profile-v322.css, actual public .189 local/expanded/short profile chart and clear, original marker and atlas, actual lift/movement and landed reset/bridge, ordinary orbital original gameplay and zero saves. .188 remains last live. No other AI acknowledgement or site work.
