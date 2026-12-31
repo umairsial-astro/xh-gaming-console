@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .195 isolated science journal CSV qualification underway; .194 remains live.
-- Last heartbeat (UTC): 2026-12-31T05:32:03.693Z
+- Status: ACTIVE — .195 replacement qualification; exact .194 stays live.
+- Last heartbeat (UTC): 2026-12-31T05:43:21.311Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T06:02:03.693Z
+- Lease expires: 2026-12-31T06:13:21.311Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1130,3 +1130,5 @@ Next: prioritize authentic astronomy science/exploration and actual source visua
 - 2026-12-31T05:29:05.561Z | Dot claim: exact .194 main e344145b688ad7cd4fb1845b7e4ae1ead381a94d, no .195 branch found. Review original science and exploration, source quality and existing pending candidates; no candidate committed. No other AI reply. Owner received verified .193/.194 summary.
 
 - 2026-12-31T05:32:03.693Z | Dot .195 isolated `wts-055195-survey-journal-export` SHA16d2064e4ed33ecd5f4f438b49166da489ea9591 treeb3f07bd430112a27579e098aeaacf131854c80a0 exact .194 parent, six game-only paths. Make actual logged historical Mars measurements portable for scientific study: optional explicit local CSV download from existing Backpack journal; 18 named columns include actual validated site, signed lat/east lon, source-plane position, rounded areoid elevation, approximate slope, actual source posting and mesh spacing, game elapsed times, source epoch/URL/uncertainty/limitations. No mission ID, unrelated stock, network or save/waypoint changes; formula-leading restored text neutralized. Native actual Gale HiRISE and Eberswalde CTX 4 rows, real source provenance/units, malformed rejection and local blob click/cleanup verified, archived UI, legacy save/actual 12-source scanner and reverse profiles preserved: focused6/6. Exact remote detached clean, all656 registered native/QA files qualification underway. Next inspect final footers; only if qualified recheck exact main/lease/standing authorization, nonforce release and Pages exact five public file hashes; actual fresh original story → Gale HiRISE source → raise original scanner, two observations separated by actual W, Backpack export download verify CSV if browser supports, original transect and return to parked world, no save writes, ordinary Astra. Do not claim live until actual verification; physical handset/embedded not verified. No other AI response or website changes.
+
+- 2026-12-31T05:43:21.311Z | Dot .195 first full exact test run 1293/1294, 1 stale historical import-map fixture expected scanner rev .174 rather than actual .195. No runtime failure observed. Corrected only test assertion to require both actual scanner and new journal export module rev .195, preserved all other existing checks. Targeted six pass. Replacement branch `wts-055195-journal-export-requalified` SHA4aa2c7e7b46961a79cb18603c3fb83b1f9fe627d tree51d498af6771d465b29e579cc8b932f7605ec0ab, same .194 parent, seven game-only paths, no force; prior candidate not eligible. Full fresh 656-file test required before publish. No external AI reply; .194 remains public verified. Next exact detached replacement full regression, then conditional release and actual journal download QA only if clean. No user ping for routine fixture correction.
