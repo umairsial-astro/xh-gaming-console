@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating confirmed exterior-view readiness UX and original asset safety.
-- Last heartbeat (UTC): 2026-12-31T02:42:51.092Z
+- Status: ACTIVE — .190 exact isolated explicit exterior-view intent candidate under cumulative qualification.
+- Last heartbeat (UTC): 2026-12-31T02:47:31.855Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T03:12:51.092Z
+- Lease expires: 2026-12-31T03:17:31.855Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1032,3 +1032,6 @@ Next identify substantive gameplay or source visual quality improvement. .189 ac
 
 
 - 2026-12-31T02:42:51.092Z | Dot claim from verified .189 main063ebd7a8aae96eef997ab1937067bb906312d12, no .190 candidates. Repeated actual public first X on ordinary Astra can only load original hovercar, then requires second X despite explicit view request. Investigate safe source-readiness/intent completion with original hull, pause/overlay/owner/settings and save guards. No competing changes or website work.
+
+
+- 2026-12-31T02:47:31.855Z | Dot .190: actual prior .188/.189 ordinary fresh orbit first X repeatedly required second X after original hovercar source became available. Preserve original atomic low-level camera/garage/E/navigation/room gate and lazy source; only explicit user X/VIEW in ordinary seated pilot mode stores one cancellable in-memory intent, waits for actual native hovercar with triangle metadata attached to same deck, then uses original camera switch. Second X cancels; re-request deduplicates load; pause/release/overlay/hidden/owner/E/look/focus/scene/mission/settings/disposal and failed load cannot switch stale intent. Warm views and landed Gale unchanged. Genuine native original39,389-triangle hovercar texture/geometry identity, one request/one switch/zero release or mission mutation; explicit cancel, pause, overlay, hidden, replaced view/mission, lost owner, disposal, focus, rejected source all retain cockpit. Actual complete native top touch fixture844×390 and667×375 held original textures, first X queued, second canceled, third shared same pending load, ready completed without fourth action; checked exact state except original camera yaw/elevation and world-pose readout epoch (these are intentionally updated by prior camera presentation). Actual original active orbit/nav and crew/garage gates preserved, native original route and user save bytes unchanged. Focus first21/21 and final targeted12/12 (plus actual844 fixture), all pass; first actual assertion included presentation fields, corrected comparison of exact original state minus only documented camera yaw/elevation and readout epoch. Exact branch wts-055190-exterior-view-intent commit69e9cc6d05ed801464d1cc43127a2ea5cf9b30b1 tree4d2416a2aab8f1e37e80fba3737042201dc8a6d8 parent .189063ebd7a8aae96eef997ab1937067bb906312d12, clean detached, 10 game-only paths/4 public runtime/docs, fresh cumulative651 files expected1286 tests. .189 remains last verified public. Next all tests, exact compare and conditional release only if qualified; Pages four public runtime/docs bytes and actual fresh ordinary E MAIN X single click while hovercar deferred (do not press again until observed success or concrete failure), verify correct exterior original craft, X back, ordinary map/flight and actual Gale profile/landing unchanged, zero saves. No other AI acknowledgement or website work.
