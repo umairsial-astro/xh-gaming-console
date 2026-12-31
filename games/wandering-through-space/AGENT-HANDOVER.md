@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .200 original arrival/turn and survey progression verified live.
-- Last heartbeat (UTC): 2026-12-31T08:46:02.779Z
+- Status: ACTIVE — Dot inspecting actual source-grounded survey progression for .201.
+- Last heartbeat (UTC): 2026-12-31T08:58:26.795Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T08:46:02.779Z
+- Lease expires: 2026-12-31T09:28:26.795Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1210,3 +1210,5 @@ Next: prioritize evidence-driven substantial playable progression; actual source
 - 2026-12-31T08:46:02.779Z | Dot .200 LIVE READY_FOR_HANDOVER.
 - Current exact .200 LIVE main `79d339e1b4f99f5074e92f6dbd293698643584a3` tree `959ae7175e0840952c9c591f65c660f8601c21f2`, branch `wts-055200-station-keeping-attitude`, all658 native/QA files1300/1300 no fail/cancel/skip/todo, Pages52933449783 success, four public changed runtime/docs HTTP200 SHA256 exact raw main. Reproduced .199 real D1.1s turning bank22.95°, exact stationary position and speed0, yet arrival lost and Deploy Mars hidden; native pre-fix reproduced null lock. Correct only valid same-target confirmed station keeping while A/D-only exact zero displacement, retain route history/offset and actual heading; explicit translation, active-route interruption, clearance hold, cruise and save/owner unchanged. Actual .200 1363×936 fresh native Astra bridge E X one automatic exterior, Mars 12,880.1km speed0 station keeping. D1.1s actual bank23.11°, position triple exact unchanged, 0km/s and station keeping persisted, red/green lights and real Mars. N actual pilot console Station keeping confirmed, Deploy Mars enabled, progress1, ETA0/no active course/flown0, actual deployment loaded NASA/USGS Gale representative terrain with source limits. Initial scanner locator did not exist for coarse regional survey (not required; this is not the separate HiRISE scanner chapter); actual surface W6s reached4.5998°S/137.4000°E beacon11m and Return disabled; S6s returned4.6000°S/137.4000°E, E physically returned Astra to exact original triple, speed0, station keeping, vitals100%. Space2.2s actual manual flight 0.403km flown,0.1339km/s in HUD, physical position changed; N now correct Manual station flight, Deploy hidden/disabled, progress0. Back/X/Main navigation actual source cockpit reads new game position and decelerating speed0.008km/s. Pause/reload zero saves; 19 warn/error captures none from game source URL. No physical handset/embedded site claim. [Play .200](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.200&check=0844).
 Next: continue evidence-driven actual playable progression/authentic source art. One noteworthy observation: coarse NASA/USGS Gale representative terrain used here lacks separate source scanner by design; compare existing registered source availability and technical caveats before considering meaningful science interaction. Do not imply coarse source is HiRISE or fabricate measurements. No other AI acknowledgement, website remains paused.
+
+- 2026-12-31T08:58:26.795Z | Dot claim; exact .200 main 79d339e1b4f99f5074e92f6dbd293698643584a3, no .201 branch. Investigate actual coarse source terrain and meaningful honest gameplay progression with original assets/controls preserved. No other AI acknowledgement; website paused.
