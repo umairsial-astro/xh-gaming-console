@@ -212,6 +212,58 @@ export function reframeStationExteriorContact(world,epoch=Date.now()){
  const contact=exteriorReframeContact(world,epoch);if(!contact)return null;
  return faceStationTarget(world,epoch,contact.id);
 }
+// Deliberate camera-only optical observation: magnify by reducing actual
+// field of view, never by changing source sizes, positions or game motion.
+// Only a stationary exterior pilot can open this instrument. Movement,
+// other view actions or leaving the pilot session restore the normal ship.
+const opticsStopped=(a,max)=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.hypot(...a)<=max;
+function opticalAllowed(w,input={}) {
+ const q=w?.m?.astraFlight,f=w?.m?.astraNavigation;
+ return !!(w?.settings?.camera==='third-person'&&canStationInspection(w)&&!w.overlay&&q?.active&&f&&!f.route&&!q.cruiseHold&&!q.boost&&
+  opticsStopped(f.velocity,1e-5)&&opticsStopped(q.velocityGameMps,.02)&&Math.abs(q.yawRate||0)<=.002&&Math.abs(q.bank||0)<=.003&&
+  !input.forward&&!input.right&&!input.strafe&&!input.jump&&!input.down&&!input.sprint);
+}
+function opticalTarget(w,epoch) {
+ const f=w.m.astraNavigation,root=w._astraPilotVisual.root,id=w._stationViewTarget||w._stationLocalViewId||f.target;
+ const target=availableSamples(w).find(s=>s.id===id&&!s.visualInside&&!s.inside);
+ const look=target&&selectedStationDirection(f,root,epoch,id),radius=target?.visualEquatorialRadiusKm||bodyRadius(id);
+ if(!look||!radius||look.rangeKm<=radius)return null;
+ return {id,rangeKm:look.rangeKm,radius};
+}
+export function canStationOpticalView(w){return opticalAllowed(w)&&!!opticalTarget(w,Date.now());}
+export function clearStationOpticalView(w){
+ if(!w?._stationOptics)return false;
+ delete w._stationOptics;
+ if(w.stage?.host?.dataset)delete w.stage.host.dataset.stationOpticalZoom;
+ return true;
+}
+export function toggleStationOpticalView(w,epoch=Date.now()){
+ if(w?._stationOptics){clearStationOpticalView(w);return {closed:true};}
+ if(!opticalAllowed(w))return null;
+ const target=opticalTarget(w,epoch);if(!target)return null;
+ // Choose an explicit, fixed optical focal-length ratio that fits a body in
+ // approximately 40% of the shorter viewport dimension, without shrinking
+ // a close disk or pretending subpixel objects always become resolved.
+ const aspect=Math.max(.1,Math.min(1,w.camera?.aspect||1)),tanHalf=Math.tan(EXTERIOR_FOV_HALF);
+ const ang=Math.asin(target.radius/target.rangeKm);
+ const zoom=Math.max(1,Math.min(512,Math.floor(.42*aspect*tanHalf/Math.tan(ang))));
+ w._stationOptics={id:target.id,zoom,name:BODIES.find(b=>b.id===target.id)?.name||target.id,rangeKm:target.rangeKm,angleDeg:2*ang*180/Math.PI};
+ return {id:target.id,zoom,rangeKm:target.rangeKm};
+}
+export function frameStationOpticalView(w,root,camera,input={},epoch=Date.now()){
+ const optics=w?._stationOptics;
+ if(!optics)return false;
+ const sample=availableSamples(w).find(s=>s.id===optics.id&&!s.visualInside&&!s.inside);
+ if(!opticalAllowed(w,input)||!sample){clearStationOpticalView(w);return false;}
+ const look=selectedStationDirection(w.m.astraNavigation,root,epoch,optics.id);
+ if(!look||look.rangeKm<=bodyRadius(optics.id)){clearStationOpticalView(w);return false;}
+ optics.rangeKm=look.rangeKm;optics.angleDeg=2*Math.asin(Math.min(1,(sample.visualEquatorialRadiusKm||bodyRadius(optics.id))/look.rangeKm))*180/Math.PI;
+ camera.fov=2*Math.atan(Math.tan(EXTERIOR_FOV_HALF)/optics.zoom)*180/Math.PI;
+ camera.lookAt(camera.position.clone().add(look.direction));
+ root.visible=false; // optical instrument sees the sky, not the local hull.
+ if(w.stage?.host?.dataset)w.stage.host.dataset.stationOpticalZoom=String(optics.zoom);
+ return true;
+}
 export function stationTrackingSummary(world){
  const f=world?.m?.astraNavigation,host=world?.stage?.host?.dataset,id=host?.stationViewContact;
  const name=x=>BODIES.find(b=>b.id===x)?.name||x||'none';

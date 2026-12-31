@@ -11,7 +11,7 @@ import {requestCockpitPanelWhenVisible} from './astra-cockpit-panel-material-v20
 import {requestBowFinish} from './station-bow-finish-v204.mjs';
 import {requestStationHullArt} from './station-hull-art-v202.mjs';
 import {requestStationCladding} from './station-cladding-v193.mjs';
-import {trackStationExterior,beginStationManualChase,stationExteriorOrbitAngles} from './astra-target-view-v190.mjs';
+import {trackStationExterior,beginStationManualChase,stationExteriorOrbitAngles,frameStationOpticalView} from './astra-target-view-v190.mjs';
 import {setAstraOuterDoors} from './astra-outer-door-art-v158.mjs';
 import {displayAim,frameDisplayAim} from './astra-display-inspect-v155.mjs';
 import {installAstraSternVisual,frameAstraSternVisual,resetAstraSternVisual,releaseAstraSternVisual,frameAstraExteriorCamera} from './astra-stern-visual-v154.mjs';
@@ -109,7 +109,7 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
   cam.position.copy(eye);cam.lookAt(eye.clone().add(dir));frameDisplayAim(world,cam,aim);
   if(actual){applyAstronautFPP({root:actor,camera:cam,enabled:true,allowCutaway:true});cam.near=.000016;cam.updateProjectionMatrix();}
  }
- cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=actual;world.stage.host.dataset.astraPilotGrip=actual?'source-contact':'not visible / exterior';world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
+ frameStationOpticalView(world,root,cam,input); cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=actual;world.stage.host.dataset.astraPilotGrip=actual?'source-contact':'not visible / exterior';world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
 function releaseBridgeActor(rec){if(!rec?.actor)return;clearAstraBridgeActor(rec.actor,rec.camera,rec.actorParent);rec.actor=null;rec.actorParent=null;}
 export function hideAstraPilotVisual(rec){if(rec?.root){resetAstraSternVisual(rec.stern);resetAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);if(rec.practicalFill)rec.practicalFill.visible=false;rec.root.visible=false;rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;}}
 export function releaseAstraPilotVisual(rec){if(!rec)return;releaseAstraSternVisual(rec.stern);releaseAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;rec.root.removeFromParent();rec.turnPresentation?.removeFromParent();releaseAstraFrontViewport(rec.groups.find(g=>g.id==='front-viewport')?.o);rec.root.clear();releaseStationOrbitScene(rec.space);} // shared source geometry/materials are not owned.
