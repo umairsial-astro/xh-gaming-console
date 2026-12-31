@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .186 exact candidate cumulative qualification restarted after executor interruption.
-- Last heartbeat (UTC): 2026-12-31T00:44:10.575Z
+- Status: ACTIVE — Dot .186 exact cumulative qualification complete; conditional release and public QA pending.
+- Last heartbeat (UTC): 2026-12-31T00:55:12.098Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:14:10.575Z
+- Lease expires: 2026-12-31T01:25:12.098Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -959,3 +959,6 @@ No external AI acknowledgement; no unrelated site work.
 
 
 - 2026-12-31T00:44:10.575Z | Dot .186 first full run stopped without completion: exact A0/A1 exit0, B partial log last update00:32:24 UTC (no final footer, no active previous test command). No qualification claim or release. Exact candidate bb819a4418c6d8dae4687582ddee9187718ecdb1 tree445a6747399810552f3902297149b11f7aef2c00 remains unchanged, clean checkout. Fresh complete 649-file run restarted from exact candidate at00:44 UTC. Same focused 9/9 retained, .185 remains last live. Next complete status/logs before release, no competing edits or website work.
+
+
+- 2026-12-31T00:55:12.098Z | Dot .186 QUALIFIED. Fresh exact cumulative run completed00:54:51 UTC, all649 registered native/QA files A0 1/1 A1 1/1 B1280/1280 =1282/1282, no fail/cancel/skip/todo. Exact candidate bb819a4418c6d8dae4687582ddee9187718ecdb1 tree445a6747399810552f3902297149b11f7aef2c00 clean tracked, alias wts-055186-clean-release-candidate, compare ahead1 behind0 exact .185 parent4aa93fda43214f2ace4c0f94346aa25afdb11808 and six game-only paths. Prior interrupted suite not counted. Owner standing “kridya karo khud live” authorizes fully qualified game-only releases; next conditional nonforce main, Pages, exact four public bytes and actual physical MAIN unobstructed title, DOCK/CREW, ordinary movement and return guidance, ordinary orbital selector/zero saves. .185 last verified public.
