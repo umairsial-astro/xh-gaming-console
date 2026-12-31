@@ -1,8 +1,10 @@
 // Compare only historical observations in one registered Mars source frame.
 // This is a display-only analysis, never a navigation route or instrument reading.
-import {normalizeSurveyObservation,observationCoordinates} from './survey-observation-state-v306.mjs';
+import {normalizeSurveyObservation,observationCoordinates,surveyJournal} from './survey-observation-state-v306.mjs';
 import {rememberSurveyMapPair,readSurveyMapPair} from './survey-log-map-v314.mjs';
 import {marsGroundSurveySite} from './mars-ctx-ground-sites-v289.mjs';
+import {textCell,numeric,downloadSurveyCSV} from './survey-journal-export-v321.mjs';
+import {sameCtxGroundEntry} from './mars-olympus-ground-entry-v287.mjs';
 const sameSource=(a,b)=>a&&b&&a.siteId===b.siteId&&a.sourceUrl===b.sourceUrl&&a.sourceEpoch===b.sourceEpoch&&a.datum===b.datum&&a.sourceSpacingM===b.sourceSpacingM;
 const finite=Number.isFinite, signed=(n,unit)=>((n>0?'+':'')+((n===0?0:n).toLocaleString('en-US'))+unit);
 export function compareSurveyEndpoints(a,b){
@@ -30,8 +32,31 @@ export function sampleSurveyTransect(a,b,field){
   points.push({distanceM:cmp.distanceM*t,elevationM:p.elevationM});
  }
  if(Math.round(points[0].elevationM/10)*10!==a.elevationM||Math.round(points.at(-1).elevationM/10)*10!==b.elevationM)return null;
- const start=points[0].elevationM,relative=points.map(p=>({distanceM:p.distanceM,relativeM:p.elevationM-start}));
+ const start=points[0].elevationM,relative=points.map(p=>({distanceM:p.distanceM,relativeM:p.elevationM-start,elevationM:p.elevationM}));
  return {points:relative,distanceM:cmp.distanceM,spacingM:cmp.distanceM/n,minM:Math.min(...relative.map(x=>x.relativeM)),maxM:Math.max(...relative.map(x=>x.relativeM))};
+}
+// Export the exact existing chart's source-plane chord, including absolute
+// displayed model elevations for independent plotting; never invent a profile
+// from archived or mismatched endpoints.
+export const TRANSECT_CSV_FILENAME='xhorizon-mars-historical-transect.csv';
+export function surveyTransectCSV(rows,aIndex,bIndex,field){
+ if(!Number.isInteger(aIndex)||!Number.isInteger(bIndex)||aIndex===bIndex)return null;
+ const A=normalizeSurveyObservation(rows?.[aIndex]),B=normalizeSurveyObservation(rows?.[bIndex]);
+ if(!A||!B)return null;
+ const p=sampleSurveyTransect(A,B,field);if(!p)return null;
+ const columns=['sample_number','point_a_observation','point_b_observation','site_id','distance_from_a_m','source_plane_east_m','source_plane_south_m','model_areoid_elevation_m','relative_model_elevation_from_a_m','dem_posting_m','display_mesh_stride_m','profile_sample_spacing_m','vertical_datum','source_epoch','source_url','source_uncertainty','interpretation'];
+ const caveat='Historical displayed mesh estimates along a straight source-plane chord. Numerical display precision only, not measurement accuracy, live data, travelled path or route assessment.';
+ const lines=[columns.join(',')];
+ for(const [i,s] of p.points.entries()){
+  const t=i/(p.points.length-1);
+  lines.push([i+1,aIndex+1,bIndex+1,textCell(A.siteId),numeric(s.distanceM,1),numeric(A.xM+(B.xM-A.xM)*t,1),numeric(A.zM+(B.zM-A.zM)*t,1),numeric(s.elevationM,1),numeric(s.relativeM,1),numeric(A.sourceSpacingM,3),numeric(A.displaySpacingM,3),numeric(p.spacingM,3),textCell(A.datum),textCell(A.sourceEpoch),textCell(A.sourceUrl),textCell(A.uncertainty+(A.uncertainty!==B.uncertainty?' | Point B: '+B.uncertainty:'')),textCell(caveat)].join(','));
+ }
+ return '\uFEFF'+lines.join('\r\n')+'\r\n';
+}
+export function downloadActiveSurveyTransect(w,field,aIndex,bIndex,options){
+ const v=w.planetSurface;
+ if(w.overlay!=='inventory'||!v?.active||!v.measured||v.field!==field||!sameCtxGroundEntry(w,v.groundEntry,{loading:true,active:true}))return false;
+ return downloadSurveyCSV(surveyTransectCSV(surveyJournal(w.m),aIndex,bIndex,field),TRANSECT_CSV_FILENAME,options);
 }
 const element=(d,tag,cls,text)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const round=n=>Math.round(n),modelM=n=>(Math.abs(n)<10 ? Number(n.toFixed(1)) : Math.round(n));
@@ -75,6 +100,12 @@ export function renderSurveyTransect(w,section,rows,doc,field=null){
   if(profile){
    const fig=element(doc,'figure','survey-transect-figure'),chart=element(doc,'canvas');chart.id='survey-transect-profile';chart.setAttribute('role','img');chart.setAttribute('aria-label','Historical displayed mesh relative to Point A: '+profile.points.length+' samples, approximate min '+modelM(profile.minM)+' m, max '+modelM(profile.maxM)+' m.');drawProfile(chart,profile);
    fig.append(chart,element(doc,'figcaption','survey-transect-note','Actual loaded historical mesh profile relative to A · '+profile.points.length+' estimates, ≈ '+round(profile.spacingM)+' m apart (never finer than the displayed mesh). Relative model relief (display precision only) ≈ '+modelM(profile.minM)+' to '+modelM(profile.maxM)+' m relative to A; not measurement accuracy or a traversable path.'));result.append(fig);
+   const exportControls=element(doc,'div','equipment-actions'),download=element(doc,'button','backpack-action','Download transect CSV'),status=element(doc,'p','survey-transect-note','Export these exact plotted model samples, along with source positions, references and limits.');
+   download.id='survey-transect-export';download.type='button';status.setAttribute('role','status');
+   const ai=Number(a.value),bi=Number(b.value);
+   download.addEventListener('click',()=>{if(Number(a.value)!==ai||Number(b.value)!==bi)return;const ok=downloadActiveSurveyTransect(w,field,ai,bi,{doc});status.textContent=ok?'Transect CSV download requested. Journal and mission unchanged.':'Transect unavailable; select two points in the active matching source.';});
+   exportControls.append(download);result.append(exportControls,status);
+
   }else result.append(element(doc,'p','survey-transect-note','Intermediate mesh profile unavailable unless both points match the active registered source and mesh stride. Endpoint comparison remains available; no interpolated terrain is invented.'));
   result.append(element(doc,'p','survey-transect-note','Historical source: '+A.sourceEpoch+' · '+A.uncertainty+(A.uncertainty!==B.uncertainty?' · Point B source limitation: '+B.uncertainty:'')));
  }

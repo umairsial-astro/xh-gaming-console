@@ -8,12 +8,12 @@ const columns=['observation_number','record_type','site_id','site_name','latitud
 // Spreadsheet programs may evaluate imported text as formulas. Quote every
 // text cell and neutralize formula-leading text (including whitespace/control
 // prefixes) in restored or modified saves; actual numeric fields stay numeric.
-const textCell=value=>{
+export const textCell=value=>{
  let s=String(value??'');
  if(/^[\s\u0000-\u001f\u007f]*[=+\-@]/u.test(s)||/^[\t\r\n]/.test(s))s="'"+s;
  return '"'+s.replaceAll('"','""')+'"';
 };
-const numeric=(n,d)=>Number.isFinite(n)?String(d===undefined?n:Number(n.toFixed(d))):'';
+export const numeric=(n,d)=>Number.isFinite(n)?String(d===undefined?n:Number(n.toFixed(d))):'';
 const interpretation='Historical source model sampled in fictional gameplay; not a live measurement, navigable route, landing assessment or stated accuracy. Model coordinates and display precision only; slope is an approximate mesh gradient.';
 export function surveyJournalCSV(m){
  const rows=surveyJournal(m);if(!rows.length)return null;
@@ -28,12 +28,13 @@ export function surveyJournalCSV(m){
  // UTF-8 BOM and CRLF retain source punctuation in common spreadsheet apps.
  return '\uFEFF'+lines.join('\r\n')+'\r\n';
 }
-export function downloadSurveyJournalCSV(m,{doc=globalThis.document,urlApi=globalThis.URL,schedule=globalThis.setTimeout}={}){
- const csv=surveyJournalCSV(m);if(!csv||!doc?.body||typeof urlApi?.createObjectURL!=='function')return false;
+export function downloadSurveyJournalCSV(m,options){return downloadSurveyCSV(surveyJournalCSV(m),SURVEY_CSV_FILENAME,options);}
+export function downloadSurveyCSV(csv,filename,{doc=globalThis.document,urlApi=globalThis.URL,schedule=globalThis.setTimeout}={}){
+ if(!csv||!doc?.body||typeof urlApi?.createObjectURL!=='function')return false;
  let url,a;
  try{
   url=urlApi.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a=doc.createElement('a');a.href=url;a.download=SURVEY_CSV_FILENAME;a.hidden=true;doc.body.append(a);a.click();return true;
+  a=doc.createElement('a');a.href=url;a.download=filename;a.hidden=true;doc.body.append(a);a.click();return true;
  }catch{return false;}
  finally{
   a?.remove();if(url) schedule(()=>urlApi.revokeObjectURL(url),30000);
