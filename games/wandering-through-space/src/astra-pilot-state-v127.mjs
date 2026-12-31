@@ -12,21 +12,38 @@ export function astraApproach(m){const p=astraPosition(m),yaw=finite(m.astraFlig
 export function restoreAstraFlight(m,{park=false}={}){const old=m?.astraFlight;if(!old||old.version!==1){if(old)delete m.astraFlight;return null;}const p=vec(old.positionM,ASTRA.initial),a=Array.isArray(old.anchorXZ)&&old.anchorXZ.length===2&&old.anchorXZ.every(Number.isFinite)?old.anchorXZ.slice():anchor(m),v=vec(old.velocityGameMps,[0,0,0]),factor=speedFactor(old.speedScale);return m.astraFlight={version:1,active:!park&&old.active===true,anchorXZ:a,positionM:Array.isArray(m.astraNavigation?.position)&&m.astraNavigation.position.every(Number.isFinite)?p:[clamp(p[0],-ASTRA.extentM,ASTRA.extentM),clamp(p[1],ASTRA.minAltitudeM,ASTRA.maxAltitudeM),clamp(p[2],-ASTRA.extentM,ASTRA.extentM)],velocityGameMps:park?[0,0,0]:v.map((n,i)=>clamp(n,i===1?-ASTRA.verticalGameMps:-ASTRA.boostGameMps*factor,i===1?ASTRA.verticalGameMps:ASTRA.boostGameMps*factor)),yaw:wrap(finite(old.yaw)),yawRate:park?0:clamp(finite(old.yawRate),-.5,.5),pitch:clamp(finite(old.pitch),-.24,.24),bank:clamp(finite(old.bank),-.25,.25),cameraYaw:wrap(finite(old.cameraYaw,-Math.PI/2)),cameraElevation:clamp(finite(old.cameraElevation,.35),-1.45,1.45),lookYaw:clamp(finite(old.lookYaw),-2.3,2.3),lookPitch:clamp(finite(old.lookPitch),-1.1,1.1),energyPercent:clamp(finite(old.energyPercent,100),0,100),precision:old.precision===true,boost:false,speedScale:factor,cruiseHold:false,atmosphereWarning:false};}
 export function beginAstraPilot(m){let q=restoreAstraFlight(m);if(!q)q=m.astraFlight={version:1,active:false,anchorXZ:anchor(m),positionM:ASTRA.initial.slice(),velocityGameMps:[0,0,0],yaw:0,yawRate:0,pitch:0,bank:0,cameraYaw:-Math.PI/2,cameraElevation:.35,lookYaw:0,lookPitch:-.34,energyPercent:100,precision:false,boost:false,speedScale:1,cruiseHold:false,atmosphereWarning:false};if(q.active)return false;q.active=true;q.velocityGameMps=[0,0,0];q.yawRate=0;q.cruiseHold=false;updateAstraGameWarning(q);return true;}
 export const isAstraPilot=m=>m?.astraFlight?.version===1&&m.astraFlight.active===true;
-export function stopAstraPilot(m){if(!isAstraPilot(m)||Math.hypot(...m.astraFlight.velocityGameMps)>ASTRA.exitSpeedGameMps)return false;m.astraFlight.active=false;m.astraFlight.velocityGameMps=[0,0,0];m.astraFlight.yawRate=0;m.astraFlight.boost=false;m.astraFlight.cruiseHold=false;return true;}
+export function stopAstraPilot(m){if(!isAstraPilot(m)||Math.hypot(...m.astraFlight.velocityGameMps)*astraDriveGear(m)>ASTRA.exitSpeedGameMps)return false;m.astraFlight.active=false;driveGears.delete(m.astraFlight);m.astraFlight.velocityGameMps=[0,0,0];m.astraFlight.yawRate=0;m.astraFlight.boost=false;m.astraFlight.cruiseHold=false;return true;}
 export function astraStatus(m){const q=m?.astraFlight;if(!q)return null;return{positionM:astraPosition(m),approachM:astraApproach(m),speedGameMps:Math.hypot(...q.velocityGameMps),yaw:q.yaw,pitch:q.pitch,bank:q.bank,energyPercent:q.energyPercent,precision:q.precision,boost:q.boost,active:q.active,speedScale:speedFactor(q.speedScale),cruiseHold:q.cruiseHold===true};}
 export function lookAstra(m,dx,dy,exterior){if(!isAstraPilot(m))return false;const q=m.astraFlight;if(exterior){q.cameraYaw=wrap(q.cameraYaw+dx);q.cameraElevation=clamp(q.cameraElevation+dy,-1.45,1.45);}else{q.lookYaw=clamp(q.lookYaw+dx,-2.3,2.3);q.lookPitch=clamp(q.lookPitch+dy,-1.1,1.1);}return true;}
-export function toggleAstraPrecision(m){if(!isAstraPilot(m))return false;m.astraFlight.precision=!m.astraFlight.precision;if(m.astraFlight.precision&&travelFactors.has(astraManualPace(m))){clearAstraManualTravel(m);m.astraFlight.velocityGameMps=[0,0,0];m.astraFlight.cruiseHold=false;m.astraFlight.boost=false;}return m.astraFlight.precision;}
+export function toggleAstraPrecision(m){if(!isAstraPilot(m))return false;m.astraFlight.precision=!m.astraFlight.precision;if(m.astraFlight.precision&&(travelFactors.has(astraManualPace(m))||astraDriveGear(m)>1)){clearAstraManualTravel(m);m.astraFlight.velocityGameMps=[0,0,0];m.astraFlight.cruiseHold=false;m.astraFlight.boost=false;}return m.astraFlight.precision;}
 // Optional, explicitly selected fictional game distance compression. Never
 // serialized or treated as a spacecraft speed. Local model motion stays normal.
 const manualTravelPaces=new WeakMap(),travelFactors=new Map([['travel1000',1000],['travel100000',100000]]);
+// Separate game-only omnidirectional drive gear: exact tenfold steps, no
+// physical speed claim or save-schema change. The original throttle and
+// horizontal-only travel compression remain available, never compounded.
+const driveGears=new WeakMap();
+export const ASTRA_DRIVE_MAX=100000;
+export const astraDriveGear=m=>m?.astraFlight?(driveGears.get(m.astraFlight)||1):1;
+export function changeAstraDriveGear(m,direction,{ground=false}={}){
+ if(!isAstraPilot(m)||![-1,1].includes(direction)||!ground&&m.astraNavigation?.route)return false;
+ const q=m.astraFlight,old=astraDriveGear(m),max=ground?10:ASTRA_DRIVE_MAX,next=clamp(old*(direction>0?10:.1),1,max);
+ if(next===old)return false;
+ if(travelFactors.has(astraManualPace(m))){manualTravelPaces.delete(q);q.velocityGameMps=[0,0,0];q.cruiseHold=false;q.boost=false;}
+ else if(!ground){q.velocityGameMps=q.velocityGameMps.map(v=>v*old/next);}
+ // Changing gear is not translation; continuously integrated velocity
+ // ramps toward the selected rate using the existing fixed-step easing.
+ q.precision=false;if(next===1)driveGears.delete(q);else driveGears.set(q,next);return next;
+}
+
 export function astraManualPace(m){const q=m?.astraFlight;return q?(manualTravelPaces.get(q)||String(speedFactor(q.speedScale))):'1';}
 export function astraManualTravelFactor(m){return m?.astraFlight?.precision?1:travelFactors.get(astraManualPace(m))||1;}
-export function clearAstraManualTravel(m){if(m?.astraFlight)manualTravelPaces.delete(m.astraFlight);}
+export function clearAstraManualTravel(m){if(m?.astraFlight){manualTravelPaces.delete(m.astraFlight);driveGears.delete(m.astraFlight);}}
 export function selectAstraManualPace(m,value){
  if(!isAstraPilot(m)||m.astraNavigation?.route)return false;
  const q=m.astraFlight,key=String(value);
  if(!travelFactors.has(key)&&!/^([1-9]|10)$/.test(key))return false;
- const old=astraManualPace(m);if(old===key)return true;
+ const old=astraManualPace(m),gear=astraDriveGear(m);if(old===key&&gear===1)return true;if(gear>1){driveGears.delete(q);q.velocityGameMps=[0,0,0];q.cruiseHold=false;q.boost=false;}
  if(travelFactors.has(key)){q.precision=false;manualTravelPaces.set(q,key);}else{clearAstraManualTravel(m);setAstraSpeedScale(m,Number(key));}
  // No spontaneous displacement or residual compressed movement on mode change.
  if(travelFactors.has(old)||travelFactors.has(key)){q.velocityGameMps=[0,0,0];q.cruiseHold=false;q.boost=false;}

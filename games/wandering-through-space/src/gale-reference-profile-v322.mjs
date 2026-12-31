@@ -5,17 +5,17 @@ const inside=(b,x,z)=>!!b&&x>=b.min.x&&x<=b.max.x&&z>=b.min.z&&z<=b.max.z;
 const vec=v=>Array.isArray(v)&&v.length===2&&v.every(finite);
 export function galeReferenceProfile(rec,mark){
  const f=rec?.field,park=rec?.park;
- if(!vec(mark)||!f?.measuredSourceValidated||f.sourceEpoch!=='MSL Gale merged v3 historical orbital mosaics'||f.sourceSpacingM!==2||![2,4].includes(f.displaySpacingM)||park?.x!==0||park?.z!==0||typeof f.heightAt!=='function'||typeof f.geoAt!=='function'||!inside(f.bounds,...mark))return null;
- const local=f.localBounds||f.bounds,inLocal=inside(local,0,0)&&inside(local,...mark),context=f.contextCollision;
+ if(!vec(mark)||!f?.measuredSourceValidated||f.sourceEpoch!=='MSL Gale merged v3 historical orbital mosaics'||f.sourceSpacingM!==2||![2,4].includes(f.displaySpacingM)||!finite(park?.x)||!finite(park?.z)||(park.x!==0||park.z!==0)&&park.landingPoseKey!==[park.x,park.z,park.y,park.yaw].join('/')||typeof f.heightAt!=='function'||typeof f.geoAt!=='function'||!inside(f.bounds,park.x+mark[0],park.z+mark[1]))return null;
+ const local=f.localBounds||f.bounds,inLocal=inside(local,park.x,park.z)&&inside(local,park.x+mark[0],park.z+mark[1]),context=f.contextCollision;
  // The local crop is rectangular, so a straight segment between its two
  // points cannot leave it. In the surrounding context use the conservative
  // maximum actual radial/tangential mesh spacing, not the finer original DEM.
  const stride=inLocal?f.displaySpacingM:Math.ceil(Math.max(12,context?.maxRadialSpacingM,context?.maxTangentialSpacingM));
  if(!finite(stride)||stride<=0)return null;
- const distanceM=Math.hypot(...mark),start=f.heightAt(0,0),end=f.heightAt(...mark),geo=f.geoAt(...mark);
+ const distanceM=Math.hypot(...mark),start=f.heightAt(park.x,park.z),end=f.heightAt(park.x+mark[0],park.z+mark[1]),geo=f.geoAt(park.x+mark[0],park.z+mark[1]);
  if(![distanceM,start,end,geo?.latitudeDeg,geo?.longitudeDeg].every(finite))return null;
  const n=Math.min(32,Math.floor(distanceM/stride)),points=[];
- if(n>=2)for(let i=0;i<=n;i++){const t=i/n,h=f.heightAt(mark[0]*t,mark[1]*t);if(!finite(h))return null;points.push({distanceM:distanceM*t,relativeM:h-start});}
+ if(n>=2)for(let i=0;i<=n;i++){const t=i/n,h=f.heightAt(park.x+mark[0]*t,park.z+mark[1]*t);if(!finite(h))return null;points.push({distanceM:distanceM*t,relativeM:h-start});}
  return {distanceM,relativeM:end-start,latitudeDeg:geo.latitudeDeg,longitudeDeg:geo.longitudeDeg,local:inLocal,strideM:stride,spacingM:n>=2?distanceM/n:null,points};
 }
 const fmt=n=>(Math.abs(n)<.05?'0.0':n.toFixed(1)),signed=n=>(n>=.05?'+':'')+fmt(n);
@@ -39,7 +39,7 @@ export function updateGaleReferenceProfile(w,mark,k){
  const box=$('gale-reference-profile'),note=$('gale-profile-reading'),caption=$('gale-profile-caption'),canvas=$('gale-profile-chart');
  if(!box||!note||!caption||!canvas)return;
  if(!mark||w.overlay!=='map'||w.atlasBridge?.active){hideGaleReferenceProfile(w);return;}
- const f=w._astraGround?.field,key=k+'|'+JSON.stringify(mark);
+ const f=w._astraGround?.field,key=k+'|'+JSON.stringify(mark)+'|'+w._astraGround?.park?.landingPoseKey;
  if(w._galeReferenceProfile?.field===f&&w._galeReferenceProfile.key===key){box.hidden=!w._galeReferenceProfile.valid;return;}
  const p=galeReferenceProfile(w._astraGround,mark);w._galeReferenceProfile={field:f,key,valid:!!p};box.hidden=!p;
  if(!p){box.open=false;return;}
