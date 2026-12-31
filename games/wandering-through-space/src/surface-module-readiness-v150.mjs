@@ -1,7 +1,12 @@
 // Preflight only the active startup roots and recent direct dependencies.
 // Fetch uses the exact import-map URLs native import() will request. Do not
 // prefetch the entire static graph, terrain, model assets or optional guides.
-const STARTUP=['surface-world-mobile-controls-v149.mjs','surface-world-deck-audio-v145.mjs','surface-world-core-mars-v125.mjs','surface-world-machinery-mars-v125.mjs','render-stage-continuity-v124.mjs','software-raster-source-occlusion-v149.mjs','surface-audio-astra-v159.mjs','astra-audio-pack-v159.mjs','vehicle-night-lights-v159.mjs','mars-mola16-mission-v144.mjs'];
+// These recently revised modules are statically reached from the active
+// surface root on BOTH ordinary story and Astra starts. Probe their small
+// code files (only), not their on-demand terrain/model/image data. The
+// entry and lifecycle remain first/last for the two native imports.
+const STARTUP=['surface-world-mobile-controls-v149.mjs','surface-world-deck-audio-v145.mjs','surface-world-core-mars-v125.mjs','surface-world-machinery-mars-v125.mjs','render-stage-continuity-v124.mjs','software-raster-source-occlusion-v149.mjs','surface-audio-astra-v159.mjs','astra-audio-pack-v159.mjs','vehicle-night-lights-v159.mjs',
+ 'surface-world-rover-v125.mjs','surface-world-hab-repair-v126.mjs','astra-hab-native-material-v117.mjs','survey-scanner-world-v306.mjs','survey-journal-export-v321.mjs','planet-surface-v168.mjs','mars-mola16-mission-v144.mjs'];
 const ASTRA_START='new-astra-mission-v151.mjs';
 export class StartupError extends Error{constructor(kind,message,cause){super(message,{cause});this.kind=kind;}}
 function resolveStartupNames(names,base,doc){
@@ -41,10 +46,10 @@ export function createSurfaceModuleLoader({fetchImpl=globalThis.fetch,importImpl
   const targets=[...(!loaded&&!basePending?urls:[]),...(prepareAstra&&!astra&&!astraPending?[astraURL]:[])];
   if(probe&&targets.length){const abort=new AbortController(),cancel=()=>abort.abort();signal?.addEventListener('abort',cancel,{once:true});const timer=setTimeout(cancel,10000);
    try{
-    await Promise.all(targets.map(async url=>{const res=await fetchImpl(url.href,{cache:'no-cache',credentials:'same-origin',signal:abort.signal});if(!res.ok)throw new Error('HTTP '+res.status+' '+url.pathname);
+    await Promise.all(targets.map(async url=>{let res;try{res=await fetchImpl(url.href,{cache:'no-cache',credentials:'same-origin',signal:abort.signal});}catch(e){throw new Error('Module fetch failed: '+safeDiagnosticText(url.href,120)+' · '+safeDiagnosticText(e?.message||e),{cause:e});}if(!res.ok)throw new Error('HTTP '+res.status+' '+url.pathname);
      const type=(res.headers?.get?.('content-type')||'').split(';')[0].trim().toLowerCase();
      if(type&&!/^(?:text|application)\/(?:x-)?(?:java|ecma)script(?:[0-9.]*|)$/.test(type)&&type!=='text/jscript'&&type!=='text/livescript')throw new Error('Unexpected module content type '+type+' '+url.pathname);
-     await res.arrayBuffer();}));
+     try{await res.arrayBuffer();}catch(e){throw new Error('Module response interrupted: '+safeDiagnosticText(url.href,120)+' · '+safeDiagnosticText(e?.message||e),{cause:e});}}));
    }catch(e){if(!stillCurrent()||signal?.aborted)throw new StartupError('cancelled','Startup cancelled.',e);throw new StartupError('module-fetch','Game code is temporarily unavailable. Retry without losing your progress.',e);}
    finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);abort.abort();}
   }
