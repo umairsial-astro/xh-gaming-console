@@ -9,7 +9,7 @@ const root=new URL('../',import.meta.url),path=fileURLToPath(import.meta.url),di
 const html=readFileSync(new URL('index.html',root),'utf8'),mapped=JSON.parse(html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
 assert.equal(mapped['./src/surface-world-manual-continuity-v124.mjs'],'./src/surface-world-manual-continuity-v124.mjs?rev=0.10.55.122');
 const corePin=mapped['./src/surface-world-core-mars-v125.mjs']?.match(/^\.\/src\/surface-world-core-mars-v125\.mjs\?rev=0\.10\.55\.(\d+)$/);assert(corePin&&Number(corePin[1])>=104,'core must retain the post-map-correction source pin');
-assert.equal(mapped['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.79');
+assert.equal(mapped['./src/astra-compact-chart-v235.mjs'],'./src/astra-compact-chart-v235.mjs?rev=0.10.55.207');
 
 const replacements=[
  ['super.updateHUD();const f=this.m.surface.flight,q=manualStatus(this.m),button=', 'super.updateHUD();if(isCarrierVisit(this.m))return;const f=this.m.surface.flight,q=manualStatus(this.m),button='],

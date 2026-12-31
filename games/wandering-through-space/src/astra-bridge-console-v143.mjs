@@ -6,6 +6,7 @@ import {validFlight} from './navigation-flight-v160.mjs';
 import * as T from '../vendor/three/three.module.min.js';
 import {GLTFLoader} from '../vendor/three-loader/GLTFLoader.js';
 import {astraPosition,astraStatus,astraManualTravelFactor,astraDriveGear} from './astra-pilot-state-v127.mjs';
+import {astraLightDriveStatus} from './astra-light-drive-v327.mjs';
 import {astraGroundChapter,groundLanded,groundPadAligned,groundCanAlign,groundCanLift,groundPadReturnCue} from './astra-ground-chapter-v226.mjs';
 const url=new URL('../assets/astra-bridge/astra-status-console.glb',import.meta.url),ROOT_NAME='Astra native bridge status console',SIGN_NAME='Astra bridge source availability';let bytesPromise;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),finite=(n,d=0)=>Number.isFinite(n)?n:d;
@@ -46,11 +47,12 @@ export function updateAstraBridgeConsole(deck,m){const rec=deck?.userData.bridge
  // Keep the completed course on the physical display while station keeping.
  // Phase and distance also invalidate a frozen route clock on arrival or restore.
  const valid=validFlight(f,id=>BODIES.find(b=>b.id===id)),nav=!!(f?.route||f?.lock)&&valid;
- const measured=valid?gameFlightMeasurements(f):null,worldSpeed=measured?.speed??null,travel=active&&!f?.route?astraManualTravelFactor(m):1,gear=active&&!f?.route?astraDriveGear(m):1;
+ const measured=valid?gameFlightMeasurements(f):null,worldSpeed=measured?.speed??null,travel=active&&!f?.route?astraManualTravelFactor(m):1,gear=active&&!f?.route?astraDriveGear(m):1,light=active&&!f?.route?astraLightDriveStatus(m):null;
  const fmtKm=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:3});
  const navKey=nav?[f.target,f.lock||'',f.phase,Math.floor((f.route?.t||0)*4),Math.round(f.coveredKm||0),f.speed||0,f.warp||1].join('/') : '';
- const key=[navKey,travel,gear,measured?.xyz?.map(n=>n.toFixed(3)).join('/'),worldSpeed?.toFixed(6),pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
- if(gear>1&&measured?.xyz)draw(rec.screens.MAIN,'FICTIONAL DRIVE ×'+gear.toLocaleString('en-US'),fmtKm(worldSpeed)+' GAME KM/S',['FLOWN '+fmtKm(measured.covered)+' KM','ARROWS / SPACE · MOVE','+ / − · DRIVE GEAR']);
+ const key=[navKey,travel,gear,light?.requested,light?.limited,light?.accepted,measured?.xyz?.map(n=>n.toFixed(3)).join('/'),worldSpeed?.toFixed(6),pos.map(Math.round).join('/'),speed,mode,energy,auth,docked,Math.round((v?.hatch||0)*100),Math.round((v?.stairs||0)*100),Math.round(m.player?.healthPercent||0),Math.round(m.player?.oxygenPercent||0)].join('|');if(rec.last===key)return true;rec.last=key;
+ if(light?.accepted>0&&measured?.xyz)draw(rec.screens.MAIN,light.requested?(light.limited?'BOOST · CLEARANCE LIMITED':'FICTIONAL NEAR-LIGHT BOOST'):'BOOST · DECELERATING',fmtKm(worldSpeed)+' GAME KM/S',['FLOWN '+fmtKm(measured.covered)+' KM','SHIFT · HOLD TO BOOST','RELEASE SHIFT · SLOW']);
+ else if(gear>1&&measured?.xyz)draw(rec.screens.MAIN,'FICTIONAL DRIVE ×'+gear.toLocaleString('en-US'),fmtKm(worldSpeed)+' GAME KM/S',['FLOWN '+fmtKm(measured.covered)+' KM','ARROWS / SPACE · MOVE','+ / − · DRIVE GEAR']);
  else if(travel>1&&measured?.xyz)draw(rec.screens.MAIN,'FICTIONAL GAME TRAVEL ×'+travel.toLocaleString('en-US'),fmtKm(worldSpeed)+' KM/S',['FLOWN '+fmtKm(measured.covered)+' KM','SPACE / SHIFT / V · MOVE','C · LOCAL PRECISION']);
  else if(nav&&rec.screens.MAIN?.ctx?.drawImage){
   const body=BODIES.find(b=>b.id===f.target),plan=flightPlan(f,body,gameBodyCenter(f,body.id));

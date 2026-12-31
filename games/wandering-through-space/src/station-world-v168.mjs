@@ -12,6 +12,7 @@ import {validFlight,startFlight,heading,release} from './navigation-flight-v160.
 import {recordMotion} from './flight-plan-v166.mjs';
 import {astraApproach,astraManualTravelFactor,astraDriveGear,clearAstraManualTravel} from './astra-pilot-state-v127.mjs';
 import {firstEncounter} from './flight-clearance-v163.mjs';
+import {scaleAstraLightDrive,acceptAstraLightDrive,clearAstraLightDrive,astraLightDriveStatus,ASTRA_LIGHT_BOOST_KMS} from './astra-light-drive-v327.mjs';
 import {createSpaceView,SPACE_BODY_IDS} from './space-view-v168.mjs';
 import {PLANET_ASSET_IDS,loadPlanetModule} from './planetary-assets-v168.mjs';
 const byId=id=>BODIES.find(b=>b.id===id),axis=new T.Vector3(1,0,0);
@@ -32,16 +33,27 @@ export function stationStepSnapshot(w){
 }
 // Restore the accepted game-local displacement and attached docked craft
 // together. The original Surveyor surface-return anchor never changes.
-function acceptLocalStop(m,before,acceptedKm,factor=1,gear=1){
+function acceptLocalStop(m,before,acceptedKm,factor=1,gear=1,light=false){
  const q=m.astraFlight,local=new T.Vector3(...acceptedKm).applyQuaternion(before.basis.clone().invert()).multiplyScalar(1000);
  local.x/=factor*gear;local.y/=gear;local.z/=factor*gear;
+ // A contact correction cannot create an uncommanded local axis displacement
+ // in the original docked ship frame when the fictional boost is active.
+ if(light)for(let i=0;i<3;i++)if(Math.abs(q.positionM[i]-before.position[i])<1e-9)local.setComponent(i,0);
  q.positionM=before.position.map((n,i)=>n+local.getComponent(i));q.velocityGameMps=[0,0,0];q.cruiseHold=false;
  if(m.manualSpace){m.manualSpace.positionM=astraApproach(m);m.manualSpace.velocityGameMps=[0,0,0];m.spaceTravel.altitudeM=m.manualSpace.positionM[1];}
 }
-export function finishStationStep(w,before,dt,input){
- if(!before||!(dt>0))return;const m=w.m,f=stationFlight(m),q=m.astraFlight;
+export function finishStationStep(w,before,dt,input,{lightDrive=false}={}){
+ if(!before||!(dt>0)){if(lightDrive&&(w.overlay||w.m?.astraNavigation?.route||!w.activeAstra?.()))clearAstraLightDrive(w.m);return;}const m=w.m,f=stationFlight(m),q=m.astraFlight;
  const factor=astraManualTravelFactor(m),gear=astraDriveGear(m),delta=new T.Vector3(...q.positionM).sub(new T.Vector3(...before.position)).multiplyScalar(.001);
  delta.x*=factor;delta.z*=factor;delta.multiplyScalar(gear);delta.applyQuaternion(before.basis);
+ const requested=lightDrive&&input.sprint===true&&q.boost===true,now=Date.now(),get=id=>gameBodyCenter(f,id,now);
+ // Fictional game clearance assist: look ahead along this actual proposed
+ // game direction before engaging extreme boost. Near a body, retain very
+ // fast but bounded approach instead of crashing the ship immediately.
+ // The final accepted swept intersection remains authoritative.
+ let limit=ASTRA_LIGHT_BOOST_KMS;
+ if(lightDrive&&(requested||astraLightDriveStatus(m))&&delta.lengthSq()>1e-20){const look=delta.clone().normalize().multiplyScalar(ASTRA_LIGHT_BOOST_KMS*2),probeEnd=f.position.map((n,i)=>n+look.getComponent(i)),contactAhead=firstEncounter(f.position,probeEnd,BODIES,get);if(contactAhead)limit=Math.max(1,Math.min(limit,contactAhead.t*look.length()/1.5));}
+ const boostFactor=scaleAstraLightDrive(m,delta,dt,{enabled:lightDrive,requested,translation:!!(input.forward||input.jump||input.down||q.cruiseHold),limit});
  const manual=!!(input.forward||input.right||input.jump||input.down||input.sprint||q.cruiseHold);
  // Hold the existing fictional contact boundary until actual game displacement
  // is outward or tangent. Steering continues even while translation is blocked.
@@ -49,7 +61,7 @@ export function finishStationStep(w,before,dt,input){
   f.phase==='Clearance hold'&&f.clearanceBody===f.lock||
   f.phase==='Manual'&&!f.lock&&q.cruiseHold);
  if(contact&&(delta.lengthSq()<1e-16||delta.dot(new T.Vector3(...f.offset).normalize())< -1e-9)){
-  acceptLocalStop(m,before,[0,0,0]);clearAstraManualTravel(m);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
+  acceptLocalStop(m,before,[0,0,0]);clearAstraLightDrive(m);clearAstraManualTravel(m);f.velocity=[0,0,0];f.lock=f.clearanceBody;f.phase='Clearance hold';
   if(manual)recordMotion(f,f.position,f.position,dt,'manual');
   applyManualAngles(f,q,before);return;
  }
@@ -58,14 +70,14 @@ export function finishStationStep(w,before,dt,input){
  // authorized survey or append a fictitious manual leg. Explicit translation,
  // cruise, existing route cancellation and clearance handling stay unchanged.
  const attitudeOnly=before.locked&&f.lock===f.target&&f.phase==='Station keeping'&&!f.route&&Number.isFinite(input.right)&&input.right!==0&&!input.forward&&!input.jump&&!input.down&&!input.sprint&&!q.cruiseHold&&delta.lengthSq()===0;
- if(f.lock&&(!manual||attitudeOnly)){q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];applyManualAngles(f,q,before);return;}
+ if(f.lock&&(!manual||attitudeOnly)){clearAstraLightDrive(m);q.positionM=before.position.slice();q.velocityGameMps=[0,0,0];applyManualAngles(f,q,before);return;}
  if(delta.lengthSq()<1e-16&&!manual){applyManualAngles(f,q,before);return;}if(f.lock||f.route)release(f);
- const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),now=Date.now(),get=id=>gameBodyCenter(f,id,now),hit=firstEncounter(start,next,BODIES,get);
+ const start=f.position.slice(),next=f.position.map((n,i)=>n+delta.getComponent(i)),hit=firstEncounter(start,next,BODIES,get);
  if(hit){const center=get(hit.body.id);f.target=f.lock=f.clearanceBody=hit.body.id;f.offset=hit.normal.map(n=>n*(hit.body.radiusKm+1.25));f.position=center.map((n,i)=>n+f.offset[i]);f.velocity=[0,0,0];f.phase='Clearance hold';const accepted=f.position.map((n,i)=>n-start[i]);
   // Legacy source overlap recovery can exceed the requested local step.
   // Never propagate that existing world-space correction into dock geometry.
-  acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0],factor,gear);clearAstraManualTravel(m);}
- else{if(contact)delete f.clearanceBody;f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';}
+  acceptLocalStop(m,before,Math.hypot(...accepted)<=delta.length()+1e-6?accepted:[0,0,0],factor,gear*boostFactor,boostFactor!==1);clearAstraLightDrive(m);clearAstraManualTravel(m);}
+ else{if(contact)delete f.clearanceBody;f.position=next;f.velocity=delta.toArray().map(n=>n/dt);f.phase='Manual station flight';acceptAstraLightDrive(m,Math.hypot(...f.velocity));}
  recordMotion(f,start,f.position,dt,'manual');
  applyManualAngles(f,q,before);
 }
