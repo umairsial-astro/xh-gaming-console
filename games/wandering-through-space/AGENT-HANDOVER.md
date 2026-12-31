@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .197 isolated candidate under full native qualification.
-- Last heartbeat (UTC): 2026-12-31T07:02:54.966Z
+- Status: ACTIVE — .197 exact full native qualification passed, publication and public QA pending.
+- Last heartbeat (UTC): 2026-12-31T07:13:37.357Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T07:32:54.966Z
+- Lease expires: 2026-12-31T07:43:37.357Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1164,3 +1164,5 @@ Next: prioritize authentic astronomy, physically playable game progression and s
 - 2026-12-31T06:59:08.689Z | Dot claim: verified .196 exact main 2f200b65ac807313c9071c5c5452543b9803acad; no .197 branch. Inspect existing science and playable progression, prioritize substantive source-grounded improvement; no candidate yet, no other AI acknowledgement.
 
 - 2026-12-31T07:02:54.966Z | Dot .197 isolated branch `wts-055197-portable-source-transect` SHA106f9cd261ff93078b0e2c00106b0d21d62c17b1 tree9fa141b4041fec43b0986780ddb0a9c8bd1bb35c exact direct .196 parent; eight game-only paths, detached tracked clean. Active historical terrain transect now exports exact plotted samples including local plane positions, absolute modeled areoid and relative elevation, source posting/stride/spacing/datum/epoch/URL/uncertainty; never live or route data, no additional source fetch or mission/save mutation. Focused12/12 incl real Gale and Eberswalde source 11-sample forward/reverse profiles compared directly with field.geoAt, stale source and overlay guard, actual original Gale touch world download blob + original walking/return/pilot and old observation export, startup bound 69,247 bytes. Exact full 657-file regression underway. .196 remains last verified public; next exact full results, conditional main and Pages if qualified under standing game-only authorization, actual live source scan two points and download CSV compare with plotted sample count and reversal, original ship smoke. No other AI acknowledgement, no website work.
+
+- 2026-12-31T07:13:37.357Z | Dot .197 exact candidate SHA106f9cd261ff93078b0e2c00106b0d21d62c17b1 tree9fa141b4041fec43b0986780ddb0a9c8bd1bb35c all657 registered native/QA files1297/1297, A0 1/1 A1 1/1 B1295/1295 all exit0, zero fail/cancel/skip/todo. Remote exact compare .196 ahead1 behind0 eight game-only paths, checkout tracked clean; current main .196 and candidate exact, Dot lease confirmed. Standing qualified game-only owner release authorization; nonforce expected-parent update then Pages five changed public runtime/doc file bytes and actual live gameplay/download. .196 last publicly verified until actual public result. No other AI acknowledgement.
