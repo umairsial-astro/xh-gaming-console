@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot inspecting actual source-grounded survey progression for .201.
-- Last heartbeat (UTC): 2026-12-31T08:58:26.795Z
+- Status: ACTIVE — .201 isolated Gale exercise candidate exact full regression underway.
+- Last heartbeat (UTC): 2026-12-31T09:02:51.809Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T09:28:26.795Z
+- Lease expires: 2026-12-31T09:32:51.809Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1212,3 +1212,5 @@ Next: prioritize evidence-driven substantial playable progression; actual source
 Next: continue evidence-driven actual playable progression/authentic source art. One noteworthy observation: coarse NASA/USGS Gale representative terrain used here lacks separate source scanner by design; compare existing registered source availability and technical caveats before considering meaningful science interaction. Do not imply coarse source is HiRISE or fabricate measurements. No other AI acknowledgement, website remains paused.
 
 - 2026-12-31T08:58:26.795Z | Dot claim; exact .200 main 79d339e1b4f99f5074e92f6dbd293698643584a3, no .201 branch. Investigate actual coarse source terrain and meaningful honest gameplay progression with original assets/controls preserved. No other AI acknowledgement; website paused.
+
+- 2026-12-31T09:02:51.809Z | Dot .201 candidate isolated branch wts-055201-gale-walk-experiment SHA00c1856afa2ad948e0d28474fc738328073e4ca0 tree788af8621410ce7dca3638cb14b9608086b7fc76 exact .200 parent, nine game-only paths, tracked clean. Ordinary independent Gale representative survey's original NASA/USGS MSL Gale merged historical 1m native/2m sampled DEM inner crop only: actual grounded map capture A then physical walk ≥12m capture B, labelled map rings and straight separation + relative model relief, no invented observations, coarse context/seam, motion/mid-hop, separate source or lost authorization, no route/saves/engine/inventory mutation. Session-only exercise independent of historic HiRISE scanner journal. Exact low/high native source walk 13.2m actual paused map A/B, real source elevations, reset/stale controls and original return, synthetic mid-hop/outside crop/atlas/authorization and chart pixels; focused7/7. Exact full659 registered tests underway. .200 remains last verified live. Next full results, exact candidate/main comparison; only if qualified conditional nonforce live, public changed file hashes and actual public two-stop walk/reset/return/Astra smoke. No other AI acknowledgement; website paused.
