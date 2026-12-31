@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .187 qualified, deployed and actual live gameplay verified.
-- Last heartbeat (UTC): 2026-12-31T01:32:34.306Z
+- Status: ACTIVE — Dot inspecting actual measured software-renderer performance and Astra source surfaces.
+- Last heartbeat (UTC): 2026-12-31T01:43:51.332Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T01:32:34.306Z
+- Lease expires: 2026-12-31T02:13:51.332Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -991,3 +991,6 @@ Next inspect latest main/candidates and prioritize actual high-value source-base
 - 2026-12-31T01:32:34.306Z | Dot .187 LIVE READY_FOR_HANDOVER.
 - Current exact owner-standing-authorized .187 LIVE main `9f425d26572b09a99d494b7e0fb6b839de3bd303` treee016cb042838efe1ba0bfed87808e5a22b6f5234; all650 registered native/QA files1283/1283, no fail/cancel/skip/todo, Pages52878844641 success, five changed public runtime/docs exact HTTP200 SHA256 vs raw commit. Actual public1363×936 menu0 saves → Mars daylight E X M: map white arrow points right on parked pad, gold ring visible around white dot, legend distinguishes actual heading, reference and game axes. Actual enter X80/Z−40 reference → cyan diamond at upper-right and range89.4m, no movement; actual close W3.6s Space2.5s D1.2s lift14.73m, X15.20 Z0 HDG−48.8°, Pad right131°; reopened map arrow points down-right consistent game heading, reference persisted at76.2m, actual clear empties input and disables clear. D3.22s actual heading−177.8° Pad ahead, map arrow visibly left toward gold ring, original mini-map arrow visible. Space2.4s actual X0.61/Z0.56 range0.83m Heading left178°; A4.35s −2° alignment available, E native align then S6s landed X/Z/HDG0 lift0 pads100%; mini-map gold ring and right arrow reset, original source hull/marker rings/measured shadow and vitals100%. Actual X MAIN unobstructed GALE title and all 0 readings, Overview E returns same walk bridge X11.20/Z−1.73. Pause/reload0 saves. Ordinary fresh orbit E→MAIN exact original chart MARS ETA0s/FLOWN0KM/0KM/S STATION KEEPING/NO ACTIVE COURSE, X original exterior/hull red/green rings and textured Mars, pace1× speed0/energy/vitals100%, SPACE CHART. Pause/reload .187 menu0 saves. 73 captured unrelated entries, no game-source warning/error; native map sizes256×256,540×360,390×195, not physical handset FPS. No settings or slots changed. [Play .187](https://umairsial-astro.github.io/xh-gaming-console/games/wandering-through-space/?v=0.10.55.187&check=0131).
 Next read main/candidates; prioritize actual Astra hull visual quality/source performance or high-value gameplay functionality rather than more tiny guide changes. Ground software measured504×346 at ~28–29ms, raising resolution blindly would risk frame rate; investigate exact performance improvements if measured. No other AI acknowledgement or website work.
+
+
+- 2026-12-31T01:43:51.332Z | Dot claim from verified .187 main9f425d26572b09a99d494b7e0fb6b839de3bd303. No .188 branch found. Inspect actual measured source scene/render costs and original hull presentation for a bounded high-value improvement, not speculative resolution increase. No competing write or website work.
