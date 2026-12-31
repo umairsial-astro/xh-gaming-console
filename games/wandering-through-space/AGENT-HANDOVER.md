@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .198 source visual/playable progression inspection from exact .197.
-- Last heartbeat (UTC): 2026-12-31T07:27:44.271Z
+- Status: ACTIVE — .198 actual foreground sample defect corrected; exact native qualification running.
+- Last heartbeat (UTC): 2026-12-31T07:32:05.865Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T07:57:44.271Z
+- Lease expires: 2026-12-31T08:02:05.865Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1174,3 +1174,5 @@ Next: prioritize authentic astronomy, physically playable game progression and s
 Next: return to physically playable progression and authentic source art (not redundant exports or minor UI), review actual user-visible source game behavior; no competing changes, no other AI acknowledgement, website paused. All previous release evidence retained.
 
 - 2026-12-31T07:27:44.271Z | Dot claim. Exact main .197 106f9cd261ff93078b0e2c00106b0d21d62c17b1; no .198 candidate branch. Prioritize measured actual gameplay or source visual defect, no repeat export/UI churn; no other AI acknowledgement or website edits.
+
+- 2026-12-31T07:32:05.865Z | Dot actual .197 reproducible gameplay defect: fresh Original Mars story, separate Gale HiRISE source, W7s away at 4.5998°S/137.4000°E, beacon13m, Backpack exposed original fictional canister action0/6. Click recorded 1/6 while at remote source; physically S7s E return exact 4.6000°S/137.4000°E confirmed original count1/6, wrong parked coordinate logic with no actual source collection; disposable no saves. .198 exact isolated branch `wts-055198-survey-foreground-ownership` SHA528e34fb0b2ee71bf41b5cbc69b6271b1c99f0c3 tree9f517212d3d4d2c642116128bbd3b362ab734dd4 direct .197 parent eight game-only paths, tracked clean. Foreground separate source protects parked supplies/machinery, blocks old callback, original reserves visible read-only, source scanner active; return restores original fictional canister and packed actions. Focused10/10 includes actual fresh Gale source world stale original canister no mutation, real returned sample accepted at actual original player position, original two logs/CSV/map/return/save/pilot, inventory stale packed actions withheld and restored, legacy original game animation tests. Full657 registered files running. Next exact full native result, conditional live release, five public byte hashes and actual source away/return canister/ordinary Astra QA. .197 remains verified live. No website work or cooperating AI acknowledgement.
