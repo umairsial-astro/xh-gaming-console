@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .203 final exact candidate under cumulative qualification; .202 live.
-- Last heartbeat (UTC): 2026-12-31T10:38:22.627Z
+- Status: ACTIVE — exact .203 native qualified; conditional release and public verification.
+- Last heartbeat (UTC): 2026-12-31T10:49:38.095Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T11:08:22.627Z
+- Lease expires: 2026-12-31T11:19:38.095Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1244,3 +1244,5 @@ Next: continue real gameplay/source quality, review actual ordinary progression 
 - 2026-12-31T10:26:39.014Z | Dot first .203 exact full run halted after confirming legacy synthetic VM fixtures return a function for the newly imported source angle list, making eager module-level .filter fail in unrelated camera/hover/map/HUD fixtures. Corrected the real code to defer original authored list lookup to the actual authorized landed angle command (no eager filter allocated and no unrelated fixture weakening). Focused affected legacy tests 11/11, initial actual native five source angles desktop/touch passed. Superseding candidate wts-055203-landed-hull-requalified exact a8e43b108ef78e123252767531de0cf50695cf38 tree fa0ce1a14bd5056ce6371685f06826d6f6c65fb7 direct .202 parent, same ten game-only paths, tracked clean. Fresh full exact 659-file native/QA suite running. .202 remains last verified live. Next complete exact full; only if qualified conditional expected .202 parent release; actual public file and landed five-camera inspection, lift/land, original world smoke. No other AI acknowledgement; website paused.
 
 - 2026-12-31T10:38:22.627Z | Dot .203 second exact 659-file full: A0=1/1 A1=1/1, B1298/1299, one archived Earth/Moon survey map fixture still asserted .190 top module query revision via escaped regex. All runtime assertions passed; corrected only that explicit revision to .203, full original map/atlas VM fixture then passed 1/1. Superseding final branch wts-055203-landed-hull-final SHA abfd684c6e57c2ae871164dab5d77dc4c055cba1 tree 3676aaf800ff21ab2d8b4d5b04f00e8fb19ab43e direct .202 parent eleven game-only files, same runtime as second candidate, tracked clean. Fresh exact 659-file full qualification running. Umair notified .202 verified and .203 pending full QA only. Next exact full success, conditional nonforce expected-parent main and actual Pages file/ground camera/pilot lift/return/orbit tests. No other AI acknowledgement; website paused.
+
+- 2026-12-31T10:49:38.095Z | Dot exact .203 SHA abfd684c6e57c2ae871164dab5d77dc4c055cba1 tree 3676aaf800ff21ab2d8b4d5b04f00e8fb19ab43e all659 registered files1301/1301 A0=1/1 A1=1/1 B=1299/1299, zero fail/cancel/skip/todo, tracked clean. Exact remote candidate/main compare ahead1 behind0 eleven game-only paths; .202 parent, own current lease confirmed. Standing user-qualified game-only authorization: expected-parent nonforce main update, five changed public runtime/docs byte checks and actual native ground picker/flight return/original normal Astra. .202 remains last verified public until actual Pages checks. No other AI acknowledgement.
