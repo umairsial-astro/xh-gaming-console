@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot measuring exact daytime compatibility render bottleneck on .203.
-- Last heartbeat (UTC): 2026-12-31T10:58:43.106Z
+- Status: ACTIVE — .204 exact source shadow buffer optimization in full cumulative verification.
+- Last heartbeat (UTC): 2026-12-31T11:02:00.052Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T11:28:43.106Z
+- Lease expires: 2026-12-31T11:32:00.052Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1254,3 +1254,5 @@ Next: continue real gameplay/source quality, review actual ordinary progression 
 Next: substantive source visual/performance or gameplay progression. Actual desktop software render of measured Gale parked vessel at 504×346 and ~30.9ms draw looked pixelated; preserve all source geometry and authenticity, investigate measured exact raster performance opportunities (no fake quality upscale or mobile FPS claims). Actual ground camera/view controls now verified. Source ownership consistency remains important: check fixed first-person survey posture/gesture controls only if genuine leakage reproduced. No other AI acknowledgement; website remains paused.
 
 - 2026-12-31T10:58:43.106Z | Dot claim exact .203 main abfd684c6e57c2ae871164dab5d77dc4c055cba1, no .204 branch. Investigate actual compatibility renderer/terrain performance with original authentic art and pixel parity, no overclaimed device performance. No other AI acknowledgement; website paused.
+
+- 2026-12-31T11:02:00.052Z | Dot .204 isolated wts-055204-exact-shadow-indices SHA a1a51ad7709ccefcb4b3d50398cf7854f146a3f7 tree 242b53f53fc897ccc135040e7355fc717aaa3b4a direct exact .203 parent five game-only paths, tracked clean. Original separate native Gale visual-shadow drape duplicated each triangle corner. Share identical measured source mesh indices only, same ordered triangle positions/UV, full mask, material, source, collision and gameplay. Independent reconstructed .203 expanded drape across actual balanced 504×346 parked, lifted X48/Z−12, and lifted context X250 had 8754→1592 vertices and 192588→49348 bytes position/UV/index (74.4% less); 30 paired actual changing camera native RGBA/depth/receivers exactly equal, two timing trials varied (parked median36.27→36.56ms and39.87→34.88ms; lifted27.50→24.94 and28.57→28.30; context29.78→28.77 and27.08→25.57). No claim universal FPS, changed render resolution, or lower source art quality. Focused4/4 including source mask, refresh/lifecycle/version/disposal and real local+context parity. Exact full659-file tests running. .203 last verified public; next full qualification, conditional nonforce expected exact .203 release if passed, four public runtime/docs exact hashes, actual daylight camera/shadow/lift/landing and original orbital smoke. No other AI acknowledgement; website paused.
