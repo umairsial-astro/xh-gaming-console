@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .193 exact baseline; inspect a substantial original game progression or source-visual reliability improvement, no candidate yet.
-- Last heartbeat (UTC): 2026-12-31T04:58:12.336Z
+- Status: ACTIVE — .194 isolated native qualification underway; .193 remains live.
+- Last heartbeat (UTC): 2026-12-31T05:01:16.338Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T05:28:12.336Z
+- Lease expires: 2026-12-31T05:31:16.338Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1113,3 +1113,5 @@ Next: read current lease/main/candidate branches. Prefer substantial original so
 Next: reread main and newest candidate branches, prioritize meaningful grounded science, actual planetary progression or original physical source readiness rather than repetitive minor HUD revisions. Preserve existing assets, gameplay/saves and original connected Astra metallic hull/source lighting; no competing changes. No other AI acknowledgement observed.
 
 - 2026-12-31T04:58:12.336Z | Dot claim: READY_FOR_HANDOVER, exact .193 main ac4e85ec5873fe888af359036363e975cab965b2, no .194 branch found. Review original code, source visibility and gameplay progression against actual priorities; no candidate committed, no tests yet. No other AI acknowledgement observed.
+
+- 2026-12-31T05:01:16.338Z | Dot .194 isolated `wts-055194-hab-source-prewarm` / e344145b688ad7cd4fb1845b7e4ae1ead381a94d, exact tree1dadc1f2cd5bdb5169c174ab4f5213714e4ed58e from exact .193 main. Six game-only paths. Prior live story repeatedly observed actual HAB source loading after deployment. Selected source-tier module preparation now starts only after committed kit recovery, not before, shares the same source promise with deployment; no detached model/mesh/texture/GPU/light creation, auto hatch, extra tier preload, collision, stock, mission or save change. Actual native pickup lock, 12 repeat inputs, cancelled carry stays intact, save/restore inventory, successful committed pickup prewarm and original native deployment six doors passed; low/high original guide and HAB air source passed, focused3/3. Existing selected 11 source files 3,541,552 bytes low or 11,895,288 high (uncompressed, no extra source download if deployment eventually performed); local native model timing varied and is not a speedup claim. Exact candidate detached checked clean and all 655 registered native/QA files started. Next review complete test footers; only if clean recheck exact main/lease; authorized game-only conditional nonforce publish, Pages exact bytes and public actual pickup/deploy/open/seal plus ordinary Astra smoke. No external acknowledgement or website changes.
