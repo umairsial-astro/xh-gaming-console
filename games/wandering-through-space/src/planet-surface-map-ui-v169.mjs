@@ -17,7 +17,7 @@ export function planetSurfaceMapContext(world){
 export function applyPlanetSurfaceMapUI(world,{local=false,doc=globalThis.document}={}){
  syncSurveyLogMapUI(world,{local,doc});
  syncGaleWalkUI(world,{local,doc});
- const v=world.planetSurface;if(!v?.active){clearWrightOptical(world);return false;}if(world.atlasBridge?.active||v.field?.siteId!=='pluto-wright-west')clearWrightOptical(world);if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
+ const v=world.planetSurface;if(!v?.active){clearWrightOptical(world);return false;}const heritage=doc?.getElementById?.('mars-history-sites');if(heritage)heritage.hidden=true;if(world.atlasBridge?.active||v.field?.siteId!=='pluto-wright-west')clearWrightOptical(world);if(isEnceladusObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return enceladusMapUI(world,{local,doc});}if(isOvdaObservation(v)){clearSurveyBodyOverview(world);clearVenusVeneraReference(world);return ovdaMapUI(world,{local,doc});}
  const name=v.field.siteName||v.profile.name,$=id=>doc?.getElementById(id);
  const set=(id,value)=>{const el=$(id);if(el&&el.textContent!==value)el.textContent=value;};
  set('radar-caption',name.toUpperCase()+' TERRAIN');
