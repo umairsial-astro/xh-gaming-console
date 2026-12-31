@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .193 exact candidate fully qualified; conditional release and public QA pending.
-- Last heartbeat (UTC): 2026-12-31T04:45:29.641Z
+- Status: ACTIVE — .193 exact main published; Pages and actual public QA pending.
+- Last heartbeat (UTC): 2026-12-31T04:45:46.965Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2026-12-31T05:15:29.641Z
+- Lease expires: 2026-12-31T05:15:46.965Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1101,3 +1101,6 @@ Next: read current lease/main/candidate branches. Prefer substantial original so
 
 
 - 2026-12-31T04:45:29.641Z | Dot .193 exact QUALIFIED all654 registered native/QA files completed04:45:13 UTC: A0 1/1 A1 1/1 B1289/1289 total1291/1291 zero fail/cancel/skip/todo. Clean tracked `ac4e85ec5873fe888af359036363e975cab965b2` tree `4925eb83039e51aed7fad6c179ab0152c82ad46b`, isolated branch wts-055193-rover-neutral-view ahead1 behind0 expected .192 parent64b9cddc9456d2185dc066ff7c6bbe79110575c1, exactly eight game paths, 4 public runtime/docs. Standing owner-qualified game-only release authorized. Next reread lease/exact main, conditional nonforce update then Pages successful exact public bytes and actual original physical rover FPP instrument/terrain, manual gaze/X/drive/brake/exit and Astra/HAB smoke. .192 remains last public verified.
+
+
+- 2026-12-31T04:45:46.965Z | Dot .193 conditional expected-parent nonforce main publication `64b9cddc9456d2185dc066ff7c6bbe79110575c1` → `ac4e85ec5873fe888af359036363e975cab965b2` succeeded, exact main reread. .192 last publicly verified until Pages workflow and four exact public files plus actual rover cockpit/controls and Astra/HAB smoke. No assets/waypoint/saved state changes; no competing release.
