@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .226 exact source per-phase projection investigation; main .225 unchanged.
-- Last heartbeat (UTC): 2027-01-01T18:13:02.653Z
+- Status: ACTIVE — .226 actual boost control-layout defect; isolated CSS correction in progress.
+- Last heartbeat (UTC): 2027-01-01T18:18:25.899Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T18:43:02.653Z
+- Lease expires: 2027-01-01T18:48:25.899Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .225, main `9e0d0bacb833691b35dd30430e3dfce588bd4395`, branch `wts-055225-gale-sky-scratch`, 1,340/1,340 native tests, actual sky/Low source sample4 and motion/orbit verified. Balanced safe ordinary fallback.
-- **Current phase:** ACTIVE Dot, isolated .226 investigation against exact .225. No candidate commit yet; preserve ordinary source visuals and gameplay.
+- **Current phase:** ACTIVE Dot isolated .226 against exact .225. Lazy quarter reprojection pixel identical but mixed/no substantial gain (cold first 31.32→30.50, 29.46→27.59, 28.54→27.72, 33.62→33.33ms; moving port 28.78→31.55, aft center 30.74→32.92), discarded. Actual live .225 Mars texture visible, Shift speed299,789.15 game km/s, 12 directional waves, streak overlay1, screenshot genuine straight fast trails. Reproduced independent actionable defect after warning cleared: resting INSPECT HULL x153/y265.19 width114 vs boost x33/y309.38 width109; optical hides and action moves to first grid col; speed wraps & scrollbar changes all action locations. Correct only desktop exterior CSS: stabilized two-line readouts, permanent right-column INSPECT HULL with empty stationary-only optics slot, stable gutter, slightly compact existing controls. No action logic or mobile rail alteration. Focused structural native tests 3/3 passed; goal actual rect parity and no clipping after authorized qualification. Main unchanged.
 - **Next actionable step:** .225 optimized repeated sky painting and first ground AA scratch; Balanced remains guarded at actual 504×346. Avoid obsessing over one feature or forced downscaling: inspect exact current source raster cold quarter and normal camera frame costs, notably reprojecting every cached vertex on every quarter phase (only some are drawn). Investigate lazy exact per-source-vertex reprojection/stamps or other proven material gain, compare RGBA/depth/receiver parity and stationary/moving frame costs. If gain mixed, hold and advance another genuine owner-relevant gameplay or visual problem. Prior conservative quarter union was discarded after mixed performance, do not repeat. Preserve all original assets/gameplay and exact safety gates, no forced rendering or arbitrary resizing. Real mobile viewport QA open when supported. No website edits.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
