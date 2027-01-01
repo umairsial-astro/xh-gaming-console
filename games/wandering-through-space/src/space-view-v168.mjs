@@ -91,6 +91,21 @@ export function spaceDiskBounds(directionCamera,radiusRatio,projection){
  return a[0]>=a[2]||a[1]>=a[3]?null:a;
 }
 
+
+// Software rasterization samples pixel centres. A conservative physical
+// disk/ring rectangle missing every sample centre cannot contribute a
+// fragment at the current backing resolution. Keep a quarter-pixel guard
+// for boundary roundoff and prefetch near the next sample. Unknown/invalid
+// geometry or dimensions fail open; normal GPU/selected/nearby paths stay.
+export function rasterContactMayCoverPixel(bounds,viewport){
+ const W=viewport?.width,H=viewport?.height;
+ if(!Array.isArray(bounds)||bounds.length!==4||!bounds.every(Number.isFinite)||!Number.isInteger(W)||!Number.isInteger(H)||W<=0||H<=0)return true;
+ const [l,b,r,t]=bounds;if(l>r||b>t||l < -1.00001||r>1.00001||b < -1.00001||t>1.00001)return true;
+ const guard=.25,x0=(l+1)*W*.5,x1=(r+1)*W*.5,y0=(1-t)*H*.5,y1=(1-b)*H*.5;
+ return Math.max(0,Math.ceil(x0-.5-guard))<=Math.min(W-1,Math.floor(x1-.5+guard))&&
+  Math.max(0,Math.ceil(y0-.5-guard))<=Math.min(H-1,Math.floor(y1-.5+guard));
+}
+
 const vertexShader=`
  uniform vec4 uRect;
  varying vec2 vScreen;
@@ -580,7 +595,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   }).catch(()=>{if(r.deimosLoad===controller){r.deimosLoad=null;r.deimosState='unavailable';r.deimosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
   streamJobs.add(pending);
  }
- function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,tritonEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now()}={}){
+ function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,tritonEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now(),assetViewport=null}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -627,7 +642,11 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='callisto'){maybeLoadCallisto(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
    if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
    if(s.id==='titan'){r.titanVisible=!samples.some(other=>{if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm||other.id==='phobos'||other.id==='deimos')return false;const [a,b]=visualAxes(other.body),min=Math.min(a,b);if(other.rangeKm<=Math.max(a,b))return false;const sep=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));return other.rangeKm+min<s.rangeKm-s.body.radiusKm&&sep+s.angularRadiusRad<=Math.asin(min/other.rangeKm);});s.visualSource=visualSource('titan');}
-   if(streamingAssets&&!demand.has(s.id))demand.set(s.id,ratio*outer);
+   // This affects source demand only, not mesh/ring visibility, apparent
+   // size, source selection, shape demand or rendering. Selected and nearby
+   // bodies were pinned above. Incidental software contacts with no
+   // possible raster sample may wait for the next genuine pixel footprint.
+   if(streamingAssets&&!demand.has(s.id)&&(!software||rasterContactMayCoverPixel(bounds,assetViewport)))demand.set(s.id,ratio*outer);
    u.uRect.value.fromArray(bounds);r.mesh.renderOrder=-1500+order;
    u.uInverseProjection.value.copy(camera.projectionMatrixInverse);u.uCameraRotation.value.copy(camMatrix);
    u.uBodyFromScene.value.setFromMatrix4(matrix.makeRotationFromQuaternion(inverseBodyQ));
