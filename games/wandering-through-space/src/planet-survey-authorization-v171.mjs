@@ -4,6 +4,17 @@ export function canSurveyBody(id){return SOLID.has(id);}
 export function arrivedSurveyBody(f,id,datedEuropa=false){
  return canSurveyBody(id)&&(id!=='europa'||datedEuropa===true)&&!!f&&f.lock===id&&f.target===id&&f.phase==='Station keeping'&&!f.route;
 }
+// A draft-only arrival altitude for a stopped manually flown ship already
+// near a supported local survey. This never confers survey authorization,
+// changes a route, moves the ship or bypasses the existing clearance hold.
+export function surveyCurrentStandOffKm(f,body,centre,datedEuropa=false){
+ const id=body?.id,vector=v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite);
+ if(!canSurveyBody(id)||id==='europa'&&!datedEuropa||!f||f.route||f.lock||f.clearanceBody||f.phase!=='Manual station flight'||!vector(f.position)||!vector(f.velocity)||!vector(centre)||Math.hypot(...f.velocity)>.01||!(body.radiusKm>0&&Number.isFinite(body.radiusKm)))return null;
+ const altitude=Math.hypot(...f.position.map((n,i)=>n-centre[i]))-body.radiusKm;
+ // Existing normal game arrival envelope and minimum allowed arrival input.
+ if(altitude<1.5||altitude>2.8*body.radiusKm||altitude>1e9)return null;
+ return Math.round(altitude*1000)/1000;
+}
 export function surveyPanelState(f,selected,bodyName=id=>id,datedEuropa=false){
  const preview=selected!==f?.target,eligible=arrivedSurveyBody(f,selected,datedEuropa);
  // The progress bar belongs to the selected card, not a different prior arrival.

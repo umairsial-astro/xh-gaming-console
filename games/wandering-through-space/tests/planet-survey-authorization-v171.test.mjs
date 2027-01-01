@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';import {readFileSync} from 'node:fs';import vm from 'node:vm';import {basename} from 'node:path';
-import {arrivedSurveyBody,surveyPanelState,selectedCoursePresentation} from '../src/planet-survey-authorization-v171.mjs';
-import {engage} from '../src/navigation-flight-v160.mjs';
+import {arrivedSurveyBody,surveyPanelState,selectedCoursePresentation,surveyCurrentStandOffKm} from '../src/planet-survey-authorization-v171.mjs';
+import {engage,step} from '../src/navigation-flight-v160.mjs';
+import {BODIES as GAME_BODIES} from '../src/cosmos-data-v160.mjs';
 const arrived={position:[10,0,0],coveredKm:142000000,track:[[0,0,0],[10,0,0]],lock:'earth',target:'earth',phase:'Station keeping',route:null,velocity:[0,0,0],speed:0,warp:1};
 test('arrival-only authorization: route, preview, clearance hold, malformed locks, and truthful selected progress',()=>{
  assert(arrivedSurveyBody(arrived,'earth'));for(const id of ['mercury','jupiter',null])assert(!arrivedSurveyBody(arrived,id));
@@ -12,6 +13,17 @@ test('arrival-only authorization: route, preview, clearance hold, malformed lock
  assert(!surveyPanelState(route,'earth').eligible);
  const plan={position:[10,0,0],track:[[0,0,0],[10,0,0]],coveredKm:142000000,via:[5,0,0],remainingKm:20};const copy=JSON.stringify(plan);
  const preview=selectedCoursePresentation(plan,'earth','mercury');assert.deepEqual(preview.track,[[10,0,0]]);assert.equal(preview.coveredKm,0);assert.equal(preview.via,undefined);assert.equal(JSON.stringify(plan),copy);assert.equal(selectedCoursePresentation(plan,'earth','earth'),plan);
+});
+test('manual close-body arrival draft uses actual current range, without unlocking survey or moving the ship',()=>{
+ const b=GAME_BODIES.find(x=>x.id==='mars'),centre=[-154537314,7808066,-191771000],f={...arrived,target:'mars',phase:'Manual station flight',lock:null,position:[centre[0],centre[1],centre[2]+4744.234],velocity:[0,0,.000001],route:null};
+ const before=JSON.stringify(f),km=surveyCurrentStandOffKm(f,b,centre);assert.equal(km,1354.734);assert.equal(JSON.stringify(f),before);assert(!arrivedSurveyBody(f,'mars'));
+ for(const state of [{...f,velocity:[0,0,.02]},{...f,route:{}},{...f,clearanceBody:'mars'},{...f,phase:'Clearance hold'},{...f,lock:'mars'},{...f,position:centre},{...f,position:[centre[0],centre[1],centre[2]+b.radiusKm*4]}])assert.equal(surveyCurrentStandOffKm(state,b,centre),null);
+ assert.equal(surveyCurrentStandOffKm(f,b,[NaN,0,0]),null);assert.equal(surveyCurrentStandOffKm(f,{...b,id:'saturn'},centre),null);assert.equal(surveyCurrentStandOffKm(f,{...b,id:'europa'},centre,false),null);
+ // Existing normal course is still the only confirmation; check actual
+ // position change and actual surface gate, not a new simulated arrival.
+ const start=f.position.slice();assert(engage(f,b,centre,{pace:'scale',speed:300,arrivalAltitudeKm:km}));assert(!arrivedSurveyBody(f,'mars'));
+ const get=id=>id==='mars'?centre:[1e12,1e12,1e12];step(f,.1,get,new Set());
+ assert(arrivedSurveyBody(f,'mars'));assert(Math.hypot(...f.position.map((x,i)=>x-start[i]))<.0011);
 });
 class El{
  constructor(tag='div',root=null){this.tag=tag;this.root=root;this.children=[];this.attrs={};this.style={};this.dataset={};this.textContent='';this.hidden=false;this.disabled=false;this.validity={badInput:false};this.value='';this.width=400;this.height=140;this.clientWidth=400;this.clientHeight=140;}
@@ -69,4 +81,13 @@ test('actual navigation console source: dropdown change hides prior-body action 
   else{ids.pace.value='demo';ids.pace.onchange();assert.equal(ids.warp.disabled,false);ids.speed.value='150';ids.warp.value='10';assert.match(ids['pace-hint'].textContent,/deliberately fictional/);}
   ids.go.onclick();assert.equal(activated[0],state);assert.equal(state.target,'mercury');assert.equal(state.speed,150);assert.equal(state.warp,pilot?10:1);assert(state.route.duration>(pilot?10000:100000));
  }
+ const manual={...arrived,position:[0,0,10],lock:null,phase:'Manual station flight',velocity:[0,0,0],route:null},created=made.length,confirmed=[];
+ mod.namespace.openNavigation({mission:{astraNavigation:manual,astraFlight:{speedScale:1,velocityGameMps:[0,0,0]}},worldOwned:true,pilot:{scale(){},precision(){},cruise(){},expedition(){}},onSurface(){throw Error('no premature deploy')},onCourse:f=>confirmed.push(f)});
+ const p=made[created].children[0].shadowRoot,ids=p.ids,stand=ids['current-stand-off'],manualBefore=JSON.stringify(manual);
+ assert.equal(stand.hidden,false);assert.match(stand.textContent,/current altitude · 4 km/);assert.equal(ids.surface.hidden,true);
+ stand.onclick();assert.equal(ids.altitude.value,'4');assert.equal(JSON.stringify(manual),manualBefore);assert.deepEqual(confirmed,[]);
+ ids.target.value='mercury';ids.target.onchange();assert(stand.hidden);ids.altitude.value='7';stand.onclick();assert.equal(ids.altitude.value,'7');
+ ids.target.value='earth';ids.target.onchange();stand.onclick();assert.equal(ids.altitude.value,'4');assert.match(ids['surface-hint'].textContent,/Engage autopilot/);
+ ids.go.onclick();assert.equal(confirmed[0],manual);assert.equal(manual.arrivalAltitudeKm,4);assert.equal(manual.route.approach[2],10);assert(!arrivedSurveyBody(manual,'earth'));
+
 });

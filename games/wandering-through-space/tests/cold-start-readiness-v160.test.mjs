@@ -61,7 +61,7 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/flight-plan-v166.mjs'],'./src/flight-plan-v166.mjs?rev=0.10.55.183');
  assert.equal(imports['./src/astra-bridge-console-v143.mjs'],'./src/astra-bridge-console-v143.mjs?rev=0.10.55.207');
  assert.equal(imports['./src/astra-ground-chapter-v226.mjs'],'./src/astra-ground-chapter-v226.mjs?rev=0.10.55.211');
- assert.equal(imports['./src/navigation-v160.mjs'],'./src/navigation-v160.mjs?rev=0.10.55.179');
+ assert.equal(imports['./src/navigation-v160.mjs'],'./src/navigation-v160.mjs?rev=0.10.55.230');
  const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.229');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });
