@@ -478,6 +478,26 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   return {label:loaded?'Supplied Neptune atlas derivative · unregistered art (embedded Nestaeric credit); not measured clouds or live weather':'Supplied Neptune atlas not resident yet',ready:loaded};
  }
  function visualSource(id){const r=records.get(id),outer=outerPlanetVisualSource(id,r);if(outer)return outer;if(id==='phobos')return phobosOuterStatus(r?.phobosState||'absent',r?.phobosMode||'sphere',r?.phobosReason||'not rendered in this saved reference',r?.phobosEpoch??null);if(id==='deimos')return deimosOuterStatus(r?.deimosState||'absent',r?.deimosMode||'sphere',r?.deimosReason||'not rendered in this saved reference',r?.deimosEpoch??null);if(id==='titan')return titanHazeSourceStatus(!!r?.titanVisible);if(id==='ross128'&&r)return {label:ROSS128_VISUAL.label,ready:true,source:ROSS128_VISUAL.source};if(id==='triton'&&r?.streamSpec?.tritonVoyagerSource)return tritonVoyagerVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1,r.tritonEpoch??null);if(id==='pluto'&&r?.streamSpec?.plutoMvicSource)return plutoMvicVisualStatus(r.streamSpec,r.uniforms.uHasMap.value===1);if(id==='mars'&&r?.streamSpec?.marsMdimSource){const ready=r.uniforms.uMarsMdimSourceUV.value===1&&r.uniforms.uHasMap.value===1,size=r.streamSpec.marsMdimSize?.join('×')||'';return {label:ready?'NASA/USGS MDIM2.1 '+size+' · historical processed optical, planetocentric source map':'NASA/USGS MDIM2.1 source map not resident yet',ready,source:MARS_MDIM.url};}return id==='enceladus'?enceladusOuterVisualStatus(r?.enceladusState||'absent'):id==='ganymede'?ganymedeOuterVisualStatus(r?.ganymedeState||'absent'):id==='europa'?europaOuterVisualStatus(r?.europaState||'absent'):id==='io'?ioOuterVisualStatus(r?.ioState==='ready'&&!r.ioActive?'resident':r?.ioState||'absent',r?.ioEpoch??null):id==='callisto'?callistoOuterVisualStatus(r?.callistoState==='ready'&&!r.callistoActive?'resident':r?.callistoState||'absent',r?.callistoEpoch??null):null;}
+ // Report the actual current source layers, not the route target or a
+ // request count. A loaded globe and pending clouds/rings are distinct;
+ // a reconstruction or unavailable historical shape is not a texture.
+ function sourceReadiness(id){
+  const r=records.get(id);if(disposed||!r)return null;
+  const source=visualSource(id),mapped=r.uniforms.uHasMap.value===1,detail=source?.label;
+  if(SPACE_BODY_IDS.includes(id)||r.streamSpec?.map){
+   const layers=textureFields.filter(([key,,enabled])=>key!=='map'&&r.streamSpec?.[key]&&r.uniforms[enabled].value!==1).map(([key])=>key==='ringMap'?'ring':'cloud');
+   const reason=r.streamState==='retry'?'retry pending':r.streamState==='loading'?'loading':'awaiting source';
+   if(mapped&&layers.length)return {state:'partial',text:'Globe texture loaded · '+layers.join(' / ')+' '+reason,detail:detail||'Original supplied globe loaded; additional registered layers are not yet resident. Not live imagery.'};
+   if(mapped)return {state:'ready',text:'Source texture loaded · not live imagery',detail:detail||'Original supplied source texture; historical or illustrative, not live imagery.'};
+   const state=r.streamState==='retry'?'retry':r.streamState==='loading'?'loading':'waiting';
+   return {state,text:(state==='retry'?'Texture unavailable · retry pending':state==='loading'?'Source texture loading':'Awaiting source texture')+' · colour-only disk',detail:detail||'Temporary catalogue colour/phase; no source globe texture applied.'};
+  }
+  if(mapped)return {state:'ready',text:'Source texture loaded · not live imagery',detail:detail||'Original supplied source texture; not live imagery.'};
+  if((id==='phobos'||id==='deimos')&&source?.ready)return {state:'ready',text:'Historical source shape · not live imagery',detail:detail||'Historical source shape.'};
+  if(source?.state==='loading')return {state:'loading',text:'Source detail loading · representative disk',detail:detail||'Historical source detail not yet active.'};
+  if(source?.state==='unavailable')return {state:'retry',text:'Source detail unavailable · representative disk',detail:detail||'Historical source detail is unavailable.'};
+  return {state:'representative',text:'Representative view · not live imagery',detail:detail||'Representative catalogue geometry/colour; no resolved source texture.'};
+ }
  function maybeLoadEnceladus(r,bounds,s,selectedBodyId){
   if(r.enceladusLease||(!loader&&!enceladusTextureLoader)||Date.now()<r.enceladusRetryAt||!shouldLoadEnceladusOuter({bounds,angularRadiusRad:s.angularRadiusRad,selected:selectedBodyId==='enceladus'}))return;
   const lease=acquireEnceladusOuterMap(software||mobile,enceladusTextureLoader?{textureLoader:enceladusTextureLoader}:undefined);r.enceladusLease=lease;r.enceladusState='loading';
@@ -714,5 +734,5 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(scene.fog===null)scene.fog=previous.fog;
   delete scene.userData.spaceObserverKm;delete scene.userData.spaceEpochMs;delete scene.userData.spaceMarsMapEpochMs;delete scene.userData.spaceViewSource;
  }
- return {group,update,setPlanetAssets,releaseStreamTextures,streamInventory,dispose,visualSource,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
+ return {group,update,setPlanetAssets,releaseStreamTextures,streamInventory,dispose,visualSource,sourceReadiness,get samples(){return lastSamples;},get error(){return lastError;},get disposed(){return disposed;}};
 }
