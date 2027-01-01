@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .224 exact adaptive inspection budget candidate qualifying; .223 deployed ordinary fallback, ground feature unverified.
-- Last heartbeat (UTC): 2027-01-01T17:22:57.034Z
+- Status: ACTIVE — .224 main advanced, exact Pages and actual safe ground sample activation pending.
+- Last heartbeat (UTC): 2027-01-01T17:29:35.821Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T17:52:57.034Z
+- Lease expires: 2027-01-01T17:59:35.821Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .222, main `385d8fca07eac777c4521a01fd645324d767fd4b`, branch `wts-055222-gale-source-raster`, 1,336/1,336 native tests and actual desktop live verification below.
-- **Current phase:** ACTIVE; .224 exact `wts-055224-gale-adaptive-aa-budget` SHA `783fcd03ef37e28a5853070fe44e8f646e054253`, tree `1441e4a6b5b1698b51bcf49cb66f7e894245b3c7`, five game-only paths directly from current main .223. .223 ground actual safe fallback never reached four samples because compatibility upshift spent measured headroom during cooldown (Balanced480→576, Low493→560). New trial retains only current measured width after 2 actual <25ms frames, 6.5s deadline one attempt per pose/viewport/backing/quality, immediate >32ms release, valid actual completion extends, no forced sizing reduction or saved quality change. Native source/drift/gate and original mobile/stationary tests pass; full exact qualification running. Actual public ground sample4 and motion exit required; .222 last fully public-verified feature baseline.
+- **Current phase:** ACTIVE; .224 exact main advanced conditionally nonforce to `783fcd03ef37e28a5853070fe44e8f646e054253` tree `1441e4a6b5b1698b51bcf49cb66f7e894245b3c7`, branch `wts-055224-gale-adaptive-aa-budget`, 678 registered files 1338/1338 tests (A0=1 A1=1 B=1336), zero fail/cancel/skip/todo, ahead1 behind0 five game-only paths. .222 last fully live verified feature baseline; current corrective candidate .224 needs Pages and real source sample4, then immediate movement/slow fallback.
 - **Next actionable step:** .222 exact source terrain optimization validated but actual stopped aft and forward Gale still ~32–39ms, no safe ground AA yet. Profile actual fully resident registered Gale horizon path (MOLA/CTX + context blend and existing sky directional haze; preserve exact original source/tint/opacity/terrain). Native full scene source draw 480 aft baseline now ~22–26ms; use actual original geometry/maps, compare paired median and exact RGBA/depth/receiver/shadow with old generic path. Consider a narrow exact horizon opaque blend fast path or cache only proven unchanged inputs; no source LOD cuts, no fake shadows or arbitrary reductions. If not materially faster, hold candidate and revisit one source-local AA method with exact subpixel occlusion and bounded cost rather than forcing whole-ground history. Actual mobile geometry still open when device browser available. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
