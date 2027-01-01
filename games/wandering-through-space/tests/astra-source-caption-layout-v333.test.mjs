@@ -20,14 +20,14 @@ test('actual source readiness caption is after both action groups, never inside 
  const caption=left.indexOf(cue);
  assert(tele>=0&&gear>tele&&caption>gear);
  assert.match(left.slice(gear,caption),/<button id="astra-drive-plus"[^>]*>\+<\/button><\/div>$/);
- assert.match(left.slice(caption),/^<small id="astra-optical-caption" hidden><\/small><div id="rover-telemetry"/);
+ assert.match(left.slice(caption),/^<small id="astra-optical-caption" hidden><\/small><button id="astra-optical-deep"[^>]* hidden disabled>DEEP OPTICS<\/button><div id="rover-telemetry"/);
  assert.doesNotMatch(left.slice(tele,gear),/astra-optical-caption/);
  assert.doesNotMatch(control.match(/const MOVABLE=\[[^\]]+\]/)?.[0]||'',/astra-optical-caption/);
  assert.match(control,/syncAstraSkySourceCaption\(this,\$\('astra-optical-caption'\)\)/);
  assert.match(control,/syncAstraSkySourceCaption\(null,\$\('astra-optical-caption'\)\)/);
  // On mobile these are all the original rail actions, independent of the
  // left HUD caption. This is source/structure QA, not a device screenshot.
- for(const id of ['astra-speed-control','astra-cruise-hold','astra-sky-select','astra-frame-sky','astra-optical-view','astra-inspection-open','precision-mode-button','astra-drive-gear']){
+ for(const id of ['astra-speed-control','astra-cruise-hold','astra-sky-select','astra-frame-sky','astra-optical-view','astra-optical-deep','astra-inspection-open','precision-mode-button','astra-drive-gear']){
   assert.match(control.match(/const MOVABLE=\[[^\]]+\]/)[0],new RegExp("'"+id+"'"));
   if(id==='precision-mode-button'){assert.equal((factory.match(/button.id='precision-mode-button'/g)||[]).length,1);assert.match(factory,/ensurePrecisionButton\(\).*?const host=\$\('flight-telemetry'\);.*?host.appendChild\(button\)/);}
   else assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
@@ -37,6 +37,7 @@ test('actual source readiness caption is after both action groups, never inside 
 test('caption hidden state has no box, visible state wraps without intrinsic widening, retaining the compact grid CSS',()=>{
  const css=html.slice(html.indexOf('/* Source readiness is read-only'),html.indexOf('/* Exterior pilot HUD:'));
  assert.match(css,/#astra-optical-caption\[hidden\]\{display:none!important\}/);
+ assert.match(css,/#astra-optical-deep\[hidden\]\{display:none!important\}/);
  assert.match(css,/\.world-top-left>#astra-optical-caption:not\(\[hidden\]\)\{/);
  assert.match(css,/display:block;flex:none;align-self:stretch;width:0;min-width:100%;max-width:100%;box-sizing:border-box/);
  assert.match(css,/overflow-wrap:anywhere;pointer-events:auto/);
