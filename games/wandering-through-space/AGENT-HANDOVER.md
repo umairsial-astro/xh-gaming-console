@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .229 exact live; close-body stars corrected and actual survey/landing verified.
-- Last heartbeat (UTC): 2027-01-01T19:57:27.181Z
+- Status: ACTIVE — Dot reviews manual close-body arrival/survey affordances on exact .229.
+- Last heartbeat (UTC): 2027-01-01T19:58:05.394Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T19:57:27.181Z
+- Lease expires: 2027-01-01T20:28:05.394Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .229, main `190078e92f5feb0a1bbd993786547b8a38d3496f`, branch `wts-055229-physical-star-occlusion`, 1,342/1,342 native tests. Actual exterior Mars approach, angular growth, source survey return, boost/coast and local landing verified; no stars through opaque disk.
-- **Current phase:** READY_FOR_HANDOVER; .229 exact live, no .230 candidate or uncommitted product work.
+- **Current phase:** ACTIVE Dot, .229 exact live; check manual approach arrival and landing UX, no .230 candidate.
 - **Next actionable step:** Continue user-priority exterior and original Astra quality. Physical hardware/short/mobile remains unverified (owner device unavailable; cloud software). When available, independently test full screens and manual framing on owner device. Otherwise meaningful gameplay/visual testing: close-body angular growth, safe approach and existing survey return confirmed .229; explore actual manual course confirmation/remaining unsupported landing affordances or a genuine quality defect, only qualified narrow changes. Avoid cosmetic churn, arbitrary apparent scaling, forced camera, fake terrain, unsupported hardware claims. Keep X HORIZON website paused.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
