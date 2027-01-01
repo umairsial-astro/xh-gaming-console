@@ -75,6 +75,25 @@ const sunCoarse=view('sol').globe.userData.globe.geometry;assert.equal(sunCoarse
 assert(canStationOpticalView(world));const optical=toggleStationOpticalView(world,epoch);assert.equal(optical.id,'sol');assert(optical.zoom>=16&&optical.zoom<=512);frame();assert.equal(root.visible,false);assert(camera.fov<ordinaryFov/10);assert.equal(world.stage.host.dataset.stationOpticalZoom,String(optical.zoom));trueScale('sol');
 assert.equal(view('sol').globe.userData.globe.material.map,sunMap);assert.equal(view('sol').sample.visualEquatorialRadiusKm/view('sol').sample.rangeKm,physical);
 if(process.env.WTS_OPTICS_QA){const {writeFileSync}=await import('node:fs');const out=new Uint8ClampedArray(960*540*4);new SoftwareRaster().draw(space.scene,camera,{data:out,width:960,height:540},960,540);const rgb=Buffer.alloc(960*540*3);for(let i=0,j=0;i<out.length;i+=4,j+=3){rgb[j]=out[i];rgb[j+1]=out[i+1];rgb[j+2]=out[i+2];}writeFileSync(process.env.WTS_OPTICS_QA,Buffer.concat([Buffer.from('P6\n960 540\n255\n'),rgb]));}
+// Rotating a fitted landscape optical scene into a long portrait viewport
+// formerly kept 89x: at 320x800 and 320x900 the actual Sun disk extended
+// past both sides. Refitting only the camera lens, not the source geometry.
+const resizeAngle=view('sol').sample.visualEquatorialRadiusKm/view('sol').sample.rangeKm;
+const resizeFov=camera.fov;
+for (const [rw,rh] of [[390,844],[320,800],[320,900]]) {
+ camera.aspect=rw/rh;camera.updateProjectionMatrix();world.stage.canvas.width=rw;world.stage.canvas.height=rh;frame();
+ const ratio=Math.tan(Math.asin(resizeAngle))/(Math.tan(camera.fov*Math.PI/360)*camera.aspect);
+ const oldRatio=Math.tan(Math.asin(resizeAngle))/(Math.tan(resizeFov*Math.PI/360)*camera.aspect);
+ assert(ratio<=.42+1e-8);assert(world._stationOptics.zoom<optical.zoom);
+ assert.equal(world.stage.host.dataset.stationOpticalZoom,String(world._stationOptics.zoom));
+ const globe=view('sol').globe,draw=()=>{const im=new Uint8ClampedArray(rw*rh*4);new SoftwareRaster().draw(space.scene,camera,{data:im,width:rw,height:rh},rw,rh);return im;};
+ const on=draw();globe.visible=false;const off=draw();globe.visible=true;
+ let pixels=0,minX=rw,maxX=-1;for(let y=0;y<rh;y++)for(let x=0;x<rw;x++){const i=(y*rw+x)*4;if(on[i]!==off[i]||on[i+1]!==off[i+1]||on[i+2]!==off[i+2]){pixels++;minX=Math.min(minX,x);maxX=Math.max(maxX,x);}}
+ assert(pixels>1000&&minX>rw*.2&&maxX<rw*.8,JSON.stringify({pixels,minX,maxX,rw}));
+ assert.equal(view('sol').sample.visualEquatorialRadiusKm/view('sol').sample.rangeKm,resizeAngle);trueScale('sol');assert.equal(JSON.stringify(f),navBeforeOptical);assert.equal(JSON.stringify(m.vehicleControl),ownerBeforeOptical);
+ console.log('Actual source Sun resized',rw,rh,'old ratio',oldRatio,'new ratio',ratio,'zoom',world._stationOptics.zoom,'pixels',pixels,'bounds',minX,maxX);
+}
+camera.aspect=960/540;camera.updateProjectionMatrix();world.stage.canvas.width=960;world.stage.canvas.height=540;frame();assert.equal(world._stationOptics.zoom,optical.zoom);assert.equal(camera.fov,resizeFov);
 const zoomed=visiblePixels('sol',960,540);assert(zoomed.visible>1000&&zoomed.visible>sun.visible*20,JSON.stringify(zoomed));assert.equal(JSON.stringify(f),navBeforeOptical);assert.equal(JSON.stringify(m.vehicleControl),ownerBeforeOptical);console.log('PASS real Sun optical projection',optical.zoom,'times, actual pixels',sun.visible,'→',zoomed.visible,'physical ratio unchanged',physical);
 // Measure the actual source-mapped, native optical disk against the
 // analytic ray/sphere intersection, not a hand-drawn circle or enlarged body.
@@ -109,6 +128,10 @@ function nepPixels(){const globe=view('neptune').globe,draw=()=>{const W=960,H=5
 const standardPixels=nepPixels(),deep=toggleStationDeepOpticalView(world,epoch);assert(deep.deep&&deep.zoom>512&&deep.zoom<=32768);frame();assert.equal(world.stage.host.dataset.stationOpticalZoom,String(deep.zoom));assert(camera.fov<oldFov);assert(!root.visible);trueScale('neptune');assert.equal(view('neptune').sample.visualEquatorialRadiusKm/view('neptune').sample.rangeKm,nepRatio);const deepPixels=nepPixels();
 assert(deepPixels>1000&&deepPixels>standardPixels*100);assert.equal(JSON.stringify(f),nepBefore);assert.equal(JSON.stringify(m.vehicleControl),nepOwner);
 assert.equal(toggleStationDeepOpticalView(world,epoch).zoom,512);frame();assert.equal(camera.fov,oldFov);assert.equal(nepPixels(),standardPixels);
+// Deep→standard after orientation change must restore the *current* fitted lens.
+assert(toggleStationDeepOpticalView(world,epoch).deep);frame();camera.aspect=320/900;camera.updateProjectionMatrix();world.stage.canvas.width=320;world.stage.canvas.height=900;frame();
+const portraitDeep=world._stationOptics.zoom,portraitStandard=stationDeepOpticalZoom(world);assert(portraitDeep<deep.zoom&&portraitDeep>512);assert.equal(portraitStandard.zoom,512);assert(portraitStandard.closed);assert.equal(toggleStationDeepOpticalView(world,epoch).zoom,512);frame();assert.equal(world._stationOptics.zoom,512);trueScale('neptune');
+camera.aspect=960/540;camera.updateProjectionMatrix();world.stage.canvas.width=960;world.stage.canvas.height=540;frame();assert.equal(nepPixels(),standardPixels);
 assert(toggleStationDeepOpticalView(world,epoch).deep);frame();assert(toggleStationOpticalView(world,epoch).closed);frame();assert(root.visible);assert.equal(camera.fov,62);assert.equal(stationDeepOpticalZoom(world),null);assert.equal(JSON.stringify(f),nepBefore);
 console.log('PASS actual source Neptune standard→deep resolved pixels',standardPixels,'→',deepPixels,'explicit zoom',deep.zoom,'true diameter unchanged and exact restore');
 assert.equal(frameStationSkyContact(world,'sol',epoch)?.target,'sol');frame();

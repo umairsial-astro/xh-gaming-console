@@ -57,7 +57,7 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/field-guide-phobos-hirise-v315.mjs'],'./src/field-guide-phobos-hirise-v315.mjs?rev=0.10.55.180');
  assert.equal(imports['./src/render-stage-continuity-v124.mjs'],'./src/render-stage-continuity-v124.mjs?rev=0.10.55.225');
  assert.equal(imports['./src/mars-sky-raster-v135.mjs'],'./src/mars-sky-raster-v135.mjs?rev=0.10.55.225');
- for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name==='astra-terminal-v160.mjs'?'172':name==='astra-stern-visual-v154.mjs'?'208':name==='astra-target-view-v190.mjs'?'234':'223'));
+ for(const name of ['astra-pilot-art-v127.mjs','astra-stern-visual-v154.mjs','astra-target-view-v190.mjs','astra-terminal-v160.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.'+(name==='astra-terminal-v160.mjs'?'172':name==='astra-stern-visual-v154.mjs'?'208':name==='astra-target-view-v190.mjs'?'235':'223'));
  assert.equal(imports['./src/flight-plan-v166.mjs'],'./src/flight-plan-v166.mjs?rev=0.10.55.183');
  assert.equal(imports['./src/astra-bridge-console-v143.mjs'],'./src/astra-bridge-console-v143.mjs?rev=0.10.55.207');
  assert.equal(imports['./src/astra-ground-chapter-v226.mjs'],'./src/astra-ground-chapter-v226.mjs?rev=0.10.55.211');
