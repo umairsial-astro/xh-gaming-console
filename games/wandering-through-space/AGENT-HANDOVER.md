@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .233 isolated exact subpixel source candidate in full qualification, .232 live.
-- Last heartbeat (UTC): 2027-01-01T20:48:02.850Z
+- Status: ACTIVE — Dot; .233 published main after 1,346/1,346, Pages and live verification pending.
+- Last heartbeat (UTC): 2027-01-01T20:54:26.495Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T21:18:02.850Z
+- Lease expires: 2027-01-01T21:24:26.495Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .232, main `b94044401e4b93af15479458d2117d784c3aa946`, branch `wts-055232-open-centre-locator`, 1,345/1,345 native tests. Actual boost, distant native Mars visibility/transparent locator, camera-only Mars/Sun optics verified.
-- **Current phase:** ACTIVE Dot .233 exact candidate `wts-055233-subpixel-source-disk` `f1575841cf3405c8cffc87f378f8a482a85f2e64`, tree `b7aecbb0d46d66642ee4ce96ffafec2288de8911` 681 registered files full tests running; .232 exact live.
-- **Next actionable step:** Complete exact .233 qualification. If pass, conditional lease/main publication, Pages four changed bytes, live low/Balanced actual distant Mars and source optics; compare actual low backing and native fractional coverage, no arbitrary disk enlargement or unsupported physical device/GPU claims. Keep original foreground/large-body/shape/ring/cloud/surface paths untouched. Website paused.
+- **Current phase:** ACTIVE Dot .233 exact main `f1575841cf3405c8cffc87f378f8a482a85f2e64` tree `b7aecbb0d46d66642ee4ce96ffafec2288de8911`, branch `wts-055233-subpixel-source-disk`, 681 registered files A0=1 A1=1 B=1344; 1,346/1,346 zero fail/cancel/skip/todo. Conditional nonforce exact direct parent four game-only paths. Pages/live pending; .232 last verified live.
+- **Next actionable step:** exact .233 Pages success, compare four public files; actual low compatibility rendering after deep boost at distant Mars and actual source optics. Restore default settings after cloud test. No premature live claim.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
