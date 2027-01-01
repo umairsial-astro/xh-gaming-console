@@ -63,7 +63,7 @@ export function stationaryExteriorSample(detail,elapsed,now){
  detail.fast=elapsed<22?Math.min(12,detail.fast+1):0;if(detail.fast>=12&&now>=detail.readyAfter){detail.active=true;detail.slow=0;detail.fineFast=0;detail.fineReadyAfter=now+1500;}
 }
 // Real four-quarter-pixel samples of the existing source geometry, only
-// while an explicit software exterior hull-inspection camera is settled.
+// while an explicit software exterior hull-inspection or small Saturn optical camera is settled.
 // No added geometry, brightness, bloom, resizing or moving-camera history.
 // Local source state and exact material/texture ownership are checked before
 // history carries over. Tiny dated celestial motion is below this lens's
@@ -116,7 +116,7 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;delete this.host.dataset.cpuOpticalSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
  syncStationaryExterior(scene,camera,now){
   const prev=this.cpuExteriorDetail;
   const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
@@ -223,11 +223,13 @@ export class RenderStage extends Base{
    this.cpuImage.data.set(this.skyPixels);image=this.cpuImage;image.skyWithoutSun=this.skyWithoutSun;
   }catch{this.skyWithoutSun=null;ctx.clearRect(0,0,W,H);if(scene.userData.sky?.vacuum){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}else if(scene.userData.sky)this.skyWithoutSun=paintSky(ctx,W,H,camera,scene.userData.sky);image=ctx.getImageData(0,0,W,H);image.skyWithoutSun=this.skyWithoutSun;}
   this.raster??=new SoftwareRaster();
-  const eligible=scene.userData.stationaryAstraInspectionAA===true&&scene.userData.sky?.vacuum===true&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&!scene.fog?.density&&W*H<=1040*720;
+  const hullAA=scene.userData.stationaryAstraInspectionAA===true,opticalAA=scene.userData.stationaryAstraSaturnOpticsAA===true;
+  const eligible=(hullAA||opticalAA)&&scene.userData.sky?.vacuum===true&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&!scene.fog?.density&&W*H<=1040*720;
   if(eligible)this.inspectionAA??=new InspectionSourceAA();
   const sample=this.inspectionAA?.begin(scene,camera,W,H,eligible,this.drawMs,performance.now())||null;
   const stats=this.raster.draw(scene,camera,image,W,H,sample),samples=this.inspectionAA?.resolve(image,sample)||0;
-  if(samples)this.host.dataset.cpuInspectionSamples=String(samples);else delete this.host.dataset.cpuInspectionSamples;
+  if(samples&&hullAA)this.host.dataset.cpuInspectionSamples=String(samples);else delete this.host.dataset.cpuInspectionSamples;
+  if(samples&&opticalAA)this.host.dataset.cpuOpticalSamples=String(samples);else delete this.host.dataset.cpuOpticalSamples;
   ctx.putImageData(image,0,0);
   this.host.dataset.visibleTriangles=String(stats.visible);this.host.dataset.scannedTriangles=String(stats.scanned);this.host.dataset.rasterFragments=String(stats.fragments);this.host.dataset.shadowedPixels=String(stats.shadowed);this.host.dataset.raster='depth-buffer / exact lazy shading / static mesh frustum / cached sky';
  }

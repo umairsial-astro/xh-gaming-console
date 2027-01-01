@@ -75,6 +75,21 @@ export function stationaryAstraExterior(world,exterior,ground,input){
   stopped(q.velocityGameMps,.02)&&stopped(nav?.velocity,1e-8)&&Math.abs(q.yawRate)<=.002&&Math.abs(q.bank)<=.003&&!q.cruiseHold&&!q.boost&&
   !input?.forward&&!input?.right&&!input?.jump&&!input?.down&&!input?.sprint);
 }
+// The capped Saturn lens can resolve its historical radial source at only
+// tens of backing pixels. Gate the exact existing quarter-pixel resolver
+// on the actual stationary camera and resident globe/ring source, never a
+// new magnification or blanket celestial rendering change.
+export function stationarySaturnOpticalAA(world,scene,camera,framed,lighting){
+ const optics=world._stationOptics,H=world.stage?.canvas?.height;
+ if(!framed||optics?.id!=='saturn'||optics.zoom!==512||scene.userData.stationaryAstraExterior!==true||
+  !['normal','caution'].includes(lighting?.mode)||world.settings?.reducedMotion||globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches===true||
+  !Number.isFinite(H)||H<=0||!(camera.fov>0)||!(optics.angleDeg>0))return false;
+ const source=world._stationSkyViews?.get(scene)?.sourceReadiness?.('saturn');
+ // Registered outer F-ring/equatorial radius ratio, for the sampling budget
+ // only. The native source geometry, UVs, physical scale and camera stay exact.
+ const span=H*Math.tan(optics.angleDeg*Math.PI/360)/Math.tan(camera.fov*Math.PI/360)*(140612/60268);
+ return source?.state==='ready'&&span>=12&&span<=160;
+}
 export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){const m=world.m,q=m.astraFlight,p=astraPosition(m),space=rec.space,cam=world.camera,exterior=world.settings.camera==='third-person';
  // The actual game observer and station attitude are applied by
  // frameStationWorld after this source camera. Never allocate the separate
@@ -109,8 +124,9 @@ export function frameAstraPilotVisual(rec,world,t=0,input=world.input?.()||{}){c
   cam.position.copy(eye);cam.lookAt(eye.clone().add(dir));frameDisplayAim(world,cam,aim);
   if(actual){applyAstronautFPP({root:actor,camera:cam,enabled:true,allowCutaway:true});cam.near=.000016;cam.updateProjectionMatrix();}
  }
- frameStationOpticalView(world,root,cam,input);
+ const framedOptics=frameStationOpticalView(world,root,cam,input);
+ space.scene.userData.stationaryAstraSaturnOpticsAA=stationarySaturnOpticalAA(world,space.scene,cam,framedOptics,lighting);
  space.scene.userData.stationaryAstraInspectionAA=!!(space.scene.userData.stationaryAstraExterior&&exterior&&!ground&&world._stationExteriorMode==='orbit'&&world._stationExteriorTracking===false&&world._stationCameraRelative===true&&!world._stationOptics&&['normal','caution'].includes(lighting.mode)&&!world.settings.reducedMotion&&globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches!==true);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);recenterCatalogueSky(space.scene,cam);world.player.visible=actual;world.stage.host.dataset.astraPilotGrip=actual?'source-contact':'not visible / exterior';world.hand.visible=world.dash.visible=world.flightDash.visible=false;world.stage.host.dataset.astraPilot='active';world.stage.host.dataset.astraPilotXYZ=p.map(Math.round).join('/');world.stage.host.dataset.astraPilotSource=String(rec.groups.length);return true;}
 function releaseBridgeActor(rec){if(!rec?.actor)return;clearAstraBridgeActor(rec.actor,rec.camera,rec.actorParent);rec.actor=null;rec.actorParent=null;}
-export function hideAstraPilotVisual(rec){if(rec?.root){resetAstraSternVisual(rec.stern);resetAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);if(rec.practicalFill)rec.practicalFill.visible=false;rec.root.visible=false;rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;delete rec.space.scene.userData.stationaryAstraInspectionAA;}}
-export function releaseAstraPilotVisual(rec){if(!rec)return;releaseAstraSternVisual(rec.stern);releaseAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;delete rec.space.scene.userData.stationaryAstraInspectionAA;rec.root.removeFromParent();rec.turnPresentation?.removeFromParent();releaseAstraFrontViewport(rec.groups.find(g=>g.id==='front-viewport')?.o);rec.root.clear();releaseStationOrbitScene(rec.space);} // shared source geometry/materials are not owned.
+export function hideAstraPilotVisual(rec){if(rec?.root){resetAstraSternVisual(rec.stern);resetAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);if(rec.practicalFill)rec.practicalFill.visible=false;rec.root.visible=false;rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;delete rec.space.scene.userData.stationaryAstraInspectionAA;delete rec.space.scene.userData.stationaryAstraSaturnOpticsAA;}}
+export function releaseAstraPilotVisual(rec){if(!rec)return;releaseAstraSternVisual(rec.stern);releaseAstraBridgeControls(bridgePilotMount(rec.groups.find(g=>g.id==='control')?.o)||rec.groups.find(g=>g.id==='control')?.o);releaseBridgeActor(rec);rec.space.scene.userData.cabinExposureActive=false;delete rec.space.scene.userData.stationaryAstraExterior;delete rec.space.scene.userData.stationaryAstraInspectionAA;delete rec.space.scene.userData.stationaryAstraSaturnOpticsAA;rec.root.removeFromParent();rec.turnPresentation?.removeFromParent();releaseAstraFrontViewport(rec.groups.find(g=>g.id==='front-viewport')?.o);rec.root.clear();releaseStationOrbitScene(rec.space);} // shared source geometry/materials are not owned.
