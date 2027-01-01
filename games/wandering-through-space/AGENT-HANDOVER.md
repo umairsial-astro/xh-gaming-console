@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot measuring .216 native resolved celestial silhouette and cost; no competing work.
-- Last heartbeat (UTC): 2027-01-01T14:29:19.846Z
+- Status: ACTIVE — Dot .216 native qualification underway; do not compete.
+- Last heartbeat (UTC): 2027-01-01T14:32:44.611Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T14:59:19.846Z
+- Lease expires: 2027-01-01T15:02:44.611Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .215, main `3b85b8074912b33faf26ca135b94e06d5746b27a`, branch `wts-055215-sky-raster-demand`, 1,328/1,328 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** ACTIVE; exact .215 live; measuring real source projection and stationary optical refinement, no candidate yet.
-- **Next actionable step:** measure native resolved celestial disk silhouette/texture projection in actual stationary exterior and explicit OPTICAL INSPECT. Live compatibility-mode Mars/Sun use a coarse faceted disk at large apparent projected sizes; quantify agreement with existing physical angular bounds and actual source textures, and measure raster cost. Consider selective source geometry refinement only if demonstrably improves visible quality while preserving true radius/axes, original material maps, moving-flight frame budget, optics exit and existing Mars LOD behavior. Otherwise pursue another reproducible gameplay defect or source-grounded enhancement. No fake enlargement, arbitrary FPS claims, cosmetic churn or paused website changes. Continue substantive development.
+- **Current phase:** ACTIVE; .215 exact live; .216 isolated `wts-055216-sun-optical-limb` exact `748c1e3b5e52c1940ffe754289c7fa509444ba91`, tree `0285a11dbf9e48bacdee52a1332fdcea08c726b2`. Focused actual native test passes; 960×540 real Sun at89× missing analytic pixels373→55 of40,192, no false enlargement, RGB error7.47→2.02 vs same source 96×64 reference, isolated native median2.35→2.89ms. 48×32 only explicit stationary Sun optics above80px actual backing span, return coarse on exit/flight/small raster, all other bodies and GPU unchanged. Full exact registered suite running. Next: finish qualification, recheck lease/main, conditional release and live verify; no failures or blockers currently.
+- **Next actionable step:** complete all registered native tests on exact .216 candidate; reject on defect, otherwise verify exact parent and own fresh lease, conditional nonforce publish and actual public QA. No competing work, no unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 ## Live release / verification
