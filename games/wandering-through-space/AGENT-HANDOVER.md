@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot reproducing transient Astra source-status control movement on .219; isolated .220 work pending.
-- Last heartbeat (UTC): 2027-01-01T15:59:14.930Z
+- Status: ACTIVE — Dot .220 exact candidate undergoing full native qualification; .219 remains live.
+- Last heartbeat (UTC): 2027-01-01T16:03:09.014Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T16:29:14.930Z
+- Lease expires: 2027-01-01T16:33:09.014Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .219, main `597c2302d8eaa7db4239d12b5debf83fe2c68479`, branch `wts-055219-stationary-source-requalified`, 1,332/1,332 native tests and actual live verification below.
-- **Current phase:** ACTIVE; exact .219 live; reproducing control geometry/source readiness before a candidate.
+- **Current phase:** ACTIVE; .220 candidate `wts-055220-stable-source-caption` at `8fbb45bd1eb47cc74dac004ea3d677fcae204380`, tree `82f5f77a6bf449bde2f80f10113dc04d50aa2870`, three game-only files, full exact suite running. Actual .219 desktop waiting/loading→ready moves INSPECT HULL 29px up, 5px horizontally, old centre enters Precision. Isolated existing caption after both gear and control grid; same status/tooltip, no JS/assets/flight changes. Focused actual source and mobile-rail ownership/structure pass. No local headless Chromium (official download 403); actual mobile viewport not measured; post-deploy desktop real transition required.
 - **Next actionable step:** reproduce live first exterior transient .217 source-status layout shift: actual .219 early click on INSPECT HULL during Mars source load landed on Precision below when caption collapsed; second click after settle worked. Measure actual control rectangles and pending→ready states on same desktop and mobile layouts, then relocate or stabilize only the transient status so controls never move under a user's pointer. Preserve compact HUD/source honesty, original control widths/labels/ownership, mobile rail, lens/flight and navigation; no arbitrary UI redesign. Reproduce and test exact actual state before release. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
