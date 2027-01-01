@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .229 isolated candidate in full qualification; .228 remains exact live.
-- Last heartbeat (UTC): 2027-01-01T19:48:01.842Z
+- Status: ACTIVE — Dot; .229 published exact main after 1,342/1,342 tests, Pages and actual live QA pending.
+- Last heartbeat (UTC): 2027-01-01T19:54:31.679Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:18:01.842Z
+- Lease expires: 2027-01-01T20:24:31.679Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .228, main `dd4310cde2c4935ca1cd5d9accb59be30a4c19f4`, branch `wts-055228-exterior-mouse-control`, 1,341/1,341 native tests and actual direct SHOW MARS after real free-orbit drag, same world position and angular-size source.
-- **Current phase:** ACTIVE Dot .229 candidate `wts-055229-physical-star-occlusion` commit `190078e92f5feb0a1bbd993786547b8a38d3496f` tree `bcc5df6887e20c47a36a21a900f934d464e4cbd2`; .228 exact live. Full qualification running against exact clean candidate (679 registered test files).
-- **Next actionable step:** Complete full exact .229 tests. Actual .228 close approach reproduced physically impossible HYG stars drawn on top of opaque MDIM Mars after normal approach and coast. Candidate fixes actual software compositor ordering only; native 8/22/92 leaked stars → zero across true 12,880.1/8,389.5/3,911.938 km, all 84/70 unobscured star samples preserved, focused 11/11. Publish only if full suite and conditional exact-main lease pass; then independently verify actual same route, star-free opaque disk, unoccluded background, survey return and ordinary landing. Actual hardware GPU still unavailable. No unrelated website work.
+- **Current phase:** ACTIVE Dot .229 main `190078e92f5feb0a1bbd993786547b8a38d3496f`, tree `bcc5df6887e20c47a36a21a900f934d464e4cbd2`, branch `wts-055229-physical-star-occlusion`; 679 registered files and 1,342/1,342 tests (A0=1 A1=1 B=1340), 0 fail/cancel/skip/todo. Conditional nonforce exact direct parent. Pages/live QA pending; .228 remains last independently verified live.
+- **Next actionable step:** Wait for exact .229 Pages success, compare four changed public files to exact raw main/local. Actual visual QA reproduce close Mars approach and boost/coast, unobscured stars and opaque Mars, survey return and local landing. Do not describe .229 as live before browser evidence.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
