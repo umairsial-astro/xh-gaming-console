@@ -69,12 +69,13 @@ export function stationaryExteriorSample(detail,elapsed,now){
 // history carries over. Tiny dated celestial motion is below this lens's
 // stationary four-frame sampling interval; any source map change resets it.
 const inspectionJitter=Object.freeze([{x:-.25,y:-.25},{x:.25,y:-.25},{x:-.25,y:.25},{x:.25,y:.25}]);
-function inspectionSignature(scene){
+function inspectionSignature(scene,ground=false){
  const keys=[];
  scene.traverseVisible(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;const g=o.geometry,m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
   const celestial=Number.isFinite(o.userData.cpuCelestialRangeKm);
-  keys.push(o.uuid,g.uuid,g.attributes.position.version,g.index?.version,m.uuid,m.version,m.color?.r,m.color?.g,m.color?.b,m.emissive?.r,m.emissive?.g,m.emissive?.b,m.emissiveIntensity,m.opacity,m.roughness,m.metalness,m.side,m.depthWrite,m.transparent,m.userData?.stationBodyVertexSource);
+  keys.push(o.uuid,g.uuid,g.attributes.position.version,g.index?.version,m.uuid,m.version,m.color?.r,m.color?.g,m.color?.b,m.emissive?.r,m.emissive?.g,m.emissive?.b,m.emissiveIntensity,ground&&o.name==='Astra source-projected Gale visual shadow'?null:m.opacity,m.roughness,m.metalness,m.side,m.depthWrite,m.transparent,m.userData?.stationBodyVertexSource);
   for(const t of [m.map,m.normalMap,m.roughnessMap,m.metalnessMap])keys.push(t?.uuid,t?.version);
+  if(ground){for(const t of [m.userData?.secondaryTerrainMap,m.terrainCliffMap])keys.push(t?.uuid,t?.version);keys.push(m.userData?.galeDirectionalHaze,m.userData?.receiverTerrain,m.userData?.astraGroundMetresPerUnit);}
   if(!celestial){keys.push(...o.matrixWorld.elements,g.attributes.normal?.version,g.attributes.color?.version,g.attributes.stationBodyRoughMetal?.version);}
  });
  return keys;
@@ -87,7 +88,7 @@ export class InspectionSourceAA{
   if(!eligible||!Number.isFinite(drawMs)||drawMs<=0){this.clear();return null;}
   if(drawMs>32){this.clear();this.blockedUntil=now+5000;return null;}
   if(now<(this.blockedUntil||0)||drawMs>=25&&!this.sum){this.clear();return null;}
-  const pose=exteriorPose(camera),signature=inspectionSignature(scene);
+  const pose=exteriorPose(camera),signature=inspectionSignature(scene,this.ground===true);
   if(this.scene!==scene||this.W!==W||this.H!==H||!exteriorPoseStable(this.pose,pose)||!equalKeys(this.signature,signature)){this.clear();this.scene=scene;this.W=W;this.H=H;this.pose=pose;this.signature=signature;return null;}
   if(!this.sum){this.sum=new Uint16Array(W*H*3);this.completed=new Uint8ClampedArray(W*H*4);}
   return inspectionJitter[this.phase];
@@ -104,6 +105,41 @@ export class InspectionSourceAA{
   this.phase=(p+1)%4;this.count=this.ready?4:p+1;return this.count;
  }
 }
+// The real Gale clock runs at 30×, so a stopped hull camera is not a
+// frozen sky. Bound a separate history to a few real frames and a few game
+// seconds. Any material/source/geometry/pose change from the base signature
+// or actual lighting/fog/shadow drift beyond these small limits drops it.
+// Ground does not share an orbital or optical history.
+function galeInspectionEnvironment(scene){
+ const sky=scene.userData.sky,o=sky?.marsOptics,shadow=scene.getObjectByName?.('Astra source-projected Gale visual shadow');
+ if(!sky||sky.vacuum||!sky.galeHaze||!o||!(sky.day>=.95)||!scene.fog||!shadow?.visible||!shadow.material?.map||!sky.direction||!sky.zenith||!sky.horizon||!sky.ground||!scene.fog.color)return null;
+ const values=[sky.hour,sky.day,sky.direction.x,sky.direction.y,sky.direction.z,sky.zenith.r,sky.zenith.g,sky.zenith.b,sky.horizon.r,sky.horizon.g,sky.horizon.b,sky.ground.r,sky.ground.g,sky.ground.b,o.dust,o.pressureVisual,o.twilight,scene.fog.density,scene.fog.color.r,scene.fog.color.g,scene.fog.color.b,shadow.material.opacity];
+ return values.every(Number.isFinite)?values:null;
+}
+const galeEnvironmentStable=(a,b)=>!!a&&!!b&&a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<=(i===0?.0025:i>=2&&i<=4?.0008:i===17?Math.max(1,Math.abs(v))*.0005:i===21?.0002:.0005));
+export class GaleInspectionSourceAA extends InspectionSourceAA{
+ constructor(){super();this.ground=true;}
+ clear(){super.clear();this.environment=null;this.currentEnvironment=null;this.cycleAt=null;this.lastAt=null;this.center=null;}
+ begin(scene,camera,W,H,eligible,drawMs,now){
+  if(!eligible||!Number.isFinite(drawMs)||drawMs<=0){this.clear();return null;}
+  if(drawMs>32||now<(this.blockedUntil||0)||drawMs>=25&&!this.sum)return super.begin(scene,camera,W,H,true,drawMs,now);
+  const current=galeInspectionEnvironment(scene);
+  if(!current){this.clear();return null;}
+  if(this.environment&&!galeEnvironmentStable(this.environment,current)||this.lastAt!==null&&now-this.lastAt>90||this.cycleAt!==null&&now-this.cycleAt>220)this.clear();
+  const sample=super.begin(scene,camera,W,H,true,drawMs,now);
+  if(this.scene===scene){this.environment??=current;this.currentEnvironment=current;this.lastAt=now;if(this.cycleAt===null||sample&&this.phase===0)this.cycleAt=now;}
+  return sample;
+ }
+ resolve(image,sample){
+  // Start from the real center frame on a newly settled camera. Do not
+  // display individual jitter phases over the measured ground on startup.
+  if(!sample){if(this.scene&&this.environment){if(this.centerScratch?.length!==image.data.length)this.centerScratch=new Uint8ClampedArray(image.data.length);this.centerScratch.set(image.data);this.center=this.centerScratch;}return 0;}
+  const phase=this.phase,count=super.resolve(image,sample);
+  if(count<4&&this.center)image.data.set(this.center);
+  if(phase===3&&count===4){this.environment=this.currentEnvironment;this.center=null;}
+  return count;
+ }
+}
 export class RenderStage extends Base{
  // In-memory continuation hint only from a completed Balanced software
  // frame; never retain renderer/scene/context, adaptive timing, or settings.
@@ -116,7 +152,7 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;delete this.host.dataset.cpuOpticalSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;delete this.host.dataset.cpuOpticalSamples;delete this.host.dataset.cpuGroundInspectionSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.galeInspectionAA?.clear();this.galeInspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
  syncStationaryExterior(scene,camera,now){
   const prev=this.cpuExteriorDetail;
   const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
@@ -225,11 +261,14 @@ export class RenderStage extends Base{
   this.raster??=new SoftwareRaster();
   const hullAA=scene.userData.stationaryAstraInspectionAA===true,opticalAA=scene.userData.stationaryAstraSaturnOpticsAA===true;
   const eligible=(hullAA||opticalAA)&&scene.userData.sky?.vacuum===true&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&!scene.fog?.density&&W*H<=1040*720;
+  const galeEligible=scene.userData.stationaryAstraGaleInspectionAA===true&&!scene.userData.sky?.vacuum&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&W*H<=760*522;
   if(eligible)this.inspectionAA??=new InspectionSourceAA();
-  const sample=this.inspectionAA?.begin(scene,camera,W,H,eligible,this.drawMs,performance.now())||null;
-  const stats=this.raster.draw(scene,camera,image,W,H,sample),samples=this.inspectionAA?.resolve(image,sample)||0;
+  if(galeEligible)this.galeInspectionAA??=new GaleInspectionSourceAA();
+  const now=performance.now(),orbitalSample=this.inspectionAA?.begin(scene,camera,W,H,eligible,this.drawMs,now)||null,galeSample=this.galeInspectionAA?.begin(scene,camera,W,H,galeEligible,this.drawMs,now)||null;
+  const stats=this.raster.draw(scene,camera,image,W,H,orbitalSample||galeSample),samples=this.inspectionAA?.resolve(image,orbitalSample)||0,galeSamples=this.galeInspectionAA?.resolve(image,galeSample)||0;
   if(samples&&hullAA)this.host.dataset.cpuInspectionSamples=String(samples);else delete this.host.dataset.cpuInspectionSamples;
   if(samples&&opticalAA)this.host.dataset.cpuOpticalSamples=String(samples);else delete this.host.dataset.cpuOpticalSamples;
+  if(galeSamples)this.host.dataset.cpuGroundInspectionSamples=String(galeSamples);else delete this.host.dataset.cpuGroundInspectionSamples;
   ctx.putImageData(image,0,0);
   this.host.dataset.visibleTriangles=String(stats.visible);this.host.dataset.scannedTriangles=String(stats.scanned);this.host.dataset.rasterFragments=String(stats.fragments);this.host.dataset.shadowedPixels=String(stats.shadowed);this.host.dataset.raster='depth-buffer / exact lazy shading / static mesh frustum / cached sky';
  }
