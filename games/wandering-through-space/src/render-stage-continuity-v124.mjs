@@ -84,13 +84,14 @@ const equalKeys=(a,b)=>a?.length===b.length&&a.every((v,i)=>v===b[i]);
 export class InspectionSourceAA{
  constructor(){this.clear();}
  clear(){this.scene=null;this.pose=null;this.signature=null;this.W=this.H=0;this.phase=0;this.sum=null;this.completed=null;this.ready=false;this.count=0;}
+ allocate(W,H){this.sum=new Uint16Array(W*H*3);this.completed=new Uint8ClampedArray(W*H*4);}
  begin(scene,camera,W,H,eligible,drawMs,now){
   if(!eligible||!Number.isFinite(drawMs)||drawMs<=0){this.clear();return null;}
   if(drawMs>32){this.clear();this.blockedUntil=now+5000;return null;}
   if(now<(this.blockedUntil||0)||drawMs>=25&&!this.sum){this.clear();return null;}
   const pose=exteriorPose(camera),signature=inspectionSignature(scene,this.ground===true);
   if(this.scene!==scene||this.W!==W||this.H!==H||!exteriorPoseStable(this.pose,pose)||!equalKeys(this.signature,signature)){this.clear();this.scene=scene;this.W=W;this.H=H;this.pose=pose;this.signature=signature;return null;}
-  if(!this.sum){this.sum=new Uint16Array(W*H*3);this.completed=new Uint8ClampedArray(W*H*4);}
+  if(!this.sum)this.allocate(W,H);
   return inspectionJitter[this.phase];
  }
  resolve(image,sample){
@@ -119,6 +120,14 @@ function galeInspectionEnvironment(scene){
 const galeEnvironmentStable=(a,b)=>!!a&&!!b&&a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<=(i===0?.0025:i>=2&&i<=4?.0008:i===17?Math.max(1,Math.abs(v))*.0005:i===21?.0002:.0005));
 export class GaleInspectionSourceAA extends InspectionSourceAA{
  constructor(){super();this.ground=true;}
+ // Keep one bounded, exact-size scratch pair. Allocation is prepared
+ // alongside an accepted center image, not on the first cold quarter. A
+ // cleared attempt retains no active sum/phase/eligibility: phase zero
+ // overwrites all RGB channels, and phase three overwrites every output byte.
+ reserve(W,H){
+  if(this.scratchSum?.length!==W*H*3){this.scratchSum=new Uint16Array(W*H*3);this.scratchCompleted=new Uint8ClampedArray(W*H*4);}
+ }
+ allocate(W,H){this.reserve(W,H);this.sum=this.scratchSum;this.completed=this.scratchCompleted;}
  clear(){super.clear();this.environment=null;this.currentEnvironment=null;this.cycleAt=null;this.lastAt=null;this.center=null;}
  begin(scene,camera,W,H,eligible,drawMs,now){
   if(!eligible||!Number.isFinite(drawMs)||drawMs<=0){this.clear();return null;}
@@ -133,7 +142,7 @@ export class GaleInspectionSourceAA extends InspectionSourceAA{
  resolve(image,sample){
   // Start from the real center frame on a newly settled camera. Do not
   // display individual jitter phases over the measured ground on startup.
-  if(!sample){if(this.scene&&this.environment){if(this.centerScratch?.length!==image.data.length)this.centerScratch=new Uint8ClampedArray(image.data.length);this.centerScratch.set(image.data);this.center=this.centerScratch;}return 0;}
+  if(!sample){if(this.scene&&this.environment){if(this.centerScratch?.length!==image.data.length)this.centerScratch=new Uint8ClampedArray(image.data.length);this.centerScratch.set(image.data);this.center=this.centerScratch;this.reserve(this.W,this.H);}return 0;}
   const phase=this.phase,count=super.resolve(image,sample);
   if(count<4&&this.center)image.data.set(this.center);
   if(phase===3&&count===4){this.environment=this.currentEnvironment;this.center=null;}

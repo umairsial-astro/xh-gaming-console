@@ -61,6 +61,17 @@ test('actual original port horizon haze converges to its sky without changing te
   assert.deepEqual(nightOld.depth,nightNext.depth);assert.deepEqual(nightOld.receiver,nightNext.receiver);
   for(let i=0;i<nightNext.depth.length;i++)if(nightOff.depth[i]||!nightNext.depth[i])assert.equal(rgbDistance(nightOld.data,nightNext.data,i*4),0);
 
+  // Actual source sky through live Gale clock at same inspected camera.
+  const priorDocument=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};
+  try{
+   const retained=createCanvas(W,H).getContext('2d');
+   for(const t of [300,301,302,303,304,305,306,307,308,309,310,311,(22-10.5)*SOLAR_DAY_SECONDS.mars/24,(22-10.5)*SOLAR_DAY_SECONDS.mars/24+1]){
+    assert(frameAstraGaleGround(ground,{view,camera,scale:.001,originM,elapsedSeconds:t}));
+    retained.clearRect(0,0,W,H);const fresh=createCanvas(W,H).getContext('2d');
+    assert.deepEqual(paintMarsSky(retained,W,H,camera,scene.userData.sky),paintMarsSky(fresh,W,H,camera,scene.userData.sky));
+    assert.deepEqual(retained.getImageData(0,0,W,H).data,fresh.getImageData(0,0,W,H).data);
+   }
+  }finally{globalThis.document=priorDocument;}
   scene.userData.sky.galeHaze=false;horizon.mesh.onBeforeRender(null,scene);assert.equal(shader.uniforms.galeSkyEnabled.value,0);
  }finally{releaseAstraGaleHorizon(ground);releaseAstraGaleGround(ground);releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);}
 });
@@ -75,5 +86,31 @@ test('software sky capture excludes solar disk only for opted-in horizon; origin
   assert.deepEqual(full,a.getImageData(0,0,W,H).data);
   const k=(Math.floor(H/2)*W+Math.floor(W/2))*4;assert(rgbDistance(noDisk,full,k)>30);
   assert.equal(rgbDistance(noDisk,full,0),0);
+ }finally{globalThis.document=oldDocument;}
+});
+
+test('retained exact Gale sky rays preserve fresh pixels across changing weather, sun, camera, and canvas',()=>{
+ const oldDocument=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};
+ try{
+  const camera=new T.PerspectiveCamera(62,W/H,.045,15000);camera.position.set(0,0,0);camera.lookAt(0,0,-1);camera.updateMatrixWorld(true);
+  const sky={day:1,direction:new T.Vector3(0,0,-1),zenith:new T.Color(0x755745),horizon:new T.Color(0xc7966b),ground:new T.Color(0x997c5f),marsOptics:{dust:.02,pressureVisual:1,twilight:0},galeHaze:true};
+  const canvas=createCanvas(W,H);let ctx=canvas.getContext('2d'),previous=null,changed=0,disk=0;
+  const compare=(w,h)=>{
+   ctx.clearRect(0,0,w,h);
+   const fresh=createCanvas(w,h).getContext('2d'),a=paintMarsSky(ctx,w,h,camera,sky),b=paintMarsSky(fresh,w,h,camera,sky),pixels=ctx.getImageData(0,0,w,h).data;
+   assert.deepEqual(a,b,'undisc sky');assert.deepEqual(pixels,fresh.getImageData(0,0,w,h).data,'full sky, including actual solar disk');
+   if(a)disk++;
+   if(previous?.length===pixels.length&&pixels.some((v,i)=>v!==previous[i]))changed++;previous=pixels;
+  };
+  for(let step=0;step<12;step++){sky.direction.set(.001*step,.0002*step,-1).normalize();sky.day=1-step*.014;sky.marsOptics.dust=.02+step*.017;sky.marsOptics.twilight=step*.01;sky.zenith.r=.2+step*.02;compare(W,H);}
+  assert(changed>=10&&disk===12);
+  // Translation must not invalidate sky rays; changing rotation/projection,
+  // the existing coarse canvas dimensions, or ordinary mode must not reuse obsolete rays.
+  camera.position.x=312;camera.updateMatrixWorld(true);compare(W,H);compare(W,H);
+  camera.rotation.y=.21;camera.updateMatrixWorld(true);compare(W,H);compare(W,H);compare(W,H);
+  camera.fov=80;camera.updateProjectionMatrix();compare(W,H);compare(W,H);compare(W,H);
+  canvas.width=480;canvas.height=330;ctx=canvas.getContext('2d');camera.aspect=480/330;camera.updateProjectionMatrix();compare(480,330);compare(480,330);compare(480,330);
+  sky.day=0;sky.direction.set(0,1,0);sky.marsOptics.twilight=.9;compare(480,330);compare(480,330);
+  sky.galeHaze=false;compare(480,330);sky.galeHaze=true;compare(480,330);compare(480,330);compare(480,330);
  }finally{globalThis.document=oldDocument;}
 });

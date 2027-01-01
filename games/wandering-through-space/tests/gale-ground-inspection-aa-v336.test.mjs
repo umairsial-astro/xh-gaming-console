@@ -101,3 +101,20 @@ test('bounded adaptive reservation uses already earned fast measurements, never 
  assert(!galeInspectionBudgetSample(state,20,0,7700));assert(!galeInspectionBudgetSample(state,20,0,7800));
  const active={fast:0,held:false,tried:false,until:0};assert(galeInspectionBudgetSample(active,29,4,100));assert(galeInspectionBudgetSample(active,31,4,5000));assert(!galeInspectionBudgetSample(active,32.01,0,5033));assert(!galeInspectionBudgetSample(active,23,0,5066));
 });
+
+test('Gale center prewarms one reusable scratch pair without allowing a slow first quarter or carrying old samples',()=>{
+ const aa=new GaleInspectionSourceAA(),W=12,H=9;
+ // Use the existing accepted center state; the real signature and budget
+ // eligibility remain exercised in the actual scene test above.
+ aa.scene={};aa.environment=[1];aa.W=W;aa.H=H;
+ const center={data:new Uint8ClampedArray(W*H*4).fill(83)};
+ assert.equal(aa.resolve(center,null),0);assert.equal(aa.sum,null);assert.equal(aa.completed,null);assert.equal(aa.count,0);
+ const priorSum=aa.scratchSum,priorOutput=aa.scratchCompleted;assert.equal(priorSum.length,W*H*3);assert.equal(priorOutput.length,W*H*4);
+ assert.equal(aa.begin({},null,W,H,true,25,100),null);assert.equal(aa.sum,null);assert.equal(aa.scratchSum,priorSum);
+ aa.allocate(W,H);aa.sum.fill(999);aa.completed.fill(222);aa.clear();
+ assert.equal(aa.sum,null);assert.equal(aa.completed,null);assert.equal(aa.count,0);
+ aa.allocate(W,H);assert.equal(aa.sum,priorSum);assert.equal(aa.completed,priorOutput);
+ const phases=[{x:-.25,y:-.25},{x:.25,y:-.25},{x:-.25,y:.25},{x:.25,y:.25}];
+ for(let p=0;p<4;p++){const im={data:new Uint8ClampedArray(W*H*4).fill(12+4*p)};assert.equal(aa.resolve(im,phases[p]),p+1);if(p===3)for(let j=0;j<im.data.length;j++)assert.equal(im.data[j],j%4===3?24:18);}
+ aa.clear();aa.allocate(W+1,H);assert.notEqual(aa.sum,priorSum);assert.notEqual(aa.completed,priorOutput);assert.equal(aa.sum.length,(W+1)*H*3);
+});
