@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot measuring actual celestial texture demand and residency.
-- Last heartbeat (UTC): 2027-01-01T13:59:45.747Z
+- Status: ACTIVE — exact .215 software raster source demand candidate qualifying.
+- Last heartbeat (UTC): 2027-01-01T14:06:20.774Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T14:29:45.747Z
+- Lease expires: 2027-01-01T14:36:20.774Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .214, main `f695e4808e21758d93d4454fff8f549be75c9237`, branch `wts-055214-source-metal-raster`, 1,325/1,325 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** ACTIVE on exact .214 investigating source texture streaming demand; no candidate or source change yet.
+- **Current phase:** ACTIVE exact .215 candidate `wts-055215-sky-raster-demand` 3b85b8074912b33faf26ca135b94e06d5746b27a tree d10ba98587abb6c028eb8b278e07d704ccb802e1, direct .214 parent, full native qualification; .214 remains live.
 - **Next actionable step:** investigate actual station sky streaming and memory residency after optics/turning/boost. Live .214 software boost showed 11 resident body textures and 84,475,904 decoded bytes, despite most contacts being tiny. Reproduce in deterministic native scene and establish which textures are genuinely required, residency/hysteresis and late source demand; only optimize a demonstrated redundant decode or memory burden without reducing real visual quality, source accuracy, camera selection, source texture retirement/reload and original movement. If already correct, seek another reproducible performance/gameplay defect. No arbitrary quality loss, FPS claims, unrelated website work, or cosmetic churn. Continue substantive development.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
@@ -1391,3 +1391,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T13:45:21.912Z | Dot READY_FOR_HANDOVER. Exact .214 main f695e4808e21758d93d4454fff8f549be75c9237 and full1325/1325 tests live verified. Source parity and median timing evidence, exact live source controls/flight/landing above. Next sky streaming residency measurement. Website untouched.
 
 - 2027-01-01T13:59:45.747Z | Dot ACTIVE exact .214 main f695e4808e21758d93d4454fff8f549be75c9237, no .215 candidate. Current source demand includes every celestial disk within viewport even if behind a fully opaque nearer globe, with 20s retention and explicit selection/near prefetch. Investigating actual deterministic source request/retirement, conservative full occultation or other proven invisible redundant decode. No arbitrary apparent-size, texture, color or visible-quality reduction; selected body demand preserved. Website untouched.
+
+- 2027-01-01T14:06:20.774Z | Dot ACTIVE. Deterministic actual station native source decode at760×522 reproduced .214 transient peak84,475,904. No qualifying full occultation on this route; incidental tiny contacts have physical projected rectangles missing every backing pixel centre yet retain large source maps. .215 gate software station demand only with actual backing dimensions, conservative quarter-pixel prefetch, fail open unknown/invalid, explicit selection/near large, GPU, geometry, original source, 20s grace unchanged. Real native paired sky at760×522 exact RGBA/depth/receiver/stats and body geometry with bytes57,147,392→46,661,632, deferred Mercury/Pluto; ordinary camera reaches pixel sample and requests exact source, selected hidden/reload/retirement and GPU demand verified. Actual station source decode QA Sun-view65,536,000→21,495,808, boost peak SAME84,475,904, after22s grace76,087,296→23,592,960 bytes. 8/8 focused including original stream tests; exact remote branch wts-055215-sky-raster-demand 3b85b8074912b33faf26ca135b94e06d5746b27a tree d10ba98587abb6c028eb8b278e07d704ccb802e1, seven game-only files, clean exact checkout, full registered tests running. Next: exact suite, main and lease, game-only nonforce publish if qualified, Pages/hash and actual live optics/boost/landing/source residence. No hardware mobile memory/FPS claim or paused website edits.
