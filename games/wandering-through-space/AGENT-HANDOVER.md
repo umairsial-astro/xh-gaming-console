@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .231 exact live; original-pad chart, saved off-pad and manual return verified.
-- Last heartbeat (UTC): 2027-01-01T20:28:42.566Z
+- Status: ACTIVE — Dot reviews actual deep-space boost visual/steering and camera continuity.
+- Last heartbeat (UTC): 2027-01-01T20:29:23.570Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:28:42.566Z
+- Lease expires: 2027-01-01T20:59:23.570Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .231, main `3d42736220e979ecb1781a0d2b287a9811a6c2a9`, branch `wts-055231-landing-site-chart`, 1,344/1,344 native tests. Actual .230 off-pad save restored in .231, clear measured site and original pad chart, manual return original pad pads100%.
-- **Current phase:** READY_FOR_HANDOVER; .231 exact live, no .232 candidate or uncommitted product work.
+- **Current phase:** ACTIVE Dot .231 exact main, independently test actual high-speed Boost/steering and exterior camera, no .232 candidate.
 - **Next actionable step:** Continue highest genuine user-priority visual/gameplay tasks; .231 restored saved off-pad, clear source map and actual original pad return. Owner hardware/short/mobile unavailable, test on actual device when connected. Otherwise investigate real input/control or orbital quality defect beyond repeated landing/texture checks; only meaningful qualified changes, no fake arbitrary landing/planet scale. Keep website paused. Own cloud QA save slot1 (fresh zero before created) is only a test save, never owner device data.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
