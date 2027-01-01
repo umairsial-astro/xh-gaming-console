@@ -202,6 +202,30 @@ export class DepthBuffer {
   if(wroteDepth)this.markDepthTiles(x0,x1,y0,y1);if(fragments){this.triangles++;this.fragments+=fragments;}return !!fragments;
  }
 
+
+ // Actual untextured, opaque station exterior metal, with zero fog and
+ // already projected/culled bounds. Keep the identical reciprocal depth,
+ // coverage and perspective-qualified source shade arithmetic. Every
+ // other texture/alpha/clip/fog/terrain path uses the original renderer.
+ opaqueStationMetalTriangle(a,b,c,det,x0,x1,y0,y1){
+  const W=this.W,ax=a[0],ay=a[1],bx=b[0],by=b[1],cx=c[0],cy=c[1],inv=1/det,du=(cy-ay)*inv,dv=-(by-ay)*inv,eu=-(cx-ax)*inv,ev=(bx-ax)*inv;
+  const q0=a[2],q1=b[2]-q0,q2=c[2]-q0,pixels=this.pixels,z=this.depth,r1=b[5]-a[5],r2=c[5]-a[5],g1=b[6]-a[6],g2=c[6]-a[6],b1=b[7]-a[7],b2=c[7]-a[7];
+  const useSpan=x1-x0>8&&y1-y0>2,eps=.00001,sd=du+dv,idu=du?1/du:0,idv=dv?1/dv:0,ids=sd?1/sd:0;let fragments=0;
+  for(let y=y0;y<=y1;y++){
+   const u0=(x0+.5-ax)*du+(y+.5-ay)*eu,v0=(x0+.5-ax)*dv+(y+.5-ay)*ev;
+   let l=x0,rgt=x1;
+   if(useSpan){if(du>0)l=Math.max(l,x0+Math.ceil((-eps-u0)*idu)-1);else if(du<0)rgt=Math.min(rgt,x0+Math.floor((-eps-u0)*idu)+1);
+    if(dv>0)l=Math.max(l,x0+Math.ceil((-eps-v0)*idv)-1);else if(dv<0)rgt=Math.min(rgt,x0+Math.floor((-eps-v0)*idv)+1);
+    if(sd>0)rgt=Math.min(rgt,x0+Math.floor((1+eps-u0-v0)*ids)+1);else if(sd<0)l=Math.max(l,x0+Math.ceil((1+eps-u0-v0)*ids)-1);}
+   if(l>rgt)continue;let u=u0+(l-x0)*du,v=v0+(l-x0)*dv,idx=y*W+l;
+   for(let x=l;x<=rgt;x++,idx++,u+=du,v+=dv){if(u<-eps||v<-eps||u+v>1+eps)continue;const q=q0+q1*u+q2*v;if(q<=z[idx]||q<=0)continue;
+    const d=1/q,k=idx*4;pixels[k]=(a[5]+r1*u+r2*v)*d*255;pixels[k+1]=(a[6]+g1*u+g2*v)*d*255;pixels[k+2]=(a[7]+b1*u+b2*v)*d*255;pixels[k+3]=255;
+    z[idx]=q;this.receivers[idx]=0;fragments++;
+   }
+  }
+  if(fragments){if(this.depthTilesEnabled)this.markDepthTiles(x0,x1,y0,y1);this.triangles++;this.fragments+=fragments;}return !!fragments;
+ }
+
  // Registered Gale HiRISE single opaque source map. The actual source
  // uses top-oriented clamped linear optical sampling, no other draw layers.
  // Preserve exact mip, projected interpolation, fog, depth and receiver state;
@@ -597,6 +621,7 @@ export class SoftwareRaster {
     storeShade(i,u,v,r,gg,bb,f);
    }
    const count=ind?ind.count:p.count,alpha=material.transparent?(material.opacity??1):1,active=this.activeTriangles(o,viewProjection);
+   const metalOpaqueFast=stationMetal&&!tex&&!second&&!receive&&!sourceEmission&&!globeOptics&&!earthCloud&&alpha===1&&material.depthWrite!==false&&material.userData.marsHandoffClipMode==null&&fogDensity===0&&!meshFog.skyPixels;
    const rimDepth=o.name==='Illustrative thin atmospheric rim'&&material.depthWrite===false?opaqueDepthTiles(buf.depth,W,H):null;
    // Cache only geometry/frustum/backface/viewport survivors; never cache a
    // depth test or visibility affected by another moving model.
@@ -622,7 +647,7 @@ export class SoftwareRaster {
       // depth above that extrapolation and Float32 comparison roundoff.
       const conservative=q+Math.max(1e-12,(q-qMin)*.00005,q*1e-7);if(buf.coveredByOpaqueDepth(l,r,t,b,conservative))continue;}
      if(rimDepth&&tilesCoverDepth(rimDepth,l,r,t,b,Math.max(A[2],B[2],C[2])))continue;
-     shade(ai);shade(bi);shade(ci);drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
+     shade(ai);shade(bi);shade(ci);if(metalOpaqueFast&&A[8]===0&&B[8]===0&&C[8]===0)buf.opaqueStationMetalTriangle(A,B,C,det,l,r,t,b);else drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
     poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}

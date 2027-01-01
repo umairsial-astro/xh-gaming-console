@@ -31,7 +31,7 @@ test('rotation cancellation during actual native pending imports retains one imp
 
 test('actual .161 import map and renderer preflight resolve the same revised exact source raster, with inherited source cue and high room pins',async()=>{
  const {readFile}=await import('node:fs/promises'),html=await readFile(new URL('../index.html',import.meta.url),'utf8'),raw=html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1],imports=JSON.parse(raw).imports,doc={querySelector:()=>({textContent:raw})};
- for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.205':'?rev=0.10.55.202'));
+ for(const name of ['software-raster-source-occlusion-v149.mjs','surface-world-map-observables-v138.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name.startsWith('software-raster-')?'?rev=0.10.55.214':'?rev=0.10.55.202'));
  for(const name of ['mars-map-observables-v138.mjs','mars-jezero-ctx-source-v295.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+(name==='mars-map-observables-v138.mjs'?'?rev=0.10.55.164':'?rev=0.10.55.154'));
  assert.equal(imports['./src/mars-geology-landmarks-v150.mjs'],'./src/mars-geology-landmarks-v150.mjs?rev=0.10.55.182');
  for(const name of ['noctis-reference-panel-v316.mjs','noctis-reference-profile-v316.mjs'])assert.equal(imports['./src/'+name],'./src/'+name+'?rev=0.10.55.182');
@@ -61,6 +61,6 @@ test('actual .161 import map and renderer preflight resolve the same revised exa
  assert.equal(imports['./src/astra-bridge-console-v143.mjs'],'./src/astra-bridge-console-v143.mjs?rev=0.10.55.207');
  assert.equal(imports['./src/astra-ground-chapter-v226.mjs'],'./src/astra-ground-chapter-v226.mjs?rev=0.10.55.211');
  assert.equal(imports['./src/navigation-v160.mjs'],'./src/navigation-v160.mjs?rev=0.10.55.179');
- const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.205');
+ const actual=startupModuleURLs(base,doc),renderer=actual.find(a=>a.pathname.endsWith('/software-raster-source-occlusion-v149.mjs'));assert.equal(renderer.href,'https://fixture.invalid/game/src/software-raster-source-occlusion-v149.mjs?rev=0.10.55.214');
  const fetched=[],load=createSurfaceModuleLoader({urls:actual,astraURL:astraStartupURL(base,doc),probe:true,fetchImpl:async u=>{fetched.push(u);return response();},importImpl:async u=>u===actual[0].href?surface:lifecycle});assert.equal((await load()).SurfaceWorld,surface.SurfaceWorld);assert.equal(fetched.filter(x=>x===renderer.href).length,1);
 });
