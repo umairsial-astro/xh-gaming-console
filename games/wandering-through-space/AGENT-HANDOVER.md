@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .232 isolated open-centre locator exact candidate in full qualification, .231 live.
-- Last heartbeat (UTC): 2027-01-01T20:33:03.858Z
+- Status: ACTIVE — Dot; .232 published main after 1,345/1,345, public deployment pending.
+- Last heartbeat (UTC): 2027-01-01T20:39:32.514Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T21:03:03.858Z
+- Lease expires: 2027-01-01T21:09:32.514Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .231, main `3d42736220e979ecb1781a0d2b287a9811a6c2a9`, branch `wts-055231-landing-site-chart`, 1,344/1,344 native tests. Actual .230 off-pad save restored in .231, clear measured site and original pad chart, manual return original pad pads100%.
-- **Current phase:** ACTIVE Dot .232 isolated exact `wts-055232-open-centre-locator` `b94044401e4b93af15479458d2117d784c3aa946`, tree `3b275f929daa71ccf6b6d443efd78a507f5884a6`, full 680-file tests running; .231 exact live.
-- **Next actionable step:** Finish exact candidate tests, existing lease/main nonforce and public bytes, actual distant Mars after boost with hollow marker and source-ready optics; verify native tiny true angular pixels not obscured and actual browser CSS, don't claim resolved naked-eye source if backing subpixel. No body sizes, physics, source, camera, save or website changes.
+- **Current phase:** ACTIVE Dot .232 exact main `b94044401e4b93af15479458d2117d784c3aa946` tree `3b275f929daa71ccf6b6d443efd78a507f5884a6`, branch `wts-055232-open-centre-locator`, 680 registered files A0=1 A1=1 B=1343; 1,345/1,345 zero fail/cancel/skip/todo. Two game-only paths conditional nonforce direct parent. .231 last verified live; Pages/live pending.
+- **Next actionable step:** exact .232 Pages success and both public bytes, actual same near-light boost distant Mars, inspect computed hollow marker and true pixel footprint in browser at current compatibility resolution, optics and coast, confirm no arbitrary sizes. No unsupported GPU claim.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
