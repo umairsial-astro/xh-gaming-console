@@ -148,13 +148,13 @@ export class SurfaceWorld{
   });
   this.listen(document,'keyup',e=>{this.keyboardKeys.delete(e.code);if(![...this.holdPointers.values()].some(x=>x.key===e.code))this.keys.delete(e.code);});
   this.listen(window,'blur',()=>{this.release();this.audio.update(0,{paused:true});});this.listen(document,'visibilitychange',()=>{if(document.hidden){this.release();this.last=0;this.acc=0;this.audio.update(0,{paused:true});}});
-  this.listen(host,'pointerdown',e=>{if(this.overlay||document.hidden||this.pointer||e.button!==0)return;if(e.pointerType==='mouse'&&host.requestPointerLock){try{const p=host.requestPointerLock();p?.catch?.(()=>{});}catch{}}
+  this.listen(host,'pointerdown',e=>{if(this.overlay||document.hidden||this.pointer||e.button!==0)return;if(e.pointerType==='mouse'&&host.requestPointerLock&&!this.astraExteriorDragOnly()){try{const p=host.requestPointerLock();p?.catch?.(()=>{});}catch{}}
    try{host.setPointerCapture(e.pointerId);}catch{return;}this.pointer={id:e.pointerId,x:e.clientX,y:e.clientY};});
   this.listen(host,'pointermove',e=>{if(document.pointerLockElement===host||this.overlay||!this.pointer||this.pointer.id!==e.pointerId)return;const dx=e.clientX-this.pointer.x,dy=e.clientY-this.pointer.y;this.pointer.x=e.clientX;this.pointer.y=e.clientY;this.look(dx,dy);});
   const end=e=>{if(this.pointer?.id===e.pointerId)this.pointer=null;};
   for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(host,event,end);
   this.listen(document,'mousemove',e=>{if(document.pointerLockElement===host&&!this.overlay)this.look(e.movementX,e.movementY);});
-  this.listen(document,'pointerlockchange',()=>{const locked=document.pointerLockElement===host,was=this.wasLocked;this.wasLocked=locked;if(!locked){this.release();if(was&&!this.overlay&&!this.disposed)this.onPause();}});
+  this.listen(document,'pointerlockchange',()=>{const locked=document.pointerLockElement===host,was=this.wasLocked;this.wasLocked=locked;if(locked){if(this.astraExteriorDragOnly())this.unlockAstraExteriorPointer();else delete this._astraExteriorUnlock;return;}if(!locked){if(this._astraExteriorUnlock){delete this._astraExteriorUnlock;return;}this.release();if(was&&!this.overlay&&!this.disposed)this.onPause();}});
   this.listen($('world-pause'),'click',()=>this.onPause());const spaceButton=$('local-space-button');if(spaceButton)this.listen(spaceButton,'click',()=>this.spaceCommand());const travelButton=$('travel-mode-button');if(travelButton)this.listen(travelButton,'click',()=>this.travelCommand());this.listen($('world-interact'),'click',()=>this.use());
   this.listen($('posture-control'),'click',()=>this.setStance(nextStance(this.m.player.stance)));this.listen($('gesture-control'),'click',()=>this.nextGesture());this.listen($('world-pack'),'click',()=>this.toggle('inventory'));this.listen($('world-map'),'click',()=>this.toggle('map'));
   this.listen($('large-map'),'pointerdown',e=>{if(this.planetSurface?.active||this.overlay==='planet-loading'||this.atlasBridge?.active||this.mapMode==='global'||this.m.surface.interior||isLocalSpace(this.m))return;const c=$('large-map'),r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height,box=Math.min(c.width,c.height),spec=mapSpec(this.m,true,this.mapMode),scale=box/(spec.half*2);if(Math.abs(x-c.width/2)>box/2||Math.abs(y-c.height/2)>box/2)return;const v=unprojectRadar(x,y,spec.cx,spec.cz,0,scale,c.width,c.height);if(!v.every(Number.isFinite)||Math.max(Math.abs(v[0]),Math.abs(v[1]))>ENV.extentM-2){this.onNotice('Waypoint is outside the active game chart; no pin changed.');return;}setWaypoint(this.m,...v);this.updateWaypoint();this.map(c,true);});
@@ -171,6 +171,18 @@ export class SurfaceWorld{
    const key=b.dataset.hold;this.listen(b,'pointerdown',e=>{e.preventDefault();if(this.overlay||b.hidden||b.disabled||document.hidden||this.holdPointers.has(e.pointerId))return;try{b.setPointerCapture(e.pointerId);}catch{return;}this.holdPointers.set(e.pointerId,{key,b});this.keys.add(key);b.classList.add('held');});
    for(const event of ['pointerup','pointercancel','lostpointercapture'])this.listen(b,event,e=>{const hold=this.holdPointers.get(e.pointerId);if(hold?.b!==b)return;this.holdPointers.delete(e.pointerId);if(!this.keyboardKeys.has(key)&&![...this.holdPointers.values()].some(x=>x.key===key))this.keys.delete(key);if(![...this.holdPointers.values()].some(x=>x.b===b))b.classList.remove('held');});
   }
+ }
+ // Exterior Astra uses a true held drag with capture, not browser-wide
+ // pointer lock. A click after releasing the drag must reach SKY controls.
+ // Cockpit, walking and other vehicles retain their original mouse lock.
+ astraExteriorDragOnly(){return !!(this.settings?.camera==='third-person'&&this.activeAstra?.()&&this._carrierView?.deck&&!this.planetSurface?.active&&!this.crewDeck?.active);}
+ unlockAstraExteriorPointer(){
+  const host=this.stage?.host||$('world-host');if(!this.astraExteriorDragOnly()||document.pointerLockElement!==host||typeof document.exitPointerLock!=='function')return false;
+  // This intentional camera-only unlock releases look capture, never the
+  // owner's held movement/boost keys or unrelated touch controls. Escape
+  // from a normal cockpit lock still invokes the original pause behavior.
+  this._astraExteriorUnlock=true;if(this.pointer){const id=this.pointer.id;this.pointer=null;try{host.releasePointerCapture(id);}catch{}}
+  try{document.exitPointerLock();}catch{delete this._astraExteriorUnlock;return false;}return true;
  }
  release(){this.keys.clear();this.keyboardKeys?.clear();for(const [id,{b}]of this.holdPointers||[]){try{b.releasePointerCapture(id);}catch{}}this.holdPointers?.clear();const host=$('world-host'),joy=$('joystick');try{if(this.pointer)host.releasePointerCapture(this.pointer.id);}catch{}try{if(this.joystick!==null)joy.releasePointerCapture(this.joystick);}catch{}this.pointer=null;this.joystick=null;this.touch.forward=this.touch.right=0;$('stick').style.transform='';this.root.querySelectorAll('.held').forEach(e=>e.classList.remove('held'));if(this.m?.manualSpace){this.m.manualSpace.boost=false;this.m.manualSpace.throttle=0;}if(this.m?.astraFlight)this.m.astraFlight.boost=false;}
  toggle(wanted){
