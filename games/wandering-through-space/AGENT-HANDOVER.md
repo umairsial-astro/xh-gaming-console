@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot .222 isolated exact registered Gale raster candidate undergoing full suite; .221 live.
-- Last heartbeat (UTC): 2027-01-01T16:43:46.134Z
+- Status: ACTIVE — .222 exact main advanced; Pages and actual gameplay performance/landing pending.
+- Last heartbeat (UTC): 2027-01-01T16:45:44.990Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T17:13:46.134Z
+- Lease expires: 2027-01-01T17:15:44.990Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .221, main `fb84a7a49202b86d2284c8b9e072cf2d9f0290ba`, branch `wts-055221-saturn-optical-samples`, 1,335/1,335 native tests and actual live verification below.
-- **Current phase:** ACTIVE; .222 exact candidate `wts-055222-gale-source-raster` SHA `385d8fca07eac777c4521a01fd645324d767fd4b`, tree `3072effac02da22f1c9565317e44870ce34dc13d`, six game-only paths. .221 actual stopped aft-quarter480×330 draw33.5–35.9ms so ground AA held. Full actual measured source, MARDI analogue, context, MOLA/CTX and existing visual shadow native 508 missing source light samples→0 with true quarter spatial, no false; exact phase depth/receiver vs independent spatial2×. Candidate only exact registered USGS/context raster optimization; two paired actual six-view draw medians 4.6–17.3% lower, 12,564 exact fast triangles across 2,415,684 scene fragments, 230 fast/230 guarded real-map cases; unchanged original rendering and no ground history. Exact full native suite running; live verification mandatory.
+- **Current phase:** ACTIVE; .222 exact main advanced conditionally nonforce to `385d8fca07eac777c4521a01fd645324d767fd4b` tree `3072effac02da22f1c9565317e44870ce34dc13d`, branch `wts-055222-gale-source-raster`, 677 registered files 1336/1336 tests (A0=1 A1=1 B=1334), zero fail/cancel/skip/todo, ahead1 behind0 six game-only paths. Source parity and isolated render cost gain qualified; .221 remains last fully public-verified baseline pending Pages exact bytes and actual landed views/controls/sky optics/boost.
 - **Next actionable step:** actual .220 landed Gale screenshot after full touchdown showed stepped thin red/green original marker rings on otherwise connected source hull. Investigate native actual landed Astra source-light coverage at original measured Gale, explicit stopped landed inspection camera (not ordinary active flight). Compare true source contribution against independent spatial2×/4× and confirm whether source sampling genuinely loses visibility. If measurable, consider carefully isolated source-preserving coverage/AA with exact ground receiver/depth/shadow, terrain source/pose/time, no motion smearing, no false light spill or camera/physics/save changes, bounded measured frame budget; retain original source assets and all controls. Do not blindly enable orbital temporal AA on dynamic ground. Also keep actual mobile viewport verification open when device browser available. No unrelated website edits.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
