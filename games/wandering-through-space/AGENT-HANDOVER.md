@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .230 isolated candidate exact full qualification; .229 live.
-- Last heartbeat (UTC): 2027-01-01T20:01:32.701Z
+- Status: ACTIVE — Dot; .230 published main after 1,343/1,343, Pages and live QA pending.
+- Last heartbeat (UTC): 2027-01-01T20:07:59.938Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:31:32.701Z
+- Lease expires: 2027-01-01T20:37:59.938Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .229, main `190078e92f5feb0a1bbd993786547b8a38d3496f`, branch `wts-055229-physical-star-occlusion`, 1,342/1,342 native tests. Actual exterior Mars approach, angular growth, source survey return, boost/coast and local landing verified; no stars through opaque disk.
-- **Current phase:** ACTIVE Dot, .230 candidate `wts-055230-manual-arrival-altitude` commit `daf70c2480dd0a96b8496c18babe9769515f72cb` tree `f1ec79e5d45c6cfb2af70c25e8821bea82e2a789`, exact clean fetched; full qualification running. .229 exact live.
-- **Next actionable step:** Complete .230 exact full suite; if qualified and lease/main unchanged, conditional publication and actual live manually boost near Mars, coast, open N, click Use current altitude, ensure draft only and survey hidden; Engage normal existing course, same range within 1 game metre and station keeping, deploy original Gale survey & return. Reject on failures. .230 preserves arrival gate, clearance hold, controls and original terrain. Website remains paused.
+- **Current phase:** ACTIVE Dot .230 main `daf70c2480dd0a96b8496c18babe9769515f72cb` tree `f1ec79e5d45c6cfb2af70c25e8821bea82e2a789`, branch `wts-055230-manual-arrival-altitude` exact full 679 files A0=1 A1=1 B=1341; 1,343/1,343 zero fail/cancel/skip/todo. Five game-only paths, conditional nonforce exact direct parent. Pages/live QA pending; .229 last verified live.
+- **Next actionable step:** Exact .230 Pages success and five changed public files bytes. Actual manual coast, N console Use current altitude draft only, existing Engage normal course and station keeping at same altitude, deploy/return original Gale survey. No claim live before browser verification.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
