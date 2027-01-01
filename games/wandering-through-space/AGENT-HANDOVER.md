@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot profiling actual moving Astra exterior rendering.
-- Last heartbeat (UTC): 2027-01-01T13:28:38.378Z
+- Status: ACTIVE — exact .214 source metal renderer candidate qualifying.
+- Last heartbeat (UTC): 2027-01-01T13:36:13.958Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T13:58:38.378Z
+- Lease expires: 2027-01-01T14:06:13.958Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .213, main `29f83509f3ab4e66689ef0e5a010c830cd663a59`, branch `wts-055213-exterior-flight-visibility`, 1,324/1,324 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** ACTIVE native source rendering performance investigation on exact .213; no candidate or source changes yet.
+- **Current phase:** ACTIVE exact .214 candidate `wts-055214-source-metal-raster` f695e4808e21758d93d4454fff8f549be75c9237 tree 4b5e17b3122c3a32fa18a0ce28c810c88a00c6bc, direct .213 parent, full qualification running; .213 live unchanged.
 - **Next actionable step:** actively benchmark actual moving compatibility-mode Astra exterior source rendering at identical resolution and camera/flight states; inspect repeated CPU/GPU source rendering work and streaming/frame budgets. Identify and reproduce a meaningful performance bottleneck or other gameplay defect before changing code. Preserve original art, lighting, true angular sizes, actual smooth steering/boost, existing motion budgets and all game controls; quantify improvement and verify image/geometry parity or visibly better quality. No arbitrary FPS or hardware claims, no cosmetic churn or paused website changes. If no valid improvement exists in that path, seek a separate meaningful source-grounded enhancement. Continue development.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
@@ -1383,3 +1383,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T13:25:31.717Z | Dot READY_FOR_HANDOVER. Exact .213 main 29f83509f3ab4e66689ef0e5a010c830cd663a59, full1324/1324 tests and live verified; actual port plume occlusion removed, 104px shorter boosted HUD/gear stack; no changes to source model or flight. Next active performance investigation documented above; website untouched.
 
 - 2027-01-01T13:28:38.378Z | Dot ACTIVE exact .213 main 29f83509f3ab4e66689ef0e5a010c830cd663a59, no .214 candidate. Investigating actual compatibility-mode moving Astra exterior rendering, using source geometry/texture/steering and repeatable equal-size native frames. Seek a measured bottleneck and preserve exact pixels/geometry/motion; no speculative quality reduction. Next: benchmark/profile and only implement justified optimization. Website untouched.
+
+- 2027-01-01T13:36:13.958Z | Dot ACTIVE. Profile real native exterior 110 frames600×412, turn/boost source geometry; projection-alias experiment exact pixels but no consistent speedup, rejected. Narrow registered opaque untextured fogless source exterior metal fill path reuses original precomputed det/bounds and exact pixel/shade/depth math, all other paths unchanged. Six alternating benchmark pairs (background variance not controlled) identical combined RGBA/depth/receiver hash ba4b14f364671a1e4cf4fd91d4b3656fc791e910daadf4e754e79ece58e74924; median old→new ms 33.44→31.33, 33.89→32.59, 33.14→32.41, 33.66→31.82, 34.71→32.00, 34.58→31.43, means mixed. Actual paired test 24 source scene frames each 600×412/480×330 exact pixels, depth, receiver, stats, specialized calls367046/334245 and accepted pixels1276796/817585. Actual gate fallback for textured/fog/alpha/depth-write/ordinary material; 15/15 focused. Exact remote candidate f695e4808e21758d93d4454fff8f549be75c9237 (7 game paths); branch `wts-055214-source-metal-raster`, clean exact checkout. Full 670 registered tests running. Next: exact full suite, main/lease then nonforce approved game-only publication if passed, public file hashes + actual desktop compatibility flight/controls/landing. No universal FPS/device claims or website edits.
