@@ -8,7 +8,7 @@ import {createAstraPilotVisual,showPilotSections,releaseAstraPilotVisual,station
 import {frameAstraExteriorCamera} from '../src/astra-stern-visual-v154.mjs';
 import {frameGaleSafeOrbit} from '../src/astra-gale-safe-orbit-v231.mjs';
 import {updateAstraGaleVisualShadow} from '../src/astra-gale-shadow-v273.mjs';
-import {GaleInspectionSourceAA,RenderStage} from '../src/render-stage-continuity-v124.mjs';
+import {GaleInspectionSourceAA,RenderStage,galeInspectionBudgetSample,compatibilityBudget} from '../src/render-stage-continuity-v124.mjs';
 import {SoftwareRaster} from '../src/software-raster-source-occlusion-v149.mjs';
 import {renderMarsSkyPixels} from '../src/mars-sky-raster-v135.mjs';
 import {requestBodyPBR} from '../src/station-body-pbr-v275.mjs';import {sourceArt} from '../tests/source-shell-v275.mjs';import {LIGHT_ART} from '../src/astra-station-lighting-v225.mjs';
@@ -77,7 +77,27 @@ try{RenderStage.prototype.cpuDraw.call(stage,scene,cam);const centerPixels=stage
  RenderStage.prototype.cpuDraw.call(stage,scene,cam);assert.equal(stage.host.dataset.cpuGroundInspectionSamples,'4');assert.equal(stage.host.dataset.cpuInspectionSamples,undefined);assert.equal(stage.host.dataset.cpuOpticalSamples,undefined);
  scene.userData.stationaryAstraGaleInspectionAA=false;RenderStage.prototype.cpuDraw.call(stage,scene,cam);assert.equal(stage.host.dataset.cpuGroundInspectionSamples,undefined);assert.equal(stage.galeInspectionAA.sum,null);
 }finally{globalThis.document=priorDocument;}
+// Actual stopped source environment and pose use the recorded current
+// backing width, not an arbitrary preset minimum. Fast samples reserve
+// that width during the prior 5s AA cooldown; actual four samples extend
+// it, >32ms immediately releases it and ordinary camera restores adaptation.
+scene.userData.stationaryAstraGaleInspectionAA=true;
+const budgetStage={renderer:null,canvas:{width:480,height:330},width:1363,height:936,quality:'balanced',cpuWidth:480,drawMs:24.7,host:{dataset:{}},galeInspectionAA:{count:0}};
+const sync=now=>RenderStage.prototype.syncGaleInspectionBudget.call(budgetStage,scene,cam,now);
+assert(!sync(1000));budgetStage.drawMs=24.2;assert(sync(1033));assert.equal(budgetStage.cpuWidth,480);assert.equal(budgetStage.host.dataset.cpuGroundInspectionBudget,'retained 480x330');
+budgetStage.drawMs=26;assert(sync(6000));budgetStage.galeInspectionAA.count=4;budgetStage.drawMs=28;assert(sync(6500));assert(sync(10000));budgetStage.galeInspectionAA.count=0;budgetStage.drawMs=34;assert(!sync(10033));assert.equal(budgetStage.host.dataset.cpuGroundInspectionBudget,undefined);
+budgetStage.drawMs=23;assert(!sync(10100));assert(!sync(10133));assert.equal(compatibilityBudget(budgetStage.cpuWidth,'balanced',23),504);
+scene.userData.stationaryAstraGaleInspectionAA=false;assert(!sync(10200));assert.equal(budgetStage.galeInspectionBudget,null);assert.equal(budgetStage.host.dataset.cpuGroundInspectionEligible,undefined);
+scene.userData.stationaryAstraGaleInspectionAA=true;budgetStage.cpuWidth=528;budgetStage.canvas.width=528;budgetStage.canvas.height=363;assert(!sync(10300));assert(sync(10333));assert.equal(budgetStage.cpuWidth,528);budgetStage.width=1300;assert(!sync(10366));assert.equal(budgetStage.host.dataset.cpuGroundInspectionBudget,undefined);
 assert.equal(JSON.stringify(m),saved);
 }finally{releaseAstraGaleHorizon(ground);releaseAstraGaleGround(ground);releaseAstraPilotVisual(pilot);disposeAstraCarrierDeck(deck);
 }
+});
+
+test('bounded adaptive reservation uses already earned fast measurements, never sets resolution and does not hold after failure',()=>{
+ const state={fast:0,held:false,tried:false,until:0};
+ assert(!galeInspectionBudgetSample(state,24.9,0,1000));assert(galeInspectionBudgetSample(state,24.8,0,1033));
+ assert(galeInspectionBudgetSample(state,26.9,0,5500));assert(galeInspectionBudgetSample(state,29.9,0,7400));assert(!galeInspectionBudgetSample(state,24,0,7600));
+ assert(!galeInspectionBudgetSample(state,20,0,7700));assert(!galeInspectionBudgetSample(state,20,0,7800));
+ const active={fast:0,held:false,tried:false,until:0};assert(galeInspectionBudgetSample(active,29,4,100));assert(galeInspectionBudgetSample(active,31,4,5000));assert(!galeInspectionBudgetSample(active,32.01,0,5033));assert(!galeInspectionBudgetSample(active,23,0,5066));
 });

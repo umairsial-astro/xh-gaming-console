@@ -140,6 +140,23 @@ export class GaleInspectionSourceAA extends InspectionSourceAA{
   return count;
  }
 }
+// The ordinary compatibility upshift threshold (27ms) otherwise spends
+// a just-earned <25ms landed inspection budget before its independent
+// sampling cooldown can finish. Reserve the current measured width,
+// never force a downscale, and give one bounded attempt per actual
+// camera/viewport/width. Slow frames or an unsuccessful attempt restore
+// the original budget. Active four-sample inspection can retain its
+// already-qualified width until the user moves or the cost rises.
+export function galeInspectionBudgetSample(state,drawMs,samples,now){
+ if(!state||!Number.isFinite(drawMs)||drawMs<=0||!Number.isFinite(now))return false;
+ if(drawMs>32){if(state.held){state.held=false;state.tried=true;}state.fast=0;return false;}
+ if(samples===4){state.held=true;state.tried=true;state.until=now+6500;return true;}
+ if(state.held){if(now<state.until)return true;state.held=false;state.tried=true;}
+ if(state.tried)return false;
+ state.fast=drawMs<25?Math.min(2,state.fast+1):0;
+ if(state.fast>=2){state.held=true;state.tried=true;state.until=now+6500;return true;}
+ return false;
+}
 export class RenderStage extends Base{
  // In-memory continuation hint only from a completed Balanced software
  // frame; never retain renderer/scene/context, adaptive timing, or settings.
@@ -152,7 +169,19 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;delete this.host.dataset.cpuOpticalSamples;delete this.host.dataset.cpuGroundInspectionSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.galeInspectionAA?.clear();this.galeInspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;delete this.host.dataset.cpuOpticalSamples;delete this.host.dataset.cpuGroundInspectionSamples;delete this.host.dataset.cpuGroundInspectionBudget;delete this.host.dataset.cpuGroundInspectionEligible;this.galeInspectionBudget=null;this.inspectionAA?.clear();this.inspectionAA=null;this.galeInspectionAA?.clear();this.galeInspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
+ syncGaleInspectionBudget(scene,camera,now){
+  const previous=this.galeInspectionBudget;
+  const eligible=!this.renderer&&scene?.userData?.stationaryAstraGaleInspectionAA===true&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&this.canvas.width*this.canvas.height<=760*522&&!!galeInspectionEnvironment(scene);
+  if(!eligible){this.galeInspectionBudget=null;delete this.host.dataset.cpuGroundInspectionBudget;delete this.host.dataset.cpuGroundInspectionEligible;return false;}
+  this.host.dataset.cpuGroundInspectionEligible='true';
+  const pose=exteriorPose(camera),quality=this.quality,width=this.cpuWidth,viewportW=this.width,viewportH=this.height,W=this.canvas.width,H=this.canvas.height;
+  if(!pose.every(Number.isFinite))return false;
+  if(!previous||previous.scene!==scene||previous.quality!==quality||previous.width!==width||previous.viewportW!==viewportW||previous.viewportH!==viewportH||previous.W!==W||previous.H!==H||!exteriorPoseStable(previous.pose,pose))this.galeInspectionBudget={scene,pose,quality,width,viewportW,viewportH,W,H,fast:0,held:false,tried:false,until:0};
+  const held=galeInspectionBudgetSample(this.galeInspectionBudget,this.drawMs,this.galeInspectionAA?.count||0,now);
+  if(held)this.host.dataset.cpuGroundInspectionBudget='retained '+W+'x'+H;else delete this.host.dataset.cpuGroundInspectionBudget;
+  return held;
+ }
  syncStationaryExterior(scene,camera,now){
   const prev=this.cpuExteriorDetail;
   const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
@@ -215,6 +244,7 @@ export class RenderStage extends Base{
   if(!this.renderer&&(!this.ctx||now-this.last<30)){return super.draw(scene,camera,now);}
   if(!this.lastDrawAt&&this.resumeCompatibilityHint)this.useCompatibilityResume(heavyEligible,now);
   if(heavyEligible&&!this.lastDrawAt&&!this.cpuWarmup){this.cpuWidth=compatibilityBounds(this.quality).min;this.cpuWarmup={frames:0,fast:0,done:false};}
+  if(scene?.userData?.stationaryAstraGaleInspectionAA!==true&&this.galeInspectionBudget){this.galeInspectionBudget=null;delete this.host.dataset.cpuGroundInspectionBudget;delete this.host.dataset.cpuGroundInspectionEligible;}
   const detail=this.syncStationaryExterior(scene,camera,now),detailWasActive=!!detail?.active,fineWasActive=!!detail?.fine;
   const started=duty||detail?performance.now():0,priorDraw=this.lastDrawAt;
   scene?.userData?.terrainViewUpdate?.(camera);
@@ -240,6 +270,7 @@ export class RenderStage extends Base{
    delete this.host.dataset.cpuExteriorDetail;
   }
   if(this.renderer||!this.ctx||typeof this.ctx.getImageData!=='function'||this.drawMs<=0)return;
+  if(this.lastDrawAt!==priorDraw&&this.syncGaleInspectionBudget(scene,camera,now)){this.lastAdapt=now;return;}
   this.lastAdapt??=now;if(now-this.lastAdapt<750)return;this.lastAdapt=now;
   this.cpuWidth=compatibilityBudget(this.cpuWidth,this.quality,this.drawMs);
  }
