@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .228 exact live owner Mars issue resolved in actual browser; no next candidate.
-- Last heartbeat (UTC): 2027-01-01T19:15:27.476Z
+- Status: ACTIVE — Dot reviews actual exterior GPU source path and current visual QA; .228 remains live.
+- Last heartbeat (UTC): 2027-01-01T19:29:01.522Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T19:15:27.476Z
+- Lease expires: 2027-01-01T19:59:01.522Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .228, main `dd4310cde2c4935ca1cd5d9accb59be30a4c19f4`, branch `wts-055228-exterior-mouse-control`, 1,341/1,341 native tests and actual direct SHOW MARS after real free-orbit drag, same world position and angular-size source.
-- **Current phase:** READY_FOR_HANDOVER; .228 exact live, owner urgent exterior Mars recovery confirmed. No .229 candidate or uncommitted source; continue game development.
+- **Current phase:** ACTIVE Dot; .228 remains exact main, reviewing GPU source/parity and actual controls; no .229 candidate yet.
 - **Next actionable step:** Owner's exterior real bodies priority remains first. .228 actual cloud software Mars confirmed after direct drag→SHOW MARS, no pause or movement. When owner GPU/short/mobile viewport available, independently verify the same actual path on their device and actual angular-scale Sun/planets. Until then inspect true source orbital scene/test GPU route (without making unsupported device claims), review actual user feedback and meaningful game QA; avoid inflating distant bodies, forcing unwanted camera, or repeating mixed renderer micro-trials. Optional later investigate true Saturn optical AA budget as described historically only if real defect reproducible. Keep original art, cockpit, gameplay, saves and site pause. No competing changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
