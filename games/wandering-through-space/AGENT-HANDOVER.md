@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .213 exact live verified; continue performance investigation.
-- Last heartbeat (UTC): 2027-01-01T13:25:31.717Z
+- Status: ACTIVE — Dot profiling actual moving Astra exterior rendering.
+- Last heartbeat (UTC): 2027-01-01T13:28:38.378Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T13:25:31.717Z
+- Lease expires: 2027-01-01T13:58:38.378Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .213, main `29f83509f3ab4e66689ef0e5a010c830cd663a59`, branch `wts-055213-exterior-flight-visibility`, 1,324/1,324 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** READY_FOR_HANDOVER; exact .213 live. Owner asked to continue development, not just status checks. No uncommitted source edit or .214 candidate.
+- **Current phase:** ACTIVE native source rendering performance investigation on exact .213; no candidate or source changes yet.
 - **Next actionable step:** actively benchmark actual moving compatibility-mode Astra exterior source rendering at identical resolution and camera/flight states; inspect repeated CPU/GPU source rendering work and streaming/frame budgets. Identify and reproduce a meaningful performance bottleneck or other gameplay defect before changing code. Preserve original art, lighting, true angular sizes, actual smooth steering/boost, existing motion budgets and all game controls; quantify improvement and verify image/geometry parity or visibly better quality. No arbitrary FPS or hardware claims, no cosmetic churn or paused website changes. If no valid improvement exists in that path, seek a separate meaningful source-grounded enhancement. Continue development.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
@@ -1381,3 +1381,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T13:16:59.117Z | Dot ACTIVE. Isolated exact .213 branch `wts-055213-exterior-flight-visibility` 29f83509f3ab4e66689ef0e5a010c830cd663a59 tree 44d94649b16e5cc48c0c420a67e9a9e44c919f30, 4 game-only paths (index CSS, regression test, README and plan). Reuses desktop two-column exterior telemetry across tracking/chase/inspection. Card-only max-height/scroll, gear remains visible, all real IDs, touch/cockpit/ground and render/flight code unchanged. Focused 6/6 native tests including mobile actual control and desktop CSS contract. Layout estimate at 1363×936: moving card 289px and gear bottom y361 vs prior actual y515; this is an estimate until live QA. Headless Chromium unavailable and cloud browser local preview connection refused; public actual desktop repeat required after exact full suite and authorized release. Next: all669 exact suite results, verify main/lease, nonforce publish if qualified, Pages/hash and actual measured clearance/selector/boost/landing. Website untouched.
 
 - 2027-01-01T13:25:31.717Z | Dot READY_FOR_HANDOVER. Exact .213 main 29f83509f3ab4e66689ef0e5a010c830cd663a59, full1324/1324 tests and live verified; actual port plume occlusion removed, 104px shorter boosted HUD/gear stack; no changes to source model or flight. Next active performance investigation documented above; website untouched.
+
+- 2027-01-01T13:28:38.378Z | Dot ACTIVE exact .213 main 29f83509f3ab4e66689ef0e5a010c830cd663a59, no .214 candidate. Investigating actual compatibility-mode moving Astra exterior rendering, using source geometry/texture/steering and repeatable equal-size native frames. Seek a measured bottleneck and preserve exact pixels/geometry/motion; no speculative quality reduction. Next: benchmark/profile and only implement justified optimization. Website untouched.
