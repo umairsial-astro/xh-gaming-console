@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot measuring native thin exterior source light continuity; no competing work.
-- Last heartbeat (UTC): 2027-01-01T15:28:32.412Z
+- Status: ACTIVE — .219 exact native qualification running; no competing work.
+- Last heartbeat (UTC): 2027-01-01T15:38:50.528Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T15:58:32.412Z
+- Lease expires: 2027-01-01T16:08:50.528Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .218, main `febcc7f2de36ece38c5aadcafe2c2851b07f7930`, branch `wts-055218-body-vertex-source`, 1,331/1,331 native tests and actual live verification below.
-- **Current phase:** ACTIVE; exact .218 live; measuring original source light coverage, occlusion and native render cost. No .219 candidate.
-- **Next actionable step:** measure actual source-mounted thin warm luminous tubes, red/green marker rings and forward window practicals in native low software backing raster under real viewing angles. Live source screenshot shows thin light edge alias; distinguish genuine source geometry seams, occlusion, partial sample coverage and intentional color boundaries. Only if a reproducible visible quality loss exists, consider bounded actual emissive-source sampling/continuity improvement with exact geometry, color, occlusion, emergency states, original brightness and moving-frame/performance checks. Do not enlarge markers or invent lights; if no measurable improvement pursue another genuine gameplay/source task. No paused website changes.
+- **Current phase:** ACTIVE; .218 live; .219 isolated `wts-055219-stationary-source-sampling` exact `c8fc32443cc78549da824603115fa4cf2288b3b5`, tree `f4d03047fc85a90b23562b1af42a343e6fd0c0a7`. Actual seven source camera angles software480×330/760×522/880×604 source light on/off vs spatial2×: 420/673/825 missed sample contributions, true quarter-position coverage recovered all; registered actual rounded stage sample test at480/760 stronger threshold1,093→0 missed, zero false >4, RGB contribution error443121.75→2770.75. Exact source geometry/color, depth per phase, cached phase matches fresh, ordinary center restored; explicit stable software inspection only, no moving/ground/optics/emergency/reduced-motion/slow path or unqualified TAA carryover. Cached true sample projections/phase survivors separately, measured isolated stationary medians4807.58→9.47,7608.67→11.11,8809.95→12.86ms; repeated comparable. New focused test and existing related tests except stale version assertion passed; assertion updated, focused pin passed. Exact full native suite running.
+- **Next actionable step:** finish exact .219 registered suite; recheck lease/main, compare and conditional nonforce publication only if qualified; verify exact Pages/public bytes and actual live explicit hull inspection reaches 4 samples, then motion resets and original landing/optics. If live sample cannot activate, do not declare fully verified; investigate with no competing work.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 ## Live release / verification
