@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .217 exact live verified; inspect actual original Astra hull rendering quality.
-- Last heartbeat (UTC): 2027-01-01T14:59:04.439Z
+- Status: ACTIVE — Dot investigating original Astra hull quality, no competing changes.
+- Last heartbeat (UTC): 2027-01-01T14:59:38.983Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T14:59:04.439Z
+- Lease expires: 2027-01-01T15:29:38.983Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .217, main `279288fb5f7f07280d327b017082f415bda2e926`, branch `wts-055217-sky-source-readiness`, 1,330/1,330 native tests and actual live verification below.
-- **Current phase:** READY_FOR_HANDOVER; exact .217 live, no .218 candidate nor uncommitted source changes. Owner requested continuous active development.
+- **Current phase:** ACTIVE; exact .217 live; measuring original source hull and material fidelity versus costs, no .218 candidate.
 - **Next actionable step:** inspect original Astra connected metallic hull and integrated lighting in actual stationary exterior and moving chase; public software screenshots still show pronounced facets/grey material at common resolutions. Compare exact original low/high source assets and material paths, measure real native raster and frame cost. If a reproducible rendering-quality defect or avoidable fidelity loss exists, make a bounded source-preserving change with full independent/native and actual live checks; do not replace original hull, textures, controls, add fake details, or sacrifice moving stability. If no measurable defect, independently reproduce another gameplay or source-grounded improvement. No unrelated website work.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
