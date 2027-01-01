@@ -41,10 +41,11 @@ test('desktop exterior tracking, chase and orbit compact existing telemetry, pre
  const cw=(252-2-16-10-6)/2,inner=cw-12-2,ctx=createCanvas(1,1).getContext('2d');ctx.font='600 10px system-ui';
  const lines=(s,width=inner)=>{let n=1,row='';for(const w of s.split(' ')){const next=row?row+' '+w:w;if(row&&ctx.measureText(next).width>width){n++;row=w;}else row=next;}return n;};
  const row=h=>Math.max(36,...h.map(s=>lines(s)*12.5+10));
- const labels=['COCKPIT VIEW · X','CRUISE HOLD · OFF · V','SKY · AUTO','FRAME SKY CONTACT','INSPECT HULL','Cruise → Precision · C'];
+ const labels=['COCKPIT VIEW · X','CRUISE HOLD · OFF · V','INSPECT HULL','Cruise → Precision · C'];
  const metrics=14+8*2+13+35+39+30+36;
- const moving=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(['','INSPECT HULL'])+36;
- const stationary=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(['OPTICAL INSPECT','INSPECT HULL'])+36;
+ const toolbar=46; // outside scroll, placed top-centre on short desktop
+ const moving=metrics+row(labels.slice(0,2))+row(['','INSPECT HULL'])+36+toolbar;
+ const stationary=metrics+row(labels.slice(0,2))+row(['OPTICAL INSPECT','INSPECT HULL'])+36+toolbar;
  assert.equal(moving,stationary,'movement must not remove the optics row');assert(moving<350,'estimated chase card height '+moving);assert(labels.every(s=>lines(s)<=2));
  assert.match(compact,/#astra-inspection-open:not\(\[hidden\]\)\{grid-column:2\}/);
  assert.match(compact,/scrollbar-gutter:stable/);
@@ -54,10 +55,9 @@ test('desktop exterior tracking, chase and orbit compact existing telemetry, pre
  ctx.font='700 10px system-ui';for(const text of ['0 km/s','299,791.458 game km/s · boost','29,071.3676 game km/s · boost','1.234e+10 game km/s · fictional demo','100,000 game km/s · drive'])assert(lines(text,cw)<=2,text);
  ctx.font='700 14px system-ui';for(const text of ['Mars centre 12,880.1 km','Saturn centre 1,527,359,662.957 km','Ganymede centre 528,636,121.932 km'])assert(lines(text,cw*2+6)<=2,text);
  ctx.font='400 10px system-ui';for(const text of ['MANUAL · 2,053,399.618 km flown','SHIFT · NEAR-LIGHT BOOST · MANUAL BOOST · 2,778,697.629 km flown','BOOST COAST · MANUAL · 3,960,056.351 km flown'])assert(lines(text,cw*2+6)<=2,text);
- assert.match(compact,/#astra-sky-select:not\(\[hidden\]\)\{height:36px;text-overflow:ellipsis\}/);
- assert.match(compact,/#astra-frame-sky:not\(\[hidden\]\)\{min-height:36px\}/);
+ assert.match(html,/#astra-sky-toolbar :is\(#astra-sky-select,#astra-frame-sky\):not\(\[hidden\]\)\{width:100%;min-width:0;min-height:36px/);
  for(const H of [936,768,600,541]){
-   const cap=Math.max(180,.44*H-72),chase=Math.min(moving,cap),gearEnd=20+chase+4+48;
+   const cap=Math.max(180,.44*H-72),chase=Math.min(moving-toolbar,cap),gearEnd=20+chase+4+48+(H>760?toolbar:0);
    assert(gearEnd<.5*H,'estimated gear bottom after compact card '+gearEnd+' at '+H);
    assert(cap>=180);console.log('CSS cap',H,cap,'estimated moving card',chase,'gear bottom',gearEnd,'not a browser measurement');
  }

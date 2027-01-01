@@ -44,3 +44,18 @@ test('caption hidden state has no box, visible state wraps without intrinsic wid
  assert.match(html,/grid-auto-rows:min-content;align-items:center;align-content:start/);
  assert.match(html,/max-height:max\(180px,calc\(44vh - 72px\)\);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin/);
 });
+
+test('owner short-screen sky controls are outside the clipped telemetry and retain one real action owner',()=>{
+ const toolbar=left.indexOf('<div id="astra-sky-toolbar"');
+ const telemetry=left.indexOf('<div id="flight-telemetry"');
+ assert(toolbar>=0&&toolbar<telemetry);
+ for(const id of ['astra-sky-select','astra-frame-sky']){
+  assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+  assert(left.slice(toolbar,telemetry).includes('id="'+id+'"'));
+  assert(!left.slice(telemetry).includes('id="'+id+'"'));
+ }
+ assert.match(html,/@media \(min-width:901px\) and \(max-height:760px\) and \(hover:hover\) and \(pointer:fine\)/);
+ assert.match(html,/position:fixed;top:max\(12px,env\(safe-area-inset-top\)\);left:50%;transform:translateX\(-50%\);width:min\(320px,calc\(100vw - 560px\)\)/);
+ assert.match(html,/#crash\[data-bridge-view="pilot"\]\[data-astra-exterior-telemetry="true"\] #astra-sky-toolbar:has\(> :not\(\[hidden\]\)\)/);
+ assert.match(control,/stationReframeContactName\(this\)/);
+});

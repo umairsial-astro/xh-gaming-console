@@ -210,6 +210,11 @@ function exteriorReframeContact(world,epoch,{preferExplicit=true}={}){
  return availableSamples(world).map(s=>localContact(world,root,epoch,s.id,0)).filter(Boolean).sort((a,b)=>b.ratio-a.ratio||a.id.localeCompare(b.id))[0]||null;
 }
 export function canReframeStationExteriorContact(world){return !!(world?.settings?.camera==='third-person'&&!world.overlay&&canStationInspection(world)&&availableSamples(world).some(s=>!s.visualInside&&bodyRadius(s.id)));}
+// Name the exact contact the existing camera action will frame, not a
+// guessed route target or an arbitrary sky object. No view or flight mutation.
+export function stationReframeContactName(world,epoch=Date.now()){
+ const contact=exteriorReframeContact(world,epoch);return contact?(skyNames.get(contact.id)||contact.id):null;
+}
 export function reframeStationExteriorContact(world,epoch=Date.now()){
  const contact=exteriorReframeContact(world,epoch);if(!contact)return null;
  return faceStationTarget(world,epoch,contact.id);
