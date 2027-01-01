@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .230 exact live; manual altitude/arrival/survey return qualified.
-- Last heartbeat (UTC): 2027-01-01T20:11:01.851Z
+- Status: ACTIVE — Dot reviews actual pilot control and off-pad measured landing, .230 live.
+- Last heartbeat (UTC): 2027-01-01T20:13:52.933Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:11:01.851Z
+- Lease expires: 2027-01-01T20:43:52.933Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .230, main `daf70c2480dd0a96b8496c18babe9769515f72cb`, branch `wts-055230-manual-arrival-altitude`, 1,343/1,343 native tests. Actual source Mars/manual boost, draft current altitude, normal station keeping, Gale survey and return all verified.
-- **Current phase:** READY_FOR_HANDOVER; .230 exact live, no .231 candidate and no uncommitted source.
+- **Current phase:** ACTIVE Dot, .230 exact live; inspect real pilot control / off-pad touchdown, no .231 candidate.
 - **Next actionable step:** Continue genuine gameplay/quality review per owner. Manual near-body survey confirmed .230 via explicit draft, existing Engage and original source survey. Actual owner short/mobile/GPU unavailable; if available verify original external bodies and controls there. Otherwise investigate actual close-body visibility/genuine quality issue, user-requested smooth control and landing using only already registered game terrain, no fictitious all-world landing or unnecessary version churn. Preserve original art, saves, and all survey guards; website remains paused.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
