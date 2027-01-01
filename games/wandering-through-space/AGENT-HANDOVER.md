@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .224 exact live verified on supported Low; Balanced safety fallback retained; investigate cold quarter sample cost.
-- Last heartbeat (UTC): 2027-01-01T17:34:39.845Z
+- Status: ACTIVE — .225 isolated stationary quarter-candidate scan investigation; main unchanged.
+- Last heartbeat (UTC): 2027-01-01T17:43:31.455Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T17:34:39.845Z
+- Lease expires: 2027-01-01T18:13:31.455Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .224, main `783fcd03ef37e28a5853070fe44e8f646e054253`, branch `wts-055224-gale-adaptive-aa-budget`, 1,338/1,338 native tests and actual live ground4 samples on supported Low with ordinary Balanced fallback, motion and orbit verified below.
-- **Current phase:** READY_FOR_HANDOVER; .224 exact live, no .225 candidate or uncommitted source. Owner requested active ongoing development.
+- **Current phase:** ACTIVE Dot; investigating .225 against exact .224. No candidate commit yet. Preserve ordinary center raster, source fidelity, and current adaptive safety.
 - **Next actionable step:** improve first quarter sample cost without forcing Balanced downscale. Actual .224 Balanced starboard retained480×330 at22–24ms ordinary but first cold quarter phase reached30.3ms then safe cutoff/timeout → ordinary; fresh Low384×264 completed stable sample4 at20.1ms. Investigate exact conservative stationary ground quarter-candidate cache derived while normal center source triangles are already scanned: union only projected bounds expanded by ±0.25px for all four true sample positions, actual near-clipping/material/index/geometry/pose/version/viewport guards, no omission of tiny off-center source light contributions and no false source pixels; reuse union only for cold phase and create exact phase list, preserve center geometry/cache and ordinary flight. If actual exact parity and cold draw materially improve, test real Balanced sample4 + immediate ordinary movement/slow failure, no forced extra rendering or arbitrary resolution reduction. If not, hold and pursue another genuinely useful task while leaving verified Low support. Physical mobile geometry remains open when device browser available. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
