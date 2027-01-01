@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .218 exact live verified; inspect actual thin exterior light continuity.
-- Last heartbeat (UTC): 2027-01-01T15:16:30.776Z
+- Status: ACTIVE — Dot measuring native thin exterior source light continuity; no competing work.
+- Last heartbeat (UTC): 2027-01-01T15:28:32.412Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T15:16:30.776Z
+- Lease expires: 2027-01-01T15:58:32.412Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .218, main `febcc7f2de36ece38c5aadcafe2c2851b07f7930`, branch `wts-055218-body-vertex-source`, 1,331/1,331 native tests and actual live verification below.
-- **Current phase:** READY_FOR_HANDOVER; exact .218 live, no .219 candidate, no uncommitted source changes. Owner asked continue active substantive work.
+- **Current phase:** ACTIVE; exact .218 live; measuring original source light coverage, occlusion and native render cost. No .219 candidate.
 - **Next actionable step:** measure actual source-mounted thin warm luminous tubes, red/green marker rings and forward window practicals in native low software backing raster under real viewing angles. Live source screenshot shows thin light edge alias; distinguish genuine source geometry seams, occlusion, partial sample coverage and intentional color boundaries. Only if a reproducible visible quality loss exists, consider bounded actual emissive-source sampling/continuity improvement with exact geometry, color, occlusion, emergency states, original brightness and moving-frame/performance checks. Do not enlarge markers or invent lights; if no measurable improvement pursue another genuine gameplay/source task. No paused website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
