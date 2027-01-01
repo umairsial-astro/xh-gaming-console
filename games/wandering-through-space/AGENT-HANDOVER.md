@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .231 isolated exact candidate in full qualification, .230 live.
-- Last heartbeat (UTC): 2027-01-01T20:19:06.119Z
+- Status: ACTIVE — Dot; .231 published exact main after 1,344/1,344, Pages/live pending.
+- Last heartbeat (UTC): 2027-01-01T20:25:28.192Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:49:06.119Z
+- Lease expires: 2027-01-01T20:55:28.192Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .230, main `daf70c2480dd0a96b8496c18babe9769515f72cb`, branch `wts-055230-manual-arrival-altitude`, 1,343/1,343 native tests. Actual source Mars/manual boost, draft current altitude, normal station keeping, Gale survey and return all verified.
-- **Current phase:** ACTIVE Dot, .231 candidate `wts-055231-landing-site-chart` exact commit `3d42736220e979ecb1781a0d2b287a9811a6c2a9`, tree `223279d56e4c534d7df1a9f3ddbc471ac127d206`; full 679-file qualification running. .230 exact live.
-- **Next actionable step:** Full exact .231 tests, fresh lease/main/nonforce qualification, Pages/public bytes, actual off-pad landing/check save & continue and chart label. .231 is presentation only, original source terrain, mechanics, angle safety, saved coordinates and chart rings unchanged. Keep website paused; no unsupported hardware claim.
+- **Current phase:** ACTIVE Dot .231 exact main `3d42736220e979ecb1781a0d2b287a9811a6c2a9` tree `223279d56e4c534d7df1a9f3ddbc471ac127d206`, branch `wts-055231-landing-site-chart` 679 registered files A0=1 A1=1 B=1342; 1,344/1,344 zero fail/cancel/skip/todo. Nine game-only paths conditional nonforce exact parent. Pages/live QA pending; .230 last verified live.
+- **Next actionable step:** Wait for .231 exact Pages, compare all nine public files, actual off-pad touchdown and source map label/restore, original pad return if feasible. No live claim until public verification.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
