@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot qualifying exact .212 exterior sky selector candidate.
-- Last heartbeat (UTC): 2027-01-01T12:49:02.807Z
+- Status: ACTIVE — .212 requalification after correcting one outdated test import pin.
+- Last heartbeat (UTC): 2027-01-01T12:55:23.969Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T13:19:02.807Z
+- Lease expires: 2027-01-01T13:25:23.969Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1365,3 +1365,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T12:45:09.894Z | Dot ACTIVE after owner asked development continue. Exact .211 main 76b301238cb30b217538485309e49107cb5b6bbc, latest qualified tests1324/1324. No competing .212 candidate. Working isolated .212 on an exterior camera-only contact selector (source sky bodies, direct framing, true range/angular size; no navigation or aircraft mechanics changes). Existing frame command currently prefers nearby automatic contact over explicit chosen body. Next: reproduce with native source test, implement and verify desktop/mobile controls; full exact candidate QA before release. No website changes.
 
 - 2027-01-01T12:49:02.807Z | Dot ACTIVE, main .211 76b301238cb30b217538485309e49107cb5b6bbc unchanged; isolated .212 candidate `wts-055212-exterior-sky-contact-select` exact a1df5d859ebefc87c871559877620c53ce3e5fae tree c9d8b7cbbb009e548a1a6127f9cfd1618f02c9ce (11 game paths). Actual baseline source scene reproduced selected Sun FRAME SKY returning Mars; fixed explicit reframe and added direct genuine source sky selector, automatic recovery, no observer/route/owner changes. Focused native actual source/DOM/mobile ownership and cold-start pins pass after corrections. Exact remote checkout clean; full registered native qualification running. Local headless Chromium executable unavailable; public desktop CUA browser remains required for live verification; physical handset not claimed. Next: inspect full suite, confirm lease/main, nonforce approved game-only release if all pass, then Pages/public file hashes and actual controls. Website untouched.
+
+- 2027-01-01T12:55:23.969Z | Dot ACTIVE. Initial .212 exact candidate a1df5d8 rejected: native full suite one failure in planet-surface-map UI fixture expecting old .211 cache revision (all other tests passed). Corrected only that fixture pin; focused Earth/Moon/inactive carrier/atlas ownership test passes. New exact isolated candidate `wts-055212-exterior-sky-contact-requalified` dfba113bf5b9d720f0b63a9f7ab33f016d443724 tree ca3bf7e6d28801a086f7e62967f7e4f98318e73e, direct .211 main parent, 12 game-only paths. First candidate not published. Full exact native requalification underway, .211 live unchanged. Next: inspect all exits and totals, exact main/lease, release only qualified; public live browser and changed file hashes. No website changes.
