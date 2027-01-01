@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .225 exact live, Low sample4 verified, Balanced safe ordinary fallback.
-- Last heartbeat (UTC): 2027-01-01T17:59:23.233Z
+- Status: ACTIVE — .226 exact source per-phase projection investigation; main .225 unchanged.
+- Last heartbeat (UTC): 2027-01-01T18:13:02.653Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T17:59:23.233Z
+- Lease expires: 2027-01-01T18:43:02.653Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .225, main `9e0d0bacb833691b35dd30430e3dfce588bd4395`, branch `wts-055225-gale-sky-scratch`, 1,340/1,340 native tests, actual sky/Low source sample4 and motion/orbit verified. Balanced safe ordinary fallback.
-- **Current phase:** READY_FOR_HANDOVER; .225 exact live. No .226 candidate or uncommitted source. Owner wants continuous development.
+- **Current phase:** ACTIVE Dot, isolated .226 investigation against exact .225. No candidate commit yet; preserve ordinary source visuals and gameplay.
 - **Next actionable step:** .225 optimized repeated sky painting and first ground AA scratch; Balanced remains guarded at actual 504×346. Avoid obsessing over one feature or forced downscaling: inspect exact current source raster cold quarter and normal camera frame costs, notably reprojecting every cached vertex on every quarter phase (only some are drawn). Investigate lazy exact per-source-vertex reprojection/stamps or other proven material gain, compare RGBA/depth/receiver parity and stationary/moving frame costs. If gain mixed, hold and advance another genuine owner-relevant gameplay or visual problem. Prior conservative quarter union was discarded after mixed performance, do not repeat. Preserve all original assets/gameplay and exact safety gates, no forced rendering or arbitrary resizing. Real mobile viewport QA open when supported. No website edits.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
