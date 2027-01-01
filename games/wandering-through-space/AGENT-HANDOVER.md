@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .233 exact live; actual Low and Balanced source optics/flight verified; native fractional disk exact.
-- Last heartbeat (UTC): 2027-01-01T20:57:22.934Z
+- Status: ACTIVE — Dot reviews actual arrow-key and tenfold drive controls, focus/steering.
+- Last heartbeat (UTC): 2027-01-01T20:59:14.604Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:57:22.934Z
+- Lease expires: 2027-01-01T21:29:14.604Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .233, main `f1575841cf3405c8cffc87f378f8a482a85f2e64`, branch `wts-055233-subpixel-source-disk`, 1,346/1,346 native tests. Low/Balanced actual source Mars and optics; tiny true coverage exactly matches independent 8× reference.
-- **Current phase:** READY_FOR_HANDOVER .233 exact live, no .234 candidate or uncommitted product source.
+- **Current phase:** ACTIVE Dot .233 exact main; independent real arrow and drive multiplier input QA, no .234 candidate.
 - **Next actionable step:** Owner priorities now verified repeatedly in actual cloud software (.228–233). Prioritize actual new owner feedback, actual hardware/short/mobile if device becomes available, or meaningful distinct gameplay/quality defect. Do not keep repeating subpixel/renderer tweaks without demonstrated defect; actual tiny planet may correctly be faint at distance. Maintain original gameplay/assets, source truth, no arbitrary enlargement; website paused. Own cloud QA slot1 not owner device data; Balanced restored.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
