@@ -1386,3 +1386,7 @@ An actual trip that landed at Gale X26 m and lifted again stopped correctly at a
 #### 0.10.55.212 — direct exterior sky contact selection
 
 In Astra's normal exterior view, the SKY selector lists only actual sky bodies available in the current mission's source renderer. Choose a body to frame it at its true angular scale, without selecting a travel destination, changing the observer position, or loading terrain. FRAME SKY CONTACT retains the explicitly selected body rather than silently switching back to a nearby globe; SKY · AUTO recovers the useful nearby or largest apparent contact. For distant unresolved bodies, the existing stationary OPTICAL INSPECT camera remains optional and explicitly magnified. Changing contact exits any previous optical view, and manual flight remains independent. The same native control relocates to the mobile command rail; no duplicate controls or new saved data.
+
+#### 0.10.55.213 — clearer normal exterior flight view
+
+The ordinary exterior chase/tracking control card previously extended into the port-side hull and exhaust during Shift boost. The existing native exterior inspection two-column control arrangement is now shared by normal desktop exterior views as well. Every original telemetry, speed, gear, view, sky-selection, optics, cruise and precision control remains available; on shorter desktop viewports only the control card scrolls, with the gear controls still below it. The cockpit, measured surface/landing chapter, mobile command rail, celestial source renderer, motion, and save format are unchanged.
