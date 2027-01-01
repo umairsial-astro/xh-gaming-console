@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating stopped landed Astra source-light coverage, .221 live.
-- Last heartbeat (UTC): 2027-01-01T16:29:15.547Z
+- Status: ACTIVE — Dot confirmed landed source light coverage loss; optimizing exact measured terrain first, ground AA held.
+- Last heartbeat (UTC): 2027-01-01T16:37:23.882Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T16:59:15.547Z
+- Lease expires: 2027-01-01T17:07:23.882Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .221, main `fb84a7a49202b86d2284c8b9e072cf2d9f0290ba`, branch `wts-055221-saturn-optical-samples`, 1,335/1,335 native tests and actual live verification below.
-- **Current phase:** ACTIVE; .221 live, .222 investigation only; no candidate yet.
+- **Current phase:** ACTIVE; .221 live, .222 exact ground-render optimization in local candidate. Actual .221 desktop stopped aft-quarter Gale at480×330 settled33.5–35.9ms, above 32ms optical AA guard; do not force ground temporal AA. Native authenticated Gale + MARDI + MOLA/CTX + actual pad shadow six 480/760 camera scenes confirmed 508 missed source light-contributing pixels→0 exact quarter, no false, phase depth/receivers equal independent spatial2×, but full ground timing too slow at present. Scoped registered ground USGS + 12m context opaque raster fast path preserves exact actual MARDI detail, fog, mip, depth and receiver/visual shadow: 12,564 actual fast triangles across 2.4M scene fragments, 230 fast/230 guarded random actual-source parity cases. Two paired bench trials at six actual angles/resolutions lower isolated render medians 4.6–17.3%; .222 candidate will target this prerequisite only, not claim ground AA yet. Full exact qualification before publish.
 - **Next actionable step:** actual .220 landed Gale screenshot after full touchdown showed stepped thin red/green original marker rings on otherwise connected source hull. Investigate native actual landed Astra source-light coverage at original measured Gale, explicit stopped landed inspection camera (not ordinary active flight). Compare true source contribution against independent spatial2×/4× and confirm whether source sampling genuinely loses visibility. If measurable, consider carefully isolated source-preserving coverage/AA with exact ground receiver/depth/shadow, terrain source/pose/time, no motion smearing, no false light spill or camera/physics/save changes, bounded measured frame budget; retain original source assets and all controls. Do not blindly enable orbital temporal AA on dynamic ground. Also keep actual mobile viewport verification open when device browser available. No unrelated website edits.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
