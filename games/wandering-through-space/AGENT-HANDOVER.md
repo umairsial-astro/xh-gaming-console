@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .221 exact live verified; investigate landed Astra source-light fidelity.
-- Last heartbeat (UTC): 2027-01-01T16:27:54.687Z
+- Status: ACTIVE — Dot investigating stopped landed Astra source-light coverage, .221 live.
+- Last heartbeat (UTC): 2027-01-01T16:29:15.547Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T16:27:54.687Z
+- Lease expires: 2027-01-01T16:59:15.547Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .221, main `fb84a7a49202b86d2284c8b9e072cf2d9f0290ba`, branch `wts-055221-saturn-optical-samples`, 1,335/1,335 native tests and actual live verification below.
-- **Current phase:** READY_FOR_HANDOVER; .221 exact live; no .222 candidate or uncommitted source. Owner requested active ongoing development.
+- **Current phase:** ACTIVE; .221 live, .222 investigation only; no candidate yet.
 - **Next actionable step:** actual .220 landed Gale screenshot after full touchdown showed stepped thin red/green original marker rings on otherwise connected source hull. Investigate native actual landed Astra source-light coverage at original measured Gale, explicit stopped landed inspection camera (not ordinary active flight). Compare true source contribution against independent spatial2×/4× and confirm whether source sampling genuinely loses visibility. If measurable, consider carefully isolated source-preserving coverage/AA with exact ground receiver/depth/shadow, terrain source/pose/time, no motion smearing, no false light spill or camera/physics/save changes, bounded measured frame budget; retain original source assets and all controls. Do not blindly enable orbital temporal AA on dynamic ground. Also keep actual mobile viewport verification open when device browser available. No unrelated website edits.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
