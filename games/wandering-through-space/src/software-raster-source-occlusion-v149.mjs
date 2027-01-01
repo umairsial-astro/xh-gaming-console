@@ -542,9 +542,14 @@ export class SoftwareRaster {
   // Render opaque near-to-far to reject hidden fragments early; translucent
   // presentation slices are composited far-to-near after the opaque depth pass.
   const entries=[],center=new T.Vector3(),cpuLamps=[],vehicleBeams=scene.userData.vehicleLightBeams||[],hiddenCrewSeats=closedCrewSeatSubmission(scene,camera);
+  // The measured HYG full-sphere catalogue is infinitely behind physical
+  // orbital bodies, regardless of their compressed proxy depths. Treat only
+  // this actual SpaceView-owned catalogue as the first celestial layer.
+  // Local surface/ordinary scene star rendering remains unchanged.
+  const physicalCatalogue=Array.isArray(scene.userData.spaceObserverKm)?scene.userData.catalogueSky?.asset?.mesh:null;
   scene.traverseVisible(o=>{if(hiddenCrewSeats?.has(o))return;if(o.isPointLight&&o.userData.cpuCabinLight){const p=o.getWorldPosition(new T.Vector3());cpuLamps.push({x:p.x,y:p.y,z:p.z,d:p.distanceToSquared(eye),scale:Math.max(1e-6,o.getWorldScale(new T.Vector3()).x)});return;}if(!o.isMesh||!o.geometry?.attributes.position||!frustum.intersectsObject(o))return;const m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
    const sphere=o.geometry.boundingSphere;if(sphere)center.copy(sphere.center).applyMatrix4(o.matrixWorld);else center.setFromMatrixPosition(o.matrixWorld);
-   entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
+   entries.push({o,trans:m.transparent,d:center.distanceToSquared(eye),celestial:o===physicalCatalogue?Infinity:Number.isFinite(o.userData.cpuCelestialRangeKm)?o.userData.cpuCelestialRangeKm:null});});
   const exposure=cabinExposureContext(scene,camera),interior=scene.userData.interiorActive===true;buf.depthTilesEnabled=interior||exposure.active===true;const crew=scene.userData.astraCrewFurnitureVisibility,crewAtlas=buf.depthTilesEnabled&&crew?.root&&crew.mode==='carrier'&&crew.firstPerson&&camera.parent===scene&&camera.position.x>=-17.35&&camera.position.x<=-7.05;const rasterTriangle=(crewAtlas?buf.crewAtlasCabinTriangle:buf.depthTilesEnabled?buf.cabinTriangle:buf.triangle).bind(buf);cpuLamps.sort((a,b)=>a.d-b.d);if(cpuLamps.length>2)cpuLamps.length=2;entries.sort((a,b)=>a.celestial!==b.celestial?(a.celestial===null?1:b.celestial===null?-1:b.celestial-a.celestial):a.trans===b.trans?(a.trans?(a.o.userData.marsContinuityLayer&&b.o.userData.marsContinuityLayer?a.o.userData.marsContinuityLayer-b.o.userData.marsContinuityLayer:b.d-a.d):a.d-b.d):(a.trans?1:-1));
   const sourceViewM=scene.userData.marsHandoffClip?.radius>0?handoffViewMetres(camera):1;buf.marsHandoffMask=cpuHandoffMask(camera,W,H,scene.userData.marsHandoffClip,this.handoffMaskStorage);if(buf.marsHandoffMask)this.handoffMaskStorage=buf.marsHandoffMask;
   // Only the registered astronaut/Astra chapter's visual-only horizon uses
@@ -562,7 +567,7 @@ export class SoftwareRaster {
    // celestial bodies and once before foreground (never clear colour).
    if(priorCelestial!==null&&priorCelestial!==celestial){buf.depth.fill(0);buf.receivers.fill(0);buf.depthTileMin.fill(0);buf.depthTileDirty.fill(0);}
    priorCelestial=celestial;
-   const near=celestial!==null?Math.min(camera.near,1e-6):camera.near;
+   const physicalBody=celestial!==null&&celestial!==Infinity,near=physicalBody?Math.min(camera.near,1e-6):camera.near;
    const g=o.geometry,p=g.attributes.position,ind=g.index,uv=g.attributes.uv,vc=g.attributes.color,n=g.attributes.normal,uv2=g.attributes.terrainCliffUV,mix=g.attributes.terrainMix,material=Array.isArray(o.material)?o.material[0]:o.material;
    if(!material?.visible||material.isShaderMaterial)continue;
    
@@ -691,7 +696,7 @@ export class SoftwareRaster {
    }
    for(let n=0;n<end;n++){let i=reused?candidates[n]:n*3;if(!reused&&active&&!active[i/3])continue;if(hiddenCells?.[i/3])continue;scanned++;let ai=indexArray?indexArray[i]:ind?ind.getX(i):i,bi=indexArray?indexArray[i+1]:ind?ind.getX(i+1):i+1,ci=indexArray?indexArray[i+2]:ind?ind.getX(i+2):i+2;prepare(ai);prepare(bi);prepare(ci);
     let A=projected[ai],B=projected[bi],C=projected[ci];
-    const celestialClip=celestial!==null&&(!A||!B||!C||Math.max(Math.abs(A[0]),Math.abs(B[0]),Math.abs(C[0]))>8*W||Math.max(Math.abs(A[1]),Math.abs(B[1]),Math.abs(C[1]))>8*H);
+    const celestialClip=physicalBody&&(!A||!B||!C||Math.max(Math.abs(A[0]),Math.abs(B[0]),Math.abs(C[0]))>8*W||Math.max(Math.abs(A[1]),Math.abs(B[1]),Math.abs(C[1]))>8*H);
     if(A&&B&&C&&!celestialClip){const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(Math.abs(det)<.00005||!Number.isFinite(det)||material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;
      const l=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0])-.5)),r=Math.min(W-1,Math.floor(Math.max(A[0],B[0],C[0])-.5)),t=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1])-.5)),b=Math.min(H-1,Math.floor(Math.max(A[1],B[1],C[1])-.5));if(l>r||t>b)continue;if(remember)candidates.push(i);
      // Reciprocal depth is affine across the triangle. If the entire tiny
