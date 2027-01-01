@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .225 isolated stationary quarter-candidate scan investigation; main unchanged.
-- Last heartbeat (UTC): 2027-01-01T17:43:31.455Z
+- Status: ACTIVE — .225 exact sky/scratch candidate under native qualification; main .224 unchanged.
+- Last heartbeat (UTC): 2027-01-01T17:47:59.550Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T18:13:31.455Z
+- Lease expires: 2027-01-01T18:17:59.550Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .224, main `783fcd03ef37e28a5853070fe44e8f646e054253`, branch `wts-055224-gale-adaptive-aa-budget`, 1,338/1,338 native tests and actual live ground4 samples on supported Low with ordinary Balanced fallback, motion and orbit verified below.
-- **Current phase:** ACTIVE Dot; investigating .225 against exact .224. No candidate commit yet. Preserve ordinary center raster, source fidelity, and current adaptive safety.
+- **Current phase:** ACTIVE Dot, isolated uncommitted .225 against exact .224. Conservative quarter-union trial was pixel-identical but cold performance mixed (warm native medians 19.58→19.12, 20.43→21.13, 22.52→20.51, 24.81→24.84ms); discarded. Instead exact stationary sky rays and reused bounded ground sample scratch buffers. Actual source sky paint parity across changing clock/solar/weather; native painter medians 0.867→0.507, 0.778→0.421, 0.843→0.497, 0.831→0.479ms; 6 focused genuine source tests passed. Actual full-stage alternating candidate parity; first cold candidate medians 35.73→30.29, 28.05→25.54, 29.07→28.75, 35.74→32.89ms. Stage clock-controlled test timings, not public FPS. Repro benchmark repeating; next exact isolated candidate, full test suite and actual live qualification. No source asset, gameplay, threshold or resolution compromise.
 - **Next actionable step:** improve first quarter sample cost without forcing Balanced downscale. Actual .224 Balanced starboard retained480×330 at22–24ms ordinary but first cold quarter phase reached30.3ms then safe cutoff/timeout → ordinary; fresh Low384×264 completed stable sample4 at20.1ms. Investigate exact conservative stationary ground quarter-candidate cache derived while normal center source triangles are already scanned: union only projected bounds expanded by ±0.25px for all four true sample positions, actual near-clipping/material/index/geometry/pose/version/viewport guards, no omission of tiny off-center source light contributions and no false source pixels; reuse union only for cold phase and create exact phase list, preserve center geometry/cache and ordinary flight. If actual exact parity and cold draw materially improve, test real Balanced sample4 + immediate ordinary movement/slow failure, no forced extra rendering or arbitrary resolution reduction. If not, hold and pursue another genuinely useful task while leaving verified Low support. Physical mobile geometry remains open when device browser available. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
