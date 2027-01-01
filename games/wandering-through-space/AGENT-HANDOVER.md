@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .232 exact live; genuine tiny celestial disk no longer masked by centre glyph.
-- Last heartbeat (UTC): 2027-01-01T20:42:08.541Z
+- Status: ACTIVE — Dot investigates true subpixel physical-body coverage, no arbitrary size changes.
+- Last heartbeat (UTC): 2027-01-01T20:43:33.257Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T20:42:08.541Z
+- Lease expires: 2027-01-01T21:13:33.257Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .232, main `b94044401e4b93af15479458d2117d784c3aa946`, branch `wts-055232-open-centre-locator`, 1,345/1,345 native tests. Actual boost, distant native Mars visibility/transparent locator, camera-only Mars/Sun optics verified.
-- **Current phase:** READY_FOR_HANDOVER; .232 exact live, no .233 candidate or uncommitted product source.
+- **Current phase:** ACTIVE Dot .232 exact main; investigate actual low backing subpixel celestial rendering, no candidate.
 - **Next actionable step:** Continue meaningful quality/user-priority work, not release churn. .228–232 confirmed exterior Mars approach, true distant source and open-centre cue, boost/turn, survey and measured off-pad landing/save/return. Owner GPU/physical mobile/short viewport remain unavailable; prioritize new feedback and actual hardware verification when available. If no owner feedback, further QA should focus on genuine subpixel physical bodies only if reproducible (analytical coverage without arbitrary scaling), no arbitrary enlargements, no repeated mixed trials. Original source assets, gameplay, saves and site pause retained.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
