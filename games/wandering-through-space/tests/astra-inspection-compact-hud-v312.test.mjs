@@ -32,19 +32,28 @@ test('desktop exterior tracking, chase and orbit compact existing telemetry, pre
  assert.match(html,/<button id="astra-inspection-open" type="button" aria-label="Open Astra exterior inspection camera controls" hidden>INSPECT HULL<\/button>/);
  assert.match(html,/astra-exterior-readout-v194\.mjs\?rev=0\.10\.55\.207/);
  // Estimate from the actual CSS geometry and original labels rather
- // than claiming small-device browser measurements. The .212 public
- // 1363×936 chase telemetry was 268×443 and its gear ended at y515,
- // overlapping the port source engine/plume. Keep six retained actions
- // in three paired rows during boost; stationary optics adds one row.
- const cw=(252-2-16-6)/2,inner=cw-12-2,ctx=createCanvas(1,1).getContext('2d');ctx.font='600 10px system-ui';
- const lines=s=>{let n=1,row='';for(const w of s.split(' ')){const next=row?row+' '+w:w;if(row&&ctx.measureText(next).width>inner){n++;row=w;}else row=next;}return n;};
+ // than claiming small-device browser measurements. .225 live showed
+ // stationary INSPECT HULL at x153/y265.19 and boost x33/y309.38 when
+ // the optical control became hidden; speed wrapped from 1 to 3 lines,
+ // and scrollbar appearance reduced column width by 5px.
+ // Preserve one blank optical slot during movement, with genuinely hidden
+ // stationary-only action. Existing mobile rail ownership is unchanged.
+ const cw=(252-2-16-10-6)/2,inner=cw-12-2,ctx=createCanvas(1,1).getContext('2d');ctx.font='600 10px system-ui';
+ const lines=(s,width=inner)=>{let n=1,row='';for(const w of s.split(' ')){const next=row?row+' '+w:w;if(row&&ctx.measureText(next).width>width){n++;row=w;}else row=next;}return n;};
  const row=h=>Math.max(36,...h.map(s=>lines(s)*12.5+10));
  const labels=['COCKPIT VIEW · X','CRUISE HOLD · OFF · V','SKY · AUTO','FRAME SKY CONTACT','INSPECT HULL','Cruise → Precision · C'];
- const metrics=2+12+7*3+13+21+40+28+44;
- const moving=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(labels.slice(4,6));
- assert(moving<320, 'estimated chase card height '+moving);assert(labels.every(s=>lines(s)<=2));
- const stationary=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(['OPTICAL INSPECT','INSPECT HULL'])+row([labels[5]]);
- assert(stationary<360,'estimated stationary card '+stationary);
+ const metrics=14+8*2+13+35+39+30+36;
+ const moving=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(['','INSPECT HULL'])+36;
+ const stationary=metrics+row(labels.slice(0,2))+row(labels.slice(2,4))+row(['OPTICAL INSPECT','INSPECT HULL'])+36;
+ assert.equal(moving,stationary,'movement must not remove the optics row');assert(moving<350,'estimated chase card height '+moving);assert(labels.every(s=>lines(s)<=2));
+ assert.match(compact,/#astra-inspection-open:not\(\[hidden\]\)\{grid-column:2\}/);
+ assert.match(compact,/scrollbar-gutter:stable/);
+ assert.match(compact,/#flight-alt\{font-size:14px;line-height:1.25;min-block-size:2.5em\}/);
+ assert.match(compact,/#flight-speed\{font-size:10px;line-height:1.3;min-block-size:2.6em;font-variant-numeric:tabular-nums\}/);
+ assert.match(compact,/#flight-mode\{font-size:10px;line-height:1.25;min-block-size:calc\(2.5em \+ 5px\);box-sizing:border-box\}/);
+ ctx.font='700 10px system-ui';for(const text of ['0 km/s','299,791.458 game km/s · boost','29,071.3676 game km/s · boost','1.234e+10 game km/s · fictional demo','100,000 game km/s · drive'])assert(lines(text,cw)<=2,text);
+ ctx.font='700 14px system-ui';for(const text of ['Mars centre 12,880.1 km','Saturn centre 1,527,359,662.957 km','Ganymede centre 528,636,121.932 km'])assert(lines(text,cw*2+6)<=2,text);
+ ctx.font='400 10px system-ui';for(const text of ['MANUAL · 2,053,399.618 km flown','SHIFT · NEAR-LIGHT BOOST · MANUAL BOOST · 2,778,697.629 km flown','BOOST COAST · MANUAL · 3,960,056.351 km flown'])assert(lines(text,cw*2+6)<=2,text);
  assert.match(compact,/#astra-sky-select:not\(\[hidden\]\)\{height:36px;text-overflow:ellipsis\}/);
  assert.match(compact,/#astra-frame-sky:not\(\[hidden\]\)\{min-height:36px\}/);
  for(const H of [936,768,600,541]){
