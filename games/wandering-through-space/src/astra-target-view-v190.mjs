@@ -241,6 +241,7 @@ export function frameStationSkyContact(world,id,epoch=Date.now()){
 // field of view, never by changing source sizes, positions or game motion.
 // Only a stationary exterior pilot can open this instrument. Movement,
 // other view actions or leaving the pilot session restore the normal ship.
+const OPTICAL_DEEP_LIMIT=32768;
 const opticsStopped=(a,max)=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)&&Math.hypot(...a)<=max;
 function opticalAllowed(w,input={}) {
  const q=w?.m?.astraFlight,f=w?.m?.astraNavigation;
@@ -262,6 +263,24 @@ export function clearStationOpticalView(w){
  if(w.stage?.host?.dataset)delete w.stage.host.dataset.stationOpticalZoom;
  return true;
 }
+function fitOpticalZoom(w,angleDeg,cap){
+ const aspect=Math.max(.1,Math.min(1,w.camera?.aspect||1)),ang=angleDeg*Math.PI/360;
+ return Number.isFinite(ang)&&ang>0?Math.max(1,Math.min(cap,Math.floor(.42*aspect*Math.tan(EXTERIOR_FOV_HALF)/Math.tan(ang)))):1;
+}
+// Normal optical inspection retains its original 512× cap. Deliberate
+// deeper observation is optional for distant contacts that do not resolve
+// at that cap, limited both by camera crop and an explicit upper bound.
+export function stationDeepOpticalZoom(w){
+ const o=w?._stationOptics;if(!o||!Number.isFinite(o.initialZoom)||!opticalAllowed(w))return null;
+ const limit=fitOpticalZoom(w,o.angleDeg,OPTICAL_DEEP_LIMIT);
+ return o.deep?{zoom:o.initialZoom,closed:true}:limit>o.initialZoom?{zoom:limit,closed:false}:null;
+}
+export function toggleStationDeepOpticalView(w,epoch=Date.now()){
+ const o=w?._stationOptics,action=stationDeepOpticalZoom(w),target=action&&opticalTarget(w,epoch);
+ if(!action||!target||target.id!==o.id)return null;
+ o.deep=!action.closed;o.zoom=action.zoom;
+ return {id:o.id,zoom:o.zoom,deep:o.deep};
+}
 export function toggleStationOpticalView(w,epoch=Date.now()){
  if(w?._stationOptics){clearStationOpticalView(w);return {closed:true};}
  if(!opticalAllowed(w))return null;
@@ -269,10 +288,9 @@ export function toggleStationOpticalView(w,epoch=Date.now()){
  // Choose an explicit, fixed optical focal-length ratio that fits a body in
  // approximately 40% of the shorter viewport dimension, without shrinking
  // a close disk or pretending subpixel objects always become resolved.
- const aspect=Math.max(.1,Math.min(1,w.camera?.aspect||1)),tanHalf=Math.tan(EXTERIOR_FOV_HALF);
- const ang=Math.asin(target.radius/target.rangeKm);
- const zoom=Math.max(1,Math.min(512,Math.floor(.42*aspect*tanHalf/Math.tan(ang))));
- w._stationOptics={id:target.id,zoom,name:BODIES.find(b=>b.id===target.id)?.name||target.id,rangeKm:target.rangeKm,angleDeg:2*ang*180/Math.PI};
+ const ang=Math.asin(target.radius/target.rangeKm),angleDeg=2*ang*180/Math.PI;
+ const zoom=fitOpticalZoom(w,angleDeg,512);
+ w._stationOptics={id:target.id,zoom,initialZoom:zoom,deep:false,name:BODIES.find(b=>b.id===target.id)?.name||target.id,rangeKm:target.rangeKm,angleDeg};
  return {id:target.id,zoom,rangeKm:target.rangeKm};
 }
 export function frameStationOpticalView(w,root,camera,input={},epoch=Date.now()){
@@ -283,6 +301,7 @@ export function frameStationOpticalView(w,root,camera,input={},epoch=Date.now())
  const look=selectedStationDirection(w.m.astraNavigation,root,epoch,optics.id);
  if(!look||look.rangeKm<=bodyRadius(optics.id)){clearStationOpticalView(w);return false;}
  optics.rangeKm=look.rangeKm;optics.angleDeg=2*Math.asin(Math.min(1,(sample.visualEquatorialRadiusKm||bodyRadius(optics.id))/look.rangeKm))*180/Math.PI;
+ if(optics.deep)optics.zoom=fitOpticalZoom(w,optics.angleDeg,OPTICAL_DEEP_LIMIT);
  camera.fov=2*Math.atan(Math.tan(EXTERIOR_FOV_HALF)/optics.zoom)*180/Math.PI;
  camera.lookAt(camera.position.clone().add(look.direction));
  root.visible=false; // optical instrument sees the sky, not the local hull.
