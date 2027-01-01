@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .216 exact live verified; investigate ordinary orbital source readiness.
-- Last heartbeat (UTC): 2027-01-01T14:42:27.408Z
+- Status: ACTIVE — Dot investigating actual ordinary orbital source readiness; no competing work.
+- Last heartbeat (UTC): 2027-01-01T14:43:56.024Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T14:42:27.408Z
+- Lease expires: 2027-01-01T15:13:56.024Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .216, main `748c1e3b5e52c1940ffe754289c7fa509444ba91`, branch `wts-055216-sun-optical-limb`, 1,328/1,328 native tests and actual live verification below.
-- **Current phase:** READY_FOR_HANDOVER; exact .216 live, no .217 candidate and no uncommitted source change. Owner asked to continue active substantive development.
+- **Current phase:** ACTIVE; exact .216 live. Measuring actual loading and source fallback, no .217 candidate.
 - **Next actionable step:** measure actual initial exterior Mars and reselected distant-body texture readiness and the ordinary flight HUD at the exact .216 baseline. First live frame can show a solid fallback disk before the real source loads; determine whether actual pending/source-ready state is clearly conveyed and whether a measurable avoidable source delay or source-loading fault exists. Preserve .215 memory benefits, authentic physical sky, existing gameplay and optics. Fix only an independently reproduced issue with original source files; otherwise pursue another genuine gameplay defect or source-grounded enhancement. No unrelated website changes or invented data.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
