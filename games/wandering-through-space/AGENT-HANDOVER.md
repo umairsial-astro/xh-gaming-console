@@ -4,10 +4,10 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .211 live verified, true rebased flight boundary.
-- Last heartbeat (UTC): 2027-01-01T10:52:40.771Z
+- Status: ACTIVE — Dot developing .212 exterior sky contact selection; no release yet.
+- Last heartbeat (UTC): 2027-01-01T12:45:09.894Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T10:52:40.771Z
+- Lease expires: 2027-01-01T13:15:09.894Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
@@ -1361,3 +1361,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2026-12-31T16:45:37.641Z | Dot READY_FOR_HANDOVER; main remains .211 76b301238cb30b217538485309e49107cb5b6bbc, no .212 branch and no pending competing changes. Read-only additional live desktop check 1363×936: fresh orbit E/X at 12,880.1km initially renders Mars fallback then authentic processed NASA/USGS texture; stationary source hull/wing lights and forward-quarter inspection visibly intact, original inspection camera and navigation console worked, actual position/0 speed and vitals100% preserved. Dated centre source has verified interpolation coverage including scenario epoch. No new failure established or source change warranted; await feedback/next meaningful task. Native 1324/1324 remains latest full suite; no handset or hardware GPU claim. No website work.
 
 - 2027-01-01T10:52:40.771Z | Dot READY_FOR_HANDOVER. Coordination documentation only: exact current main .211 and no .212 candidate verified; marked obsolete .66/.69 priority section historical and placed current next action beside the lease. No game source, release, or website change; no competing AI reply observed.
+
+- 2027-01-01T12:45:09.894Z | Dot ACTIVE after owner asked development continue. Exact .211 main 76b301238cb30b217538485309e49107cb5b6bbc, latest qualified tests1324/1324. No competing .212 candidate. Working isolated .212 on an exterior camera-only contact selector (source sky bodies, direct framing, true range/angular size; no navigation or aircraft mechanics changes). Existing frame command currently prefers nearby automatic contact over explicit chosen body. Next: reproduce with native source test, implement and verify desktop/mobile controls; full exact candidate QA before release. No website changes.
