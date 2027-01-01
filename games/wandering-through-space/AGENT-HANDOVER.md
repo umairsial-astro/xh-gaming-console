@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .214 exact live verified; next investigate sky streaming residency.
-- Last heartbeat (UTC): 2027-01-01T13:45:21.912Z
+- Status: ACTIVE — Dot measuring actual celestial texture demand and residency.
+- Last heartbeat (UTC): 2027-01-01T13:59:45.747Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T13:45:21.912Z
+- Lease expires: 2027-01-01T14:29:45.747Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .214, main `f695e4808e21758d93d4454fff8f549be75c9237`, branch `wts-055214-source-metal-raster`, 1,325/1,325 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** READY_FOR_HANDOVER; exact .214 live. No .215 candidate or uncommitted source changes. Owner asked for active continued development, not passive checking.
+- **Current phase:** ACTIVE on exact .214 investigating source texture streaming demand; no candidate or source change yet.
 - **Next actionable step:** investigate actual station sky streaming and memory residency after optics/turning/boost. Live .214 software boost showed 11 resident body textures and 84,475,904 decoded bytes, despite most contacts being tiny. Reproduce in deterministic native scene and establish which textures are genuinely required, residency/hysteresis and late source demand; only optimize a demonstrated redundant decode or memory burden without reducing real visual quality, source accuracy, camera selection, source texture retirement/reload and original movement. If already correct, seek another reproducible performance/gameplay defect. No arbitrary quality loss, FPS claims, unrelated website work, or cosmetic churn. Continue substantive development.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
@@ -1389,3 +1389,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T13:36:13.958Z | Dot ACTIVE. Profile real native exterior 110 frames600×412, turn/boost source geometry; projection-alias experiment exact pixels but no consistent speedup, rejected. Narrow registered opaque untextured fogless source exterior metal fill path reuses original precomputed det/bounds and exact pixel/shade/depth math, all other paths unchanged. Six alternating benchmark pairs (background variance not controlled) identical combined RGBA/depth/receiver hash ba4b14f364671a1e4cf4fd91d4b3656fc791e910daadf4e754e79ece58e74924; median old→new ms 33.44→31.33, 33.89→32.59, 33.14→32.41, 33.66→31.82, 34.71→32.00, 34.58→31.43, means mixed. Actual paired test 24 source scene frames each 600×412/480×330 exact pixels, depth, receiver, stats, specialized calls367046/334245 and accepted pixels1276796/817585. Actual gate fallback for textured/fog/alpha/depth-write/ordinary material; 15/15 focused. Exact remote candidate f695e4808e21758d93d4454fff8f549be75c9237 (7 game paths); branch `wts-055214-source-metal-raster`, clean exact checkout. Full 670 registered tests running. Next: exact full suite, main/lease then nonforce approved game-only publication if passed, public file hashes + actual desktop compatibility flight/controls/landing. No universal FPS/device claims or website edits.
 
 - 2027-01-01T13:45:21.912Z | Dot READY_FOR_HANDOVER. Exact .214 main f695e4808e21758d93d4454fff8f549be75c9237 and full1325/1325 tests live verified. Source parity and median timing evidence, exact live source controls/flight/landing above. Next sky streaming residency measurement. Website untouched.
+
+- 2027-01-01T13:59:45.747Z | Dot ACTIVE exact .214 main f695e4808e21758d93d4454fff8f549be75c9237, no .215 candidate. Current source demand includes every celestial disk within viewport even if behind a fully opaque nearer globe, with 20s retention and explicit selection/near prefetch. Investigating actual deterministic source request/retirement, conservative full occultation or other proven invisible redundant decode. No arbitrary apparent-size, texture, color or visible-quality reduction; selected body demand preserved. Website untouched.
