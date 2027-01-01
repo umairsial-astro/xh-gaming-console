@@ -530,6 +530,60 @@ export class SoftwareRaster {
   for(const q of cache.batches)if(cache.frustum.intersectsBox(q.box)){for(const i of q.indices)active[i]=1;total+=q.indices.length;}
   cache.lastActive=total===count?null:active;return cache.lastActive;
  }
+ // On the physical orbital backdrop, an opaque textured disk can fall
+ // entirely between normal pixel centres. Resolve its *existing* source
+ // triangles on a tiny, bounded 8× sample tile, then average coverage into
+ // the native backing pixels. No body enlargement, point sprite or fixed
+ // minimum brightness. Foreground and other celestial layers keep their
+ // original order; no multisampling of the whole frame.
+ drawTinyCelestial(o,tex,viewMat,camera,fx,fy,W,H,buf){
+  const g=o.geometry,m=o.material,p=g.attributes.position,uv=g.attributes.uv,vc=g.attributes.color,ind=g.index,bs=g.boundingSphere;
+  if(!bs||!p||!uv||!vc||!ind||p.count>1600||!tex?.opaque||!m.isMeshBasicMaterial||!m.vertexColors||m.transparent||m.depthWrite===false||m.side!==T.FrontSide||m.userData.earthOrbitalCloud||m.userData.marsGlobeComposite||!o.parent||o.parent.userData.globe!==o||o.parent.children.length!==1)return null;
+  const modelView=new T.Matrix4().multiplyMatrices(viewMat,o.matrixWorld),centre=bs.center.clone().applyMatrix4(modelView),radius=bs.radius*o.matrixWorld.getMaxScaleOnAxis(),depth=-centre.z;
+  if(!(depth>radius+camera.near&&depth+radius<camera.far&&radius>0))return null;
+  // Cheap conservative upper bound first; ordinary resolved planets retain
+  // their exact previous path. Only very small, meaningful footprints qualify.
+  const estimate=2*radius*Math.max(fx,fy)/(depth-radius);
+  if(!Number.isFinite(estimate)||estimate<.20||estimate>2.35)return null;
+  const projected=new Array(p.count),v=new T.Vector3();let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+  for(let i=0;i<p.count;i++){
+   v.fromBufferAttribute(p,i).applyMatrix4(modelView);
+   if(!(v.z<-camera.near&&-v.z<camera.far))return null;
+   const q=-1/v.z,x=W*.5+v.x*fx*q,y=H*.5-v.y*fy*q;
+   if(!Number.isFinite(x+y+q))return null;
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+   projected[i]=[x,y,q,uv.getX(i)*q,uv.getY(i)*q,srgb(m.color.r*vc.getX(i))*q,srgb(m.color.g*vc.getY(i))*q,srgb(m.color.b*vc.getZ(i))*q,0];
+  }
+  if(Math.max(right-left,bottom-top)>2.5)return null;
+  const l=Math.max(0,Math.floor(left)),r=Math.min(W-1,Math.floor(right)),t=Math.max(0,Math.floor(top)),b=Math.min(H-1,Math.floor(bottom));
+  if(l>r||t>b||r-l>=4||b-t>=4)return null;
+  const S=8,w=(r-l+1)*S,h=(b-t+1)*S;
+  let layer=this.tinyCelestialLayer;
+  if(!layer||layer.W!==w||layer.H!==h)layer=this.tinyCelestialLayer=new DepthBuffer(w,h,new Uint8ClampedArray(w*h*4));
+  else {layer.pixels.fill(0);layer.reset(layer.pixels);}
+  layer.depthTilesEnabled=false;
+  for(const a of projected){a[0]=(a[0]-l)*S;a[1]=(a[1]-t)*S;}
+  const count=ind.count;
+  for(let i=0;i<count;i+=3){
+   const a=projected[ind.getX(i)],b=projected[ind.getX(i+1)],c=projected[ind.getX(i+2)],det=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+   if(det>=0||!Number.isFinite(det)||Math.abs(det)<.00005)continue;
+   layer.triangle(a,b,c,tex,[0,0,0],1,false,null,true);
+  }
+  const n=S*S,src=layer.pixels,dst=buf.pixels;let written=0;
+  for(let y=t;y<=b;y++)for(let x=l;x<=r;x++){
+   let coverage=0,cr=0,cg=0,cb=0;
+   for(let dy=0;dy<S;dy++)for(let dx=0;dx<S;dx++){
+    const i=(((y-t)*S+dy)*w+(x-l)*S+dx)*4;
+    if(!src[i+3])continue;coverage++;cr+=src[i];cg+=src[i+1];cb+=src[i+2];
+   }
+   if(!coverage)continue;
+   const i=(y*W+x)*4,uncovered=n-coverage;
+   dst[i]=(cr+dst[i]*uncovered)/n;dst[i+1]=(cg+dst[i+1]*uncovered)/n;dst[i+2]=(cb+dst[i+2]*uncovered)/n;dst[i+3]=(255*coverage+dst[i+3]*uncovered)/n;
+   written++;
+  }
+  buf.triangles+=layer.triangles;buf.fragments+=written;
+  return {scanned:Math.floor(count/3),written};
+ }
  draw(scene,camera,image,W,H,sample=null){
   const jitter=(sample?.x===.25||sample?.x===-.25)&&(sample?.y===.25||sample?.y===-.25),jx=jitter?sample.x:0,jy=jitter?sample.y:0;
   if(this.buffer?.W!==W||this.buffer?.H!==H)this.buffer=new DepthBuffer(W,H,image.data);else this.buffer.reset(image.data);
@@ -572,6 +626,10 @@ export class SoftwareRaster {
    if(!material?.visible||material.isShaderMaterial)continue;
    
    const cabinMesh=cabinExposureMesh(o,exposure),cabinTone=cabinMesh&&cabinExposureMaterial(material)?cabinExposureProfile(material):0,cabinPractical=cabinMesh&&cabinPracticalLight(material);const localInterior=exposure.active?cabinMesh:interior;const base=material.color||new T.Color(0xffffff),rough=Math.max(.1,material.roughness??1),metal=material.metalness??0,unlit=material.isMeshBasicMaterial,tex=uv?this.texture(material.map):null,second=uv2&&mix?this.texture(material.userData.secondaryTerrainMap):null;
+   if(!jitter&&physicalBody&&scene.userData.sky?.vacuum===true&&!scene.userData.interiorActive&&Array.isArray(scene.userData.spaceObserverKm)&&!fogDensity&&tex?.opaque&&o.parent?.userData.globe===o&&o.parent.children.length===1&&!entries.some(e=>e.o!==o&&e.celestial===celestial)){
+    const tiny=this.drawTinyCelestial(o,tex,viewMat,camera,fx,fy,W,H,buf);
+    if(tiny){scanned+=tiny.scanned;continue;}
+   }
    const go=material.userData.marsGlobeComposite,globeOptics=go?{regional:go.regionalOpacity>.001?this.texture(go.regional):null,local:go.localOpacity>.001?this.texture(go.local):null,regionalOpacity:go.regionalOpacity,localOpacity:go.localOpacity}:null;
    const ec=material.userData.earthOrbitalCloud,ct=ec&&tex&&ec.opacity>0?this.earthCloudSource(ec.map):null;
    let earthCloud=null;if(ct){const step=ct.width*2,phase=Math.round(ec.phase*step)/step;let cache=this.earthCloudCache.get(ec.map);if(!cache||cache.base!==tex||cache.cloud!==ct||cache.phase!==phase||cache.opacity!==ec.opacity){cache={base:tex,cloud:ct,phase,opacity:ec.opacity,levels:new WeakMap(),allocatedBytes:0};this.earthCloudCache.set(ec.map,cache);}earthCloud={tex:ct,phase,opacity:ec.opacity,cache};}
