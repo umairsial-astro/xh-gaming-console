@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating exact Saturn source ring and limb optical fidelity, .220 live.
-- Last heartbeat (UTC): 2027-01-01T16:13:36.627Z
+- Status: ACTIVE — Dot .221 source-preserving Saturn lens candidate full qualification running; .220 live.
+- Last heartbeat (UTC): 2027-01-01T16:18:37.727Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T16:43:36.627Z
+- Lease expires: 2027-01-01T16:48:37.727Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .220, main `8fbb45bd1eb47cc74dac004ea3d677fcae204380`, branch `wts-055220-stable-source-caption`, 1,334/1,334 native tests and actual desktop live verification below.
-- **Current phase:** ACTIVE; .220 live, .221 investigation only; no candidate yet.
+- **Current phase:** ACTIVE; .221 branch `wts-055221-saturn-optical-samples` exact `fb84a7a49202b86d2284c8b9e072cf2d9f0290ba`, tree `85363118da6c18e2a9e4bc7fb5d610e99762b0a2`, six game-only files. Actual historical Saturn source at real recorded 1,527,249,215.614 km / 512×: 480/760/880 backing pixels RGB deviation vs spatial4× from 15.60/12.67/11.93 to 6.52/5.11/3.98; missed source contributing pixels36/51/57→10/19/26, no false >12. Exact source/position/scale and central ordinary render unchanged, actual stage test & previous hull AA pass; isolated draw+resolve medians under 3ms selected source, not device FPS. Existing bounded four-phase resolver scoped to resident small Saturn capped optics, normal/caution stationary, native render guard; full exact test suite running, live actual activation required.
 - **Next actionable step:** investigate actual screenshot at native Saturn selected 512× optics (true angular diameter 0.27′, observed 1,527,249,216 km): existing historic ring/globe present but limb/ring edge looks visibly coarse in software at its small true projected footprint. Reproduce exact native source pixels and compare independent spatial supersampling/actual higher segment reference by actual projected size; distinguish genuine aliasing/geometry loss from original source detail and unavoidable tiny angular resolution. Only if a measurable defect exists, improve stationary explicitly selected optics with tightly bounded local source-only sampling or tessellation, no arbitrary size/zoom increase, ordinary moving flight/other bodies unchanged, preserve original Cassini ring and map provenance. Measure cost and exact parity on normal motion, test full native and actual public UI. Also keep mobile control geometry open for actual verification when a device browser is available. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
