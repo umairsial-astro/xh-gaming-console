@@ -52,8 +52,8 @@ export function clipCelestialViewport(vertices,fx,fy,W,H){
  }
  return result;
 }
-export function projectVertex(v,fx,fy,W,H){
- const q=1/v[2],p=[W*.5+v[0]*fx*q,H*.5-v[1]*fy*q,q,v[3]*q,v[4]*q,v[5]*q,v[6]*q,v[7]*q,v[8]*q];if(v.length>9)p.push(v[9]*q,v[10]*q,v[11]*q);return p;
+export function projectVertex(v,fx,fy,W,H,jx=0,jy=0){
+ const q=1/v[2],p=[W*.5+v[0]*fx*q+jx,H*.5-v[1]*fy*q+jy,q,v[3]*q,v[4]*q,v[5]*q,v[6]*q,v[7]*q,v[8]*q];if(v.length>9)p.push(v[9]*q,v[10]*q,v[11]*q);return p;
 }
 // Build a reusable box-filtered mip pyramid so distant photo texture grains
 // do not shimmer or show a generic salt-and-pepper pattern. Level selection is
@@ -490,7 +490,8 @@ export class SoftwareRaster {
   for(const q of cache.batches)if(cache.frustum.intersectsBox(q.box)){for(const i of q.indices)active[i]=1;total+=q.indices.length;}
   cache.lastActive=total===count?null:active;return cache.lastActive;
  }
- draw(scene,camera,image,W,H){
+ draw(scene,camera,image,W,H,sample=null){
+  const jitter=(sample?.x===.25||sample?.x===-.25)&&(sample?.y===.25||sample?.y===-.25),jx=jitter?sample.x:0,jy=jitter?sample.y:0;
   if(this.buffer?.W!==W||this.buffer?.H!==H)this.buffer=new DepthBuffer(W,H,image.data);else this.buffer.reset(image.data);
   const revision=++this.frameRevision,buf=this.buffer,sun=scene.userData.sunDirection||new T.Vector3(-.6,1,.75).normalize(),day=scene.userData.sky?.day??1;
   const eye=camera.getWorldPosition(new T.Vector3()),viewMat=camera.matrixWorldInverse,proj=camera.projectionMatrix,fx=proj.elements[0]*W*.5,fy=proj.elements[5]*H*.5;
@@ -543,8 +544,14 @@ export class SoftwareRaster {
    const sameTransform=!!transformKey&&transformKey.position===p&&transformKey.version===p.version&&transformKey.W===W&&transformKey.H===H&&transformKey.fx===fx&&transformKey.fy===fy&&transformKey.near===near&&transformKey.far===camera.far&&transformKey.second===!!second&&wm.every((v,i)=>v===transformKey.wm[i])&&cm.every((v,i)=>v===transformKey.cm[i]);
    if(!sameTransform){
     const key=transformKey||{wm:new Float64Array(16),cm:new Float64Array(16)};
-    key.position=p;key.version=p.version;key.W=W;key.H=H;key.fx=fx;key.fy=fy;key.near=near;key.far=camera.far;key.second=!!second;key.wm.set(wm);key.cm.set(cm);cache.transformKey=key;cache.transformRevision=revision;
-    cache.candidateIndices=null;
+    key.position=p;key.version=p.version;key.W=W;key.H=H;key.fx=fx;key.fy=fy;key.jx=jx;key.jy=jy;key.near=near;key.far=camera.far;key.second=!!second;key.wm.set(wm);key.cm.set(cm);cache.transformKey=key;cache.transformRevision=revision;
+    cache.candidateIndices=null;cache.inspectionCandidates=null;
+   }else if(transformKey.jx!==jx||transformKey.jy!==jy){
+    // Subpixel inspection changes only the sample location, not source pose,
+    // lighting, reciprocal depth or perspective attributes. Reproject cached
+    // vertices from the original camera-space values (no cumulative shift).
+    for(let i=0;i<p.count;i++)if(transformStamp[i]===cache.transformRevision&&projected[i]){const V=vertices[i],P=projected[i];P[0]=W*.5+V[0]*fx*P[2]+jx;P[1]=H*.5-V[1]*fy*P[2]+jy;}
+    transformKey.jx=jx;transformKey.jy=jy;
    }
    const transformRevision=cache.transformRevision;
    const positions=!p.isInterleavedBufferAttribute&&!p.normalized&&p.itemSize===3?p.array:null,indexArray=ind&&!ind.isInterleavedBufferAttribute&&!ind.normalized&&ind.itemSize===1?ind.array:null;
@@ -567,7 +574,7 @@ export class SoftwareRaster {
     const px=ve[0]*wx+ve[4]*wy+ve[8]*wz+ve[12],py=ve[1]*wx+ve[5]*wy+ve[9]*wz+ve[13],depth=-(ve[2]*wx+ve[6]*wy+ve[10]*wz+ve[14]);
     let V=vertices[i];if(!V||V.length!==plen)V=vertices[i]=new Array(plen);V[0]=px;V[1]=py;V[2]=depth;
     if(depth>=near&&depth<=camera.far){let P=projectionStorage[i];if(!P||P.length!==plen)P=projectionStorage[i]=new Array(plen);const q=1/depth;
-     P[0]=W*.5+px*fx*q;P[1]=H*.5-py*fy*q;P[2]=q;projected[i]=P;
+     P[0]=W*.5+px*fx*q+jx;P[1]=H*.5-py*fy*q+jy;P[2]=q;projected[i]=P;
     }else projected[i]=null;
    }
    function storeShade(i,u,v,r,gg,bb,f){
@@ -630,8 +637,11 @@ export class SoftwareRaster {
    const rimDepth=o.name==='Illustrative thin atmospheric rim'&&material.depthWrite===false?opaqueDepthTiles(buf.depth,W,H):null;
    // Cache only geometry/frustum/backface/viewport survivors; never cache a
    // depth test or visibility affected by another moving model.
-   const reused=sameTransform&&cache.candidateSide===material.side&&cache.candidateIndex===ind&&cache.candidateIndexVersion===(ind?.version||0)&&cache.candidateIndexCount===count&&cache.candidateIndices?.length>=0;
-   const remember=sameTransform&&!reused,candidates=reused?cache.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
+   // Each real inspection sample has its own exact projected candidates;
+   // retain original center candidates separately for the moving path.
+   const phase=jx&&jy?(jx>0?1:0)+(jy>0?2:0):-1,phaseRecord=phase>=0?cache.inspectionCandidates?.[phase]:null,record=phase>=0?phaseRecord:cache;
+   const reused=!!(sameTransform&&record&&record.candidateSide===material.side&&record.candidateIndex===ind&&record.candidateIndexVersion===(ind?.version||0)&&record.candidateIndexCount===count&&record.candidateIndices?.length>=0);
+   const remember=sameTransform&&!reused,candidates=reused?record.candidateIndices:remember?[]:null,end=reused?candidates.length:Math.floor(count/3);
    let hiddenCells=null;
    if(!remember&&crewAtlas&&hiddenCrewSeats&&celestial===null&&!material.transparent&&material.depthWrite!==false&&!material.userData.marsHandoffClipMode&&o.name==='transit / hall__1___Default'){
     const rec=this.meshBatches.get(g);if(rec?.batches&&rec.version===p.version)for(const group of rec.batches){if(active&&!active[group.indices[0]])continue;
@@ -655,9 +665,9 @@ export class SoftwareRaster {
      shade(ai);shade(bi);shade(ci);if(metalOpaqueFast&&A[8]===0&&B[8]===0&&C[8]===0)buf.opaqueStationMetalTriangle(A,B,C,det,l,r,t,b);else drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);continue;}
     const da=vertices[ai][2],db=vertices[bi][2],dc=vertices[ci][2];if((da<near&&db<near&&dc<near)||(da>camera.far&&db>camera.far&&dc>camera.far))continue;if(remember)candidates.push(i);shade(ai);shade(bi);shade(ci);let poly=clipDepth([vertices[ai],vertices[bi],vertices[ci]],near,true);if(poly.length<3)continue;poly=clipDepth(poly,camera.far,false);if(poly.length<3)continue;
     if(celestialClip){poly=clipCelestialViewport(poly,fx,fy,W,H);if(poly.length<3)continue;}
-    poly=poly.map(v=>projectVertex(v,fx,fy,W,H));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}
+    poly=poly.map(v=>projectVertex(v,fx,fy,W,H,jx,jy));for(let j=1;j<poly.length-1;j++){A=poly[0];B=poly[j];C=poly[j+1];const det=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]);if(material.side===T.FrontSide&&det>=0||material.side===T.BackSide&&det<=0)continue;drawMeshTriangle(A,B,C,tex,meshFog,alpha,receive,second,material.depthWrite!==false,globeOptics,material.userData.marsHandoffClipMode??null,earthCloud,sourceDepthScale,sourceEmission);}
    }
-   if(remember){cache.candidateIndices=Uint32Array.from(candidates);cache.candidateSide=material.side;cache.candidateIndex=ind;cache.candidateIndexVersion=ind?.version||0;cache.candidateIndexCount=count;}
+   if(remember){const record=phase>=0?((cache.inspectionCandidates??=[])[phase]??={}):cache;record.candidateIndices=Uint32Array.from(candidates);record.candidateSide=material.side;record.candidateIndex=ind;record.candidateIndexVersion=ind?.version||0;record.candidateIndexCount=count;}
   }
   // Source deck remains fully mounted; only stale CPU projection/shading
   // scratch buffers are released. WeakMap does not otherwise drop caches

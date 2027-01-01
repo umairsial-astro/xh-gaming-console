@@ -62,6 +62,48 @@ export function stationaryExteriorSample(detail,elapsed,now){
  if(now<detail.blockedUntil){detail.fast=0;return;}
  detail.fast=elapsed<22?Math.min(12,detail.fast+1):0;if(detail.fast>=12&&now>=detail.readyAfter){detail.active=true;detail.slow=0;detail.fineFast=0;detail.fineReadyAfter=now+1500;}
 }
+// Real four-quarter-pixel samples of the existing source geometry, only
+// while an explicit software exterior hull-inspection camera is settled.
+// No added geometry, brightness, bloom, resizing or moving-camera history.
+// Local source state and exact material/texture ownership are checked before
+// history carries over. Tiny dated celestial motion is below this lens's
+// stationary four-frame sampling interval; any source map change resets it.
+const inspectionJitter=Object.freeze([{x:-.25,y:-.25},{x:.25,y:-.25},{x:-.25,y:.25},{x:.25,y:.25}]);
+function inspectionSignature(scene){
+ const keys=[];
+ scene.traverseVisible(o=>{if(!o.isMesh||!o.geometry?.attributes.position)return;const g=o.geometry,m=Array.isArray(o.material)?o.material[0]:o.material;if(!m?.visible||m.isShaderMaterial)return;
+  const celestial=Number.isFinite(o.userData.cpuCelestialRangeKm);
+  keys.push(o.uuid,g.uuid,g.attributes.position.version,g.index?.version,m.uuid,m.version,m.color?.r,m.color?.g,m.color?.b,m.emissive?.r,m.emissive?.g,m.emissive?.b,m.emissiveIntensity,m.opacity,m.roughness,m.metalness,m.side,m.depthWrite,m.transparent,m.userData?.stationBodyVertexSource);
+  for(const t of [m.map,m.normalMap,m.roughnessMap,m.metalnessMap])keys.push(t?.uuid,t?.version);
+  if(!celestial){keys.push(...o.matrixWorld.elements,g.attributes.normal?.version,g.attributes.color?.version,g.attributes.stationBodyRoughMetal?.version);}
+ });
+ return keys;
+}
+const equalKeys=(a,b)=>a?.length===b.length&&a.every((v,i)=>v===b[i]);
+export class InspectionSourceAA{
+ constructor(){this.clear();}
+ clear(){this.scene=null;this.pose=null;this.signature=null;this.W=this.H=0;this.phase=0;this.sum=null;this.completed=null;this.ready=false;this.count=0;}
+ begin(scene,camera,W,H,eligible,drawMs,now){
+  if(!eligible||!Number.isFinite(drawMs)||drawMs<=0){this.clear();return null;}
+  if(drawMs>32){this.clear();this.blockedUntil=now+5000;return null;}
+  if(now<(this.blockedUntil||0)||drawMs>=25&&!this.sum){this.clear();return null;}
+  const pose=exteriorPose(camera),signature=inspectionSignature(scene);
+  if(this.scene!==scene||this.W!==W||this.H!==H||!exteriorPoseStable(this.pose,pose)||!equalKeys(this.signature,signature)){this.clear();this.scene=scene;this.W=W;this.H=H;this.pose=pose;this.signature=signature;return null;}
+  if(!this.sum){this.sum=new Uint16Array(W*H*3);this.completed=new Uint8ClampedArray(W*H*4);}
+  return inspectionJitter[this.phase];
+ }
+ resolve(image,sample){
+  if(!sample||!this.sum)return 0;const a=image.data,s=this.sum,p=this.phase;
+  // Do not present a fresh single jittered sample after a full cycle.
+  // At steady state the preceding complete four-sample image remains
+  // visible until the next exact four-sample image is ready.
+  for(let i=0,j=0;i<a.length;i+=4,j+=3){if(p===0){s[j]=a[i];s[j+1]=a[i+1];s[j+2]=a[i+2];}else{s[j]+=a[i];s[j+1]+=a[i+1];s[j+2]+=a[i+2];}}
+  if(p===3){for(let i=0,j=0;i<a.length;i+=4,j+=3){this.completed[i]=s[j]/4;this.completed[i+1]=s[j+1]/4;this.completed[i+2]=s[j+2]/4;this.completed[i+3]=a[i+3];}this.ready=true;}
+  if(this.ready)a.set(this.completed);
+  else if(p>0)for(let i=0,j=0;i<a.length;i+=4,j+=3){a[i]=s[j]/(p+1);a[i+1]=s[j+1]/(p+1);a[i+2]=s[j+2]/(p+1);}
+  this.phase=(p+1)%4;this.count=this.ready?4:p+1;return this.count;
+ }
+}
 export class RenderStage extends Base{
  // In-memory continuation hint only from a completed Balanced software
  // frame; never retain renderer/scene/context, adaptive timing, or settings.
@@ -74,7 +116,7 @@ export class RenderStage extends Base{
   return {width,viewportW:this.width,viewportH:this.height};
  }
  prepareCompatibilityResume(hint){this.resumeCompatibilityHint=hint||null;}
- destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
+ destroy(){delete this.host.dataset.cpuResumeBudget;delete this.host.dataset.cpuExteriorDetail;delete this.host.dataset.cpuInspectionSamples;this.inspectionAA?.clear();this.inspectionAA=null;this.resumeCompatibilityHint=null;this.cpuExteriorDetail=null;this.cpuExteriorDetailBlockedUntil=0;this.cpuExteriorFineBlockedUntil=0;super.destroy();}
  syncStationaryExterior(scene,camera,now){
   const prev=this.cpuExteriorDetail;
   const clear=()=>{if(prev?.active)this.lastAdapt=now;this.cpuExteriorDetail=null;if(prev)delete this.host.dataset.cpuExteriorDetail;return null;};
@@ -180,7 +222,13 @@ export class RenderStage extends Base{
    if(key!==this.skyKey){this.skyWithoutSun=null;this.skyCtx.clearRect(0,0,W,H);if(sky?.vacuum){this.skyCtx.fillStyle='#000';this.skyCtx.fillRect(0,0,W,H);}else if(sky)this.skyWithoutSun=paintSky(this.skyCtx,W,H,camera,sky);this.skyPixels=this.skyCtx.getImageData(0,0,W,H).data;this.skyKey=key;}
    this.cpuImage.data.set(this.skyPixels);image=this.cpuImage;image.skyWithoutSun=this.skyWithoutSun;
   }catch{this.skyWithoutSun=null;ctx.clearRect(0,0,W,H);if(scene.userData.sky?.vacuum){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}else if(scene.userData.sky)this.skyWithoutSun=paintSky(ctx,W,H,camera,scene.userData.sky);image=ctx.getImageData(0,0,W,H);image.skyWithoutSun=this.skyWithoutSun;}
-  this.raster??=new SoftwareRaster();const stats=this.raster.draw(scene,camera,image,W,H);ctx.putImageData(image,0,0);
+  this.raster??=new SoftwareRaster();
+  const eligible=scene.userData.stationaryAstraInspectionAA===true&&scene.userData.sky?.vacuum===true&&!scene.userData.interiorActive&&!scene.userData.groundOccluders?.length&&!scene.fog?.density&&W*H<=1040*720;
+  if(eligible)this.inspectionAA??=new InspectionSourceAA();
+  const sample=this.inspectionAA?.begin(scene,camera,W,H,eligible,this.drawMs,performance.now())||null;
+  const stats=this.raster.draw(scene,camera,image,W,H,sample),samples=this.inspectionAA?.resolve(image,sample)||0;
+  if(samples)this.host.dataset.cpuInspectionSamples=String(samples);else delete this.host.dataset.cpuInspectionSamples;
+  ctx.putImageData(image,0,0);
   this.host.dataset.visibleTriangles=String(stats.visible);this.host.dataset.scannedTriangles=String(stats.scanned);this.host.dataset.rasterFragments=String(stats.fragments);this.host.dataset.shadowedPixels=String(stats.shadowed);this.host.dataset.raster='depth-buffer / exact lazy shading / static mesh frustum / cached sky';
  }
 }

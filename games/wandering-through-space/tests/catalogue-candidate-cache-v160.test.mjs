@@ -4,7 +4,8 @@ const F=fileURLToPath(new URL('..',import.meta.url));
 const T=await import(F+'/vendor/three/three.module.min.js');
 // Reproduce the former count-blind cache independently of the checkout location.
 const file=new URL('../src/software-raster-source-occlusion-v149.mjs',import.meta.url);
-const regression=(await readFile(file,'utf8')).replace('&&cache.candidateIndexCount===count','')
+const raw=await readFile(file,'utf8'),guard='&&record.candidateIndexCount===count';assert(raw.includes(guard),'exact active phase/center candidate count guard');
+const regression=raw.replace(guard,'')
  .replace(/from '([.][^']+)'/g,(_,path)=>"from '"+new URL(path,file).href+"'");
 const {SoftwareRaster:Old}=await import('data:text/javascript;base64,'+Buffer.from(regression).toString('base64'));
 const {SoftwareRaster:New}=await import(F+'/src/software-raster-source-occlusion-v149.mjs');
