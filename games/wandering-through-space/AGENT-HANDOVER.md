@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot; .234 exact isolated deep optics candidate in full qualification, .233 live.
-- Last heartbeat (UTC): 2027-01-01T21:06:20.071Z
+- Status: ACTIVE — Dot; .234 corrected isolated candidate, first candidate rejected caption structural guard.
+- Last heartbeat (UTC): 2027-01-01T21:09:45.384Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T21:36:20.071Z
+- Lease expires: 2027-01-01T21:39:45.384Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .233, main `f1575841cf3405c8cffc87f378f8a482a85f2e64`, branch `wts-055233-subpixel-source-disk`, 1,346/1,346 native tests. Low/Balanced actual source Mars and optics; tiny true coverage exactly matches independent 8× reference.
-- **Current phase:** ACTIVE Dot .234 isolated `wts-055234-explicit-deep-optics` `dff2bbc5e9ccf3b47def1af1d789aa47785c2e7e` tree `385ea4251bde1d8244408a771819ef92a823e344`, full 681-file suite running; .233 exact live.
-- **Next actionable step:** Complete full .234 exact native tests, conditional main if all checks pass, Pages nine changed bytes, actual Neptune standard512× vs optional deep camera-only and Earth, same world position, normal restore on movement and original nearby Mars not enlarged or changed. Existing Neptune atlas derivative is not measured/cloud weather; do not claim new real imagery. Desktop/touch native layout tested, hardware unavailable. Website paused.
+- **Current phase:** ACTIVE Dot .234 corrected exact `wts-055234-deep-optics-qualified` commit `fdef11fab8c0f27c7369c95fee278dc580db677d` tree `95c41aac63d71e946f1ab02a8f0703438e266a99` direct parent .233. First isolated `dff2bbc5e9ccf3b47def1af1d789aa47785c2e7e` rejected because prior structural test required caption directly adjacent rover telemetry and did not include new intentionally hidden standalone deep button. Corrected test explicitly guards old placement, one new rail owner, hidden zero box, 3/3 pass. No product code changed from original isolated candidate; full corrected suite will requalify. .233 exact live.
+- **Next actionable step:** Wait first rejected candidate full result to identify all failures; run all 681 exact corrected candidate tests, no partial promotion. If qualified, Pages/public exact ten paths and actual deep Neptune/restore, Earth, nearby Mars/controls. Keep website paused.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 - **Independent .228 review 2027-01-01T19:31:02.065Z:** exact main unchanged and no .229 candidate. Native focus 15/15 across actual Astra visibility, shader source readiness, shared Mars source map, station-only scene, and streamed planet source tests. Measured source Mars pixels at native 960×540, 480×330 and 320×600, actual old visible limb 7,666 restored to 14,950 pixels, explicit frame with unchanged route, and Sun native physical→optical sampling. GPU shader uniform/UV/source registration independently verified (not hardware framebuffer). Live fresh bridge→E→exterior actual software 1363×936 automatically displayed source-ready NASA/USGS MDIM2.1 Mars at 12,880.1km, original hull foreground. Real W1s transitioned to MANUAL CHASE at 0.12037 game km/s and range12,880.113km with actual textured Mars remaining visible; screenshot independently confirmed disk and original ship, and coast retained source. No new product defect or hardware claim. No owner notification needed (already informed of .228); continued scheduled check.
