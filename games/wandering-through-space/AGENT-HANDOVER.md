@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .218 exact native qualification running; no competing work.
-- Last heartbeat (UTC): 2027-01-01T15:07:01.143Z
+- Status: ACTIVE — .218 full suite passed, conditional main update succeeded, Pages/live verification pending.
+- Last heartbeat (UTC): 2027-01-01T15:13:15.727Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T15:37:01.143Z
+- Lease expires: 2027-01-01T15:43:15.727Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .217, main `279288fb5f7f07280d327b017082f415bda2e926`, branch `wts-055217-sky-source-readiness`, 1,330/1,330 native tests and actual live verification below.
-- **Current phase:** ACTIVE; .217 live; .218 isolated branch `wts-055218-body-vertex-source`, exact `febcc7f2de36ece38c5aadcafe2c2851b07f7930` tree `e6c19c341d2c31ddb5c3183a12fbfd0443a8c00a`. Actual native assembled original low Astra missing authored rough/metal map channels; 7.03→1.20 mean RGB error vs same low geometry with original high packed+normal source. Exact existing source top-UV G/B bake at 3186 vertices (6372 bytes,23 original registered meshes) equals original 4MB packed map in native CPU RGBA/depth/receivers/statistics in 5 poses at760×522/480×330 and actual turn/boost frames600×412; 114750 changed source pixels against previous albedo-only, no geometry/collision/lights/flight mutation. Three alternating moving medians16.74→18.08,17.31→17.02,17.60→16.74ms, mixed variance no consistent penalty or device FPS claim. Optional on-demand compact data, exact fingerprint/UV checks, existing GPU and source art retained. 19 related tests and new native focused pass. Exact full native suite now running.
-- **Next actionable step:** complete full exact .218 native qualification; re-check own lease/main and exact compare, conditional nonforce publication only if qualified, exact Pages/public bytes and actual hull/optics/moving/landing regression. No unrelated website changes.
+- **Current phase:** ACTIVE; .217 live; .218 isolated branch `wts-055218-body-vertex-source`, exact `febcc7f2de36ece38c5aadcafe2c2851b07f7930` tree `e6c19c341d2c31ddb5c3183a12fbfd0443a8c00a`. Actual native assembled original low Astra missing authored rough/metal map channels; 7.03→1.20 mean RGB error vs same low geometry with original high packed+normal source. Exact existing source top-UV G/B bake at 3186 vertices (6372 bytes,23 original registered meshes) equals original 4MB packed map in native CPU RGBA/depth/receivers/statistics in 5 poses at760×522/480×330 and actual turn/boost frames600×412; 114750 changed source pixels against previous albedo-only, no geometry/collision/lights/flight mutation. Three alternating moving medians16.74→18.08,17.31→17.02,17.60→16.74ms, mixed variance no consistent penalty or device FPS claim. Optional on-demand compact data, exact fingerprint/UV checks, existing GPU and source art retained. 19 related tests and new native focused pass. Exact 673 native/QA files 1331/1331 tests (A0=1 A1=1 B=1329), zero fail/cancel/skip/todo; clean exact checkout, compare direct parent ahead1 behind0 ten game-only paths; conditional nonforce main update succeeded. Pages and public verification pending.
+- **Next actionable step:** confirm exact .218 main and Pages success, changed public bytes including optional source-derived module, actual public hull/optical/motion/landing regression. Do not claim fully live until verified.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 ## Live release / verification
