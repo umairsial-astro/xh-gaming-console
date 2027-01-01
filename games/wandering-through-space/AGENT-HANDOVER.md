@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .226 exact live, stable original HUD hit rectangles confirmed.
-- Last heartbeat (UTC): 2027-01-01T18:29:37.246Z
+- Status: ACTIVE — urgent owner exterior Mars visibility complaint; exact .226 unchanged.
+- Last heartbeat (UTC): 2027-01-01T18:40:31.073Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T18:29:37.246Z
+- Lease expires: 2027-01-01T19:10:31.073Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .226, main `301338764149ec0051502be0d41f7fc01c25876d`, branch `wts-055226-stable-flight-controls`, 1,340/1,340 native tests and actual boost hit rectangles stable before/during/after, original motion/optics/landing verified.
-- **Current phase:** READY_FOR_HANDOVER; .226 exact live. No .227 candidate or uncommitted source; continuous game development requested.
+- **Current phase:** ACTIVE Dot, owner screenshot shows FREE ORBIT / Mars 12,880.1 km, visible hull but planet outside camera, 1363×638 short viewport hides sky action under scroll. Prioritize clear immediate camera access, preserve true angular scale, free orbit and flight; investigate actual hardware vs software visual difference. No candidate yet.
 - **Next actionable step:** Prioritize genuine gameplay/visual reliability over minor render churn. Actual .226 Saturn512× source texture and rings remained visible from new and post-boost states, but temporary actual cold first draws >32ms and ongoing adaptive sizing did not show sample4 this run; previous .225 actual sample4/native exact tests remain. Investigate whether optical AA cooldown and adaptive upsize interact similarly to landed .223 (at 760×522 actual1.6ms, source ring visibly aliased). Reproduce sustained settled real Saturn first, check actual eligibility/camera/view source and cooldown; if genuine issue, correct isolated mechanism without forced resolution, no quality/input/flight change, prove exact native parity and actual source sample4. Otherwise advance meaningful owner-relevant player experience issue; never churn mixed projection trials. Real mobile device QA remains open. No website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
