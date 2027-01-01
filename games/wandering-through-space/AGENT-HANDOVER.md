@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .220 exact live verified; investigate actual selected Saturn optical ring fidelity.
-- Last heartbeat (UTC): 2027-01-01T16:12:52.709Z
+- Status: ACTIVE — Dot investigating exact Saturn source ring and limb optical fidelity, .220 live.
+- Last heartbeat (UTC): 2027-01-01T16:13:36.627Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T16:12:52.709Z
+- Lease expires: 2027-01-01T16:43:36.627Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .220, main `8fbb45bd1eb47cc74dac004ea3d677fcae204380`, branch `wts-055220-stable-source-caption`, 1,334/1,334 native tests and actual desktop live verification below.
-- **Current phase:** READY_FOR_HANDOVER; .220 exact live; no .221 candidate or uncommitted source. Owner requested active ongoing development.
+- **Current phase:** ACTIVE; .220 live, .221 investigation only; no candidate yet.
 - **Next actionable step:** investigate actual screenshot at native Saturn selected 512× optics (true angular diameter 0.27′, observed 1,527,249,216 km): existing historic ring/globe present but limb/ring edge looks visibly coarse in software at its small true projected footprint. Reproduce exact native source pixels and compare independent spatial supersampling/actual higher segment reference by actual projected size; distinguish genuine aliasing/geometry loss from original source detail and unavoidable tiny angular resolution. Only if a measurable defect exists, improve stationary explicitly selected optics with tightly bounded local source-only sampling or tessellation, no arbitrary size/zoom increase, ordinary moving flight/other bodies unchanged, preserve original Cassini ring and map provenance. Measure cost and exact parity on normal motion, test full native and actual public UI. Also keep mobile control geometry open for actual verification when a device browser is available. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
