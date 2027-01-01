@@ -29,10 +29,10 @@ export function prepareBodyPBR(hull,{software=true}={}){
   else if(o.name.startsWith('Central lower')||o.name.startsWith('Central keel')){for(let i=0;i<p.count;i+=3){const k=chartFor(new T.Vector3().fromBufferAttribute(n,i));for(let j=0;j<3;j++)put(i+j,k);}}
   else if(o.name==='Separate authored garage outside skin'){for(let i=0;i<p.count;i+=4){const k=chartFor(new T.Vector3().fromBufferAttribute(n,i));for(let j=0;j<4;j++)put(i+j,k);}}
   else{const k=o.name==='Garage glazing surround'?0:o.name.startsWith('Forward side shoulder')?3:2;for(let i=0;i<p.count;i++)put(i,k);}
-  staged.push([o,new T.BufferAttribute(uv,2)]);
+  staged.push([o,new T.BufferAttribute(uv,2),key]);
  }
  for(const [o,uv]of staged){let mat=mats.get(o.material);if(!mat){const m=o.material.clone();m.userData={...m.userData,stationBodyPBRV275:true};mat={m,rough:m.roughness,metal:m.metalness,normalScale:m.normalScale.clone()};mats.set(o.material,mat);}o.material=mat.m;o.geometry.setAttribute('uv',uv);}
- RECORDS.set(hull,{software:!!software,materials:[...mats.values()],map:null,lease:null,released:false,pending:null,retryAt:0});return true;
+ RECORDS.set(hull,{software:!!software,materials:[...mats.values()],entries:staged.map(([o,uv,key])=>({geometry:o.geometry,uv,key})),baked:false,map:null,lease:null,released:false,pending:null,retryAt:0});return true;
 }
 const record=deck=>RECORDS.get(deck?.userData?.stationV168?.hull||deck),url=name=>new URL('../assets/station-v168/body-pbr-v275/'+name,import.meta.url).href;
 const defaultLoad=path=>new Promise((ok,fail)=>new T.TextureLoader().load(path,ok,undefined,fail));const shared=new Map(),YES=Promise.resolve(true),NO=Promise.resolve(false);
@@ -46,8 +46,22 @@ function acquire(software,load){let s=shared.get(software);if(!s){s={refs:0,reti
  }).catch(e=>{if(shared.get(software)===s)shared.delete(software);throw e;});}
  s.refs++;let done=false;return{promise:s.promise,release(){if(done)return;done=true;if(--s.refs===0){s.retired=true;if(shared.get(software)===s)shared.delete(software);for(const t of new Set(s.maps||[]))t.dispose();s.maps=null;}}};
 }
+// Software shading evaluates these fixed surface UVs at vertices. Bake the
+// exact original 1024 atlas G/B samples instead of loading a 4 MB image and
+// sampling it on every moving frame. Exact UV + geometry identity guard;
+// if the data is unavailable/mismatched retain the existing albedo-only tier.
+function uvFingerprint(a){let h=2166136261;for(const b of new Uint8Array(a.buffer,a.byteOffset,a.byteLength))h=Math.imul(h^b,16777619)>>>0;return h.toString(16).padStart(8,'0');}
+function bindBodyVertexRoughMetal(r,table){
+ if(!r.software||!table||r.entries.length!==23)return false;
+ const staged=[];
+ try{for(const {geometry,uv,key}of r.entries){const data=table[key];if(!data||data[0]!==uv.count||data[1]!==uvFingerprint(uv.array)||geometry.attributes.uv!==uv||fingerprint(geometry)!==key)return false;
+  const values=Uint8Array.from(atob(data[2]),v=>v.charCodeAt(0));if(values.length!==uv.count*2)return false;staged.push([geometry,new T.BufferAttribute(values,2)]);
+ }}catch{return false;}
+ for(const [geometry,attribute]of staged)geometry.setAttribute('stationBodyRoughMetal',attribute);r.baked=true;return true;
+}
 export function requestBodyPBR(deck,{load=typeof document==='undefined'?null:defaultLoad,now=performance.now()}={}){
  const r=record(deck);if(!r||r.released||!load||now<r.retryAt)return NO;if(r.map)return YES;if(r.pending)return r.pending;const lease=acquire(r.software,load);r.lease=lease;
- const p=lease.promise.then(maps=>{if(r.released||r.lease!==lease)return false;for(const {m}of r.materials){m.map=maps[0];if(!r.software){m.normalMap=maps[1];m.normalScale.set(.65,.65);m.roughnessMap=m.metalnessMap=maps[2];m.roughness=m.metalness=1;}m.needsUpdate=true;}r.map=maps[0];return true;}).catch(()=>{if(r.lease===lease){lease.release();r.lease=null;if(!r.released)r.retryAt=Math.max(now,performance.now())+10000;}return false;}).finally(()=>{if(r.pending===p)r.pending=null;});return r.pending=p;
+ const source=r.software?import('../assets/station-v168/body-pbr-v275/rough-metal-vertices-v331.mjs').then(m=>m.BODY_VERTEX_ROUGH_METAL).catch(()=>null):Promise.resolve(null);
+ const p=Promise.all([lease.promise,source]).then(([maps,table])=>{if(r.released||r.lease!==lease)return false;const baked=bindBodyVertexRoughMetal(r,table);for(const {m}of r.materials){m.map=maps[0];if(baked)m.userData.stationBodyVertexSource=true;if(!r.software){m.normalMap=maps[1];m.normalScale.set(.65,.65);m.roughnessMap=m.metalnessMap=maps[2];m.roughness=m.metalness=1;}m.needsUpdate=true;}r.map=maps[0];return true;}).catch(()=>{if(r.lease===lease){lease.release();r.lease=null;if(!r.released)r.retryAt=Math.max(now,performance.now())+10000;}return false;}).finally(()=>{if(r.pending===p)r.pending=null;});return r.pending=p;
 }
-export function releaseBodyPBR(deck){const r=record(deck);if(!r||r.released)return;r.released=true;for(const {m,rough,metal,normalScale}of r.materials){m.map=m.normalMap=m.roughnessMap=m.metalnessMap=null;m.roughness=rough;m.metalness=metal;m.normalScale.copy(normalScale);m.needsUpdate=true;}r.map=null;r.lease?.release();r.lease=null;}
+export function releaseBodyPBR(deck){const r=record(deck);if(!r||r.released)return;r.released=true;if(r.baked)for(const {geometry}of r.entries)geometry.deleteAttribute('stationBodyRoughMetal');r.baked=false;for(const {m,rough,metal,normalScale}of r.materials){delete m.userData.stationBodyVertexSource;m.map=m.normalMap=m.roughnessMap=m.metalnessMap=null;m.roughness=rough;m.metalness=metal;m.normalScale.copy(normalScale);m.needsUpdate=true;}r.map=null;r.lease?.release();r.lease=null;}

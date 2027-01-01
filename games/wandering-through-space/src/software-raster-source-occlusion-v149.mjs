@@ -428,6 +428,9 @@ export function sampleMaterialMap(tex,u,v,channel=0){
  const x=wrap(Math.floor(u*tex.width),tex.width,tex.repeatS),y=wrap(Math.floor((tex.sourceTopUV?v:1-v)*tex.height),tex.height,tex.repeatT);
  return tex.data[(y*tex.width+x)*4+channel]/255;
 }
+// Exact normalized packed channel values for the registered vertex bytes.
+const bodyRoughByByte=Float64Array.from({length:256},(_,i)=>clamp(i/255,.1,1)),
+ bodyMetalByByte=Float64Array.from({length:256},(_,i)=>i/255);
 export class SoftwareRaster {
  constructor(){this.maps=new WeakMap();this.earthCloudCache=new WeakMap();this.earthCloudSources=new WeakMap();this.tangentAttempts=new WeakSet();this.vertexBuffers=new WeakMap();this.meshBatches=new WeakMap();this.frameRevision=0;this.buffer=null;}
  earthCloudSource(map){if(!map?.image)return null;let cache=this.earthCloudSources.get(map);if(cache?.version===map.version)return cache;
@@ -527,6 +530,7 @@ export class SoftwareRaster {
    const ec=material.userData.earthOrbitalCloud,ct=ec&&tex&&ec.opacity>0?this.earthCloudSource(ec.map):null;
    let earthCloud=null;if(ct){const step=ct.width*2,phase=Math.round(ec.phase*step)/step;let cache=this.earthCloudCache.get(ec.map);if(!cache||cache.base!==tex||cache.cloud!==ct||cache.phase!==phase||cache.opacity!==ec.opacity){cache={base:tex,cloud:ct,phase,opacity:ec.opacity,levels:new WeakMap(),allocatedBytes:0};this.earthCloudCache.set(ec.map,cache);}earthCloud={tex:ct,phase,opacity:ec.opacity,cache};}
    const stationMetal=material.userData.stationExteriorMetal===true&&!localInterior;
+   const packedVertex=stationMetal&&material.userData.stationBodyPBRV275===true&&material.userData.stationBodyVertexSource===true?g.attributes.stationBodyRoughMetal:null,bodyVertex=packedVertex?.itemSize===2&&packedVertex.count===p.count&&!packedVertex.normalized&&packedVertex.array instanceof Uint8Array?packedVertex:null,bodyChannels=bodyVertex?.array;
    const sourceEmission=material.userData.jazooneSourceEmission>0&&tex&&material.emissiveMap?{tex:this.texture(material.emissiveMap),intensity:material.userData.jazooneSourceEmission}:null;
    const nativeAstraGlass=!!exposure.astra&&material.transparent&&material.depthWrite===false&&((material.opacity===.072&&material.name==='Antropik actual curved visor / interior glass'&&material.userData.cpuGlass===true)||(material.opacity===.085&&material.userData.astraGlass===true));
    const nativeGaleHirise=o.name==='GALE_HIRISE_REGISTERED'&&o.parent?.name==='Historical Gale HiRISE source survey'&&material.userData.receiverTerrain===true&&material.map?.image?.width===1027&&material.map.image.height===1027&&tex?.sourceTopUV===true&&tex.orbitalBilinear===true&&[1024,1027].includes(tex.width)&&tex.height===tex.width;
@@ -551,7 +555,7 @@ export class SoftwareRaster {
    const nTex=mapped?this.texture(material.normalMap):null,roughTex=mapped?this.texture(material.roughnessMap):null,metalTex=mapped?this.texture(material.metalnessMap):null;
    if(nTex&&n&&ind&&!g.attributes.tangent&&!this.tangentAttempts.has(g)){this.tangentAttempts.add(g);try{g.computeTangents();}catch{}}
    const tang=nTex?g.attributes.tangent:null;
-   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,stationMetal,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone,cabinPractical]:null;
+   const shadeSignature=sameTransform?[p,p.version,n,n?.version,uv,uv?.version,vc,vc?.version,tang,tang?.version,uv2,uv2?.version,mix,mix?.version,base.r,base.g,base.b,rough,metal,unlit,receive,pbr,stationMetal,bodyVertex,bodyVertex?.version,glass,material.side,material.vertexColors,material.fog,material.emissive?.r,material.emissive?.g,material.emissive?.b,material.emissiveIntensity,nTex,nTex?.version,roughTex,roughTex?.version,metalTex,metalTex?.version,material.normalScale?.x,material.normalScale?.y,day,sun.x,sun.y,sun.z,fogDensity,localInterior,cabinTone,cabinPractical]:null;
    const mayReuseShade=!!shadeSignature&&!rockContacts?.length&&!cpuLamps.length&&!beamContacts?.length&&cache.shadeSignature?.length===shadeSignature.length&&shadeSignature.every((v,i)=>v===cache.shadeSignature[i]);
    if(!mayReuseShade){cache.shadeSignature=shadeSignature;cache.shadeRevision=revision;if(rockContacts?.length||cpuLamps.length||beamContacts?.length)cache.shadeSignature=null;}
    const shadeRevision=cache.shadeRevision;
@@ -601,7 +605,8 @@ export class SoftwareRaster {
     // these registered channels; preserve the legacy unmarked/no-map path.
     if(pbr&&stationMetal){
      let sourceRough=rough,sourceMetal=metal;
-     if(roughTex?.sourceTopUV&&roughTex===metalTex&&Number.isFinite(u0)&&Number.isFinite(v0)){
+     if(bodyChannels){sourceRough=bodyRoughByByte[bodyChannels[i*2]];sourceMetal=bodyMetalByByte[bodyChannels[i*2+1]];}
+     else if(roughTex?.sourceTopUV&&roughTex===metalTex&&Number.isFinite(u0)&&Number.isFinite(v0)){
       // Packed atlas: one address calculation for the two authored channels.
       const at=(wrap(Math.floor(v0*roughTex.height),roughTex.height,roughTex.repeatT)*roughTex.width+wrap(Math.floor(u0*roughTex.width),roughTex.width,roughTex.repeatS))*4;
       sourceRough=clamp(rough*(roughTex.data[at+1]/255),.1,1);sourceMetal=clamp(metal*(roughTex.data[at+2]/255),0,1);
