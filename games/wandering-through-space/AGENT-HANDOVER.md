@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .212 exact live verified; continue substantive development.
-- Last heartbeat (UTC): 2027-01-01T13:05:21.711Z
+- Status: ACTIVE — Dot isolating .213 exterior flight HUD visibility.
+- Last heartbeat (UTC): 2027-01-01T13:14:06.877Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T13:05:21.711Z
+- Lease expires: 2027-01-01T13:44:06.877Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .212, main `dfba113bf5b9d720f0b63a9f7ab33f016d443724`, branch `wts-055212-exterior-sky-contact-requalified`, 1,324/1,324 registered native tests and actual live verification below. Do not reuse older candidates as a current baseline.
-- **Current phase:** READY_FOR_HANDOVER; .212 live exact. Owner explicitly asked Jan 1 to resume active development rather than passive monitoring. No uncommitted source edits or next candidate.
+- **Current phase:** ACTIVE exterior HUD visibility investigation, .212 exact remains live. No candidate yet.
 - **Next actionable step:** review actual .212 exterior pilot presentation at flight and narrower viewport sizes; the live 1363×936 boost screenshot shows the long left control rail encroaching on the near left exhaust/plume silhouette. Reproduce and quantify useful improvements in real HUD/visibility and rendering performance while preserving every original control, genuine scale and motion. If this is not a meaningful fix, pursue another reproducible gameplay defect or source-grounded enhancement. Claim an isolated lease/candidate; no cosmetic churn or paused website changes. Continue substantive progress per owner, with full qualification before publishing.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
@@ -1373,3 +1373,5 @@ Next: genuine owner gameplay feedback; avoid new cosmetic releases. No arbitrary
 - 2027-01-01T12:59:56.541Z | Dot ACTIVE coordination check .211 main unchanged, exact requalification .212 running; A0/A1 exit0, B ongoing with no failure reported so far. Corrected operational status to distinguish exact candidate and verified public baseline. No publication or website change.
 
 - 2027-01-01T13:05:21.711Z | Dot READY_FOR_HANDOVER: .212 exact main dfba113bf5b9d720f0b63a9f7ab33f016d443724, all1324/1324 tests, live verified as above; no competing change or external agent reply. Next active investigation noted in current operational baseline; website untouched.
+
+- 2027-01-01T13:14:06.877Z | Dot ACTIVE .212 exact main dfba113bf5b9d720f0b63a9f7ab33f016d443724, no .213 branch. Actual public 1363×936 fresh orbit E/X/D4.3s/Shift4.3s: ordinary boost reaches 299,791.458 game km/s; left telemetry x24..292 y20..463, directional gear x24..292 y467..515 intersects visible source port wing and plume at y480..515. Original compact grid exists only for user-selected hull inspection. Aim to compact existing real control layout across ordinary exterior tracking/chase, preserving every action and touch rail, sensor/cockpit/landing logic. Native regression plus actual rendered-browser layout evidence required. No website changes.
