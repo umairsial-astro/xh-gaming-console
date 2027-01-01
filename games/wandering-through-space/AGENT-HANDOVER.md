@@ -4,17 +4,17 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — Dot investigating actual ordinary orbital source readiness; no competing work.
-- Last heartbeat (UTC): 2027-01-01T14:43:56.024Z
+- Status: ACTIVE — .217 exact native qualification running, no competing work.
+- Last heartbeat (UTC): 2027-01-01T14:49:33.849Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T15:13:56.024Z
+- Lease expires: 2027-01-01T15:19:33.849Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .216, main `748c1e3b5e52c1940ffe754289c7fa509444ba91`, branch `wts-055216-sun-optical-limb`, 1,328/1,328 native tests and actual live verification below.
-- **Current phase:** ACTIVE; exact .216 live. Measuring actual loading and source fallback, no .217 candidate.
-- **Next actionable step:** measure actual initial exterior Mars and reselected distant-body texture readiness and the ordinary flight HUD at the exact .216 baseline. First live frame can show a solid fallback disk before the real source loads; determine whether actual pending/source-ready state is clearly conveyed and whether a measurable avoidable source delay or source-loading fault exists. Preserve .215 memory benefits, authentic physical sky, existing gameplay and optics. Fix only an independently reproduced issue with original source files; otherwise pursue another genuine gameplay defect or source-grounded enhancement. No unrelated website changes or invented data.
+- **Current phase:** ACTIVE; .216 live; .217 isolated `wts-055217-sky-source-readiness`, exact commit `279288fb5f7f07280d327b017082f415bda2e926`, tree `fa96f6c277f1648bab6e92e90195e09259dac1f2`. Actual .216 desktop first Mars frame resident empty pending1 caption hidden, by sampled1282ms MDIM ready; actual Saturn optics512× pending1 absent resident yet falsely claimed texture, by sampled550ms source ready. No evidence of avoidable delay. Implement compact actual view source states (waiting/loading/retry/partial, actual ready and representative optics), normal pending-only caption clears, selected source provenance not route source, no loading policy/geometry/flight change. Focused native real source decode CPU/GPU uniform tests pass, 12 related regression checks passed. Exact full registered suite running.
+- **Next actionable step:** full exact registered native suite, recheck lease/main compare, conditional nonforce release only if qualified, exact Pages/public byte and real UI validation of pending and ready states + original controls. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
 ## Live release / verification
