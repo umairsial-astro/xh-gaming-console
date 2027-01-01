@@ -7,6 +7,7 @@ import {gameBodyCenter} from './game-celestial-reference-v177.mjs';
 import {ROSS128_VISUAL,spaceDiskBounds} from './space-view-v168.mjs';
 const X=new T.Vector3(1,0,0), MIN_AUTO_RADIUS=.006, KEEP_AUTO_RADIUS=.005, SWITCH_RATIO=1.2, EXTERIOR_FOV_HALF=62*Math.PI/360;
 const bodyRadius=id=>id==='ross128'?ROSS128_VISUAL.radiusKm:BODIES.find(b=>b.id===id&&!b.region)?.radiusKm;
+const skyNames=new Map(BODIES.filter(b=>!b.region).map(b=>[b.id,b.name]));
 export function selectedStationDirection(f,root,epoch=Date.now(),targetId=f?.target){
  if(!targetId||!Array.isArray(f.position)||!root?.quaternion)return null;
  const c=gameBodyCenter(f,targetId,epoch);
@@ -201,9 +202,10 @@ export function frameNearbyStationBody(world,epoch=Date.now()){
 // HUD. Prefer the useful selected/nearby contact; if none is resolved,
 // show the largest actual angular contact (often the Sun). No artificial
 // enlargement, route mutation, terrain demand or forced steering behavior.
-function exteriorReframeContact(world,epoch){
+function exteriorReframeContact(world,epoch,{preferExplicit=true}={}){
  const root=world?._astraPilotVisual?.root,f=world?.m?.astraNavigation;
  if(world?.settings?.camera!=='third-person'||!root||!f||!canStationInspection(world)||world.overlay)return null;
+ const explicit=preferExplicit&&world._stationViewTarget&&localContact(world,root,epoch,world._stationViewTarget,0);if(explicit)return explicit;
  const nearby=automaticContact(world,root,epoch);if(nearby)return nearby;
  return availableSamples(world).map(s=>localContact(world,root,epoch,s.id,0)).filter(Boolean).sort((a,b)=>b.ratio-a.ratio||a.id.localeCompare(b.id))[0]||null;
 }
@@ -211,6 +213,24 @@ export function canReframeStationExteriorContact(world){return !!(world?.setting
 export function reframeStationExteriorContact(world,epoch=Date.now()){
  const contact=exteriorReframeContact(world,epoch);if(!contact)return null;
  return faceStationTarget(world,epoch,contact.id);
+}
+// Direct camera-only selection from this mission's actually rendered sky.
+// Keep the option set stable: navigation position and apparent size remain
+// authoritative and no asset/surface or course is requested by this list.
+export function stationSkyContactOptions(world){
+ if(!canReframeStationExteriorContact(world))return [];
+ const samples=availableSamples(world);
+ return [...new Set(samples.filter(s=>!s.visualInside&&!s.inside&&bodyRadius(s.id)).map(s=>s.id))]
+  .map(id=>({id,label:skyNames.get(id)||id})).sort((a,b)=>a.label.localeCompare(b.label));
+}
+export function frameStationSkyContact(world,id,epoch=Date.now()){
+ if(!canReframeStationExteriorContact(world))return null;
+ const root=world._astraPilotVisual.root;
+ const contact=id?localContact(world,root,epoch,id,0):exteriorReframeContact(world,epoch,{preferExplicit:false});
+ if(!contact||id&&!stationSkyContactOptions(world).some(s=>s.id===id))return null;
+ const result=faceStationTarget(world,epoch,contact.id);
+ if(result)clearStationOpticalView(world);
+ return result;
 }
 // Deliberate camera-only optical observation: magnify by reducing actual
 // field of view, never by changing source sizes, positions or game motion.

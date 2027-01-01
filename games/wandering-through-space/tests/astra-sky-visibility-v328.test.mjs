@@ -51,15 +51,32 @@ assert(toggleAstraView(world));trueScale('sol');camera.aspect=960/540;frame();co
 console.log('PASS source Sun genuinely visible in real physical pixels',sun.visible,'from actual current range',view('sol').sample.rangeKm);
 // Explicit optical observation preserves the true source ratio and original
 // target/flight state; a narrower actual projection resolves the tiny Sun.
-const {faceStationTarget:faceOptical,canStationOpticalView,toggleStationOpticalView,clearStationOpticalView}=await import('../src/astra-target-view-v190.mjs');
+const {faceStationTarget:faceOptical,canStationOpticalView,toggleStationOpticalView,clearStationOpticalView,stationSkyContactOptions,frameStationSkyContact}=await import('../src/astra-target-view-v190.mjs');
 for(let i=0;i<180;i++){const before=stationStepSnapshot(world);assert(stepAstraPilot(m,{},1/60));finishStationStep(world,before,1/60,{});}
 frame();assert(faceOptical(world,epoch,'sol'));frame();trueScale('sol');
+// The previously selected Sun was incorrectly replaced by nearer Mars on
+// FRAME SKY. Keep the explicit sky contact and offer all actual source bodies.
+const skyNav=JSON.stringify(f),skyOwner=JSON.stringify(m.vehicleControl);
+assert.equal(reframeStationExteriorContact(world,epoch)?.target,'sol');
+const choices=stationSkyContactOptions(world),ids=choices.map(c=>c.id);
+assert(ids.includes('sol')&&ids.includes('mars')&&ids.includes('jupiter')&&ids.includes('saturn'));
+assert.equal(new Set(ids).size,ids.length);
+assert(ids.every(id=>controller.samples.some(s=>s.id===id&&!s.visualInside&&!s.inside)));
+assert.equal(frameStationSkyContact(world,'not-a-body',epoch),null);
+assert.equal(world._stationViewTarget,'sol');
+assert.equal(frameStationSkyContact(world,'jupiter',epoch)?.target,'jupiter');frame();trueScale('jupiter');
+assert.equal(frameStationSkyContact(world,'',epoch)?.target,'mars');frame();trueScale('mars');
+assert.equal(frameStationSkyContact(world,'sol',epoch)?.target,'sol');frame();trueScale('sol');
+assert.equal(JSON.stringify(f),skyNav);assert.equal(JSON.stringify(m.vehicleControl),skyOwner);
+console.log('PASS exact source sky choices, selected Sun reframe, direct Jupiter, automatic Mars and invalid contact rejection; original navigation/owner unchanged');
 const physical=view('sol').sample.visualEquatorialRadiusKm/view('sol').sample.rangeKm,navBeforeOptical=JSON.stringify(f),ownerBeforeOptical=JSON.stringify(m.vehicleControl),ordinaryFov=camera.fov;
 assert(canStationOpticalView(world));const optical=toggleStationOpticalView(world,epoch);assert.equal(optical.id,'sol');assert(optical.zoom>=16&&optical.zoom<=512);frame();assert.equal(root.visible,false);assert(camera.fov<ordinaryFov/10);assert.equal(world.stage.host.dataset.stationOpticalZoom,String(optical.zoom));trueScale('sol');
 assert.equal(view('sol').globe.userData.globe.material.map,sunMap);assert.equal(view('sol').sample.visualEquatorialRadiusKm/view('sol').sample.rangeKm,physical);
 if(process.env.WTS_OPTICS_QA){const {writeFileSync}=await import('node:fs');const out=new Uint8ClampedArray(960*540*4);new SoftwareRaster().draw(space.scene,camera,{data:out,width:960,height:540},960,540);const rgb=Buffer.alloc(960*540*3);for(let i=0,j=0;i<out.length;i+=4,j+=3){rgb[j]=out[i];rgb[j+1]=out[i+1];rgb[j+2]=out[i+2];}writeFileSync(process.env.WTS_OPTICS_QA,Buffer.concat([Buffer.from('P6\n960 540\n255\n'),rgb]));}
 const zoomed=visiblePixels('sol',960,540);assert(zoomed.visible>1000&&zoomed.visible>sun.visible*20,JSON.stringify(zoomed));assert.equal(JSON.stringify(f),navBeforeOptical);assert.equal(JSON.stringify(m.vehicleControl),ownerBeforeOptical);console.log('PASS real Sun optical projection',optical.zoom,'times, actual pixels',sun.visible,'→',zoomed.visible,'physical ratio unchanged',physical);
-frame();assert(!root.visible);assert(toggleStationOpticalView(world,epoch).closed);frame();assert(root.visible);assert.equal(camera.fov,ordinaryFov);assert.equal(world.stage.host.dataset.stationOpticalZoom,undefined);
+frame();assert(!root.visible);assert.equal(frameStationSkyContact(world,'not-a-body',epoch),null);assert(world._stationOptics);
+assert.equal(frameStationSkyContact(world,'mars',epoch)?.target,'mars');frame();assert(root.visible);assert(!world._stationOptics);trueScale('mars');
+assert.equal(frameStationSkyContact(world,'sol',epoch)?.target,'sol');frame();assert(toggleStationOpticalView(world,epoch)?.zoom);frame();assert(!root.visible);assert(toggleStationOpticalView(world,epoch).closed);frame();assert(root.visible);assert.equal(camera.fov,ordinaryFov);assert.equal(world.stage.host.dataset.stationOpticalZoom,undefined);
 assert(toggleStationOpticalView(world,epoch)?.zoom);frame();const motion={jump:true},before=stationStepSnapshot(world);assert(stepAstraPilot(m,motion,1/60));finishStationStep(world,before,1/60,motion);frameAstraPilotVisual(rec,world,0,motion);frameStationWorld(world);assert(root.visible);assert.equal(camera.fov,ordinaryFov);assert.equal(world._stationOptics,undefined);assert(!canStationOpticalView(world));
 for(let i=0;i<180;i++){const stepBefore=stationStepSnapshot(world);assert(stepAstraPilot(m,{},1/60));finishStationStep(world,stepBefore,1/60,{});}
 frame();assert(faceOptical(world,epoch,'sol'));frame();assert(toggleStationOpticalView(world,epoch)?.zoom);frame();assert(toggleAstraView(world));assert.equal(settings.camera,'first-person');assert.equal(world._stationOptics,undefined);assert(root.visible);assert.equal(camera.fov,74);assert(toggleAstraView(world));assert.equal(camera.fov,62);frame();
