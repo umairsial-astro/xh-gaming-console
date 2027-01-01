@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: ACTIVE — .227 verified live; urgent .228 exterior mouse drag pointer lock blocks visible body control.
-- Last heartbeat (UTC): 2027-01-01T19:02:38.111Z
+- Status: ACTIVE — .228 exact candidate full qualification; .227 live unchanged.
+- Last heartbeat (UTC): 2027-01-01T19:06:27.090Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T19:32:38.111Z
+- Lease expires: 2027-01-01T19:36:27.090Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .227, main `85f4b69c4b81f5d0c3914b261e1771a6ec646ef5`, branch `wts-055227-visible-real-sky-qualified`, 1,341/1,341 native tests, actual Mars source from free orbit visible and direct button after Esc/Resume works.
-- **Current phase:** ACTIVE Dot, .228 urgent pointer-lock correction following owner complaint. Actual .227 direct pointer clicks after free orbit mouse drag were swallowed until Escape → Resume, whereas actual source selecting Mars through dropdown's change works. User informed of temporary workaround. No .228 candidate yet.
+- **Current phase:** ACTIVE Dot, exact isolated .228 `dd4310cde2c4935ca1cd5d9accb59be30a4c19f4` tree `5b748c0eded069a77a2514fd35ac23102ceeb8ca` branch `wts-055228-exterior-mouse-control`, nine game-only paths and clean exact checkout, 678 registered native test files underway. Native actual UI desktop1280×720 and touch fixture667×375: cockpit lock preserved; actual X transition intentionally releases only mouse capture, preserves held movement inputs and exact nav, no pause; late cockpit lock resolves safely; drag exterior no lock, actual pointermove rotates, pointerup clears, direct SHOW MARS uses actual camera without pause; ordinary cockpit unlock still pauses and clears held keys. Focused 11/11 plus desktop pass. Actual .227 live previous screenshot direct Mars works after Esc/Resume, user informed of workaround. .228 must be fully qualified and verify actual direct drag→click without Esc, no new size or flight change.
 - **Next actionable step:** Correct actual exterior Astra mouse drag: existing core `pointerdown` requests pointer lock for every mouse scene drag; after free orbit, mouse clicks remain routed to world so visible UI cannot reliably activate. Use existing pointer capture drag without acquiring pointer lock only while actual Astra seated in third-person (including local grounded camera). When switching from locked cockpit to exterior, intentionally release only look pointer/lock without pausing or clearing held flight inputs; preserve original cockpit/other modes pointer-lock behavior, ordinary Escape pause, touch controls. Test real native pointer events + lock/unlock and actual live drag → click SHOW MARS without Esc; exact real Mars source and no navigation mutation. Don't claim GPU/physical short screen checked. All original assets/gameplay unchanged. No unrelated website work.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
