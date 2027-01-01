@@ -48,7 +48,7 @@ click('map-close');before=snapshot();tap(1,1);assert.equal(snapshot(),before);
  // measured landing. Exercise native SurfaceWorld and actual source contact.
  const step=(input,n)=>{for(let i=0;i<n;i++)w.stepSimulation(input,1/60);w.cameraFrame();w.updateHUD();};
  step({forward:1},180);step({jump:true},250);step({forward:-1},420);
- assert.equal(q.liftM,0);assert.equal(q.pads,1);assert(Math.abs(q.groundPose.x-25)<1e-8);assert.match($('objective-distance').textContent,/Current pad · Original 25\.00 m/);
+ assert.equal(q.liftM,0);assert.equal(q.pads,1);assert(Math.abs(q.groundPose.x-25)<1e-8);assert.match($('objective-distance').textContent,/Current pad · Original 25\.00 m/);assert.equal($('objective').textContent,'Parked at measured landing site');
  step({forward:1},180);step({jump:true},2300);assert(Math.abs(q.groundPose.x+q.offsetXZ[0]-250)<.11);
  const edge=JSON.stringify(q);step({jump:true},30);assert.equal(JSON.stringify(q),edge,'real outer boundary refuses more displacement');
  assert.match($('objective-distance').textContent,/Current pad behind 180°.*Original 250\.00\/250 m.*Boundary: original pad limit; turn inward/);
@@ -59,7 +59,7 @@ click('map-close');before=snapshot();tap(1,1);assert.equal(snapshot(),before);
  clear.fire('click');click('map-close');
  // Return across the actual accepted ground route to the original pad.
  step({right:1},269);step({},60);step({jump:true},2499);step({right:-1},269);step({},60);assert(Math.hypot(q.groundPose.x+q.offsetXZ[0],q.groundPose.z+q.offsetXZ[1])<1);
- step({forward:-1},420);assert.equal(q.liftM,0);assert.equal(q.pads,1);assert.equal(q.groundPose.x,0);assert.equal(q.groundPose.z,0);
+ step({forward:-1},420);assert.equal(q.liftM,0);assert.equal(q.pads,1);assert.equal(q.groundPose.x,0);assert.equal(q.groundPose.z,0);assert.equal($('objective').textContent,'Parked at Gale pad');
  click('world-map');submit(20,10);click('map-close');w.use();assert(!w.activeAstra());const v=m.carrierVisit;v.x=-34.7;v.z=-4.5;v.yaw=Math.PI/2;w.cameraFrame();w.updateHUD();w.use();assert(q.hatchOpen);for(let i=0;i<180;i++)w.stepSimulation({},1/60);for(let i=0;i<900;i++)w.stepSimulation({forward:1},1/60);assert(q.outside);w.cameraFrame();w.updateHUD();click('world-map');assert(!form.hidden);before=snapshot();tap(200,-300);assert(Math.hypot(q.mapMarks.crew[0]-200,q.mapMarks.crew[1]+300)<1e-8);assert(!$('gale-reference-profile').hidden);assert.match($('gale-profile-reading').textContent,/Pad to reference: 360\.6 m/);submit(0,0);assert(Math.abs(q.mapMarks.crew[0]-200)<1e-8);submit(-399,399);assert.deepEqual(q.mapMarks.crew,[-399,399]);submit(401,0);assert.deepEqual(q.mapMarks.crew,[-399,399]);assert.equal(snapshot(),before);
 const memory=new Map(),store={getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v)};assert(saveSlot(store,1,m).ok);const saved=loadSlot(store,1);assert(saved.ok);assert.deepEqual(saved.mission.astraGroundChapter.mapMarks,q.mapMarks);clear.fire('click');assert.equal(q.mapMarks.crew,null);assert(Math.hypot(q.mapMarks.pilot[0]-20,q.mapMarks.pilot[1]-10)<1e-8);
 click('map-close');for(let i=0;i<900;i++)w.stepSimulation({forward:-1},1/60);w.cameraFrame();w.updateHUD();assert(!q.outside);click('world-map');assert(form.hidden);assert($('gale-reference-profile').hidden);assert.equal(document.querySelector('[data-map-scope="local"]').textContent,'Carrier plan');click('map-close');w.destroy();assert(form.hidden);console.log('PASS actual local marker runtime, read-only route and owner, saved scope separation, atlas back, native deck return',q.mapMarks);process.exit(0);

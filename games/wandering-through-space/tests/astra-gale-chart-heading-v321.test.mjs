@@ -53,3 +53,24 @@ test('actual source map after rebase draws both correctly centred game limit rin
   }
  }finally{globalThis.document=old;}
 });
+
+test('rebased original pad label avoids current ring, actual ship, source marker and scale while retaining exact projected square',async()=>{
+ const rec=createGaleSurvey(await source('local'),{software:true,context:await source('context')});
+ const old=globalThis.document;globalThis.document={createElement:()=>createCanvas(1,1)};
+ try{
+  for(const [W,H] of [[256,256],[540,360],[390,195],[160,160]])for(const [x,z] of [[31,0],[-31,0],[0,31],[0,-31]]){
+   rec.park={x,z};const canvas=createCanvas(W,H),ctx=canvas.getContext('2d'),q={crewXZ:null,offsetXZ:[0,0],groundPose:{x,z,yaw:0},heading:0,mapMarks:{pilot:[-80,0]}};
+   const project=groundMapProjection(canvas,q),orig=project.project(-x,-z),current=project.project(0,0),ref=project.project(-80,0),texts=[],rects=[];
+   const normalText=ctx.fillText.bind(ctx),normalRect=ctx.strokeRect.bind(ctx);
+   ctx.fillText=(t,tx,ty)=>{texts.push({t,x:tx,y:ty,w:ctx.measureText(t).width});return normalText(t,tx,ty);};
+   ctx.strokeRect=(...a)=>{rects.push(a);return normalRect(...a);};
+   const snap=JSON.stringify(q);assert(drawAstraGroundMap(canvas,rec,q));assert.equal(JSON.stringify(q),snap);
+   assert(rects.some(a=>Math.abs(a[0]+4-orig[0])<1e-9&&Math.abs(a[1]+4-orig[1])<1e-9&&a[2]===8&&a[3]===8));
+   const found=texts.find(x=>x.t==='Original pad');
+   if(project.D>=179)assert(found,'expanded/source map keeps original pad label '+[W,H,x,z]);
+   if(!found)continue;
+   const box=[found.x-4,found.y-11,Math.ceil(found.w)+8,16],outside=(p,r)=>box[0]+box[2]<=p[0]-r||box[0]>=p[0]+r||box[1]+box[3]<=p[1]-r||box[1]>=p[1]+r;
+   assert(outside(current,28),'label must not obscure current ship/heading');assert(outside(ref,8),'label must not obscure map reference');assert(box[0]>=project.left+2&&box[1]>=project.top+2&&box[0]+box[2]<=project.left+project.D-2&&box[1]+box[3]<=project.top+project.D-2);
+  }
+ }finally{globalThis.document=old;}
+});
