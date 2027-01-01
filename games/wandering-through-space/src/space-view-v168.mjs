@@ -283,6 +283,25 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   if(globe&&r.marsCoarseGeometry)globe.geometry=r.marsCoarseGeometry;
   r.marsFineGeometry.dispose();r.marsFineGeometry=null;r.marsCoarseGeometry=null;
  }
+ // The opt-in Sun lens can resolve a large disk even at a tiny physical
+ // radius/range. Refine its existing source sphere only in this stationary
+ // camera mode and only when the actual backing raster can show the limb.
+ // Normal flight, all other body UVs/rings, and the analytic GPU stay exact.
+ function updateSunCpuLOD(r,bounds,viewport,optical){
+  const globe=r.fallback?.userData.globe;if(!globe||r.body.id!=='sol')return;
+  const fine=!!r.sunFineGeometry&&globe.geometry===r.sunFineGeometry;
+  const W=viewport?.width,H=viewport?.height;
+  const span=bounds&&Number.isInteger(W)&&W>0&&Number.isInteger(H)&&H>0?Math.min((bounds[2]-bounds[0])*W*.5,(bounds[3]-bounds[1])*H*.5):0;
+  const wants=!!(optical&&globe.material.map&&span>=(fine?64:80));
+  if(wants===fine)return;
+  if(wants){r.sunCoarseGeometry??=globe.geometry;r.sunFineGeometry??=cpuGlobeGeometry(48,32);globe.geometry=r.sunFineGeometry;}
+  else if(r.sunCoarseGeometry)globe.geometry=r.sunCoarseGeometry;
+ }
+ function releaseSunCpuLOD(r){
+  if(!r.sunFineGeometry)return;
+  r.fallback.userData.globe.geometry=r.sunCoarseGeometry;
+  r.sunFineGeometry.dispose();r.sunFineGeometry=null;r.sunCoarseGeometry=null;
+ }
  function applyCassiniFallbackUV(r,active){
   const globe=r.fallback?.userData.globe,uv=globe?.geometry.attributes.uv,pos=globe?.geometry.attributes.position;if(!uv||!pos)return;
   const base=globe.userData.cassiniBaseUV??=(Float32Array.from(uv.array));
@@ -595,7 +614,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
   }).catch(()=>{if(r.deimosLoad===controller){r.deimosLoad=null;r.deimosState='unavailable';r.deimosRetryAt=Math.max(lastDemandMs,now)+30000;}}).finally(()=>streamJobs.delete(pending));
   streamJobs.add(pending);
  }
- function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,tritonEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now(),assetViewport=null}={}){
+ function update({observerKm,unixMs=Date.now(),marsMapEpochMs=unixMs,phobosEpochMs=null,ioEpochMs=null,tritonEpochMs=null,orientation=null,starVisibility=.82,selectedBodyId=null,assetNowMs=Date.now(),assetViewport=null,opticalBodyId=null}={}){
   if(disposed)return [];
   if(!Array.isArray(observerKm)||observerKm.length!==3||!observerKm.every(Number.isFinite)||!Number.isFinite(unixMs))throw new RangeError('Space observer must contain three finite kilometres and a finite epoch');
   if(orientation&&!orientation.isQuaternion)throw new TypeError('Space orientation must be a Three Quaternion');
@@ -628,7 +647,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='deimos'){frameDeimos(r,s,samples,phobosEpochMs,order,assetNowMs);s.visualSource=visualSource(s.id);}
    if(s.id==='enceladus'||s.id==='ganymede'||s.id==='europa'||s.id==='io'||s.id==='callisto')s.visualSource=visualSource(s.id);
    if(streamingAssets&&s.id===selectedBodyId)demand.set(s.id,Infinity);
-   if(s.visualInside)continue;
+   if(s.visualInside){if(s.id==='sol')updateSunCpuLOD(r,null,null,false);continue;}
    // Prefetch a nearby large globe even behind the camera; ordinary distant
    // bodies wait for their true angular disk to enter the current view.
    if(streamingAssets&&ratio>=.02&&!demand.has(s.id))demand.set(s.id,ratio);
@@ -640,7 +659,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
    if(s.id==='europa'){maybeLoadEuropa(r,bounds,s,selectedBodyId);s.visualSource=visualSource(s.id);}
    if(s.id==='io'){maybeLoadIo(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
    if(s.id==='callisto'){maybeLoadCallisto(r,bounds,s,selectedBodyId,samples,assetNowMs);s.visualSource=visualSource(s.id);}
-   if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;continue;}
+   if(!bounds){r.mesh.visible=false;if(r.fallback)r.fallback.visible=false;if(s.id==='sol')updateSunCpuLOD(r,null,null,false);continue;}
    if(s.id==='titan'){r.titanVisible=!samples.some(other=>{if(other===s||!(other.rangeKm>0)||other.rangeKm>=s.rangeKm||other.id==='phobos'||other.id==='deimos')return false;const [a,b]=visualAxes(other.body),min=Math.min(a,b);if(other.rangeKm<=Math.max(a,b))return false;const sep=Math.acos(clamp(other.direction.reduce((sum,x,i)=>sum+x*s.direction[i],0),-1,1));return other.rangeKm+min<s.rangeKm-s.body.radiusKm&&sep+s.angularRadiusRad<=Math.asin(min/other.rangeKm);});s.visualSource=visualSource('titan');}
    // This affects source demand only, not mesh/ring visibility, apparent
    // size, source selection, shape demand or rendering. Selected and nearby
@@ -661,7 +680,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
     r.fallback.traverse(o=>{if(o.isMesh)o.userData.cpuCelestialRangeKm=s.rangeKm;});
     r.fallback.position.copy(u.uCentre.value).multiplyScalar(distance).add(worldEye);
     r.fallback.quaternion.copy(bodyQ);r.fallback.scale.setScalar(distance*ratio);
-    if(s.id==='mars')updateMarsCpuLOD(r,ratio);const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
+    if(s.id==='mars')updateMarsCpuLOD(r,ratio);if(s.id==='sol')updateSunCpuLOD(r,bounds,assetViewport,opticalBodyId==='sol');const globe=r.fallback.userData.globe;globe.scale.y=oblate[s.id]||1;
     const earthCloud=globe.material.userData.earthOrbitalCloud;if(earthCloud){earthCloud.phase=u.uCloudPhase.value;earthCloud.opacity=u.uCloudOpacity.value;}
     const normals=globe.geometry.attributes.normal,colours=globe.geometry.attributes.color;
     const titanHaze=s.id==='titan'&&!globe.material.map, titanView=titanHaze?u.uCentre.value.clone().applyQuaternion(inverseBodyQ):null;
@@ -687,7 +706,7 @@ export function createSpaceView({scene,camera,mobile=false,software=false,bodyId
  function dispose(){
   if(disposed)return;disposed=true;group.removeFromParent();geometry.dispose();
   for(const r of records.values()){
-   retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.ioLease?.release();r.ioLease=null;r.callistoLease?.release();r.callistoLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   retirePhobos(r);retireDeimos(r);r.enceladusLease?.release();r.enceladusLease=null;r.ganymedeLease?.release();r.ganymedeLease=null;r.europaLease?.release();r.europaLease=null;r.ioLease?.release();r.ioLease=null;r.callistoLease?.release();r.callistoLease=null;r.mesh.material.dispose();releaseMarsCpuLOD(r);releaseSunCpuLOD(r);r.fallback?.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
   }
   for(const [url,lease] of sharedTritonLeases){textureCache.delete(url);lease.release();}sharedTritonLeases.clear();
   for(const texture of ownedTextures)texture.dispose();ownedTextures.clear();
