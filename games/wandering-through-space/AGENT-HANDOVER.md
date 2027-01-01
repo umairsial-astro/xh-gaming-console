@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .219 exact live verified; investigate transient source caption control layout shift.
-- Last heartbeat (UTC): 2027-01-01T15:55:30.235Z
+- Status: ACTIVE — Dot reproducing transient Astra source-status control movement on .219; isolated .220 work pending.
+- Last heartbeat (UTC): 2027-01-01T15:59:14.930Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T15:55:30.235Z
+- Lease expires: 2027-01-01T16:29:14.930Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .219, main `597c2302d8eaa7db4239d12b5debf83fe2c68479`, branch `wts-055219-stationary-source-requalified`, 1,332/1,332 native tests and actual live verification below.
-- **Current phase:** READY_FOR_HANDOVER; exact .219 live, no .220 candidate or uncommitted source changes. Owner requested active ongoing development.
+- **Current phase:** ACTIVE; exact .219 live; reproducing control geometry/source readiness before a candidate.
 - **Next actionable step:** reproduce live first exterior transient .217 source-status layout shift: actual .219 early click on INSPECT HULL during Mars source load landed on Precision below when caption collapsed; second click after settle worked. Measure actual control rectangles and pending→ready states on same desktop and mobile layouts, then relocate or stabilize only the transient status so controls never move under a user's pointer. Preserve compact HUD/source honesty, original control widths/labels/ownership, mobile rail, lens/flight and navigation; no arbitrary UI redesign. Reproduce and test exact actual state before release. No unrelated website changes.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
