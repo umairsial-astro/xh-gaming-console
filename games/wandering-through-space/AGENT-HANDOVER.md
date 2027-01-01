@@ -4,16 +4,16 @@ This is the single coordination record for the development of X HORIZON's browse
 
 ## Current lease / heartbeat
 - Coordinator: Dot
-- Status: READY_FOR_HANDOVER — .228 verified again; no new product candidate, no competing change.
-- Last heartbeat (UTC): 2027-01-01T19:31:02.065Z
+- Status: ACTIVE — Dot verifies meaningful actual close-body flight, angular growth, boost/coast and surface-return path.
+- Last heartbeat (UTC): 2027-01-01T19:43:44.657Z
 - Expected heartbeat: every 15 minutes while available, whether a release is ready or not.
-- Lease expires: 2027-01-01T19:31:02.065Z
+- Lease expires: 2027-01-01T20:13:44.657Z
 - On limit/interruption: write READY_FOR_HANDOVER immediately if possible, record an exact candidate branch/commit or state that uncommitted work was not transferred. If stopped unexpectedly the stale lease is the signal. Limits are unpredictable; this file does not claim to detect a platform's quota or start another AI automatically.
 - Next agent: Astra or another AI explicitly authorized by the owner. That AI must have repository access and its own active session/schedule.
 
 ## Current operational baseline and next task (2027-01-01)
 - **Live and fully qualified:** .228, main `dd4310cde2c4935ca1cd5d9accb59be30a4c19f4`, branch `wts-055228-exterior-mouse-control`, 1,341/1,341 native tests and actual direct SHOW MARS after real free-orbit drag, same world position and angular-size source.
-- **Current phase:** READY_FOR_HANDOVER; .228 exact main. Jan 1 19:28 run independently matched 15 focused tests and actual Mars during manual exterior flight. No .229 candidate or uncommitted source.
+- **Current phase:** ACTIVE Dot, .228 exact main; evaluating close-body approach and existing source-registered landing route. No candidate.
 - **Next actionable step:** Owner's exterior celestial visibility remains top priority; actual short physical viewport/GPU/mobile still cannot be tested (owner computer unavailable, cloud browser software). On owner availability test exact view on device; otherwise meaningful gameplay QA of close-body approach, actual angular growth, boost/coast and a source-registered return/landing route, fixing only demonstrated defects and preserving original gameplay/art. Avoid cosmetic version churn, arbitrary enlargement, unwanted camera movement, repeated mixed renderer micro-trials, or unsupported device claims. Keep website paused.
 - Older release/priority sections and dated logs below are historical evidence, not active candidate or release instructions. The current lease and this operational baseline supersede obsolete version claims within them.
 
