@@ -60,3 +60,31 @@ test('owner short-screen sky controls are outside the clipped telemetry and reta
  assert.match(html,/#crash\[data-bridge-view="pilot"\]\[data-astra-exterior-telemetry="true"\] #astra-sky-toolbar:has\(> :not\(\[hidden\]\)\)/);
  assert.match(control,/stationReframeContactName\(this\)/);
 });
+
+
+test('desktop pilot exit remains action-owned but leaves the centre of the actual source Mars view',()=>{
+ // .235 public 1363x936, actual visible source disk x465–900/y58–474.
+ // The original centred 207x36 pilot exit at y225–261 covered the disk.
+ // Use the actual desktop CSS declaration, unchanged original action identity,
+ // and conservative measured geometry; physical mobile is deliberately not
+ // claimed by this source/geometry regression.
+ const css=html.slice(html.indexOf('/* In ordinary desktop Astra exterior flight'),html.indexOf('/* Active registered survey only'));
+ assert.match(css,/@media \(min-width:901px\) and \(min-height:541px\) and \(hover:hover\) and \(pointer:fine\)/);
+ assert.match(css,/#crash\[data-bridge-view="pilot"\]\[data-astra-exterior-telemetry="true"\]:not\(\[data-astra-inspection-compact="true"\]\) #world-hud\[data-flight="true"\] #world-interact:not\(\[hidden\]\)/);
+ assert.match(css,/top:auto;bottom:max\(112px,calc\(env\(safe-area-inset-bottom\) \+ 88px\)\);left:auto;right:max\(24px,env\(safe-area-inset-right\)\);transform:none/);
+ assert.doesNotMatch(css,/display:|visibility:|pointer-events:|z-index:/);
+ assert.equal((html.match(/id="world-interact"/g)||[]).length,1);
+ assert.match(html,/<button id="world-interact" type="button" class="interaction" hidden>/);
+ const overlaps=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+ const W=1363,H=936,w=207,h=36;
+ const old={x:(W-w)/2,y:.26*H-h/2,w,h},revised={x:W-24-w,y:H-112-h,w,h};
+ const mars={x:465,y:58,w:435,h:416},hull={x:279,y:400,w:805,h:174};
+ const status={x:435,y:833,w:492,h:45},radar={x:32,y:705,w:176,h:206};
+ assert(overlaps(old,mars),'old live prompt masks the actual Mars disk');
+ for(const obstacle of [mars,hull,status,radar])assert(!overlaps(revised,obstacle));
+ for(const [width,height] of [[901,541],[1024,600],[1363,936],[1920,1080]]){
+  const box={x:width-24-w,y:height-112-h,w,h};
+  assert(box.x>width/2 && box.y>height/2);
+  assert(box.x+box.w<=width-24 && box.y+box.h<=height-112);
+ }
+});
